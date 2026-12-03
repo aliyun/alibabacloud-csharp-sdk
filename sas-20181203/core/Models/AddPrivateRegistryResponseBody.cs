@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The domain name of the registry.</para>
+            /// <para>The domain name of the repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>example.com</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The password.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>Demo****pwd</para>
             /// </summary>
             [NameInMap("Password")]
             [Validation(Required=false)]
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ProtocolType { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the registry.</para>
+            /// <para>The region ID of the repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the registry.</para>
+            /// <para>The IP address of the repository.</para>
             /// 
             /// <b>Example:</b>
             /// <para><c>114.55.**.**</c></para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegistryHostIp { get; set; }
 
             /// <summary>
-            /// <para>The type of the image registry. Valid values:</para>
+            /// <para>The type of the image repository. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>harbor</b>: Harbor environment.</description></item>
             /// <item><description><b>quay</b>: Quay environment.</description></item>
@@ -119,9 +119,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegistryType { get; set; }
 
             /// <summary>
-            /// <para>The version of the image registry. Default value: <b>-</b>. Valid values:</para>
+            /// <para>The version of the image repository. Default value: <b>-</b>. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>\-</b>: Default.</description></item>
+            /// <item><description><b>-</b>: Default.</description></item>
             /// <item><description><b>V1</b>: Version 1.0.</description></item>
             /// <item><description><b>V2</b>: Version 2.0.</description></item>
             /// </list>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The username.</para>
             /// 
             /// <b>Example:</b>
-            /// <hr>
+            /// <para>demo_user</para>
             /// </summary>
             [NameInMap("UserName")]
             [Validation(Required=false)]

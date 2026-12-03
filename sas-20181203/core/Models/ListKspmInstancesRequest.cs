@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListKspmInstancesRequestCloudAssetTypes> CloudAssetTypes { get; set; }
         public class ListKspmInstancesRequestCloudAssetTypes : TeaModel {
             /// <summary>
-            /// <para>The subtype of the asset. The value is in the format of asset type - subtype. Valid values:</para>
+            /// <para>The subtype of the product. The asset type and subtype. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Workload<list type="bullet">
             /// <item><description><b>0</b>: Pod</description></item>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// </description></item>
             /// <item><description><b>8</b>: Policies<list type="bullet">
             /// <item><description><b>0</b>: LimitRanges</description></item>
-            /// <item><description><b>1</b>: ResourceQuota.</description></item>
+            /// <item><description><b>1</b>: ResourceQuota</description></item>
             /// </list>
             /// </description></item>
             /// </list>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>5</b>: Container</description></item>
             /// <item><description><b>6</b>: Network</description></item>
             /// <item><description><b>7</b>: Configuration</description></item>
-            /// <item><description><b>8</b>: Policies.</description></item>
+            /// <item><description><b>8</b>: Policies</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetType { get; set; }
 
             /// <summary>
-            /// <para>The asset vendor. This parameter is fixed to <b>200</b>.</para>
+            /// <para>The vendor of the asset. Set the value to <b>200</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -108,14 +108,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The search conditions for assets. This parameter is in JSON format. Pay attention to letter case when you specify this parameter. The following fields are included:</para>
+        /// <para>Specifies the conditions for searching assets. This parameter is in JSON format and is case-sensitive. It includes the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: the search item.</description></item>
-        /// <item><description><b>value</b>: the value of the search item.</description></item>
+        /// <item><description><b>name</b>: the search field.</description></item>
+        /// <item><description><b>value</b>: the value of the search field.</description></item>
         /// <item><description><b>logicalExp</b>: the logical relationship between multiple conditions. Valid values:<list type="bullet">
-        /// <item><description><b>OR</b>: The conditions are in an OR relationship.</description></item>
-        /// <item><description><b>AND</b>: The conditions are in an AND relationship.<remarks>
-        /// <para>You can search by region, instance name, instance ID, alert status, risk status, or tag.</para>
+        /// <item><description><b>OR</b>: The conditions have an <b>OR</b> logical relationship.</description></item>
+        /// <item><description><b>AND</b>: The conditions have an <b>AND</b> logical relationship.<remarks>
+        /// <para>You can search by region, instance name, instance ID, alert status, risk status, and tags.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Criteria { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return in the query results. Default value: 1, which indicates that the results are returned starting from page 1.</para>
+        /// <para>The page number of the page to return. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -140,10 +140,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The logical relationship between multiple search conditions. Valid values:</para>
+        /// <para>Specifies the logical relationship between multiple search conditions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: The search conditions are in an OR relationship.</description></item>
-        /// <item><description><b>AND</b>: The search conditions are in an AND relationship.</description></item>
+        /// <item><description><b>OR</b>: The search conditions have an <b>OR</b> logical relationship.</description></item>
+        /// <item><description><b>AND</b>: The search conditions have an <b>AND</b> logical relationship.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LogicalExp { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page in a paged query. Default value: 20.</para>
+        /// <para>The maximum number of entries to return on each page in a paged query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

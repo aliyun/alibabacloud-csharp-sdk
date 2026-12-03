@@ -12,14 +12,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The alert notification level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: No alerts.</para>
-        /// </description></item>
-        /// <item><description><para>1: Reminder.</para>
-        /// </description></item>
-        /// <item><description><para>2: Suspicious.</para>
-        /// </description></item>
-        /// <item><description><para>3: High-risk.</para>
-        /// </description></item>
+        /// <item><description>0: no alert</description></item>
+        /// <item><description>1: reminder</description></item>
+        /// <item><description>2: suspicious</description></item>
+        /// <item><description>3: high-risk</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,6 +33,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> ExcludeIdList { get; set; }
 
         /// <summary>
+        /// <para>The file name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test</para>
+        /// </summary>
+        [NameInMap("FileName")]
+        [Validation(Required=false)]
+        public string FileName { get; set; }
+
+        /// <summary>
         /// <para>The list of policy IDs.</para>
         /// </summary>
         [NameInMap("IdList")]
@@ -44,10 +50,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> IdList { get; set; }
 
         /// <summary>
-        /// <para>The type of the operating system. Valid values:</para>
+        /// <para>The operating system type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>windows</b>: Windows.</description></item>
-        /// <item><description><b>linux</b>: Linux.</description></item>
+        /// <item><description><b>windows</b>: Windows</description></item>
+        /// <item><description><b>linux</b>: Linux</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,11 +64,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The action of the policy. Valid values:</para>
+        /// <para>The action to be performed by the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>monitor</b>: Alert.</description></item>
-        /// <item><description><b>block</b>: Block.</description></item>
-        /// <item><description><b>pass</b>: Allow.</description></item>
+        /// <item><description><b>monitor</b>: alert</description></item>
+        /// <item><description><b>block</b>: block</description></item>
+        /// <item><description><b>pass</b>: allow</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -83,7 +89,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to select all.</para>
+        /// <para>Specifies whether to select all items.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

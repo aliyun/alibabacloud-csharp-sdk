@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteAttackPathSensitiveAssetConfigRequest : TeaModel {
         /// <summary>
-        /// <para>ID of the attack path sensitive asset configuration.</para>
+        /// <para>The ID of the attack path sensitive asset setting.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

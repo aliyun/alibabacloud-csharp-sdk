@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneypotEventTrendRequest : TeaModel {
         /// <summary>
-        /// <para>End time, timestamp format.</para>
+        /// <para>The end time in timestamp format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1687831329169</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTimeStamp { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -34,14 +34,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The risk levels of the alert events.</para>
+        /// <para>The list of risk levels.</para>
         /// </summary>
         [NameInMap("RiskLevelList")]
         [Validation(Required=false)]
         public List<string> RiskLevelList { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the attack.</para>
+        /// <para>The IP address of the attack source.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SrcIp { get; set; }
 
         /// <summary>
-        /// <para>Start time, timestamp format.</para>
+        /// <para>The start time in timestamp format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1683516557757</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListOperationProcessDetailResponseBodyPageInfo PageInfo { get; set; }
         public class ListOperationProcessDetailResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page.</para>
+            /// <para>The number of entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paged query.</para>
+            /// <para>The page number of the current page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The operation subtask ID.</para>
+            /// <para>The ID of the operation subtask.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fb4bcd41-a916-46bc-ab1a-65fd383be***</para>
@@ -165,11 +165,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The operation subtask status code. Valid values:</para>
+            /// <para>The status code of the operation subtask. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>0: Not started.</description></item>
             /// <item><description>1: Checking.</description></item>
-            /// <item><description>2: Succeeded.</description></item>
+            /// <item><description>2: Successful.</description></item>
             /// <item><description>3: Timed out.</description></item>
             /// <item><description>4: Failed.</description></item>
             /// </list>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? StatusCode { get; set; }
 
             /// <summary>
-            /// <para>The operation subtask ID.</para>
+            /// <para>The ID of the operation subtask.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v34578b8-e567-47ec-2345-3e5b077ca***</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CE500770-42D3-442E-9DDD-156E0F9F3***</para>

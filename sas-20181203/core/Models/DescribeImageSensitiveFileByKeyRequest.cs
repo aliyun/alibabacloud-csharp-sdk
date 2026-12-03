@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageSensitiveFileByKeyRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the page number of the returned results. Default value: <b>1</b>.</para>
+        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The image UUID.</para>
+        /// <para>The UUID of the image.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeImageListBySensitiveFile~~">DescribeImageListBySensitiveFile</a> operation to obtain this parameter from the ImageInfos[].Uuid field in the response.
         /// This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error with the error code -101.
-        /// The ByKey suffix in the operation name indicates filtering by sensitive file type. To locate an image, you must specify this parameter (imageUuid). SensitiveFileKey is an optional filter condition for the sensitive file type.</para>
+        /// The &quot;ByKey&quot; in the operation name indicates filtering by sensitive file type. To locate the image, you must specify this parameter (imageUuid). SensitiveFileKey is an optional filter condition for the sensitive file type.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageUuid { get; set; }
 
         /// <summary>
-        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Specifies the maximum number of entries to return on each page in a paging query. Default value: <b>20</b>.</para>
+        /// <para>The maximum number of entries to return on each page during paging in a paged query. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> ScanRange { get; set; }
 
         /// <summary>
-        /// <para>The sensitive file alerting type. Valid values:</para>
+        /// <para>The Alarm Metric for sensitive file alerting. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>npm_token</b>: NPM access token</description></item>
         /// <item><description><b>ftp_cfg</b>: FTP configuration</description></item>
@@ -88,8 +88,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>aws_access_key</b>: AWS access key</description></item>
         /// <item><description><b>esmtp_cfg</b>: ESMTP mail server configuration</description></item>
         /// <item><description><b>docker_registry_cfg</b>: Docker image repository configuration</description></item>
-        /// <item><description><b>pem</b>: PEM file</description></item>
-        /// <item><description><b>common_cred</b>: common credential</description></item>
+        /// <item><description><b>pem</b>: PEM</description></item>
+        /// <item><description><b>common_cred</b>: Common credential</description></item>
         /// <item><description><b>sftp_cfg</b>: SFTP connection configuration</description></item>
         /// <item><description><b>grafana_token</b>: Grafana token</description></item>
         /// <item><description><b>slack_token</b>: Slack token</description></item>
@@ -103,11 +103,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>openssh_private_key</b>: OpenSSH private key</description></item>
         /// <item><description><b>square_oauth</b>: Square OAuth credential</description></item>
         /// <item><description><b>typeform_token</b>: Typeform token</description></item>
-        /// <item><description><b>common_database_cfg</b>: common database connection configuration</description></item>
+        /// <item><description><b>common_database_cfg</b>: Common database connection configuration</description></item>
         /// <item><description><b>wordpress_database_cfg</b>: WordPress database configuration</description></item>
         /// <item><description><b>googlecloud_api_key</b>: Google Cloud API key</description></item>
-        /// <item><description><b>vscode_sftp</b>: VSCode SFTP configuration</description></item>
-        /// <item><description><b>apache_htpasswd</b>: Apache htpasswd file</description></item>
+        /// <item><description><b>vscode_sftp</b>: VS Code SFTP configuration</description></item>
+        /// <item><description><b>apache_htpasswd</b>: Apache htpasswd</description></item>
         /// <item><description><b>planetscale_token</b>: PlanetScale token</description></item>
         /// <item><description><b>contentful_preview_token</b>: Contentful preview token</description></item>
         /// <item><description><b>php_database_cfg</b>: PHP application database password</description></item>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>pgp</b>: PGP encrypted file</description></item>
         /// <item><description><b>stripe_skpk</b>: Stripe secret key</description></item>
         /// <item><description><b>square_token</b>: Square access token</description></item>
-        /// <item><description><b>rails_carrierwave</b>: Rails Carrierwave file upload credential</description></item>
+        /// <item><description><b>rails_carrierwave</b>: Rails CarrierWave file upload credential</description></item>
         /// <item><description><b>dbeaver_database_cfg</b>: DBeaver database configuration</description></item>
         /// <item><description><b>robomongo_cred</b>: Robomongo credential</description></item>
         /// <item><description><b>github_oauth_token</b>: GitHub OAuth access token</description></item>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>microsoft_sdf</b>: Microsoft SQL CE database</description></item>
         /// <item><description><b>kubernetes_dashboard_cred</b>: Kubernetes Dashboard user credential</description></item>
         /// <item><description><b>atlassian_token</b>: Atlassian token</description></item>
-        /// <item><description><b>rdp</b>: Remote Desktop Protocol (RDP) connection</description></item>
+        /// <item><description><b>rdp</b>: remote desktop connection RDP</description></item>
         /// <item><description><b>mailgun_key</b>: Mailgun webhook signing key</description></item>
         /// <item><description><b>mailchimp_api_key</b>: Mailchimp API key</description></item>
         /// <item><description><b>netrc_cfg</b>: .netrc configuration file</description></item>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>databricks_token</b>: Databricks token</description></item>
         /// <item><description><b>gitLab_personal_token</b>: GitLab personal access token</description></item>
         /// <item><description><b>rails_master_key</b>: Rails master key</description></item>
-        /// <item><description><b>sqlite</b>: SQLite3/SQLite database</description></item>
+        /// <item><description><b>sqlite</b>: SQLite3 or SQLite database</description></item>
         /// <item><description><b>firefox_logins</b>: Firefox logon configuration</description></item>
         /// <item><description><b>mailgun_private_token</b>: Mailgun private token</description></item>
         /// <item><description><b>joomla_cfg</b>: Joomla configuration</description></item>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>huaweicloud_ak</b>: Huawei Cloud Secret Access Key</description></item>
         /// <item><description><b>aws_s3cmd</b>: AWS S3cmd configuration</description></item>
         /// <item><description><b>php_config</b>: PHP configuration</description></item>
-        /// <item><description><b>common_private_key</b>: common private key type</description></item>
+        /// <item><description><b>common_private_key</b>: Common private key type</description></item>
         /// <item><description><b>microsoft_mdf</b>: Microsoft SQL database</description></item>
         /// <item><description><b>mediawiki_cfg</b>: MediaWiki configuration</description></item>
         /// <item><description><b>jenkins_cred</b>: Jenkins credential</description></item>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>rails_app_token</b>: Rails app token</description></item>
         /// <item><description><b>git_cred</b>: Git user credential</description></item>
         /// <item><description><b>newrelic_api_key</b>: New Relic user API key</description></item>
-        /// <item><description><b>github_hub</b>: hub configuration that stores GitHub tokens</description></item>
+        /// <item><description><b>github_hub</b>: Hub configuration that stores GitHub tokens</description></item>
         /// <item><description><b>rubygem</b>: RubyGems token</description></item>
         /// </list>
         /// 

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The text content of the log.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>mv: cannot move \&quot;CentOS-Base.repo\&quot; to \&quot;CentOS-Base.repo.backup\&quot;: Permission denied</para>
+            /// <para>mv: cannot move &quot;CentOS-Base.repo&quot; to &quot;CentOS-Base.repo.backup&quot;: Permission denied</para>
             /// </summary>
             [NameInMap("Text")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddPrivateRegistryRequest : TeaModel {
         /// <summary>
-        /// <para>The domain name of the registry.</para>
+        /// <para>The domain name of the repository.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The additional parameters for the image registry. This parameter is required when you use <b>quay</b>. The parameters include:</para>
+        /// <para>The additional parameters for the image repository. This parameter is required when you use <b>quay</b>. The parameters include:</para>
         /// <list type="bullet">
         /// <item><description><b>namespace</b>: The namespace.</description></item>
         /// <item><description><b>authToken</b>: The authorization token.</description></item>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>Demo****pwd</para>
         /// </summary>
         [NameInMap("Password")]
         [Validation(Required=false)]
@@ -86,8 +86,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ProtocolType { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the registry.</para>
-        /// <para>Enter a valid IPv4 address that can be used to connect to the image registry. To specify a domain name for the image registry, use the DomainName parameter.</para>
+        /// <para>The IP address of the repository.</para>
+        /// <para>Enter a valid IPv4 address that can be used to connect to the image repository. If you want to specify a domain name for the image repository, use the DomainName parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryRegionId { get; set; }
 
         /// <summary>
-        /// <para>The type of the private image registry. Valid values:</para>
+        /// <para>The type of the private image repository. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>harbor</b>: Harbor environment.</description></item>
         /// <item><description><b>quay</b>: Quay environment.</description></item>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryType { get; set; }
 
         /// <summary>
-        /// <para>The version of the image registry. Valid values:</para>
+        /// <para>The version of the image repository. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>V1</b>: Version 1.0.</description></item>
         /// <item><description><b>V2</b>: Version 2.0.</description></item>
@@ -152,11 +152,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? TransPerHour { get; set; }
 
         /// <summary>
-        /// <para>The username of the image registry.</para>
+        /// <para>The username of the image repository.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>demo_user</para>
         /// </summary>
         [NameInMap("UserName")]
         [Validation(Required=false)]

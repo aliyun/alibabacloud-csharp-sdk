@@ -106,8 +106,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <b>Example:</b>
             /// <para>{
             ///       &quot;files&quot;: {
-            ///             &quot;qtc&quot;: &quot;F:\\database\\qtc.mdf&quot;,
-            ///             &quot;qtc_log&quot;: &quot;F:\\database\\qtc_0.ldf&quot;
+            ///             &quot;qtc&quot;: &quot;F:\database\qtc.mdf&quot;,
+            ///             &quot;qtc_log&quot;: &quot;F:\database\qtc_0.ldf&quot;
             ///       },
             ///       &quot;name&quot;: &quot;qtc&quot;
             /// }</para>

@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The name of the baseline check policy.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>白名单</para>
+            /// <para>Whitelist</para>
             /// </summary>
             [NameInMap("StrategyName")]
             [Validation(Required=false)]

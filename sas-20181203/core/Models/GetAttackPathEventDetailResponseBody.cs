@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InstanceName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the region where the cloud service asset instance resides.</para>
+                /// <para>The region ID of the cloud service asset instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai</para>
@@ -74,10 +74,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the asset is a sensitive asset. Valid values:</para>
+                /// <para>The sensitive asset identifier. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: The asset is not sensitive.</description></item>
-                /// <item><description><b>1</b>: The asset is sensitive.</description></item>
+                /// <item><description><b>0</b>: Non-sensitive asset.</description></item>
+                /// <item><description><b>1</b>: Sensitive asset.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeList> PathEventEdgeList { get; set; }
             public class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeList : TeaModel {
                 /// <summary>
-                /// <para>The ID of the edge.</para>
+                /// <para>The edge ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? EdgeId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the edge.</para>
+                /// <para>The edge type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>role_trust_user</para>
@@ -206,10 +206,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeList> PathEventNodeList { get; set; }
             public class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeList : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the asset is an AI asset. Valid values:</para>
+                /// <para>The AI asset identifier. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: The asset is not an AI asset.</description></item>
-                /// <item><description><b>1</b>: The asset is an AI asset.</description></item>
+                /// <item><description><b>0</b>: Non-AI asset.</description></item>
+                /// <item><description><b>1</b>: AI asset.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ElementType { get; set; }
 
                 /// <summary>
-                /// <para>The details of the node.</para>
+                /// <para>The node details.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;assetId&quot;:0}</para>
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeDetail { get; set; }
 
                 /// <summary>
-                /// <para>The name of the node.</para>
+                /// <para>The node name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hypermatch_uploader</para>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the node.</para>
+                /// <para>The node type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeType { get; set; }
 
                 /// <summary>
-                /// <para>The UUID of the node.</para>
+                /// <para>The node UUID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>52d59cca9d1768bab5fe081317637990</para>
@@ -270,10 +270,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeUuid { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the asset is a sensitive asset. Valid values:</para>
+                /// <para>The sensitive asset identifier. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: The asset is not sensitive.</description></item>
-                /// <item><description><b>1</b>: The asset is sensitive.</description></item>
+                /// <item><description><b>0</b>: Non-sensitive asset.</description></item>
+                /// <item><description><b>1</b>: Sensitive asset.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -293,14 +293,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PathInterpretationStatus { get; set; }
 
             /// <summary>
-            /// <para>The URL of the attack path interpretation result.</para>
+            /// <para>The access URL of the attack path interpretation result.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://example.com/attack-path/interpretation.html">https://example.com/attack-path/interpretation.html</a></para>
             /// </summary>
             [NameInMap("PathInterpretationUrl")]
             [Validation(Required=false)]
             public string PathInterpretationUrl { get; set; }
 
             /// <summary>
-            /// <para>The name of the path.</para>
+            /// <para>The path name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs_get_credential_by_create_login_profile</para>
@@ -320,7 +323,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PathNameDesc { get; set; }
 
             /// <summary>
-            /// <para>The type of the path.</para>
+            /// <para>The path type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>role_escalation</para>
@@ -397,7 +400,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InstanceName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the region where the cloud service asset instance resides.</para>
+                /// <para>The region ID of the cloud service asset instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -407,10 +410,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the asset is a sensitive asset. Valid values:</para>
+                /// <para>The sensitive asset identifier. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: The asset is not sensitive.</description></item>
-                /// <item><description><b>1</b>: The asset is sensitive.</description></item>
+                /// <item><description><b>0</b>: Non-sensitive asset.</description></item>
+                /// <item><description><b>1</b>: Sensitive asset.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -435,7 +438,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7BC55C8F-226E-5AF5-9A2C-2EC43864****</para>

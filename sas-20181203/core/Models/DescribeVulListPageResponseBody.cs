@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The Server Guard extended field.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;relatedType\&quot;:[{\&quot;type\&quot;:\&quot;sys\&quot;}]}</para>
+            /// <para>{&quot;relatedType&quot;:[{&quot;type&quot;:&quot;sys&quot;}]}</para>
             /// </summary>
             [NameInMap("ExtAegis")]
             [Validation(Required=false)]

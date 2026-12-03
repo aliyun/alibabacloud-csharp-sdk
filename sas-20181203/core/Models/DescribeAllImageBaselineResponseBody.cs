@@ -27,24 +27,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The alias of the baseline category.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>身份鉴别</para>
+                /// <para>Identity authentication</para>
                 /// </summary>
                 [NameInMap("Alias")]
                 [Validation(Required=false)]
                 public string Alias { get; set; }
 
                 /// <summary>
-                /// <para>The list of baseline main items.</para>
+                /// <para>The list of primary baseline items.</para>
                 /// </summary>
                 [NameInMap("BaselineNameList")]
                 [Validation(Required=false)]
                 public List<DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaselineNameList> BaselineNameList { get; set; }
                 public class DescribeAllImageBaselineResponseBodyImageBaselinesBaselineClassListBaselineNameList : TeaModel {
                     /// <summary>
-                    /// <para>The alias of the baseline main item.</para>
+                    /// <para>The alias of the primary baseline item.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>身份鉴别</para>
+                    /// <para>Identity authentication</para>
                     /// </summary>
                     [NameInMap("Alias")]
                     [Validation(Required=false)]
@@ -61,14 +61,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         /// <para>The alias of the baseline sub-item.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>确保不存在相同密码Hash的账户</para>
+                        /// <para>Ensure that no accounts have the same password hash</para>
                         /// </summary>
                         [NameInMap("Alias")]
                         [Validation(Required=false)]
                         public string Alias { get; set; }
 
                         /// <summary>
-                        /// <para>The type key of the baseline main item.</para>
+                        /// <para>The type key of the primary baseline item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>identification</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string ItemKey { get; set; }
 
                         /// <summary>
-                        /// <para>The name key of the baseline main item.</para>
+                        /// <para>The name key of the primary baseline item.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>identification</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     }
 
                     /// <summary>
-                    /// <para>The type key of the baseline main item.</para>
+                    /// <para>The type key of the primary baseline item.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>identification</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string ClassKey { get; set; }
 
                     /// <summary>
-                    /// <para>The name key of the baseline main item.</para>
+                    /// <para>The name key of the primary baseline item.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>identification</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is used to locate logs and troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use the ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1A975D03-5F49-5354-B2CB-3918D5DA****</para>

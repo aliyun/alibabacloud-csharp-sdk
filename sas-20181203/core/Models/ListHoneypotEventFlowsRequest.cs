@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListHoneypotEventFlowsRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paged query. Default value: <b>1</b>.</para>
+        /// <para>The page number of the current page for paging. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the event has been handled. Valid values:</para>
+        /// <para>Specifies whether the event is handled. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>y</b>: Handled. </description></item>
         /// <item><description><b>n</b>: Unhandled. </description></item>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
@@ -49,9 +49,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page in a paged query. Default value: 100. If the PageSize parameter is left empty, 100 entries are returned by default.</para>
+        /// <para>The maximum number of entries to return on each page for paging. Default value: 100. If this parameter is left empty, 100 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
+        /// <para>Do not leave this parameter empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Invalid parameter.</para>
+        /// <para>An invalid parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9F4E6157-9600-5588-86B9-38F09067****</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the alert event.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypotEvents~~">ListHoneypotEvents</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~ListHoneypotEvents~~">ListHoneypotEvents</a> operation to query this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

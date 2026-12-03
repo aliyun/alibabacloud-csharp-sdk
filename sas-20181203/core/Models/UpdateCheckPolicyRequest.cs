@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateCheckPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>ID of the associated parent policy.</para>
-        /// <para>(The specific dependency hierarchy, from low to high, is Section -&gt; Requirement -&gt; Standard).</para>
+        /// <para>The ID of the associated parent policy.</para>
+        /// <para>(The dependency hierarchy from lowest to highest is section, requirement, and standard.)</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000000002</para>
@@ -21,9 +21,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? DependentPolicyId { get; set; }
 
         /// <summary>
-        /// <para>ID of the custom policy.</para>
+        /// <para>The ID of the custom policy.</para>
         /// <remarks>
-        /// <para>You can obtain this parameter by calling the <a href="~~ListCheckPolicies~~">ListCheckPolicies</a> API.</para>
+        /// <para>You can call the <a href="~~ListCheckPolicies~~">ListCheckPolicies</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PolicyId { get; set; }
 
         /// <summary>
-        /// <para>Name of the custom classification.</para>
+        /// <para>The name of the custom classification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testPolicyName</para>
@@ -45,11 +45,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyShowName { get; set; }
 
         /// <summary>
-        /// <para>Classification type of the custom check item rule:</para>
+        /// <para>The policy classification type of the custom check item rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>STANDARD</b>: Add to standard.</description></item>
-        /// <item><description><b>REQUIREMENT</b>: Add to requirement.</description></item>
-        /// <item><description><b>SECTION</b>: Add to section.</description></item>
+        /// <item><description><b>STANDARD</b>: Adds an associated standard.</description></item>
+        /// <item><description><b>REQUIREMENT</b>: Adds an associated requirement.</description></item>
+        /// <item><description><b>SECTION</b>: Adds an associated section.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -61,11 +61,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyType { get; set; }
 
         /// <summary>
-        /// <para>Name of the associated major policy category (required when PolicyType is STANDARD):</para>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>AISPM</b>: AI Configuration Management (AISPM).</description></item>
-        /// <item><description><b>RISK</b>: Security Risk.</description></item>
-        /// <item><description><b>COMPLIANCE</b>: Compliance Risk.</description></item>
+        /// <item><description><b>AISPM</b>: AI configuration management (AISPM).</description></item>
+        /// <item><description><b>RISK</b>: Security risk.</description></item>
+        /// <item><description><b>COMPLIANCE</b>: Compliance risk.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

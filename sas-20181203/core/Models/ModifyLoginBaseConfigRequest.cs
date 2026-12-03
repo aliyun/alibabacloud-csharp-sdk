@@ -10,61 +10,61 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyLoginBaseConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The detailed configuration of the unusual logon detection rule for the server. This parameter is in JSON format and contains the following fields:</para>
+        /// <para>The detailed configuration of the unusual logon detection rule for servers. This parameter is in JSON format and includes the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>totalCount</b>: the total number of assets.</description></item>
-        /// <item><description><b>uuidCount</b>: the number of assets on which the rule takes effect.</description></item>
-        /// <item><description><b>id</b>: the ID of the unusual logon detection rule.</description></item>
-        /// <item><description><b>location</b>: the name of the common logon location.</description></item>
+        /// <item><description><b>totalCount</b>: The total number of assets.</description></item>
+        /// <item><description><b>uuidCount</b>: The number of assets to which the rule applies.</description></item>
+        /// <item><description><b>id</b>: The ID of the unusual logon rule for servers.</description></item>
+        /// <item><description><b>location</b>: The name of the common logon location.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This field is required only when the Type parameter is set to login_common_location.</para>
+        /// <para>You must set this parameter only when the Type parameter is set to login_common_location.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>ip</b>: the common logon IP address.</description></item>
+        /// <item><description><b>ip</b>: The common logon IP address.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This field is required only when the Type parameter is set to login_common_ip.</para>
+        /// <para>You must set this parameter only when the Type parameter is set to login_common_ip.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>endTime</b>: the end time of the common logon time range.</description></item>
+        /// <item><description><b>endTime</b>: The end time of the common logon period.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This field is required only when the Type parameter is set to login_common_time.</para>
+        /// <para>You must set this parameter only when the Type parameter is set to login_common_time.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>startTime</b>: the start time of the common logon time range.</description></item>
+        /// <item><description><b>startTime</b>: The start time of the common logon period.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This field is required only when the Type parameter is set to login_common_time.</para>
+        /// <para>You must set this parameter only when the Type parameter is set to login_common_time.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><b>account</b>: the common logon account.</description></item>
+        /// <item><description><b>account</b>: The common logon account.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This field is required only when the Type parameter is set to login_common_account.</para>
+        /// <para>You must set this parameter only when the Type parameter is set to login_common_account.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;totalCount&quot;:174,&quot;uuidCount&quot;:4,&quot;location&quot;:&quot;黑山&quot;,&quot;id&quot;:0}</para>
+        /// <para>{&quot;totalCount&quot;:174,&quot;uuidCount&quot;:4,&quot;location&quot;:&quot;Montenegro&quot;,&quot;id&quot;:0}</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]
         public string Config { get; set; }
 
         /// <summary>
-        /// <para>The configuration of the servers on which the unusual logon detection rule takes effect. This parameter is in JSON format and contains the following fields:</para>
+        /// <para>The configuration of the servers to which the unusual logon detection rule applies. This parameter is in JSON format and includes the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>Target</b>: the UUID of the server to add or remove.</description></item>
-        /// <item><description><b>targetType</b>: the mode for adding assets on which the rule takes effect. Valid values:<list type="bullet">
-        /// <item><description><b>uuid</b>: add by individual server.</description></item>
-        /// <item><description><b>groupId</b>: add by server group.</description></item>
+        /// <item><description><b>Target</b>: The UUID of the server to add or remove.</description></item>
+        /// <item><description><b>targetType</b>: The mode in which assets are added. Valid values:<list type="bullet">
+        /// <item><description><b>uuid</b>: Add by individual server.</description></item>
+        /// <item><description><b>groupId</b>: Add by server group.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>flag</b>: the operation to perform on the asset. Valid values:<list type="bullet">
-        /// <item><description><b>del</b>: remove the server from the rule.</description></item>
-        /// <item><description><b>add</b>: add the server to the rule.</description></item>
+        /// <item><description><b>flag</b>: The specific operation on the asset. Valid values:<list type="bullet">
+        /// <item><description><b>del</b>: Remove the server from the rule.</description></item>
+        /// <item><description><b>add</b>: Add the server to the rule.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -78,12 +78,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Target { get; set; }
 
         /// <summary>
-        /// <para>The type of unusual logon detection for the server. Valid values:</para>
+        /// <para>The type of unusual logon detection for servers to modify. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>login_common_location</b>: common logon location.</description></item>
-        /// <item><description><b>login_common_ip</b>: common logon IP address.</description></item>
-        /// <item><description><b>login_common_time</b>: common logon time.</description></item>
-        /// <item><description><b>login_common_account</b>: common logon account.</description></item>
+        /// <item><description><b>login_common_location</b>: Common logon location.</description></item>
+        /// <item><description><b>login_common_ip</b>: Common logon IP address.</description></item>
+        /// <item><description><b>login_common_time</b>: Common logon time.</description></item>
+        /// <item><description><b>login_common_account</b>: Common logon account.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

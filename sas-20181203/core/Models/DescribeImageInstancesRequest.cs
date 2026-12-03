@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:</para>
+        /// <para>Specifies the conditions for searching assets. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: The search item.</description></item>
-        /// <item><description><b>value</b>: The value of the search item.</description></item>
-        /// <item><description><b>logicalExp</b>: The logical relationship between multiple search item values. Valid values:<list type="bullet">
-        /// <item><description><b>OR</b>: The multiple search item values are in an <b>OR</b> relationship.</description></item>
-        /// <item><description><b>AND</b>: The multiple search item values are in an <b>AND</b> relationship.<remarks>
-        /// <para>You can call the <a href="~~DescribeImageRepoCriteria~~">DescribeImageRepoCriteria</a> operation to query supported search conditions.</para>
+        /// <item><description><b>name</b>: The search criterion.</description></item>
+        /// <item><description><b>value</b>: The value of the search criterion.</description></item>
+        /// <item><description><b>logicalExp</b>: The logical relationship among multiple search criterion values. Valid values:<list type="bullet">
+        /// <item><description><b>OR</b>: indicates that the logical relationship among multiple search criterion values is <b>OR</b>.</description></item>
+        /// <item><description><b>AND</b>: indicates that the logical relationship among multiple search criterion values is <b>AND</b>.<remarks>
+        /// <para>You can call the <a href="~~DescribeImageCriteria~~">DescribeImageCriteria</a> operation to query the supported search criteria.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Criteria { get; set; }
 
         /// <summary>
-        /// <para>The page number of the returned results to start displaying. The starting value is <b>1</b>. Default value: <b>1</b>, which indicates that page 1 is displayed.</para>
+        /// <para>Specifies the page number of the page to return. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -42,10 +42,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Sets the logical relationship between multiple search conditions. Valid values:</para>
+        /// <para>Specifies the logical relationship among multiple search criteria. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: The multiple search conditions are in an <b>OR</b> relationship.</description></item>
-        /// <item><description><b>AND</b>: The multiple search conditions are in an <b>AND</b> relationship.</description></item>
+        /// <item><description><b>OR</b>: indicates that the logical relationship among multiple search criteria is <b>OR</b>.</description></item>
+        /// <item><description><b>AND</b>: indicates that the logical relationship among multiple search criteria is <b>AND</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,9 +56,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LogicalExp { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page during a paged query. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.</para>
+        /// <para>Specifies the maximum number of entries to return on each page in a paging query. The default number of entries returned per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>We recommend that you do not leave the PageSize parameter empty.</para>
+        /// <para>Specify a value for this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -69,10 +69,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the image has been scanned. Valid values:</para>
+        /// <para>Specifies whether the image has been scanned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: processed.</description></item>
-        /// <item><description><b>false</b>: not processed.</description></item>
+        /// <item><description><b>true</b>: The image has been scanned.</description></item>
+        /// <item><description><b>false</b>: The image has not been scanned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

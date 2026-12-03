@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><para><b>Source</b>: the server directories to be protected. To protect all directories, set this field to [].</para>
         /// </description></item>
-        /// <item><description><para><b>Include</b>: the types of files to be protected. Examples: &quot;\<em>.jpg&quot; and &quot;\</em>.doc&quot;.</para>
+        /// <item><description><para><b>Include</b>: the types of files to be protected. Examples: &quot;*.jpg&quot; and &quot;*.doc&quot;.</para>
         /// </description></item>
         /// <item><description><para><b>Exclude</b>: the custom directories to be excluded. To exclude the &quot;/home/user&quot; directory, call the DescribeExcludeSystemPath operation to obtain all directories and then add the directories to be excluded. Example: exclude the &quot;/home/user&quot; directory.</para>
         /// </description></item>

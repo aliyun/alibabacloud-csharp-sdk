@@ -12,14 +12,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The alert notification level. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: No alert.</para>
-        /// </description></item>
-        /// <item><description><para>1: Reminder.</para>
-        /// </description></item>
-        /// <item><description><para>2: Suspicious.</para>
-        /// </description></item>
-        /// <item><description><para>3: High-risk.</para>
-        /// </description></item>
+        /// <item><description>0: No alert.</description></item>
+        /// <item><description>1: Reminder.</description></item>
+        /// <item><description>2: Suspicious.</description></item>
+        /// <item><description>3: High-risk.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -30,10 +26,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AlertLevel { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx</para>
+        /// <para>8d4a7c16-25d9-4b74-b5a7-4b97d277e246</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
@@ -84,7 +80,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The list of process monitoring paths. Wildcards are supported.</para>
+        /// <para>The list of paths monitored by processes. Wildcards are supported.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("ProcPaths")]
@@ -92,11 +88,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> ProcPaths { get; set; }
 
         /// <summary>
-        /// <para>The action to take when the policy is hit. Valid values:</para>
+        /// <para>The action to perform when the rule is matched. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>monitor</b>: Alert.</description></item>
-        /// <item><description><b>block</b>: Block.</description></item>
-        /// <item><description><b>pass</b>: Allow.</description></item>
+        /// <item><description><b>monitor</b>: Generates an alert.</description></item>
+        /// <item><description><b>block</b>: Blocks the operation.</description></item>
+        /// <item><description><b>pass</b>: Allows the operation.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -119,7 +115,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The rule status. Valid values:</para>
+        /// <para>The status of the rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Disabled.</description></item>
         /// <item><description><b>1</b>: Enabled.</description></item>
@@ -134,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The switch ID that corresponds to the rule.</para>
+        /// <para>The ID of the switch associated with the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FILE_PROTECT_RULE_SWITCH_TYPE_0000</para>

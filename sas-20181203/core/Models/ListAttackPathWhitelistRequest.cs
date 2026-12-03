@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAttackPathWhitelistRequest : TeaModel {
         /// <summary>
-        /// <para>The page number Settings of the current page for paging in a paged query. Default value: <b>1</b>.</para>
+        /// <para>The page number Settings for the current page during paging in a paged query. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page for paging in a paged query. Default value: 20.</para>
+        /// <para>The maximum number of entries per page during paging in a paged query. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -44,10 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The path name description.</para>
-        /// <remarks>
-        /// <para>You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path name descriptions.</para>
-        /// </remarks>
+        /// <para>The description of the path name. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path name descriptions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ECS Instance Can Obtain Long-term Access Credential by Enabling Console Logon for RAM User</para>
@@ -57,10 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PathNameDesc { get; set; }
 
         /// <summary>
-        /// <para>The path type.</para>
-        /// <remarks>
-        /// <para>You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path types.</para>
-        /// </remarks>
+        /// <para>The path type. You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>role_escalation</para>
@@ -70,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PathType { get; set; }
 
         /// <summary>
-        /// <para>The whitelist name.</para>
+        /// <para>The name of the whitelist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

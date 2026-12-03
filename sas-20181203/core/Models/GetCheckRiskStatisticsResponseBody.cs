@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>An array consisting of the statistics on check items that are used in risk scenarios.</para>
+        /// <para>The list of statistics information for check items in risk scenarios.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<GetCheckRiskStatisticsResponseBodyData> Data { get; set; }
         public class GetCheckRiskStatisticsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of high-risk items.</para>
+            /// <para>The number of high-risk check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>43</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HighWarningCount { get; set; }
 
             /// <summary>
-            /// <para>The number of low-risk items.</para>
+            /// <para>The number of low-risk check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? LowWarningCount { get; set; }
 
             /// <summary>
-            /// <para>The number of medium-risk items.</para>
+            /// <para>The number of medium-risk check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>29</para>
@@ -77,14 +77,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SceneName { get; set; }
 
             /// <summary>
-            /// <para>The statistics on check items that are used in the risk scenario by baseline type.</para>
+            /// <para>The list of statistics information for baseline categorization check items in the risk scenario.</para>
             /// </summary>
             [NameInMap("SubStatistics")]
             [Validation(Required=false)]
             public List<GetCheckRiskStatisticsResponseBodyDataSubStatistics> SubStatistics { get; set; }
             public class GetCheckRiskStatisticsResponseBodyDataSubStatistics : TeaModel {
                 /// <summary>
-                /// <para>The name of the baseline type.</para>
+                /// <para>The name of the baseline category.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>weak_password</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Alias { get; set; }
 
                 /// <summary>
-                /// <para>The number of high-risk items.</para>
+                /// <para>The number of high-risk check items.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? HighWarningCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of low-risk items.</para>
+                /// <para>The number of low-risk check items.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? LowWarningCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of medium-risk items.</para>
+                /// <para>The number of medium-risk check items.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? TotalCount { get; set; }
 
                 /// <summary>
-                /// <para>The baseline type.</para>
+                /// <para>The baseline category.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>weak_password</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2C455672-2490-5211-84EC-420C7818****</para>
@@ -178,14 +178,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Historical check item statistics.</para>
+        /// <para>The historical statistics of check items.</para>
         /// </summary>
         [NameInMap("Summary")]
         [Validation(Required=false)]
         public GetCheckRiskStatisticsResponseBodySummary Summary { get; set; }
         public class GetCheckRiskStatisticsResponseBodySummary : TeaModel {
             /// <summary>
-            /// <para>Check items handled today.</para>
+            /// <para>The number of check items handled today.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HandledCheckToday { get; set; }
 
             /// <summary>
-            /// <para>A risk item exists.</para>
+            /// <para>The total number of historically handled check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HandledCheckTotal { get; set; }
 
             /// <summary>
-            /// <para>Total days since check items were handled.</para>
+            /// <para>The number of days for which historically handled check items are counted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>365</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HandledDays { get; set; }
 
             /// <summary>
-            /// <para>Check items that failed to pass the check.</para>
+            /// <para>The number of failed check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? RiskCheckCnt { get; set; }
 
             /// <summary>
-            /// <para>Days since check items failed.</para>
+            /// <para>The number of days for which failed check items are counted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? RiskDays { get; set; }
 
             /// <summary>
-            /// <para>Risks to be handled.</para>
+            /// <para>The number of pending risks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>

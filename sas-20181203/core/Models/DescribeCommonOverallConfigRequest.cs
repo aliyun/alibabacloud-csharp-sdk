@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeCommonOverallConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The source IP address.</para>
+        /// <para>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1766185894104675</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The IP address of the access source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>59.61.XX.XX</para>
@@ -22,76 +32,76 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The configuration type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>kdump_switch</b>: proactive defense optimization</description></item>
-        /// <item><description><b>threat_detect</b>: adaptive threat detection</description></item>
-        /// <item><description><b>suspicious_aggregation</b>: associate alerting</description></item>
-        /// <item><description><b>alidetect</b>: file detection</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_3277</b>: suspicious process startup</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_5507</b>: malicious driver</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_38857</b>: high-risk operations executed by entry services</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50858</b>: high-risk operations executed by web services</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50859</b>: suspicious operations executed by entry services</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50861</b>: information probing</description></item>
+        /// <item><description><b>kdump_switch</b>: Proactive defense experience optimization</description></item>
+        /// <item><description><b>threat_detect</b>: Adaptive threat detection</description></item>
+        /// <item><description><b>suspicious_aggregation</b>: Alerting associate</description></item>
+        /// <item><description><b>alidetect</b>: File detection</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_3277</b>: Suspicious process startup</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_5507</b>: Malicious driver</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_38857</b>: High-risk operations executed by entry services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50858</b>: High-risk operations executed by web services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50859</b>: Suspicious operations executed by entry services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50861</b>: Information probing</description></item>
         /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50862</b>: Cloud Assistant advanced protection</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50867</b>: malicious file implantation</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50868</b>: suspicious file implantation</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50869</b>: unauthorized execution of high-risk commands</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50870</b>: reverse shell</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50873</b>: webshell command execution</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50876</b>: security software evasion</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50877</b>: malicious program communication</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50884</b>: suspicious worm script behavior</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50885</b>: malicious script behavior</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50983</b>: obfuscation commands</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51200</b>: downloading and running malicious files via command line</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51201</b>: ransomware virus</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51202</b>: suspicious ransomware behavior</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_53168</b>: process debugging</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_53272</b>: privilege escalation by exploiting kernel vulnerabilities</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54034</b>: internal network scanning</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50867</b>: Malicious file implantation</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50868</b>: Suspicious file implantation</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50869</b>: Unauthorized execution of high-risk commands</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50870</b>: Reverse shell</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50873</b>: WebShell command execution</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50876</b>: Evasion of security software</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50877</b>: Malicious program communication</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50884</b>: Suspicious worm script behavior</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50885</b>: Malicious script behavior</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_50983</b>: Obfuscation command</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51200</b>: Command line download and execution of malicious files</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51201</b>: Ransomware virus</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51202</b>: Suspicious ransomware behavior</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_53168</b>: Process debugging</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_53272</b>: Privilege escalation by exploiting kernel vulnerabilities</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54034</b>: Internal network scanning</description></item>
         /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54265</b>: PAM module hijacking</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54395</b>: unauthorized reading and writing of sensitive files</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54699</b>: dynamic-link library hijacking</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54395</b>: Unauthorized read and write of sensitive files</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54699</b>: Dynamic-link library hijacking</description></item>
         /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54953</b>: HashDump attack</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57897</b>: suspected privilege escalation</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_62981</b>: bypassing security monitoring</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_64025</b>: command execution by entry services [Enhanced pattern]</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_39659</b>: sensitive registry key protection</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51225</b>: high-risk command execution by PowerShell</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51226</b>: suspicious command execution by PowerShell</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51228</b>: high-risk lateral movement tools</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51229</b>: high-risk operations executed by browser services</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51230</b>: suspicious operations executed by entry services</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51232</b>: high-risk operations executed by system processes</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51233</b>: high-risk operations executed by Java services</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51234</b>: high-risk operations executed by Office components</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51235</b>: high-risk operations executed by web services</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51236</b>: reverse shell</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52815</b>: loading high-risk drivers</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52816</b>: high-risk account manipulation</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52818</b>: information probing</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52820</b>: malicious file implantation</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52821</b>: suspicious process startup</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52823</b>: running high-risk ARK tools</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52825</b>: unauthorized execution of high-risk commands</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52826</b>: high-risk operations executed by entry services</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52827</b>: ransomware virus</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52828</b>: suspicious ransomware behavior</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52829</b>: delete system backup behavior</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57897</b>: Suspected privilege escalation behavior</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_62981</b>: Bypassing security monitoring</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_64025</b>: Command execution by entry services [enhanced pattern]</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_39659</b>: Sensitive registry key protection</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51225</b>: High-risk command execution by PowerShell</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51226</b>: Suspicious command execution by PowerShell</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51228</b>: High-risk lateral movement tool</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51229</b>: High-risk operations executed by browser services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51230</b>: Suspicious operations executed by entry services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51232</b>: High-risk operations executed by system processes</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51233</b>: High-risk operations executed by Java services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51234</b>: High-risk operations executed by Office components</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51235</b>: High-risk operations executed by web services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_51236</b>: Reverse shell</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52815</b>: High-risk driver loading</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52816</b>: High-risk account manipulation behavior</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52818</b>: Information probing</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52820</b>: Malicious file implantation</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52821</b>: Suspicious process startup</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52823</b>: Execution of high-risk ARK tools</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52825</b>: Unauthorized execution of high-risk commands</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52826</b>: High-risk operations executed by entry services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52827</b>: Ransomware virus</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52828</b>: Suspicious ransomware behavior</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_52829</b>: System backup delete behavior</description></item>
         /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54168</b>: LSA security authority service protection</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54365</b>: creating service auto-start items</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54366</b>: creating high-risk auto-start items</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54367</b>: creating scheduled node auto-start items</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54368</b>: creating registry auto-start items</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54369</b>: creating WMI auto-start items</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54373</b>: security software evasion</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54374</b>: intrusion trace cleanup</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54365</b>: Creation of service auto-start items</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54366</b>: Creation of high-risk auto-start items</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54367</b>: Creation of scheduled node auto-start items</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54368</b>: Creation of registry auto-start items</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54369</b>: Creation of WMI auto-start items</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54373</b>: Evasion of security software</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54374</b>: Intrusion trace cleanup</description></item>
         /// <item><description><b>USER-ENABLE-SWITCH-TYPE_54384</b>: HashDump attack</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_55251</b>: high-risk operations executed by database services</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57242</b>: malicious command execution</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57340</b>: downloading and running malicious files via command line</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_55251</b>: High-risk operations executed by database services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57242</b>: Malicious command execution</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_57340</b>: Command line download and execution of malicious files</description></item>
         /// <item><description><b>USER-ENABLE-SWITCH-TYPE_62357</b>: Cloud Assistant service information probing</description></item>
-        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_63725</b>: implantation of suspicious scripts or binary files by entry services</description></item>
+        /// <item><description><b>USER-ENABLE-SWITCH-TYPE_63725</b>: Suspicious script or binary file implantation by entry services</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

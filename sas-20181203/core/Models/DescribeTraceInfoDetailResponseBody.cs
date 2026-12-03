@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>The status of the API call. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call was successful.</description></item>
-        /// <item><description><b>false</b>: The call failed.</description></item>
+        /// <item><description><b>true</b>: The API call succeeded.</description></item>
+        /// <item><description><b>false</b>: The API call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,14 +34,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The details of the trace graph.</para>
+        /// <para>The details of the tracing graph.</para>
         /// </summary>
         [NameInMap("TraceInfoDetail")]
         [Validation(Required=false)]
         public DescribeTraceInfoDetailResponseBodyTraceInfoDetail TraceInfoDetail { get; set; }
         public class DescribeTraceInfoDetailResponseBodyTraceInfoDetail : TeaModel {
             /// <summary>
-            /// <para>The edge information in the trace graph.</para>
+            /// <para>The edge information in the tracing graph.</para>
             /// </summary>
             [NameInMap("EdgeList")]
             [Validation(Required=false)]
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? Count { get; set; }
 
                 /// <summary>
-                /// <para>The end vertex ID of the edge in the trace graph.</para>
+                /// <para>The ID of the end vertex of the edge in the tracing graph.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>a1d1fa39e5345dcef3f9712172cxxxxx</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string EndId { get; set; }
 
                 /// <summary>
-                /// <para>The start vertex ID of the edge in the trace graph.</para>
+                /// <para>The ID of the start vertex of the edge in the tracing graph.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>02b4bf933c8e3bb8b9465eee502xxxxx</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string StartId { get; set; }
 
                 /// <summary>
-                /// <para>The point in time.</para>
+                /// <para>The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-12-21 10:24:42</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Time { get; set; }
 
                 /// <summary>
-                /// <para>The type of the edge in the trace graph.</para>
+                /// <para>The type of the edge in the tracing graph.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>trigger_file_alert</para>
@@ -100,14 +100,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The metadata configuration of vertex types.</para>
+            /// <para>The metadata configuration information of the vertex type.</para>
             /// </summary>
             [NameInMap("EntityTypeList")]
             [Validation(Required=false)]
             public List<DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList> EntityTypeList { get; set; }
             public class DescribeTraceInfoDetailResponseBodyTraceInfoDetailEntityTypeList : TeaModel {
                 /// <summary>
-                /// <para>Deprecated.</para>
+                /// <para><b>[Deprecated]</b></para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Deprecated</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string DisplayIcon { get; set; }
 
                 /// <summary>
-                /// <para>Deprecated.</para>
+                /// <para><b>[Deprecated]</b></para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>[{&quot;name&quot;:&quot;${logtime}&quot;,&quot;value&quot;:&quot;$!{time}&quot;}]</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>Deprecated.</para>
+                /// <para><b>[Deprecated]</b></para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Deprecated</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Namespace { get; set; }
 
                 /// <summary>
-                /// <para>Deprecated.</para>
+                /// <para><b>[Deprecated]</b></para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Deprecated</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The metadata configuration of edge types.</para>
+            /// <para>The metadata configuration information of the edge type.</para>
             /// </summary>
             [NameInMap("RelationTypeList")]
             [Validation(Required=false)]
@@ -230,8 +230,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>Indicates whether the edge is directed. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: yes</description></item>
-                /// <item><description><b>0</b>: no.</description></item>
+                /// <item><description><b>1</b>: Yes</description></item>
+                /// <item><description><b>0</b>: No</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RelationTypeId { get; set; }
 
                 /// <summary>
-                /// <para>Deprecated.</para>
+                /// <para><b>[Deprecated]</b></para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Deprecated</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The information about all vertices in the trace graph.</para>
+            /// <para>The information about all vertices in the tracing graph.</para>
             /// </summary>
             [NameInMap("VertexList")]
             [Validation(Required=false)]
@@ -301,7 +301,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? Count { get; set; }
 
                 /// <summary>
-                /// <para>The vertex ID.</para>
+                /// <para>The ID of the vertex.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>a1d1fa39e5345dcef3f9712172xxxxxx</para>
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The information about neighbor nodes.</para>
+                /// <para>The information about the neighbor nodes.</para>
                 /// </summary>
                 [NameInMap("NeighborList")]
                 [Validation(Required=false)]
@@ -338,7 +338,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public int? Count { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether there is a next page.</para>
+                    /// <para>Indicates whether more pages are available.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>False</para>
@@ -348,7 +348,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public bool? HasMore { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the neighbor node. The value is fixed as <b>alert</b>.</para>
+                    /// <para>The type of the neighbor node. The value is fixed to <b>alert</b>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>alert</para>
@@ -360,7 +360,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 }
 
                 /// <summary>
-                /// <para>The point in time.</para>
+                /// <para>The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-12-21 10:24:42</para>

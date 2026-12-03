@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the check item.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to retrieve this parameter.
+        /// <para>Call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain this parameter.
         /// This parameter is required. If this parameter is not provided, the operation returns the CspmParamIllegal (invalid parameter) error.</para>
         /// </remarks>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? CheckId { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the end time of the queried task. Unit: milliseconds.</para>
+        /// <para>The timestamp of the end time of the queried task, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1719923175001</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The information about the instances to be operated.</para>
         /// <remarks>
-        /// <para>The information about each instance must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.</para>
+        /// <para>Each instance information must include Vendor, RegionId, and InstanceId. You must provide at least one instance. If no instance is provided or the value is empty, the operation returns the CspmParamIllegal (invalid parameter) error.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// </summary>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The vendor of the asset. Valid values:</para>
+            /// <para>The asset vendor. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ALIYUN</b>: Alibaba Cloud</description></item>
             /// </list>
@@ -93,8 +93,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The timestamp of the start time of the queried task. Unit: milliseconds.</para>
+        /// <para>The timestamp of the start time of the queried task, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1719923175000</para>

@@ -10,24 +10,27 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateSasTrialShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The client token used to ensure request idempotence. Use a different token for each request. Only ASCII characters are supported. The token can be up to 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>02fb3da4-130e-11e9-8e44-0016e04115b</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run for this request. Valid values: true: performs only a dry run without executing the actual operation. false: executes the request normally. Default value: false.</para>
+        /// <para>Specifies whether to perform a dry run on the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false. When DryRun is set to true, the trial eligibility of the account is still verified. If the trial conditions are not met, -501 may still be returned.</para>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the request originates from the ECS console. Valid values:</para>
+        /// <para>Specifies whether the request is initiated from the ECS console. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes</description></item>
-        /// <item><description><b>false</b>: No</description></item>
+        /// <item><description><b>true</b>: Yes.</description></item>
+        /// <item><description><b>false</b>: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? FromEcs { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response messages. Valid values:</para>
+        /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -52,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The reason for applying for a trial. A reason is required for a second trial.</para>
+        /// <para>The reason for applying for the trial. You must specify a reason for a second trial.</para>
         /// </summary>
         [NameInMap("RequestForm")]
         [Validation(Required=false)]
@@ -66,7 +69,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>2</b>: Second trial.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to retrieve this parameter. You can start a trial only when this value is not 0.</para>
+        /// <para>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to obtain this parameter. You can enable the trial only when the value is not 0.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -83,7 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>7</b>: Ultimate Edition</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to retrieve this parameter.</para>
+        /// <para>Call the <a href="https://help.aliyun.com/document_detail/2623574.html">GetCanTrySas</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

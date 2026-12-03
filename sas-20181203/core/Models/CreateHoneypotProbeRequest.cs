@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateHoneypotProbeRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable ARP spoof detection. Valid values:</para>
+        /// <para>Specifies whether to enable ARP spoofing detection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enabled.</description></item>
-        /// <item><description><b>false</b>: Disabled.</description></item>
+        /// <item><description><b>true</b>: enabled</description></item>
+        /// <item><description><b>false</b>: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,9 +34,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BusinessGroupId { get; set; }
 
         /// <summary>
-        /// <para>The management node ID.</para>
+        /// <para>The ID of the management node.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this value.</para>
+        /// <para>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain the value.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ControlNodeId { get; set; }
 
         /// <summary>
-        /// <para>The probe name.</para>
+        /// <para>The name of the probe.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The collection of service configurations.</para>
+        /// <para>The configuration service collection.</para>
         /// </summary>
         [NameInMap("HoneypotBindList")]
         [Validation(Required=false)]
@@ -75,8 +75,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>Specifies whether to bind the port. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b>: Yes.</description></item>
-                /// <item><description><b>false</b>: No.</description></item>
+                /// <item><description><b>true</b>: yes</description></item>
+                /// <item><description><b>false</b>: no</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -99,8 +99,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>Specifies whether the port is fixed. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: No.</description></item>
-                /// <item><description><b>1</b>: Yes.</description></item>
+                /// <item><description><b>0</b>: no</description></item>
+                /// <item><description><b>1</b>: yes</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The destination port.</para>
                 /// <remarks>
-                /// <para>This parameter is required when <b>HoneypotId</b> is not empty.</para>
+                /// <para>This parameter is required when <b>HoneypotId</b> is specified.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -136,9 +136,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The honeypot ID.</para>
+            /// <para>The ID of the honeypot.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.</para>
+            /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain the value.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -153,8 +153,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to enable ping scan detection. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Enabled.</description></item>
-        /// <item><description><b>false</b>: Disabled.</description></item>
+        /// <item><description><b>true</b>: enabled</description></item>
+        /// <item><description><b>false</b>: disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Ping { get; set; }
 
         /// <summary>
-        /// <para>The probe type. Valid values:</para>
+        /// <para>The type of the probe. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>host_probe</b>: host probe</para>
         /// </description></item>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ProbeType { get; set; }
 
         /// <summary>
-        /// <para>The probe version.</para>
+        /// <para>The version of the probe.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.0.0</para>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ProxyIp { get; set; }
 
         /// <summary>
-        /// <para>The instance UUID.</para>
+        /// <para>The UUID of the instance.</para>
         /// <remarks>
         /// <para>This parameter is required when <b>ProbeType</b> is set to <b>host_probe</b>.</para>
         /// </remarks>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the virtual private cloud (VPC).</para>
         /// <remarks>
-        /// <para>This parameter is required when <b>ProbeType</b> is set to <b>vpc_black_hole_probe</b>. You can call the <a href="~~DescribeVpcHoneyPotList~~">DescribeVpcHoneyPotList</a> operation to obtain this value.</para>
+        /// <para>This parameter is required when <b>ProbeType</b> is set to <b>vpc_black_hole_probe</b>. You can call the <a href="~~DescribeVpcHoneyPotList~~">DescribeVpcHoneyPotList</a> operation to obtain the value.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

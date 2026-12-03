@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>Details list of the queried software asset\&quot;s fingerprint information.</para>
+        /// <para>Details list of the queried software asset&quot;s fingerprint information.</para>
         /// </summary>
         [NameInMap("Propertys")]
         [Validation(Required=false)]

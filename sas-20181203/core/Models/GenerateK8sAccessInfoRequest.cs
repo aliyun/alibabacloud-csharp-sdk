@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GenerateK8sAccessInfoRequest : TeaModel {
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated and does not need to be specified.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AliyunYundunGatewayApiName { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated and does not need to be specified.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AliyunYundunGatewayPopName { get; set; }
 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This parameter is deprecated and does not need to be specified.</para>
+        /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AliyunYundunGatewayProjectName { get; set; }
 
         /// <summary>
-        /// <para>The SLS Logstore for audit logs.</para>
+        /// <para>The SLS Logstore for the audit log.</para>
         /// 
         /// <b>Example:</b>
         /// <para>audit-cf6baf6afa106eca665296fdf68b65bf</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AuditLogStore { get; set; }
 
         /// <summary>
-        /// <para>The Simple Log Service (SLS) project for audit logs.</para>
+        /// <para>The Simple Log Service (SLS) project for the audit log.</para>
         /// 
         /// <b>Example:</b>
         /// <para>k8s-log-custom-huxintest1018-2</para>
@@ -70,8 +70,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AuditRegionId { get; set; }
 
         /// <summary>
+        /// <para>The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cf3824769c85441b4bf3****</para>
+        /// </summary>
+        [NameInMap("ClusterId")]
+        [Validation(Required=false)]
+        public string ClusterId { get; set; }
+
+        /// <summary>
         /// <para>The name of the Kubernetes cluster.</para>
-        /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -81,7 +90,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The CPU architecture, which can be ARM architecture or x86 architecture.</para>
+        /// <para>The CPU architecture, which can be the ARM architecture or the x86 architecture.</para>
         /// 
         /// <b>Example:</b>
         /// <para>arm</para>
@@ -91,7 +100,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CpuArch { get; set; }
 
         /// <summary>
-        /// <para>The expiration time for container access. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The expected deployment profiles. The server re-verifies the authorization, directory, and actual capabilities.</para>
+        /// </summary>
+        [NameInMap("DeploymentProfileCodes")]
+        [Validation(Required=false)]
+        public List<string> DeploymentProfileCodes { get; set; }
+
+        /// <summary>
+        /// <para>The expiration time for container access. The value is a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -102,8 +118,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ExpireDate { get; set; }
 
         /// <summary>
-        /// <para>The ID of the server group.</para>
-        /// <para>This parameter is required.</para>
+        /// <para>The ID of the host group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11341690</para>
@@ -113,7 +128,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? GroupId { get; set; }
 
         /// <summary>
-        /// <para>The cloud asset vendor. Valid values:</para>
+        /// <para>The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cloud-k8s-install-v2</para>
+        /// </summary>
+        [NameInMap("InstallPolicyVersion")]
+        [Validation(Required=false)]
+        public string InstallPolicyVersion { get; set; }
+
+        /// <summary>
+        /// <para>The cloud asset provider. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Tencent</b></description></item>
         /// <item><description><b>HUAWEICLOUD</b></description></item>
@@ -121,7 +146,6 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>AWS</b> </description></item>
         /// <item><description><b>Other cloud assets</b></description></item>
         /// </list>
-        /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Tencent</para>

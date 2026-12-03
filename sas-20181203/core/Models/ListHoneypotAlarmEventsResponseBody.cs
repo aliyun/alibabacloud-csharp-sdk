@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListHoneypotAlarmEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The alert events.</para>
+        /// <para>The list of alert events.</para>
         /// </summary>
         [NameInMap("HoneypotAlarmEvents")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? AlarmEventId { get; set; }
 
             /// <summary>
-            /// <para>The name of the alert event.</para>
+            /// <para>The alert event name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Attack Honeypot</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AlarmEventName { get; set; }
 
             /// <summary>
-            /// <para>The type of the alert event.</para>
+            /// <para>The alert event type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Initial Access</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AlarmUniqueInfo { get; set; }
 
             /// <summary>
-            /// <para>The total number of times that the alert event was generated.</para>
+            /// <para>The total number of occurrences of the event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? EventCount { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates the time when the alert event was first detected. Unit: milliseconds.</para>
+            /// <para>The timestamp when the event was first detected. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1658193602000</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FirstTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates the time when the alert event was last detected. Unit: milliseconds.</para>
+            /// <para>The timestamp when the event was last detected. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1660610772000</para>
@@ -87,14 +87,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastTime { get; set; }
 
             /// <summary>
-            /// <para>The risk information.</para>
+            /// <para>The list of risk summaries.</para>
             /// </summary>
             [NameInMap("MergeFieldList")]
             [Validation(Required=false)]
             public List<ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldList> MergeFieldList { get; set; }
             public class ListHoneypotAlarmEventsResponseBodyHoneypotAlarmEventsMergeFieldList : TeaModel {
                 /// <summary>
-                /// <para>The extended value that corresponds to the field key.</para>
+                /// <para>The extended value of the field key.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dest_ip_ext</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FieldKey { get; set; }
 
                 /// <summary>
-                /// <para>The type of the field. You can ignore this internal parameter.</para>
+                /// <para>The field type. This is an internal field and can be ignored.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>level1_item3</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FieldType { get; set; }
 
                 /// <summary>
-                /// <para>The value that corresponds to the field key.</para>
+                /// <para>The value of the field key.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -136,11 +136,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The handling status of the alert event. Valid values:</para>
+            /// <para>The processing status of the alert event. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: pending</description></item>
-            /// <item><description><b>2</b>: ignored</description></item>
-            /// <item><description><b>4</b>: confirmed</description></item>
+            /// <item><description><b>1</b>: Pending</description></item>
+            /// <item><description><b>2</b>: Ignored</description></item>
+            /// <item><description><b>4</b>: Confirmed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -153,9 +153,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The risk level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>2</b>: low</description></item>
-            /// <item><description><b>3</b>: medium</description></item>
-            /// <item><description><b>4</b>: high</description></item>
+            /// <item><description><b>2</b>: Low risk</description></item>
+            /// <item><description><b>3</b>: Medium risk</description></item>
+            /// <item><description><b>4</b>: High risk</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListHoneypotAlarmEventsResponseBodyPageInfo PageInfo { get; set; }
         public class ListHoneypotAlarmEventsResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page.</para>
+            /// <para>The number of entries returned on the current page when paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the returned page.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>69</para>

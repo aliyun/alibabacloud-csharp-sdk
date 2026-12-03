@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeGroupedContainerInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The conditions for searching assets. This parameter is in JSON format. Separate multiple conditions with commas (,). Example: <c>[{&quot;name&quot;:&quot;riskStatus&quot;,&quot;value&quot;:&quot;YES&quot;},{&quot;name&quot;:&quot;riskLevel&quot;,&quot;value&quot;:&quot;2&quot;}]</c>.</para>
+        /// <para>The conditions for searching assets. The value is in JSON format. Separate multiple conditions with commas (,). Example: <c>[{&quot;name&quot;:&quot;riskStatus&quot;,&quot;value&quot;:&quot;YES&quot;},{&quot;name&quot;:&quot;riskLevel&quot;,&quot;value&quot;:&quot;2&quot;}]</c>.</para>
         /// <remarks>
-        /// <para>You can search for assets by instance ID, instance name, VPC ID, region, public IP address, and other conditions. Call <a href="~~DescribeCriteria~~">DescribeCriteria</a> to query the supported search conditions.</para>
+        /// <para>You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Criteria { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. Default value: <b>1</b>, which indicates that the first page is returned.</para>
+        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -33,14 +33,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The search condition for the specified group type. Set the search condition based on the type specified by GroupField:</para>
+        /// <para>The search condition for different group types. Specify the search condition based on the value of GroupField:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>GroupField</b> is set to <b>pod</b>: specify the pod name to query.</description></item>
-        /// <item><description>If <b>GroupField</b> is set to <b>appName</b>: specify the application name to query.</description></item>
-        /// <item><description>If <b>GroupField</b> is set to <b>namespace</b>: specify the namespace to query.</description></item>
-        /// <item><description>If <b>GroupField</b> is set to <b>clusterId</b>: specify the cluster ID to query.</description></item>
-        /// <item><description>If <b>GroupField</b> is set to <b>image</b>: specify the image name to query.<remarks>
-        /// <para>All the preceding search conditions support fuzzy match.</para>
+        /// <item><description>If <b>GroupField</b> is set to <b>pod</b>, specify the name of the pod to query.</description></item>
+        /// <item><description>If <b>GroupField</b> is set to <b>appName</b>, specify the name of the application to query.</description></item>
+        /// <item><description>If <b>GroupField</b> is set to <b>namespace</b>, specify the namespace to query.</description></item>
+        /// <item><description>If <b>GroupField</b> is set to <b>clusterId</b>, specify the ID of the cluster to query.</description></item>
+        /// <item><description>If <b>GroupField</b> is set to <b>image</b>, specify the name of the image to query.<remarks>
+        /// <para>Fuzzy search is supported for all the preceding search conditions.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -55,10 +55,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The group type to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>pod</b>: pod</description></item>
-        /// <item><description><b>appName</b>: application name</description></item>
-        /// <item><description><b>namespace</b>: namespace</description></item>
-        /// <item><description><b>clusterId</b>: cluster ID</description></item>
+        /// <item><description><b>pod</b>: pod.</description></item>
+        /// <item><description><b>appName</b>: application name.</description></item>
+        /// <item><description><b>namespace</b>: namespace.</description></item>
+        /// <item><description><b>clusterId</b>: cluster ID.</description></item>
         /// <item><description><b>image</b>: image.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -71,10 +71,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string GroupField { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable the unified multi-cloud directory. This parameter takes effect only when GroupField is set to clusterId. If this parameter is omitted or set to false, the historical query logic is used.</para>
+        /// </summary>
+        [NameInMap("IncludeMulticloud")]
+        [Validation(Required=false)]
+        public bool? IncludeMulticloud { get; set; }
+
+        /// <summary>
         /// <para>The logical relationship among multiple search conditions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: The search conditions are evaluated with a logical OR.</description></item>
-        /// <item><description><b>AND</b>: The search conditions are evaluated with a logical AND.</description></item>
+        /// <item><description><b>OR</b>: The logical relationship among multiple conditions is <b>OR</b>.</description></item>
+        /// <item><description><b>AND</b>: The logical relationship among multiple conditions is <b>AND</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -85,7 +92,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string LogicalExp { get; set; }
 
         /// <summary>
-        /// <para>The number of container assets to display on each page when paging is used. Default value: <b>20</b>, which indicates that 20 container assets are displayed on each page.</para>
+        /// <para>Settings for paging in a paged query, specifying the number of container assets to return on each page. Default value: <b>20</b>, which indicates that 20 container asset entries are displayed on each page.</para>
         /// <remarks>
         /// <para>Do not leave PageSize empty.</para>
         /// </remarks>

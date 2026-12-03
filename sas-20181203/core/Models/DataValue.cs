@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? BaselineCheckCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of system vulnerability items.</para>
+        /// <para>The total number of system vulnerability records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CveVulCount { get; set; }
 
         /// <summary>
-        /// <para>The estimated detection volume in GB. This field is not currently returned by the batch statistics operation.</para>
+        /// <para>The estimated detection size, in GB. This field is not returned by the batch statistics operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EstimateUsedSize { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the last scan time, in milliseconds.</para>
+        /// <para>The timestamp of the last scan, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1682577532318</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? MaliciousFile { get; set; }
 
         /// <summary>
-        /// <para>The number of vulnerable servers.</para>
+        /// <para>The number of at-risk servers.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? SensitiveFileCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of Windows system vulnerability items.</para>
+        /// <para>The total number of Windows system vulnerability records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? SysVulCount { get; set; }
 
         /// <summary>
-        /// <para>The number of vulnerability risks.</para>
+        /// <para>The number of vulnerabilities.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CveNum { get; set; }
 
         /// <summary>
-        /// <para>The number of emergency vulnerabilities. This field is 0 when ImageVul is set to true.</para>
+        /// <para>The number of emergency vulnerabilities. If ImageVul is set to true, the value of this field is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? EmgNum { get; set; }
 
         /// <summary>
-        /// <para>The number of Windows system vulnerabilities. This field is 0 when ImageVul is set to true.</para>
+        /// <para>The Windows system vulnerability count. If ImageVul is set to true, the value of this field is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? SysNum { get; set; }
 
         /// <summary>
-        /// <para>The number of Web-CMS vulnerabilities. This field is 0 when ImageVul is set to true.</para>
+        /// <para>The number of Web-CMS vulnerabilities. If ImageVul is set to true, the value of this field is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CmsNum { get; set; }
 
         /// <summary>
-        /// <para>The number of application vulnerabilities. This field is 0 when ImageVul is set to true.</para>
+        /// <para>The number of application vulnerabilities. If ImageVul is set to true, the value of this field is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AppNum { get; set; }
 
         /// <summary>
-        /// <para>The number of software composition analysis (SCA) vulnerabilities.</para>
+        /// <para>The number of software constituency parsing (SCA) vulnerabilities.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? VulNntfSum { get; set; }
 
         /// <summary>
-        /// <para>The number of high-priority system vulnerabilities among Linux software vulnerabilities and Windows system vulnerabilities.</para>
+        /// <para>The number of high-priority system vulnerability items, including Linux software vulnerabilities and Windows system vulnerabilities.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

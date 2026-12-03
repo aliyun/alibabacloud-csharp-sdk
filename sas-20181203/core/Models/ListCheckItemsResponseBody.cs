@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListCheckItemsResponseBody : TeaModel {
         /// <summary>
-        /// <para>Information about the check items.</para>
+        /// <para>The check item information.</para>
         /// </summary>
         [NameInMap("CheckItems")]
         [Validation(Required=false)]
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public ListCheckItemsResponseBodyCheckItemsAssistInfo AssistInfo { get; set; }
             public class ListCheckItemsResponseBodyCheckItemsAssistInfo : TeaModel {
                 /// <summary>
-                /// <para>The type of the help information for the check item risk. Values:</para>
+                /// <para>The type of the help information for the check item risk. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>text</b>:Text</description></item>
+                /// <item><description><b>text</b>: text.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CheckId { get; set; }
 
             /// <summary>
-            /// <para>A list of standard, regulation, and section information associated with the check result.</para>
+            /// <para>The list of standards, requirements, and sections associated with the check result.</para>
             /// </summary>
             [NameInMap("CheckPolicies")]
             [Validation(Required=false)]
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string SectionShowName { get; set; }
 
                 /// <summary>
-                /// <para>Standard ID of the inspection item.</para>
+                /// <para>The ID of the standard for the check item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10000000001</para>
@@ -126,18 +126,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string StandardShowName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the associated policy category:</para>
+                /// <para>The name of the associated policy category. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>AISPM</b>:AI Configuration Management (AI-SPM)</para>
-                /// </description></item>
-                /// <item><description><para><b>KISPM</b>:Kubernetes Configuration Management (KSPM)</para>
-                /// </description></item>
-                /// <item><description><para><b>IDENTITY_PERMISSION</b>:Identity and Permission Management (CIEM)</para>
-                /// </description></item>
-                /// <item><description><para><b>RISK</b>:Security Risk</para>
-                /// </description></item>
-                /// <item><description><para><b>COMPLIANCE</b>:Compliance Risk</para>
-                /// </description></item>
+                /// <item><description><b>AISPM</b>: AI configuration management (AI-SPM).</description></item>
+                /// <item><description><b>KISPM</b>: Kubernetes configuration management (KSPM).</description></item>
+                /// <item><description><b>IDENTITY_PERMISSION</b>: identity and permission management (CIEM).</description></item>
+                /// <item><description><b>RISK</b>: security risk.</description></item>
+                /// <item><description><b>COMPLIANCE</b>: compliance risk.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -150,7 +145,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>Define rules for custom inspection items.</para>
+            /// <para>The definition rule of the custom check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;AssociatedData&quot;:{&quot;ToDataList&quot;:[{&quot;DataName&quot;:&quot;ACS_ECS_Instance&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;FromPropertyPath&quot;:&quot;InstanceId&quot;}]},&quot;MatchProperty&quot;:{&quot;Operator&quot;:&quot;AND&quot;,&quot;MatchProperties&quot;:[{&quot;DataName&quot;:&quot;ACS_ECS_Disk&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;MatchOperator&quot;:&quot;EQ&quot;,&quot;MatchPropertyValue&quot;:&quot;testId&quot;},{&quot;DataName&quot;:&quot;ACS_ECS_Instance&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;MatchOperator&quot;:&quot;EQ&quot;,&quot;MatchPropertyValue&quot;:&quot;testInstanceId&quot;}]}}</para>
@@ -170,12 +165,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CheckShowName { get; set; }
 
             /// <summary>
-            /// <para>The source type of the Security Posture check item:</para>
+            /// <para>The source type of the Threat Detection Service check item. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>CUSTOM</b>: User-defined</para>
-            /// </description></item>
-            /// <item><description><para><b>SYSTEM</b>: Predefined by the Security Posture platform</para>
-            /// </description></item>
+            /// <item><description><b>CUSTOM</b>: user-defined.</description></item>
+            /// <item><description><b>SYSTEM</b>: predefined by the Threat Detection Service platform.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -186,16 +179,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CheckType { get; set; }
 
             /// <summary>
-            /// <para>The description information of the check item.</para>
+            /// <para>The description of the check item.</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public ListCheckItemsResponseBodyCheckItemsDescription Description { get; set; }
             public class ListCheckItemsResponseBodyCheckItemsDescription : TeaModel {
                 /// <summary>
-                /// <para>The type of the check description attribute. Values:</para>
+                /// <para>The type of the check description attribute. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>text</b>:Text</description></item>
+                /// <item><description><b>text</b>: text.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -218,7 +211,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The sub-type of the cloud product\&quot;s asset.</para>
+            /// <para>The asset subtype of the cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DISK</para>
@@ -228,7 +221,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceSubType { get; set; }
 
             /// <summary>
-            /// <para>The asset type of the cloud product.</para>
+            /// <para>The asset type of the cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ECS</para>
@@ -238,7 +231,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>Remark information.</para>
+            /// <para>The remark information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>remark.</para>
@@ -248,14 +241,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The risk level of the check item. Values:</para>
+            /// <para>The risk level of the check item. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>HIGH</b>: High risk</para>
-            /// </description></item>
-            /// <item><description><para><b>MEDIUM</b>: Medium risk</para>
-            /// </description></item>
-            /// <item><description><para><b>LOW</b>: Low risk</para>
-            /// </description></item>
+            /// <item><description><b>HIGH</b>: high risk.</description></item>
+            /// <item><description><b>MEDIUM</b>: medium risk.</description></item>
+            /// <item><description><b>LOW</b>: low risk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -266,16 +256,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RiskLevel { get; set; }
 
             /// <summary>
-            /// <para>The solution information for the check item.</para>
+            /// <para>The Solutions information for the check item.</para>
             /// </summary>
             [NameInMap("Solution")]
             [Validation(Required=false)]
             public ListCheckItemsResponseBodyCheckItemsSolution Solution { get; set; }
             public class ListCheckItemsResponseBodyCheckItemsSolution : TeaModel {
                 /// <summary>
-                /// <para>The type of the check item solution information. Values:</para>
+                /// <para>The type of the Solutions information for the check item. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>text</b>:Text</description></item>
+                /// <item><description><b>text</b>: text.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -286,7 +276,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The content of the solution for the check item risk.</para>
+                /// <para>The content of the Solutions for the check item risk.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test solution.</para>
@@ -298,12 +288,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The status of the check item. Values:</para>
+            /// <para>The status of the check item. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>EDIT</b>: In editing</para>
-            /// </description></item>
-            /// <item><description><para><b>RELEASE</b>: Released</para>
-            /// </description></item>
+            /// <item><description><b>EDIT</b>: editing.</description></item>
+            /// <item><description><b>RELEASE</b>: published.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -326,14 +314,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>Page information for paginated queries.</para>
+        /// <para>The paging information for a paged query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListCheckItemsResponseBodyPageInfo PageInfo { get; set; }
         public class ListCheckItemsResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>Number of data entries displayed on the current page in a paginated query.</para>
+            /// <para>The number of entries returned on the current page during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -343,7 +331,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page when performing a paginated query.</para>
+            /// <para>The page number of the current page during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -353,7 +341,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of records displayed per page when performing a paginated query.</para>
+            /// <para>The maximum number of entries returned per page during paging for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -363,7 +351,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>Total number of data entries found.</para>
+            /// <para>The total number of entries returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -375,7 +363,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the current request, which is a unique identifier generated by Alibaba Cloud for this request and can be used for troubleshooting and problem localization.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7BC55C8F-226E-5AF5-9A2C-2EC43864****</para>

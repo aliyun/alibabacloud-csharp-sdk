@@ -17,10 +17,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListCloudAssetInstancesResponseBodyInstances> Instances { get; set; }
         public class ListCloudAssetInstancesResponseBodyInstances : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the cloud asset has security alerts. Valid values:</para>
+            /// <para>Indicates whether security alerts exist for the cloud asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b>: The cloud asset has security alerts.</description></item>
-            /// <item><description><b>NO</b>: The cloud asset does not have security alerts.</description></item>
+            /// <item><description><b>YES</b>: Security alerts exist.</description></item>
+            /// <item><description><b>NO</b>: No security alerts exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,18 +31,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AlarmStatus { get; set; }
 
             /// <summary>
-            /// <para>The subtype of the cloud product, which corresponds to the asset type. Valid values:</para>
+            /// <para>The subtype of the cloud service. The asset type and subtype. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: ECS server </para>
+            /// <item><description><para><b>0</b>: Elastic Compute Service (ECS) server </para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: instance</description></item>
-            /// <item><description><b>1</b>: cloud disk (storage)</description></item>
+            /// <item><description><b>1</b>: disk (storage)</description></item>
             /// <item><description><b>2</b>: security group</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><b>1</b>: Server Load Balancer (SLB)</para>
+            /// <item><description><para><b>1</b>: Server Load Balancer</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Server Load Balancer (SLB)</description></item>
+            /// <item><description><b>0</b>: Server Load Balancer</description></item>
             /// <item><description><b>1</b>: Application Load Balancer (ALB)</description></item>
             /// </list>
             /// </description></item>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: instance</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><b>5</b>: ApsaraDB for Tair (Redis-compatible)</para>
+            /// <item><description><para><b>5</b>: ApsaraDB Tair (Redis OSS-Compatible)</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: instance</description></item>
             /// </list>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: NAT gateway</description></item>
             /// <item><description><b>1</b>: EIP</description></item>
             /// <item><description><b>2</b>: VPN</description></item>
-            /// <item><description><b>3</b>: flow log</description></item>
+            /// <item><description><b>3</b>: FLOW_LOG</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><para><b>11</b>: ActionTrail</para>
@@ -85,12 +85,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: trail</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><b>12</b>: CDN</para>
+            /// <item><description><para><b>12</b>: Alibaba Cloud CDN</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: instance</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><b>13</b>: SSL Certificates Service</para>
+            /// <item><description><para><b>13</b>: Certificate Management Service</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: certificate</description></item>
             /// </list>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: domain name</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><b>18</b>: OSS</para>
+            /// <item><description><para><b>18</b>: Object Storage Service (OSS)</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: bucket</description></item>
             /// </list>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: instance</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><b>21</b>: Microservices Engine (MSE)</para>
+            /// <item><description><para><b>21</b>: Microservices Engine</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: cluster</description></item>
             /// </list>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: instance</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><b>24</b>: EIP</para>
+            /// <item><description><para><b>24</b>: Elastic IP Address (EIP)</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Anycast EIP</description></item>
             /// </list>
@@ -182,28 +182,28 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: ECS server</description></item>
-            /// <item><description><b>1</b>: Server Load Balancer (SLB)</description></item>
+            /// <item><description><b>0</b>: Elastic Compute Service (ECS) server</description></item>
+            /// <item><description><b>1</b>: Server Load Balancer</description></item>
             /// <item><description><b>3</b>: ApsaraDB RDS</description></item>
             /// <item><description><b>4</b>: ApsaraDB for MongoDB</description></item>
-            /// <item><description><b>5</b>: ApsaraDB for Tair (Redis-compatible)</description></item>
+            /// <item><description><b>5</b>: ApsaraDB Tair (Redis OSS-Compatible)</description></item>
             /// <item><description><b>6</b>: Container Registry</description></item>
             /// <item><description><b>8</b>: Container Service for Kubernetes (ACK)</description></item>
             /// <item><description><b>9</b>: Virtual Private Cloud (VPC)</description></item>
             /// <item><description><b>11</b>: ActionTrail</description></item>
-            /// <item><description><b>12</b>: Content Delivery Network (CDN)</description></item>
-            /// <item><description><b>13</b>: SSL Certificates Service</description></item>
+            /// <item><description><b>12</b>: Alibaba Cloud CDN</description></item>
+            /// <item><description><b>13</b>: Certificate Management Service</description></item>
             /// <item><description><b>14</b>: Yunxiao</description></item>
             /// <item><description><b>16</b>: Anti-DDoS</description></item>
             /// <item><description><b>17</b>: Web Application Firewall (WAF)</description></item>
             /// <item><description><b>18</b>: Object Storage Service (OSS)</description></item>
             /// <item><description><b>19</b>: PolarDB</description></item>
             /// <item><description><b>20</b>: ApsaraDB for PostgreSQL</description></item>
-            /// <item><description><b>21</b>: Microservices Engine (MSE)</description></item>
+            /// <item><description><b>21</b>: Microservices Engine</description></item>
             /// <item><description><b>22</b>: Apsara File Storage NAS</description></item>
             /// <item><description><b>23</b>: Data Security Center (DSC)</description></item>
             /// <item><description><b>24</b>: Elastic IP Address (EIP)</description></item>
-            /// <item><description><b>25</b>: Elastic Identity and Access Management (EIAM)</description></item>
+            /// <item><description><b>25</b>: EIAM</description></item>
             /// <item><description><b>26</b>: PolarDB-X</description></item>
             /// <item><description><b>27</b>: Elasticsearch</description></item>
             /// </list>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AssetUuid { get; set; }
 
             /// <summary>
-            /// <para>The time when the instance was created. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the instance was created. The time is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1607365213000</para>
@@ -286,10 +286,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the cloud asset has security risks. Valid values:</para>
+            /// <para>Indicates whether security risks exist for the cloud asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b>: The cloud asset has security risks.</description></item>
-            /// <item><description><b>NO</b>: The cloud asset does not have security risks.</description></item>
+            /// <item><description><b>YES</b>: Security risks exist.</description></item>
+            /// <item><description><b>NO</b>: No security risks exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -337,12 +337,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> Tags { get; set; }
 
             /// <summary>
-            /// <para>The asset vendor. Valid values:</para>
+            /// <para>The vendor of the asset. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Alibaba Cloud asset</description></item>
-            /// <item><description><b>1</b>: non-Alibaba Cloud asset</description></item>
+            /// <item><description><b>1</b>: non-cloud asset</description></item>
             /// <item><description><b>2</b>: IDC asset</description></item>
-            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, and <b>7</b>: other cloud asset</description></item>
+            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, and <b>7</b>: other cloud assets</description></item>
             /// <item><description><b>8</b>: lightweight asset</description></item>
             /// </list>
             /// 
@@ -393,7 +393,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paged query.</para>
+            /// <para>The page number of the current page returned for a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -425,7 +425,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>028CF634-5268-5660-9575-48C9ED6BF880</para>

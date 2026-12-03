@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetCheckCountStatisticRequest : TeaModel {
         /// <summary>
-        /// <para>Language parameter</para>
+        /// <para>The language parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -20,16 +20,25 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The type of the statistics. Valid values:</para>
+        /// <para>The ID of the member accounts of the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The data statistics type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>user</b>: the top five users that are granted excessive permissions.</para>
-        /// </description></item>
-        /// <item><description><para><b>role</b>: the top five roles that are granted excessive permissions.</para>
-        /// </description></item>
-        /// <item><description><para><b>instance</b>: the top five cloud services on which risks are detected.</para>
-        /// </description></item>
-        /// <item><description><para><b>host</b>: the top five servers on which baseline risks are detected.</para>
-        /// </description></item>
+        /// <item><description><b>user</b>: The top 5 over-authorized users.</description></item>
+        /// <item><description><b>role</b>: The top 5 over-authorized roles.</description></item>
+        /// <item><description><b>instance</b>: The top 5 risky cloud services.</description></item>
+        /// <item><description><b>host</b>: The top 5 servers with baseline risks.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,7 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string StatisticType { get; set; }
 
         /// <summary>
-        /// <para>Task source.</para>
+        /// <para>The task sources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -50,7 +59,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> TaskSources { get; set; }
 
         /// <summary>
-        /// <para>The cloud service providers.</para>
+        /// <para>The list of cloud providers.</para>
         /// </summary>
         [NameInMap("Vendors")]
         [Validation(Required=false)]

@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;PolicyMode\&quot;:\&quot;requireAttestor\&quot;,\&quot;RequiredAttestors\&quot;:[\&quot;test-xcs-04-11-hhht\&quot;]}</para>
+            /// <para>{&quot;PolicyMode&quot;:&quot;requireAttestor&quot;,&quot;RequiredAttestors&quot;:[&quot;test-xcs-04-11-hhht&quot;]}</para>
             /// </summary>
             [NameInMap("Policy")]
             [Validation(Required=false)]

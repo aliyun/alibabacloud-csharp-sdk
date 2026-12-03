@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <list type="bullet">
             /// <item><description><b>0</b>: Host refresh task</description></item>
             /// <item><description><b>1</b>: Cloud service refresh task</description></item>
-            /// <item><description><b>2</b>: AccessKey scheduled check task</description></item>
+            /// <item><description><b>2</b>: Scheduled AccessKey (AK) verification task</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The ID of the specified AccessKey record when you configure an AccessKey scheduled check task.</para>
+            /// <para>The ID of the specified AccessKey (AK) record when a scheduled AK verification task is configured.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2308</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The region of the Security Center instance.</para>
+        /// <para>The region ID of the Security Center instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -99,6 +99,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("RegionId")]
         [Validation(Required=false)]
         public string RegionId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

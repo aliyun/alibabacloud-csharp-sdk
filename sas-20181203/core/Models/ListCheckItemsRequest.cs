@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CheckShowName { get; set; }
 
         /// <summary>
-        /// <para>The source type of the situational awareness check item.</para>
+        /// <para>The source type of the Threat Detection Service check item.</para>
         /// </summary>
         [NameInMap("CheckTypes")]
         [Validation(Required=false)]
         public List<string> CheckTypes { get; set; }
 
         /// <summary>
-        /// <para>Specifies the page number to display when performing a paginated query. The starting value is <b>1</b>, and the default value is <b>1</b>.</para>
+        /// <para>The page number of the current page to return during a paged query. For paging, pages start from <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -47,12 +47,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The language type for requests and responses. The default value is <b>zh</b>. Values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,9 +61,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Specifies the maximum number of data entries to display per page when performing a paginated query. The default number of data entries displayed per page is 20, and if the PageSize parameter is empty, it will default to returning 20 data entries.</para>
+        /// <para>The maximum number of entries to return on each page during a paged query. The default paging size is 20. If this parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>It is recommended that the PageSize value is not left empty.</para>
+        /// <para>Specify a value for this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -74,6 +72,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PageSize")]
         [Validation(Required=false)]
         public int? PageSize { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The status of the check item.</para>

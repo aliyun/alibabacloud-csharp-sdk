@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The name of the release batch.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>批次1</para>
+        /// <para>Batch 1</para>
         /// </summary>
         [NameInMap("BatchName")]
         [Validation(Required=false)]
         public string BatchName { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page when paging is used.</para>
+        /// <para>The page number of the current page in a paging query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page when paging is used.</para>
+        /// <para>The maximum number of entries to return per page in a paging query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

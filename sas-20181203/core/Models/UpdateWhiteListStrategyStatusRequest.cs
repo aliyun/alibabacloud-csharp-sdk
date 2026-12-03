@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateWhiteListStrategyStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The language type for the request and response messages. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains this value.</para>
+        /// <para>The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>219.143.XX.XX</para>
@@ -34,19 +34,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The policy status. Valid values:</para>
+        /// <para>The status of the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Deleted.</description></item>
-        /// <item><description><b>1</b>: Learning.</description></item>
-        /// <item><description><b>2</b>: Paused.</description></item>
-        /// <item><description><b>3</b>: Learning complete.</description></item>
-        /// <item><description><b>4</b>: Active.</description></item>
+        /// <item><description><b>0</b>: deleted</description></item>
+        /// <item><description><b>1</b>: learning</description></item>
+        /// <item><description><b>2</b>: paused</description></item>
+        /// <item><description><b>3</b>: learning completed</description></item>
+        /// <item><description><b>4</b>: effective</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Only a policy in the <b>Learning</b> state can be changed to the <b>Paused</b> state.</description></item>
-        /// <item><description>Only a policy in the <b>Paused</b> state can be changed to the <b>Learning</b> state.</description></item>
-        /// <item><description>Only a policy in the <b>Learning complete</b> state can be changed to the <b>Active</b> state.</description></item>
+        /// <item><description>You can change the status from <b>Learning</b> only to <b>Paused</b>.</description></item>
+        /// <item><description>You can change the status from <b>Paused</b> only to <b>Learning</b>.</description></item>
+        /// <item><description>You can change the status from <b>Learning completed</b> only to <b>Effective</b>.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The policy ID.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetCloudAssetDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of instances in the list of cloud assets returned.</para>
+        /// <para>The number of instances in the queried cloud asset list.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>An array that consists of the details of the cloud assets.</para>
+        /// <para>The list of detailed cloud asset information.</para>
         /// </summary>
         [NameInMap("Instances")]
         [Validation(Required=false)]
         public List<GetCloudAssetDetailResponseBodyInstances> Instances { get; set; }
         public class GetCloudAssetDetailResponseBodyInstances : TeaModel {
             /// <summary>
-            /// <para>Indicates whether alerts are generated for the current cloud asset. Valid values:</para>
+            /// <para>Specifies whether the cloud asset has security alerts. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b></description></item>
-            /// <item><description><b>NO</b></description></item>
+            /// <item><description><b>YES</b>: Security alerts exist.</description></item>
+            /// <item><description><b>NO</b>: No security alerts exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AlarmStatus { get; set; }
 
             /// <summary>
-            /// <para>The subtype of the cloud asset.</para>
+            /// <para>The subtype of the cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -63,29 +63,29 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the cloud asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: ECS.</description></item>
-            /// <item><description><b>1</b>: SLB.</description></item>
+            /// <item><description><b>0</b>: Elastic Compute Service (ECS) server.</description></item>
+            /// <item><description><b>1</b>: Server Load Balancer (SLB).</description></item>
             /// <item><description><b>3</b>: ApsaraDB RDS.</description></item>
             /// <item><description><b>4</b>: ApsaraDB for MongoDB.</description></item>
-            /// <item><description><b>5</b>: ApsaraDB for Redis.</description></item>
+            /// <item><description><b>5</b>: Tair (Redis® OSS-Compatible).</description></item>
             /// <item><description><b>6</b>: Container Registry.</description></item>
             /// <item><description><b>8</b>: Container Service for Kubernetes.</description></item>
-            /// <item><description><b>9</b>: VPC.</description></item>
+            /// <item><description><b>9</b>: Virtual Private Cloud (VPC).</description></item>
             /// <item><description><b>11</b>: ActionTrail.</description></item>
-            /// <item><description><b>12</b>: CDN.</description></item>
+            /// <item><description><b>12</b>: Content Delivery Network (CDN).</description></item>
             /// <item><description><b>13</b>: Certificate Management Service.</description></item>
-            /// <item><description><b>14</b>: Apsara Devops.</description></item>
-            /// <item><description><b>15</b>: RAM.</description></item>
+            /// <item><description><b>14</b>: Yunxiao.</description></item>
+            /// <item><description><b>15</b>: Resource Access Management (RAM).</description></item>
             /// <item><description><b>16</b>: Anti-DDoS.</description></item>
-            /// <item><description><b>17</b>: WAF.</description></item>
-            /// <item><description><b>18</b>: OSS.</description></item>
+            /// <item><description><b>17</b>: Web Application Firewall (WAF).</description></item>
+            /// <item><description><b>18</b>: Object Storage Service (OSS).</description></item>
             /// <item><description><b>19</b>: PolarDB.</description></item>
             /// <item><description><b>20</b>: ApsaraDB RDS for PostgreSQL.</description></item>
-            /// <item><description><b>21</b>: MSE.</description></item>
-            /// <item><description><b>22</b>: NAS.</description></item>
-            /// <item><description><b>23</b>: DSC.</description></item>
-            /// <item><description><b>24</b>: EIP.</description></item>
-            /// <item><description><b>25</b>: IDaaS-EIAM.</description></item>
+            /// <item><description><b>21</b>: Microservices Engine.</description></item>
+            /// <item><description><b>22</b>: Apsara File Storage NAS.</description></item>
+            /// <item><description><b>23</b>: Data Security Center.</description></item>
+            /// <item><description><b>24</b>: Elastic IP Address (EIP).</description></item>
+            /// <item><description><b>25</b>: IDaaS EIAM.</description></item>
             /// <item><description><b>26</b>: PolarDB-X.</description></item>
             /// <item><description><b>27</b>: Elasticsearch.</description></item>
             /// </list>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AssetTypeName { get; set; }
 
             /// <summary>
-            /// <para>The time when the instance was created. The value is a timestamp.</para>
+            /// <para>The time when the cloud asset instance was created. The value is a timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1607365213000</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The detailed address of the cloud asset.</para>
+            /// <para>The details page URL of the cloud asset.</para>
             /// </summary>
             [NameInMap("DetailLink")]
             [Validation(Required=false)]
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InternetIp { get; set; }
 
             /// <summary>
-            /// <para>Detailed asset information.</para>
+            /// <para>The detailed asset information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;owner&quot;:{&quot;displayName&quot;:&quot;123&quot;,&quot;id&quot;:&quot;123&quot;},&quot;intranetEndpoint&quot;:&quot;oss-cn-shanghai-internal.aliyuncs.com&quot;,&quot;extranetEndpoint&quot;:&quot;oss-cn-shanghai.aliyuncs.com&quot;,&quot;storageClass&quot;:&quot;Standard&quot;,&quot;name&quot;:&quot;test&quot;,&quot;location&quot;:&quot;oss-cn-shanghai&quot;,&quot;creationDate&quot;:1629882579000,&quot;region&quot;:&quot;cn-shanghai&quot;}</para>
@@ -165,9 +165,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string OriginalAssetInfo { get; set; }
 
             /// <summary>
-            /// <para>The region in which the cloud asset resides.</para>
+            /// <para>The region where the cloud asset resides.</para>
             /// <remarks>
-            /// <para>For more information about the mapping between region IDs and region names, see <a href="https://help.aliyun.com/document_detail/40654.html">Regions and zones</a>.</para>
+            /// <para>For the mappings between region IDs and region names, see <a href="https://help.aliyun.com/document_detail/40654.html">Regions and zones</a>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -178,10 +178,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether risks are detected on the current cloud asset. Valid values:</para>
+            /// <para>Specifies whether the cloud asset has security risks. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b></description></item>
-            /// <item><description><b>NO</b></description></item>
+            /// <item><description><b>YES</b>: Security risks exist.</description></item>
+            /// <item><description><b>NO</b>: No security risks exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -192,23 +192,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RiskStatus { get; set; }
 
             /// <summary>
-            /// <para>The security information about the cloud asset.</para>
+            /// <para>The security information of the cloud asset.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;seriousNum\&quot;:0,\&quot;appNum\&quot;:0,\&quot;baselineMedium\&quot;:0,\&quot;remindNum\&quot;:0,\&quot;imageVulNntf\&quot;:0,\&quot;cveNum\&quot;:0,\&quot;vul\&quot;:0,\&quot;uuid\&quot;:\&quot;rm-uf6t6u05n6g485o70\&quot;,\&quot;emgNum\&quot;:0,\&quot;weakPWNum\&quot;:0,\&quot;imageMaliciousFileRemind\&quot;:0,\&quot;imageBaselineMedium\&quot;:0,\&quot;laterVulCount\&quot;:0,\&quot;cmsNum\&quot;:0,\&quot;imageMaliciousFileSerious\&quot;:0,\&quot;agentlessMalicious\&quot;:0,\&quot;suspNum\&quot;:0,\&quot;imageBaselineHigh\&quot;:0,\&quot;asapVulCount\&quot;:0,\&quot;imageVulLater\&quot;:0,\&quot;agentlessAll\&quot;:0,\&quot;sysNum\&quot;:0,\&quot;containerLater\&quot;:0,\&quot;containerSuspicious\&quot;:0,\&quot;imageBaselineNum\&quot;:0,\&quot;newSuspicious\&quot;:0,\&quot;nntfVulCount\&quot;:0,\&quot;scaNum\&quot;:0,\&quot;containerNntf\&quot;:0,\&quot;health\&quot;:0,\&quot;trojan\&quot;:0,\&quot;suspicious\&quot;:0,\&quot;imageMaliciousFileSuspicious\&quot;:0,\&quot;containerRemind\&quot;:0,\&quot;baselineLow\&quot;:0,\&quot;imageVulAsap\&quot;:0,\&quot;imageBaselineLow\&quot;:0,\&quot;containerAsap\&quot;:0,\&quot;agentlessBaseline\&quot;:0,\&quot;agentlessVulSca\&quot;:0,\&quot;agentlessVulCve\&quot;:0,\&quot;containerSerious\&quot;:0,\&quot;baselineHigh\&quot;:0,\&quot;account\&quot;:0,\&quot;baselineNum\&quot;:6}</para>
+            /// <para>{&quot;seriousNum&quot;:0,&quot;appNum&quot;:0,&quot;baselineMedium&quot;:0,&quot;remindNum&quot;:0,&quot;imageVulNntf&quot;:0,&quot;cveNum&quot;:0,&quot;vul&quot;:0,&quot;uuid&quot;:&quot;rm-uf6t6u05n6g485o70&quot;,&quot;emgNum&quot;:0,&quot;weakPWNum&quot;:0,&quot;imageMaliciousFileRemind&quot;:0,&quot;imageBaselineMedium&quot;:0,&quot;laterVulCount&quot;:0,&quot;cmsNum&quot;:0,&quot;imageMaliciousFileSerious&quot;:0,&quot;agentlessMalicious&quot;:0,&quot;suspNum&quot;:0,&quot;imageBaselineHigh&quot;:0,&quot;asapVulCount&quot;:0,&quot;imageVulLater&quot;:0,&quot;agentlessAll&quot;:0,&quot;sysNum&quot;:0,&quot;containerLater&quot;:0,&quot;containerSuspicious&quot;:0,&quot;imageBaselineNum&quot;:0,&quot;newSuspicious&quot;:0,&quot;nntfVulCount&quot;:0,&quot;scaNum&quot;:0,&quot;containerNntf&quot;:0,&quot;health&quot;:0,&quot;trojan&quot;:0,&quot;suspicious&quot;:0,&quot;imageMaliciousFileSuspicious&quot;:0,&quot;containerRemind&quot;:0,&quot;baselineLow&quot;:0,&quot;imageVulAsap&quot;:0,&quot;imageBaselineLow&quot;:0,&quot;containerAsap&quot;:0,&quot;agentlessBaseline&quot;:0,&quot;agentlessVulSca&quot;:0,&quot;agentlessVulCve&quot;:0,&quot;containerSerious&quot;:0,&quot;baselineHigh&quot;:0,&quot;account&quot;:0,&quot;baselineNum&quot;:6}</para>
             /// </summary>
             [NameInMap("SecurityInfo")]
             [Validation(Required=false)]
             public string SecurityInfo { get; set; }
 
             /// <summary>
-            /// <para>The service provider of the cloud asset. Valid values:</para>
+            /// <para>The vendor of the cloud asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Alibaba Cloud.</description></item>
-            /// <item><description><b>1</b>: service provider that is unrecognized.</description></item>
-            /// <item><description><b>2</b>: data center.</description></item>
-            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, and <b>7</b>: third-party service provider.</description></item>
-            /// <item><description><b>8</b>: simple application server.</description></item>
+            /// <item><description><b>0</b>: Alibaba Cloud asset.</description></item>
+            /// <item><description><b>1</b>: Non-Alibaba Cloud asset.</description></item>
+            /// <item><description><b>2</b>: IDC asset.</description></item>
+            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, and <b>7</b>: Other cloud asset.</description></item>
+            /// <item><description><b>8</b>: Simple Application Server.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Vendor { get; set; }
 
             /// <summary>
-            /// <para>Account id for multi-cloud instances.</para>
+            /// <para>The account ID of the multi-cloud instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CB45CAED-31C3-517A-8619-10F632D3****</para>

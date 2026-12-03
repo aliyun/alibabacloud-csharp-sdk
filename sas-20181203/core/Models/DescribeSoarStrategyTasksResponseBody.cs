@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the policy task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>\-1: waiting</description></item>
+            /// <item><description>-1: waiting</description></item>
             /// <item><description>0: starting</description></item>
             /// <item><description>1: running</description></item>
             /// <item><description>2: finished</description></item>

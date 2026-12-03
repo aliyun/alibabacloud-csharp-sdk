@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account to which the resource directory member account belongs.</para>
+        /// <para>The ID of the Alibaba Cloud account for the member account in the resource directory.</para>
         /// <remarks>
-        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// <para>Call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

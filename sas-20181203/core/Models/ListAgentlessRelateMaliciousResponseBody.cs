@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The highlighted text, in JSON string format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;highlight\&quot;:{\&quot;ruleVersion\&quot;:\&quot;20230223\&quot;,\&quot;ruleId\&quot;:600139,\&quot;events\&quot;:[[207,284]]}}</para>
+            /// <para>{&quot;highlight&quot;:{&quot;ruleVersion&quot;:&quot;20230223&quot;,&quot;ruleId&quot;:600139,&quot;events&quot;:[[207,284]]}}</para>
             /// </summary>
             [NameInMap("HighLight")]
             [Validation(Required=false)]

@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>0</b>: host refresh task</description></item>
         /// <item><description><b>1</b>: cloud service refresh task</description></item>
-        /// <item><description><b>2</b>: AccessKey scheduled verification task.</description></item>
+        /// <item><description><b>2</b>: AccessKey scheduled verification task</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,7 +35,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the AccessKey record specified when querying an AccessKey scheduled verification task.</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the specified AccessKey record when querying the AccessKey scheduled verification task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2295</para>

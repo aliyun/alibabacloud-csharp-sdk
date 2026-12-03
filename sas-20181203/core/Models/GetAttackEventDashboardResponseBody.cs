@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetAttackEventDashboardResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<GetAttackEventDashboardResponseBodyDataAttackInstanceTopCount> AttackInstanceTopCount { get; set; }
             public class GetAttackEventDashboardResponseBodyDataAttackInstanceTopCount : TeaModel {
                 /// <summary>
-                /// <para>The count of the statistics value.</para>
+                /// <para>The number of occurrences of the statistical value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>18</para>
@@ -54,10 +54,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? StatisticsCount { get; set; }
 
                 /// <summary>
-                /// <para>The statistics value.</para>
+                /// <para>The statistical value.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;internetIp\&quot;:\&quot;101.37.86.<b>\&quot;,\&quot;instanceName\&quot;:\&quot;na</b>me\&quot;,\&quot;intranetIp\&quot;:\&quot;10.1.0.*\&quot;}</para>
+                /// <para>{&quot;internetIp&quot;:&quot;101.37.86.<b>&quot;,&quot;instanceName&quot;:&quot;na</b>me&quot;,&quot;intranetIp&quot;:&quot;10.1.0.*&quot;}</para>
                 /// </summary>
                 [NameInMap("StatisticsValue")]
                 [Validation(Required=false)]
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<GetAttackEventDashboardResponseBodyDataAttackTypeTopCount> AttackTypeTopCount { get; set; }
             public class GetAttackEventDashboardResponseBodyDataAttackTypeTopCount : TeaModel {
                 /// <summary>
-                /// <para>The count of the statistics value.</para>
+                /// <para>The number of occurrences of the statistical value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? StatisticsCount { get; set; }
 
                 /// <summary>
-                /// <para>The statistics value.</para>
+                /// <para>The statistical value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PHP Webshell Upload</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<GetAttackEventDashboardResponseBodyDataLatestTimeHourCount> LatestTimeHourCount { get; set; }
             public class GetAttackEventDashboardResponseBodyDataLatestTimeHourCount : TeaModel {
                 /// <summary>
-                /// <para>The count of the statistics value.</para>
+                /// <para>The number of occurrences of the statistical value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? StatisticsCount { get; set; }
 
                 /// <summary>
-                /// <para>The statistics value.</para>
+                /// <para>The statistical value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1752642000000</para>
@@ -124,14 +124,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The list of attack counts aggregated by Attack Source IP Addresses.</para>
+            /// <para>The list of attack counts aggregated by attack source IP addresses.</para>
             /// </summary>
             [NameInMap("SrcIpTopCount")]
             [Validation(Required=false)]
             public List<GetAttackEventDashboardResponseBodyDataSrcIpTopCount> SrcIpTopCount { get; set; }
             public class GetAttackEventDashboardResponseBodyDataSrcIpTopCount : TeaModel {
                 /// <summary>
-                /// <para>The count of the statistics value.</para>
+                /// <para>The number of occurrences of the statistical value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>17</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? StatisticsCount { get; set; }
 
                 /// <summary>
-                /// <para>The statistics value.</para>
+                /// <para>The statistical value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>140.205.11.**</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned. A value of 200 indicates that the request was successful.</para>
+        /// <para>The HTTP status code returned by the request. A value of 200 indicates that the request was sent successfully.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message returned for the API request.</para>
+        /// <para>The message returned by the API request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F8B6F758-BCD4-597A-8A2C-DA5A552C****</para>

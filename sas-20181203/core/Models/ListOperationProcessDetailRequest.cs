@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListOperationProcessDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paged query. Default value: 1.</para>
+        /// <para>The current page number for paging in a paged query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -32,8 +32,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -54,6 +54,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the Resource Directory member account (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The start time of the query based on the task creation time. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
@@ -64,14 +77,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The list of operation subtask status codes.</para>
+        /// <para>The list of status codes for the operation subtasks.</para>
         /// </summary>
         [NameInMap("StatusCodes")]
         [Validation(Required=false)]
         public List<int?> StatusCodes { get; set; }
 
         /// <summary>
-        /// <para>The list of operation task IDs. You can call the ListOperationProcess operation to obtain valid values. This parameter is required. If this parameter is not specified, the API returns 400 CspmParamIllegal.</para>
+        /// <para>The list of operation task IDs. You can obtain valid values by calling ListOperationProcess. This parameter is required. If it is not provided, the API returns a 400 CspmParamIllegal error.</para>
         /// </summary>
         [NameInMap("TaskIds")]
         [Validation(Required=false)]

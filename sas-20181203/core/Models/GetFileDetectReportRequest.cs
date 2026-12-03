@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>Basic,,ThreatTypes,Intelligences,Sandbox</para>
+        /// <para>Basic,ThreatTypes,Intelligences,Sandbox</para>
         /// </summary>
         [NameInMap("Field")]
         [Validation(Required=false)]

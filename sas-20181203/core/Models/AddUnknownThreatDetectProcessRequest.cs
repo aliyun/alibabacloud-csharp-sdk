@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddUnknownThreatDetectProcessRequest : TeaModel {
         /// <summary>
-        /// <para>The list of event IDs.</para>
+        /// <para>The list of specified event IDs.</para>
         /// </summary>
         [NameInMap("EventIdList")]
         [Validation(Required=false)]
         public List<long?> EventIdList { get; set; }
 
         /// <summary>
-        /// <para>The handling remarks.</para>
+        /// <para>The handling remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Confirmed</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Md5 { get; set; }
 
             /// <summary>
-            /// <para>The path of the process.</para>
+            /// <para>The process path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/bin/rm</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProcessPath { get; set; }
 
             /// <summary>
-            /// <para>The remarks.</para>
+            /// <para>The remark.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1330</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The list of asset UUIDs for which the process is to be added.</para>
+        /// <para>The list of asset UUIDs to which the processes are to be added.</para>
         /// </summary>
         [NameInMap("UuidList")]
         [Validation(Required=false)]

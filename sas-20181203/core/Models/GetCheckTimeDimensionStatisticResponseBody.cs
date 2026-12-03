@@ -28,6 +28,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public class GetCheckTimeDimensionStatisticResponseBodyTimeDimensionStatisticDTO : TeaModel {
             /// <summary>
             /// <para>The list of data timestamps.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[1712592000000]</para>
             /// </summary>
             [NameInMap("Dates")]
             [Validation(Required=false)]

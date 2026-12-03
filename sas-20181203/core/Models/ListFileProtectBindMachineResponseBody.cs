@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> List { get; set; }
 
         /// <summary>
-        /// <para>The paging information for the paged query.</para>
+        /// <para>The paging information for a paged query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListFileProtectBindMachineResponseBodyPageInfo PageInfo { get; set; }
         public class ListFileProtectBindMachineResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page for a paged query.</para>
+            /// <para>The number of entries returned on the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

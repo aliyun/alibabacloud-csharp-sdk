@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;filterParams\&quot;:[{\&quot;labelKey\&quot;:\&quot;a|b\&quot;,\&quot;value\&quot;:\&quot;{\\\&quot;name\\\&quot;:\\\&quot;sadsasd\\\&quot;,\\\&quot;value\\\&quot;:\\\&quot;dasdsdas\\\&quot;}\&quot;}],\&quot;LogicalExp\&quot;:\&quot;OR\&quot;}</para>
+            /// <para>{&quot;filterParams&quot;:[{&quot;labelKey&quot;:&quot;a|b&quot;,&quot;value&quot;:&quot;{\&quot;name\&quot;:\&quot;sadsasd\&quot;,\&quot;value\&quot;:\&quot;dasdsdas\&quot;}&quot;}],&quot;LogicalExp&quot;:&quot;OR&quot;}</para>
             /// </summary>
             [NameInMap("FilterConditions")]
             [Validation(Required=false)]

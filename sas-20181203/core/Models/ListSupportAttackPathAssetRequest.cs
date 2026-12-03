@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The node type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>start</b>: start node.</description></item>
-        /// <item><description><b>end</b>: end node.</description></item>
+        /// <item><description><b>start</b>: start node</description></item>
+        /// <item><description><b>end</b>: end node</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The path name.</para>
         /// <remarks>
-        /// <para>Call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path names.</para>
+        /// <para>You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path name.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The path type.</para>
         /// <remarks>
-        /// <para>Call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query path types.</para>
+        /// <para>You can call <a href="~~ListAvailableAttackPath~~">ListAvailableAttackPath</a> to query the path type.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -52,9 +52,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The support type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>event</b>: attack path alert event.</description></item>
-        /// <item><description><b>whitelist</b>: attack path whitelist.</description></item>
-        /// <item><description><b>sensitive</b>: attack path sensitive asset.</description></item>
+        /// <item><description><b>event</b>: attack path alert events</description></item>
+        /// <item><description><b>whitelist</b>: attack path whitelists</description></item>
+        /// <item><description><b>sensitive</b>: sensitive assets in attack paths</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

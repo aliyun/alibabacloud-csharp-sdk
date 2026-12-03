@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<int?> AlertLevels { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return in a paged query.</para>
+        /// <para>The page number of the current page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The file path.</para>
+        /// <para>The path of the file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/etc/pam****</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InternetIp { get; set; }
 
         /// <summary>
-        /// <para>The private IP address.</para>
+        /// <para>The internal IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>172.26.XX.XX</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>WRITE</b>: File write.</description></item>
         /// <item><description><b>READ</b>: File read.</description></item>
         /// <item><description><b>RENAME</b>: File rename.</description></item>
-        /// <item><description><b>CHOWN</b>: Setting the file owner and file group.</description></item>
+        /// <item><description><b>CHOWN</b>: Change of file owner and group.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Operation { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paged query.</para>
+        /// <para>The maximum number of entries to return per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The process path.</para>
+        /// <para>The path of the process.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c:/windows/system32/i****</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ProcPath { get; set; }
 
         /// <summary>
-        /// <para>The name of the configuration rule.</para>
+        /// <para>The name of the configured rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>text-001</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>The start time. This value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1650470399999</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The event status. Valid values:</para>
+        /// <para>The status of the event. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Unhandled.</description></item>
         /// <item><description><b>1</b>: Handled.</description></item>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListUnknownThreatDetectMachineResponseBodyData> Data { get; set; }
         public class ListUnknownThreatDetectMachineResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The duration for which the policy has been in effect, in days.</para>
+            /// <para>The number of days the policy has been in effect.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -127,8 +127,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The whitelist mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>hash</b>: the hash of the process</description></item>
-            /// <item><description><b>path</b>: the path of the process</description></item>
+            /// <item><description><b>hash</b>: process hash</description></item>
+            /// <item><description><b>path</b>: process path</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

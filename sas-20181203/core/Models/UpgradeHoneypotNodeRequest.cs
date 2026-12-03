@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpgradeHoneypotNodeRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to allow the honeypot to access the Internet. Valid values:</para>
+        /// <para>Specifies whether to allow honeypots to access the Internet. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Allowed.</description></item>
         /// <item><description><b>false</b>: Not allowed.</description></item>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? AllowHoneypotAccessInternet { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Valid values:</para>
+        /// <para>The language of the request and response messages. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The ID of the management node to upgrade.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.
-        /// Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (400).</para>
+        /// Note: This parameter is actually required. If it is not provided, the API returns InvalidParam(400).</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

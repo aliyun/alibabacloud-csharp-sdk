@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListCheckRuleResponseBody : TeaModel {
         /// <summary>
-        /// <para>Check rules.</para>
+        /// <para>The check rules.</para>
         /// </summary>
         [NameInMap("CheckRules")]
         [Validation(Required=false)]
@@ -27,9 +27,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The subtype of the cloud product.</para>
+            /// <para>The subtype of the cloud service.</para>
             /// <remarks>
-            /// <para>For specific meanings, refer to the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> AssetSubType.</para>
+            /// <para>For more information, refer to the AssetSubType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetSubType { get; set; }
 
             /// <summary>
-            /// <para>The type of cloud asset.</para>
+            /// <para>The type of the cloud asset.</para>
             /// <remarks>
-            /// <para>For specific meanings, refer to the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> AssetType.</para>
+            /// <para>For more information, refer to the AssetType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<ListCheckRuleResponseBodyCheckRulesCheckPolicies> CheckPolicies { get; set; }
             public class ListCheckRuleResponseBodyCheckRulesCheckPolicies : TeaModel {
                 /// <summary>
-                /// <para>Display name of the item\&quot;s chapter.</para>
+                /// <para>The display name of the check item section.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Access Control</para>
@@ -92,7 +92,47 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CheckShowName { get; set; }
 
             /// <summary>
-            /// <para>The sub-asset type of the cloud product.</para>
+            /// <para>The end time when the whitelist takes effect.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1774915200000</para>
+            /// </summary>
+            [NameInMap("EffectEndTime")]
+            [Validation(Required=false)]
+            public long? EffectEndTime { get; set; }
+
+            /// <summary>
+            /// <para>The start time when the whitelist takes effect.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1767225600000</para>
+            /// </summary>
+            [NameInMap("EffectStartTime")]
+            [Validation(Required=false)]
+            public long? EffectStartTime { get; set; }
+
+            /// <summary>
+            /// <para>The effective status of the whitelist.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>EFFECTIVE</para>
+            /// </summary>
+            [NameInMap("EffectStatus")]
+            [Validation(Required=false)]
+            public string EffectStatus { get; set; }
+
+            /// <summary>
+            /// <para>The effective mode of the whitelist.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CUSTOM</para>
+            /// </summary>
+            [NameInMap("EffectType")]
+            [Validation(Required=false)]
+            public string EffectType { get; set; }
+
+            /// <summary>
+            /// <para>The asset subtype of the cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>INSTANCE</para>
@@ -102,7 +142,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceSubType { get; set; }
 
             /// <summary>
-            /// <para>The asset type of the cloud product.</para>
+            /// <para>The asset type of the cloud service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs</para>
@@ -112,7 +152,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>Remark.</para>
+            /// <para>The remark.</para>
             /// 
             /// <b>Example:</b>
             /// <para>remark</para>
@@ -122,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The ID of the rule.</para>
+            /// <para>The rule ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8000**</para>
@@ -132,9 +172,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? RuleId { get; set; }
 
             /// <summary>
-            /// <para>The type of rule. Default is <b>WHITE</b>. Values:</para>
+            /// <para>The rule type. Default value: <b>WHITE</b>. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>WHITE</b>: Add to whitelist</description></item>
+            /// <item><description><b>WHITE</b>: whitelist</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -145,10 +185,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RuleType { get; set; }
 
             /// <summary>
-            /// <para>The scope where the rule applies. Values:</para>
+            /// <para>The effective scope of the rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INSTNACE</b>: Instance</description></item>
-            /// <item><description><b>ITEM</b>: Check item</description></item>
+            /// <item><description><b>INSTNACE</b>: instance</description></item>
+            /// <item><description><b>ITEM</b>: check item</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -159,12 +199,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ScopeType { get; set; }
 
             /// <summary>
-            /// <para>The server vendor. Values:</para>
+            /// <para>The server vendor. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Alibaba Cloud asset</description></item>
-            /// <item><description><b>1</b>: Non-cloud asset</description></item>
+            /// <item><description><b>1</b>: non-Alibaba Cloud asset</description></item>
             /// <item><description><b>2</b>: IDC asset</description></item>
-            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, <b>7</b>: Other cloud assets</description></item>
+            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, <b>7</b>: other cloud asset</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -175,7 +215,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Vendor { get; set; }
 
             /// <summary>
-            /// <para>The name of the server provider.</para>
+            /// <para>The name of the server service provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALIYUN</para>
@@ -187,14 +227,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>Pagination information.</para>
+        /// <para>The pagination information.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListCheckRuleResponseBodyPageInfo PageInfo { get; set; }
         public class ListCheckRuleResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of data entries displayed on the current page.</para>
+            /// <para>The number of entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -204,7 +244,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number in a paginated query.</para>
+            /// <para>The page number of the current page returned for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -214,7 +254,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of data entries displayed per page in a paginated query.</para>
+            /// <para>The maximum number of entries returned per page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -224,7 +264,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>Total number of data entries.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -236,7 +276,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of this request, which is a unique identifier generated by Alibaba Cloud for the request. It can be used for troubleshooting and problem localization.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>52870893-48A7-5A9E-9E05-6253E5B6****</para>

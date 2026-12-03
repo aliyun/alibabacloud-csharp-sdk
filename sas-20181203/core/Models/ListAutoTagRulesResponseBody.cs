@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The expression of the rule.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;groups\&quot;:\&quot;0\&quot;,\&quot;fieldValueType\&quot;:\&quot;string\&quot;,\&quot;field\&quot;:\&quot;internetIp\&quot;,\&quot;operator\&quot;:\&quot;equals\&quot;,\&quot;value\&quot;:\&quot;12.0.0.1\&quot;}]</para>
+            /// <para>[{&quot;groups&quot;:&quot;0&quot;,&quot;fieldValueType&quot;:&quot;string&quot;,&quot;field&quot;:&quot;internetIp&quot;,&quot;operator&quot;:&quot;equals&quot;,&quot;value&quot;:&quot;12.0.0.1&quot;}]</para>
             /// </summary>
             [NameInMap("Expression")]
             [Validation(Required=false)]
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The tag content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;tagId\&quot;:4577447}</para>
+            /// <para>{&quot;tagId&quot;:4577447}</para>
             /// </summary>
             [NameInMap("TagContext")]
             [Validation(Required=false)]

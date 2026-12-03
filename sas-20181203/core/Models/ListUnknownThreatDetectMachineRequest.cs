@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>4</b>: confirmed</description></item>
         /// <item><description><b>8</b>: marked as false positive</description></item>
         /// <item><description><b>16</b>: processing</description></item>
-        /// <item><description><b>32</b>: handled</description></item>
+        /// <item><description><b>32</b>: resolved</description></item>
         /// <item><description><b>64</b>: expired</description></item>
         /// <item><description><b>604</b>: marked as false positive by the system</description></item>
         /// </list>
@@ -78,8 +78,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The whitelist mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>hash</b>: the hash of the process</description></item>
-        /// <item><description><b>path</b>: the path of the process</description></item>
+        /// <item><description><b>hash</b>: process hash</description></item>
+        /// <item><description><b>path</b>: process path</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

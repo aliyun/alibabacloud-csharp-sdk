@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListHoneypotEventFlowsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The list of attack timeline entries.</para>
+        /// <para>The list of attack timelines.</para>
         /// </summary>
         [NameInMap("HoneypotEventFlows")]
         [Validation(Required=false)]
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? DstPort { get; set; }
 
             /// <summary>
-            /// <para>The unique ID of the connection during the attack.</para>
+            /// <para>The unique identifier of the connection in the attack.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fd7f1ff4-0c4b-41cb-99ad-0724349d****</para>
@@ -90,17 +90,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The extended information of the attack payload.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;payload\&quot;:{\&quot;format\&quot;:\&quot;line\&quot;,\&quot;name\&quot;:{\&quot;cn\&quot;:\&quot;\&quot;,\&quot;en\&quot;:\&quot;payload\&quot;},\&quot;value\&quot;:\&quot;\&quot;},\&quot;uid\&quot;:{\&quot;format\&quot;:\&quot;line\&quot;,\&quot;name\&quot;:{\&quot;cn\&quot;:\&quot;\&quot;,\&quot;en\&quot;:\&quot;\&quot;},\&quot;uid\&quot;:\&quot;5fa2ece9-aa08-4bbd-a272-5d27*********\&quot;,\&quot;value\&quot;:\&quot;\&quot;}}</para>
+            /// <para>{&quot;payload&quot;:{&quot;format&quot;:&quot;line&quot;,&quot;name&quot;:{&quot;cn&quot;:&quot;&quot;,&quot;en&quot;:&quot;payload&quot;},&quot;value&quot;:&quot;&quot;},&quot;uid&quot;:{&quot;format&quot;:&quot;line&quot;,&quot;name&quot;:{&quot;cn&quot;:&quot;&quot;,&quot;en&quot;:&quot;&quot;},&quot;uid&quot;:&quot;5fa2ece9-aa08-4bbd-a272-5d27*********&quot;,&quot;value&quot;:&quot;&quot;}}</para>
             /// </summary>
             [NameInMap("Extra")]
             [Validation(Required=false)]
             public string Extra { get; set; }
 
             /// <summary>
-            /// <para>The VPC extended information.</para>
+            /// <para>The extended information of the VPC.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;vpc_id\&quot;:\&quot;\&quot;,\&quot;vpc_dest_port\&quot;:\&quot;\&quot;,\&quot;vpc_dest_ip\&quot;:\&quot;\&quot;}</para>
+            /// <para>{&quot;vpc_id&quot;:&quot;&quot;,&quot;vpc_dest_port&quot;:&quot;&quot;,&quot;vpc_dest_ip&quot;:&quot;&quot;}</para>
             /// </summary>
             [NameInMap("Extra1")]
             [Validation(Required=false)]
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FileOssUrl { get; set; }
 
             /// <summary>
-            /// <para>The first time when the attack event occurred, in UNIX timestamp format.</para>
+            /// <para>The time when the attack event first occurred, in timestamp format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1686621122000</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FirstTime { get; set; }
 
             /// <summary>
-            /// <para>The attack event ID in string format.</para>
+            /// <para>The ID of the attack event, in string format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>19bec028-d98b-45c4-a4d9-cc3d593f****</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string HoneypotName { get; set; }
 
             /// <summary>
-            /// <para>The most recent time when the attack event occurred, in UNIX timestamp format.</para>
+            /// <para>The time when the attack event last occurred, in timestamp format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1686622222000</para>
@@ -169,9 +169,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The risk level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>2</b>: Low.</description></item>
-            /// <item><description><b>3</b>: Medium.</description></item>
-            /// <item><description><b>4</b>: High.</description></item>
+            /// <item><description><b>2</b>: Low risk.</description></item>
+            /// <item><description><b>3</b>: Medium risk.</description></item>
+            /// <item><description><b>4</b>: High risk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? SecurityEventId { get; set; }
 
             /// <summary>
-            /// <para>The attack source IP address.</para>
+            /// <para>The attack source IP addresses.</para>
             /// 
             /// <b>Example:</b>
             /// <para>121.41.48.***</para>
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? SrcPort { get; set; }
 
             /// <summary>
-            /// <para>The handling status of the attack event. Valid values:</para>
+            /// <para>The processing status of the attack event. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Pending.</description></item>
             /// <item><description><b>2</b>: Ignored.</description></item>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TypeId { get; set; }
 
             /// <summary>
-            /// <para>The unique ID of a single attack action within the attack event.</para>
+            /// <para>The unique ID of a specific attack action within the attack event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5fa2ece9-aa08-4bbd-a272-5d27d1c6*****</para>
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The paging information for the query.</para>
+        /// <para>The page information for paging.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in the paged query.</para>
+            /// <para>The page number of the current page for paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -306,7 +306,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries displayed per page in the paged query.</para>
+            /// <para>The maximum number of entries returned per page for paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -328,7 +328,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The request ID. This ID is generated by Alibaba Cloud and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9F4E6157-9600-5588-86B9-38F09067****</para>
@@ -338,7 +338,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Successful.</description></item>
         /// <item><description><b>false</b>: Failed.</description></item>

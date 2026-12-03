@@ -16,7 +16,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;name\&quot;:\&quot;scannedIp\&quot;,\&quot;value\&quot;:\&quot;192.168.2.11\&quot;}]</para>
+        /// <para>[{&quot;name&quot;:&quot;scannedIp&quot;,&quot;value&quot;:&quot;192.168.2.11&quot;}]</para>
         /// </summary>
         [NameInMap("Criteria")]
         [Validation(Required=false)]

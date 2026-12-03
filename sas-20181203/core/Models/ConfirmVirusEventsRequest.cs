@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The scope of the trojan scan alert handling. This parameter is required when OperationAll is set to 0. This parameter is ignored when OperationAll is set to 1.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;type\&quot;:\&quot;machine\&quot;,\&quot;list\&quot;:[\&quot;3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx\&quot;]}]</para>
+        /// <para>[{&quot;type&quot;:&quot;machine&quot;,&quot;list&quot;:[&quot;3aedba3d-bd4d-4dfb-bb0d-xxxxxxxxxxxx&quot;]}]</para>
         /// </summary>
         [NameInMap("OperationRange")]
         [Validation(Required=false)]

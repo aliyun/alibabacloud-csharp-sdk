@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CheckId { get; set; }
 
             /// <summary>
-            /// <para>The standards, regulations, and sections associated with the check result.</para>
+            /// <para>The standard, regulation, and section information associated with the check result.</para>
             /// </summary>
             [NameInMap("CheckPolicies")]
             [Validation(Required=false)]
             public List<ListClusterCheckResultResponseBodyChecksCheckPolicies> CheckPolicies { get; set; }
             public class ListClusterCheckResultResponseBodyChecksCheckPolicies : TeaModel {
                 /// <summary>
-                /// <para>The ID of the regulation for the check item.</para>
+                /// <para>The regulation ID of the check item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RequirementShowName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the section for the check item.</para>
+                /// <para>The section ID of the check item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string SectionShowName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the standard for the check item.</para>
+                /// <para>The standard ID of the check item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the latest check. Unit: milliseconds.</para>
+            /// <para>The timestamp of the last check. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1657793398000</para>
@@ -255,11 +255,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The vendor of the asset. Valid values:</para>
-            /// <para>0: Alibaba Cloud.
-            /// 3: Other cloud.
-            /// 4: Other cloud.
-            /// 5: Other cloud.
-            /// 7: Other cloud.</para>
+            /// <para>0: Alibaba Cloud
+            /// 3: Third-party cloud
+            /// 4: Third-party cloud
+            /// 5: Third-party cloud
+            /// 7: Third-party cloud</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListClusterCheckResultResponseBodyPageInfo PageInfo { get; set; }
         public class ListClusterCheckResultResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of data entries displayed on the current page during paging in a paged query.</para>
+            /// <para>The number of data entries returned on the current page during paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of alerting events to display on each page during paging in a paged query. Default value: <b>20</b>, which indicates that 20 alerting events are displayed on each page.</para>
+            /// <para>The number of alerting events to return on each page during paging in a paged query. Default value: <b>20</b>, which indicates that 20 alerting events are displayed on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

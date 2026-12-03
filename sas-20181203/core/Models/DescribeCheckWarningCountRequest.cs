@@ -10,19 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeCheckWarningCountRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>103784262032****</para>
-        /// </summary>
-        [NameInMap("AliUid")]
-        [Validation(Required=false)]
-        public long? AliUid { get; set; }
-
-        /// <summary>
         /// <para>The ID of the check item.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~ListCheckItemWarningSummary~~">ListCheckItemWarningSummary</a> operation to query the IDs of check items.</para>
+        /// <para>You can call the <a href="~~ListCheckItemWarningSummary~~">ListCheckItemWarningSummary</a> operation to obtain the ID of the check item.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -35,7 +25,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the risk item.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeCheckWarningSummary~~">DescribeCheckWarningSummary</a> operation to query the IDs of risk items.</para>
+        /// <para>You can call the <a href="~~DescribeCheckWarningSummary~~">DescribeCheckWarningSummary</a> operation to obtain the ID of the risk item.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -46,12 +36,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? RiskId { get; set; }
 
         /// <summary>
-        /// <para>The status of the check item. Valid values:</para>
+        /// <para>The status of the check item alert.</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: failed</description></item>
-        /// <item><description><b>2</b>: verifying</description></item>
-        /// <item><description><b>3</b>: passed</description></item>
-        /// <item><description><b>6</b>: ignored</description></item>
+        /// <item><description><b>1</b>: Failed.</description></item>
+        /// <item><description><b>2</b>: Verifying.</description></item>
+        /// <item><description><b>3</b>: Passed.</description></item>
+        /// <item><description><b>6</b>: Ignored.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

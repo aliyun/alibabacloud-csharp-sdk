@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneypotAttackStatisticsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The statistics data.</para>
+        /// <para>The statistics information data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetHoneypotAttackStatisticsResponseBodyData Data { get; set; }
         public class GetHoneypotAttackStatisticsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page in a paging query.</para>
+            /// <para>The number of entries returned on the current page in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The list of statistics.</para>
+            /// <para>The list of statistics information.</para>
             /// </summary>
             [NameInMap("HoneypotAttackStatistics")]
             [Validation(Required=false)]
             public List<GetHoneypotAttackStatisticsResponseBodyDataHoneypotAttackStatistics> HoneypotAttackStatistics { get; set; }
             public class GetHoneypotAttackStatisticsResponseBodyDataHoneypotAttackStatistics : TeaModel {
                 /// <summary>
-                /// <para>The count of the statistical value.</para>
+                /// <para>The number of occurrences of the statistical value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -66,12 +66,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The type of statistics for the attack source. Valid values:</para>
+            /// <para>The type of statistics information for the attack source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>TOP_ATTACKED_AGENT</b>: The top 5 probes that are attacked most frequently.</description></item>
-            /// <item><description><b>TOP_ATTACKED_IP</b>: The top 5 IP addresses that are attacked most frequently.</description></item>
+            /// <item><description><b>TOP_ATTACKED_AGENT</b>: The top 5 most attacked probes.</description></item>
+            /// <item><description><b>TOP_ATTACKED_IP</b>: The top 5 most attacked IP addresses.</description></item>
             /// <item><description><b>ATTACK_EVENT_TYPE</b>: The intrusion event type.</description></item>
-            /// <item><description><b>ATTACK_HONEYPOT_TYPE</b>: The type of the attacked honeypot.</description></item>
+            /// <item><description><b>ATTACK_HONEYPOT_TYPE</b>: The type of the compromised honeypot.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message returned for the request.</para>
+        /// <para>The response message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -114,10 +114,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call is successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The API call is successful.</description></item>
-        /// <item><description><b>false</b>: The API call fails.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

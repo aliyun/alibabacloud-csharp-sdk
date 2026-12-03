@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Hash { get; set; }
 
         /// <summary>
-        /// <para>The request source. The system verifies the purchased edition based on the request source. Valid values:</para>
+        /// <para>The request source. The system verifies the purchased edition based on different request sources. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>edr</b>: AgenticEDR</para>
         /// </description></item>

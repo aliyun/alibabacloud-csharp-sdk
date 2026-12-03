@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneypotNodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned. The status code <b>200</b> indicates that the request was successful. Other status codes indicate that the request failed. You can identify the cause of the failure based on the status code.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,19 +20,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The details of the management node.</para>
+        /// <para>The honeypot management node data.</para>
         /// </summary>
         [NameInMap("HoneypotNode")]
         [Validation(Required=false)]
         public GetHoneypotNodeResponseBodyHoneypotNode HoneypotNode { get; set; }
         public class GetHoneypotNodeResponseBodyHoneypotNode : TeaModel {
             /// <summary>
-            /// <para>Indicates whether a honeypot is allowed to access the Internet. Valid values:</para>
+            /// <para>Indicates whether the honeypot is allowed to access the Internet. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: The honeypot is allowed to access the Internet.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: The honeypot is not allowed to access the Internet.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: Allowed.</description></item>
+            /// <item><description><b>false</b>: Not allowed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -43,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? AllowHoneypotAccessInternet { get; set; }
 
             /// <summary>
-            /// <para>The time when the management node was created.</para>
+            /// <para>The time when the node was created. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-12-02 17:13:43</para>
@@ -53,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the instance.</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-2vccskxjunf1ag6w****</para>
@@ -63,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EcsInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of honeypots that can be deployed to the management node.</para>
+            /// <para>The maximum number of honeypots.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -73,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HoneypotTotalCount { get; set; }
 
             /// <summary>
-            /// <para>The number of honeypots that are deployed to the management node.</para>
+            /// <para>The number of used honeypots.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -83,7 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HoneypotUsedCount { get; set; }
 
             /// <summary>
-            /// <para>The ID of the management node.</para>
+            /// <para>The ID of the honeypot management node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a7409a58-bc60-41af-9d36-080d58ae****</para>
@@ -93,7 +91,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NodeId { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the management node.</para>
+            /// <para>The IP address of the node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>101.37.XX.XX</para>
@@ -103,7 +101,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NodeIp { get; set; }
 
             /// <summary>
-            /// <para>The name of the management node.</para>
+            /// <para>The name of the honeypot management node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>gmmc</para>
@@ -113,7 +111,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NodeName { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of probes that can be deployed for the management node.</para>
+            /// <para>The maximum number of probes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -123,7 +121,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ProbeTotalCount { get; set; }
 
             /// <summary>
-            /// <para>The number of probes that are deployed for the management node.</para>
+            /// <para>The number of used probes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>15</para>
@@ -133,7 +131,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ProbeUsedCount { get; set; }
 
             /// <summary>
-            /// <para>An array consisting of the CIDR blocks that are allowed to access the management node.</para>
+            /// <para>The allowed CIDR blocks.</para>
             /// </summary>
             [NameInMap("SecurityGroupProbeIpList")]
             [Validation(Required=false)]
@@ -142,16 +140,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the management node. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: preparing</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: normal</para>
-            /// </description></item>
-            /// <item><description><para><b>2</b>: abnormal</para>
-            /// </description></item>
-            /// <item><description><para><b>4</b>: starting</para>
-            /// </description></item>
-            /// <item><description><para><b>5</b>: upgrading</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: Preparing.</description></item>
+            /// <item><description><b>1</b>: Running.</description></item>
+            /// <item><description><b>2</b>: Abnormal.</description></item>
+            /// <item><description><b>4</b>: Starting.</description></item>
+            /// <item><description><b>5</b>: Upgrading.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -162,12 +155,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the management node can be upgraded. Valid values:</para>
+            /// <para>Indicates whether the node can be upgraded to a major version. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: yes</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: no</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: The node can be upgraded.</description></item>
+            /// <item><description><b>false</b>: The node cannot be upgraded.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -180,7 +171,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The HTTP status code of the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -190,7 +181,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message returned.</para>
+        /// <para>The message returned by the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -200,7 +191,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A453658-070B-5554-B46C-867425BE4FD4</para>
@@ -212,10 +203,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The request was successful.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: The request failed.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -11,16 +11,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
     public class CreateSimilarSecurityEventsQueryTaskRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request. You can use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>02fb3da4-130e-11e9-8e44-0016e04115b</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run of the request. Valid values:</para>
+        /// <para>Specifies whether to precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: performs a dry run without performing the actual operation.</description></item>
-        /// <item><description>false: performs the actual operation.
+        /// <item><description>true: The system only prechecks the request and does not perform the actual operation.</description></item>
+        /// <item><description>false: The system performs the actual operation.
         /// Default value: false.</description></item>
         /// </list>
         /// </summary>
@@ -28,6 +31,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public bool? DryRun { get; set; }
 
+        /// <summary>
+        /// <para>The UID of the member accounts in the resource folder. This parameter is used to specify the target member accounts in multi-account scenarios.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -48,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? SecurityEventId { get; set; }
 
         /// <summary>
-        /// <para>The code value of alerting events of the same type or rule hits.</para>
+        /// <para>The code of alerting events that hit the same rule or have the same rule hits.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -58,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SimilarEventScenarioCode { get; set; }
 
         /// <summary>
-        /// <para>The source IP address.</para>
+        /// <para>The IP address of the access source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.XX.XX</para>

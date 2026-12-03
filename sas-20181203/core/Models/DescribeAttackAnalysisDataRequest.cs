@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAttackAnalysisDataRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to encode the value of the <b>client_url</b> field in the query results by using the Base64 algorithm. Valid values:</para>
+        /// <para>Specifies whether to perform Base64 encoding on <b>client_url</b> in the query results. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: yes</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: no</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,9 +24,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Base64 { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Pages start from page <b>1</b>.</para>
+        /// <para>The number of the page to return. Pages start from <b>1</b>.</para>
         /// <remarks>
-        /// <para>If the Type parameter is set to <b>DETAILS</b>, you must specify the CurrentPage parameter.</para>
+        /// <para>If you set Type to <b>DETAILS</b>, this parameter is required.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -39,56 +37,34 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The condition that is used to filter attack events.</para>
+        /// <para>The filter conditions for attack events.</para>
         /// <remarks>
-        /// <para>The following list describes the valid values of crack_type:</para>
-        /// </remarks>
+        /// <para>Description of the crack_type field:</para>
         /// <list type="bullet">
-        /// <item><description><para>3: brute-force attack on MySQL</para>
-        /// </description></item>
-        /// <item><description><para>4: FTP brute-force attack</para>
-        /// </description></item>
-        /// <item><description><para>5: SSH brute-force attack</para>
-        /// </description></item>
-        /// <item><description><para>6: RDP brute-force attack</para>
-        /// </description></item>
-        /// <item><description><para>9: brute-force attack on Microsoft SQL Server</para>
-        /// </description></item>
-        /// <item><description><para>101: intercepted attack on Java Struts 2</para>
-        /// </description></item>
-        /// <item><description><para>102: intercepted attack on Redis</para>
-        /// </description></item>
-        /// <item><description><para>103: communication with AntSword Webshell</para>
-        /// </description></item>
-        /// <item><description><para>104: communication with China Chopper Webshell</para>
-        /// </description></item>
-        /// <item><description><para>133: communication with XISE Webshell</para>
-        /// </description></item>
-        /// <item><description><para>sqli: SQL injection</para>
-        /// </description></item>
-        /// <item><description><para>codei: code execution</para>
-        /// </description></item>
-        /// <item><description><para>xss: cross-site scripting (XSS)</para>
-        /// </description></item>
-        /// <item><description><para>lfi: local file inclusion</para>
-        /// </description></item>
-        /// <item><description><para>rfi: remote file inclusion</para>
-        /// </description></item>
-        /// <item><description><para>webshell: trojan script</para>
-        /// </description></item>
-        /// <item><description><para>upload: vulnerability upload</para>
-        /// </description></item>
-        /// <item><description><para>path: directory traversal</para>
-        /// </description></item>
-        /// <item><description><para>bypass: unauthorized access</para>
-        /// </description></item>
-        /// <item><description><para>csrf: cross-site request forgery (CSRF)</para>
-        /// </description></item>
-        /// <item><description><para>crlf: carriage return line feed (CRLF)</para>
-        /// </description></item>
-        /// <item><description><para>other: others</para>
-        /// </description></item>
+        /// <item><description>3: MySQL brute-force attacks</description></item>
+        /// <item><description>4: FTP brute-force attacks</description></item>
+        /// <item><description>5: SSH brute-force attacks</description></item>
+        /// <item><description>6: RDP brute-force attacks</description></item>
+        /// <item><description>9: SQL Server brute-force attacks</description></item>
+        /// <item><description>101: Java Struts2 attack interception</description></item>
+        /// <item><description>102: Redis attack interception</description></item>
+        /// <item><description>103: AntSword WebShell communication</description></item>
+        /// <item><description>104: China Chopper WebShell communication</description></item>
+        /// <item><description>133: XISE WebShell communication</description></item>
+        /// <item><description>sqli: SQL injection</description></item>
+        /// <item><description>codei: code execution</description></item>
+        /// <item><description>xss: XSS attack</description></item>
+        /// <item><description>lfi: local file inclusion (LFI)</description></item>
+        /// <item><description>rfi: remote file inclusion (RFI)</description></item>
+        /// <item><description>webshell: web shell</description></item>
+        /// <item><description>upload: upload vulnerability</description></item>
+        /// <item><description>path: directory traversal</description></item>
+        /// <item><description>bypass: unauthorized access</description></item>
+        /// <item><description>csrf: CSRF</description></item>
+        /// <item><description>crlf: CRLF</description></item>
+        /// <item><description>other: other</description></item>
         /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;crack_type&quot;:&quot;9&quot;}</para>
@@ -98,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The timestamp when the attack stops. Unit: seconds.</para>
+        /// <para>The timestamp when the attack ended. Unit: seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -109,12 +85,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response messages. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -125,9 +99,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>Settings for the paged query: the number of attack events to return on each paging page.</para>
         /// <remarks>
-        /// <para>If the Type parameter is set to <b>DETAILS</b>, you must specify the PageSize parameter.</para>
+        /// <para>If you set Type to <b>DETAILS</b>, this parameter is required.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -138,9 +112,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The timestamp at which the attack starts. By default, the statistics of the previous seven days are queried. Unit: seconds.</para>
+        /// <para>The timestamp when the attack started. By default, the data of the last 7 days is queried. Unit: seconds.</para>
         /// <remarks>
-        /// <para>The start time that you specify must be within the previous 40 days.</para>
+        /// <para>The start time can only be within the last 40 days.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -152,23 +126,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The details of attack analysis. Valid values:</para>
+        /// <para>The details of the attack analysis. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>TOTAL</b>: number of attacks</para>
-        /// </description></item>
-        /// <item><description><para><b>TREND</b>: attack trend</para>
-        /// </description></item>
-        /// <item><description><para><b>PIE_CHART</b>: distribution of attacks by type</para>
-        /// </description></item>
-        /// <item><description><para><b>SOURCE_TOP</b>: top 5 attack sources</para>
-        /// </description></item>
-        /// <item><description><para><b>CLIENT_TOP</b>: top 5 attacked assets</para>
-        /// </description></item>
-        /// <item><description><para><b>DETAILS</b>: attack details</para>
-        /// </description></item>
+        /// <item><description><b>TOTAL</b>: the number of attacks</description></item>
+        /// <item><description><b>TREND</b>: the attack trend</description></item>
+        /// <item><description><b>PIE_CHART</b>: Attack Type Distribution</description></item>
+        /// <item><description><b>SOURCE_TOP</b>: the top 5 attack sources</description></item>
+        /// <item><description><b>CLIENT_TOP</b>: the top 5 attacked assets</description></item>
+        /// <item><description><b>DETAILS</b>: the list of attack details</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If the Type parameter is set to <b>DETAILS</b>, you must specify the CurrentPage and PageSize parameters.</para>
+        /// <para>If you set Type to <b>DETAILS</b>, the paging parameters are required.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

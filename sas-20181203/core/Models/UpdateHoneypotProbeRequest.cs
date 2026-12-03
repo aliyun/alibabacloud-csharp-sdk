@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Arp { get; set; }
 
         /// <summary>
-        /// <para>The probe name.</para>
+        /// <para>The name of the probe.</para>
         /// 
         /// <b>Example:</b>
         /// <para>svwsx-vpc-4430</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -54,9 +54,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Ping { get; set; }
 
         /// <summary>
-        /// <para>The probe ID.</para>
+        /// <para>The ID of the probe.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain the value.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

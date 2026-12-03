@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAccesskeyLeakListRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paged query. Default value: <b>1</b>.</para>
+        /// <para>Specifies the page number of the current page during paging in a paged query. Default value: <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,9 +21,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paged query. The maximum value of PageSize is 100. The default number of entries per page is 20. If the PageSize parameter is left empty, 20 entries are returned by default.</para>
+        /// <para>Specifies the maximum number of entries to return on each page in a paged query.<br>The maximum value of the PageSize parameter is 100. The default number of entries displayed per page during paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
+        /// <para>Do not leave the PageSize parameter empty.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The AccessKey ID that you want to query. Only exact match is supported.</para>
+        /// <para>Specifies the AccessKey ID to query. Only exact match is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>yourAccessKeyID</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Query { get; set; }
 
         /// <summary>
-        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
         /// <remarks>
         /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The discovery time of the leaked information that you want to query. All AccessKey leak information discovered after this point in time is returned. This parameter is a UNIX timestamp. Unit: milliseconds.</para>
+        /// <para>Specifies the discovery time of the leak information to query. You can query all AccessKey leak information discovered after this point in time. The value is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1614155361489</para>
@@ -68,10 +68,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StartTs { get; set; }
 
         /// <summary>
-        /// <para>The processing status of the leaked AccessKey information that you want to query. Valid values:</para>
+        /// <para>Specifies the processing status of the leaked AccessKey information to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>pending</b>: unprocessed</description></item>
-        /// <item><description><b>dealed</b>: processed.</description></item>
+        /// <item><description><b>pending</b>: Unprocessed.</description></item>
+        /// <item><description><b>dealed</b>: Processed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

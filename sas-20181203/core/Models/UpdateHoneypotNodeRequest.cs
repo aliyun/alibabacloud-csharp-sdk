@@ -21,10 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AvailableProbeNum { get; set; }
 
         /// <summary>
-        /// <para>The ID of the management node.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The ID of the management node. You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<int?> DaysOfMonth { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to check new check items by default when new check items are added to the selected regulations. Valid values:</para>
+        /// <para>Specifies whether to enable default checks when new check items are added to the selected standards. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Enabled.</description></item>
         /// <item><description><b>false</b>: Disabled.</description></item>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? EnableAutoCheck { get; set; }
 
         /// <summary>
-        /// <para>The end time of the check time period, which indicates the hour of the day. The start time and end time of the query can only be selected from the following time intervals.</para>
+        /// <para>The end time of the check time period, which indicates the hour of the day. The start time and end time of the check can only be selected from the following time intervals.</para>
         /// <list type="bullet">
         /// <item><description><b>0 to 6</b>: When the start time is 0, the end time must be set to 6 on the same day.</description></item>
         /// <item><description><b>6 to 12</b>: When the start time is 6, the end time must be set to 12 on the same day.</description></item>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The end time of the check, in seconds from 00:00:00 on the current day. Valid values: 1 to 86400. The value 86400 indicates 00:00:00 on the next day. This value is directly passed through from the database and is the only authoritative source for the exact window. For the system default policy (Frequency=6HOURLY) row, this value is always null (not 0), and callers must perform null checks.</para>
+        /// <para>The end time of policy execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32399</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? EndTimeSeconds { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the requested ConfigId has a corresponding policy. When the value is false, the operation still returns a success response and the remaining configuration fields are empty. Callers should render an empty state based on this value and not rely on error codes.</para>
+        /// <para>Indicates whether the requested ConfigId has a corresponding policy.</para>
         /// </summary>
         [NameInMap("Exists")]
         [Validation(Required=false)]
@@ -97,10 +97,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The frequency type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DAILY: daily</description></item>
-        /// <item><description>WEEKLY: weekly</description></item>
-        /// <item><description>MONTHLY: monthly</description></item>
-        /// <item><description>6HOURLY: every 6 hours</description></item>
+        /// <item><description>DAILY: Daily.</description></item>
+        /// <item><description>WEEKLY: Weekly.</description></item>
+        /// <item><description>MONTHLY: Monthly.</description></item>
+        /// <item><description>6HOURLY: Every 6 hours.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -200,9 +200,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the check item. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RISK</b>: cloud service configuration management</description></item>
-            /// <item><description><b>IDENTITY_PERMISSION</b>: identity and permission management</description></item>
-            /// <item><description><b>COMPLIANCE</b>: compliance</description></item>
+            /// <item><description><b>RISK</b>: Cloud service configuration management.</description></item>
+            /// <item><description><b>IDENTITY_PERMISSION</b>: Identity and permission management.</description></item>
+            /// <item><description><b>COMPLIANCE</b>: Compliance.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of the check, in seconds from 00:00:00 on the current day. Valid values: 0 to 86399. This value is directly passed through from the database and is the only authoritative source for the exact window. For the system default policy (Frequency=6HOURLY) row, this value is always null (not 0), and callers must perform null checks. Do not use the derived StartTime to reverse-engineer this value because the conversion is irreversible.</para>
+        /// <para>The start time of policy execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25200</para>

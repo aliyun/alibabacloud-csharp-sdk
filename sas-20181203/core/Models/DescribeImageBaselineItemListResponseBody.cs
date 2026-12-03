@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The alias of the baseline category.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Access Key泄漏</para>
+            /// <para>Access key leakage</para>
             /// </summary>
             [NameInMap("BaselineClassAlias")]
             [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The alias of the baseline sub-item.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Access Key泄漏</para>
+            /// <para>Access key leakage</para>
             /// </summary>
             [NameInMap("BaselineItemAlias")]
             [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The alias of the baseline name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Access Key泄漏</para>
+            /// <para>Access key leakage</para>
             /// </summary>
             [NameInMap("BaselineNameAlias")]
             [Validation(Required=false)]

@@ -12,12 +12,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The operation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>restart_study</b>: Restarts the learning process.</para>
-        /// </description></item>
-        /// <item><description><para><b>increment_study</b>: Starts incremental learning.</para>
-        /// </description></item>
-        /// <item><description><para><b>change_status</b>: Changes the status.</para>
-        /// </description></item>
+        /// <item><description><b>restart_study</b>: Restarts learning.</description></item>
+        /// <item><description><b>increment_study</b>: Performs incremental learning.</description></item>
+        /// <item><description><b>change_status</b>: Modifies the status.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,12 +25,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string OperateType { get; set; }
 
         /// <summary>
-        /// <para>The target status. This parameter applies only when <c>OperateType</c> is set to <c>change_status</c>. Valid values:</para>
+        /// <para>The target status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>monitoring</b>: Monitoring mode.</para>
-        /// </description></item>
-        /// <item><description><para><b>blocking</b>: Blocking mode.</para>
-        /// </description></item>
+        /// <item><description><b>monitoring</b>: Alerting.</description></item>
+        /// <item><description><b>blocking</b>: Blocking.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +39,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>A list of server UUIDs.</para>
+        /// <para>The list of server UUIDs.</para>
         /// </summary>
         [NameInMap("UuidList")]
         [Validation(Required=false)]

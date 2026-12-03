@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? BindCount { get; set; }
 
         /// <summary>
-        /// <para>The number of cores for which the core license quota is insufficient.</para>
+        /// <para>The number of cores for which the authorization licenses are insufficient.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? InsufficientCoreCount { get; set; }
 
         /// <summary>
-        /// <para>The number of servers for which the license quota is insufficient.</para>
+        /// <para>The number of servers for which the authorization licenses are insufficient.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -52,10 +52,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The status code of the binding result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Success</description></item>
-        /// <item><description><b>1</b>: Parameter error</description></item>
-        /// <item><description><b>2</b>: Insufficient server licenses</description></item>
-        /// <item><description><b>3</b>: Insufficient server core licenses</description></item>
+        /// <item><description><b>0</b>: Success.</description></item>
+        /// <item><description><b>1</b>: Parameter error.</description></item>
+        /// <item><description><b>2</b>: Insufficient server authorization licenses.</description></item>
+        /// <item><description><b>3</b>: Insufficient server authorization cores.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

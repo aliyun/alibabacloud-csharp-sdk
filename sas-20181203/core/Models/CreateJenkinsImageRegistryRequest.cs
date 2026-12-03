@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;namespace\&quot;:\&quot;aa\&quot;,\&quot;authToken\&quot;:\&quot;aa\&quot;}]</para>
+        /// <para>[{&quot;namespace&quot;:&quot;aa&quot;,&quot;authToken&quot;:&quot;aa&quot;}]</para>
         /// </summary>
         [NameInMap("ExtraParam")]
         [Validation(Required=false)]

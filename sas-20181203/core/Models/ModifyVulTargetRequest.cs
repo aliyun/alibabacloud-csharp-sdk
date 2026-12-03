@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;vulType\&quot;:\&quot;sys\&quot;}</para>
+        /// <para>{&quot;vulType&quot;:&quot;sys&quot;}</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;target\&quot;: \&quot;9cd5c684-7201-4de5-ad2c-cea89a5e****\&quot;, \&quot;targetType\&quot;: \&quot;uuid\&quot;, \&quot;flag\&quot;: \&quot;add\&quot;}]</para>
+        /// <para>[{&quot;target&quot;: &quot;9cd5c684-7201-4de5-ad2c-cea89a5e****&quot;, &quot;targetType&quot;: &quot;uuid&quot;, &quot;flag&quot;: &quot;add&quot;}]</para>
         /// </summary>
         [NameInMap("Target")]
         [Validation(Required=false)]

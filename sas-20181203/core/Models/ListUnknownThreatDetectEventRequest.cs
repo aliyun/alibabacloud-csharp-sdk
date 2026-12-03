@@ -10,6 +10,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListUnknownThreatDetectEventRequest : TeaModel {
         /// <summary>
+        /// <para>The analysis result. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>black</b>: Abnormal process</description></item>
+        /// <item><description><b>white</b>: Normal process</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>white</para>
         /// </summary>
@@ -18,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AnalyzeResult { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paging query.</para>
+        /// <para>The page number of the current page for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -38,6 +44,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HashKey { get; set; }
 
         /// <summary>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
+        /// </list>
+        /// 
         /// <b>Example:</b>
         /// <para>zh</para>
         /// </summary>
@@ -46,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paging query.</para>
+        /// <para>The maximum number of entries to return on each page for paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -56,7 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The parent process path.</para>
+        /// <para>The path of the parent process.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/bin/bash</para>
@@ -66,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ParentProcessPath { get; set; }
 
         /// <summary>
-        /// <para>The process path.</para>
+        /// <para>The path of the process.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/test</para>
@@ -76,7 +88,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ProcessPath { get; set; }
 
         /// <summary>
-        /// <para>The filter condition based on instance name or IP address.</para>
+        /// <para>The keyword used to filter results by instance name or IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10.167.XX.XX</para>
@@ -86,7 +98,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The event status. Valid values:</para>
+        /// <para>The status of the event. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Unhandled.</description></item>
         /// <item><description><b>2</b>: Blocked.</description></item>

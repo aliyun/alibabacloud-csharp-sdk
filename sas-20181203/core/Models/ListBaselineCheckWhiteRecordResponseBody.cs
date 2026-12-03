@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The reason for adding to the whitelist.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>暂时忽略</para>
+            /// <para>Temporarily ignored</para>
             /// </summary>
             [NameInMap("Reason")]
             [Validation(Required=false)]

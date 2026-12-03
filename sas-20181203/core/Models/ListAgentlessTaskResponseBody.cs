@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The execution progress of each check item.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>&quot;{\&quot;scaVul\&quot;:100,\&quot;binary\&quot;:100,\&quot;baseline\&quot;:100,\&quot;vul\&quot;:100,\&quot;webshell\&quot;:100,\&quot;script\&quot;:100,\&quot;sensitiveInfo\&quot;:100}&quot;</para>
+            /// <para>&quot;{&quot;scaVul&quot;:100,&quot;binary&quot;:100,&quot;baseline&quot;:100,&quot;vul&quot;:100,&quot;webshell&quot;:100,&quot;script&quot;:100,&quot;sensitiveInfo&quot;:100}&quot;</para>
             /// </summary>
             [NameInMap("ProgressByProject")]
             [Validation(Required=false)]

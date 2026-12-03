@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The end time. Supported formats:</para>
         /// <list type="bullet">
         /// <item><description>UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.</description></item>
-        /// <item><description>Formatted time: YYYY-MM-DDThh:mm:ssZ.</description></item>
+        /// <item><description>Format: YYYY-MM-DDThh:mm:ssZ.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The expression used to perform real-time calculations on the query results.</para>
+        /// <para>The expression used to perform real-time calculations on the queried results.</para>
         /// <remarks>
         /// <para>Currently, only groupby (similar to the GROUP BY clause in databases) is supported.</para>
         /// </remarks>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Express { get; set; }
 
         /// <summary>
-        /// <para>The number of records to return on each page for paging in a paged query.</para>
+        /// <para>The number of records to return on each page for paged queries.</para>
         /// <remarks>
         /// <para>The maximum value of Length for a single request is 1440.</para>
         /// </remarks>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The start time. Supported formats:</para>
         /// <list type="bullet">
         /// <item><description>UNIX timestamp: the number of milliseconds that have elapsed since January 1, 1970.</description></item>
-        /// <item><description>Formatted time: YYYY-MM-DDThh:mm:ssZ.</description></item>
+        /// <item><description>Format: YYYY-MM-DDThh:mm:ssZ.</description></item>
         /// <item><description>The interval between StartTime and EndTime must be less than or equal to 31 days.</description></item>
         /// </list>
         /// 

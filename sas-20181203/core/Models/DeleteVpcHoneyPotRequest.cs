@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteVpcHoneyPotRequest : TeaModel {
         /// <summary>
-        /// <para>The VPC ID of the honeypot instance that you want to delete.</para>
+        /// <para>The VPC ID of the honeypot instance to be deleted.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeVpcHoneyPotList~~">DescribeVpcHoneyPotList</a> operation to obtain the VPC ID of the honeypot instance.</para>
         /// </remarks>

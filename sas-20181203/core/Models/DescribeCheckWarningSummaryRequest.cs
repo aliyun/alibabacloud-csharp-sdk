@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the container cluster to query.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to query this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>clusterId</b>: cluster ID</description></item>
         /// <item><description><b>image</b>: image name</description></item>
         /// <item><description><b>imageId</b>: image ID</description></item>
-        /// <item><description><b>namespace</b>: namespace.</description></item>
+        /// <item><description><b>namespace</b>: namespace</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ContainerFieldValue { get; set; }
 
         /// <summary>
-        /// <para>The page number for a paged query.</para>
+        /// <para>The page number for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -59,9 +59,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The group ID of the server to query.</para>
+        /// <para>The ID of the server group to query.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to obtain the group ID of the server.</para>
+        /// <para>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the server group ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paged query.</para>
+        /// <para>The maximum number of entries to return per page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -108,8 +108,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The status of the baseline check. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: failed </description></item>
-        /// <item><description><b>3</b>: passed.</description></item>
+        /// <item><description><b>1</b>: Failed </description></item>
+        /// <item><description><b>3</b>: Passed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RiskStatus { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>219.133.XX.XX</para>
@@ -132,11 +132,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The status of the check item. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: failed</description></item>
-        /// <item><description><b>2</b>: verifying </description></item>
-        /// <item><description><b>3</b>: passed </description></item>
-        /// <item><description><b>5</b>: expired </description></item>
-        /// <item><description><b>6</b>: ignored.</description></item>
+        /// <item><description><b>1</b>: Failed</description></item>
+        /// <item><description><b>2</b>: Verifying </description></item>
+        /// <item><description><b>3</b>: Passed </description></item>
+        /// <item><description><b>5</b>: Invalid </description></item>
+        /// <item><description><b>6</b>: Ignored</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The query type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>uuid</b>: asset ID.</description></item>
+        /// <item><description><b>uuid</b>: asset ID</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -170,9 +170,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TargetType { get; set; }
 
         /// <summary>
-        /// <para>The level-1 type of the baseline.</para>
+        /// <para>The primary type of the baseline.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeRiskType~~">DescribeRiskType</a> operation to query this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The UUID of the asset.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to query this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

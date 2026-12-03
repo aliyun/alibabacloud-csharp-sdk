@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The suggestion for the check item.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>In the Administrative Tools window, double-click Local Security Policy. In the Local Security Policy window that appears, choose Security Settings\\Local Policies\\Audit Policy, configure all audit policies as: <c>Success, Failure</c>.</para>
+            /// <para>In the Administrative Tools window, double-click Local Security Policy. In the Local Security Policy window that appears, choose Security Settings\Local Policies\Audit Policy, configure all audit policies as: <c>Success, Failure</c>.</para>
             /// </summary>
             [NameInMap("Advice")]
             [Validation(Required=false)]

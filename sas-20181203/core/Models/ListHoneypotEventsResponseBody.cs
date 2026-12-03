@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DstIp { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the first occurrence.</para>
+            /// <para>The timestamp when the event first occurred.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1692670297</para>
@@ -70,14 +70,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The name of the honeypot.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>主机 tcp监听****</para>
+            /// <para>Host TCP listener ****</para>
             /// </summary>
             [NameInMap("HoneypotName")]
             [Validation(Required=false)]
             public string HoneypotName { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the most recent occurrence.</para>
+            /// <para>The timestamp when the event was last detected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1676558664</para>
@@ -87,17 +87,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastTime { get; set; }
 
             /// <summary>
-            /// <para>The region.</para>
+            /// <para>The location.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>北京市</para>
+            /// <para>Beijing</para>
             /// </summary>
             [NameInMap("Location")]
             [Validation(Required=false)]
             public string Location { get; set; }
 
             /// <summary>
-            /// <para>The list of extended field key-value pairs.</para>
+            /// <para>The list of extended values corresponding to field keys.</para>
             /// </summary>
             [NameInMap("MergeFieldList")]
             [Validation(Required=false)]
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FieldType { get; set; }
 
                 /// <summary>
-                /// <para>The value of the field key.</para>
+                /// <para>The value corresponding to the field key.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>web_access</para>
@@ -148,8 +148,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The protocol. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>tcp</b>.</description></item>
-            /// <item><description><b>udp</b>.</description></item>
+            /// <item><description><b>tcp</b></description></item>
+            /// <item><description><b>udp</b></description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -197,14 +197,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The paging information.</para>
+        /// <para>The paging information for a paging query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListHoneypotEventsResponseBodyPageInfo PageInfo { get; set; }
         public class ListHoneypotEventsResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page in a paging query.</para>
+            /// <para>The number of entries returned on the current page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The page number of the current page returned for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string LastRowKey { get; set; }
 
             /// <summary>
-            /// <para>The NextToken value returned when the NextToken-based pagination method is used.</para>
+            /// <para>The NextToken value returned when the NextToken pagination method is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>B604532DEF982B875E8360A6EFA3B***</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries per page in a paging query.</para>
+            /// <para>The maximum number of entries returned per page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FBD28009-6096-5E90-BFE6-62CCD67*****</para>

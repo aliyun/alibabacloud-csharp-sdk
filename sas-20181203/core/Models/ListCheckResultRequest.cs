@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListCheckResultRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the check items.</para>
+        /// <para>The list of check item IDs.</para>
         /// </summary>
         [NameInMap("CheckIds")]
         [Validation(Required=false)]
         public List<long?> CheckIds { get; set; }
 
         /// <summary>
-        /// <para>The key that you want to use to search for check items in fuzzy match mode.</para>
+        /// <para>The keyword for fuzzy search of check items.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OSS</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CheckKey { get; set; }
 
         /// <summary>
-        /// <para>Source type of the situation awareness check item.</para>
+        /// <para>The source type of the Threat Detection Service check item.</para>
         /// </summary>
         [NameInMap("CheckTypes")]
         [Validation(Required=false)]
         public List<string> CheckTypes { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The page number of the current page returned during paging for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -46,10 +46,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether the check item supports custom parameters. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b></para>
-        /// </description></item>
-        /// <item><description><para><b>false</b></para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Supported.</description></item>
+        /// <item><description><b>false</b>: Not supported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,59 +58,37 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? CustomParam { get; set; }
 
         /// <summary>
-        /// <para>The instance IDs of the cloud services that you want to query. Separate multiple IDs with commas (,).</para>
+        /// <para>The instance ID of the cloud services to query. Separate multiple instance IDs with commas (,).</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
         public List<string> InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The asset type of the cloud services. Valid values:</para>
+        /// <para>The asset types of the cloud services. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ECS</b>: Elastic Compute Service (ECS)</para>
-        /// </description></item>
-        /// <item><description><para><b>SLB</b>: Server Load Balancer (SLB)</para>
-        /// </description></item>
-        /// <item><description><para><b>RDS</b>: ApsaraDB RDS</para>
-        /// </description></item>
-        /// <item><description><para><b>MONGODB</b>: ApsaraDB for MongoDB (MongoDB)</para>
-        /// </description></item>
-        /// <item><description><para><b>KVSTORE</b>: ApsaraDB for Redis (Redis)</para>
-        /// </description></item>
-        /// <item><description><para><b>ACR</b>: Container Registry</para>
-        /// </description></item>
-        /// <item><description><para><b>CSK</b>: Container Service for Kubernetes (ACK)</para>
-        /// </description></item>
-        /// <item><description><para><b>VPC</b>: Virtual Private Cloud (VPC)</para>
-        /// </description></item>
-        /// <item><description><para><b>ACTIONTRAIL</b>: ActionTrail</para>
-        /// </description></item>
-        /// <item><description><para><b>CDN</b>: Alibaba Cloud CDN (CDN)</para>
-        /// </description></item>
-        /// <item><description><para><b>CAS</b>: Certificate Management Service (formerly SSL Certificates Service)</para>
-        /// </description></item>
-        /// <item><description><para><b>RDC</b>: Apsara Devops</para>
-        /// </description></item>
-        /// <item><description><para><b>RAM</b>: Resource Access Management (RAM)</para>
-        /// </description></item>
-        /// <item><description><para><b>DDOS</b>: Anti-DDoS</para>
-        /// </description></item>
-        /// <item><description><para><b>WAF</b>: Web Application Firewall (WAF)</para>
-        /// </description></item>
-        /// <item><description><para><b>OSS</b>: Object Storage Service (OSS)</para>
-        /// </description></item>
-        /// <item><description><para><b>POLARDB</b>: PolarDB</para>
-        /// </description></item>
-        /// <item><description><para><b>POSTGRESQL</b>: ApsaraDB RDS for PostgreSQL</para>
-        /// </description></item>
-        /// <item><description><para><b>MSE</b>: Microservices Engine (MSE)</para>
-        /// </description></item>
-        /// <item><description><para><b>NAS</b>: File Storage NAS (NAS)</para>
-        /// </description></item>
-        /// <item><description><para><b>SDDP</b>: Sensitive Data Discovery and Protection (SDDP)</para>
-        /// </description></item>
-        /// <item><description><para><b>EIP</b>: Elastic IP Address (EIP)</para>
-        /// </description></item>
+        /// <item><description><b>ECS</b>: cloud server.</description></item>
+        /// <item><description><b>SLB</b>: load balancing.</description></item>
+        /// <item><description><b>RDS</b>: RDS database.</description></item>
+        /// <item><description><b>MONGODB</b>: MongoDB database.</description></item>
+        /// <item><description><b>KVSTORE</b>: Redis database.</description></item>
+        /// <item><description><b>ACR</b>: ACR.</description></item>
+        /// <item><description><b>CSK</b>: CSK.</description></item>
+        /// <item><description><b>VPC</b>: VPC.</description></item>
+        /// <item><description><b>ACTIONTRAIL</b>: ActionTrail.</description></item>
+        /// <item><description><b>CDN</b>: CDN.</description></item>
+        /// <item><description><b>CAS</b>: Certificate Management Service [formerly SSL Certificates Service].</description></item>
+        /// <item><description><b>RDC</b>: Apsara Devops.</description></item>
+        /// <item><description><b>RAM</b>: RAM.</description></item>
+        /// <item><description><b>DDOS</b>: distributed deny service.</description></item>
+        /// <item><description><b>WAF</b>: WAF.</description></item>
+        /// <item><description><b>OSS</b>: access control.</description></item>
+        /// <item><description><b>POLARDB</b>: PolarDB.</description></item>
+        /// <item><description><b>POSTGRESQL</b>: PostgreSQL.</description></item>
+        /// <item><description><b>MSE</b>: MSE.</description></item>
+        /// <item><description><b>NAS</b>: NAS.</description></item>
+        /// <item><description><b>SDDP</b>: SDDP.</description></item>
+        /// <item><description><b>EIP</b>: EIP.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("InstanceTypes")]
@@ -120,12 +96,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> InstanceTypes { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -136,12 +110,30 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether fixing is supported. Valid values:</para>
+        /// <para>The end time for the last check filter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1794153700000</para>
+        /// </summary>
+        [NameInMap("LastCheckTimeEnd")]
+        [Validation(Required=false)]
+        public long? LastCheckTimeEnd { get; set; }
+
+        /// <summary>
+        /// <para>The start time for the last check filter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1794153600000</para>
+        /// </summary>
+        [NameInMap("LastCheckTimeStart")]
+        [Validation(Required=false)]
+        public long? LastCheckTimeStart { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether remediation is supported. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>SUPPORT_REPAIR</b></para>
-        /// </description></item>
-        /// <item><description><para><b>NOT_SUPPORT_REPAIR</b></para>
-        /// </description></item>
+        /// <item><description><b>SUPPORT_REPAIR</b>: Supported.</description></item>
+        /// <item><description><b>NOT_SUPPORT_REPAIR</b>: Not supported.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("OperationTypes")]
@@ -149,7 +141,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> OperationTypes { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: 100.</para>
+        /// <para>The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -161,10 +153,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The region ID of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>cn-hangzhou</b>: International</para>
-        /// </description></item>
-        /// <item><description><para><b>ap-southeast-1</b>: Singapore</para>
-        /// </description></item>
+        /// <item><description><b>cn-hangzhou</b>: China (Hangzhou).</description></item>
+        /// <item><description><b>ap-southeast-1</b>: Singapore.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -175,16 +165,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the requirements.</para>
+        /// <para>The list of requirement IDs.</para>
         /// </summary>
         [NameInMap("RequirementIds")]
         [Validation(Required=false)]
         public List<long?> RequirementIds { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID of the member in the resource directory.</para>
+        /// <para>The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the IDs.</para>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -195,14 +185,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The risk levels of check items. Separate multiple risk levels with commas (,). Valid values:</para>
+        /// <para>The risk levels of the check items. Separate multiple risk levels with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>HIGH</b></para>
-        /// </description></item>
-        /// <item><description><para><b>MEDIUM</b></para>
-        /// </description></item>
-        /// <item><description><para><b>LOW</b></para>
-        /// </description></item>
+        /// <item><description><b>HIGH</b>: High.</description></item>
+        /// <item><description><b>MEDIUM</b>: Medium.</description></item>
+        /// <item><description><b>LOW</b>: Low.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("RiskLevels")]
@@ -210,12 +197,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> RiskLevels { get; set; }
 
         /// <summary>
-        /// <para>The types of the conditions based on which check items are sorted. Valid values:</para>
+        /// <para>The sorting type for check items. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>RISK_LEVEL</b>: risk level</para>
-        /// </description></item>
-        /// <item><description><para><b>STATUS</b>: status</para>
-        /// </description></item>
+        /// <item><description><b>RISK_LEVEL</b>: Risk level.</description></item>
+        /// <item><description><b>STATUS</b>: Check item status.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("SortTypes")]
@@ -223,25 +208,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> SortTypes { get; set; }
 
         /// <summary>
-        /// <para>The standard IDs.</para>
+        /// <para>The list of standard IDs.</para>
         /// </summary>
         [NameInMap("StandardIds")]
         [Validation(Required=false)]
         public List<long?> StandardIds { get; set; }
 
         /// <summary>
-        /// <para>The statuses of check items. Separate multiple statuses with commas (,). Valid values:</para>
+        /// <para>The list of check item statuses. Separate multiple statuses with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>PASS</b></para>
-        /// </description></item>
-        /// <item><description><para><b>NOT_PASS</b></para>
-        /// </description></item>
-        /// <item><description><para><b>CHECKING</b></para>
-        /// </description></item>
-        /// <item><description><para><b>NOT_CHECK</b></para>
-        /// </description></item>
-        /// <item><description><para><b>WHITELIST</b></para>
-        /// </description></item>
+        /// <item><description><b>PASS</b>: Passed.</description></item>
+        /// <item><description><b>NOT_PASS</b>: Not passed.</description></item>
+        /// <item><description><b>CHECKING</b>: Checking.</description></item>
+        /// <item><description><b>NOT_CHECK</b>: Not checked.</description></item>
+        /// <item><description><b>WHITELIST</b>: Whitelisted.</description></item>
+        /// <item><description><b>FAILED</b>: Failed.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Statuses")]
@@ -249,30 +230,26 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> Statuses { get; set; }
 
         /// <summary>
-        /// <para>Delete the custom category in a custom inspection item.</para>
+        /// <para>The custom category of the custom check items to delete.</para>
         /// </summary>
         [NameInMap("TaskSources")]
         [Validation(Required=false)]
         public List<string> TaskSources { get; set; }
 
         /// <summary>
-        /// <para>The types of check standards.</para>
+        /// <para>The list of check standard types.</para>
         /// </summary>
         [NameInMap("Types")]
         [Validation(Required=false)]
         public List<string> Types { get; set; }
 
         /// <summary>
-        /// <para>The cloud service providers. Valid values:</para>
+        /// <para>The cloud provider. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ALIYUN</b>: Alibaba Cloud</para>
-        /// </description></item>
-        /// <item><description><para><b>TENCENT</b>: Tencent Cloud</para>
-        /// </description></item>
-        /// <item><description><para><b>AWS</b>: Amazon Web Services (AWS)</para>
-        /// </description></item>
-        /// <item><description><para><b>MICROSOFT</b>: Microsoft Azure</para>
-        /// </description></item>
+        /// <item><description><b>ALIYUN</b>: Alibaba Cloud.</description></item>
+        /// <item><description><b>TENCENT</b>: Other cloud providers.</description></item>
+        /// <item><description><b>AWS</b>: Other cloud providers.</description></item>
+        /// <item><description><b>MICROSOFT</b>: Other cloud providers.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Vendors")]

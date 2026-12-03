@@ -10,21 +10,30 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListUnknownThreatDetectEventResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data details.</para>
+        /// <para>The details of the returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListUnknownThreatDetectEventResponseBodyData> Data { get; set; }
         public class ListUnknownThreatDetectEventResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The description of the analysis result.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>检测结果为正常进程</para>
+            /// <para>The detection result is a normal process</para>
             /// </summary>
             [NameInMap("AnalyzeDesc")]
             [Validation(Required=false)]
             public string AnalyzeDesc { get; set; }
 
             /// <summary>
+            /// <para>The analysis result. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>black</b>: Malicious process</description></item>
+            /// <item><description><b>white</b>: Normal process</description></item>
+            /// <item><description><b>abnormal</b>: Abnormal process</description></item>
+            /// </list>
+            /// 
             /// <b>Example:</b>
             /// <para>white</para>
             /// </summary>
@@ -43,7 +52,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CmdChain { get; set; }
 
             /// <summary>
-            /// <para>The process command line.</para>
+            /// <para>The command line of the process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/sbin/sshd -D</para>
@@ -63,7 +72,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the first occurrence.</para>
+            /// <para>The timestamp when the event first occurred.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1694576692000</para>
@@ -73,13 +82,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FirstTime { get; set; }
 
             /// <summary>
+            /// <para>The remarks on the handling.</para>
+            /// 
             /// <b>Example:</b>
-            /// <para>确认处理</para>
+            /// <para>Confirmed and handled</para>
             /// </summary>
             [NameInMap("HandleRemark")]
             [Validation(Required=false)]
             public string HandleRemark { get; set; }
 
+            /// <summary>
+            /// <para>The type of action taken to handle the alert event.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>AI</para>
+            /// </summary>
             [NameInMap("HandleType")]
             [Validation(Required=false)]
             public string HandleType { get; set; }
@@ -95,7 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string HashKey { get; set; }
 
             /// <summary>
-            /// <para>The event ID.</para>
+            /// <para>The ID of the event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -105,7 +122,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The instance name.</para>
+            /// <para>The name of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>centos****</para>
@@ -135,7 +152,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the most recent occurrence.</para>
+            /// <para>The timestamp when the event was last detected.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1694576692000</para>
@@ -145,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastTime { get; set; }
 
             /// <summary>
-            /// <para>The MD5 hash of the file.</para>
+            /// <para>The MD5 hash value of the file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5b394b54ca632fe51c4ab4a6dbaf****</para>
@@ -155,7 +172,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Md5 { get; set; }
 
             /// <summary>
-            /// <para>The parent command line.</para>
+            /// <para>The command line of the parent process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/sbin/sshd -D</para>
@@ -165,7 +182,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ParentCmdline { get; set; }
 
             /// <summary>
-            /// <para>The parent process ID.</para>
+            /// <para>The ID of the parent process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -175,7 +192,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ParentPid { get; set; }
 
             /// <summary>
-            /// <para>The parent process path.</para>
+            /// <para>The path of the parent process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/bin/tar</para>
@@ -185,7 +202,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ParentProcessPath { get; set; }
 
             /// <summary>
-            /// <para>The process ID.</para>
+            /// <para>The ID of the process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -195,7 +212,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Pid { get; set; }
 
             /// <summary>
-            /// <para>The process path.</para>
+            /// <para>The path of the process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/bin/tar</para>
@@ -205,7 +222,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProcessPath { get; set; }
 
             /// <summary>
-            /// <para>The SHA-256 hash of the file.</para>
+            /// <para>The SHA-256 hash value of the file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3a6fed5fc11392b3ee9f81caf017b48640d7458766a8eb0382899a605b41****</para>
@@ -215,7 +232,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Sha256 { get; set; }
 
             /// <summary>
-            /// <para>The event status. Valid values:</para>
+            /// <para>The status of the event. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Unhandled.</description></item>
             /// <item><description><b>2</b>: Blocked.</description></item>
@@ -249,7 +266,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListUnknownThreatDetectEventResponseBodyPageInfo PageInfo { get; set; }
         public class ListUnknownThreatDetectEventResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of alerting events displayed on the current page in a paging query.</para>
+            /// <para>The number of alerting events returned on the current page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -259,7 +276,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The page number of the current page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -269,7 +286,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries displayed on each page in a paging query.</para>
+            /// <para>The maximum number of entries returned on each page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

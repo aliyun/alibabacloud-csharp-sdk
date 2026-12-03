@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateServiceTrailRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the region where the instance to be queried resides. Valid values:</para>
+        /// <para>The ID of the region where the instance to query resides. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>cn-hangzhou</b> (default): China.</description></item>
         /// <item><description><b>ap-southeast-1</b>: Global (excluding China).</description></item>
@@ -22,6 +22,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("RegionId")]
         [Validation(Required=false)]
         public string RegionId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1766185894104675</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// 
             /// <b>Example:</b>
             /// <para>{
-            /// &quot;resultContent&quot;: &quot;{\&quot;failedNum\&quot;:0,\&quot;totalNum\&quot;:1,\&quot;successNum\&quot;:1}&quot;,
+            /// &quot;resultContent&quot;: &quot;{&quot;failedNum&quot;:0,&quot;totalNum&quot;:1,&quot;successNum&quot;:1}&quot;,
             /// &quot;resultStatus&quot;: 0,
             /// &quot;status&quot;: 2
             /// }</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetUnknownThreatDetectStatisticResponseBodyData Data { get; set; }
         public class GetUnknownThreatDetectStatisticResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of servers that have blocking events.</para>
+            /// <para>The number of servers with blocking events.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? BlockEventMachineCount { get; set; }
 
             /// <summary>
-            /// <para>The number of servers under control.</para>
+            /// <para>The number of blocked servers.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? MachineCount { get; set; }
 
             /// <summary>
-            /// <para>The number of servers in warning mode.</para>
+            /// <para>The number of servers with alerts.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? MonitorMachineCount { get; set; }
 
             /// <summary>
-            /// <para>The number of servers with the service enabled.</para>
+            /// <para>The number of enabled servers.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

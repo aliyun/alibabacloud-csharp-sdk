@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteUnknownThreatDetectProcessRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the processes to delete.</para>
+        /// <para>The list of process IDs.</para>
         /// </summary>
         [NameInMap("ProcessIdList")]
         [Validation(Required=false)]

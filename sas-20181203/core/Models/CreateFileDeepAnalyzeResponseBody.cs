@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         ///   &quot;result&quot;: 0,
         ///   &quot;file_analysis&quot;: {
         ///     &quot;summary&quot;: {
-        ///       &quot;ai_interpretation&quot;: &quot;The file is a JetBrains PhpStorm stub generation tool script, which is a legitimate developer tool. The code uses the PhpParser library to parse PHP source code and generate the PhpStormStubsMap.php mapping file. Engine analysis did not find any dangerous function invocations, external input processing, encoding obfuscation, or malicious behavior characteristics. It is determined to be a normal file.&quot;
+        ///       &quot;ai_interpretation&quot;: &quot;This file is a JetBrains PhpStorm stub generation tool script and belongs to a legitimate developer tool. The code uses the PhpParser library to parse PHP source code and generate the PhpStormStubsMap.php mapping file. The engine analysis did not find any dangerous function invocations, external input processing, encoding obfuscation, or malicious behavior characteristics, and determined it to be a normal file.&quot;
         ///     }
         ///   }
         /// }</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The phase description.</para>
+        /// <para>The stage description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>File hash parsed</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The phase status.</para>
+        /// <para>The stage status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>

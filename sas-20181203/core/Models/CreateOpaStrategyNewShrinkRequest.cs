@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateOpaStrategyNewShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The risks that you want to detect by using the rule.</para>
+        /// <para>The details of the alert content included in the policy.</para>
         /// </summary>
         [NameInMap("AlarmDetail")]
         [Validation(Required=false)]
@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>This parameter is deprecated.</para>
+        /// <para>Notice: <b>[Deprecated]</b></notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -32,20 +32,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The cluster name.</para>
         /// <remarks>
-        /// <para>This parameter is deprecated.</para>
+        /// <para>Notice: <b>[Deprecated]</b></notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>sas-test-cnnf</para>
         /// </summary>
         [NameInMap("ClusterName")]
         [Validation(Required=false)]
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The rule description.</para>
+        /// <para>The policy description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default policy</para>
@@ -55,26 +53,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The image names.</para>
+        /// <para>The list of image names.</para>
         /// </summary>
         [NameInMap("ImageName")]
         [Validation(Required=false)]
         public List<string> ImageName { get; set; }
 
         /// <summary>
-        /// <para>The container tags.</para>
+        /// <para>The list of container labels.</para>
         /// </summary>
         [NameInMap("Label")]
         [Validation(Required=false)]
         public List<string> Label { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the rule supports malicious Internet images. Valid values:</para>
+        /// <para>Specifies whether the policy supports malicious images from the Internet. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b></para>
-        /// </description></item>
-        /// <item><description><para><b>false</b></para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Supported.</description></item>
+        /// <item><description><b>false</b>: Not supported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -85,14 +81,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? MaliciousImage { get; set; }
 
         /// <summary>
-        /// <para>The action that is performed when the rule is hit. Valid values:</para>
+        /// <para>The action to perform when the policy is matched. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>1</b>: trigger alerts</para>
-        /// </description></item>
-        /// <item><description><para><b>2</b>: block</para>
-        /// </description></item>
-        /// <item><description><para><b>3</b>: allow</para>
-        /// </description></item>
+        /// <item><description><b>1</b>: Alert.</description></item>
+        /// <item><description><b>2</b>: Block.</description></item>
+        /// <item><description><b>3</b>: Allow.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -103,16 +96,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RuleAction { get; set; }
 
         /// <summary>
-        /// <para>The application scope of the rule.</para>
+        /// <para>The list of policy scopes.</para>
         /// </summary>
         [NameInMap("Scopes")]
         [Validation(Required=false)]
         public List<CreateOpaStrategyNewShrinkRequestScopes> Scopes { get; set; }
         public class CreateOpaStrategyNewShrinkRequestScopes : TeaModel {
             /// <summary>
-            /// <para>The ID of the cluster node to which the rule is applied.</para>
+            /// <para>The instance ID of the policy in the cluster.</para>
             /// <remarks>
-            /// <para>This parameter is not required when you create the instance.</para>
+            /// <para>Notice: This parameter is not required when you create a policy.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -123,12 +116,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AckPolicyInstanceId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to include all namespaces. Valid values:</para>
+            /// <para>Specifies whether all namespaces are included. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>1</b>: includes all namespaces.</para>
-            /// </description></item>
-            /// <item><description><para><b>0</b>: does not include all namespaces.</para>
-            /// </description></item>
+            /// <item><description><b>1</b>: Yes.</description></item>
+            /// <item><description><b>0</b>: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -139,9 +130,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AllNamespace { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cluster that is specified in the rule.</para>
+            /// <para>The ID of the cluster included in the policy.</para>
             /// <remarks>
-            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to query the cluster ID.</para>
+            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -152,9 +143,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The namespaces.</para>
+            /// <para>The list of namespaces.</para>
             /// <remarks>
-            /// <para>This parameter is valid only when the AllNamespace parameter is set to 0.</para>
+            /// <para>Notice: This parameter takes effect only when AllNamespace is set to 0.</para>
             /// </remarks>
             /// </summary>
             [NameInMap("NamespaceList")]
@@ -164,13 +155,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The rule ID.</para>
+        /// <para>The policy ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to query the rule ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</para>
         /// </remarks>
-        /// <remarks>
-        /// <para>This parameter is invalid when you create a rule.</para>
-        /// </remarks>
+        /// <para><notice>This parameter does not take effect when you create a policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>16</para>
@@ -180,7 +169,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StrategyId { get; set; }
 
         /// <summary>
-        /// <para>The rule name.</para>
+        /// <para>The policy name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -190,9 +179,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string StrategyName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the rule template.</para>
+        /// <para>The policy template ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to query the ID of the rule template.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -203,12 +192,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StrategyTemplateId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the rule supports unscanned images. Valid values:</para>
+        /// <para>Specifies whether the policy supports unscanned images. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b></para>
-        /// </description></item>
-        /// <item><description><para><b>false</b></para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Supported.</description></item>
+        /// <item><description><b>false</b>: Not supported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

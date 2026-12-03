@@ -1,3 +1,6 @@
+2026-12-03 Version: 12.0.1
+- Generated csharp 2018-12-03 for Sas.
+
 2026-11-05 Version: 11.0.0
 - Update API AddCloudVendorAccountAK: add request parameters VendorUserName.
 - Update API ChangeCheckConfig: add request parameters ConfigId.

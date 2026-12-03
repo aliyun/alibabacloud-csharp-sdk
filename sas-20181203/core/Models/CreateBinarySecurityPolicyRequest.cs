@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;ClusterId\&quot;:\&quot;cc12429dbb8f644f690b0623fb52b4737\&quot;,\&quot;Namespaces\&quot;:[\&quot;default\&quot;]},{\&quot;ClusterId\&quot;:\&quot;c9f5b93a8da8f4341b774d79fdbcedb3c\&quot;,\&quot;Namespaces\&quot;:[\&quot;default\&quot;]}]</para>
+        /// <para>[{&quot;ClusterId&quot;:&quot;cc12429dbb8f644f690b0623fb52b4737&quot;,&quot;Namespaces&quot;:[&quot;default&quot;]},{&quot;ClusterId&quot;:&quot;c9f5b93a8da8f4341b774d79fdbcedb3c&quot;,&quot;Namespaces&quot;:[&quot;default&quot;]}]</para>
         /// </summary>
         [NameInMap("Clusters")]
         [Validation(Required=false)]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;PolicyMode\&quot;:\&quot;requireAttestor\&quot;,\&quot;RequiredAttestors\&quot;:[\&quot;test-xcs-04-12-heyuan\&quot;]}</para>
+        /// <para>{&quot;PolicyMode&quot;:&quot;requireAttestor&quot;,&quot;RequiredAttestors&quot;:[&quot;test-xcs-04-12-heyuan&quot;]}</para>
         /// </summary>
         [NameInMap("Policy")]
         [Validation(Required=false)]

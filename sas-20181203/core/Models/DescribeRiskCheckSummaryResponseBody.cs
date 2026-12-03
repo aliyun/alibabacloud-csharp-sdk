@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The name of the check item category.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>身份认证及权限</para>
+                /// <para>Identity authentication and permissions</para>
                 /// </summary>
                 [NameInMap("Title")]
                 [Validation(Required=false)]

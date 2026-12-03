@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AlertLevel { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paged query.</para>
+        /// <para>The page number of the current page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paged query.</para>
+        /// <para>The name of the file.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test</para>
+        /// </summary>
+        [NameInMap("FileName")]
+        [Validation(Required=false)]
+        public string FileName { get; set; }
+
+        /// <summary>
+        /// <para>The maximum number of entries to return per page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -66,11 +76,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The rule action. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>block</b>: Block.</para>
+        /// <item><description><para><b>block</b>: block</para>
         /// </description></item>
-        /// <item><description><para><b>monitor</b>: Monitor.</para>
+        /// <item><description><para><b>monitor</b>: monitor</para>
         /// </description></item>
-        /// <item><description><para><b>pass</b>: Allow.</para>
+        /// <item><description><para><b>pass</b>: allow</para>
         /// </description></item>
         /// </list>
         /// 
@@ -82,7 +92,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleAction { get; set; }
 
         /// <summary>
-        /// <para>The rule name.</para>
+        /// <para>The name of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tetsRule</para>

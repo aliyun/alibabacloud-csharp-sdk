@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeVpcHoneyPotListRequest : TeaModel {
         /// <summary>
-        /// <para>The page number. Pages start from page 1.</para>
+        /// <para>Specifies the page number of the current page during paging for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the VPCs to query have cloud honeypot enabled. Valid values:</para>
+        /// <para>Specifies whether the cloud honeypot feature is enabled for the VPCs to be queried. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: enabled</description></item>
-        /// <item><description><b>false</b>: disabled</description></item>
+        /// <item><description><b>true</b>: Enabled.</description></item>
+        /// <item><description><b>false</b>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,9 +34,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? HoneyPotExistence { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 20. If you leave this parameter empty, 20 entries are returned per page.</para>
+        /// <para>Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>We recommend that you specify this parameter.</para>
+        /// <para>Specify a value for PageSize.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC in which the honeypot instance that you want to query resides.</para>
+        /// <para>The ID of the VPC where the honeypot instance resides.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID.</para>
         /// </remarks>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string VpcId { get; set; }
 
         /// <summary>
-        /// <para>The name of the VPC in which the honeypot instance that you want to query resides.</para>
+        /// <para>The name of the VPC where the honeypot instance resides.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC name.</para>
         /// </remarks>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string VpcName { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the VPC in which the honeypot instance that you want to query resides.</para>
+        /// <para>The region ID of the VPC where the honeypot instance resides.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the region ID of the VPC.</para>
         /// </remarks>

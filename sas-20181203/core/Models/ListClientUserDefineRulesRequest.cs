@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The name of the rule.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>规则****</para>
+        /// <para>Rule****</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
@@ -42,7 +42,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The types of rules.</para>
+        /// <para>The rule category. process indicates process rules, and network indicates network rules. If this parameter is not specified, all categories are queried.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>network</para>
+        /// </summary>
+        [NameInMap("RuleCategory")]
+        [Validation(Required=false)]
+        public string RuleCategory { get; set; }
+
+        /// <summary>
+        /// <para>The list of rule types.</para>
         /// </summary>
         [NameInMap("Type")]
         [Validation(Required=false)]

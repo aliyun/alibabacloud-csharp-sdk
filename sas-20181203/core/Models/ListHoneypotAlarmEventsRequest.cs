@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListHoneypotAlarmEventsRequest : TeaModel {
         /// <summary>
-        /// <para>The page number. Default value: <b>1</b>.</para>
+        /// <para>Specifies the number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The status of the alert event. Default value: <b>a</b>. Valid values:</para>
+        /// <para>Specifies whether the event is handled. Default value: <b>a</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>a</b>: all states</description></item>
-        /// <item><description><b>y</b>: handled</description></item>
-        /// <item><description><b>n</b>: unhandled</description></item>
+        /// <item><description><b>a</b>: All</description></item>
+        /// <item><description><b>y</b>: Handled </description></item>
+        /// <item><description><b>n</b>: Unhandled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,9 +45,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DstIp { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 100. If you leave this parameter empty, 100 entries are returned on each page.</para>
+        /// <para>Specifies the maximum number of entries to return on each page when paging. The default number of entries per page is 100. If the PageSize parameter is left empty, 100 entries are returned by default.</para>
         /// <remarks>
-        /// <para> We recommend that you do not leave this parameter empty. We recommend that you set the value to a value no greater than 100.</para>
+        /// <para>Set PageSize to a value up to 100.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The risk levels.</para>
+        /// <para>The list of risk levels.</para>
         /// </summary>
         [NameInMap("RiskLevelList")]
         [Validation(Required=false)]

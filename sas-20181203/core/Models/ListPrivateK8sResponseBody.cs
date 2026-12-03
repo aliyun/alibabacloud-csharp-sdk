@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The cluster name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>demo-cluster</para>
             /// </summary>
             [NameInMap("ClusterName")]
             [Validation(Required=false)]

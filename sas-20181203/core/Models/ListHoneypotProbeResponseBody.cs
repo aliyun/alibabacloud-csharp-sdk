@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListHoneypotProbeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success. Any other value indicates failure. You can use this field to determine the cause of the failure.</para>
+        /// <para>The status code. A value of <b>200</b> indicates that the request is successful. A value other than <b>200</b> indicates that the request failed. You can identify the cause of the failure based on this code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The list of honeypot probe data.</para>
+        /// <para>The list of honeypot probes.</para>
         /// </summary>
         [NameInMap("List")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public ListHoneypotProbeResponseBodyListControlNode ControlNode { get; set; }
             public class ListHoneypotProbeResponseBodyListControlNode : TeaModel {
                 /// <summary>
-                /// <para>The ECS instance ID.</para>
+                /// <para>The instance ID of the ECS instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-uf6eq0rlvu1mkh0p****</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string EcsInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The node ID.</para>
+                /// <para>The ID of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>8ec9da17-c0e7-4642-aad6-defc9722****</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeId { get; set; }
 
                 /// <summary>
-                /// <para>The node name.</para>
+                /// <para>The name of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HoneypotNode1</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The deployment time. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The deployment time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1669363825000</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? DeployTime { get; set; }
 
             /// <summary>
-            /// <para>The probe name.</para>
+            /// <para>The name of the probe.</para>
             /// 
             /// <b>Example:</b>
             /// <para>prod-pinpoint-hd1b</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The local address bound to the probe.</para>
+            /// <para>The local IP address bound to the probe.</para>
             /// 
             /// <b>Example:</b>
             /// <para>33.53.XX.XX</para>
@@ -108,8 +108,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The operating system type of the probe instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>windows: Windows.</description></item>
-            /// <item><description>linux: Linux.</description></item>
+            /// <item><description>windows: Windows</description></item>
+            /// <item><description>linux: Linux</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string OsType { get; set; }
 
             /// <summary>
-            /// <para>The probe ID.</para>
+            /// <para>The ID of the probe.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4d167bb3-dd09-4a6a-a179-d5d6a5b0****</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProbeId { get; set; }
 
             /// <summary>
-            /// <para>The probe type. Valid values:</para>
+            /// <para>The type of the probe. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>host_probe</b>: host probe</description></item>
             /// <item><description><b>vpc_black_hole_probe</b>: VPC blackhole probe</description></item>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProbeType { get; set; }
 
             /// <summary>
-            /// <para>The probe version.</para>
+            /// <para>The version of the probe.</para>
             /// 
             /// <b>Example:</b>
             /// <para>18060096</para>
@@ -154,18 +154,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProbeVersion { get; set; }
 
             /// <summary>
-            /// <para>The probe status. Valid values:</para>
+            /// <para>The status of the probe. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>installed</b>: Installation succeeded.</description></item>
-            /// <item><description><b>install_failed</b>: Installation failed.</description></item>
-            /// <item><description><b>online</b>: Normal.</description></item>
-            /// <item><description><b>offline</b>: Offline.</description></item>
-            /// <item><description><b>unnormal</b>: Service exception.</description></item>
-            /// <item><description><b>unprobe</b>: Unauthorized.</description></item>
-            /// <item><description><b>uninstalling</b>: Uninstalling.</description></item>
-            /// <item><description><b>uninstalled</b>: Uninstallation succeeded.</description></item>
-            /// <item><description><b>uninstall_failed</b>: Uninstallation failed.</description></item>
-            /// <item><description><b>not_exist</b>: Not installed.</description></item>
+            /// <item><description><b>installed</b>: installed successfully</description></item>
+            /// <item><description><b>install_failed</b>: installation failed</description></item>
+            /// <item><description><b>online</b>: online</description></item>
+            /// <item><description><b>offline</b>: offline</description></item>
+            /// <item><description><b>unnormal</b>: service exception</description></item>
+            /// <item><description><b>unprobe</b>: unauthorized</description></item>
+            /// <item><description><b>uninstalling</b>: uninstalling</description></item>
+            /// <item><description><b>uninstalled</b>: uninstalled successfully</description></item>
+            /// <item><description><b>uninstall_failed</b>: uninstallation failed</description></item>
+            /// <item><description><b>not_exist</b>: not installed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The message returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListHoneypotProbeResponseBodyPageInfo PageInfo { get; set; }
         public class ListHoneypotProbeResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of honeypot probes on the current page.</para>
+            /// <para>The number of honeypot probes returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paged query.</para>
+            /// <para>The current page number in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of honeypot probes per page in a paged query. Default value: <b>20</b>, which indicates that 20 honeypot probes are displayed per page.</para>
+            /// <para>The number of honeypot probes returned on each page in a paging query. Default value: <b>20</b>, which indicates that 20 honeypot probes are returned on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4BC9E610-21BE-537F-82EF-144A60D5A970</para>
@@ -267,10 +267,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Successful.</description></item>
-        /// <item><description><b>false</b>: Failed.</description></item>
+        /// <item><description><b>true</b>: successful</description></item>
+        /// <item><description><b>false</b>: failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

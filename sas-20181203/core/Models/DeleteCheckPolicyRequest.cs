@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteCheckPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>Array of policies to delete</para>
+        /// <para>The array of policies to delete.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("PolicyIds")]
@@ -18,11 +18,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> PolicyIds { get; set; }
 
         /// <summary>
-        /// <para>Policy type for custom check rule:</para>
+        /// <para>The policy type of the custom check item rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>STANDARD</b>: Standard-level policy</description></item>
-        /// <item><description><b>REQUIREMENT</b>: Requirement-level policy</description></item>
-        /// <item><description><b>SECTION</b>: Section-level policy</description></item>
+        /// <item><description><b>STANDARD</b>: standard</description></item>
+        /// <item><description><b>REQUIREMENT</b>: requirement</description></item>
+        /// <item><description><b>SECTION</b>: section</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -32,6 +32,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PolicyType")]
         [Validation(Required=false)]
         public string PolicyType { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

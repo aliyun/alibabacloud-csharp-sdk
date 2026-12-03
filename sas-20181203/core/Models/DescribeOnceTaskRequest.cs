@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The timestamp when the root task ends. Unit: milliseconds.</para>
+        /// <para>The timestamp when the root task ended. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1651766520000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTimeQuery { get; set; }
 
         /// <summary>
-        /// <para>The number of client tasks per page for paging. Default value: <b>20</b>, which indicates that each page contains 20 client tasks.</para>
+        /// <para>The number of client tasks per page in a paged query. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,10 +40,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource directory (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>176618589410****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The root task ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeOnceTask~~">DescribeOnceTask</a> operation and specify TaskType to query the root task list. You can obtain this parameter from TaskManageResponseList[].TaskId in the response.
-        /// <b>TaskType</b> and <b>RootTaskId</b> cannot be empty at the same time. If neither is provided, the API returns HTTP 400 with the error code -101.</para>
+        /// <para>You can call the <a href="~~DescribeOnceTask~~">DescribeOnceTask</a> operation and specify TaskType to query the root task list. Obtain this parameter from TaskManageResponseList[].TaskId in the response.
+        /// You must specify at least one of <b>TaskType</b> and <b>RootTaskId</b>. If neither is specified, the API returns an HTTP 400 error with the error code -101.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -56,7 +69,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The source of the task. Valid values include but are not limited to:</para>
         /// <list type="bullet">
-        /// <item><description><b>schedule</b>: automatic scheduling of vulnerability scanning</description></item>
+        /// <item><description><b>schedule</b>: automatic scheduling for vulnerability scanning</description></item>
         /// <item><description><b>console</b>: one-click detection in the vulnerability scanning console</description></item>
         /// </list>
         /// 
@@ -68,7 +81,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The timestamp when the root task starts. Unit: milliseconds.</para>
+        /// <para>The timestamp when the root task started. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1651737301000</para>
@@ -95,7 +108,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>CLIENT_DEV_OPS</b>: cloud O&amp;M task</description></item>
         /// <item><description><b>ASSET_SECURITY_CHECK</b>: asset collection task</description></item>
         /// <item><description><b>ASSET_REFRESH_HOST</b>: host asset synchronization task<remarks>
-        /// <para><b>TaskType</b> and <b>RootTaskId</b> cannot be empty at the same time. If neither is provided, the API returns HTTP 400 with the error code -101.</para>
+        /// <para>You must specify at least one of <b>TaskType</b> and <b>RootTaskId</b>. If neither is specified, the API returns an HTTP 400 error with the error code -101.</para>
         /// </remarks>
         /// </description></item>
         /// </list>

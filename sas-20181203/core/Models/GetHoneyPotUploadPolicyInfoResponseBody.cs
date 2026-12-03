@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneyPotUploadPolicyInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The status code of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The data details.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetHoneyPotUploadPolicyInfoResponseBodyData Data { get; set; }
         public class GetHoneyPotUploadPolicyInfoResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The key ID that is required for the file upload.</para>
+            /// <para>The AccessKey ID required for the upload.</para>
             /// 
             /// <b>Example:</b>
             /// <para>yourAccessKeyID</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Accessid { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the URL. The value is a timestamp. You can use the value to determine whether the URL expires. If the expiration time arrives, you can no longer use the URL to upload files.</para>
+            /// <para>The expiration time of the authorization in UNIX timestamp format. You can use this value to check whether the authorization is valid. The authorization becomes unavailable after it expires.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1661443200000</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Expire { get; set; }
 
             /// <summary>
-            /// <para>The request URL during the upload.</para>
+            /// <para>The request URL for the upload.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://aegis-update-static-file.oss-cn-hangzhou.aliyuncs.com">https://aegis-update-static-file.oss-cn-hangzhou.aliyuncs.com</a></para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Host { get; set; }
 
             /// <summary>
-            /// <para>The full path of the file in OSS. The file is uploaded by calling the OSS PostObject operation.</para>
+            /// <para>The name of the object uploaded by calling the PostObject operation of OSS, including the full path of the OSS object.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HONEYPOT_FILE/1766185894104675_169********</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The limits that are imposed on the file upload. The limits include the file size.</para>
+            /// <para>The restriction policy for file uploads, such as the file size limit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eyJleHBpcmF0aW9uIjoiMjAyMy0wOS0wMVQwMzoyNTozNS44MzZaIiwiY29uZGl0aW9ucyI6W1siY29udGVudC1sZW5ndGgtcmFuZ2UiLDAsMTA0ODU3NjAwXSxbInN0YXJ0cy13aXRoIiwiJGtleSIsIkhPTkVZUE9UX0ZJTEUvMTc2NjE4NTg5NDEwNDY3NV8xNjkzNTM4NDM1N*****************</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Policy { get; set; }
 
             /// <summary>
-            /// <para>The security token.</para>
+            /// <para>The Security Token Service (STS) token.</para>
             /// 
             /// <b>Example:</b>
             /// <hr>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SecurityToken { get; set; }
 
             /// <summary>
-            /// <para>The signature that is calculated based on <b>AccessKeySecret</b> and <b>Policy</b>. When you call an Object Storage Service (OSS) API operation, OSS uses the signature information to verify the POST request.</para>
+            /// <para>The signature calculated based on the <b>AccessKeySecret</b> and <b>Policy</b>. When you call an OSS API operation, OSS verifies the signature to confirm the validity of the POST request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>wKPqlFneNTZPn52k2Rz9GTY*****</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code that is returned.</para>
+        /// <para>The HTTP status code of the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The message returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8C177095-A734-59B2-9409-7D4F26FF****</para>
@@ -129,10 +129,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the API call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

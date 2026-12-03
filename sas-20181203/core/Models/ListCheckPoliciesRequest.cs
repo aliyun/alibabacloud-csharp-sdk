@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListCheckPoliciesRequest : TeaModel {
         /// <summary>
-        /// <para>The types of policies to be queried (default queries both custom and system predefined policies).</para>
+        /// <para>The types of policies to query. By default, both custom and system predefined policies are queried.</para>
         /// </summary>
         [NameInMap("CheckTypes")]
         [Validation(Required=false)]
         public List<string> CheckTypes { get; set; }
 
         /// <summary>
-        /// <para>Specifies the page number from which to start displaying the query results. The starting value is <b>1</b>. The default value is <b>1</b>, indicating that the display starts from the <b>1st</b> page.</para>
+        /// <para>The page number of the page to return. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -27,8 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>ID of the associated parent policy.</para>
-        /// <para>(The specific dependency relationship from low to high is: Section -&gt; Requirement -&gt; Standard)</para>
+        /// <para>The ID of the associated parent policy. The dependency hierarchy from lowest to highest is section, requirement, and standard.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000000002</para>
@@ -38,10 +37,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? DependentPolicyId { get; set; }
 
         /// <summary>
-        /// <para>Language type for request and response messages, with a default value of <b>zh</b>. Possible values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -52,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Number of check item information entries displayed per page during pagination. The default value is <b>50</b>, indicating 50 entries per page.</para>
+        /// <para>The number of check item entries to return per page in a paging query. Default value: <b>50</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -62,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>ID of the newly added classification setting.</para>
+        /// <para>The ID of the classification setting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000000001</para>
@@ -72,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PolicyId { get; set; }
 
         /// <summary>
-        /// <para>Name of the newly added classification setting.</para>
+        /// <para>The name of the classification setting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testPolicyName</para>
@@ -82,11 +81,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyShowName { get; set; }
 
         /// <summary>
-        /// <para>Policy type of the custom check item rule:</para>
+        /// <para>The policy type of the custom check item rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>STANDARD</b>: New standard</description></item>
-        /// <item><description><b>REQUIREMENT</b>: New requirement</description></item>
-        /// <item><description><b>SECTION</b>: New section</description></item>
+        /// <item><description><b>STANDARD</b>: Standard.</description></item>
+        /// <item><description><b>REQUIREMENT</b>: Requirement.</description></item>
+        /// <item><description><b>SECTION</b>: Section.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -97,13 +96,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string PolicyType { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>Name of the associated major policy category (required when PolicyType is STANDARD):</para>
+        /// <para>The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>AISPM</b>: AI Configuration Management (AI-SPM)</description></item>
-        /// <item><description><b>IDENTITY_PERMISSION</b>: Identity and Permission Management (CIEM)</description></item>
-        /// <item><description><b>RISK</b>: Security Risk</description></item>
-        /// <item><description><b>COMPLIANCE</b>: Compliance Risk</description></item>
+        /// <item><description><b>AISPM</b>: AI configuration management (AI-SPM).</description></item>
+        /// <item><description><b>IDENTITY_PERMISSION</b>: Identity and permission management (CIEM).</description></item>
+        /// <item><description><b>RISK</b>: Security risk.</description></item>
+        /// <item><description><b>COMPLIANCE</b>: Compliance risk.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

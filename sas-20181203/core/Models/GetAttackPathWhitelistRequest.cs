@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetAttackPathWhitelistRequest : TeaModel {
         /// <summary>
-        /// <para>The attack path whitelist ID.</para>
+        /// <para>The ID of the attack path whitelist.</para>
         /// <remarks>
-        /// <para>You can call <a href="~~ListAttackPathWhitelist~~">ListAttackPathWhitelist</a> to query attack path whitelist IDs.</para>
+        /// <para>You can call the <a href="~~ListAttackPathWhitelist~~">ListAttackPathWhitelist</a> operation to query the attack path whitelist ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateHoneypotRequest : TeaModel {
         /// <summary>
-        /// <para>The honeypot ID.</para>
+        /// <para>The ID of the honeypot.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.</para>
+        /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain the value.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -34,10 +34,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HoneypotName { get; set; }
 
         /// <summary>
-        /// <para>The language of the content in the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,11 +50,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The custom configuration of the honeypot.</para>
         /// <remarks>
-        /// <para>The value of this parameter is obtained from the <b>Template</b> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</para>
+        /// <para>The value of this parameter is derived from the <b>Template</b> field returned by the <a href="~~ListAvailableHoneypot~~">ListAvailableHoneypot</a> operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;burp\&quot;:\&quot;open\&quot;,\&quot;webshell\&quot;:\&quot;open\&quot;,\&quot;trojan_git\&quot;:\&quot;close\&quot;,\&quot;portrait_option\&quot;:\&quot;true\&quot;}</para>
+        /// <para>{&quot;burp&quot;:&quot;open&quot;,&quot;webshell&quot;:&quot;open&quot;,&quot;trojan_git&quot;:&quot;close&quot;,&quot;portrait_option&quot;:&quot;true&quot;}</para>
         /// </summary>
         [NameInMap("Meta")]
         [Validation(Required=false)]

@@ -19,14 +19,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The alert notification level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>0: no alert</para>
-            /// </description></item>
-            /// <item><description><para>1: reminder</para>
-            /// </description></item>
-            /// <item><description><para>2: suspicious</para>
-            /// </description></item>
-            /// <item><description><para>3: high-risk.</para>
-            /// </description></item>
+            /// <item><description>0: no alert</description></item>
+            /// <item><description>1: reminder</description></item>
+            /// <item><description>2: suspicious</description></item>
+            /// <item><description>3: high-risk</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -78,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The operating system type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>windows</b>: Windows</description></item>
-            /// <item><description><b>linux</b>: Linux.</description></item>
+            /// <item><description><b>linux</b>: Linux</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -96,14 +92,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> ProcPaths { get; set; }
 
             /// <summary>
-            /// <para>The action that the rule takes on the client. Valid values:</para>
+            /// <para>The behavior of the rule on the client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>monitor: alert</para>
-            /// </description></item>
-            /// <item><description><para>block: block</para>
-            /// </description></item>
-            /// <item><description><para>pass: allow.</para>
-            /// </description></item>
+            /// <item><description>monitor: alert</description></item>
+            /// <item><description>block: block</description></item>
+            /// <item><description>pass: allow</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -126,8 +119,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The rule status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: disabled.</description></item>
-            /// <item><description><b>1</b>: enabled.</description></item>
+            /// <item><description><b>0</b>: disabled</description></item>
+            /// <item><description><b>1</b>: enabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -138,7 +131,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The switch ID that corresponds to the rule.</para>
+            /// <para>The ID of the switch associated with the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>USER-CONTAINER-RULE-SWITCH-TYPE_***</para>

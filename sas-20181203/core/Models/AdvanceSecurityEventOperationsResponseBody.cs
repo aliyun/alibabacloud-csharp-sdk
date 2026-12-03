@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The configuration of the sub-operation for the alert event handling method.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;subOperation\&quot;:\&quot;killByMd5andPath\&quot;}</para>
+            /// <para>{&quot;subOperation&quot;:&quot;killByMd5andPath&quot;}</para>
             /// </summary>
             [NameInMap("OperationParams")]
             [Validation(Required=false)]

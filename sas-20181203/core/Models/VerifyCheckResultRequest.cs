@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to forcibly execute the specified check item. Default value: false.</para>
         /// <list type="bullet">
-        /// <item><description>true: Forcibly executes the specified check item. Forcible execution bypasses frequency and quantity limits and directly initiates the check, which may result in repeated executions within a short period.</description></item>
-        /// <item><description>false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period.</description></item>
+        /// <item><description>true: Forcibly executes the specified check item. Forcible execution means that the check item is initiated directly without being subject to frequency or quantity limits, which may result in repeated executions of the same check within a short period of time.</description></item>
+        /// <item><description>false (default): Does not forcibly execute the specified check item. This ensures that the same check item is executed only once within a short period of time.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Force")]
@@ -28,11 +28,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Force { get; set; }
 
         /// <summary>
-        /// <para>The list of instance IDs for the check item assets.</para>
+        /// <para>The list of instance IDs for the assets of the check items.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
         public List<string> InstanceIds { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The source of the task. Valid values:</para>

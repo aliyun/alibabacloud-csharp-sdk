@@ -403,7 +403,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The restored content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[&quot;/home/admin&quot;,&quot;\\\\servername\\sharename&quot;]</para>
+            /// <para>[&quot;/home/admin&quot;,&quot;\\servername\sharename&quot;]</para>
             /// </summary>
             [NameInMap("Source")]
             [Validation(Required=false)]

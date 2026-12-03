@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateAttackPathSensitiveAssetConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The list of cloud service assets for attack path analysis.</para>
+        /// <para>The list of cloud service assets in the attack path.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("AttackPathAssetList")]
@@ -46,9 +46,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetType { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the cloud service asset.</para>
+            /// <para>Instance ID of the cloud service asset instance.</para>
             /// <remarks>
-            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the instance ID of the cloud service asset.</para>
+            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query instance ID of the cloud service asset instance.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the attack path sensitive asset configuration.</para>
+        /// <para>The ID of the sensitive asset configuration for the attack path.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

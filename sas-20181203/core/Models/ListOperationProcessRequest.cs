@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListOperationProcessRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page to display in a paged query. This parameter is used for paging.</para>
+        /// <para>The ID of the check item filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>133</para>
+        /// </summary>
+        [NameInMap("CheckId")]
+        [Validation(Required=false)]
+        public long? CheckId { get; set; }
+
+        /// <summary>
+        /// <para>The page number of the current page returned for a paged query during paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +40,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>i-example001</para>
+        /// </summary>
+        [NameInMap("InstanceId")]
+        [Validation(Required=false)]
+        public string InstanceId { get; set; }
+
+        /// <summary>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -38,6 +58,30 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("PageSize")]
         [Validation(Required=false)]
         public int? PageSize { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to query real-time check tasks. A value of true indicates that real-time tasks are queried. A value of false or an empty value indicates that the original task query is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("Realtime")]
+        [Validation(Required=false)]
+        public bool? Realtime { get; set; }
+
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The identifier of the cloud service that triggers the filter in real-time mode. This parameter takes effect only when Realtime is set to true.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Ecs</para>
+        /// </summary>
+        [NameInMap("ServiceName")]
+        [Validation(Required=false)]
+        public string ServiceName { get; set; }
 
         /// <summary>
         /// <para>The start time of the query based on the task creation time. Unit: milliseconds.</para>
@@ -71,13 +115,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> TaskSources { get; set; }
 
         /// <summary>
-        /// <para>The task type. Valid values:</para>
+        /// <para>The task types. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CHECK_ALL: full check.</description></item>
-        /// <item><description>CHECK_POLICY: check performed based on check items in the configured policy.</description></item>
-        /// <item><description>CHECK_SCHEDULE: scheduled check.</description></item>
-        /// <item><description>CHECK_ITEM: check performed based on specified check items.</description></item>
-        /// <item><description>CHECK_INSTANCE: check performed based on specified check items and instances.</description></item>
+        /// <item><description>CHECK_ALL: Full check.</description></item>
+        /// <item><description>CHECK_POLICY: Checks executed based on the check items in the configured policy.</description></item>
+        /// <item><description>CHECK_SCHEDULE: Scheduled checks.</description></item>
+        /// <item><description>CHECK_ITEM: Checks based on specified check items.</description></item>
+        /// <item><description>CHECK_INSTANCE: Checks based on specified check items and instances.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("TaskTypes")]

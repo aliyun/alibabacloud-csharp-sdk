@@ -117,6 +117,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["DryRun"] = request.DryRun;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectionKey))
             {
                 query["SelectionKey"] = request.SelectionKey;
@@ -178,6 +182,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
             {
                 query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectionKey))
             {
@@ -396,7 +404,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds instances to the whitelist for a check item in cloud platform configuration checks.</para>
+        /// <para>Adds an instance to the whitelist for a check item in cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -429,6 +437,18 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["DryRun"] = request.DryRun;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectEndTime))
+            {
+                query["EffectEndTime"] = request.EffectEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectStartTime))
+            {
+                query["EffectStartTime"] = request.EffectStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectType))
+            {
+                query["EffectType"] = request.EffectType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
             {
                 query["InstanceIds"] = request.InstanceIds;
@@ -440,6 +460,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remark))
             {
                 query["Remark"] = request.Remark;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleType))
             {
@@ -466,7 +490,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds instances to the whitelist for a check item in cloud platform configuration checks.</para>
+        /// <para>Adds an instance to the whitelist for a check item in cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -499,6 +523,18 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["DryRun"] = request.DryRun;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectEndTime))
+            {
+                query["EffectEndTime"] = request.EffectEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectStartTime))
+            {
+                query["EffectStartTime"] = request.EffectStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectType))
+            {
+                query["EffectType"] = request.EffectType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
             {
                 query["InstanceIds"] = request.InstanceIds;
@@ -510,6 +546,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remark))
             {
                 query["Remark"] = request.Remark;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleType))
             {
@@ -536,7 +576,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds instances to the whitelist for a check item in cloud platform configuration checks.</para>
+        /// <para>Adds an instance to the whitelist for a check item in cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -554,7 +594,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds instances to the whitelist for a check item in cloud platform configuration checks.</para>
+        /// <para>Adds an instance to the whitelist for a check item in cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -601,6 +641,18 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["DryRun"] = request.DryRun;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectEndTime))
+            {
+                query["EffectEndTime"] = request.EffectEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectStartTime))
+            {
+                query["EffectStartTime"] = request.EffectStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectType))
+            {
+                query["EffectType"] = request.EffectType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
             {
                 query["InstanceIds"] = request.InstanceIds;
@@ -608,6 +660,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remark))
             {
                 query["Remark"] = request.Remark;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleType))
             {
@@ -663,6 +719,18 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["DryRun"] = request.DryRun;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectEndTime))
+            {
+                query["EffectEndTime"] = request.EffectEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectStartTime))
+            {
+                query["EffectStartTime"] = request.EffectStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectType))
+            {
+                query["EffectType"] = request.EffectType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
             {
                 query["InstanceIds"] = request.InstanceIds;
@@ -670,6 +738,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remark))
             {
                 query["Remark"] = request.Remark;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleType))
             {
@@ -732,7 +804,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a user-defined defense rule.</para>
+        /// <para>Creates a custom defense rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -756,6 +828,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cmdline))
             {
                 query["Cmdline"] = request.Cmdline;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
+            {
+                query["Direction"] = request.Direction;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domain))
             {
@@ -842,7 +918,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a user-defined defense rule.</para>
+        /// <para>Creates a custom defense rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -866,6 +942,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cmdline))
             {
                 query["Cmdline"] = request.Cmdline;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
+            {
+                query["Direction"] = request.Direction;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domain))
             {
@@ -952,7 +1032,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a user-defined defense rule.</para>
+        /// <para>Creates a custom defense rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -970,7 +1050,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a user-defined defense rule.</para>
+        /// <para>Creates a custom defense rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2540,12 +2620,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Connects to a self-managed image registry.</para>
+        /// <para>Connects a self-managed image repository.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.</para>
+        /// <para>When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and the username and password are valid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2635,12 +2715,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Connects to a self-managed image registry.</para>
+        /// <para>Connects a self-managed image repository.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.</para>
+        /// <para>When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and the username and password are valid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2730,12 +2810,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Connects to a self-managed image registry.</para>
+        /// <para>Connects a self-managed image repository.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.</para>
+        /// <para>When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and the username and password are valid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2753,12 +2833,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Connects to a self-managed image registry.</para>
+        /// <para>Connects a self-managed image repository.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you call this operation, the service connects to and verifies the target image registry. Make sure that the image registry address is accessible and that the username and password are valid.</para>
+        /// <para>When you call this operation, the service connects to and verifies the target image repository. Make sure that the image repository address is accessible and the username and password are valid.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3071,6 +3151,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Creates a rule for container tamper-proofing.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// AddSasContainerWebDefenseRuleRequest
         /// </param>
@@ -3116,6 +3201,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Creates a rule for container tamper-proofing.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddSasContainerWebDefenseRuleRequest
@@ -3163,6 +3253,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Creates a rule for container tamper-proofing.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// AddSasContainerWebDefenseRuleRequest
         /// </param>
@@ -3180,6 +3275,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Creates a rule for container tamper-proofing.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号已开通容器文件防御模块，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回错误码 -107。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// AddSasContainerWebDefenseRuleRequest
@@ -3624,7 +3724,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a process to behavior analytics.</para>
+        /// <para>Adds intelligent behavior analytics processes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3678,7 +3778,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a process to behavior analytics.</para>
+        /// <para>Adds intelligent behavior analytics processes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3732,7 +3832,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a process to behavior analytics.</para>
+        /// <para>Adds intelligent behavior analytics processes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3750,7 +3850,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a process to behavior analytics.</para>
+        /// <para>Adds intelligent behavior analytics processes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4528,7 +4628,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds authorization information to servers.</para>
+        /// <para>Binds authorization licenses to servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4622,7 +4722,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds authorization information to servers.</para>
+        /// <para>Binds authorization licenses to servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4716,7 +4816,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds authorization information to servers.</para>
+        /// <para>Binds authorization licenses to servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4734,7 +4834,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds authorization information to servers.</para>
+        /// <para>Binds authorization licenses to servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5025,6 +5125,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -5070,6 +5174,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -5133,7 +5241,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the system returns IllegalParam (paramName=configId). If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns NoDefaultStrategy. In this case, use CreateCheckConfig to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be switched. The system only accepts 6HOURLY and four on-the-hour time windows for requests to the default policy, and will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed scheduling will execute tasks sequentially by second within the same minute, and the concurrency is 1. During periods of high concurrency, the system may skip and not execute some policies in the current run without makeup runs on the same day. Callers that have strong consistency requirements for the time to execute should avoid peak hours.</para>
+        /// <para>Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5278,7 +5386,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the system returns IllegalParam (paramName=configId). If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns NoDefaultStrategy. In this case, use CreateCheckConfig to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be switched. The system only accepts 6HOURLY and four on-the-hour time windows for requests to the default policy, and will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed scheduling will execute tasks sequentially by second within the same minute, and the concurrency is 1. During periods of high concurrency, the system may skip and not execute some policies in the current run without makeup runs on the same day. Callers that have strong consistency requirements for the time to execute should avoid peak hours.</para>
+        /// <para>Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5423,7 +5531,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the system returns IllegalParam (paramName=configId). If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns NoDefaultStrategy. In this case, use CreateCheckConfig to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be switched. The system only accepts 6HOURLY and four on-the-hour time windows for requests to the default policy, and will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed scheduling will execute tasks sequentially by second within the same minute, and the concurrency is 1. During periods of high concurrency, the system may skip and not execute some policies in the current run without makeup runs on the same day. Callers that have strong consistency requirements for the time to execute should avoid peak hours.</para>
+        /// <para>Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5446,7 +5554,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the system returns IllegalParam (paramName=configId). If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns NoDefaultStrategy. In this case, use CreateCheckConfig to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be switched. The system only accepts 6HOURLY and four on-the-hour time windows for requests to the default policy, and will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed scheduling will execute tasks sequentially by second within the same minute, and the concurrency is 1. During periods of high concurrency, the system may skip and not execute some policies in the current run without makeup runs on the same day. Callers that have strong consistency requirements for the time to execute should avoid peak hours.</para>
+        /// <para>Modifies the configuration of an existing check policy. This operation only modifies policies and does not create new ones. Breaking change: If any multi-policy field (such as StrategyName, Frequency, or DaysOfMonth) is provided, ConfigId is required. If ConfigId is missing, the IllegalParam error (paramName=configId) is returned. If ConfigId is not provided and no system default policy exists under the account, the system no longer silently creates a policy and returns success. Instead, it returns the NoDefaultStrategy error. In this case, you must invoke the CreateCheckConfig operation to create a policy. If Frequency is not provided, the current value of the policy is retained. If Frequency is provided, time window parameters must also be provided. The time window supports two sets of parameters: hour-level (StartTime and EndTime) and second-level (StartTimeSeconds and EndTimeSeconds). If both sets are provided, the second-level parameters take precedence. If neither set is provided, the current value of the policy is retained. The frequency of the system default policy (ConfigId=default) is always 6HOURLY and cannot be changed. Requests for the default policy only accept 6HOURLY and four hourly time windows. The system will deny requests with multi-policy frequencies or second-level parameters. The ConfigId in the response returns the actual ID of the modified policy. Timed schedules execute sequentially by the second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip the current execution of some policies without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as hourly marks.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5464,7 +5572,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the custom configuration of a check item.</para>
+        /// <para>Modifies the custom configurations of a check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5497,6 +5605,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RepairConfigs"] = request.RepairConfigs;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -5518,7 +5630,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the custom configuration of a check item.</para>
+        /// <para>Modifies the custom configurations of a check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5551,6 +5663,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RepairConfigs"] = request.RepairConfigs;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -5572,7 +5688,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the custom configuration of a check item.</para>
+        /// <para>Modifies the custom configurations of a check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5590,7 +5706,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the custom configuration of a check item.</para>
+        /// <para>Modifies the custom configurations of a check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5608,7 +5724,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the instances in a check scope configuration.</para>
+        /// <para>Modifies the scan scope configuration instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5637,6 +5753,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["DeleteAssetUuids"] = request.DeleteAssetUuids;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectionKey))
             {
                 query["SelectionKey"] = request.SelectionKey;
@@ -5662,7 +5782,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the instances in a check scope configuration.</para>
+        /// <para>Modifies the scan scope configuration instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5691,6 +5811,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["DeleteAssetUuids"] = request.DeleteAssetUuids;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectionKey))
             {
                 query["SelectionKey"] = request.SelectionKey;
@@ -5716,7 +5840,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the instances in a check scope configuration.</para>
+        /// <para>Modifies the scan scope configuration instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5734,7 +5858,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the instances in a check scope configuration.</para>
+        /// <para>Modifies the scan scope configuration instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6152,9 +6276,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authenticates an STS token and returns the Alibaba Cloud account ID.</para>
+        /// <para>Authenticates the STS token and returns the Alibaba Cloud account ID.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CheckStsTokenAuthRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -6162,9 +6289,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// CheckStsTokenAuthResponse
         /// </returns>
-        public CheckStsTokenAuthResponse CheckStsTokenAuthWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CheckStsTokenAuthResponse CheckStsTokenAuthWithOptions(CheckStsTokenAuthRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "CheckStsTokenAuth",
@@ -6182,9 +6318,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authenticates an STS token and returns the Alibaba Cloud account ID.</para>
+        /// <para>Authenticates the STS token and returns the Alibaba Cloud account ID.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// CheckStsTokenAuthRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -6192,9 +6331,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// CheckStsTokenAuthResponse
         /// </returns>
-        public async Task<CheckStsTokenAuthResponse> CheckStsTokenAuthWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CheckStsTokenAuthResponse> CheckStsTokenAuthWithOptionsAsync(CheckStsTokenAuthRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "CheckStsTokenAuth",
@@ -6212,30 +6360,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authenticates an STS token and returns the Alibaba Cloud account ID.</para>
+        /// <para>Authenticates the STS token and returns the Alibaba Cloud account ID.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckStsTokenAuthRequest
+        /// </param>
         /// 
         /// <returns>
         /// CheckStsTokenAuthResponse
         /// </returns>
-        public CheckStsTokenAuthResponse CheckStsTokenAuth()
+        public CheckStsTokenAuthResponse CheckStsTokenAuth(CheckStsTokenAuthRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return CheckStsTokenAuthWithOptions(runtime);
+            return CheckStsTokenAuthWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authenticates an STS token and returns the Alibaba Cloud account ID.</para>
+        /// <para>Authenticates the STS token and returns the Alibaba Cloud account ID.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckStsTokenAuthRequest
+        /// </param>
         /// 
         /// <returns>
         /// CheckStsTokenAuthResponse
         /// </returns>
-        public async Task<CheckStsTokenAuthResponse> CheckStsTokenAuthAsync()
+        public async Task<CheckStsTokenAuthResponse> CheckStsTokenAuthAsync(CheckStsTokenAuthRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await CheckStsTokenAuthWithOptionsAsync(runtime);
+            return await CheckStsTokenAuthWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7225,6 +7381,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Platform"] = request.Platform;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetType))
             {
                 query["TargetType"] = request.TargetType;
@@ -7282,6 +7442,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Platform))
             {
                 query["Platform"] = request.Platform;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetType))
             {
@@ -8276,7 +8440,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Creates a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8335,6 +8499,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Remark"] = request.Remark;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RiskLevel))
             {
                 query["RiskLevel"] = request.RiskLevel;
@@ -8376,7 +8544,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Creates a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -8435,6 +8603,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Remark"] = request.Remark;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RiskLevel))
             {
                 query["RiskLevel"] = request.RiskLevel;
@@ -8476,7 +8648,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Creates a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8494,7 +8666,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Creates a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8512,7 +8684,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Policy</para>
+        /// <para>Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8541,6 +8713,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PolicyType"] = request.PolicyType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -8566,7 +8742,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Policy</para>
+        /// <para>Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8595,6 +8771,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PolicyType"] = request.PolicyType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -8620,7 +8800,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Policy</para>
+        /// <para>Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8638,7 +8818,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create Policy</para>
+        /// <para>Creates a standard, requirement, or section for custom check item classifications in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9103,6 +9283,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Creates custom weak password rules.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口前，需先调用 DescribeCustomizedDictUploadInfo 获取字典文件上传信息（Host、Key 及临时访问凭证），将弱口令字典文件上传至对应 OSS 地址，再调用本接口完成入库。入库后的字典可通过 DescribeCustomizedDict 查询、通过 DeleteCustomizedDict 删除。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateCustomizedDictRequest
         /// </param>
@@ -9152,6 +9337,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Creates custom weak password rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口前，需先调用 DescribeCustomizedDictUploadInfo 获取字典文件上传信息（Host、Key 及临时访问凭证），将弱口令字典文件上传至对应 OSS 地址，再调用本接口完成入库。入库后的字典可通过 DescribeCustomizedDict 查询、通过 DeleteCustomizedDict 删除。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateCustomizedDictRequest
@@ -9203,6 +9393,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Creates custom weak password rules.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口前，需先调用 DescribeCustomizedDictUploadInfo 获取字典文件上传信息（Host、Key 及临时访问凭证），将弱口令字典文件上传至对应 OSS 地址，再调用本接口完成入库。入库后的字典可通过 DescribeCustomizedDict 查询、通过 DeleteCustomizedDict 删除。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateCustomizedDictRequest
         /// </param>
@@ -9220,6 +9415,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Creates custom weak password rules.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用本接口前，需先调用 DescribeCustomizedDictUploadInfo 获取字典文件上传信息（Host、Key 及临时访问凭证），将弱口令字典文件上传至对应 OSS 地址，再调用本接口完成入库。入库后的字典可通过 DescribeCustomizedDict 查询、通过 DeleteCustomizedDict 删除。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateCustomizedDictRequest
@@ -9596,24 +9796,24 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates deep analysis for a malicious file.</para>
+        /// <para>Initiates a deep analysis of a malicious file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-        /// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
-        /// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):</para>
+        /// <para>Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+        /// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+        /// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):</para>
         /// <list type="bullet">
         /// <item><description>accepted: The request is accepted.</description></item>
         /// <item><description>authorized: The purchase verification for the source is passed.</description></item>
         /// <item><description>alertResolved: The file hash is parsed from the alert or input parameters.</description></item>
         /// <item><description>fileReady: The file download link is ready.</description></item>
         /// <item><description>dispatched: The file is delivered to the detection engine, including the requestId.</description></item>
-        /// <item><description>result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.</description></item>
-        /// <item><description>done: The current analysis process is complete.</description></item>
+        /// <item><description>result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.</description></item>
+        /// <item><description>done: The current analysis process is completed.</description></item>
         /// <item><description>error: A processing exception occurs, including the error code and message.
-        /// The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.</description></item>
+        /// The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9672,24 +9872,24 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates deep analysis for a malicious file.</para>
+        /// <para>Initiates a deep analysis of a malicious file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-        /// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
-        /// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):</para>
+        /// <para>Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+        /// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+        /// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):</para>
         /// <list type="bullet">
         /// <item><description>accepted: The request is accepted.</description></item>
         /// <item><description>authorized: The purchase verification for the source is passed.</description></item>
         /// <item><description>alertResolved: The file hash is parsed from the alert or input parameters.</description></item>
         /// <item><description>fileReady: The file download link is ready.</description></item>
         /// <item><description>dispatched: The file is delivered to the detection engine, including the requestId.</description></item>
-        /// <item><description>result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.</description></item>
-        /// <item><description>done: The current analysis process is complete.</description></item>
+        /// <item><description>result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.</description></item>
+        /// <item><description>done: The current analysis process is completed.</description></item>
         /// <item><description>error: A processing exception occurs, including the error code and message.
-        /// The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.</description></item>
+        /// The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9748,24 +9948,24 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates deep analysis for a malicious file.</para>
+        /// <para>Initiates a deep analysis of a malicious file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-        /// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
-        /// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):</para>
+        /// <para>Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+        /// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+        /// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):</para>
         /// <list type="bullet">
         /// <item><description>accepted: The request is accepted.</description></item>
         /// <item><description>authorized: The purchase verification for the source is passed.</description></item>
         /// <item><description>alertResolved: The file hash is parsed from the alert or input parameters.</description></item>
         /// <item><description>fileReady: The file download link is ready.</description></item>
         /// <item><description>dispatched: The file is delivered to the detection engine, including the requestId.</description></item>
-        /// <item><description>result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.</description></item>
-        /// <item><description>done: The current analysis process is complete.</description></item>
+        /// <item><description>result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.</description></item>
+        /// <item><description>done: The current analysis process is completed.</description></item>
         /// <item><description>error: A processing exception occurs, including the error code and message.
-        /// The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.</description></item>
+        /// The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9784,24 +9984,24 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates deep analysis for a malicious file.</para>
+        /// <para>Initiates a deep analysis of a malicious file.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Initiates deep analysis for a specified file and streams the progress of each analysis phase in real time by using Server-Sent Events (SSE).
-        /// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the corresponding alert details. Otherwise, the provided Hash (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
-        /// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing phase. Valid values for the event name (event):</para>
+        /// <para>Initiates a deep analysis of a specified malicious file and streams the progress of each analysis stage in real time by using Server-Sent Events (SSE).
+        /// [Input parameters] You must provide at least one of the Hash and EventId parameters. If EventId is provided, the file hash is preferentially parsed from the details of the corresponding alert. Otherwise, the provided Hash parameter (MD5 or SHA-256) is used. The Source parameter identifies the call source and is used for commercial verification based on the source.
+        /// [Response] The response is of the text/event-stream type. The server pushes events sequentially based on the processing stages. Valid values for the event name (event):</para>
         /// <list type="bullet">
         /// <item><description>accepted: The request is accepted.</description></item>
         /// <item><description>authorized: The purchase verification for the source is passed.</description></item>
         /// <item><description>alertResolved: The file hash is parsed from the alert or input parameters.</description></item>
         /// <item><description>fileReady: The file download link is ready.</description></item>
         /// <item><description>dispatched: The file is delivered to the detection engine, including the requestId.</description></item>
-        /// <item><description>result: The analysis result is matched. This is optional and pushed after asynchronous processing is complete.</description></item>
-        /// <item><description>done: The current analysis process is complete.</description></item>
+        /// <item><description>result: The analysis result is hit. This is optional and pushed after the asynchronous task is ready.</description></item>
+        /// <item><description>done: The current analysis process is completed.</description></item>
         /// <item><description>error: A processing exception occurs, including the error code and message.
-        /// The data body of each event is a JSON object in the data field. The fields vary depending on the event type. For more information, see the response structure description.</description></item>
+        /// The data body of each event is a JSON object in the data field. The fields vary based on the event type. For more information, see the response structure description.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10669,6 +10869,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Limit"] = request.Limit;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -10710,6 +10914,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
             {
                 query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -10965,7 +11173,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call <a href="~~DescribeHoneyPotAuth~~">DescribeHoneyPotAuth</a> and <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query the quota and node usage. If the quota is insufficient, call <a href="~~DeleteHoneypotNode~~">DeleteHoneypotNode</a> to release existing nodes or purchase more probe capacity.</para>
+        /// <para>Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11024,7 +11232,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call <a href="~~DescribeHoneyPotAuth~~">DescribeHoneyPotAuth</a> and <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query the quota and node usage. If the quota is insufficient, call <a href="~~DeleteHoneypotNode~~">DeleteHoneypotNode</a> to release existing nodes or purchase more probe capacity.</para>
+        /// <para>Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11083,7 +11291,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call <a href="~~DescribeHoneyPotAuth~~">DescribeHoneyPotAuth</a> and <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query the quota and node usage. If the quota is insufficient, call <a href="~~DeleteHoneypotNode~~">DeleteHoneypotNode</a> to release existing nodes or purchase more probe capacity.</para>
+        /// <para>Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11106,7 +11314,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before creating a management node, make sure that your account has a sufficient honeypot probe quota. Call <a href="~~DescribeHoneyPotAuth~~">DescribeHoneyPotAuth</a> and <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query the quota and node usage. If the quota is insufficient, call <a href="~~DeleteHoneypotNode~~">DeleteHoneypotNode</a> to release existing nodes or purchase more probe capacity.</para>
+        /// <para>Before you create a management node, ensure that your account has a sufficient honeypot probe quota. You can call the DescribeHoneyPotAuth and ListHoneypotNode operations to query the quota and node usage. If the quota is insufficient, you can call the DeleteHoneypotNode operation to release existing nodes or purchase additional probe capacity.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11476,12 +11684,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a listener or forwarding service for a specified probe.</para>
+        /// <para>Creates a listening or forwarding service for a specified probe.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.</para>
+        /// <para>Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11539,12 +11747,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a listener or forwarding service for a specified probe.</para>
+        /// <para>Creates a listening or forwarding service for a specified probe.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.</para>
+        /// <para>Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11602,12 +11810,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a listener or forwarding service for a specified probe.</para>
+        /// <para>Creates a listening or forwarding service for a specified probe.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.</para>
+        /// <para>Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11625,12 +11833,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a listener or forwarding service for a specified probe.</para>
+        /// <para>Creates a listening or forwarding service for a specified probe.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to create a probe service, prepare the honeypot infrastructure: purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance. After creating these resources, you can call this operation.</para>
+        /// <para>Before you call this operation to create a probe service, you must prepare the honeypot infrastructure. Purchase a probe authorization quota, and then call the CreateHoneypotNode operation to create a honeypot management node, the CreateHoneypotProbe operation to create a honeypot probe, and the CreateHoneypot operation to create a honeypot instance in sequence. You can call this operation only after the preceding resources are created.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13184,7 +13392,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a rule to block at-risk images.</para>
+        /// <para>Creates a risky image blocking policy.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -13284,7 +13492,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a rule to block at-risk images.</para>
+        /// <para>Creates a risky image blocking policy.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -13384,7 +13592,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a rule to block at-risk images.</para>
+        /// <para>Creates a risky image blocking policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13402,7 +13610,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a rule to block at-risk images.</para>
+        /// <para>Creates a risky image blocking policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14579,6 +14787,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Creates a restoration task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateRestoreJobRequest
         /// </param>
@@ -14648,6 +14861,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Creates a restoration task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateRestoreJobRequest
@@ -14719,6 +14937,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Creates a restoration task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateRestoreJobRequest
         /// </param>
@@ -14737,6 +14960,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Creates a restoration task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保目标服务器已通过 InstallBackupClient 安装备份客户端，并已完成至少一次备份。备份客户端的在线状态可通过 DescribeBackupClients 查询；SnapshotId、SnapshotHash、VaultId 等参数可通过 DescribeSnapshots 查询已生成的快照获得。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateRestoreJobRequest
         /// </param>
@@ -14752,12 +14980,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a Security Center trial.</para>
+        /// <para>Enables a trial of Security Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.</para>
+        /// <para>Enables a trial of Security Center. Before calling this operation, call GetCanTrySas to query the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -14831,12 +15059,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a Security Center trial.</para>
+        /// <para>Enables a trial of Security Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.</para>
+        /// <para>Enables a trial of Security Center. Before calling this operation, call GetCanTrySas to query the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -14910,12 +15138,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a Security Center trial.</para>
+        /// <para>Enables a trial of Security Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.</para>
+        /// <para>Enables a trial of Security Center. Before calling this operation, call GetCanTrySas to query the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14933,12 +15161,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a Security Center trial.</para>
+        /// <para>Enables a trial of Security Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Starts a Security Center trial. Before calling this operation, call GetCanTrySas to check trial eligibility and retrieve the TryVersion and TryType values. You can start a trial only when TryType is not 0.</para>
+        /// <para>Enables a trial of Security Center. Before calling this operation, call GetCanTrySas to query the trial eligibility and use the returned TryVersion and TryType values. You can enable the trial only when both CanTry and TryType are not 0.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14956,7 +15184,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a service-linked role and authorizes Security Center to access cloud resources.</para>
+        /// <para>Creates a service-linked role and grants Security Center permissions to access cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15011,7 +15239,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a service-linked role and authorizes Security Center to access cloud resources.</para>
+        /// <para>Creates a service-linked role and grants Security Center permissions to access cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15066,7 +15294,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a service-linked role and authorizes Security Center to access cloud resources.</para>
+        /// <para>Creates a service-linked role and grants Security Center permissions to access cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15089,7 +15317,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a service-linked role and authorizes Security Center to access cloud resources.</para>
+        /// <para>Creates a service-linked role and grants Security Center permissions to access cloud resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15117,10 +15345,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>ActionTrail data delivery</b> feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the <b>ActionTrail data delivery</b> switch in the Security Center console and authorize the service-linked role for Security Center (<b>AliyunServiceRoleForSas</b>) to deliver ActionTrail data to the Logstore of Security Center.
-        /// For more information about the <b>AliyunServiceRoleForSas</b> service-linked role for Security Center, see <a href="https://help.aliyun.com/document_detail/460226.html">Service-linked role for Security Center</a>.</para>
+        /// <para>The <b>ActionTrail data delivery</b> feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the <b>ActionTrail data delivery</b> switch in the Security Center console and authorize the service-linked role for Security Center (<b>AliyunServiceRoleForSas</b>) to deliver ActionTrail data to a Logstore in Security Center.
+        /// For more information about the <b>AliyunServiceRoleForSas</b> service-linked role, see <a href="https://help.aliyun.com/document_detail/460226.html">Service-linked role for Security Center</a>.</para>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call this operation, make sure that the <b>ActionTrail data delivery</b> switch is turned on. For more information, see <a href="https://help.aliyun.com/document_detail/197302.html">Access control</a>.</para>
+        /// <para>Before you call this operation, you must turn on the <b>ActionTrail data delivery</b> switch. For more information, see <a href="https://help.aliyun.com/document_detail/197302.html">Access control</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15140,6 +15368,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -15167,10 +15399,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>ActionTrail data delivery</b> feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the <b>ActionTrail data delivery</b> switch in the Security Center console and authorize the service-linked role for Security Center (<b>AliyunServiceRoleForSas</b>) to deliver ActionTrail data to the Logstore of Security Center.
-        /// For more information about the <b>AliyunServiceRoleForSas</b> service-linked role for Security Center, see <a href="https://help.aliyun.com/document_detail/460226.html">Service-linked role for Security Center</a>.</para>
+        /// <para>The <b>ActionTrail data delivery</b> feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the <b>ActionTrail data delivery</b> switch in the Security Center console and authorize the service-linked role for Security Center (<b>AliyunServiceRoleForSas</b>) to deliver ActionTrail data to a Logstore in Security Center.
+        /// For more information about the <b>AliyunServiceRoleForSas</b> service-linked role, see <a href="https://help.aliyun.com/document_detail/460226.html">Service-linked role for Security Center</a>.</para>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call this operation, make sure that the <b>ActionTrail data delivery</b> switch is turned on. For more information, see <a href="https://help.aliyun.com/document_detail/197302.html">Access control</a>.</para>
+        /// <para>Before you call this operation, you must turn on the <b>ActionTrail data delivery</b> switch. For more information, see <a href="https://help.aliyun.com/document_detail/197302.html">Access control</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15190,6 +15422,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -15217,10 +15453,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>ActionTrail data delivery</b> feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the <b>ActionTrail data delivery</b> switch in the Security Center console and authorize the service-linked role for Security Center (<b>AliyunServiceRoleForSas</b>) to deliver ActionTrail data to the Logstore of Security Center.
-        /// For more information about the <b>AliyunServiceRoleForSas</b> service-linked role for Security Center, see <a href="https://help.aliyun.com/document_detail/460226.html">Service-linked role for Security Center</a>.</para>
+        /// <para>The <b>ActionTrail data delivery</b> feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the <b>ActionTrail data delivery</b> switch in the Security Center console and authorize the service-linked role for Security Center (<b>AliyunServiceRoleForSas</b>) to deliver ActionTrail data to a Logstore in Security Center.
+        /// For more information about the <b>AliyunServiceRoleForSas</b> service-linked role, see <a href="https://help.aliyun.com/document_detail/460226.html">Service-linked role for Security Center</a>.</para>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call this operation, make sure that the <b>ActionTrail data delivery</b> switch is turned on. For more information, see <a href="https://help.aliyun.com/document_detail/197302.html">Access control</a>.</para>
+        /// <para>Before you call this operation, you must turn on the <b>ActionTrail data delivery</b> switch. For more information, see <a href="https://help.aliyun.com/document_detail/197302.html">Access control</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15243,10 +15479,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>ActionTrail data delivery</b> feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the <b>ActionTrail data delivery</b> switch in the Security Center console and authorize the service-linked role for Security Center (<b>AliyunServiceRoleForSas</b>) to deliver ActionTrail data to the Logstore of Security Center.
-        /// For more information about the <b>AliyunServiceRoleForSas</b> service-linked role for Security Center, see <a href="https://help.aliyun.com/document_detail/460226.html">Service-linked role for Security Center</a>.</para>
+        /// <para>The <b>ActionTrail data delivery</b> feature requires authorization for Cloud Security Posture Management (CSPM) and security alerts to read ActionTrail data. Therefore, you must turn on the <b>ActionTrail data delivery</b> switch in the Security Center console and authorize the service-linked role for Security Center (<b>AliyunServiceRoleForSas</b>) to deliver ActionTrail data to a Logstore in Security Center.
+        /// For more information about the <b>AliyunServiceRoleForSas</b> service-linked role, see <a href="https://help.aliyun.com/document_detail/460226.html">Service-linked role for Security Center</a>.</para>
         /// <h3>Before you begin</h3>
-        /// <para>Before you call this operation, make sure that the <b>ActionTrail data delivery</b> switch is turned on. For more information, see <a href="https://help.aliyun.com/document_detail/197302.html">Access control</a>.</para>
+        /// <para>Before you call this operation, you must turn on the <b>ActionTrail data delivery</b> switch. For more information, see <a href="https://help.aliyun.com/document_detail/197302.html">Access control</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16876,7 +17112,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete attack path sensitive asset.</para>
+        /// <para>Deletes sensitive assets in an attack path.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16918,7 +17154,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete attack path sensitive asset.</para>
+        /// <para>Deletes sensitive assets in an attack path.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16960,7 +17196,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete attack path sensitive asset.</para>
+        /// <para>Deletes sensitive assets in an attack path.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16978,7 +17214,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete attack path sensitive asset.</para>
+        /// <para>Deletes sensitive assets in an attack path.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16996,7 +17232,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an attack path whitelist entry.</para>
+        /// <para>Deletes an attack path whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17038,7 +17274,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an attack path whitelist entry.</para>
+        /// <para>Deletes an attack path whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17080,7 +17316,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an attack path whitelist entry.</para>
+        /// <para>Deletes an attack path whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17098,7 +17334,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an attack path whitelist entry.</para>
+        /// <para>Deletes an attack path whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18060,7 +18296,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Deletes one or more custom check items in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18080,6 +18316,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckIds))
             {
                 query["CheckIds"] = request.CheckIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -18102,7 +18342,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Deletes one or more custom check items in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18122,6 +18362,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckIds))
             {
                 query["CheckIds"] = request.CheckIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -18144,7 +18388,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Deletes one or more custom check items in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18162,7 +18406,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes user-defined check items in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Deletes one or more custom check items in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18180,7 +18424,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.</para>
+        /// <para>Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM). You can delete standards, requirements, and sections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18205,6 +18449,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PolicyType"] = request.PolicyType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -18226,7 +18474,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.</para>
+        /// <para>Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM). You can delete standards, requirements, and sections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18251,6 +18499,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PolicyType"] = request.PolicyType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -18272,7 +18524,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.</para>
+        /// <para>Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM). You can delete standards, requirements, and sections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18290,7 +18542,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete custom scope directories in Cloud Security Posture Management (CSPM) custom checks. You can remove assigned standards, requirements, or sections.</para>
+        /// <para>Deletes custom categories for custom check items in Cloud Security Posture Management (CSPM). You can delete standards, requirements, and sections.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19412,7 +19664,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a web tamper-proofing rule.</para>
+        /// <para>Deletes a file protection rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19436,6 +19688,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeIdList))
             {
                 query["ExcludeIdList"] = request.ExcludeIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdList))
             {
@@ -19478,7 +19734,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a web tamper-proofing rule.</para>
+        /// <para>Deletes a file protection rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19502,6 +19758,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeIdList))
             {
                 query["ExcludeIdList"] = request.ExcludeIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdList))
             {
@@ -19544,7 +19804,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a web tamper-proofing rule.</para>
+        /// <para>Deletes a file protection rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19562,7 +19822,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a web tamper-proofing rule.</para>
+        /// <para>Deletes a file protection rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20104,7 +20364,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified honeypot template configuration.</para>
+        /// <para>Deletes the configuration of a specified honeypot template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20150,7 +20410,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified honeypot template configuration.</para>
+        /// <para>Deletes the configuration of a specified honeypot template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20196,7 +20456,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified honeypot template configuration.</para>
+        /// <para>Deletes the configuration of a specified honeypot template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20214,7 +20474,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified honeypot template configuration.</para>
+        /// <para>Deletes the configuration of a specified honeypot template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20232,7 +20492,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified probe.</para>
+        /// <para>Deletes a specified honeypot probe.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20278,7 +20538,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified probe.</para>
+        /// <para>Deletes a specified honeypot probe.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20324,7 +20584,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified probe.</para>
+        /// <para>Deletes a specified honeypot probe.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20342,7 +20602,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a specified probe.</para>
+        /// <para>Deletes a specified honeypot probe.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20360,7 +20620,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete the probe service.</para>
+        /// <para>Deletes the probe service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20410,7 +20670,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete the probe service.</para>
+        /// <para>Deletes the probe service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20460,7 +20720,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete the probe service.</para>
+        /// <para>Deletes the probe service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20478,7 +20738,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Delete the probe service.</para>
+        /// <para>Deletes the probe service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21509,6 +21769,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["AliyunYundunGatewayProjectName"] = request.AliyunYundunGatewayProjectName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
             {
                 query["Id"] = request.Id;
@@ -21562,6 +21826,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AliyunYundunGatewayProjectName))
             {
                 query["AliyunYundunGatewayProjectName"] = request.AliyunYundunGatewayProjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Id))
             {
@@ -22916,7 +23184,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes ActionTrail data delivery.</para>
+        /// <para>Deletes the ActionTrail data delivery.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22936,6 +23204,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -22958,7 +23230,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes ActionTrail data delivery.</para>
+        /// <para>Deletes the ActionTrail data delivery.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22978,6 +23250,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -23000,7 +23276,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes ActionTrail data delivery.</para>
+        /// <para>Deletes the ActionTrail data delivery.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23018,7 +23294,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes ActionTrail data delivery.</para>
+        /// <para>Deletes the ActionTrail data delivery.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23716,7 +23992,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more Unknown Threat Detect processes.</para>
+        /// <para>Deletes intelligent behavior analytics processes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23758,7 +24034,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more Unknown Threat Detect processes.</para>
+        /// <para>Deletes intelligent behavior analytics processes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23800,7 +24076,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more Unknown Threat Detect processes.</para>
+        /// <para>Deletes intelligent behavior analytics processes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23818,7 +24094,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes one or more Unknown Threat Detect processes.</para>
+        /// <para>Deletes intelligent behavior analytics processes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23836,7 +24112,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a behavior analytics policy.</para>
+        /// <para>Deletes the intelligent behavior analytics policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23878,7 +24154,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a behavior analytics policy.</para>
+        /// <para>Deletes the intelligent behavior analytics policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23920,7 +24196,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a behavior analytics policy.</para>
+        /// <para>Deletes the intelligent behavior analytics policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23938,7 +24214,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a behavior analytics policy.</para>
+        /// <para>Deletes the intelligent behavior analytics policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24348,9 +24624,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the overview of user AI assets.</para>
+        /// <para>Retrieves an overview of AI assets.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAIAssetSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -24358,9 +24637,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAIAssetSummaryResponse
         /// </returns>
-        public DescribeAIAssetSummaryResponse DescribeAIAssetSummaryWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeAIAssetSummaryResponse DescribeAIAssetSummaryWithOptions(DescribeAIAssetSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAIAssetSummary",
@@ -24378,9 +24666,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the overview of user AI assets.</para>
+        /// <para>Retrieves an overview of AI assets.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAIAssetSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -24388,9 +24679,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAIAssetSummaryResponse
         /// </returns>
-        public async Task<DescribeAIAssetSummaryResponse> DescribeAIAssetSummaryWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeAIAssetSummaryResponse> DescribeAIAssetSummaryWithOptionsAsync(DescribeAIAssetSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAIAssetSummary",
@@ -24408,30 +24708,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the overview of user AI assets.</para>
+        /// <para>Retrieves an overview of AI assets.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAIAssetSummaryRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeAIAssetSummaryResponse
         /// </returns>
-        public DescribeAIAssetSummaryResponse DescribeAIAssetSummary()
+        public DescribeAIAssetSummaryResponse DescribeAIAssetSummary(DescribeAIAssetSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeAIAssetSummaryWithOptions(runtime);
+            return DescribeAIAssetSummaryWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the overview of user AI assets.</para>
+        /// <para>Retrieves an overview of AI assets.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAIAssetSummaryRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeAIAssetSummaryResponse
         /// </returns>
-        public async Task<DescribeAIAssetSummaryResponse> DescribeAIAssetSummaryAsync()
+        public async Task<DescribeAIAssetSummaryResponse> DescribeAIAssetSummaryAsync(DescribeAIAssetSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeAIAssetSummaryWithOptionsAsync(runtime);
+            return await DescribeAIAssetSummaryWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -24564,7 +24872,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about leaked AccessKey pairs in your assets.</para>
+        /// <para>Queries the leaked AccessKey information in your assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24626,7 +24934,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about leaked AccessKey pairs in your assets.</para>
+        /// <para>Queries the leaked AccessKey information in your assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24688,7 +24996,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about leaked AccessKey pairs in your assets.</para>
+        /// <para>Queries the leaked AccessKey information in your assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24706,7 +25014,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about leaked AccessKey pairs in your assets.</para>
+        /// <para>Queries the leaked AccessKey information in your assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25756,9 +26064,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of all server assets, including asset group IDs and asset names.</para>
+        /// <para>Queries the list of all server assets, including asset group IDs and asset names.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAllEntityRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -25766,9 +26077,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAllEntityResponse
         /// </returns>
-        public DescribeAllEntityResponse DescribeAllEntityWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeAllEntityResponse DescribeAllEntityWithOptions(DescribeAllEntityRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAllEntity",
@@ -25786,9 +26106,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of all server assets, including asset group IDs and asset names.</para>
+        /// <para>Queries the list of all server assets, including asset group IDs and asset names.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAllEntityRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -25796,9 +26119,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAllEntityResponse
         /// </returns>
-        public async Task<DescribeAllEntityResponse> DescribeAllEntityWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeAllEntityResponse> DescribeAllEntityWithOptionsAsync(DescribeAllEntityRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAllEntity",
@@ -25816,30 +26148,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of all server assets, including asset group IDs and asset names.</para>
+        /// <para>Queries the list of all server assets, including asset group IDs and asset names.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAllEntityRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeAllEntityResponse
         /// </returns>
-        public DescribeAllEntityResponse DescribeAllEntity()
+        public DescribeAllEntityResponse DescribeAllEntity(DescribeAllEntityRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeAllEntityWithOptions(runtime);
+            return DescribeAllEntityWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of all server assets, including asset group IDs and asset names.</para>
+        /// <para>Queries the list of all server assets, including asset group IDs and asset names.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAllEntityRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeAllEntityResponse
         /// </returns>
-        public async Task<DescribeAllEntityResponse> DescribeAllEntityAsync()
+        public async Task<DescribeAllEntityResponse> DescribeAllEntityAsync(DescribeAllEntityRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeAllEntityWithOptionsAsync(runtime);
+            return await DescribeAllEntityWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -25964,7 +26304,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of all image baseline check items.</para>
+        /// <para>Queries the list of all image baseline checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26006,7 +26346,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of all image baseline check items.</para>
+        /// <para>Queries the list of all image baseline checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26048,7 +26388,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of all image baseline check items.</para>
+        /// <para>Queries the list of all image baseline checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26066,7 +26406,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of all image baseline check items.</para>
+        /// <para>Queries the list of all image baseline checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26399,6 +26739,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the application vulnerability scanning epoch.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAppVulScanCycleRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -26406,9 +26749,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAppVulScanCycleResponse
         /// </returns>
-        public DescribeAppVulScanCycleResponse DescribeAppVulScanCycleWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeAppVulScanCycleResponse DescribeAppVulScanCycleWithOptions(DescribeAppVulScanCycleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAppVulScanCycle",
@@ -26429,6 +26781,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the application vulnerability scanning epoch.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAppVulScanCycleRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -26436,9 +26791,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAppVulScanCycleResponse
         /// </returns>
-        public async Task<DescribeAppVulScanCycleResponse> DescribeAppVulScanCycleWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeAppVulScanCycleResponse> DescribeAppVulScanCycleWithOptionsAsync(DescribeAppVulScanCycleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAppVulScanCycle",
@@ -26459,13 +26823,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the application vulnerability scanning epoch.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAppVulScanCycleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeAppVulScanCycleResponse
         /// </returns>
-        public DescribeAppVulScanCycleResponse DescribeAppVulScanCycle()
+        public DescribeAppVulScanCycleResponse DescribeAppVulScanCycle(DescribeAppVulScanCycleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeAppVulScanCycleWithOptions(runtime);
+            return DescribeAppVulScanCycleWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -26473,13 +26841,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the application vulnerability scanning epoch.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAppVulScanCycleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeAppVulScanCycleResponse
         /// </returns>
-        public async Task<DescribeAppVulScanCycleResponse> DescribeAppVulScanCycleAsync()
+        public async Task<DescribeAppVulScanCycleResponse> DescribeAppVulScanCycleAsync(DescribeAppVulScanCycleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeAppVulScanCycleWithOptionsAsync(runtime);
+            return await DescribeAppVulScanCycleWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Deprecated</b></term>
@@ -26488,12 +26860,12 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details and extended information of a server asset by UUID.</para>
+        /// <para>Queries the details and extended information of a server asset based on the UUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is about to be deprecated. Call the <a href="~~GetAssetDetailByUuid~~">GetAssetDetailByUuid</a> operation to obtain asset details.</para>
+        /// <para>This service will be retired soon. Call the <a href="~~GetAssetDetailByUuid~~">GetAssetDetailByUuid</a> operation to obtain asset details.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26549,12 +26921,12 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details and extended information of a server asset by UUID.</para>
+        /// <para>Queries the details and extended information of a server asset based on the UUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is about to be deprecated. Call the <a href="~~GetAssetDetailByUuid~~">GetAssetDetailByUuid</a> operation to obtain asset details.</para>
+        /// <para>This service will be retired soon. Call the <a href="~~GetAssetDetailByUuid~~">GetAssetDetailByUuid</a> operation to obtain asset details.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26610,12 +26982,12 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details and extended information of a server asset by UUID.</para>
+        /// <para>Queries the details and extended information of a server asset based on the UUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is about to be deprecated. Call the <a href="~~GetAssetDetailByUuid~~">GetAssetDetailByUuid</a> operation to obtain asset details.</para>
+        /// <para>This service will be retired soon. Call the <a href="~~GetAssetDetailByUuid~~">GetAssetDetailByUuid</a> operation to obtain asset details.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26639,12 +27011,12 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details and extended information of a server asset by UUID.</para>
+        /// <para>Queries the details and extended information of a server asset based on the UUID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is about to be deprecated. Call the <a href="~~GetAssetDetailByUuid~~">GetAssetDetailByUuid</a> operation to obtain asset details.</para>
+        /// <para>This service will be retired soon. Call the <a href="~~GetAssetDetailByUuid~~">GetAssetDetailByUuid</a> operation to obtain asset details.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26800,9 +27172,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the core count statistics information of assets that are protected by Security Center.</para>
+        /// <para>Queries the statistics information on the number of cores for assets protected by Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAssetSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -26810,9 +27185,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAssetSummaryResponse
         /// </returns>
-        public DescribeAssetSummaryResponse DescribeAssetSummaryWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeAssetSummaryResponse DescribeAssetSummaryWithOptions(DescribeAssetSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAssetSummary",
@@ -26830,9 +27214,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the core count statistics information of assets that are protected by Security Center.</para>
+        /// <para>Queries the statistics information on the number of cores for assets protected by Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAssetSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -26840,9 +27227,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAssetSummaryResponse
         /// </returns>
-        public async Task<DescribeAssetSummaryResponse> DescribeAssetSummaryWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeAssetSummaryResponse> DescribeAssetSummaryWithOptionsAsync(DescribeAssetSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAssetSummary",
@@ -26860,30 +27256,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the core count statistics information of assets that are protected by Security Center.</para>
+        /// <para>Queries the statistics information on the number of cores for assets protected by Security Center.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAssetSummaryRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeAssetSummaryResponse
         /// </returns>
-        public DescribeAssetSummaryResponse DescribeAssetSummary()
+        public DescribeAssetSummaryResponse DescribeAssetSummary(DescribeAssetSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeAssetSummaryWithOptions(runtime);
+            return DescribeAssetSummaryWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the core count statistics information of assets that are protected by Security Center.</para>
+        /// <para>Queries the statistics information on the number of cores for assets protected by Security Center.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAssetSummaryRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeAssetSummaryResponse
         /// </returns>
-        public async Task<DescribeAssetSummaryResponse> DescribeAssetSummaryAsync()
+        public async Task<DescribeAssetSummaryResponse> DescribeAssetSummaryAsync(DescribeAssetSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeAssetSummaryWithOptionsAsync(runtime);
+            return await DescribeAssetSummaryWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -27172,7 +27576,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of attack analysis.</para>
+        /// <para>Queries attack analysis data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27248,7 +27652,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of attack analysis.</para>
+        /// <para>Queries attack analysis data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27324,7 +27728,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of attack analysis.</para>
+        /// <para>Queries attack analysis data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27348,7 +27752,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of attack analysis.</para>
+        /// <para>Queries attack analysis data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27368,7 +27772,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of witnesses.</para>
+        /// <para>Queries attestors.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27426,7 +27830,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of witnesses.</para>
+        /// <para>Queries attestors.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27484,7 +27888,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of witnesses.</para>
+        /// <para>Queries attestors.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27502,7 +27906,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of witnesses.</para>
+        /// <para>Queries attestors.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -27520,9 +27924,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.</para>
+        /// <para>Queries the number of days that Security Center retains vulnerabilities before automatic deletion.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAutoDelConfigRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -27530,9 +27937,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAutoDelConfigResponse
         /// </returns>
-        public DescribeAutoDelConfigResponse DescribeAutoDelConfigWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeAutoDelConfigResponse DescribeAutoDelConfigWithOptions(DescribeAutoDelConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAutoDelConfig",
@@ -27550,9 +27966,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.</para>
+        /// <para>Queries the number of days that Security Center retains vulnerabilities before automatic deletion.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeAutoDelConfigRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -27560,9 +27979,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeAutoDelConfigResponse
         /// </returns>
-        public async Task<DescribeAutoDelConfigResponse> DescribeAutoDelConfigWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeAutoDelConfigResponse> DescribeAutoDelConfigWithOptionsAsync(DescribeAutoDelConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeAutoDelConfig",
@@ -27580,30 +28008,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.</para>
+        /// <para>Queries the number of days that Security Center retains vulnerabilities before automatic deletion.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAutoDelConfigRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeAutoDelConfigResponse
         /// </returns>
-        public DescribeAutoDelConfigResponse DescribeAutoDelConfig()
+        public DescribeAutoDelConfigResponse DescribeAutoDelConfig(DescribeAutoDelConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeAutoDelConfigWithOptions(runtime);
+            return DescribeAutoDelConfigWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of days during which a detected vulnerability is retained before the vulnerability is automatically deleted.</para>
+        /// <para>Queries the number of days that Security Center retains vulnerabilities before automatic deletion.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeAutoDelConfigRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeAutoDelConfigResponse
         /// </returns>
-        public async Task<DescribeAutoDelConfigResponse> DescribeAutoDelConfigAsync()
+        public async Task<DescribeAutoDelConfigResponse> DescribeAutoDelConfigAsync(DescribeAutoDelConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeAutoDelConfigWithOptionsAsync(runtime);
+            return await DescribeAutoDelConfigWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -28452,14 +28888,17 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the data of anti-ransomware restoration tasks.</para>
+        /// <para>Queries the statistics of anti-ransomware restoration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the <b>Restored</b> and <b>Restoring</b> states.</para>
+        /// <para>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of <b>restored</b> and <b>restoring</b> tasks.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// DescribeBackupRestoreCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -28467,9 +28906,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeBackupRestoreCountResponse
         /// </returns>
-        public DescribeBackupRestoreCountResponse DescribeBackupRestoreCountWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeBackupRestoreCountResponse DescribeBackupRestoreCountWithOptions(DescribeBackupRestoreCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeBackupRestoreCount",
@@ -28487,14 +28935,17 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the data of anti-ransomware restoration tasks.</para>
+        /// <para>Queries the statistics of anti-ransomware restoration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the <b>Restored</b> and <b>Restoring</b> states.</para>
+        /// <para>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of <b>restored</b> and <b>restoring</b> tasks.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// DescribeBackupRestoreCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -28502,9 +28953,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeBackupRestoreCountResponse
         /// </returns>
-        public async Task<DescribeBackupRestoreCountResponse> DescribeBackupRestoreCountWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeBackupRestoreCountResponse> DescribeBackupRestoreCountWithOptionsAsync(DescribeBackupRestoreCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeBackupRestoreCount",
@@ -28522,40 +28982,48 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the data of anti-ransomware restoration tasks.</para>
+        /// <para>Queries the statistics of anti-ransomware restoration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the <b>Restored</b> and <b>Restoring</b> states.</para>
+        /// <para>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of <b>restored</b> and <b>restoring</b> tasks.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeBackupRestoreCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeBackupRestoreCountResponse
         /// </returns>
-        public DescribeBackupRestoreCountResponse DescribeBackupRestoreCount()
+        public DescribeBackupRestoreCountResponse DescribeBackupRestoreCount(DescribeBackupRestoreCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeBackupRestoreCountWithOptions(runtime);
+            return DescribeBackupRestoreCountWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the data of anti-ransomware restoration tasks.</para>
+        /// <para>Queries the statistics of anti-ransomware restoration tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of anti-ransomware restoration tasks in the <b>Restored</b> and <b>Restoring</b> states.</para>
+        /// <para>If you have created anti-ransomware restoration tasks, you can call this operation to query the number of <b>restored</b> and <b>restoring</b> tasks.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeBackupRestoreCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeBackupRestoreCountResponse
         /// </returns>
-        public async Task<DescribeBackupRestoreCountResponse> DescribeBackupRestoreCountAsync()
+        public async Task<DescribeBackupRestoreCountResponse> DescribeBackupRestoreCountAsync(DescribeBackupRestoreCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeBackupRestoreCountWithOptionsAsync(runtime);
+            return await DescribeBackupRestoreCountWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -29019,6 +29487,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Check if the asset can be sold by VPC</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCanAccessVpcSaleRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -29026,9 +29497,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeCanAccessVpcSaleResponse
         /// </returns>
-        public DescribeCanAccessVpcSaleResponse DescribeCanAccessVpcSaleWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeCanAccessVpcSaleResponse DescribeCanAccessVpcSaleWithOptions(DescribeCanAccessVpcSaleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeCanAccessVpcSale",
@@ -29049,6 +29529,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Check if the asset can be sold by VPC</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCanAccessVpcSaleRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -29056,9 +29539,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeCanAccessVpcSaleResponse
         /// </returns>
-        public async Task<DescribeCanAccessVpcSaleResponse> DescribeCanAccessVpcSaleWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeCanAccessVpcSaleResponse> DescribeCanAccessVpcSaleWithOptionsAsync(DescribeCanAccessVpcSaleRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeCanAccessVpcSale",
@@ -29079,13 +29571,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Check if the asset can be sold by VPC</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCanAccessVpcSaleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeCanAccessVpcSaleResponse
         /// </returns>
-        public DescribeCanAccessVpcSaleResponse DescribeCanAccessVpcSale()
+        public DescribeCanAccessVpcSaleResponse DescribeCanAccessVpcSale(DescribeCanAccessVpcSaleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeCanAccessVpcSaleWithOptions(runtime);
+            return DescribeCanAccessVpcSaleWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -29093,13 +29589,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Check if the asset can be sold by VPC</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCanAccessVpcSaleRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeCanAccessVpcSaleResponse
         /// </returns>
-        public async Task<DescribeCanAccessVpcSaleResponse> DescribeCanAccessVpcSaleAsync()
+        public async Task<DescribeCanAccessVpcSaleResponse> DescribeCanAccessVpcSaleAsync(DescribeCanAccessVpcSaleRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeCanAccessVpcSaleWithOptionsAsync(runtime);
+            return await DescribeCanAccessVpcSaleWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -29443,6 +29943,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Checks the permissions on the trial use of Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCanTrySasRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -29450,9 +29953,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeCanTrySasResponse
         /// </returns>
-        public DescribeCanTrySasResponse DescribeCanTrySasWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeCanTrySasResponse DescribeCanTrySasWithOptions(DescribeCanTrySasRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeCanTrySas",
@@ -29473,6 +29985,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Checks the permissions on the trial use of Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCanTrySasRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -29480,9 +29995,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeCanTrySasResponse
         /// </returns>
-        public async Task<DescribeCanTrySasResponse> DescribeCanTrySasWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeCanTrySasResponse> DescribeCanTrySasWithOptionsAsync(DescribeCanTrySasRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeCanTrySas",
@@ -29503,13 +30027,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Checks the permissions on the trial use of Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCanTrySasRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeCanTrySasResponse
         /// </returns>
-        public DescribeCanTrySasResponse DescribeCanTrySas()
+        public DescribeCanTrySasResponse DescribeCanTrySas(DescribeCanTrySasRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeCanTrySasWithOptions(runtime);
+            return DescribeCanTrySasWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -29517,13 +30045,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Checks the permissions on the trial use of Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCanTrySasRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeCanTrySasResponse
         /// </returns>
-        public async Task<DescribeCanTrySasResponse> DescribeCanTrySasAsync()
+        public async Task<DescribeCanTrySasResponse> DescribeCanTrySasAsync(DescribeCanTrySasRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeCanTrySasWithOptionsAsync(runtime);
+            return await DescribeCanTrySasWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -30216,7 +30748,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of alerts that are triggered by a check item.</para>
+        /// <para>Queries the number of alerts for a check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30233,10 +30765,6 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AliUid))
-            {
-                query["AliUid"] = request.AliUid;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckId))
             {
                 query["CheckId"] = request.CheckId;
@@ -30270,7 +30798,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of alerts that are triggered by a check item.</para>
+        /// <para>Queries the number of alerts for a check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30287,10 +30815,6 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AliUid))
-            {
-                query["AliUid"] = request.AliUid;
-            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckId))
             {
                 query["CheckId"] = request.CheckId;
@@ -30324,7 +30848,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of alerts that are triggered by a check item.</para>
+        /// <para>Queries the number of alerts for a check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30342,7 +30866,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of alerts that are triggered by a check item.</para>
+        /// <para>Queries the number of alerts for a check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30720,7 +31244,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.</para>
+        /// <para>Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30818,7 +31342,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.</para>
+        /// <para>Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30916,7 +31440,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.</para>
+        /// <para>Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30934,7 +31458,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of baseline check results, such as the number of servers checked, the number of check items, and the latest check pass rate.</para>
+        /// <para>Queries the statistics of baseline check results, such as the number of servers checked, the number of baseline check items, and the recent check pass rate.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31169,6 +31693,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StrategyTag))
             {
                 query["StrategyTag"] = request.StrategyTag;
@@ -31215,6 +31743,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StrategyTag))
             {
                 query["StrategyTag"] = request.StrategyTag;
@@ -31280,7 +31812,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the server configuration information for clients with different tags.</para>
+        /// <para>Queries the machine configuration information for clients with different tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31297,6 +31829,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
             {
                 query["Tag"] = request.Tag;
@@ -31326,7 +31862,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the server configuration information for clients with different tags.</para>
+        /// <para>Queries the machine configuration information for clients with different tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31343,6 +31879,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
             {
                 query["Tag"] = request.Tag;
@@ -31372,7 +31912,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the server configuration information for clients with different tags.</para>
+        /// <para>Queries the machine configuration information for clients with different tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31390,7 +31930,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the server configuration information for clients with different tags.</para>
+        /// <para>Queries the machine configuration information for clients with different tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33300,7 +33840,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global configuration of the main switch.</para>
+        /// <para>Queries the global configuration of the master switch.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33317,6 +33857,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -33346,7 +33890,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global configuration of the main switch.</para>
+        /// <para>Queries the global configuration of the master switch.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33363,6 +33907,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -33392,7 +33940,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global configuration of the main switch.</para>
+        /// <para>Queries the global configuration of the master switch.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33410,7 +33958,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the global configuration of the main switch.</para>
+        /// <para>Queries the global configuration of the master switch.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33676,7 +34224,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the servers configured for a specified switch type.</para>
+        /// <para>Queries the server information configured for a specified switch type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33693,6 +34241,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -33722,7 +34274,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the servers configured for a specified switch type.</para>
+        /// <para>Queries the server information configured for a specified switch type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33739,6 +34291,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -33768,7 +34324,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the servers configured for a specified switch type.</para>
+        /// <para>Queries the server information configured for a specified switch type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33786,7 +34342,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the servers configured for a specified switch type.</para>
+        /// <para>Queries the server information configured for a specified switch type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34089,6 +34645,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["GroupField"] = request.GroupField;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeMulticloud))
+            {
+                query["IncludeMulticloud"] = request.IncludeMulticloud;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Value))
             {
                 query["Value"] = request.Value;
@@ -34134,6 +34694,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupField))
             {
                 query["GroupField"] = request.GroupField;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeMulticloud))
+            {
+                query["IncludeMulticloud"] = request.IncludeMulticloud;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Value))
             {
@@ -34196,9 +34760,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistical information about containers.</para>
+        /// <para>Queries container statistics.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeContainerFieldStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -34206,9 +34773,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeContainerFieldStatisticsResponse
         /// </returns>
-        public DescribeContainerFieldStatisticsResponse DescribeContainerFieldStatisticsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeContainerFieldStatisticsResponse DescribeContainerFieldStatisticsWithOptions(DescribeContainerFieldStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeContainerFieldStatistics",
@@ -34226,9 +34802,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistical information about containers.</para>
+        /// <para>Queries container statistics.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeContainerFieldStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -34236,9 +34815,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeContainerFieldStatisticsResponse
         /// </returns>
-        public async Task<DescribeContainerFieldStatisticsResponse> DescribeContainerFieldStatisticsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeContainerFieldStatisticsResponse> DescribeContainerFieldStatisticsWithOptionsAsync(DescribeContainerFieldStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeContainerFieldStatistics",
@@ -34256,30 +34844,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistical information about containers.</para>
+        /// <para>Queries container statistics.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeContainerFieldStatisticsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeContainerFieldStatisticsResponse
         /// </returns>
-        public DescribeContainerFieldStatisticsResponse DescribeContainerFieldStatistics()
+        public DescribeContainerFieldStatisticsResponse DescribeContainerFieldStatistics(DescribeContainerFieldStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeContainerFieldStatisticsWithOptions(runtime);
+            return DescribeContainerFieldStatisticsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistical information about containers.</para>
+        /// <para>Queries container statistics.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeContainerFieldStatisticsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeContainerFieldStatisticsResponse
         /// </returns>
-        public async Task<DescribeContainerFieldStatisticsResponse> DescribeContainerFieldStatisticsAsync()
+        public async Task<DescribeContainerFieldStatisticsResponse> DescribeContainerFieldStatisticsAsync(DescribeContainerFieldStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeContainerFieldStatisticsWithOptionsAsync(runtime);
+            return await DescribeContainerFieldStatisticsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -34679,6 +35275,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the Kritis status of a Container Service for Kubernetes cluster.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DescribeContainerServiceK8sClusterKritisStatusRequest
         /// </param>
@@ -34728,6 +35329,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Queries the Kritis status of a Container Service for Kubernetes cluster.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeContainerServiceK8sClusterKritisStatusRequest
@@ -34779,6 +35385,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the Kritis status of a Container Service for Kubernetes cluster.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DescribeContainerServiceK8sClusterKritisStatusRequest
         /// </param>
@@ -34796,6 +35407,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Queries the Kritis status of a Container Service for Kubernetes cluster.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号已开通容器服务 ACK 且目标集群已接入云安全中心；未开通 ACK 时本接口返回 AckFailure。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeContainerServiceK8sClusterKritisStatusRequest
@@ -35407,6 +36023,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the number of images that are not scanned.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCountNotScannedImageRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -35414,9 +36033,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeCountNotScannedImageResponse
         /// </returns>
-        public DescribeCountNotScannedImageResponse DescribeCountNotScannedImageWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeCountNotScannedImageResponse DescribeCountNotScannedImageWithOptions(DescribeCountNotScannedImageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeCountNotScannedImage",
@@ -35437,6 +36065,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the number of images that are not scanned.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCountNotScannedImageRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -35444,9 +36075,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeCountNotScannedImageResponse
         /// </returns>
-        public async Task<DescribeCountNotScannedImageResponse> DescribeCountNotScannedImageWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeCountNotScannedImageResponse> DescribeCountNotScannedImageWithOptionsAsync(DescribeCountNotScannedImageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeCountNotScannedImage",
@@ -35467,13 +36107,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the number of images that are not scanned.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCountNotScannedImageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeCountNotScannedImageResponse
         /// </returns>
-        public DescribeCountNotScannedImageResponse DescribeCountNotScannedImage()
+        public DescribeCountNotScannedImageResponse DescribeCountNotScannedImage(DescribeCountNotScannedImageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeCountNotScannedImageWithOptions(runtime);
+            return DescribeCountNotScannedImageWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -35481,13 +36125,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the number of images that are not scanned.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCountNotScannedImageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeCountNotScannedImageResponse
         /// </returns>
-        public async Task<DescribeCountNotScannedImageResponse> DescribeCountNotScannedImageAsync()
+        public async Task<DescribeCountNotScannedImageResponse> DescribeCountNotScannedImageAsync(DescribeCountNotScannedImageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeCountNotScannedImageWithOptionsAsync(runtime);
+            return await DescribeCountNotScannedImageWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -35495,6 +36143,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves statistics on scanned images.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCountScannedImageRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -35502,9 +36153,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeCountScannedImageResponse
         /// </returns>
-        public DescribeCountScannedImageResponse DescribeCountScannedImageWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeCountScannedImageResponse DescribeCountScannedImageWithOptions(DescribeCountScannedImageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeCountScannedImage",
@@ -35525,6 +36185,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves statistics on scanned images.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCountScannedImageRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -35532,9 +36195,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeCountScannedImageResponse
         /// </returns>
-        public async Task<DescribeCountScannedImageResponse> DescribeCountScannedImageWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeCountScannedImageResponse> DescribeCountScannedImageWithOptionsAsync(DescribeCountScannedImageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeCountScannedImage",
@@ -35555,13 +36227,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves statistics on scanned images.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCountScannedImageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeCountScannedImageResponse
         /// </returns>
-        public DescribeCountScannedImageResponse DescribeCountScannedImage()
+        public DescribeCountScannedImageResponse DescribeCountScannedImage(DescribeCountScannedImageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeCountScannedImageWithOptions(runtime);
+            return DescribeCountScannedImageWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -35569,13 +36245,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves statistics on scanned images.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeCountScannedImageRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeCountScannedImageResponse
         /// </returns>
-        public async Task<DescribeCountScannedImageResponse> DescribeCountScannedImageAsync()
+        public async Task<DescribeCountScannedImageResponse> DescribeCountScannedImageAsync(DescribeCountScannedImageRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeCountScannedImageWithOptionsAsync(runtime);
+            return await DescribeCountScannedImageWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -36468,7 +37148,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the OSS bucket that stores custom weak password files.</para>
+        /// <para>Retrieves the OSS bucket information for storing custom weak password files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36510,7 +37190,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the OSS bucket that stores custom weak password files.</para>
+        /// <para>Retrieves the OSS bucket information for storing custom weak password files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36552,7 +37232,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the OSS bucket that stores custom weak password files.</para>
+        /// <para>Retrieves the OSS bucket information for storing custom weak password files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36570,7 +37250,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the OSS bucket that stores custom weak password files.</para>
+        /// <para>Retrieves the OSS bucket information for storing custom weak password files.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37004,7 +37684,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the keywords used to generate a custom dictionary in custom weak password detection.</para>
+        /// <para>Retrieves the keywords used to generate custom dictionaries for custom weak passwords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37046,7 +37726,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the keywords used to generate a custom dictionary in custom weak password detection.</para>
+        /// <para>Retrieves the keywords used to generate custom dictionaries for custom weak passwords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37088,7 +37768,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the keywords used to generate a custom dictionary in custom weak password detection.</para>
+        /// <para>Retrieves the keywords used to generate custom dictionaries for custom weak passwords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37106,7 +37786,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the keywords used to generate a custom dictionary in custom weak password detection.</para>
+        /// <para>Retrieves the keywords used to generate custom dictionaries for custom weak passwords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37124,9 +37804,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the default installation version of the hybrid cloud proxy.</para>
+        /// <para>Queries the default installation version of the hybrid cloud agent.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeDefaultProxyInstallVersionRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -37134,9 +37817,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeDefaultProxyInstallVersionResponse
         /// </returns>
-        public DescribeDefaultProxyInstallVersionResponse DescribeDefaultProxyInstallVersionWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeDefaultProxyInstallVersionResponse DescribeDefaultProxyInstallVersionWithOptions(DescribeDefaultProxyInstallVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeDefaultProxyInstallVersion",
@@ -37154,9 +37846,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the default installation version of the hybrid cloud proxy.</para>
+        /// <para>Queries the default installation version of the hybrid cloud agent.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeDefaultProxyInstallVersionRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -37164,9 +37859,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeDefaultProxyInstallVersionResponse
         /// </returns>
-        public async Task<DescribeDefaultProxyInstallVersionResponse> DescribeDefaultProxyInstallVersionWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeDefaultProxyInstallVersionResponse> DescribeDefaultProxyInstallVersionWithOptionsAsync(DescribeDefaultProxyInstallVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeDefaultProxyInstallVersion",
@@ -37184,30 +37888,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the default installation version of the hybrid cloud proxy.</para>
+        /// <para>Queries the default installation version of the hybrid cloud agent.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeDefaultProxyInstallVersionRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeDefaultProxyInstallVersionResponse
         /// </returns>
-        public DescribeDefaultProxyInstallVersionResponse DescribeDefaultProxyInstallVersion()
+        public DescribeDefaultProxyInstallVersionResponse DescribeDefaultProxyInstallVersion(DescribeDefaultProxyInstallVersionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeDefaultProxyInstallVersionWithOptions(runtime);
+            return DescribeDefaultProxyInstallVersionWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the default installation version of the hybrid cloud proxy.</para>
+        /// <para>Queries the default installation version of the hybrid cloud agent.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeDefaultProxyInstallVersionRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeDefaultProxyInstallVersionResponse
         /// </returns>
-        public async Task<DescribeDefaultProxyInstallVersionResponse> DescribeDefaultProxyInstallVersionAsync()
+        public async Task<DescribeDefaultProxyInstallVersionResponse> DescribeDefaultProxyInstallVersionAsync(DescribeDefaultProxyInstallVersionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeDefaultProxyInstallVersionWithOptionsAsync(runtime);
+            return await DescribeDefaultProxyInstallVersionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -37348,7 +38060,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of your domain name assets.</para>
+        /// <para>Queries the number of domain name assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37390,7 +38102,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of your domain name assets.</para>
+        /// <para>Queries the number of domain name assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37432,7 +38144,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of your domain name assets.</para>
+        /// <para>Queries the number of domain name assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37450,7 +38162,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of your domain name assets.</para>
+        /// <para>Queries the number of domain name assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37468,8 +38180,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of your domain name assets.</para>
+        /// <para>Queries the details of your domain assets.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDomainDetailRequest
@@ -37514,8 +38231,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of your domain name assets.</para>
+        /// <para>Queries the details of your domain assets.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDomainDetailRequest
@@ -37560,8 +38282,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of your domain name assets.</para>
+        /// <para>Queries the details of your domain assets.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDomainDetailRequest
@@ -37578,8 +38305,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of your domain name assets.</para>
+        /// <para>Queries the details of your domain assets.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>DomainName 需为已接入云安全中心的域名资产，可通过 DescribeDomainList 查询当前账号的域名资产；资产列表中不存在的域名无法查询到详情。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDomainDetailRequest
@@ -37596,7 +38328,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about your domain name assets.</para>
+        /// <para>Queries the information about your domain name assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37654,7 +38386,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about your domain name assets.</para>
+        /// <para>Queries the information about your domain name assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37712,7 +38444,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about your domain name assets.</para>
+        /// <para>Queries the information about your domain name assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37730,7 +38462,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries information about your domain name assets.</para>
+        /// <para>Queries the information about your domain name assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37884,7 +38616,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.</para>
+        /// <para>Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37934,7 +38666,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.</para>
+        /// <para>Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37984,7 +38716,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.</para>
+        /// <para>Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38002,7 +38734,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries websites with risks and their associated security information from the website security report, including the number of vulnerabilities and alerts.</para>
+        /// <para>Queries the websites with risks in the website security report and their associated security information, including the number of vulnerabilities and alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38156,7 +38888,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of a website security report, including the number of websites and security events.</para>
+        /// <para>Queries the statistical data of website security reports, including the number of websites and security events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38202,7 +38934,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of a website security report, including the number of websites and security events.</para>
+        /// <para>Queries the statistical data of website security reports, including the number of websites and security events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38248,7 +38980,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of a website security report, including the number of websites and security events.</para>
+        /// <para>Queries the statistical data of website security reports, including the number of websites and security events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38266,7 +38998,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of a website security report, including the number of websites and security events.</para>
+        /// <para>Queries the statistical data of website security reports, including the number of websites and security events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38412,7 +39144,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the vulnerability list in a website security report.</para>
+        /// <para>Queries the list of vulnerabilities in the website security report.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38466,7 +39198,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the vulnerability list in a website security report.</para>
+        /// <para>Queries the list of vulnerabilities in the website security report.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38520,7 +39252,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the vulnerability list in a website security report.</para>
+        /// <para>Queries the list of vulnerabilities in the website security report.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38538,7 +39270,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the vulnerability list in a website security report.</para>
+        /// <para>Queries the list of vulnerabilities in the website security report.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38844,9 +39576,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the emergency vulnerability user authorization agreement.</para>
+        /// <para>Queries the user authorization agreement for urgent vulnerabilities.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeEmgUserAgreementRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -38854,9 +39589,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeEmgUserAgreementResponse
         /// </returns>
-        public DescribeEmgUserAgreementResponse DescribeEmgUserAgreementWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeEmgUserAgreementResponse DescribeEmgUserAgreementWithOptions(DescribeEmgUserAgreementRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeEmgUserAgreement",
@@ -38874,9 +39618,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the emergency vulnerability user authorization agreement.</para>
+        /// <para>Queries the user authorization agreement for urgent vulnerabilities.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeEmgUserAgreementRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -38884,9 +39631,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeEmgUserAgreementResponse
         /// </returns>
-        public async Task<DescribeEmgUserAgreementResponse> DescribeEmgUserAgreementWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeEmgUserAgreementResponse> DescribeEmgUserAgreementWithOptionsAsync(DescribeEmgUserAgreementRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeEmgUserAgreement",
@@ -38904,30 +39660,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the emergency vulnerability user authorization agreement.</para>
+        /// <para>Queries the user authorization agreement for urgent vulnerabilities.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeEmgUserAgreementRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeEmgUserAgreementResponse
         /// </returns>
-        public DescribeEmgUserAgreementResponse DescribeEmgUserAgreement()
+        public DescribeEmgUserAgreementResponse DescribeEmgUserAgreement(DescribeEmgUserAgreementRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeEmgUserAgreementWithOptions(runtime);
+            return DescribeEmgUserAgreementWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the emergency vulnerability user authorization agreement.</para>
+        /// <para>Queries the user authorization agreement for urgent vulnerabilities.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeEmgUserAgreementRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeEmgUserAgreementResponse
         /// </returns>
-        public async Task<DescribeEmgUserAgreementResponse> DescribeEmgUserAgreementAsync()
+        public async Task<DescribeEmgUserAgreementResponse> DescribeEmgUserAgreementAsync(DescribeEmgUserAgreementRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeEmgUserAgreementWithOptionsAsync(runtime);
+            return await DescribeEmgUserAgreementWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -40295,6 +41059,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of asset exposure analysis.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeExposedStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -40302,9 +41069,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeExposedStatisticsResponse
         /// </returns>
-        public DescribeExposedStatisticsResponse DescribeExposedStatisticsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeExposedStatisticsResponse DescribeExposedStatisticsWithOptions(DescribeExposedStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeExposedStatistics",
@@ -40325,6 +41101,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of asset exposure analysis.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeExposedStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -40332,9 +41111,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeExposedStatisticsResponse
         /// </returns>
-        public async Task<DescribeExposedStatisticsResponse> DescribeExposedStatisticsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeExposedStatisticsResponse> DescribeExposedStatisticsWithOptionsAsync(DescribeExposedStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeExposedStatistics",
@@ -40355,13 +41143,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of asset exposure analysis.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeExposedStatisticsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeExposedStatisticsResponse
         /// </returns>
-        public DescribeExposedStatisticsResponse DescribeExposedStatistics()
+        public DescribeExposedStatisticsResponse DescribeExposedStatistics(DescribeExposedStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeExposedStatisticsWithOptions(runtime);
+            return DescribeExposedStatisticsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -40369,13 +41161,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of asset exposure analysis.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeExposedStatisticsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeExposedStatisticsResponse
         /// </returns>
-        public async Task<DescribeExposedStatisticsResponse> DescribeExposedStatisticsAsync()
+        public async Task<DescribeExposedStatisticsResponse> DescribeExposedStatisticsAsync(DescribeExposedStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeExposedStatisticsWithOptionsAsync(runtime);
+            return await DescribeExposedStatisticsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -40708,9 +41504,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of vulnerability fixes used by a pay-as-you-go user.</para>
+        /// <para>Queries the number of vulnerability fixes used by pay-as-you-go users.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeFixUsedCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -40718,9 +41517,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeFixUsedCountResponse
         /// </returns>
-        public DescribeFixUsedCountResponse DescribeFixUsedCountWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeFixUsedCountResponse DescribeFixUsedCountWithOptions(DescribeFixUsedCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeFixUsedCount",
@@ -40738,9 +41546,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of vulnerability fixes used by a pay-as-you-go user.</para>
+        /// <para>Queries the number of vulnerability fixes used by pay-as-you-go users.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeFixUsedCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -40748,9 +41559,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeFixUsedCountResponse
         /// </returns>
-        public async Task<DescribeFixUsedCountResponse> DescribeFixUsedCountWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeFixUsedCountResponse> DescribeFixUsedCountWithOptionsAsync(DescribeFixUsedCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeFixUsedCount",
@@ -40768,30 +41588,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of vulnerability fixes used by a pay-as-you-go user.</para>
+        /// <para>Queries the number of vulnerability fixes used by pay-as-you-go users.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeFixUsedCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeFixUsedCountResponse
         /// </returns>
-        public DescribeFixUsedCountResponse DescribeFixUsedCount()
+        public DescribeFixUsedCountResponse DescribeFixUsedCount(DescribeFixUsedCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeFixUsedCountWithOptions(runtime);
+            return DescribeFixUsedCountWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of vulnerability fixes used by a pay-as-you-go user.</para>
+        /// <para>Queries the number of vulnerability fixes used by pay-as-you-go users.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeFixUsedCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeFixUsedCountResponse
         /// </returns>
-        public async Task<DescribeFixUsedCountResponse> DescribeFixUsedCountAsync()
+        public async Task<DescribeFixUsedCountResponse> DescribeFixUsedCountAsync(DescribeFixUsedCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeFixUsedCountWithOptionsAsync(runtime);
+            return await DescribeFixUsedCountWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -41212,7 +42040,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of containers based on the specified group type.</para>
+        /// <para>Queries a list of containers based on the group type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41245,6 +42073,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["GroupField"] = request.GroupField;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeMulticloud))
+            {
+                query["IncludeMulticloud"] = request.IncludeMulticloud;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LogicalExp))
             {
                 query["LogicalExp"] = request.LogicalExp;
@@ -41274,7 +42106,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of containers based on the specified group type.</para>
+        /// <para>Queries a list of containers based on the group type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41307,6 +42139,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["GroupField"] = request.GroupField;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeMulticloud))
+            {
+                query["IncludeMulticloud"] = request.IncludeMulticloud;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LogicalExp))
             {
                 query["LogicalExp"] = request.LogicalExp;
@@ -41336,7 +42172,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of containers based on the specified group type.</para>
+        /// <para>Queries a list of containers based on the group type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -41354,7 +42190,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of containers based on the specified group type.</para>
+        /// <para>Queries a list of containers based on the group type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42316,7 +43152,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of authorized honeypot instances.</para>
+        /// <para>Queries the number of honeypot instance authorizations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42358,7 +43194,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of authorized honeypot instances.</para>
+        /// <para>Queries the number of honeypot instance authorizations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42400,7 +43236,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of authorized honeypot instances.</para>
+        /// <para>Queries the number of honeypot instance authorizations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42418,7 +43254,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of authorized honeypot instances.</para>
+        /// <para>Queries the number of honeypot instance authorizations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42436,7 +43272,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top 5 VPCs or assets by number of security alerts.</para>
+        /// <para>Queries the top 5 VPCs or assets ranked by the number of security alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42490,7 +43326,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top 5 VPCs or assets by number of security alerts.</para>
+        /// <para>Queries the top 5 VPCs or assets ranked by the number of security alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42544,7 +43380,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top 5 VPCs or assets by number of security alerts.</para>
+        /// <para>Queries the top 5 VPCs or assets ranked by the number of security alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42562,7 +43398,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top 5 VPCs or assets by number of security alerts.</para>
+        /// <para>Queries the top 5 VPCs or assets ranked by the number of security alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45268,9 +46104,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the scheduled image fix configuration.</para>
+        /// <para>Queries the scheduled image repair configuration.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeImageFixCycleConfigRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -45278,9 +46117,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeImageFixCycleConfigResponse
         /// </returns>
-        public DescribeImageFixCycleConfigResponse DescribeImageFixCycleConfigWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeImageFixCycleConfigResponse DescribeImageFixCycleConfigWithOptions(DescribeImageFixCycleConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeImageFixCycleConfig",
@@ -45298,9 +46146,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the scheduled image fix configuration.</para>
+        /// <para>Queries the scheduled image repair configuration.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeImageFixCycleConfigRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -45308,9 +46159,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeImageFixCycleConfigResponse
         /// </returns>
-        public async Task<DescribeImageFixCycleConfigResponse> DescribeImageFixCycleConfigWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeImageFixCycleConfigResponse> DescribeImageFixCycleConfigWithOptionsAsync(DescribeImageFixCycleConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeImageFixCycleConfig",
@@ -45328,30 +46188,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the scheduled image fix configuration.</para>
+        /// <para>Queries the scheduled image repair configuration.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeImageFixCycleConfigRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeImageFixCycleConfigResponse
         /// </returns>
-        public DescribeImageFixCycleConfigResponse DescribeImageFixCycleConfig()
+        public DescribeImageFixCycleConfigResponse DescribeImageFixCycleConfig(DescribeImageFixCycleConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeImageFixCycleConfigWithOptions(runtime);
+            return DescribeImageFixCycleConfigWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the scheduled image fix configuration.</para>
+        /// <para>Queries the scheduled image repair configuration.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeImageFixCycleConfigRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeImageFixCycleConfigResponse
         /// </returns>
-        public async Task<DescribeImageFixCycleConfigResponse> DescribeImageFixCycleConfigAsync()
+        public async Task<DescribeImageFixCycleConfigResponse> DescribeImageFixCycleConfigAsync(DescribeImageFixCycleConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeImageFixCycleConfigWithOptionsAsync(runtime);
+            return await DescribeImageFixCycleConfigWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -45940,7 +46808,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of image information.</para>
+        /// <para>Retrieves a list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -45998,7 +46866,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of image information.</para>
+        /// <para>Retrieves a list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46056,7 +46924,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of image information.</para>
+        /// <para>Retrieves a list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -46074,7 +46942,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of image information.</para>
+        /// <para>Retrieves a list of images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47304,9 +48172,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.</para>
+        /// <para>Queries the number of images with security risk alerts, including vulnerabilities, baselines, and malicious samples.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeImageRiskLevelStatisticRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -47314,9 +48185,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeImageRiskLevelStatisticResponse
         /// </returns>
-        public DescribeImageRiskLevelStatisticResponse DescribeImageRiskLevelStatisticWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeImageRiskLevelStatisticResponse DescribeImageRiskLevelStatisticWithOptions(DescribeImageRiskLevelStatisticRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeImageRiskLevelStatistic",
@@ -47334,9 +48214,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.</para>
+        /// <para>Queries the number of images with security risk alerts, including vulnerabilities, baselines, and malicious samples.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeImageRiskLevelStatisticRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -47344,9 +48227,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeImageRiskLevelStatisticResponse
         /// </returns>
-        public async Task<DescribeImageRiskLevelStatisticResponse> DescribeImageRiskLevelStatisticWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeImageRiskLevelStatisticResponse> DescribeImageRiskLevelStatisticWithOptionsAsync(DescribeImageRiskLevelStatisticRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeImageRiskLevelStatistic",
@@ -47364,37 +48256,48 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.</para>
+        /// <para>Queries the number of images with security risk alerts, including vulnerabilities, baselines, and malicious samples.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeImageRiskLevelStatisticRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeImageRiskLevelStatisticResponse
         /// </returns>
-        public DescribeImageRiskLevelStatisticResponse DescribeImageRiskLevelStatistic()
+        public DescribeImageRiskLevelStatisticResponse DescribeImageRiskLevelStatistic(DescribeImageRiskLevelStatisticRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeImageRiskLevelStatisticWithOptions(runtime);
+            return DescribeImageRiskLevelStatisticWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of images that have security risk alerts, including vulnerabilities, baselines, and malicious sample risks.</para>
+        /// <para>Queries the number of images with security risk alerts, including vulnerabilities, baselines, and malicious samples.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeImageRiskLevelStatisticRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeImageRiskLevelStatisticResponse
         /// </returns>
-        public async Task<DescribeImageRiskLevelStatisticResponse> DescribeImageRiskLevelStatisticAsync()
+        public async Task<DescribeImageRiskLevelStatisticResponse> DescribeImageRiskLevelStatisticAsync(DescribeImageRiskLevelStatisticRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeImageRiskLevelStatisticWithOptionsAsync(runtime);
+            return await DescribeImageRiskLevelStatisticWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the authorization quota information for image security scanning.</para>
+        /// <para>Queries the authorization quota information for image scans.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeImageScanAuthCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -47402,9 +48305,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeImageScanAuthCountResponse
         /// </returns>
-        public DescribeImageScanAuthCountResponse DescribeImageScanAuthCountWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeImageScanAuthCountResponse DescribeImageScanAuthCountWithOptions(DescribeImageScanAuthCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeImageScanAuthCount",
@@ -47422,9 +48334,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the authorization quota information for image security scanning.</para>
+        /// <para>Queries the authorization quota information for image scans.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeImageScanAuthCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -47432,9 +48347,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeImageScanAuthCountResponse
         /// </returns>
-        public async Task<DescribeImageScanAuthCountResponse> DescribeImageScanAuthCountWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeImageScanAuthCountResponse> DescribeImageScanAuthCountWithOptionsAsync(DescribeImageScanAuthCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeImageScanAuthCount",
@@ -47452,30 +48376,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the authorization quota information for image security scanning.</para>
+        /// <para>Queries the authorization quota information for image scans.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeImageScanAuthCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeImageScanAuthCountResponse
         /// </returns>
-        public DescribeImageScanAuthCountResponse DescribeImageScanAuthCount()
+        public DescribeImageScanAuthCountResponse DescribeImageScanAuthCount(DescribeImageScanAuthCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeImageScanAuthCountWithOptions(runtime);
+            return DescribeImageScanAuthCountWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the authorization quota information for image security scanning.</para>
+        /// <para>Queries the authorization quota information for image scans.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeImageScanAuthCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeImageScanAuthCountResponse
         /// </returns>
-        public async Task<DescribeImageScanAuthCountResponse> DescribeImageScanAuthCountAsync()
+        public async Task<DescribeImageScanAuthCountResponse> DescribeImageScanAuthCountAsync(DescribeImageScanAuthCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeImageScanAuthCountWithOptionsAsync(runtime);
+            return await DescribeImageScanAuthCountWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -48040,17 +48972,20 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the risk statistics information of container image assets.</para>
+        /// <para>Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Security Center supports scanning container images only in <b>Enterprise instances</b> of Container Registry for security risks and provides statistics.</para>
+        /// <para>Security Center only supports scanning container images in <b>Enterprise Edition instances</b> of Container Registry for security risks and providing statistical data.</para>
         /// <remarks>
-        /// <para>Security Center does not support scanning container images in <b>default instances</b> of Container Registry for security risks and does not provide statistics for <b>default instances</b>.</para>
+        /// <para>Security Center does not support scanning container images in <b>Enterprise instances</b> of Container Registry for security risks, and does not provide statistical data for <b>Enterprise instances</b>.</para>
         /// </remarks>
         /// </description>
         /// 
+        /// <param name="request">
+        /// DescribeImageStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -48058,9 +48993,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeImageStatisticsResponse
         /// </returns>
-        public DescribeImageStatisticsResponse DescribeImageStatisticsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeImageStatisticsResponse DescribeImageStatisticsWithOptions(DescribeImageStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeImageStatistics",
@@ -48078,17 +49022,20 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the risk statistics information of container image assets.</para>
+        /// <para>Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Security Center supports scanning container images only in <b>Enterprise instances</b> of Container Registry for security risks and provides statistics.</para>
+        /// <para>Security Center only supports scanning container images in <b>Enterprise Edition instances</b> of Container Registry for security risks and providing statistical data.</para>
         /// <remarks>
-        /// <para>Security Center does not support scanning container images in <b>default instances</b> of Container Registry for security risks and does not provide statistics for <b>default instances</b>.</para>
+        /// <para>Security Center does not support scanning container images in <b>Enterprise instances</b> of Container Registry for security risks, and does not provide statistical data for <b>Enterprise instances</b>.</para>
         /// </remarks>
         /// </description>
         /// 
+        /// <param name="request">
+        /// DescribeImageStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -48096,9 +49043,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeImageStatisticsResponse
         /// </returns>
-        public async Task<DescribeImageStatisticsResponse> DescribeImageStatisticsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeImageStatisticsResponse> DescribeImageStatisticsWithOptionsAsync(DescribeImageStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeImageStatistics",
@@ -48116,46 +49072,54 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the risk statistics information of container image assets.</para>
+        /// <para>Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Security Center supports scanning container images only in <b>Enterprise instances</b> of Container Registry for security risks and provides statistics.</para>
+        /// <para>Security Center only supports scanning container images in <b>Enterprise Edition instances</b> of Container Registry for security risks and providing statistical data.</para>
         /// <remarks>
-        /// <para>Security Center does not support scanning container images in <b>default instances</b> of Container Registry for security risks and does not provide statistics for <b>default instances</b>.</para>
+        /// <para>Security Center does not support scanning container images in <b>Enterprise instances</b> of Container Registry for security risks, and does not provide statistical data for <b>Enterprise instances</b>.</para>
         /// </remarks>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeImageStatisticsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeImageStatisticsResponse
         /// </returns>
-        public DescribeImageStatisticsResponse DescribeImageStatistics()
+        public DescribeImageStatisticsResponse DescribeImageStatistics(DescribeImageStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeImageStatisticsWithOptions(runtime);
+            return DescribeImageStatisticsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the risk statistics information of container image assets.</para>
+        /// <para>Invokes the DescribeImageStatistics operation to query the risk statistics information for container image assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Security Center supports scanning container images only in <b>Enterprise instances</b> of Container Registry for security risks and provides statistics.</para>
+        /// <para>Security Center only supports scanning container images in <b>Enterprise Edition instances</b> of Container Registry for security risks and providing statistical data.</para>
         /// <remarks>
-        /// <para>Security Center does not support scanning container images in <b>default instances</b> of Container Registry for security risks and does not provide statistics for <b>default instances</b>.</para>
+        /// <para>Security Center does not support scanning container images in <b>Enterprise instances</b> of Container Registry for security risks, and does not provide statistical data for <b>Enterprise instances</b>.</para>
         /// </remarks>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeImageStatisticsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeImageStatisticsResponse
         /// </returns>
-        public async Task<DescribeImageStatisticsResponse> DescribeImageStatisticsAsync()
+        public async Task<DescribeImageStatisticsResponse> DescribeImageStatisticsAsync(DescribeImageStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeImageStatisticsWithOptionsAsync(runtime);
+            return await DescribeImageStatisticsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -48831,6 +49795,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the installation verification key for the agent client installation command.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeInstallCodeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -48838,9 +49805,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeInstallCodeResponse
         /// </returns>
-        public DescribeInstallCodeResponse DescribeInstallCodeWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeInstallCodeResponse DescribeInstallCodeWithOptions(DescribeInstallCodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeInstallCode",
@@ -48861,6 +49837,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the installation verification key for the agent client installation command.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeInstallCodeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -48868,9 +49847,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeInstallCodeResponse
         /// </returns>
-        public async Task<DescribeInstallCodeResponse> DescribeInstallCodeWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeInstallCodeResponse> DescribeInstallCodeWithOptionsAsync(DescribeInstallCodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeInstallCode",
@@ -48891,13 +49879,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the installation verification key for the agent client installation command.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeInstallCodeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeInstallCodeResponse
         /// </returns>
-        public DescribeInstallCodeResponse DescribeInstallCode()
+        public DescribeInstallCodeResponse DescribeInstallCode(DescribeInstallCodeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeInstallCodeWithOptions(runtime);
+            return DescribeInstallCodeWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -48905,27 +49897,34 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the installation verification key for the agent client installation command.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeInstallCodeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeInstallCodeResponse
         /// </returns>
-        public async Task<DescribeInstallCodeResponse> DescribeInstallCodeAsync()
+        public async Task<DescribeInstallCodeResponse> DescribeInstallCodeAsync(DescribeInstallCodeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeInstallCodeWithOptionsAsync(runtime);
+            return await DescribeInstallCodeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of installation commands for manually installing the Security Center agent.</para>
+        /// <para>Queries the installation commands for manually installing the Security Center agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
+        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
         /// <h3>QPS limits</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// DescribeInstallCodesRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -48933,9 +49932,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeInstallCodesResponse
         /// </returns>
-        public DescribeInstallCodesResponse DescribeInstallCodesWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeInstallCodesResponse DescribeInstallCodesWithOptions(DescribeInstallCodesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeInstallCodes",
@@ -48953,16 +49961,19 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of installation commands for manually installing the Security Center agent.</para>
+        /// <para>Queries the installation commands for manually installing the Security Center agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
+        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
         /// <h3>QPS limits</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// DescribeInstallCodesRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -48970,9 +49981,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeInstallCodesResponse
         /// </returns>
-        public async Task<DescribeInstallCodesResponse> DescribeInstallCodesWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeInstallCodesResponse> DescribeInstallCodesWithOptionsAsync(DescribeInstallCodesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeInstallCodes",
@@ -48990,44 +50010,52 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of installation commands for manually installing the Security Center agent.</para>
+        /// <para>Queries the installation commands for manually installing the Security Center agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
+        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
         /// <h3>QPS limits</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInstallCodesRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeInstallCodesResponse
         /// </returns>
-        public DescribeInstallCodesResponse DescribeInstallCodes()
+        public DescribeInstallCodesResponse DescribeInstallCodes(DescribeInstallCodesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeInstallCodesWithOptions(runtime);
+            return DescribeInstallCodesWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of installation commands for manually installing the Security Center agent.</para>
+        /// <para>Queries the installation commands for manually installing the Security Center agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation queries the installation commands used to manually install the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
+        /// <para>This operation queries the installation commands for manually installing the Security Center agent on a server. The query result includes the installation verification code and server-related information. When you need to manually install the Security Center agent on a server, you can call this operation to obtain the manual installation commands.</para>
         /// <h3>QPS limits</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeInstallCodesRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeInstallCodesResponse
         /// </returns>
-        public async Task<DescribeInstallCodesResponse> DescribeInstallCodesAsync()
+        public async Task<DescribeInstallCodesResponse> DescribeInstallCodesAsync(DescribeInstallCodesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeInstallCodesWithOptionsAsync(runtime);
+            return await DescribeInstallCodesWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -49576,9 +50604,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the progress of the most recent virus scan task.</para>
+        /// <para>Queries the progress of the latest virus scan task.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeLatestScanTaskRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -49586,9 +50617,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeLatestScanTaskResponse
         /// </returns>
-        public DescribeLatestScanTaskResponse DescribeLatestScanTaskWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeLatestScanTaskResponse DescribeLatestScanTaskWithOptions(DescribeLatestScanTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeLatestScanTask",
@@ -49606,9 +50646,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the progress of the most recent virus scan task.</para>
+        /// <para>Queries the progress of the latest virus scan task.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeLatestScanTaskRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -49616,9 +50659,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeLatestScanTaskResponse
         /// </returns>
-        public async Task<DescribeLatestScanTaskResponse> DescribeLatestScanTaskWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeLatestScanTaskResponse> DescribeLatestScanTaskWithOptionsAsync(DescribeLatestScanTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeLatestScanTask",
@@ -49636,30 +50688,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the progress of the most recent virus scan task.</para>
+        /// <para>Queries the progress of the latest virus scan task.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLatestScanTaskRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeLatestScanTaskResponse
         /// </returns>
-        public DescribeLatestScanTaskResponse DescribeLatestScanTask()
+        public DescribeLatestScanTaskResponse DescribeLatestScanTask(DescribeLatestScanTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeLatestScanTaskWithOptions(runtime);
+            return DescribeLatestScanTaskWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the progress of the most recent virus scan task.</para>
+        /// <para>Queries the progress of the latest virus scan task.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLatestScanTaskRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeLatestScanTaskResponse
         /// </returns>
-        public async Task<DescribeLatestScanTaskResponse> DescribeLatestScanTaskAsync()
+        public async Task<DescribeLatestScanTaskResponse> DescribeLatestScanTaskAsync(DescribeLatestScanTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeLatestScanTaskWithOptionsAsync(runtime);
+            return await DescribeLatestScanTaskWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -49829,6 +50889,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["From"] = request.From;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -49870,6 +50934,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.From))
             {
                 query["From"] = request.From;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -50072,9 +51140,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.</para>
+        /// <para>Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeLoginSwitchConfigsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -50082,9 +51153,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeLoginSwitchConfigsResponse
         /// </returns>
-        public DescribeLoginSwitchConfigsResponse DescribeLoginSwitchConfigsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeLoginSwitchConfigsResponse DescribeLoginSwitchConfigsWithOptions(DescribeLoginSwitchConfigsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeLoginSwitchConfigs",
@@ -50102,9 +51182,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.</para>
+        /// <para>Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeLoginSwitchConfigsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -50112,9 +51195,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeLoginSwitchConfigsResponse
         /// </returns>
-        public async Task<DescribeLoginSwitchConfigsResponse> DescribeLoginSwitchConfigsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeLoginSwitchConfigsResponse> DescribeLoginSwitchConfigsWithOptionsAsync(DescribeLoginSwitchConfigsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeLoginSwitchConfigs",
@@ -50132,30 +51224,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.</para>
+        /// <para>Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLoginSwitchConfigsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeLoginSwitchConfigsResponse
         /// </returns>
-        public DescribeLoginSwitchConfigsResponse DescribeLoginSwitchConfigs()
+        public DescribeLoginSwitchConfigsResponse DescribeLoginSwitchConfigs(DescribeLoginSwitchConfigsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeLoginSwitchConfigsWithOptions(runtime);
+            return DescribeLoginSwitchConfigsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alerting status for unapproved logon IP addresses, unapproved logon time ranges, or unapproved logon accounts.</para>
+        /// <para>Queries the alert switch information for unusual logon IP addresses, unusual logon times, and unusual logon accounts.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeLoginSwitchConfigsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeLoginSwitchConfigsResponse
         /// </returns>
-        public async Task<DescribeLoginSwitchConfigsResponse> DescribeLoginSwitchConfigsAsync()
+        public async Task<DescribeLoginSwitchConfigsResponse> DescribeLoginSwitchConfigsAsync(DescribeLoginSwitchConfigsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeLoginSwitchConfigsWithOptionsAsync(runtime);
+            return await DescribeLoginSwitchConfigsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -50547,6 +51647,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the settings of the Asset Fingerprints module.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeModuleConfigRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -50554,9 +51657,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeModuleConfigResponse
         /// </returns>
-        public DescribeModuleConfigResponse DescribeModuleConfigWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeModuleConfigResponse DescribeModuleConfigWithOptions(DescribeModuleConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeModuleConfig",
@@ -50577,6 +51689,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the settings of the Asset Fingerprints module.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeModuleConfigRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -50584,9 +51699,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeModuleConfigResponse
         /// </returns>
-        public async Task<DescribeModuleConfigResponse> DescribeModuleConfigWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeModuleConfigResponse> DescribeModuleConfigWithOptionsAsync(DescribeModuleConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeModuleConfig",
@@ -50607,13 +51731,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the settings of the Asset Fingerprints module.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeModuleConfigRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeModuleConfigResponse
         /// </returns>
-        public DescribeModuleConfigResponse DescribeModuleConfig()
+        public DescribeModuleConfigResponse DescribeModuleConfig(DescribeModuleConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeModuleConfigWithOptions(runtime);
+            return DescribeModuleConfigWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -50621,13 +51749,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the settings of the Asset Fingerprints module.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeModuleConfigRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeModuleConfigResponse
         /// </returns>
-        public async Task<DescribeModuleConfigResponse> DescribeModuleConfigAsync()
+        public async Task<DescribeModuleConfigResponse> DescribeModuleConfigAsync(DescribeModuleConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeModuleConfigWithOptionsAsync(runtime);
+            return await DescribeModuleConfigWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -50637,9 +51769,12 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.</para>
+        /// <para>The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// DescribeMonitorAccountsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -50647,9 +51782,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeMonitorAccountsResponse
         /// </returns>
-        public DescribeMonitorAccountsResponse DescribeMonitorAccountsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeMonitorAccountsResponse DescribeMonitorAccountsWithOptions(DescribeMonitorAccountsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeMonitorAccounts",
@@ -50672,9 +51816,12 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.</para>
+        /// <para>The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// DescribeMonitorAccountsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -50682,9 +51829,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeMonitorAccountsResponse
         /// </returns>
-        public async Task<DescribeMonitorAccountsResponse> DescribeMonitorAccountsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeMonitorAccountsResponse> DescribeMonitorAccountsWithOptionsAsync(DescribeMonitorAccountsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeMonitorAccounts",
@@ -50707,16 +51863,20 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.</para>
+        /// <para>The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeMonitorAccountsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeMonitorAccountsResponse
         /// </returns>
-        public DescribeMonitorAccountsResponse DescribeMonitorAccounts()
+        public DescribeMonitorAccountsResponse DescribeMonitorAccounts(DescribeMonitorAccountsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeMonitorAccountsWithOptions(runtime);
+            return DescribeMonitorAccountsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -50726,16 +51886,20 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The caller must be a resource directory management account or a Security Center delegated administrator account. Before invoking this operation, verify the role of the current account in the resource directory. Member accounts must be configured as delegated administrators by the management account before they can execute management operations.</para>
+        /// <para>The caller must be a Resource Directory management account or a delegated administrator account of Security Center. Before calling this operation, verify the role of the current account in the resource directory. Member accounts must be assigned the corresponding delegated administrator identity by the management account before performing management operations.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeMonitorAccountsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeMonitorAccountsResponse
         /// </returns>
-        public async Task<DescribeMonitorAccountsResponse> DescribeMonitorAccountsAsync()
+        public async Task<DescribeMonitorAccountsResponse> DescribeMonitorAccountsAsync(DescribeMonitorAccountsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeMonitorAccountsWithOptionsAsync(runtime);
+            return await DescribeMonitorAccountsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -51385,6 +52549,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RootTaskId))
             {
                 query["RootTaskId"] = request.RootTaskId;
@@ -51454,6 +52622,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
                 query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RootTaskId))
             {
@@ -54124,7 +55296,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries middleware types.</para>
+        /// <para>Queries the middleware types for Asset Fingerprints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -54174,7 +55346,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries middleware types.</para>
+        /// <para>Queries the middleware types for Asset Fingerprints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -54224,7 +55396,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries middleware types.</para>
+        /// <para>Queries the middleware types for Asset Fingerprints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -54242,7 +55414,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries middleware types.</para>
+        /// <para>Queries the middleware types for Asset Fingerprints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60248,7 +61420,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a baseline check policy.</para>
+        /// <para>Retrieves the details of a baseline policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60298,7 +61470,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a baseline check policy.</para>
+        /// <para>Retrieves the details of a baseline policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60348,7 +61520,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a baseline check policy.</para>
+        /// <para>Retrieves the details of a baseline policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60366,7 +61538,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a baseline check policy.</para>
+        /// <para>Retrieves the details of a baseline policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60907,6 +62079,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the discovery time of the latest system vulnerability.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSupervisonInfoRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -60914,9 +62089,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeSupervisonInfoResponse
         /// </returns>
-        public DescribeSupervisonInfoResponse DescribeSupervisonInfoWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeSupervisonInfoResponse DescribeSupervisonInfoWithOptions(DescribeSupervisonInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeSupervisonInfo",
@@ -60937,6 +62121,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the discovery time of the latest system vulnerability.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSupervisonInfoRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -60944,9 +62131,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeSupervisonInfoResponse
         /// </returns>
-        public async Task<DescribeSupervisonInfoResponse> DescribeSupervisonInfoWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeSupervisonInfoResponse> DescribeSupervisonInfoWithOptionsAsync(DescribeSupervisonInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeSupervisonInfo",
@@ -60967,13 +62163,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the discovery time of the latest system vulnerability.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSupervisonInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeSupervisonInfoResponse
         /// </returns>
-        public DescribeSupervisonInfoResponse DescribeSupervisonInfo()
+        public DescribeSupervisonInfoResponse DescribeSupervisonInfo(DescribeSupervisonInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeSupervisonInfoWithOptions(runtime);
+            return DescribeSupervisonInfoWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -60981,13 +62181,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the discovery time of the latest system vulnerability.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSupervisonInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeSupervisonInfoResponse
         /// </returns>
-        public async Task<DescribeSupervisonInfoResponse> DescribeSupervisonInfoAsync()
+        public async Task<DescribeSupervisonInfoResponse> DescribeSupervisonInfoAsync(DescribeSupervisonInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeSupervisonInfoWithOptionsAsync(runtime);
+            return await DescribeSupervisonInfoWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -60995,6 +62199,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the regions supported by anti-ransomware.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSupportRegionRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -61002,9 +62209,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeSupportRegionResponse
         /// </returns>
-        public DescribeSupportRegionResponse DescribeSupportRegionWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeSupportRegionResponse DescribeSupportRegionWithOptions(DescribeSupportRegionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeSupportRegion",
@@ -61025,6 +62241,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the regions supported by anti-ransomware.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSupportRegionRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -61032,9 +62251,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeSupportRegionResponse
         /// </returns>
-        public async Task<DescribeSupportRegionResponse> DescribeSupportRegionWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeSupportRegionResponse> DescribeSupportRegionWithOptionsAsync(DescribeSupportRegionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeSupportRegion",
@@ -61055,13 +62283,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the regions supported by anti-ransomware.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSupportRegionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeSupportRegionResponse
         /// </returns>
-        public DescribeSupportRegionResponse DescribeSupportRegion()
+        public DescribeSupportRegionResponse DescribeSupportRegion(DescribeSupportRegionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeSupportRegionWithOptions(runtime);
+            return DescribeSupportRegionWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -61069,13 +62301,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the regions supported by anti-ransomware.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSupportRegionRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeSupportRegionResponse
         /// </returns>
-        public async Task<DescribeSupportRegionResponse> DescribeSupportRegionAsync()
+        public async Task<DescribeSupportRegionResponse> DescribeSupportRegionAsync(DescribeSupportRegionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeSupportRegionWithOptionsAsync(runtime);
+            return await DescribeSupportRegionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -62105,6 +63341,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -62151,6 +63391,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -62219,6 +63463,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics on security alert events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSuspiciousSecurityEventyStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -62226,9 +63473,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeSuspiciousSecurityEventyStatisticsResponse
         /// </returns>
-        public DescribeSuspiciousSecurityEventyStatisticsResponse DescribeSuspiciousSecurityEventyStatisticsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeSuspiciousSecurityEventyStatisticsResponse DescribeSuspiciousSecurityEventyStatisticsWithOptions(DescribeSuspiciousSecurityEventyStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeSuspiciousSecurityEventyStatistics",
@@ -62249,6 +63505,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics on security alert events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSuspiciousSecurityEventyStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -62256,9 +63515,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeSuspiciousSecurityEventyStatisticsResponse
         /// </returns>
-        public async Task<DescribeSuspiciousSecurityEventyStatisticsResponse> DescribeSuspiciousSecurityEventyStatisticsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeSuspiciousSecurityEventyStatisticsResponse> DescribeSuspiciousSecurityEventyStatisticsWithOptionsAsync(DescribeSuspiciousSecurityEventyStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeSuspiciousSecurityEventyStatistics",
@@ -62279,13 +63547,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics on security alert events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSuspiciousSecurityEventyStatisticsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeSuspiciousSecurityEventyStatisticsResponse
         /// </returns>
-        public DescribeSuspiciousSecurityEventyStatisticsResponse DescribeSuspiciousSecurityEventyStatistics()
+        public DescribeSuspiciousSecurityEventyStatisticsResponse DescribeSuspiciousSecurityEventyStatistics(DescribeSuspiciousSecurityEventyStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeSuspiciousSecurityEventyStatisticsWithOptions(runtime);
+            return DescribeSuspiciousSecurityEventyStatisticsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -62293,18 +63565,22 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics on security alert events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeSuspiciousSecurityEventyStatisticsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeSuspiciousSecurityEventyStatisticsResponse
         /// </returns>
-        public async Task<DescribeSuspiciousSecurityEventyStatisticsResponse> DescribeSuspiciousSecurityEventyStatisticsAsync()
+        public async Task<DescribeSuspiciousSecurityEventyStatisticsResponse> DescribeSuspiciousSecurityEventyStatisticsAsync(DescribeSuspiciousSecurityEventyStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeSuspiciousSecurityEventyStatisticsWithOptionsAsync(runtime);
+            return await DescribeSuspiciousSecurityEventyStatisticsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the UUIDs of assets for which proactive defense is enabled based on the defense type.</para>
+        /// <para>Queries the UUIDs of assets for which proactive defense is effective based on the defense type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -62321,6 +63597,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -62346,7 +63626,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the UUIDs of assets for which proactive defense is enabled based on the defense type.</para>
+        /// <para>Queries the UUIDs of assets for which proactive defense is effective based on the defense type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -62363,6 +63643,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -62388,7 +63672,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the UUIDs of assets for which proactive defense is enabled based on the defense type.</para>
+        /// <para>Queries the UUIDs of assets for which proactive defense is effective based on the defense type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -62406,7 +63690,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the UUIDs of assets for which proactive defense is enabled based on the defense type.</para>
+        /// <para>Queries the UUIDs of assets for which proactive defense is effective based on the defense type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63120,7 +64404,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tracing information of a security alert.</para>
+        /// <para>Queries the tracing information of security alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63186,7 +64470,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tracing information of a security alert.</para>
+        /// <para>Queries the tracing information of security alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63252,7 +64536,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tracing information of a security alert.</para>
+        /// <para>Queries the tracing information of security alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63270,7 +64554,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tracing information of a security alert.</para>
+        /// <para>Queries the tracing information of security alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -63880,9 +65164,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics information of anti-ransomware backup for databases.</para>
+        /// <para>Queries the statistics information of anti-ransomware backups for databases.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeUniBackupStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -63890,9 +65177,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeUniBackupStatisticsResponse
         /// </returns>
-        public DescribeUniBackupStatisticsResponse DescribeUniBackupStatisticsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeUniBackupStatisticsResponse DescribeUniBackupStatisticsWithOptions(DescribeUniBackupStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeUniBackupStatistics",
@@ -63910,9 +65206,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics information of anti-ransomware backup for databases.</para>
+        /// <para>Queries the statistics information of anti-ransomware backups for databases.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeUniBackupStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -63920,9 +65219,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeUniBackupStatisticsResponse
         /// </returns>
-        public async Task<DescribeUniBackupStatisticsResponse> DescribeUniBackupStatisticsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeUniBackupStatisticsResponse> DescribeUniBackupStatisticsWithOptionsAsync(DescribeUniBackupStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeUniBackupStatistics",
@@ -63940,30 +65248,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics information of anti-ransomware backup for databases.</para>
+        /// <para>Queries the statistics information of anti-ransomware backups for databases.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUniBackupStatisticsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeUniBackupStatisticsResponse
         /// </returns>
-        public DescribeUniBackupStatisticsResponse DescribeUniBackupStatistics()
+        public DescribeUniBackupStatisticsResponse DescribeUniBackupStatistics(DescribeUniBackupStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeUniBackupStatisticsWithOptions(runtime);
+            return DescribeUniBackupStatisticsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics information of anti-ransomware backup for databases.</para>
+        /// <para>Queries the statistics information of anti-ransomware backups for databases.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUniBackupStatisticsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeUniBackupStatisticsResponse
         /// </returns>
-        public async Task<DescribeUniBackupStatisticsResponse> DescribeUniBackupStatisticsAsync()
+        public async Task<DescribeUniBackupStatisticsResponse> DescribeUniBackupStatisticsAsync(DescribeUniBackupStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeUniBackupStatisticsWithOptionsAsync(runtime);
+            return await DescribeUniBackupStatisticsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -64112,9 +65428,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the region that is supported by anti-ransomware for databases.</para>
+        /// <para>Queries the regions supported by database anti-ransomware.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeUniSupportRegionRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -64122,9 +65441,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeUniSupportRegionResponse
         /// </returns>
-        public DescribeUniSupportRegionResponse DescribeUniSupportRegionWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeUniSupportRegionResponse DescribeUniSupportRegionWithOptions(DescribeUniSupportRegionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeUniSupportRegion",
@@ -64142,9 +65470,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the region that is supported by anti-ransomware for databases.</para>
+        /// <para>Queries the regions supported by database anti-ransomware.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeUniSupportRegionRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -64152,9 +65483,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeUniSupportRegionResponse
         /// </returns>
-        public async Task<DescribeUniSupportRegionResponse> DescribeUniSupportRegionWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeUniSupportRegionResponse> DescribeUniSupportRegionWithOptionsAsync(DescribeUniSupportRegionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeUniSupportRegion",
@@ -64172,37 +65512,48 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the region that is supported by anti-ransomware for databases.</para>
+        /// <para>Queries the regions supported by database anti-ransomware.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUniSupportRegionRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeUniSupportRegionResponse
         /// </returns>
-        public DescribeUniSupportRegionResponse DescribeUniSupportRegion()
+        public DescribeUniSupportRegionResponse DescribeUniSupportRegion(DescribeUniSupportRegionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeUniSupportRegionWithOptions(runtime);
+            return DescribeUniSupportRegionWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the region that is supported by anti-ransomware for databases.</para>
+        /// <para>Queries the regions supported by database anti-ransomware.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUniSupportRegionRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeUniSupportRegionResponse
         /// </returns>
-        public async Task<DescribeUniSupportRegionResponse> DescribeUniSupportRegionAsync()
+        public async Task<DescribeUniSupportRegionResponse> DescribeUniSupportRegionAsync(DescribeUniSupportRegionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeUniSupportRegionWithOptionsAsync(runtime);
+            return await DescribeUniSupportRegionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the servers that have the anti-ransomware backup policy enabled.</para>
+        /// <para>Queries servers that have the anti-ransomware backup policy enabled.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeUserBackupMachinesRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -64210,9 +65561,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeUserBackupMachinesResponse
         /// </returns>
-        public DescribeUserBackupMachinesResponse DescribeUserBackupMachinesWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeUserBackupMachinesResponse DescribeUserBackupMachinesWithOptions(DescribeUserBackupMachinesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeUserBackupMachines",
@@ -64230,9 +65590,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the servers that have the anti-ransomware backup policy enabled.</para>
+        /// <para>Queries servers that have the anti-ransomware backup policy enabled.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeUserBackupMachinesRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -64240,9 +65603,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeUserBackupMachinesResponse
         /// </returns>
-        public async Task<DescribeUserBackupMachinesResponse> DescribeUserBackupMachinesWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeUserBackupMachinesResponse> DescribeUserBackupMachinesWithOptionsAsync(DescribeUserBackupMachinesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeUserBackupMachines",
@@ -64260,30 +65632,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the servers that have the anti-ransomware backup policy enabled.</para>
+        /// <para>Queries servers that have the anti-ransomware backup policy enabled.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUserBackupMachinesRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeUserBackupMachinesResponse
         /// </returns>
-        public DescribeUserBackupMachinesResponse DescribeUserBackupMachines()
+        public DescribeUserBackupMachinesResponse DescribeUserBackupMachines(DescribeUserBackupMachinesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeUserBackupMachinesWithOptions(runtime);
+            return DescribeUserBackupMachinesWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the servers that have the anti-ransomware backup policy enabled.</para>
+        /// <para>Queries servers that have the anti-ransomware backup policy enabled.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUserBackupMachinesRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeUserBackupMachinesResponse
         /// </returns>
-        public async Task<DescribeUserBackupMachinesResponse> DescribeUserBackupMachinesAsync()
+        public async Task<DescribeUserBackupMachinesResponse> DescribeUserBackupMachinesAsync(DescribeUserBackupMachinesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeUserBackupMachinesWithOptionsAsync(runtime);
+            return await DescribeUserBackupMachinesWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -64544,7 +65924,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries vulnerability count statistics by UUID.</para>
+        /// <para>Queries the statistics on the number of vulnerabilities by UUID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -64590,7 +65970,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries vulnerability count statistics by UUID.</para>
+        /// <para>Queries the statistics on the number of vulnerabilities by UUID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -64636,7 +66016,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries vulnerability count statistics by UUID.</para>
+        /// <para>Queries the statistics on the number of vulnerabilities by UUID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -64654,7 +66034,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries vulnerability count statistics by UUID.</para>
+        /// <para>Queries the statistics on the number of vulnerabilities by UUID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -64912,9 +66292,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the supported vendor information for Security Center.</para>
+        /// <para>Retrieves the information about the service providers supported by Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVendorListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -64922,9 +66305,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeVendorListResponse
         /// </returns>
-        public DescribeVendorListResponse DescribeVendorListWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeVendorListResponse DescribeVendorListWithOptions(DescribeVendorListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeVendorList",
@@ -64942,9 +66334,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the supported vendor information for Security Center.</para>
+        /// <para>Retrieves the information about the service providers supported by Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVendorListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -64952,9 +66347,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeVendorListResponse
         /// </returns>
-        public async Task<DescribeVendorListResponse> DescribeVendorListWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeVendorListResponse> DescribeVendorListWithOptionsAsync(DescribeVendorListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeVendorList",
@@ -64972,30 +66376,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the supported vendor information for Security Center.</para>
+        /// <para>Retrieves the information about the service providers supported by Security Center.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeVendorListRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeVendorListResponse
         /// </returns>
-        public DescribeVendorListResponse DescribeVendorList()
+        public DescribeVendorListResponse DescribeVendorList(DescribeVendorListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeVendorListWithOptions(runtime);
+            return DescribeVendorListWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the supported vendor information for Security Center.</para>
+        /// <para>Retrieves the information about the service providers supported by Security Center.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeVendorListRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeVendorListResponse
         /// </returns>
-        public async Task<DescribeVendorListResponse> DescribeVendorListAsync()
+        public async Task<DescribeVendorListResponse> DescribeVendorListAsync(DescribeVendorListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeVendorListWithOptionsAsync(runtime);
+            return await DescribeVendorListWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -65376,12 +66788,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of VPC honeypot probes.</para>
+        /// <para>Queries the list of honeypot probes in VPCs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.</para>
+        /// <para>If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -65443,12 +66855,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of VPC honeypot probes.</para>
+        /// <para>Queries the list of honeypot probes in VPCs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.</para>
+        /// <para>If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -65510,12 +66922,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of VPC honeypot probes.</para>
+        /// <para>Queries the list of honeypot probes in VPCs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.</para>
+        /// <para>If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -65533,12 +66945,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of VPC honeypot probes.</para>
+        /// <para>Queries the list of honeypot probes in VPCs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you specify only the Action parameter without specifying any other request parameters, Security Center returns the list of all VPCs regardless of whether honeypot instances are created in the VPCs.</para>
+        /// <para>If you specify only the Action parameter in the request and do not specify any other request parameters, Security Center returns all VPCs regardless of whether honeypot instances are created in the VPCs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -65556,9 +66968,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about virtual private clouds (VPCs).</para>
+        /// <para>Queries the VPCs protected by Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVpcListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -65566,9 +66981,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeVpcListResponse
         /// </returns>
-        public DescribeVpcListResponse DescribeVpcListWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeVpcListResponse DescribeVpcListWithOptions(DescribeVpcListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeVpcList",
@@ -65586,9 +67010,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about virtual private clouds (VPCs).</para>
+        /// <para>Queries the VPCs protected by Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVpcListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -65596,9 +67023,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeVpcListResponse
         /// </returns>
-        public async Task<DescribeVpcListResponse> DescribeVpcListWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeVpcListResponse> DescribeVpcListWithOptionsAsync(DescribeVpcListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeVpcList",
@@ -65616,30 +67052,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about virtual private clouds (VPCs).</para>
+        /// <para>Queries the VPCs protected by Security Center.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeVpcListRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeVpcListResponse
         /// </returns>
-        public DescribeVpcListResponse DescribeVpcList()
+        public DescribeVpcListResponse DescribeVpcList(DescribeVpcListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeVpcListWithOptions(runtime);
+            return DescribeVpcListWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about virtual private clouds (VPCs).</para>
+        /// <para>Queries the VPCs protected by Security Center.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeVpcListRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeVpcListResponse
         /// </returns>
-        public async Task<DescribeVpcListResponse> DescribeVpcListAsync()
+        public async Task<DescribeVpcListResponse> DescribeVpcListAsync(DescribeVpcListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeVpcListWithOptionsAsync(runtime);
+            return await DescribeVpcListWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -66336,9 +67780,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of vulnerability fixes.</para>
+        /// <para>Retrieves vulnerability fix statistics.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVulFixStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -66346,9 +67793,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeVulFixStatisticsResponse
         /// </returns>
-        public DescribeVulFixStatisticsResponse DescribeVulFixStatisticsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeVulFixStatisticsResponse DescribeVulFixStatisticsWithOptions(DescribeVulFixStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeVulFixStatistics",
@@ -66366,9 +67822,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of vulnerability fixes.</para>
+        /// <para>Retrieves vulnerability fix statistics.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVulFixStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -66376,9 +67835,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeVulFixStatisticsResponse
         /// </returns>
-        public async Task<DescribeVulFixStatisticsResponse> DescribeVulFixStatisticsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeVulFixStatisticsResponse> DescribeVulFixStatisticsWithOptionsAsync(DescribeVulFixStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeVulFixStatistics",
@@ -66396,30 +67864,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of vulnerability fixes.</para>
+        /// <para>Retrieves vulnerability fix statistics.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeVulFixStatisticsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeVulFixStatisticsResponse
         /// </returns>
-        public DescribeVulFixStatisticsResponse DescribeVulFixStatistics()
+        public DescribeVulFixStatisticsResponse DescribeVulFixStatistics(DescribeVulFixStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeVulFixStatisticsWithOptions(runtime);
+            return DescribeVulFixStatisticsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of vulnerability fixes.</para>
+        /// <para>Retrieves vulnerability fix statistics.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeVulFixStatisticsRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeVulFixStatisticsResponse
         /// </returns>
-        public async Task<DescribeVulFixStatisticsResponse> DescribeVulFixStatisticsAsync()
+        public async Task<DescribeVulFixStatisticsResponse> DescribeVulFixStatisticsAsync(DescribeVulFixStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeVulFixStatisticsWithOptionsAsync(runtime);
+            return await DescribeVulFixStatisticsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -66867,6 +68343,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of vulnerabilities in Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVulMetaCountStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -66874,9 +68353,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeVulMetaCountStatisticsResponse
         /// </returns>
-        public DescribeVulMetaCountStatisticsResponse DescribeVulMetaCountStatisticsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeVulMetaCountStatisticsResponse DescribeVulMetaCountStatisticsWithOptions(DescribeVulMetaCountStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeVulMetaCountStatistics",
@@ -66897,6 +68385,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of vulnerabilities in Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVulMetaCountStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -66904,9 +68395,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeVulMetaCountStatisticsResponse
         /// </returns>
-        public async Task<DescribeVulMetaCountStatisticsResponse> DescribeVulMetaCountStatisticsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeVulMetaCountStatisticsResponse> DescribeVulMetaCountStatisticsWithOptionsAsync(DescribeVulMetaCountStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeVulMetaCountStatistics",
@@ -66927,13 +68427,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of vulnerabilities in Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVulMetaCountStatisticsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeVulMetaCountStatisticsResponse
         /// </returns>
-        public DescribeVulMetaCountStatisticsResponse DescribeVulMetaCountStatistics()
+        public DescribeVulMetaCountStatisticsResponse DescribeVulMetaCountStatistics(DescribeVulMetaCountStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeVulMetaCountStatisticsWithOptions(runtime);
+            return DescribeVulMetaCountStatisticsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -66941,13 +68445,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of vulnerabilities in Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeVulMetaCountStatisticsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeVulMetaCountStatisticsResponse
         /// </returns>
-        public async Task<DescribeVulMetaCountStatisticsResponse> DescribeVulMetaCountStatisticsAsync()
+        public async Task<DescribeVulMetaCountStatisticsResponse> DescribeVulMetaCountStatisticsAsync(DescribeVulMetaCountStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeVulMetaCountStatisticsWithOptionsAsync(runtime);
+            return await DescribeVulMetaCountStatisticsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -68131,6 +69639,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the types of files that are excluded from web tamper proofing.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockExclusiveFileTypeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -68138,9 +69649,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeWebLockExclusiveFileTypeResponse
         /// </returns>
-        public DescribeWebLockExclusiveFileTypeResponse DescribeWebLockExclusiveFileTypeWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeWebLockExclusiveFileTypeResponse DescribeWebLockExclusiveFileTypeWithOptions(DescribeWebLockExclusiveFileTypeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeWebLockExclusiveFileType",
@@ -68161,6 +69681,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the types of files that are excluded from web tamper proofing.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockExclusiveFileTypeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -68168,9 +69691,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeWebLockExclusiveFileTypeResponse
         /// </returns>
-        public async Task<DescribeWebLockExclusiveFileTypeResponse> DescribeWebLockExclusiveFileTypeWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeWebLockExclusiveFileTypeResponse> DescribeWebLockExclusiveFileTypeWithOptionsAsync(DescribeWebLockExclusiveFileTypeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeWebLockExclusiveFileType",
@@ -68191,13 +69723,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the types of files that are excluded from web tamper proofing.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockExclusiveFileTypeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeWebLockExclusiveFileTypeResponse
         /// </returns>
-        public DescribeWebLockExclusiveFileTypeResponse DescribeWebLockExclusiveFileType()
+        public DescribeWebLockExclusiveFileTypeResponse DescribeWebLockExclusiveFileType(DescribeWebLockExclusiveFileTypeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeWebLockExclusiveFileTypeWithOptions(runtime);
+            return DescribeWebLockExclusiveFileTypeWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -68205,13 +69741,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the types of files that are excluded from web tamper proofing.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockExclusiveFileTypeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeWebLockExclusiveFileTypeResponse
         /// </returns>
-        public async Task<DescribeWebLockExclusiveFileTypeResponse> DescribeWebLockExclusiveFileTypeAsync()
+        public async Task<DescribeWebLockExclusiveFileTypeResponse> DescribeWebLockExclusiveFileTypeAsync(DescribeWebLockExclusiveFileTypeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeWebLockExclusiveFileTypeWithOptionsAsync(runtime);
+            return await DescribeWebLockExclusiveFileTypeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -68515,6 +70055,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the summary of WebLock file types.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockFileTypeSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -68522,9 +70065,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeWebLockFileTypeSummaryResponse
         /// </returns>
-        public DescribeWebLockFileTypeSummaryResponse DescribeWebLockFileTypeSummaryWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeWebLockFileTypeSummaryResponse DescribeWebLockFileTypeSummaryWithOptions(DescribeWebLockFileTypeSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeWebLockFileTypeSummary",
@@ -68545,6 +70097,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the summary of WebLock file types.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockFileTypeSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -68552,9 +70107,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeWebLockFileTypeSummaryResponse
         /// </returns>
-        public async Task<DescribeWebLockFileTypeSummaryResponse> DescribeWebLockFileTypeSummaryWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeWebLockFileTypeSummaryResponse> DescribeWebLockFileTypeSummaryWithOptionsAsync(DescribeWebLockFileTypeSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeWebLockFileTypeSummary",
@@ -68575,13 +70139,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the summary of WebLock file types.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockFileTypeSummaryRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeWebLockFileTypeSummaryResponse
         /// </returns>
-        public DescribeWebLockFileTypeSummaryResponse DescribeWebLockFileTypeSummary()
+        public DescribeWebLockFileTypeSummaryResponse DescribeWebLockFileTypeSummary(DescribeWebLockFileTypeSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeWebLockFileTypeSummaryWithOptions(runtime);
+            return DescribeWebLockFileTypeSummaryWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -68589,20 +70157,27 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the summary of WebLock file types.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockFileTypeSummaryRequest
+        /// </param>
+        /// 
         /// <returns>
         /// DescribeWebLockFileTypeSummaryResponse
         /// </returns>
-        public async Task<DescribeWebLockFileTypeSummaryResponse> DescribeWebLockFileTypeSummaryAsync()
+        public async Task<DescribeWebLockFileTypeSummaryResponse> DescribeWebLockFileTypeSummaryAsync(DescribeWebLockFileTypeSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeWebLockFileTypeSummaryWithOptionsAsync(runtime);
+            return await DescribeWebLockFileTypeSummaryWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the file types supported by tamper-proofing protection.</para>
+        /// <para>Queries the file types protected by tamper-proofing.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockInclusiveFileTypeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -68610,9 +70185,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeWebLockInclusiveFileTypeResponse
         /// </returns>
-        public DescribeWebLockInclusiveFileTypeResponse DescribeWebLockInclusiveFileTypeWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeWebLockInclusiveFileTypeResponse DescribeWebLockInclusiveFileTypeWithOptions(DescribeWebLockInclusiveFileTypeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeWebLockInclusiveFileType",
@@ -68630,9 +70214,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the file types supported by tamper-proofing protection.</para>
+        /// <para>Queries the file types protected by tamper-proofing.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockInclusiveFileTypeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -68640,9 +70227,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeWebLockInclusiveFileTypeResponse
         /// </returns>
-        public async Task<DescribeWebLockInclusiveFileTypeResponse> DescribeWebLockInclusiveFileTypeWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeWebLockInclusiveFileTypeResponse> DescribeWebLockInclusiveFileTypeWithOptionsAsync(DescribeWebLockInclusiveFileTypeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeWebLockInclusiveFileType",
@@ -68660,30 +70256,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the file types supported by tamper-proofing protection.</para>
+        /// <para>Queries the file types protected by tamper-proofing.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeWebLockInclusiveFileTypeRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeWebLockInclusiveFileTypeResponse
         /// </returns>
-        public DescribeWebLockInclusiveFileTypeResponse DescribeWebLockInclusiveFileType()
+        public DescribeWebLockInclusiveFileTypeResponse DescribeWebLockInclusiveFileType(DescribeWebLockInclusiveFileTypeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeWebLockInclusiveFileTypeWithOptions(runtime);
+            return DescribeWebLockInclusiveFileTypeWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the file types supported by tamper-proofing protection.</para>
+        /// <para>Queries the file types protected by tamper-proofing.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeWebLockInclusiveFileTypeRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeWebLockInclusiveFileTypeResponse
         /// </returns>
-        public async Task<DescribeWebLockInclusiveFileTypeResponse> DescribeWebLockInclusiveFileTypeAsync()
+        public async Task<DescribeWebLockInclusiveFileTypeResponse> DescribeWebLockInclusiveFileTypeAsync(DescribeWebLockInclusiveFileTypeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeWebLockInclusiveFileTypeWithOptionsAsync(runtime);
+            return await DescribeWebLockInclusiveFileTypeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -69096,9 +70700,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that the files protected by web tamper proofing are changed.</para>
+        /// <para>Queries the statistics on modified web tamper-proofed files.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockTotalFileChangeCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -69106,9 +70713,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeWebLockTotalFileChangeCountResponse
         /// </returns>
-        public DescribeWebLockTotalFileChangeCountResponse DescribeWebLockTotalFileChangeCountWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public DescribeWebLockTotalFileChangeCountResponse DescribeWebLockTotalFileChangeCountWithOptions(DescribeWebLockTotalFileChangeCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeWebLockTotalFileChangeCount",
@@ -69126,9 +70742,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that the files protected by web tamper proofing are changed.</para>
+        /// <para>Queries the statistics on modified web tamper-proofed files.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// DescribeWebLockTotalFileChangeCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -69136,9 +70755,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// DescribeWebLockTotalFileChangeCountResponse
         /// </returns>
-        public async Task<DescribeWebLockTotalFileChangeCountResponse> DescribeWebLockTotalFileChangeCountWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<DescribeWebLockTotalFileChangeCountResponse> DescribeWebLockTotalFileChangeCountWithOptionsAsync(DescribeWebLockTotalFileChangeCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "DescribeWebLockTotalFileChangeCount",
@@ -69156,30 +70784,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that the files protected by web tamper proofing are changed.</para>
+        /// <para>Queries the statistics on modified web tamper-proofed files.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeWebLockTotalFileChangeCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeWebLockTotalFileChangeCountResponse
         /// </returns>
-        public DescribeWebLockTotalFileChangeCountResponse DescribeWebLockTotalFileChangeCount()
+        public DescribeWebLockTotalFileChangeCountResponse DescribeWebLockTotalFileChangeCount(DescribeWebLockTotalFileChangeCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return DescribeWebLockTotalFileChangeCountWithOptions(runtime);
+            return DescribeWebLockTotalFileChangeCountWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of times that the files protected by web tamper proofing are changed.</para>
+        /// <para>Queries the statistics on modified web tamper-proofed files.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeWebLockTotalFileChangeCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// DescribeWebLockTotalFileChangeCountResponse
         /// </returns>
-        public async Task<DescribeWebLockTotalFileChangeCountResponse> DescribeWebLockTotalFileChangeCountAsync()
+        public async Task<DescribeWebLockTotalFileChangeCountResponse> DescribeWebLockTotalFileChangeCountAsync(DescribeWebLockTotalFileChangeCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await DescribeWebLockTotalFileChangeCountWithOptionsAsync(runtime);
+            return await DescribeWebLockTotalFileChangeCountWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -70196,12 +71832,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of application whitelist policy.</para>
+        /// <para>Queries the statistics information of the application whitelist policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -70259,12 +71895,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of application whitelist policy.</para>
+        /// <para>Queries the statistics information of the application whitelist policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -70322,12 +71958,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of application whitelist policy.</para>
+        /// <para>Queries the statistics information of the application whitelist policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -70345,12 +71981,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics of application whitelist policy.</para>
+        /// <para>Queries the statistics information of the application whitelist policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Application whitelist is a China-site public preview feature that is no longer open for new applications. Users who have already applied for or are using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -70368,12 +72004,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of the servers on which an application whitelist policy takes effect.</para>
+        /// <para>Queries the number of servers to which an application whitelist policy is applied.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.</para>
+        /// <para>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -70427,12 +72063,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of the servers on which an application whitelist policy takes effect.</para>
+        /// <para>Queries the number of servers to which an application whitelist policy is applied.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.</para>
+        /// <para>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -70486,12 +72122,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of the servers on which an application whitelist policy takes effect.</para>
+        /// <para>Queries the number of servers to which an application whitelist policy is applied.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.</para>
+        /// <para>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -70509,12 +72145,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of the servers on which an application whitelist policy takes effect.</para>
+        /// <para>Queries the number of servers to which an application whitelist policy is applied.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The application whitelist feature is in public preview. You cannot apply for a trial of the feature. If you applied for a trial of the feature or the feature is in-use, you can call this operation.</para>
+        /// <para>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -70534,6 +72170,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Tests whether DingTalk notification configurations are valid.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DingTalkOnlineTestRequest
@@ -70577,6 +72218,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Tests whether DingTalk notification configurations are valid.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DingTalkOnlineTestRequest
         /// </param>
@@ -70619,6 +72265,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Tests whether DingTalk notification configurations are valid.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DingTalkOnlineTestRequest
         /// </param>
@@ -70637,6 +72288,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Tests whether DingTalk notification configurations are valid.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>被测试的钉钉通知配置需已通过 CreateOrUpdateDingTalk 设置通知范围（ConfigList），否则本接口返回 400 错误。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DingTalkOnlineTestRequest
         /// </param>
@@ -70654,6 +72310,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Disables an IP address blocking policy that is in effect.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DisableBruteForceRecordRequest
@@ -70717,6 +72378,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Disables an IP address blocking policy that is in effect.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DisableBruteForceRecordRequest
         /// </param>
@@ -70779,6 +72445,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Disables an IP address blocking policy that is in effect.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DisableBruteForceRecordRequest
         /// </param>
@@ -70796,6 +72467,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Disables an IP address blocking policy that is in effect.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>暴力破解拦截记录由系统在检测到暴力破解攻击时自动生成，无法通过 API 创建；可通过 DescribeBruteForceRecords 查询当前账号已有的记录。CreateCustomBlockRecord 创建的是自定义拦截记录，与暴力破解拦截记录不是同一类数据，不能互相替代。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DisableBruteForceRecordRequest
@@ -70951,6 +72627,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Enables an IP address blocking policy for a specified server.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>暴力破解拦截记录由系统在检测到真实暴力破解攻击时自动生成，无法通过 API 手动创建；若 DescribeBruteForceRecords 返回空列表，说明当前账号没有可启用的记录。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// EnableBruteForceRecordRequest
         /// </param>
@@ -71012,6 +72693,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Enables an IP address blocking policy for a specified server.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>暴力破解拦截记录由系统在检测到真实暴力破解攻击时自动生成，无法通过 API 手动创建；若 DescribeBruteForceRecords 返回空列表，说明当前账号没有可启用的记录。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// EnableBruteForceRecordRequest
@@ -71075,6 +72761,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Enables an IP address blocking policy for a specified server.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>暴力破解拦截记录由系统在检测到真实暴力破解攻击时自动生成，无法通过 API 手动创建；若 DescribeBruteForceRecords 返回空列表，说明当前账号没有可启用的记录。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// EnableBruteForceRecordRequest
         /// </param>
@@ -71092,6 +72783,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Enables an IP address blocking policy for a specified server.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>暴力破解拦截记录由系统在检测到真实暴力破解攻击时自动生成，无法通过 API 手动创建；若 DescribeBruteForceRecords 返回空列表，说明当前账号没有可启用的记录。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// EnableBruteForceRecordRequest
@@ -71249,7 +72945,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, associate the target instance with a specified blocking rule by calling <a href="~~ModifyCustomBlockRecord~~">ModifyCustomBlockRecord</a>. You can call <a href="~~CreateCustomBlockRecord~~">CreateCustomBlockRecord</a> to create a rule, call <a href="~~DescribeCustomBlockRecords~~">DescribeCustomBlockRecords</a> to query rules, and then perform the association and enablement operations.</para>
+        /// <para>Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can call CreateCustomBlockRecord to create a rule and DescribeCustomBlockRecords to query rules before associating and enabling the instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -71308,7 +73004,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, associate the target instance with a specified blocking rule by calling <a href="~~ModifyCustomBlockRecord~~">ModifyCustomBlockRecord</a>. You can call <a href="~~CreateCustomBlockRecord~~">CreateCustomBlockRecord</a> to create a rule, call <a href="~~DescribeCustomBlockRecords~~">DescribeCustomBlockRecords</a> to query rules, and then perform the association and enablement operations.</para>
+        /// <para>Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can call CreateCustomBlockRecord to create a rule and DescribeCustomBlockRecords to query rules before associating and enabling the instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -71367,7 +73063,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, associate the target instance with a specified blocking rule by calling <a href="~~ModifyCustomBlockRecord~~">ModifyCustomBlockRecord</a>. You can call <a href="~~CreateCustomBlockRecord~~">CreateCustomBlockRecord</a> to create a rule, call <a href="~~DescribeCustomBlockRecords~~">DescribeCustomBlockRecords</a> to query rules, and then perform the association and enablement operations.</para>
+        /// <para>Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can call CreateCustomBlockRecord to create a rule and DescribeCustomBlockRecords to query rules before associating and enabling the instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -71390,7 +73086,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, associate the target instance with a specified blocking rule by calling <a href="~~ModifyCustomBlockRecord~~">ModifyCustomBlockRecord</a>. You can call <a href="~~CreateCustomBlockRecord~~">CreateCustomBlockRecord</a> to create a rule, call <a href="~~DescribeCustomBlockRecords~~">DescribeCustomBlockRecords</a> to query rules, and then perform the association and enablement operations.</para>
+        /// <para>Before calling this operation, associate the target instance with a specified blocking rule by calling ModifyCustomBlockRecord. You can call CreateCustomBlockRecord to create a rule and DescribeCustomBlockRecords to query rules before associating and enabling the instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -71408,14 +73104,17 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the multi-account security management feature of Security Center.</para>
+        /// <para>Enables the multi-account management feature of Security Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.</para>
+        /// <para>You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// EnableServiceAccessResourceDirectoryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -71423,9 +73122,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// EnableServiceAccessResourceDirectoryResponse
         /// </returns>
-        public EnableServiceAccessResourceDirectoryResponse EnableServiceAccessResourceDirectoryWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public EnableServiceAccessResourceDirectoryResponse EnableServiceAccessResourceDirectoryWithOptions(EnableServiceAccessResourceDirectoryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "EnableServiceAccessResourceDirectory",
@@ -71443,14 +73151,17 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the multi-account security management feature of Security Center.</para>
+        /// <para>Enables the multi-account management feature of Security Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.</para>
+        /// <para>You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// EnableServiceAccessResourceDirectoryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -71458,9 +73169,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// EnableServiceAccessResourceDirectoryResponse
         /// </returns>
-        public async Task<EnableServiceAccessResourceDirectoryResponse> EnableServiceAccessResourceDirectoryWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<EnableServiceAccessResourceDirectoryResponse> EnableServiceAccessResourceDirectoryWithOptionsAsync(EnableServiceAccessResourceDirectoryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "EnableServiceAccessResourceDirectory",
@@ -71478,40 +73198,48 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the multi-account security management feature of Security Center.</para>
+        /// <para>Enables the multi-account management feature of Security Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.</para>
+        /// <para>You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableServiceAccessResourceDirectoryRequest
+        /// </param>
         /// 
         /// <returns>
         /// EnableServiceAccessResourceDirectoryResponse
         /// </returns>
-        public EnableServiceAccessResourceDirectoryResponse EnableServiceAccessResourceDirectory()
+        public EnableServiceAccessResourceDirectoryResponse EnableServiceAccessResourceDirectory(EnableServiceAccessResourceDirectoryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return EnableServiceAccessResourceDirectoryWithOptions(runtime);
+            return EnableServiceAccessResourceDirectoryWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the multi-account security management feature of Security Center.</para>
+        /// <para>Enables the multi-account management feature of Security Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You must use the management account of a resource directory or the delegated administrator account of Security Center to call this operation.</para>
+        /// <para>You must call this operation by using the management account of a resource directory or the delegated administrator account of Security Center.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// EnableServiceAccessResourceDirectoryRequest
+        /// </param>
         /// 
         /// <returns>
         /// EnableServiceAccessResourceDirectoryResponse
         /// </returns>
-        public async Task<EnableServiceAccessResourceDirectoryResponse> EnableServiceAccessResourceDirectoryAsync()
+        public async Task<EnableServiceAccessResourceDirectoryResponse> EnableServiceAccessResourceDirectoryAsync(EnableServiceAccessResourceDirectoryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await EnableServiceAccessResourceDirectoryWithOptionsAsync(runtime);
+            return await EnableServiceAccessResourceDirectoryWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -73331,6 +75059,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Generate K8s cluster scan access configuration.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GenerateClusterScannerWebhookYamlRequest
         /// </param>
@@ -73376,6 +75109,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Generate K8s cluster scan access configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GenerateClusterScannerWebhookYamlRequest
@@ -73423,6 +75161,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Generate K8s cluster scan access configuration.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// GenerateClusterScannerWebhookYamlRequest
         /// </param>
@@ -73440,6 +75183,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Generate K8s cluster scan access configuration.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需已开通容器服务 ACK 并存在可用的 ACK 集群，可通过 DescribeContainerServiceK8sClusters 查询 ACK 集群的 ClusterId。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GenerateClusterScannerWebhookYamlRequest
@@ -73600,8 +75348,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an access command for a self-managed Kubernetes cluster.</para>
+        /// <para>Generates the access command for a self-managed Kubernetes cluster.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If ClusterId is provided, the identity of the discovered multi-cloud cluster for the current tenant is reused. If ClusterId is not provided, the installation information is generated based on the original access method for self-managed clusters.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GenerateK8sAccessInfoRequest
@@ -73641,6 +75394,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["AuditRegionId"] = request.AuditRegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterName))
             {
                 query["ClusterName"] = request.ClusterName;
@@ -73649,6 +75406,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["CpuArch"] = request.CpuArch;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeploymentProfileCodes))
+            {
+                query["DeploymentProfileCodes"] = request.DeploymentProfileCodes;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireDate))
             {
                 query["ExpireDate"] = request.ExpireDate;
@@ -73656,6 +75417,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
             {
                 query["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstallPolicyVersion))
+            {
+                query["InstallPolicyVersion"] = request.InstallPolicyVersion;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Vendor))
             {
@@ -73682,8 +75447,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an access command for a self-managed Kubernetes cluster.</para>
+        /// <para>Generates the access command for a self-managed Kubernetes cluster.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If ClusterId is provided, the identity of the discovered multi-cloud cluster for the current tenant is reused. If ClusterId is not provided, the installation information is generated based on the original access method for self-managed clusters.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GenerateK8sAccessInfoRequest
@@ -73723,6 +75493,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["AuditRegionId"] = request.AuditRegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterName))
             {
                 query["ClusterName"] = request.ClusterName;
@@ -73731,6 +75505,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["CpuArch"] = request.CpuArch;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeploymentProfileCodes))
+            {
+                query["DeploymentProfileCodes"] = request.DeploymentProfileCodes;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpireDate))
             {
                 query["ExpireDate"] = request.ExpireDate;
@@ -73738,6 +75516,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
             {
                 query["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstallPolicyVersion))
+            {
+                query["InstallPolicyVersion"] = request.InstallPolicyVersion;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Vendor))
             {
@@ -73764,8 +75546,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an access command for a self-managed Kubernetes cluster.</para>
+        /// <para>Generates the access command for a self-managed Kubernetes cluster.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If ClusterId is provided, the identity of the discovered multi-cloud cluster for the current tenant is reused. If ClusterId is not provided, the installation information is generated based on the original access method for self-managed clusters.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GenerateK8sAccessInfoRequest
@@ -73782,8 +75569,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates an access command for a self-managed Kubernetes cluster.</para>
+        /// <para>Generates the access command for a self-managed Kubernetes cluster.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>If ClusterId is provided, the identity of the discovered multi-cloud cluster for the current tenant is reused. If ClusterId is not provided, the installation information is generated based on the original access method for self-managed clusters.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// GenerateK8sAccessInfoRequest
@@ -73820,6 +75612,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Param))
             {
                 query["Param"] = request.Param;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
             {
@@ -73874,6 +75670,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Param))
             {
                 query["Param"] = request.Param;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
             {
@@ -74484,12 +76284,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.</para>
+        /// <para>Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</para>
+        /// <para>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -74537,12 +76337,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.</para>
+        /// <para>Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</para>
+        /// <para>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -74590,12 +76390,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.</para>
+        /// <para>Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</para>
+        /// <para>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -74613,12 +76413,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the agentless detection risk statistics for 1 to 100 resources in a single batch.</para>
+        /// <para>Retrieves the risk statistics of resources for agentless detection in batches, querying 1 to 100 resources at a time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data is keyed by UUID, and the results for multiple resources are not aggregated. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</para>
+        /// <para>Only Alibaba Cloud accounts that have activated the pay-as-you-go billing method for the agentless detection feature of Security Center can call this operation. The UuidList parameter can contain up to 100 UUIDs. Duplicate UUIDs are deduplicated based on the order of their first appearance. The returned Data uses UUIDs as keys and does not aggregate the results of multiple resources. RiskMachine, ScanMachine, and LastTaskTime are account-level statistics, and the results for each resource in the same request remain consistent.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -75252,7 +77052,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.</para>
+        /// <para>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -75330,7 +77130,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.</para>
+        /// <para>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -75408,7 +77208,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.</para>
+        /// <para>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -75426,7 +77226,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of Asset Fingerprints for startup items, kernel modules, or web sites.</para>
+        /// <para>Queries the details of asset fingerprints for startup items, kernel modules, or web servers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -75612,7 +77412,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves attack analysis dashboard information.</para>
+        /// <para>Retrieves the attack analysis dashboard information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -75662,7 +77462,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves attack analysis dashboard information.</para>
+        /// <para>Retrieves the attack analysis dashboard information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -75712,7 +77512,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves attack analysis dashboard information.</para>
+        /// <para>Retrieves the attack analysis dashboard information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -75730,7 +77530,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves attack analysis dashboard information.</para>
+        /// <para>Retrieves the attack analysis dashboard information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -75753,7 +77553,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.</para>
+        /// <para>Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -75804,7 +77604,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.</para>
+        /// <para>Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -75855,7 +77655,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.</para>
+        /// <para>Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -75878,7 +77678,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to retrieve the details of an attack analysis event, call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.</para>
+        /// <para>Before calling this operation to retrieve the details of an attack analysis event, you must call the ListAttackEventInfo operation to obtain a valid attack analysis event ID.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -76035,6 +77835,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of attack path events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAttackPathEventStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76042,9 +77845,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetAttackPathEventStatisticsResponse
         /// </returns>
-        public GetAttackPathEventStatisticsResponse GetAttackPathEventStatisticsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetAttackPathEventStatisticsResponse GetAttackPathEventStatisticsWithOptions(GetAttackPathEventStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetAttackPathEventStatistics",
@@ -76065,6 +77877,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of attack path events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAttackPathEventStatisticsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76072,9 +77887,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetAttackPathEventStatisticsResponse
         /// </returns>
-        public async Task<GetAttackPathEventStatisticsResponse> GetAttackPathEventStatisticsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetAttackPathEventStatisticsResponse> GetAttackPathEventStatisticsWithOptionsAsync(GetAttackPathEventStatisticsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetAttackPathEventStatistics",
@@ -76095,13 +77919,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of attack path events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAttackPathEventStatisticsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAttackPathEventStatisticsResponse
         /// </returns>
-        public GetAttackPathEventStatisticsResponse GetAttackPathEventStatistics()
+        public GetAttackPathEventStatisticsResponse GetAttackPathEventStatistics(GetAttackPathEventStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetAttackPathEventStatisticsWithOptions(runtime);
+            return GetAttackPathEventStatisticsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -76109,18 +77937,22 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the statistics of attack path events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAttackPathEventStatisticsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAttackPathEventStatisticsResponse
         /// </returns>
-        public async Task<GetAttackPathEventStatisticsResponse> GetAttackPathEventStatisticsAsync()
+        public async Task<GetAttackPathEventStatisticsResponse> GetAttackPathEventStatisticsAsync(GetAttackPathEventStatisticsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetAttackPathEventStatisticsWithOptionsAsync(runtime);
+            return await GetAttackPathEventStatisticsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sensitive assets in an attack path.</para>
+        /// <para>Queries sensitive assets in attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76166,7 +77998,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sensitive assets in an attack path.</para>
+        /// <para>Queries sensitive assets in attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76212,7 +78044,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sensitive assets in an attack path.</para>
+        /// <para>Queries sensitive assets in attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76230,7 +78062,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the sensitive assets in an attack path.</para>
+        /// <para>Queries sensitive assets in attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -76368,9 +78200,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of attack types for the attack analysis event display.</para>
+        /// <para>Retrieves the list of attack types for attack analysis events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAttackTypeListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76378,9 +78213,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetAttackTypeListResponse
         /// </returns>
-        public GetAttackTypeListResponse GetAttackTypeListWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetAttackTypeListResponse GetAttackTypeListWithOptions(GetAttackTypeListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetAttackTypeList",
@@ -76398,9 +78242,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of attack types for the attack analysis event display.</para>
+        /// <para>Retrieves the list of attack types for attack analysis events.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAttackTypeListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76408,9 +78255,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetAttackTypeListResponse
         /// </returns>
-        public async Task<GetAttackTypeListResponse> GetAttackTypeListWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetAttackTypeListResponse> GetAttackTypeListWithOptionsAsync(GetAttackTypeListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetAttackTypeList",
@@ -76428,30 +78284,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of attack types for the attack analysis event display.</para>
+        /// <para>Retrieves the list of attack types for attack analysis events.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAttackTypeListRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetAttackTypeListResponse
         /// </returns>
-        public GetAttackTypeListResponse GetAttackTypeList()
+        public GetAttackTypeListResponse GetAttackTypeList(GetAttackTypeListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetAttackTypeListWithOptions(runtime);
+            return GetAttackTypeListWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of attack types for the attack analysis event display.</para>
+        /// <para>Retrieves the list of attack types for attack analysis events.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAttackTypeListRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetAttackTypeListResponse
         /// </returns>
-        public async Task<GetAttackTypeListResponse> GetAttackTypeListAsync()
+        public async Task<GetAttackTypeListResponse> GetAttackTypeListAsync(GetAttackTypeListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetAttackTypeListWithOptionsAsync(runtime);
+            return await GetAttackTypeListWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -76459,6 +78323,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves authorization statistics.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAuthSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76466,9 +78333,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetAuthSummaryResponse
         /// </returns>
-        public GetAuthSummaryResponse GetAuthSummaryWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetAuthSummaryResponse GetAuthSummaryWithOptions(GetAuthSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetAuthSummary",
@@ -76489,6 +78365,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves authorization statistics.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAuthSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76496,9 +78375,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetAuthSummaryResponse
         /// </returns>
-        public async Task<GetAuthSummaryResponse> GetAuthSummaryWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetAuthSummaryResponse> GetAuthSummaryWithOptionsAsync(GetAuthSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetAuthSummary",
@@ -76519,13 +78407,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves authorization statistics.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAuthSummaryRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAuthSummaryResponse
         /// </returns>
-        public GetAuthSummaryResponse GetAuthSummary()
+        public GetAuthSummaryResponse GetAuthSummary(GetAuthSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetAuthSummaryWithOptions(runtime);
+            return GetAuthSummaryWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -76533,20 +78425,27 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves authorization statistics.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAuthSummaryRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetAuthSummaryResponse
         /// </returns>
-        public async Task<GetAuthSummaryResponse> GetAuthSummaryAsync()
+        public async Task<GetAuthSummaryResponse> GetAuthSummaryAsync(GetAuthSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetAuthSummaryWithOptionsAsync(runtime);
+            return await GetAuthSummaryWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query asset authorization quantity statistics.</para>
+        /// <para>Queries the statistics information on the number of asset authorizations.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAuthVersionStatisticRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76554,9 +78453,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetAuthVersionStatisticResponse
         /// </returns>
-        public GetAuthVersionStatisticResponse GetAuthVersionStatisticWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetAuthVersionStatisticResponse GetAuthVersionStatisticWithOptions(GetAuthVersionStatisticRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetAuthVersionStatistic",
@@ -76574,9 +78482,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query asset authorization quantity statistics.</para>
+        /// <para>Queries the statistics information on the number of asset authorizations.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetAuthVersionStatisticRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76584,9 +78495,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetAuthVersionStatisticResponse
         /// </returns>
-        public async Task<GetAuthVersionStatisticResponse> GetAuthVersionStatisticWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetAuthVersionStatisticResponse> GetAuthVersionStatisticWithOptionsAsync(GetAuthVersionStatisticRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetAuthVersionStatistic",
@@ -76604,37 +78524,48 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query asset authorization quantity statistics.</para>
+        /// <para>Queries the statistics information on the number of asset authorizations.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAuthVersionStatisticRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetAuthVersionStatisticResponse
         /// </returns>
-        public GetAuthVersionStatisticResponse GetAuthVersionStatistic()
+        public GetAuthVersionStatisticResponse GetAuthVersionStatistic(GetAuthVersionStatisticRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetAuthVersionStatisticWithOptions(runtime);
+            return GetAuthVersionStatisticWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query asset authorization quantity statistics.</para>
+        /// <para>Queries the statistics information on the number of asset authorizations.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAuthVersionStatisticRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetAuthVersionStatisticResponse
         /// </returns>
-        public async Task<GetAuthVersionStatisticResponse> GetAuthVersionStatisticAsync()
+        public async Task<GetAuthVersionStatisticResponse> GetAuthVersionStatisticAsync(GetAuthVersionStatisticRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetAuthVersionStatisticWithOptionsAsync(runtime);
+            return await GetAuthVersionStatisticWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.</para>
+        /// <para>Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetBackupAutoConfigStatusRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76642,9 +78573,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetBackupAutoConfigStatusResponse
         /// </returns>
-        public GetBackupAutoConfigStatusResponse GetBackupAutoConfigStatusWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetBackupAutoConfigStatusResponse GetBackupAutoConfigStatusWithOptions(GetBackupAutoConfigStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetBackupAutoConfigStatus",
@@ -76662,9 +78602,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.</para>
+        /// <para>Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetBackupAutoConfigStatusRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76672,9 +78615,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetBackupAutoConfigStatusResponse
         /// </returns>
-        public async Task<GetBackupAutoConfigStatusResponse> GetBackupAutoConfigStatusWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetBackupAutoConfigStatusResponse> GetBackupAutoConfigStatusWithOptionsAsync(GetBackupAutoConfigStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetBackupAutoConfigStatus",
@@ -76692,30 +78644,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.</para>
+        /// <para>Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetBackupAutoConfigStatusRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetBackupAutoConfigStatusResponse
         /// </returns>
-        public GetBackupAutoConfigStatusResponse GetBackupAutoConfigStatus()
+        public GetBackupAutoConfigStatusResponse GetBackupAutoConfigStatus(GetBackupAutoConfigStatusRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetBackupAutoConfigStatusWithOptions(runtime);
+            return GetBackupAutoConfigStatusWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the anti-ransomware managed service supports automatic configuration of anti-ransomware server backup policies.</para>
+        /// <para>Queries whether the managed anti-ransomware service supports automatic configuration of anti-ransomware server backup policies.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetBackupAutoConfigStatusRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetBackupAutoConfigStatusResponse
         /// </returns>
-        public async Task<GetBackupAutoConfigStatusResponse> GetBackupAutoConfigStatusAsync()
+        public async Task<GetBackupAutoConfigStatusResponse> GetBackupAutoConfigStatusAsync(GetBackupAutoConfigStatusRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetBackupAutoConfigStatusWithOptionsAsync(runtime);
+            return await GetBackupAutoConfigStatusWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -76723,6 +78683,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the used anti-ransomware storage capacity.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetBackupStorageCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76730,9 +78693,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetBackupStorageCountResponse
         /// </returns>
-        public GetBackupStorageCountResponse GetBackupStorageCountWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetBackupStorageCountResponse GetBackupStorageCountWithOptions(GetBackupStorageCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetBackupStorageCount",
@@ -76753,6 +78725,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the used anti-ransomware storage capacity.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetBackupStorageCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -76760,9 +78735,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetBackupStorageCountResponse
         /// </returns>
-        public async Task<GetBackupStorageCountResponse> GetBackupStorageCountWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetBackupStorageCountResponse> GetBackupStorageCountWithOptionsAsync(GetBackupStorageCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetBackupStorageCount",
@@ -76783,13 +78767,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the used anti-ransomware storage capacity.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetBackupStorageCountRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetBackupStorageCountResponse
         /// </returns>
-        public GetBackupStorageCountResponse GetBackupStorageCount()
+        public GetBackupStorageCountResponse GetBackupStorageCount(GetBackupStorageCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetBackupStorageCountWithOptions(runtime);
+            return GetBackupStorageCountWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -76797,13 +78785,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the used anti-ransomware storage capacity.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetBackupStorageCountRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetBackupStorageCountResponse
         /// </returns>
-        public async Task<GetBackupStorageCountResponse> GetBackupStorageCountAsync()
+        public async Task<GetBackupStorageCountResponse> GetBackupStorageCountAsync(GetBackupStorageCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetBackupStorageCountWithOptionsAsync(runtime);
+            return await GetBackupStorageCountWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -77056,12 +79048,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the configuration items for cloud platform configuration checks.</para>
+        /// <para>Retrieves the check items for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists set to false. Callers must determine whether the policy exists based on Exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime on multi-policy rows are derived approximate values obtained by rounding the second-level values and are not active for reverse-engineering the exact window. For the system default policy (Frequency=6HOURLY) row, the second-level output parameters are always null (not 0), and callers must perform null checks. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During periods of high concurrency, the current execution of some policies may be skipped without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as the top of the hour.</para>
+        /// <para>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, the system no longer returns IllegalParam. Instead, it returns a success response with empty configuration fields and Exists=false. The application that invokes the API must use Exists to determine whether the policy exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime in multi-policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the application that invokes the API must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Applications that invoke the API and have strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -77107,12 +79099,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the configuration items for cloud platform configuration checks.</para>
+        /// <para>Retrieves the check items for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists set to false. Callers must determine whether the policy exists based on Exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime on multi-policy rows are derived approximate values obtained by rounding the second-level values and are not active for reverse-engineering the exact window. For the system default policy (Frequency=6HOURLY) row, the second-level output parameters are always null (not 0), and callers must perform null checks. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During periods of high concurrency, the current execution of some policies may be skipped without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as the top of the hour.</para>
+        /// <para>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, the system no longer returns IllegalParam. Instead, it returns a success response with empty configuration fields and Exists=false. The application that invokes the API must use Exists to determine whether the policy exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime in multi-policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the application that invokes the API must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Applications that invoke the API and have strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -77158,12 +79150,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the configuration items for cloud platform configuration checks.</para>
+        /// <para>Retrieves the check items for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists set to false. Callers must determine whether the policy exists based on Exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime on multi-policy rows are derived approximate values obtained by rounding the second-level values and are not active for reverse-engineering the exact window. For the system default policy (Frequency=6HOURLY) row, the second-level output parameters are always null (not 0), and callers must perform null checks. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During periods of high concurrency, the current execution of some policies may be skipped without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as the top of the hour.</para>
+        /// <para>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, the system no longer returns IllegalParam. Instead, it returns a success response with empty configuration fields and Exists=false. The application that invokes the API must use Exists to determine whether the policy exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime in multi-policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the application that invokes the API must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Applications that invoke the API and have strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -77181,12 +79173,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the configuration items for cloud platform configuration checks.</para>
+        /// <para>Retrieves the check items for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, IllegalParam is no longer returned. Instead, a success response is returned with empty configuration fields and Exists set to false. Callers must determine whether the policy exists based on Exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime on multi-policy rows are derived approximate values obtained by rounding the second-level values and are not active for reverse-engineering the exact window. For the system default policy (Frequency=6HOURLY) row, the second-level output parameters are always null (not 0), and callers must perform null checks. Timed scheduling executes sequentially by second within the same minute with a concurrency of 1. During periods of high concurrency, the current execution of some policies may be skipped without makeup runs on the same day. Callers with strong consistency requirements for execution time should avoid concentrated periods such as the top of the hour.</para>
+        /// <para>Queries the check configuration of a specified policy. Behavior change: When the policy corresponding to ConfigId does not exist, the system no longer returns IllegalParam. Instead, it returns a success response with empty configuration fields and Exists=false. The application that invokes the API must use Exists to determine whether the policy exists. API contract: When ConfigId is not passed (or an empty string or default is passed), only the system default policy configuration is returned. When a specific UUID ConfigId is explicitly passed, the specified policy is returned. Time field description: StartTimeSeconds and EndTimeSeconds are authoritative values in seconds and are directly passed through from the database. StartTime and EndTime in multi-policy rows are derived approximate values obtained by rounding the second-level values and cannot be used to reverse-engineer the exact window. For the system default policy row (Frequency=6HOURLY), the second-level output parameters are always null (not 0), and the application that invokes the API must perform null checks. Timed scheduling tasks execute sequentially by second within the same minute with a concurrency of 1. During high concurrency periods, the system may skip and not execute some policies for the current run without makeup runs on the same day. Applications that invoke the API and have strong consistency requirements for the time to execute should avoid concentrated periods such as the top of the hour.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -77204,7 +79196,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.</para>
+        /// <para>Retrieves the statistics on the number of Cloud Security Posture Management (CSPM) risk items for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77224,6 +79216,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StatisticType))
             {
@@ -77258,7 +79254,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.</para>
+        /// <para>Retrieves the statistics on the number of Cloud Security Posture Management (CSPM) risk items for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77278,6 +79274,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StatisticType))
             {
@@ -77312,7 +79312,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.</para>
+        /// <para>Retrieves the statistics on the number of Cloud Security Posture Management (CSPM) risk items for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77330,7 +79330,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on the number of risk items in cloud security posture management (CSPM) for cloud services.</para>
+        /// <para>Retrieves the statistics on the number of Cloud Security Posture Management (CSPM) risk items for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77348,7 +79348,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details about a check item that is used for configuration assessment.</para>
+        /// <para>Queries the details of a cloud platform configuration check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77377,6 +79377,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -77398,7 +79402,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details about a check item that is used for configuration assessment.</para>
+        /// <para>Queries the details of a cloud platform configuration check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77427,6 +79431,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -77448,7 +79456,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details about a check item that is used for configuration assessment.</para>
+        /// <para>Queries the details of a cloud platform configuration check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77466,7 +79474,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details about a check item that is used for configuration assessment.</para>
+        /// <para>Queries the details of a cloud platform configuration check item.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77612,7 +79620,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.</para>
+        /// <para>Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77641,6 +79649,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -77662,7 +79674,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.</para>
+        /// <para>Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77691,6 +79703,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -77712,7 +79728,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.</para>
+        /// <para>Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77730,7 +79746,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on risk scenarios and check items that are used in the risk scenarios, including the statistics on low-risk, medium-risk, and high-risk items by baseline type.</para>
+        /// <para>Queries the statistics information of high, medium, and low baseline check items for risk scenarios and their corresponding baseline categorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77868,7 +79884,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the check scope configuration.</para>
+        /// <para>Queries the scan scope configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77914,7 +79930,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the check scope configuration.</para>
+        /// <para>Queries the scan scope configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77960,7 +79976,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the check scope configuration.</para>
+        /// <para>Queries the scan scope configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -77978,7 +79994,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the check scope configuration.</para>
+        /// <para>Queries the scan scope configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78001,7 +80017,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The cloud platform configuration check feature requires a purchase before use.</para>
+        /// <para>The cloud configuration check feature must be purchased before use.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -78034,6 +80050,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSources))
             {
                 query["TaskSources"] = request.TaskSources;
@@ -78064,7 +80084,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The cloud platform configuration check feature requires a purchase before use.</para>
+        /// <para>The cloud configuration check feature must be purchased before use.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -78097,6 +80117,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSources))
             {
                 query["TaskSources"] = request.TaskSources;
@@ -78127,7 +80151,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The cloud platform configuration check feature requires a purchase before use.</para>
+        /// <para>The cloud configuration check feature must be purchased before use.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -78150,7 +80174,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The cloud platform configuration check feature requires a purchase before use.</para>
+        /// <para>The cloud configuration check feature must be purchased before use.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -78616,7 +80640,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries custom rules for malicious behavior defense.</para>
+        /// <para>Queries the custom rules for malicious behavior defense.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78658,7 +80682,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries custom rules for malicious behavior defense.</para>
+        /// <para>Queries the custom rules for malicious behavior defense.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78700,7 +80724,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries custom rules for malicious behavior defense.</para>
+        /// <para>Queries the custom rules for malicious behavior defense.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78718,7 +80742,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries custom rules for malicious behavior defense.</para>
+        /// <para>Queries the custom rules for malicious behavior defense.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78736,7 +80760,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the filter conditions that are used to search for cloud assets.</para>
+        /// <para>Retrieves the query conditions for a list of cloud assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78756,6 +80780,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAssetTypes))
             {
                 query["CloudAssetTypes"] = request.CloudAssetTypes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Value))
             {
@@ -78782,7 +80810,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the filter conditions that are used to search for cloud assets.</para>
+        /// <para>Retrieves the query conditions for a list of cloud assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78802,6 +80830,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAssetTypes))
             {
                 query["CloudAssetTypes"] = request.CloudAssetTypes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Value))
             {
@@ -78828,7 +80860,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the filter conditions that are used to search for cloud assets.</para>
+        /// <para>Retrieves the query conditions for a list of cloud assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78846,7 +80878,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the filter conditions that are used to search for cloud assets.</para>
+        /// <para>Retrieves the query conditions for a list of cloud assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78864,7 +80896,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details of cloud assets.</para>
+        /// <para>Retrieves the details of cloud assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78893,6 +80925,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["CloudAssetInstances"] = request.CloudAssetInstances;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Vendor))
             {
                 query["Vendor"] = request.Vendor;
@@ -78918,7 +80954,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details of cloud assets.</para>
+        /// <para>Retrieves the details of cloud assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78947,6 +80983,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["CloudAssetInstances"] = request.CloudAssetInstances;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Vendor))
             {
                 query["Vendor"] = request.Vendor;
@@ -78972,7 +81012,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details of cloud assets.</para>
+        /// <para>Retrieves the details of cloud assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -78990,7 +81030,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the details of cloud assets.</para>
+        /// <para>Retrieves the details of cloud assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -79280,7 +81320,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the risk statistics of check items for a cluster.</para>
+        /// <para>Queries the risk statistics for cluster check items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -79322,7 +81362,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the risk statistics of check items for a cluster.</para>
+        /// <para>Queries the risk statistics for cluster check items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -79364,7 +81404,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the risk statistics of check items for a cluster.</para>
+        /// <para>Queries the risk statistics for cluster check items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -79382,7 +81422,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the risk statistics of check items for a cluster.</para>
+        /// <para>Queries the risk statistics for cluster check items.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -79643,6 +81683,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the number of policies in each cluster.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetClusterStrategyCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -79650,9 +81693,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetClusterStrategyCountResponse
         /// </returns>
-        public GetClusterStrategyCountResponse GetClusterStrategyCountWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetClusterStrategyCountResponse GetClusterStrategyCountWithOptions(GetClusterStrategyCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetClusterStrategyCount",
@@ -79673,6 +81725,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the number of policies in each cluster.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetClusterStrategyCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -79680,9 +81735,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetClusterStrategyCountResponse
         /// </returns>
-        public async Task<GetClusterStrategyCountResponse> GetClusterStrategyCountWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetClusterStrategyCountResponse> GetClusterStrategyCountWithOptionsAsync(GetClusterStrategyCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetClusterStrategyCount",
@@ -79703,13 +81767,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the number of policies in each cluster.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetClusterStrategyCountRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetClusterStrategyCountResponse
         /// </returns>
-        public GetClusterStrategyCountResponse GetClusterStrategyCount()
+        public GetClusterStrategyCountResponse GetClusterStrategyCount(GetClusterStrategyCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetClusterStrategyCountWithOptions(runtime);
+            return GetClusterStrategyCountWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -79717,13 +81785,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the number of policies in each cluster.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetClusterStrategyCountRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetClusterStrategyCountResponse
         /// </returns>
-        public async Task<GetClusterStrategyCountResponse> GetClusterStrategyCountAsync()
+        public async Task<GetClusterStrategyCountResponse> GetClusterStrategyCountAsync(GetClusterStrategyCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetClusterStrategyCountWithOptionsAsync(runtime);
+            return await GetClusterStrategyCountWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -79873,6 +81945,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -79915,6 +81991,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -80235,6 +82315,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the release information of the current client version.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCurrentVersionPublishRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -80242,9 +82325,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetCurrentVersionPublishResponse
         /// </returns>
-        public GetCurrentVersionPublishResponse GetCurrentVersionPublishWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetCurrentVersionPublishResponse GetCurrentVersionPublishWithOptions(GetCurrentVersionPublishRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetCurrentVersionPublish",
@@ -80265,6 +82357,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the release information of the current client version.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCurrentVersionPublishRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -80272,9 +82367,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetCurrentVersionPublishResponse
         /// </returns>
-        public async Task<GetCurrentVersionPublishResponse> GetCurrentVersionPublishWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetCurrentVersionPublishResponse> GetCurrentVersionPublishWithOptionsAsync(GetCurrentVersionPublishRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetCurrentVersionPublish",
@@ -80295,13 +82399,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the release information of the current client version.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCurrentVersionPublishRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetCurrentVersionPublishResponse
         /// </returns>
-        public GetCurrentVersionPublishResponse GetCurrentVersionPublish()
+        public GetCurrentVersionPublishResponse GetCurrentVersionPublish(GetCurrentVersionPublishRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetCurrentVersionPublishWithOptions(runtime);
+            return GetCurrentVersionPublishWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -80309,13 +82417,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the release information of the current client version.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetCurrentVersionPublishRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetCurrentVersionPublishResponse
         /// </returns>
-        public async Task<GetCurrentVersionPublishResponse> GetCurrentVersionPublishAsync()
+        public async Task<GetCurrentVersionPublishResponse> GetCurrentVersionPublishAsync(GetCurrentVersionPublishRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetCurrentVersionPublishWithOptionsAsync(runtime);
+            return await GetCurrentVersionPublishWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -80472,9 +82584,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of alerting events handled by accurate access control and web tamper-proofing.</para>
+        /// <para>Queries the number of alerts handled by precision defense and web tamper-proofing.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetDefenceCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -80482,9 +82597,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetDefenceCountResponse
         /// </returns>
-        public GetDefenceCountResponse GetDefenceCountWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetDefenceCountResponse GetDefenceCountWithOptions(GetDefenceCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetDefenceCount",
@@ -80502,9 +82626,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of alerting events handled by accurate access control and web tamper-proofing.</para>
+        /// <para>Queries the number of alerts handled by precision defense and web tamper-proofing.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetDefenceCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -80512,9 +82639,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetDefenceCountResponse
         /// </returns>
-        public async Task<GetDefenceCountResponse> GetDefenceCountWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetDefenceCountResponse> GetDefenceCountWithOptionsAsync(GetDefenceCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetDefenceCount",
@@ -80532,30 +82668,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of alerting events handled by accurate access control and web tamper-proofing.</para>
+        /// <para>Queries the number of alerts handled by precision defense and web tamper-proofing.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDefenceCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetDefenceCountResponse
         /// </returns>
-        public GetDefenceCountResponse GetDefenceCount()
+        public GetDefenceCountResponse GetDefenceCount(GetDefenceCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetDefenceCountWithOptions(runtime);
+            return GetDefenceCountWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of alerting events handled by accurate access control and web tamper-proofing.</para>
+        /// <para>Queries the number of alerts handled by precision defense and web tamper-proofing.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetDefenceCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetDefenceCountResponse
         /// </returns>
-        public async Task<GetDefenceCountResponse> GetDefenceCountAsync()
+        public async Task<GetDefenceCountResponse> GetDefenceCountAsync(GetDefenceCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetDefenceCountWithOptionsAsync(runtime);
+            return await GetDefenceCountWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -80803,6 +82947,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the usage information of the malicious file detection SDK.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileDetectApiInvokeInfoRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -80810,9 +82957,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetFileDetectApiInvokeInfoResponse
         /// </returns>
-        public GetFileDetectApiInvokeInfoResponse GetFileDetectApiInvokeInfoWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetFileDetectApiInvokeInfoResponse GetFileDetectApiInvokeInfoWithOptions(GetFileDetectApiInvokeInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetFileDetectApiInvokeInfo",
@@ -80833,6 +82989,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the usage information of the malicious file detection SDK.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileDetectApiInvokeInfoRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -80840,9 +82999,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetFileDetectApiInvokeInfoResponse
         /// </returns>
-        public async Task<GetFileDetectApiInvokeInfoResponse> GetFileDetectApiInvokeInfoWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetFileDetectApiInvokeInfoResponse> GetFileDetectApiInvokeInfoWithOptionsAsync(GetFileDetectApiInvokeInfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetFileDetectApiInvokeInfo",
@@ -80863,13 +83031,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the usage information of the malicious file detection SDK.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileDetectApiInvokeInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetFileDetectApiInvokeInfoResponse
         /// </returns>
-        public GetFileDetectApiInvokeInfoResponse GetFileDetectApiInvokeInfo()
+        public GetFileDetectApiInvokeInfoResponse GetFileDetectApiInvokeInfo(GetFileDetectApiInvokeInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetFileDetectApiInvokeInfoWithOptions(runtime);
+            return GetFileDetectApiInvokeInfoWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -80877,13 +83049,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the usage information of the malicious file detection SDK.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileDetectApiInvokeInfoRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetFileDetectApiInvokeInfoResponse
         /// </returns>
-        public async Task<GetFileDetectApiInvokeInfoResponse> GetFileDetectApiInvokeInfoAsync()
+        public async Task<GetFileDetectApiInvokeInfoResponse> GetFileDetectApiInvokeInfoAsync(GetFileDetectApiInvokeInfoRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetFileDetectApiInvokeInfoWithOptionsAsync(runtime);
+            return await GetFileDetectApiInvokeInfoWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -81496,7 +83672,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a file protection rule.</para>
+        /// <para>Retrieves file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81538,7 +83714,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a file protection rule.</para>
+        /// <para>Retrieves file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81580,7 +83756,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a file protection rule.</para>
+        /// <para>Retrieves file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81598,7 +83774,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a file protection rule.</para>
+        /// <para>Retrieves file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81616,7 +83792,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the overview dashboard of file protection rules.</para>
+        /// <para>Retrieves the dashboard for file tamper-proofing rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81650,7 +83826,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the overview dashboard of file protection rules.</para>
+        /// <para>Retrieves the dashboard for file tamper-proofing rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81684,7 +83860,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the overview dashboard of file protection rules.</para>
+        /// <para>Retrieves the dashboard for file tamper-proofing rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81702,7 +83878,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the overview dashboard of file protection rules.</para>
+        /// <para>Retrieves the dashboard for file tamper-proofing rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81720,9 +83896,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.</para>
+        /// <para>Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileProtectDashboardRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -81730,9 +83909,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetFileProtectDashboardResponse
         /// </returns>
-        public GetFileProtectDashboardResponse GetFileProtectDashboardWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetFileProtectDashboardResponse GetFileProtectDashboardWithOptions(GetFileProtectDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetFileProtectDashboard",
@@ -81750,9 +83938,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.</para>
+        /// <para>Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileProtectDashboardRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -81760,9 +83951,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetFileProtectDashboardResponse
         /// </returns>
-        public async Task<GetFileProtectDashboardResponse> GetFileProtectDashboardWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetFileProtectDashboardResponse> GetFileProtectDashboardWithOptionsAsync(GetFileProtectDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetFileProtectDashboard",
@@ -81780,30 +83980,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.</para>
+        /// <para>Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetFileProtectDashboardRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetFileProtectDashboardResponse
         /// </returns>
-        public GetFileProtectDashboardResponse GetFileProtectDashboard()
+        public GetFileProtectDashboardResponse GetFileProtectDashboard(GetFileProtectDashboardRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetFileProtectDashboardWithOptions(runtime);
+            return GetFileProtectDashboardWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about the core file monitoring feature, including the number of effective rules and the installation status of the Security Center agent on servers.</para>
+        /// <para>Retrieves the dashboard information for the core file monitoring feature, including the number of active rules and the plug-in installation status.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetFileProtectDashboardRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetFileProtectDashboardResponse
         /// </returns>
-        public async Task<GetFileProtectDashboardResponse> GetFileProtectDashboardAsync()
+        public async Task<GetFileProtectDashboardResponse> GetFileProtectDashboardAsync(GetFileProtectDashboardRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetFileProtectDashboardWithOptionsAsync(runtime);
+            return await GetFileProtectDashboardWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -82171,6 +84379,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the QPS limit for file uploads configured by the user.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileUploadLimitRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -82178,9 +84389,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetFileUploadLimitResponse
         /// </returns>
-        public GetFileUploadLimitResponse GetFileUploadLimitWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetFileUploadLimitResponse GetFileUploadLimitWithOptions(GetFileUploadLimitRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetFileUploadLimit",
@@ -82201,6 +84421,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the QPS limit for file uploads configured by the user.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileUploadLimitRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -82208,9 +84431,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetFileUploadLimitResponse
         /// </returns>
-        public async Task<GetFileUploadLimitResponse> GetFileUploadLimitWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetFileUploadLimitResponse> GetFileUploadLimitWithOptionsAsync(GetFileUploadLimitRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetFileUploadLimit",
@@ -82231,13 +84463,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the QPS limit for file uploads configured by the user.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileUploadLimitRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetFileUploadLimitResponse
         /// </returns>
-        public GetFileUploadLimitResponse GetFileUploadLimit()
+        public GetFileUploadLimitResponse GetFileUploadLimit(GetFileUploadLimitRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetFileUploadLimitWithOptions(runtime);
+            return GetFileUploadLimitWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -82245,13 +84481,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the QPS limit for file uploads configured by the user.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetFileUploadLimitRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetFileUploadLimitResponse
         /// </returns>
-        public async Task<GetFileUploadLimitResponse> GetFileUploadLimitAsync()
+        public async Task<GetFileUploadLimitResponse> GetFileUploadLimitAsync(GetFileUploadLimitRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetFileUploadLimitWithOptionsAsync(runtime);
+            return await GetFileUploadLimitWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -82376,7 +84616,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the URL that is used to upload a file to a honeypot.</para>
+        /// <para>Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82418,7 +84658,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the URL that is used to upload a file to a honeypot.</para>
+        /// <para>Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82460,7 +84700,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the URL that is used to upload a file to a honeypot.</para>
+        /// <para>Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82478,7 +84718,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the URL that is used to upload a file to a honeypot.</para>
+        /// <para>Retrieves the file upload policy information, such as the upload address, for uploading files to a honeypot.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82496,7 +84736,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the statistics on attack events from honeypot attack sources.</para>
+        /// <para>Retrieves the statistics information of attack events from honeypot attack sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82566,7 +84806,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the statistics on attack events from honeypot attack sources.</para>
+        /// <para>Retrieves the statistics information of attack events from honeypot attack sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82636,7 +84876,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the statistics on attack events from honeypot attack sources.</para>
+        /// <para>Retrieves the statistics information of attack events from honeypot attack sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82654,7 +84894,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the statistics on attack events from honeypot attack sources.</para>
+        /// <para>Retrieves the statistics information of attack events from honeypot attack sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82672,7 +84912,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain attack trend statistics for a single attack source.</para>
+        /// <para>Retrieves the attack trend statistics information for a single attack source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82730,7 +84970,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain attack trend statistics for a single attack source.</para>
+        /// <para>Retrieves the attack trend statistics information for a single attack source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82788,7 +85028,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain attack trend statistics for a single attack source.</para>
+        /// <para>Retrieves the attack trend statistics information for a single attack source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82806,7 +85046,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtain attack trend statistics for a single attack source.</para>
+        /// <para>Retrieves the attack trend statistics information for a single attack source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82824,7 +85064,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified management node.</para>
+        /// <para>Queries the details of a honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82870,7 +85110,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified management node.</para>
+        /// <para>Queries the details of a honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82916,7 +85156,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified management node.</para>
+        /// <para>Queries the details of a honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82934,7 +85174,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specified management node.</para>
+        /// <para>Queries the details of a honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82952,7 +85192,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring data of cloud honeypot management nodes.</para>
+        /// <para>Queries the monitoring data of a cloud honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -83022,7 +85262,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring data of cloud honeypot management nodes.</para>
+        /// <para>Queries the monitoring data of a cloud honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -83092,7 +85332,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring data of cloud honeypot management nodes.</para>
+        /// <para>Queries the monitoring data of a cloud honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -83110,7 +85350,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring data of cloud honeypot management nodes.</para>
+        /// <para>Queries the monitoring data of a cloud honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -83128,7 +85368,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of a specified honeypot template.</para>
+        /// <para>Retrieves the configuration of a specified honeypot template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -83174,7 +85414,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of a specified honeypot template.</para>
+        /// <para>Retrieves the configuration of a specified honeypot template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -83220,7 +85460,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of a specified honeypot template.</para>
+        /// <para>Retrieves the configuration of a specified honeypot template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -83238,7 +85478,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configurations of a specified honeypot template.</para>
+        /// <para>Retrieves the configuration of a specified honeypot template.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -83261,7 +85501,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.</para>
+        /// <para>Queries the details of a specified honeypot probe. Before you call this operation, call ListHoneypotProbe to query the probe status. Only call this operation for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -83312,7 +85552,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.</para>
+        /// <para>Queries the details of a specified honeypot probe. Before you call this operation, call ListHoneypotProbe to query the probe status. Only call this operation for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -83363,7 +85603,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.</para>
+        /// <para>Queries the details of a specified honeypot probe. Before you call this operation, call ListHoneypotProbe to query the probe status. Only call this operation for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -83386,7 +85626,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the details of a specified honeypot probe. Before calling this operation, call ListHoneypotProbe to query the probe status. Call this operation only for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.</para>
+        /// <para>Queries the details of a specified honeypot probe. Before you call this operation, call ListHoneypotProbe to query the probe status. Only call this operation for ready probes whose status is online or installed. Probes in the install_failed or initialing state are unavailable.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -84031,6 +86271,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the valid value ranges for instance authorizations.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInstanceAuthRangeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -84038,9 +86281,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetInstanceAuthRangeResponse
         /// </returns>
-        public GetInstanceAuthRangeResponse GetInstanceAuthRangeWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetInstanceAuthRangeResponse GetInstanceAuthRangeWithOptions(GetInstanceAuthRangeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetInstanceAuthRange",
@@ -84061,6 +86313,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the valid value ranges for instance authorizations.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInstanceAuthRangeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -84068,9 +86323,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetInstanceAuthRangeResponse
         /// </returns>
-        public async Task<GetInstanceAuthRangeResponse> GetInstanceAuthRangeWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetInstanceAuthRangeResponse> GetInstanceAuthRangeWithOptionsAsync(GetInstanceAuthRangeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetInstanceAuthRange",
@@ -84091,13 +86355,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the valid value ranges for instance authorizations.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInstanceAuthRangeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetInstanceAuthRangeResponse
         /// </returns>
-        public GetInstanceAuthRangeResponse GetInstanceAuthRange()
+        public GetInstanceAuthRangeResponse GetInstanceAuthRange(GetInstanceAuthRangeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetInstanceAuthRangeWithOptions(runtime);
+            return GetInstanceAuthRangeWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -84105,13 +86373,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the valid value ranges for instance authorizations.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetInstanceAuthRangeRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetInstanceAuthRangeResponse
         /// </returns>
-        public async Task<GetInstanceAuthRangeResponse> GetInstanceAuthRangeAsync()
+        public async Task<GetInstanceAuthRangeResponse> GetInstanceAuthRangeAsync(GetInstanceAuthRangeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetInstanceAuthRangeWithOptionsAsync(runtime);
+            return await GetInstanceAuthRangeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -85512,7 +87784,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.</para>
+        /// <para>Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -85529,6 +87801,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
             {
                 query["TaskId"] = request.TaskId;
@@ -85562,7 +87838,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.</para>
+        /// <para>Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -85579,6 +87855,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
             {
                 query["TaskId"] = request.TaskId;
@@ -85612,7 +87892,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.</para>
+        /// <para>Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -85630,7 +87910,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution results of a one-time scan task, such as an asset fingerprint collection task, a vulnerability scan, or an image security scan.</para>
+        /// <para>Queries the results after you execute one-time scan nodes, including Asset Fingerprints collection, vulnerability scanning, and image security scanning nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -85651,6 +87931,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the baselines that are supported by at-risk image blocking.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOpaClusterBaseLineListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -85658,9 +87941,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetOpaClusterBaseLineListResponse
         /// </returns>
-        public GetOpaClusterBaseLineListResponse GetOpaClusterBaseLineListWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetOpaClusterBaseLineListResponse GetOpaClusterBaseLineListWithOptions(GetOpaClusterBaseLineListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetOpaClusterBaseLineList",
@@ -85681,6 +87973,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the baselines that are supported by at-risk image blocking.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOpaClusterBaseLineListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -85688,9 +87983,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetOpaClusterBaseLineListResponse
         /// </returns>
-        public async Task<GetOpaClusterBaseLineListResponse> GetOpaClusterBaseLineListWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetOpaClusterBaseLineListResponse> GetOpaClusterBaseLineListWithOptionsAsync(GetOpaClusterBaseLineListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetOpaClusterBaseLineList",
@@ -85711,13 +88015,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the baselines that are supported by at-risk image blocking.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOpaClusterBaseLineListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOpaClusterBaseLineListResponse
         /// </returns>
-        public GetOpaClusterBaseLineListResponse GetOpaClusterBaseLineList()
+        public GetOpaClusterBaseLineListResponse GetOpaClusterBaseLineList(GetOpaClusterBaseLineListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetOpaClusterBaseLineListWithOptions(runtime);
+            return GetOpaClusterBaseLineListWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -85725,13 +88033,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the baselines that are supported by at-risk image blocking.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOpaClusterBaseLineListRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOpaClusterBaseLineListResponse
         /// </returns>
-        public async Task<GetOpaClusterBaseLineListResponse> GetOpaClusterBaseLineListAsync()
+        public async Task<GetOpaClusterBaseLineListResponse> GetOpaClusterBaseLineListAsync(GetOpaClusterBaseLineListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetOpaClusterBaseLineListWithOptionsAsync(runtime);
+            return await GetOpaClusterBaseLineListWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -86411,6 +88723,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the usage statistics information of risky image blocking policy templates for container proactive defense.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOpaStrategyTemplateSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -86418,9 +88733,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetOpaStrategyTemplateSummaryResponse
         /// </returns>
-        public GetOpaStrategyTemplateSummaryResponse GetOpaStrategyTemplateSummaryWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetOpaStrategyTemplateSummaryResponse GetOpaStrategyTemplateSummaryWithOptions(GetOpaStrategyTemplateSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetOpaStrategyTemplateSummary",
@@ -86441,6 +88765,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the usage statistics information of risky image blocking policy templates for container proactive defense.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOpaStrategyTemplateSummaryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -86448,9 +88775,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetOpaStrategyTemplateSummaryResponse
         /// </returns>
-        public async Task<GetOpaStrategyTemplateSummaryResponse> GetOpaStrategyTemplateSummaryWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetOpaStrategyTemplateSummaryResponse> GetOpaStrategyTemplateSummaryWithOptionsAsync(GetOpaStrategyTemplateSummaryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetOpaStrategyTemplateSummary",
@@ -86471,13 +88807,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the usage statistics information of risky image blocking policy templates for container proactive defense.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOpaStrategyTemplateSummaryRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOpaStrategyTemplateSummaryResponse
         /// </returns>
-        public GetOpaStrategyTemplateSummaryResponse GetOpaStrategyTemplateSummary()
+        public GetOpaStrategyTemplateSummaryResponse GetOpaStrategyTemplateSummary(GetOpaStrategyTemplateSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetOpaStrategyTemplateSummaryWithOptions(runtime);
+            return GetOpaStrategyTemplateSummaryWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -86485,13 +88825,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the usage statistics information of risky image blocking policy templates for container proactive defense.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetOpaStrategyTemplateSummaryRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetOpaStrategyTemplateSummaryResponse
         /// </returns>
-        public async Task<GetOpaStrategyTemplateSummaryResponse> GetOpaStrategyTemplateSummaryAsync()
+        public async Task<GetOpaStrategyTemplateSummaryResponse> GetOpaStrategyTemplateSummaryAsync(GetOpaStrategyTemplateSummaryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetOpaStrategyTemplateSummaryWithOptionsAsync(runtime);
+            return await GetOpaStrategyTemplateSummaryWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -86624,7 +88968,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the scan policy configuration.</para>
+        /// <para>Retrieves the configuration of a scan policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -86670,7 +89014,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the scan policy configuration.</para>
+        /// <para>Retrieves the configuration of a scan policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -86716,7 +89060,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the scan policy configuration.</para>
+        /// <para>Retrieves the configuration of a scan policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -86734,7 +89078,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the scan policy configuration.</para>
+        /// <para>Retrieves the configuration of a scan policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -86883,6 +89227,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the client upgrade time configuration.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPublishCronRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -86890,9 +89237,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetPublishCronResponse
         /// </returns>
-        public GetPublishCronResponse GetPublishCronWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetPublishCronResponse GetPublishCronWithOptions(GetPublishCronRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetPublishCron",
@@ -86913,6 +89269,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the client upgrade time configuration.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPublishCronRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -86920,9 +89279,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetPublishCronResponse
         /// </returns>
-        public async Task<GetPublishCronResponse> GetPublishCronWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetPublishCronResponse> GetPublishCronWithOptionsAsync(GetPublishCronRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetPublishCron",
@@ -86943,13 +89311,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the client upgrade time configuration.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPublishCronRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetPublishCronResponse
         /// </returns>
-        public GetPublishCronResponse GetPublishCron()
+        public GetPublishCronResponse GetPublishCron(GetPublishCronRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetPublishCronWithOptions(runtime);
+            return GetPublishCronWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -86957,25 +89329,32 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves the client upgrade time configuration.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetPublishCronRequest
+        /// </param>
+        /// 
         /// <returns>
         /// GetPublishCronResponse
         /// </returns>
-        public async Task<GetPublishCronResponse> GetPublishCronAsync()
+        public async Task<GetPublishCronResponse> GetPublishCronAsync(GetPublishCronRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetPublishCronWithOptionsAsync(runtime);
+            return await GetPublishCronWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.</para>
+        /// <para>Queries the directory structure of resource organizations in a resource directory for multi-account security management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</para>
+        /// <para>You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// GetRdTreeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -86983,9 +89362,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetRdTreeResponse
         /// </returns>
-        public GetRdTreeResponse GetRdTreeWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetRdTreeResponse GetRdTreeWithOptions(GetRdTreeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetRdTree",
@@ -87003,14 +89391,17 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.</para>
+        /// <para>Queries the directory structure of resource organizations in a resource directory for multi-account security management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</para>
+        /// <para>You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// GetRdTreeRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -87018,9 +89409,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetRdTreeResponse
         /// </returns>
-        public async Task<GetRdTreeResponse> GetRdTreeWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetRdTreeResponse> GetRdTreeWithOptionsAsync(GetRdTreeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetRdTree",
@@ -87038,47 +89438,58 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.</para>
+        /// <para>Queries the directory structure of resource organizations in a resource directory for multi-account security management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</para>
+        /// <para>You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// GetRdTreeRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetRdTreeResponse
         /// </returns>
-        public GetRdTreeResponse GetRdTree()
+        public GetRdTreeResponse GetRdTree(GetRdTreeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetRdTreeWithOptions(runtime);
+            return GetRdTreeWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the directory structure of the resource organization under a resource directory by using the multi-account management feature.</para>
+        /// <para>Queries the directory structure of resource organizations in a resource directory for multi-account security management.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</para>
+        /// <para>You must call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// GetRdTreeRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetRdTreeResponse
         /// </returns>
-        public async Task<GetRdTreeResponse> GetRdTreeAsync()
+        public async Task<GetRdTreeResponse> GetRdTreeAsync(GetRdTreeRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetRdTreeWithOptionsAsync(runtime);
+            return await GetRdTreeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range for image security scanning.</para>
+        /// <para>Queries the time range for image security scans.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetRegistryScanDayNumRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -87086,9 +89497,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetRegistryScanDayNumResponse
         /// </returns>
-        public GetRegistryScanDayNumResponse GetRegistryScanDayNumWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetRegistryScanDayNumResponse GetRegistryScanDayNumWithOptions(GetRegistryScanDayNumRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetRegistryScanDayNum",
@@ -87106,9 +89526,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range for image security scanning.</para>
+        /// <para>Queries the time range for image security scans.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetRegistryScanDayNumRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -87116,9 +89539,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetRegistryScanDayNumResponse
         /// </returns>
-        public async Task<GetRegistryScanDayNumResponse> GetRegistryScanDayNumWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetRegistryScanDayNumResponse> GetRegistryScanDayNumWithOptionsAsync(GetRegistryScanDayNumRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetRegistryScanDayNum",
@@ -87136,37 +89568,48 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range for image security scanning.</para>
+        /// <para>Queries the time range for image security scans.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetRegistryScanDayNumRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetRegistryScanDayNumResponse
         /// </returns>
-        public GetRegistryScanDayNumResponse GetRegistryScanDayNum()
+        public GetRegistryScanDayNumResponse GetRegistryScanDayNum(GetRegistryScanDayNumRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetRegistryScanDayNumWithOptions(runtime);
+            return GetRegistryScanDayNumWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range for image security scanning.</para>
+        /// <para>Queries the time range for image security scans.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetRegistryScanDayNumRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetRegistryScanDayNumResponse
         /// </returns>
-        public async Task<GetRegistryScanDayNumResponse> GetRegistryScanDayNumAsync()
+        public async Task<GetRegistryScanDayNumResponse> GetRegistryScanDayNumAsync(GetRegistryScanDayNumRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetRegistryScanDayNumWithOptionsAsync(runtime);
+            return await GetRegistryScanDayNumWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of system defense rules and user-defined rules.</para>
+        /// <para>Counts the number of system defense rules and user-defined rules.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetRulesCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -87174,9 +89617,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetRulesCountResponse
         /// </returns>
-        public GetRulesCountResponse GetRulesCountWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetRulesCountResponse GetRulesCountWithOptions(GetRulesCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetRulesCount",
@@ -87194,9 +89646,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of system defense rules and user-defined rules.</para>
+        /// <para>Counts the number of system defense rules and user-defined rules.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetRulesCountRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -87204,9 +89659,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetRulesCountResponse
         /// </returns>
-        public async Task<GetRulesCountResponse> GetRulesCountWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetRulesCountResponse> GetRulesCountWithOptionsAsync(GetRulesCountRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetRulesCount",
@@ -87224,30 +89688,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of system defense rules and user-defined rules.</para>
+        /// <para>Counts the number of system defense rules and user-defined rules.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetRulesCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetRulesCountResponse
         /// </returns>
-        public GetRulesCountResponse GetRulesCount()
+        public GetRulesCountResponse GetRulesCount(GetRulesCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetRulesCountWithOptions(runtime);
+            return GetRulesCountWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of system defense rules and user-defined rules.</para>
+        /// <para>Counts the number of system defense rules and user-defined rules.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetRulesCountRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetRulesCountResponse
         /// </returns>
-        public async Task<GetRulesCountResponse> GetRulesCountAsync()
+        public async Task<GetRulesCountResponse> GetRulesCountAsync(GetRulesCountRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetRulesCountWithOptionsAsync(runtime);
+            return await GetRulesCountWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -88177,6 +90649,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -88218,6 +90694,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -88396,7 +90876,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of modules supported for authorization.</para>
+        /// <para>Retrieves the list of authorized modules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88438,7 +90918,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of modules supported for authorization.</para>
+        /// <para>Retrieves the list of authorized modules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88480,7 +90960,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of modules supported for authorization.</para>
+        /// <para>Retrieves the list of authorized modules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88498,7 +90978,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of modules supported for authorization.</para>
+        /// <para>Retrieves the list of authorized modules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88780,9 +91260,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.</para>
+        /// <para>Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTenantCheckAvailableRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -88790,9 +91273,14 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetTenantCheckAvailableResponse
         /// </returns>
-        public GetTenantCheckAvailableResponse GetTenantCheckAvailableWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetTenantCheckAvailableResponse GetTenantCheckAvailableWithOptions(GetTenantCheckAvailableRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, string> query = AlibabaCloud.OpenApiUtil.Client.Query(AlibabaCloud.TeaUtil.Common.ToMap(request));
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetTenantCheckAvailable",
@@ -88810,9 +91298,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.</para>
+        /// <para>Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetTenantCheckAvailableRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -88820,9 +91311,14 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetTenantCheckAvailableResponse
         /// </returns>
-        public async Task<GetTenantCheckAvailableResponse> GetTenantCheckAvailableWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetTenantCheckAvailableResponse> GetTenantCheckAvailableWithOptionsAsync(GetTenantCheckAvailableRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, string> query = AlibabaCloud.OpenApiUtil.Client.Query(AlibabaCloud.TeaUtil.Common.ToMap(request));
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetTenantCheckAvailable",
@@ -88840,35 +91336,43 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.</para>
+        /// <para>Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetTenantCheckAvailableRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetTenantCheckAvailableResponse
         /// </returns>
-        public GetTenantCheckAvailableResponse GetTenantCheckAvailable()
+        public GetTenantCheckAvailableResponse GetTenantCheckAvailable(GetTenantCheckAvailableRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetTenantCheckAvailableWithOptions(runtime);
+            return GetTenantCheckAvailableWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether a free one-click scan can be submitted. The scan scope includes free vulnerability scanning categories and free CSPM check items.</para>
+        /// <para>Queries whether you can submit a free one-click check. The check scope includes free vulnerability check categories and free Cloud Security Posture Management (CSPM) check items.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetTenantCheckAvailableRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetTenantCheckAvailableResponse
         /// </returns>
-        public async Task<GetTenantCheckAvailableResponse> GetTenantCheckAvailableAsync()
+        public async Task<GetTenantCheckAvailableResponse> GetTenantCheckAvailableAsync(GetTenantCheckAvailableRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetTenantCheckAvailableWithOptionsAsync(runtime);
+            return await GetTenantCheckAvailableWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves behavior analytics statistics information.</para>
+        /// <para>Retrieves intelligent behavior analytics statistics information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88902,7 +91406,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves behavior analytics statistics information.</para>
+        /// <para>Retrieves intelligent behavior analytics statistics information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88936,7 +91440,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves behavior analytics statistics information.</para>
+        /// <para>Retrieves intelligent behavior analytics statistics information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88954,7 +91458,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves behavior analytics statistics information.</para>
+        /// <para>Retrieves intelligent behavior analytics statistics information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -88972,9 +91476,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log analysis language settings.</para>
+        /// <para>Queries the language settings for log analysis.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserLangRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -88982,9 +91489,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetUserLangResponse
         /// </returns>
-        public GetUserLangResponse GetUserLangWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetUserLangResponse GetUserLangWithOptions(GetUserLangRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetUserLang",
@@ -89002,9 +91518,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log analysis language settings.</para>
+        /// <para>Queries the language settings for log analysis.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetUserLangRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -89012,9 +91531,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetUserLangResponse
         /// </returns>
-        public async Task<GetUserLangResponse> GetUserLangWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetUserLangResponse> GetUserLangWithOptionsAsync(GetUserLangRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetUserLang",
@@ -89032,30 +91560,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log analysis language settings.</para>
+        /// <para>Queries the language settings for log analysis.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserLangRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetUserLangResponse
         /// </returns>
-        public GetUserLangResponse GetUserLang()
+        public GetUserLangResponse GetUserLang(GetUserLangRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetUserLangWithOptions(runtime);
+            return GetUserLangWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log analysis language settings.</para>
+        /// <para>Queries the language settings for log analysis.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUserLangRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetUserLangResponse
         /// </returns>
-        public async Task<GetUserLangResponse> GetUserLangAsync()
+        public async Task<GetUserLangResponse> GetUserLangAsync(GetUserLangRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetUserLangWithOptionsAsync(runtime);
+            return await GetUserLangWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -89316,9 +91852,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the scan information of the latest virus scan.</para>
+        /// <para>Retrieves the information about the latest virus scan.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetVirusScanLatestTaskStatisticRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -89326,9 +91865,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetVirusScanLatestTaskStatisticResponse
         /// </returns>
-        public GetVirusScanLatestTaskStatisticResponse GetVirusScanLatestTaskStatisticWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public GetVirusScanLatestTaskStatisticResponse GetVirusScanLatestTaskStatisticWithOptions(GetVirusScanLatestTaskStatisticRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetVirusScanLatestTaskStatistic",
@@ -89346,9 +91894,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the scan information of the latest virus scan.</para>
+        /// <para>Retrieves the information about the latest virus scan.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// GetVirusScanLatestTaskStatisticRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -89356,9 +91907,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// GetVirusScanLatestTaskStatisticResponse
         /// </returns>
-        public async Task<GetVirusScanLatestTaskStatisticResponse> GetVirusScanLatestTaskStatisticWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<GetVirusScanLatestTaskStatisticResponse> GetVirusScanLatestTaskStatisticWithOptionsAsync(GetVirusScanLatestTaskStatisticRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "GetVirusScanLatestTaskStatistic",
@@ -89376,30 +91936,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the scan information of the latest virus scan.</para>
+        /// <para>Retrieves the information about the latest virus scan.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetVirusScanLatestTaskStatisticRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetVirusScanLatestTaskStatisticResponse
         /// </returns>
-        public GetVirusScanLatestTaskStatisticResponse GetVirusScanLatestTaskStatistic()
+        public GetVirusScanLatestTaskStatisticResponse GetVirusScanLatestTaskStatistic(GetVirusScanLatestTaskStatisticRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return GetVirusScanLatestTaskStatisticWithOptions(runtime);
+            return GetVirusScanLatestTaskStatisticWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the scan information of the latest virus scan.</para>
+        /// <para>Retrieves the information about the latest virus scan.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetVirusScanLatestTaskStatisticRequest
+        /// </param>
         /// 
         /// <returns>
         /// GetVirusScanLatestTaskStatisticResponse
         /// </returns>
-        public async Task<GetVirusScanLatestTaskStatisticResponse> GetVirusScanLatestTaskStatisticAsync()
+        public async Task<GetVirusScanLatestTaskStatisticResponse> GetVirusScanLatestTaskStatisticAsync(GetVirusScanLatestTaskStatisticRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await GetVirusScanLatestTaskStatisticWithOptionsAsync(runtime);
+            return await GetVirusScanLatestTaskStatisticWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -91566,7 +94134,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.</para>
+        /// <para>Before installation, ensure that the Security Center agent on your server is online and that your server can access Alibaba Cloud services over the network.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -91631,7 +94199,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.</para>
+        /// <para>Before installation, ensure that the Security Center agent on your server is online and that your server can access Alibaba Cloud services over the network.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -91696,7 +94264,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.</para>
+        /// <para>Before installation, ensure that the Security Center agent on your server is online and that your server can access Alibaba Cloud services over the network.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -91721,7 +94289,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installation, ensure that the Security Center agent on your server is online and that your server has Normal access to Alibaba Cloud services.</para>
+        /// <para>Before installation, ensure that the Security Center agent on your server is online and that your server can access Alibaba Cloud services over the network.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -91742,6 +94310,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Installs the Security Center agent on a proxy server in a hybrid cloud.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// InstallHybridProxyRequest
@@ -91793,6 +94366,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Installs the Security Center agent on a proxy server in a hybrid cloud.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// InstallHybridProxyRequest
         /// </param>
@@ -91843,6 +94421,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Installs the Security Center agent on a proxy server in a hybrid cloud.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// InstallHybridProxyRequest
         /// </param>
@@ -91860,6 +94443,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Installs the Security Center agent on a proxy server in a hybrid cloud.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需完成以下准备：(1) 通过 CreateHybridProxyCluster 创建混合云代理集群，或通过 DescribeHybridProxyClusterList 查询已有集群，得到 ClusterName；(2) 确认目标机器已安装云安全中心客户端，并通过 DescribeCloudCenterInstances 获取机器 UUID 列表；(3) 通过 DescribeInstallCode 获取客户端安装码。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// InstallHybridProxyRequest
@@ -92268,14 +94856,17 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtient la liste des comptes gérés pour la gouvernance multi-comptes.</para>
+        /// <para>Queries the list of multi-account management accounts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Appelez cette opération à l\&quot;aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.</para>
+        /// <para>You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// ListAccountsInResourceDirectoryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -92283,9 +94874,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListAccountsInResourceDirectoryResponse
         /// </returns>
-        public ListAccountsInResourceDirectoryResponse ListAccountsInResourceDirectoryWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAccountsInResourceDirectoryResponse ListAccountsInResourceDirectoryWithOptions(ListAccountsInResourceDirectoryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListAccountsInResourceDirectory",
@@ -92303,14 +94903,17 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtient la liste des comptes gérés pour la gouvernance multi-comptes.</para>
+        /// <para>Queries the list of multi-account management accounts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Appelez cette opération à l\&quot;aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.</para>
+        /// <para>You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// ListAccountsInResourceDirectoryRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -92318,9 +94921,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListAccountsInResourceDirectoryResponse
         /// </returns>
-        public async Task<ListAccountsInResourceDirectoryResponse> ListAccountsInResourceDirectoryWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAccountsInResourceDirectoryResponse> ListAccountsInResourceDirectoryWithOptionsAsync(ListAccountsInResourceDirectoryRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListAccountsInResourceDirectory",
@@ -92338,45 +94950,53 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtient la liste des comptes gérés pour la gouvernance multi-comptes.</para>
+        /// <para>Queries the list of multi-account management accounts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Appelez cette opération à l\&quot;aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.</para>
+        /// <para>You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAccountsInResourceDirectoryRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListAccountsInResourceDirectoryResponse
         /// </returns>
-        public ListAccountsInResourceDirectoryResponse ListAccountsInResourceDirectory()
+        public ListAccountsInResourceDirectoryResponse ListAccountsInResourceDirectory(ListAccountsInResourceDirectoryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListAccountsInResourceDirectoryWithOptions(runtime);
+            return ListAccountsInResourceDirectoryWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtient la liste des comptes gérés pour la gouvernance multi-comptes.</para>
+        /// <para>Queries the list of multi-account management accounts.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Appelez cette opération à l\&quot;aide du compte de gestion du répertoire de ressources ou du compte administrateur délégué de Security Center.</para>
+        /// <para>You must use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAccountsInResourceDirectoryRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListAccountsInResourceDirectoryResponse
         /// </returns>
-        public async Task<ListAccountsInResourceDirectoryResponse> ListAccountsInResourceDirectoryAsync()
+        public async Task<ListAccountsInResourceDirectoryResponse> ListAccountsInResourceDirectoryAsync(ListAccountsInResourceDirectoryRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListAccountsInResourceDirectoryWithOptionsAsync(runtime);
+            return await ListAccountsInResourceDirectoryWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query user configurations.</para>
+        /// <para>Queries user configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -92434,7 +95054,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query user configurations.</para>
+        /// <para>Queries user configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -92492,7 +95112,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query user configurations.</para>
+        /// <para>Queries user configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -92510,7 +95130,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query user configurations.</para>
+        /// <para>Queries user configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -92660,12 +95280,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agentless scan assets.</para>
+        /// <para>Queries agentless detection assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of assets for agentless scanning.</para>
+        /// <para>Queries the list of assets for agentless detection.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -92739,12 +95359,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agentless scan assets.</para>
+        /// <para>Queries agentless detection assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of assets for agentless scanning.</para>
+        /// <para>Queries the list of assets for agentless detection.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -92818,12 +95438,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agentless scan assets.</para>
+        /// <para>Queries agentless detection assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of assets for agentless scanning.</para>
+        /// <para>Queries the list of assets for agentless detection.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -92841,12 +95461,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries agentless scan assets.</para>
+        /// <para>Queries agentless detection assets.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the list of assets for agentless scanning.</para>
+        /// <para>Queries the list of assets for agentless detection.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -93072,9 +95692,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the regions supported by agentless detection.</para>
+        /// <para>Retrieves the regions supported for agentless detection.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAgentlessRegionRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -93082,9 +95705,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListAgentlessRegionResponse
         /// </returns>
-        public ListAgentlessRegionResponse ListAgentlessRegionWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAgentlessRegionResponse ListAgentlessRegionWithOptions(ListAgentlessRegionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListAgentlessRegion",
@@ -93102,9 +95734,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the regions supported by agentless detection.</para>
+        /// <para>Retrieves the regions supported for agentless detection.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAgentlessRegionRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -93112,9 +95747,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListAgentlessRegionResponse
         /// </returns>
-        public async Task<ListAgentlessRegionResponse> ListAgentlessRegionWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAgentlessRegionResponse> ListAgentlessRegionWithOptionsAsync(ListAgentlessRegionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListAgentlessRegion",
@@ -93132,30 +95776,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the regions supported by agentless detection.</para>
+        /// <para>Retrieves the regions supported for agentless detection.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentlessRegionRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListAgentlessRegionResponse
         /// </returns>
-        public ListAgentlessRegionResponse ListAgentlessRegion()
+        public ListAgentlessRegionResponse ListAgentlessRegion(ListAgentlessRegionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListAgentlessRegionWithOptions(runtime);
+            return ListAgentlessRegionWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the regions supported by agentless detection.</para>
+        /// <para>Retrieves the regions supported for agentless detection.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentlessRegionRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListAgentlessRegionResponse
         /// </returns>
-        public async Task<ListAgentlessRegionResponse> ListAgentlessRegionAsync()
+        public async Task<ListAgentlessRegionResponse> ListAgentlessRegionAsync(ListAgentlessRegionRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListAgentlessRegionWithOptionsAsync(runtime);
+            return await ListAgentlessRegionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -93767,6 +96419,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the configurations for cleaning offline hosts whose provider cannot be identified.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAssetCleanConfigRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -93774,9 +96429,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListAssetCleanConfigResponse
         /// </returns>
-        public ListAssetCleanConfigResponse ListAssetCleanConfigWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListAssetCleanConfigResponse ListAssetCleanConfigWithOptions(ListAssetCleanConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListAssetCleanConfig",
@@ -93797,6 +96461,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the configurations for cleaning offline hosts whose provider cannot be identified.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAssetCleanConfigRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -93804,9 +96471,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListAssetCleanConfigResponse
         /// </returns>
-        public async Task<ListAssetCleanConfigResponse> ListAssetCleanConfigWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListAssetCleanConfigResponse> ListAssetCleanConfigWithOptionsAsync(ListAssetCleanConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListAssetCleanConfig",
@@ -93827,13 +96503,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the configurations for cleaning offline hosts whose provider cannot be identified.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAssetCleanConfigRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAssetCleanConfigResponse
         /// </returns>
-        public ListAssetCleanConfigResponse ListAssetCleanConfig()
+        public ListAssetCleanConfigResponse ListAssetCleanConfig(ListAssetCleanConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListAssetCleanConfigWithOptions(runtime);
+            return ListAssetCleanConfigWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -93841,13 +96521,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the configurations for cleaning offline hosts whose provider cannot be identified.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListAssetCleanConfigRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListAssetCleanConfigResponse
         /// </returns>
-        public async Task<ListAssetCleanConfigResponse> ListAssetCleanConfigAsync()
+        public async Task<ListAssetCleanConfigResponse> ListAssetCleanConfigAsync(ListAssetCleanConfigRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListAssetCleanConfigWithOptionsAsync(runtime);
+            return await ListAssetCleanConfigWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -94005,6 +96689,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetId))
             {
                 query["TargetId"] = request.TargetId;
@@ -94054,6 +96742,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetId))
             {
@@ -94133,6 +96825,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectionKey))
             {
                 query["SelectionKey"] = request.SelectionKey;
@@ -94179,6 +96875,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectionKey))
             {
                 query["SelectionKey"] = request.SelectionKey;
@@ -94269,6 +96969,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectionKey))
             {
                 query["SelectionKey"] = request.SelectionKey;
@@ -94318,6 +97022,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
                 query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SelectionKey))
             {
@@ -94380,7 +97088,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of attack analysis events.</para>
+        /// <para>Retrieves a list of attack analysis events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94454,7 +97162,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of attack analysis events.</para>
+        /// <para>Retrieves a list of attack analysis events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94528,7 +97236,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of attack analysis events.</para>
+        /// <para>Retrieves a list of attack analysis events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94546,7 +97254,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of attack analysis events.</para>
+        /// <para>Retrieves a list of attack analysis events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94564,7 +97272,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack path events.</para>
+        /// <para>Queries the list of attack path events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94638,7 +97346,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack path events.</para>
+        /// <para>Queries the list of attack path events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94712,7 +97420,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack path events.</para>
+        /// <para>Queries the list of attack path events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -94730,7 +97438,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the attack path events.</para>
+        /// <para>Queries the list of attack path events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -95044,7 +97752,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Attack Path List.</para>
+        /// <para>Queries the list of attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -95086,7 +97794,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Attack Path List.</para>
+        /// <para>Queries the list of attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -95128,7 +97836,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Attack Path List.</para>
+        /// <para>Queries the list of attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -95146,7 +97854,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query Attack Path List.</para>
+        /// <para>Queries the list of attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -95681,6 +98389,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RegionIdKey"] = request.RegionIdKey;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortTypes))
             {
                 query["SortTypes"] = request.SortTypes;
@@ -95759,6 +98471,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RegionIdKey"] = request.RegionIdKey;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortTypes))
             {
                 query["SortTypes"] = request.SortTypes;
@@ -95824,7 +98540,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of check items that support custom configuration.</para>
+        /// <para>Retrieves the list of check items that support custom configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -95853,6 +98569,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSources))
             {
                 query["TaskSources"] = request.TaskSources;
@@ -95878,7 +98598,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of check items that support custom configuration.</para>
+        /// <para>Retrieves the list of check items that support custom configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -95907,6 +98627,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSources))
             {
                 query["TaskSources"] = request.TaskSources;
@@ -95932,7 +98656,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of check items that support custom configuration.</para>
+        /// <para>Retrieves the list of check items that support custom configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -95950,7 +98674,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of check items that support custom configuration.</para>
+        /// <para>Retrieves the list of check items that support custom configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96424,7 +99148,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List custom check items for situational awareness</para>
+        /// <para>Queries the custom check items of Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96462,7 +99186,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List custom check items for situational awareness</para>
+        /// <para>Queries the custom check items of Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96500,7 +99224,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List custom check items for situational awareness</para>
+        /// <para>Queries the custom check items of Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96518,7 +99242,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List custom check items for situational awareness</para>
+        /// <para>Queries the custom check items of Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96536,7 +99260,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List User Policies</para>
+        /// <para>Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96574,7 +99298,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List User Policies</para>
+        /// <para>Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96612,7 +99336,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List User Policies</para>
+        /// <para>Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96630,7 +99354,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List User Policies</para>
+        /// <para>Queries the standards, requirements, or sections in the classification settings of custom check items in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96648,7 +99372,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of the risk items that are detected in the configuration checks on cloud services.</para>
+        /// <para>Queries the details of risk items identified in cloud platform configuration checks for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96696,6 +99420,14 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastCheckTimeEnd))
+            {
+                query["LastCheckTimeEnd"] = request.LastCheckTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastCheckTimeStart))
+            {
+                query["LastCheckTimeStart"] = request.LastCheckTimeStart;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationTypes))
             {
@@ -96766,7 +99498,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of the risk items that are detected in the configuration checks on cloud services.</para>
+        /// <para>Queries the details of risk items identified in cloud platform configuration checks for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96814,6 +99546,14 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastCheckTimeEnd))
+            {
+                query["LastCheckTimeEnd"] = request.LastCheckTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastCheckTimeStart))
+            {
+                query["LastCheckTimeStart"] = request.LastCheckTimeStart;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OperationTypes))
             {
@@ -96884,7 +99624,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of the risk items that are detected in the configuration checks on cloud services.</para>
+        /// <para>Queries the details of risk items identified in cloud platform configuration checks for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96902,7 +99642,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of the risk items that are detected in the configuration checks on cloud services.</para>
+        /// <para>Queries the details of risk items identified in cloud platform configuration checks for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96920,7 +99660,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Display cloud product configuration check rules</para>
+        /// <para>Queries the check item rules for Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96958,7 +99698,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Display cloud product configuration check rules</para>
+        /// <para>Queries the check item rules for Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -96996,7 +99736,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Display cloud product configuration check rules</para>
+        /// <para>Queries the check item rules for Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97014,7 +99754,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Display cloud product configuration check rules</para>
+        /// <para>Queries the check item rules for Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97032,7 +99772,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all instances under a Cloud Security Posture Management (CSPM) rule.</para>
+        /// <para>Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97070,7 +99810,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all instances under a Cloud Security Posture Management (CSPM) rule.</para>
+        /// <para>Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97108,7 +99848,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all instances under a Cloud Security Posture Management (CSPM) rule.</para>
+        /// <para>Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97126,7 +99866,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all instances under a Cloud Security Posture Management (CSPM) rule.</para>
+        /// <para>Queries all instances associated with a Cloud Security Posture Management (CSPM) rule.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97144,7 +99884,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of standards for cloud platform configuration checks.</para>
+        /// <para>Queries the list of standards for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97177,6 +99917,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Lang"] = request.Lang;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSources))
             {
                 query["TaskSources"] = request.TaskSources;
@@ -97206,7 +99950,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of standards for cloud platform configuration checks.</para>
+        /// <para>Queries the list of standards for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97239,6 +99983,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Lang"] = request.Lang;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSources))
             {
                 query["TaskSources"] = request.TaskSources;
@@ -97268,7 +100016,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of standards for cloud platform configuration checks.</para>
+        /// <para>Queries the list of standards for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97286,7 +100034,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of standards for cloud platform configuration checks.</para>
+        /// <para>Queries the list of standards for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97472,7 +100220,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert settings of assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.</para>
+        /// <para>Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97510,7 +100258,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert settings of assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.</para>
+        /// <para>Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97548,7 +100296,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert settings of assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.</para>
+        /// <para>Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97566,7 +100314,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the alert settings of assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.</para>
+        /// <para>Queries the alert settings for assets. The default alert setting is balance mode. A detailed asset list is returned only in strict mode.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97587,6 +100335,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the supported types of custom defense rules.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListClientUserDefineRuleTypesRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -97594,9 +100345,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListClientUserDefineRuleTypesResponse
         /// </returns>
-        public ListClientUserDefineRuleTypesResponse ListClientUserDefineRuleTypesWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListClientUserDefineRuleTypesResponse ListClientUserDefineRuleTypesWithOptions(ListClientUserDefineRuleTypesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListClientUserDefineRuleTypes",
@@ -97617,6 +100377,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the supported types of custom defense rules.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListClientUserDefineRuleTypesRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -97624,9 +100387,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListClientUserDefineRuleTypesResponse
         /// </returns>
-        public async Task<ListClientUserDefineRuleTypesResponse> ListClientUserDefineRuleTypesWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListClientUserDefineRuleTypesResponse> ListClientUserDefineRuleTypesWithOptionsAsync(ListClientUserDefineRuleTypesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListClientUserDefineRuleTypes",
@@ -97647,13 +100419,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the supported types of custom defense rules.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListClientUserDefineRuleTypesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListClientUserDefineRuleTypesResponse
         /// </returns>
-        public ListClientUserDefineRuleTypesResponse ListClientUserDefineRuleTypes()
+        public ListClientUserDefineRuleTypesResponse ListClientUserDefineRuleTypes(ListClientUserDefineRuleTypesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListClientUserDefineRuleTypesWithOptions(runtime);
+            return ListClientUserDefineRuleTypesWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -97661,18 +100437,22 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the supported types of custom defense rules.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListClientUserDefineRuleTypesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListClientUserDefineRuleTypesResponse
         /// </returns>
-        public async Task<ListClientUserDefineRuleTypesResponse> ListClientUserDefineRuleTypesAsync()
+        public async Task<ListClientUserDefineRuleTypesResponse> ListClientUserDefineRuleTypesAsync(ListClientUserDefineRuleTypesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListClientUserDefineRuleTypesWithOptionsAsync(runtime);
+            return await ListClientUserDefineRuleTypesWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries custom defense rules.</para>
+        /// <para>Queries the list of user-defined defense rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97701,6 +100481,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleCategory))
+            {
+                query["RuleCategory"] = request.RuleCategory;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -97726,7 +100510,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries custom defense rules.</para>
+        /// <para>Queries the list of user-defined defense rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97755,6 +100539,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleCategory))
+            {
+                query["RuleCategory"] = request.RuleCategory;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -97780,7 +100568,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries custom defense rules.</para>
+        /// <para>Queries the list of user-defined defense rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97798,7 +100586,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries custom defense rules.</para>
+        /// <para>Queries the list of user-defined defense rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97816,7 +100604,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of cloud product assets.</para>
+        /// <para>Queries the list of cloud service assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97890,7 +100678,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of cloud product assets.</para>
+        /// <para>Queries the list of cloud service assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97964,7 +100752,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of cloud product assets.</para>
+        /// <para>Queries the list of cloud service assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -97982,7 +100770,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of cloud product assets.</para>
+        /// <para>Queries the list of cloud service assets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -98025,6 +100813,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -98072,6 +100864,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -98140,7 +100936,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the list of cloud product asset structure</para>
+        /// <para>Retrieves the list of cloud service asset schemas.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -98181,6 +100977,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -98202,7 +101002,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the list of cloud product asset structure</para>
+        /// <para>Retrieves the list of cloud service asset schemas.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -98243,6 +101043,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PageSize"] = request.PageSize;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -98264,7 +101068,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the list of cloud product asset structure</para>
+        /// <para>Retrieves the list of cloud service asset schemas.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -98282,7 +101086,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get the list of cloud product asset structure</para>
+        /// <para>Retrieves the list of cloud service asset schemas.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99392,9 +102196,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all clusters associated with non-image-based program defense rules.</para>
+        /// <para>Retrieves a list of all clusters included in non-image program defense rules.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListContainerDefenseRuleClustersRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -99402,9 +102209,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListContainerDefenseRuleClustersResponse
         /// </returns>
-        public ListContainerDefenseRuleClustersResponse ListContainerDefenseRuleClustersWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListContainerDefenseRuleClustersResponse ListContainerDefenseRuleClustersWithOptions(ListContainerDefenseRuleClustersRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListContainerDefenseRuleClusters",
@@ -99422,9 +102238,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all clusters associated with non-image-based program defense rules.</para>
+        /// <para>Retrieves a list of all clusters included in non-image program defense rules.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListContainerDefenseRuleClustersRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -99432,9 +102251,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListContainerDefenseRuleClustersResponse
         /// </returns>
-        public async Task<ListContainerDefenseRuleClustersResponse> ListContainerDefenseRuleClustersWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListContainerDefenseRuleClustersResponse> ListContainerDefenseRuleClustersWithOptionsAsync(ListContainerDefenseRuleClustersRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListContainerDefenseRuleClusters",
@@ -99452,30 +102280,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all clusters associated with non-image-based program defense rules.</para>
+        /// <para>Retrieves a list of all clusters included in non-image program defense rules.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListContainerDefenseRuleClustersRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListContainerDefenseRuleClustersResponse
         /// </returns>
-        public ListContainerDefenseRuleClustersResponse ListContainerDefenseRuleClusters()
+        public ListContainerDefenseRuleClustersResponse ListContainerDefenseRuleClusters(ListContainerDefenseRuleClustersRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListContainerDefenseRuleClustersWithOptions(runtime);
+            return ListContainerDefenseRuleClustersWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves all clusters associated with non-image-based program defense rules.</para>
+        /// <para>Retrieves a list of all clusters included in non-image program defense rules.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListContainerDefenseRuleClustersRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListContainerDefenseRuleClustersResponse
         /// </returns>
-        public async Task<ListContainerDefenseRuleClustersResponse> ListContainerDefenseRuleClustersAsync()
+        public async Task<ListContainerDefenseRuleClustersResponse> ListContainerDefenseRuleClustersAsync(ListContainerDefenseRuleClustersRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListContainerDefenseRuleClustersWithOptionsAsync(runtime);
+            return await ListContainerDefenseRuleClustersWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -99752,7 +102588,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of servers associated with tamper-proofing.</para>
+        /// <para>Queries the list of servers bound to tamper-proofing.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99790,7 +102626,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of servers associated with tamper-proofing.</para>
+        /// <para>Queries the list of servers bound to tamper-proofing.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99828,7 +102664,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of servers associated with tamper-proofing.</para>
+        /// <para>Queries the list of servers bound to tamper-proofing.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99846,7 +102682,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of servers associated with tamper-proofing.</para>
+        /// <para>Queries the list of servers bound to tamper-proofing.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99864,7 +102700,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of file protection events.</para>
+        /// <para>Queries the list of file protection events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99902,7 +102738,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of file protection events.</para>
+        /// <para>Queries the list of file protection events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99940,7 +102776,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of file protection events.</para>
+        /// <para>Queries the list of file protection events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99958,7 +102794,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of file protection events.</para>
+        /// <para>Queries the list of file protection events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -99976,7 +102812,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of file protection rules.</para>
+        /// <para>Queries a list of file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -100000,6 +102836,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
             {
                 query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
@@ -100038,7 +102878,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of file protection rules.</para>
+        /// <para>Queries a list of file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -100062,6 +102902,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
             {
                 query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
@@ -100100,7 +102944,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of file protection rules.</para>
+        /// <para>Queries a list of file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -100118,7 +102962,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of file protection rules.</para>
+        /// <para>Queries a list of file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -100904,7 +103748,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of honeypots.</para>
+        /// <para>Queries the list of honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -100966,7 +103810,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of honeypots.</para>
+        /// <para>Queries the list of honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101028,7 +103872,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of honeypots.</para>
+        /// <para>Queries the list of honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101046,7 +103890,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of honeypots.</para>
+        /// <para>Queries the list of honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101064,7 +103908,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about alert events that are generated.</para>
+        /// <para>Retrieves information about honeypot alert events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101102,7 +103946,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about alert events that are generated.</para>
+        /// <para>Retrieves information about honeypot alert events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101140,7 +103984,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about alert events that are generated.</para>
+        /// <para>Retrieves information about honeypot alert events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101158,7 +104002,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about alert events that are generated.</para>
+        /// <para>Retrieves information about honeypot alert events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101336,7 +104180,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of attack sources that launched attacks on honeypots.</para>
+        /// <para>Retrieves the list of attack sources that attacked honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101402,7 +104246,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of attack sources that launched attacks on honeypots.</para>
+        /// <para>Retrieves the list of attack sources that attacked honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101468,7 +104312,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of attack sources that launched attacks on honeypots.</para>
+        /// <para>Retrieves the list of attack sources that attacked honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101486,7 +104330,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of attack sources that launched attacks on honeypots.</para>
+        /// <para>Retrieves the list of attack sources that attacked honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101504,7 +104348,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a honeypot attack event.</para>
+        /// <para>Queries the details of a honeypot attack event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101566,7 +104410,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a honeypot attack event.</para>
+        /// <para>Queries the details of a honeypot attack event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101628,7 +104472,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a honeypot attack event.</para>
+        /// <para>Queries the details of a honeypot attack event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101646,7 +104490,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a honeypot attack event.</para>
+        /// <para>Queries the details of a honeypot attack event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101664,7 +104508,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves intrusion events of a honeypot.</para>
+        /// <para>Queries the intrusion events of honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101702,7 +104546,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves intrusion events of a honeypot.</para>
+        /// <para>Queries the intrusion events of honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101740,7 +104584,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves intrusion events of a honeypot.</para>
+        /// <para>Queries the intrusion events of honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101758,7 +104602,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves intrusion events of a honeypot.</para>
+        /// <para>Queries the intrusion events of honeypots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101776,7 +104620,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about management nodes.</para>
+        /// <para>Queries a list of honeypot nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101830,7 +104674,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about management nodes.</para>
+        /// <para>Queries a list of honeypot nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101884,7 +104728,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about management nodes.</para>
+        /// <para>Queries a list of honeypot nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101902,7 +104746,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about management nodes.</para>
+        /// <para>Queries a list of honeypot nodes.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101920,7 +104764,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries honeypot templates.</para>
+        /// <para>Queries the list of honeypot templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -101986,7 +104830,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries honeypot templates.</para>
+        /// <para>Queries the list of honeypot templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -102052,7 +104896,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries honeypot templates.</para>
+        /// <para>Queries the list of honeypot templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -102070,7 +104914,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries honeypot templates.</para>
+        /// <para>Queries the list of honeypot templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -102248,7 +105092,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries probe IDs by probe type and node ID.</para>
+        /// <para>Queries probe IDs based on the probe type and node ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -102298,7 +105142,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries probe IDs by probe type and node ID.</para>
+        /// <para>Queries probe IDs based on the probe type and node ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -102348,7 +105192,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries probe IDs by probe type and node ID.</para>
+        /// <para>Queries probe IDs based on the probe type and node ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -102366,7 +105210,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries probe IDs by probe type and node ID.</para>
+        /// <para>Queries probe IDs based on the probe type and node ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -103312,7 +106156,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries container firewall interception records.</para>
+        /// <para>Queries micro-segmentation interception records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -103382,7 +106226,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries container firewall interception records.</para>
+        /// <para>Queries micro-segmentation interception records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -103452,7 +106296,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries container firewall interception records.</para>
+        /// <para>Queries micro-segmentation interception records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -103470,7 +106314,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries container firewall interception records.</para>
+        /// <para>Queries micro-segmentation interception records.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -103816,12 +106660,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists K8s access information.</para>
+        /// <para>Queries Kubernetes access information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists K8s access information.</para>
+        /// <para>Queries Kubernetes access information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -103850,6 +106694,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["AliyunYundunGatewayProjectName"] = request.AliyunYundunGatewayProjectName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
@@ -103875,12 +106723,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists K8s access information.</para>
+        /// <para>Queries Kubernetes access information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists K8s access information.</para>
+        /// <para>Queries Kubernetes access information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -103909,6 +106757,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["AliyunYundunGatewayProjectName"] = request.AliyunYundunGatewayProjectName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterId))
+            {
+                query["ClusterId"] = request.ClusterId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
@@ -103934,12 +106786,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists K8s access information.</para>
+        /// <para>Queries Kubernetes access information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists K8s access information.</para>
+        /// <para>Queries Kubernetes access information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -103957,12 +106809,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists K8s access information.</para>
+        /// <para>Queries Kubernetes access information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists K8s access information.</para>
+        /// <para>Queries Kubernetes access information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -104143,6 +106995,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the regions supported for log delivery in pay-as-you-go mode.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListLogShipperRegionsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -104150,9 +107005,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListLogShipperRegionsResponse
         /// </returns>
-        public ListLogShipperRegionsResponse ListLogShipperRegionsWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListLogShipperRegionsResponse ListLogShipperRegionsWithOptions(ListLogShipperRegionsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListLogShipperRegions",
@@ -104173,6 +107037,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the regions supported for log delivery in pay-as-you-go mode.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListLogShipperRegionsRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -104180,9 +107047,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListLogShipperRegionsResponse
         /// </returns>
-        public async Task<ListLogShipperRegionsResponse> ListLogShipperRegionsWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListLogShipperRegionsResponse> ListLogShipperRegionsWithOptionsAsync(ListLogShipperRegionsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListLogShipperRegions",
@@ -104203,13 +107079,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the regions supported for log delivery in pay-as-you-go mode.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListLogShipperRegionsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListLogShipperRegionsResponse
         /// </returns>
-        public ListLogShipperRegionsResponse ListLogShipperRegions()
+        public ListLogShipperRegionsResponse ListLogShipperRegions(ListLogShipperRegionsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListLogShipperRegionsWithOptions(runtime);
+            return ListLogShipperRegionsWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -104217,13 +107097,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the regions supported for log delivery in pay-as-you-go mode.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListLogShipperRegionsRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListLogShipperRegionsResponse
         /// </returns>
-        public async Task<ListLogShipperRegionsResponse> ListLogShipperRegionsAsync()
+        public async Task<ListLogShipperRegionsResponse> ListLogShipperRegionsAsync(ListLogShipperRegionsRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListLogShipperRegionsWithOptionsAsync(runtime);
+            return await ListLogShipperRegionsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -105236,7 +108120,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of operation tasks.</para>
+        /// <para>Queries the list of operation tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -105258,6 +108142,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckId))
+            {
+                query["CheckId"] = request.CheckId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
             {
                 query["CurrentPage"] = request.CurrentPage;
@@ -105266,9 +108154,25 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["EndTime"] = request.EndTime;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
                 query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Realtime))
+            {
+                query["Realtime"] = request.Realtime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceName))
+            {
+                query["ServiceName"] = request.ServiceName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
             {
@@ -105311,7 +108215,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of operation tasks.</para>
+        /// <para>Queries the list of operation tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -105333,6 +108237,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CheckId))
+            {
+                query["CheckId"] = request.CheckId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
             {
                 query["CurrentPage"] = request.CurrentPage;
@@ -105341,9 +108249,25 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["EndTime"] = request.EndTime;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
                 query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Realtime))
+            {
+                query["Realtime"] = request.Realtime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceName))
+            {
+                query["ServiceName"] = request.ServiceName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
             {
@@ -105386,7 +108310,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of operation tasks.</para>
+        /// <para>Queries the list of operation tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -105409,7 +108333,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of operation tasks.</para>
+        /// <para>Queries the list of operation tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -105432,12 +108356,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the subtask list of an operation task.</para>
+        /// <para>Queries the subtasks of an operation task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.</para>
+        /// <para>Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -105469,6 +108393,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
                 query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
             {
@@ -105503,12 +108431,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the subtask list of an operation task.</para>
+        /// <para>Queries the subtasks of an operation task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.</para>
+        /// <para>Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -105540,6 +108468,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
             {
                 query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
             {
@@ -105574,12 +108506,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the subtask list of an operation task.</para>
+        /// <para>Queries the subtasks of an operation task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.</para>
+        /// <para>Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -105597,12 +108529,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the subtask list of an operation task.</para>
+        /// <para>Queries the subtasks of an operation task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Currently, only check operation subtask queries are supported. Before calling this operation, call the ListOperationProcess operation to obtain operation tasks. The TaskIds parameter of this operation can be obtained from the ListOperationProcess operation.</para>
+        /// <para>Currently, only the query of check operation subtasks is supported. Before you call this operation, you must call the ListOperationProcess operation to obtain operation tasks. You can obtain valid task IDs for the TaskIds parameter of this operation from the ListOperationProcess operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -105620,7 +108552,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Display the list of cloud product configuration check, repair, and rollback tasks</para>
+        /// <para>Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -105658,7 +108590,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Display the list of cloud product configuration check, repair, and rollback tasks</para>
+        /// <para>Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -105696,7 +108628,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Display the list of cloud product configuration check, repair, and rollback tasks</para>
+        /// <para>Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -105714,7 +108646,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Display the list of cloud product configuration check, repair, and rollback tasks</para>
+        /// <para>Queries the list of repair and rollback tasks for Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -106467,6 +109399,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListPrivateK8sRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -106474,9 +109409,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListPrivateK8sResponse
         /// </returns>
-        public ListPrivateK8sResponse ListPrivateK8sWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListPrivateK8sResponse ListPrivateK8sWithOptions(ListPrivateK8sRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListPrivateK8s",
@@ -106497,6 +109441,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListPrivateK8sRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -106504,9 +109451,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListPrivateK8sResponse
         /// </returns>
-        public async Task<ListPrivateK8sResponse> ListPrivateK8sWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListPrivateK8sResponse> ListPrivateK8sWithOptionsAsync(ListPrivateK8sRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListPrivateK8s",
@@ -106527,13 +109483,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListPrivateK8sRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListPrivateK8sResponse
         /// </returns>
-        public ListPrivateK8sResponse ListPrivateK8s()
+        public ListPrivateK8sResponse ListPrivateK8s(ListPrivateK8sRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListPrivateK8sWithOptions(runtime);
+            return ListPrivateK8sWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -106541,13 +109501,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Retrieves information about self-managed Kubernetes clusters that are connected to Security Center.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListPrivateK8sRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListPrivateK8sResponse
         /// </returns>
-        public async Task<ListPrivateK8sResponse> ListPrivateK8sAsync()
+        public async Task<ListPrivateK8sResponse> ListPrivateK8sAsync(ListPrivateK8sRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListPrivateK8sWithOptionsAsync(runtime);
+            return await ListPrivateK8sWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -106792,7 +109756,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom upgrade and release batches of the current user.</para>
+        /// <para>Queries the custom upgrade release batches of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -106846,7 +109810,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom upgrade and release batches of the current user.</para>
+        /// <para>Queries the custom upgrade release batches of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -106900,7 +109864,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom upgrade and release batches of the current user.</para>
+        /// <para>Queries the custom upgrade release batches of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -106918,7 +109882,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the custom upgrade and release batches of the current user.</para>
+        /// <para>Queries the custom upgrade release batches of the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -106936,15 +109900,18 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.</para>
+        /// <para>Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
-        /// Before calling this operation, enable the multi-account security management feature by calling <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a>. Otherwise, the API returns a ServiceDisable error.</para>
+        /// <para>Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+        /// Before calling this operation, enable the multi-account management feature by calling <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a>. Otherwise, the API returns a ServiceDisable error.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// ListRdDefaultSyncListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -106952,9 +109919,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListRdDefaultSyncListResponse
         /// </returns>
-        public ListRdDefaultSyncListResponse ListRdDefaultSyncListWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListRdDefaultSyncListResponse ListRdDefaultSyncListWithOptions(ListRdDefaultSyncListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListRdDefaultSyncList",
@@ -106972,15 +109948,18 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.</para>
+        /// <para>Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
-        /// Before calling this operation, enable the multi-account security management feature by calling <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a>. Otherwise, the API returns a ServiceDisable error.</para>
+        /// <para>Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+        /// Before calling this operation, enable the multi-account management feature by calling <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a>. Otherwise, the API returns a ServiceDisable error.</para>
         /// </description>
         /// 
+        /// <param name="request">
+        /// ListRdDefaultSyncListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -106988,9 +109967,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListRdDefaultSyncListResponse
         /// </returns>
-        public async Task<ListRdDefaultSyncListResponse> ListRdDefaultSyncListWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListRdDefaultSyncListResponse> ListRdDefaultSyncListWithOptionsAsync(ListRdDefaultSyncListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListRdDefaultSyncList",
@@ -107008,42 +109996,50 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.</para>
+        /// <para>Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
-        /// Before calling this operation, enable the multi-account security management feature by calling <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a>. Otherwise, the API returns a ServiceDisable error.</para>
+        /// <para>Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+        /// Before calling this operation, enable the multi-account management feature by calling <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a>. Otherwise, the API returns a ServiceDisable error.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// ListRdDefaultSyncListRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListRdDefaultSyncListResponse
         /// </returns>
-        public ListRdDefaultSyncListResponse ListRdDefaultSyncList()
+        public ListRdDefaultSyncListResponse ListRdDefaultSyncList(ListRdDefaultSyncListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListRdDefaultSyncListWithOptions(runtime);
+            return ListRdDefaultSyncListWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the automatic control policy for new accounts in Security Center under the multi-account security management feature. Member accounts under the automatic control policy folder are automatically added to the monitoring account list.</para>
+        /// <para>Queries the automatic control policy for newly added accounts in Security Center for the multi-account management feature. Member accounts under the automatic control policy directory are automatically added to the monitored account list.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this operation by using the management account of the resource directory or the delegated administrator account of Security Center.
-        /// Before calling this operation, enable the multi-account security management feature by calling <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a>. Otherwise, the API returns a ServiceDisable error.</para>
+        /// <para>Use the management account of the resource directory or the delegated administrator account of Security Center to call this operation.
+        /// Before calling this operation, enable the multi-account management feature by calling <a href="~~EnableServiceAccessResourceDirectory~~">EnableServiceAccessResourceDirectory</a>. Otherwise, the API returns a ServiceDisable error.</para>
         /// </description>
+        /// 
+        /// <param name="request">
+        /// ListRdDefaultSyncListRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListRdDefaultSyncListResponse
         /// </returns>
-        public async Task<ListRdDefaultSyncListResponse> ListRdDefaultSyncListAsync()
+        public async Task<ListRdDefaultSyncListResponse> ListRdDefaultSyncListAsync(ListRdDefaultSyncListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListRdDefaultSyncListWithOptionsAsync(runtime);
+            return await ListRdDefaultSyncListWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -107312,7 +110308,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the cloud service asset types supported by attack path analysis.</para>
+        /// <para>Queries the cloud service asset types supported by attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -107366,7 +110362,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the cloud service asset types supported by attack path analysis.</para>
+        /// <para>Queries the cloud service asset types supported by attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -107420,7 +110416,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the cloud service asset types supported by attack path analysis.</para>
+        /// <para>Queries the cloud service asset types supported by attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -107438,7 +110434,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the cloud service asset types supported by attack path analysis.</para>
+        /// <para>Queries the cloud service asset types supported by attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -107456,9 +110452,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the supported file type suffixes.</para>
+        /// <para>Queries the supported file name extensions.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSupportObjectSuffixRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -107466,9 +110465,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListSupportObjectSuffixResponse
         /// </returns>
-        public ListSupportObjectSuffixResponse ListSupportObjectSuffixWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListSupportObjectSuffixResponse ListSupportObjectSuffixWithOptions(ListSupportObjectSuffixRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListSupportObjectSuffix",
@@ -107486,9 +110494,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the supported file type suffixes.</para>
+        /// <para>Queries the supported file name extensions.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSupportObjectSuffixRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -107496,9 +110507,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListSupportObjectSuffixResponse
         /// </returns>
-        public async Task<ListSupportObjectSuffixResponse> ListSupportObjectSuffixWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListSupportObjectSuffixResponse> ListSupportObjectSuffixWithOptionsAsync(ListSupportObjectSuffixRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListSupportObjectSuffix",
@@ -107516,30 +110536,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the supported file type suffixes.</para>
+        /// <para>Queries the supported file name extensions.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListSupportObjectSuffixRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListSupportObjectSuffixResponse
         /// </returns>
-        public ListSupportObjectSuffixResponse ListSupportObjectSuffix()
+        public ListSupportObjectSuffixResponse ListSupportObjectSuffix(ListSupportObjectSuffixRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListSupportObjectSuffixWithOptions(runtime);
+            return ListSupportObjectSuffixWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the supported file type suffixes.</para>
+        /// <para>Queries the supported file name extensions.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListSupportObjectSuffixRequest
+        /// </param>
         /// 
         /// <returns>
         /// ListSupportObjectSuffixResponse
         /// </returns>
-        public async Task<ListSupportObjectSuffixResponse> ListSupportObjectSuffixAsync()
+        public async Task<ListSupportObjectSuffixResponse> ListSupportObjectSuffixAsync(ListSupportObjectSuffixRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListSupportObjectSuffixWithOptionsAsync(runtime);
+            return await ListSupportObjectSuffixWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -107659,6 +110687,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the system rule types.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSystemClientRuleTypesRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -107666,9 +110697,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListSystemClientRuleTypesResponse
         /// </returns>
-        public ListSystemClientRuleTypesResponse ListSystemClientRuleTypesWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public ListSystemClientRuleTypesResponse ListSystemClientRuleTypesWithOptions(ListSystemClientRuleTypesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListSystemClientRuleTypes",
@@ -107689,6 +110729,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the system rule types.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSystemClientRuleTypesRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -107696,9 +110739,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// ListSystemClientRuleTypesResponse
         /// </returns>
-        public async Task<ListSystemClientRuleTypesResponse> ListSystemClientRuleTypesWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<ListSystemClientRuleTypesResponse> ListSystemClientRuleTypesWithOptionsAsync(ListSystemClientRuleTypesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "ListSystemClientRuleTypes",
@@ -107719,13 +110771,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the system rule types.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSystemClientRuleTypesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListSystemClientRuleTypesResponse
         /// </returns>
-        public ListSystemClientRuleTypesResponse ListSystemClientRuleTypes()
+        public ListSystemClientRuleTypesResponse ListSystemClientRuleTypes(ListSystemClientRuleTypesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return ListSystemClientRuleTypesWithOptions(runtime);
+            return ListSystemClientRuleTypesWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -107733,13 +110789,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Queries the system rule types.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// ListSystemClientRuleTypesRequest
+        /// </param>
+        /// 
         /// <returns>
         /// ListSystemClientRuleTypesResponse
         /// </returns>
-        public async Task<ListSystemClientRuleTypesResponse> ListSystemClientRuleTypesAsync()
+        public async Task<ListSystemClientRuleTypesResponse> ListSystemClientRuleTypesAsync(ListSystemClientRuleTypesRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await ListSystemClientRuleTypesWithOptionsAsync(runtime);
+            return await ListSystemClientRuleTypesWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -108632,7 +111692,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of intelligent behavior analytics alerting events.</para>
+        /// <para>Queries the intelligent behavior analytics alerting list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -108710,7 +111770,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of intelligent behavior analytics alerting events.</para>
+        /// <para>Queries the intelligent behavior analytics alerting list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -108788,7 +111848,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of intelligent behavior analytics alerting events.</para>
+        /// <para>Queries the intelligent behavior analytics alerting list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -108806,7 +111866,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of intelligent behavior analytics alerting events.</para>
+        /// <para>Queries the intelligent behavior analytics alerting list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -110587,6 +113647,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能，并确保 AccountIds 中的账号已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询成员账号 ID。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// MarkMonitorAccountsRequest
         /// </param>
@@ -110628,6 +113693,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能，并确保 AccountIds 中的账号已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询成员账号 ID。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// MarkMonitorAccountsRequest
@@ -110671,6 +113741,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能，并确保 AccountIds 中的账号已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询成员账号 ID。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// MarkMonitorAccountsRequest
         /// </param>
@@ -110688,6 +113763,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Tags member accounts in multi-account management. Tags selected member accounts as accounts of interest. Accounts of interest are displayed at the top of the drop-down list above the left-side navigation pane in the Security Center console.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能，并确保 AccountIds 中的账号已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询成员账号 ID。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// MarkMonitorAccountsRequest
@@ -112384,7 +115464,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the rule settings of Cloud Security Posture Management (CSPM).</para>
+        /// <para>Modifies the rule settings of Cloud Security Posture Management.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -112409,9 +115489,25 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["DeleteInstanceList"] = request.DeleteInstanceList;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectEndTime))
+            {
+                query["EffectEndTime"] = request.EffectEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectStartTime))
+            {
+                query["EffectStartTime"] = request.EffectStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectType))
+            {
+                query["EffectType"] = request.EffectType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remark))
             {
                 query["Remark"] = request.Remark;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
             {
@@ -112446,7 +115542,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the rule settings of Cloud Security Posture Management (CSPM).</para>
+        /// <para>Modifies the rule settings of Cloud Security Posture Management.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -112471,9 +115567,25 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["DeleteInstanceList"] = request.DeleteInstanceList;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectEndTime))
+            {
+                query["EffectEndTime"] = request.EffectEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectStartTime))
+            {
+                query["EffectStartTime"] = request.EffectStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EffectType))
+            {
+                query["EffectType"] = request.EffectType;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remark))
             {
                 query["Remark"] = request.Remark;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
             {
@@ -112508,7 +115620,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the rule settings of Cloud Security Posture Management (CSPM).</para>
+        /// <para>Modifies the rule settings of Cloud Security Posture Management.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -112526,7 +115638,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the rule settings of Cloud Security Posture Management (CSPM).</para>
+        /// <para>Modifies the rule settings of Cloud Security Posture Management.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -112708,7 +115820,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the resource configurations of the Security Center agent.</para>
+        /// <para>Modifies the resource configuration of the client.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -112725,6 +115837,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StrategyConfig))
             {
                 query["StrategyConfig"] = request.StrategyConfig;
@@ -112758,7 +115874,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the resource configurations of the Security Center agent.</para>
+        /// <para>Modifies the resource configuration of the client.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -112775,6 +115891,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StrategyConfig))
             {
                 query["StrategyConfig"] = request.StrategyConfig;
@@ -112808,7 +115928,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the resource configurations of the Security Center agent.</para>
+        /// <para>Modifies the resource configuration of the client.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -112826,7 +115946,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the resource configurations of the Security Center agent.</para>
+        /// <para>Modifies the resource configuration of the client.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -112861,6 +115981,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
             {
                 query["Tag"] = request.Tag;
@@ -112919,6 +116043,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
             {
                 query["Tag"] = request.Tag;
@@ -113020,6 +116148,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cmdline))
             {
                 query["Cmdline"] = request.Cmdline;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
+            {
+                query["Direction"] = request.Direction;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domain))
             {
@@ -113130,6 +116262,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cmdline))
             {
                 query["Cmdline"] = request.Cmdline;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
+            {
+                query["Direction"] = request.Direction;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domain))
             {
@@ -113871,6 +117007,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Modifies a rule for non-image program defense.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>修改规则时，需同时提供 <b>RuleId</b>（规则的唯一标识）和 <b>Scope</b>（规则生效范围），未提供时服务返回 HTTP 400 错误。</para>
+        /// </description>
+        /// 
         /// <param name="tmpReq">
         /// ModifyContainerDefenseRuleRequest
         /// </param>
@@ -113946,6 +117087,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Modifies a rule for non-image program defense.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>修改规则时，需同时提供 <b>RuleId</b>（规则的唯一标识）和 <b>Scope</b>（规则生效范围），未提供时服务返回 HTTP 400 错误。</para>
+        /// </description>
         /// 
         /// <param name="tmpReq">
         /// ModifyContainerDefenseRuleRequest
@@ -114023,6 +117169,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Modifies a rule for non-image program defense.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>修改规则时，需同时提供 <b>RuleId</b>（规则的唯一标识）和 <b>Scope</b>（规则生效范围），未提供时服务返回 HTTP 400 错误。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ModifyContainerDefenseRuleRequest
         /// </param>
@@ -114040,6 +117191,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Modifies a rule for non-image program defense.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>修改规则时，需同时提供 <b>RuleId</b>（规则的唯一标识）和 <b>Scope</b>（规则生效范围），未提供时服务返回 HTTP 400 错误。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ModifyContainerDefenseRuleRequest
@@ -116004,7 +119160,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of an image registry.</para>
+        /// <para>Modifies the transfer time configuration of an image registry.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -116072,7 +119228,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of an image registry.</para>
+        /// <para>Modifies the transfer time configuration of an image registry.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -116140,7 +119296,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of an image registry.</para>
+        /// <para>Modifies the transfer time configuration of an image registry.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -116158,7 +119314,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of an image registry.</para>
+        /// <para>Modifies the transfer time configuration of an image registry.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -117576,7 +120732,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.</para>
+        /// <para>Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -117646,7 +120802,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.</para>
+        /// <para>Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -117716,7 +120872,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.</para>
+        /// <para>Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -117734,7 +120890,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Handles detected vulnerabilities. Supported operations include fixing, verifying, and ignoring vulnerabilities.</para>
+        /// <para>Processes detected vulnerabilities by performing operations such as fixing, verifying, and ignoring them.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -117961,7 +121117,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -118024,7 +121180,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -118087,7 +121243,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -118110,7 +121266,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The application whitelist feature is in public preview and is no longer available for new applications. Users who have already applied for or are currently using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and no longer accepts new applications. Users who have already applied for or are currently using this feature can call this operation normally.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -119556,7 +122712,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the quick scan feature on the Vulnerability Management page in the console.</para>
+        /// <para>Enables the one-click scan feature on the Vulnerability Management page in the console.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -119614,7 +122770,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the quick scan feature on the Vulnerability Management page in the console.</para>
+        /// <para>Enables the one-click scan feature on the Vulnerability Management page in the console.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -119672,7 +122828,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the quick scan feature on the Vulnerability Management page in the console.</para>
+        /// <para>Enables the one-click scan feature on the Vulnerability Management page in the console.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -119690,7 +122846,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the quick scan feature on the Vulnerability Management page in the console.</para>
+        /// <para>Enables the one-click scan feature on the Vulnerability Management page in the console.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -120412,7 +123568,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables a honeypot.</para>
+        /// <para>Suspends or starts a cloud honeypot instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -120464,7 +123620,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables a honeypot.</para>
+        /// <para>Suspends or starts a cloud honeypot instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -120516,7 +123672,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables a honeypot.</para>
+        /// <para>Suspends or starts a cloud honeypot instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -120540,7 +123696,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables a honeypot.</para>
+        /// <para>Suspends or starts a cloud honeypot instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -120976,7 +124132,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the servers that are added to a vulnerability whitelist.</para>
+        /// <para>Modifies the list of servers in the vulnerability whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -121030,7 +124186,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the servers that are added to a vulnerability whitelist.</para>
+        /// <para>Modifies the list of servers in the vulnerability whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -121084,7 +124240,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the servers that are added to a vulnerability whitelist.</para>
+        /// <para>Modifies the list of servers in the vulnerability whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -121102,7 +124258,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the servers that are added to a vulnerability whitelist.</para>
+        /// <para>Modifies the list of servers in the vulnerability whitelist.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -121495,6 +124651,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Sets the status of a tamper-proofing process.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ModifyWebLockProcessStatusRequest
         /// </param>
@@ -121552,6 +124713,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Sets the status of a tamper-proofing process.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ModifyWebLockProcessStatusRequest
@@ -121611,6 +124777,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Sets the status of a tamper-proofing process.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ModifyWebLockProcessStatusRequest
         /// </param>
@@ -121628,6 +124799,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Sets the status of a tamper-proofing process.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保：目标服务器已安装云安全中心客户端并已接入云安全中心；已购买网页防篡改授权且已通过 BindAuthToMachine 绑定到目标服务器；网页防篡改防护已开启。可通过 DescribeWebLockBindList、DescribeWebLockProcessList 查询绑定关系与被拦截进程，前置条件不满足时本接口返回错误码 -108。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ModifyWebLockProcessStatusRequest
@@ -123119,6 +126295,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Adds or deletes container applications for tamper proofing.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// OperateApplicationRequest
         /// </param>
@@ -123164,6 +126345,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Adds or deletes container applications for tamper proofing.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// OperateApplicationRequest
@@ -123211,6 +126397,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Adds or deletes container applications for tamper proofing.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// OperateApplicationRequest
         /// </param>
@@ -123228,6 +126419,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Adds or deletes container applications for tamper proofing.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确保当前账号的云安全中心订阅已包含新版容器防护，可通过 DescribeVersionConfig 返回的 IsNewContainerVersion 字段确认；未开通该模块时本接口返回 -103。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// OperateApplicationRequest
@@ -123453,6 +126649,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["NoTargetAsOn"] = request.NoTargetAsOn;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -123514,6 +126714,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NoTargetAsOn))
             {
                 query["NoTargetAsOn"] = request.NoTargetAsOn;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
@@ -123605,6 +126809,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["FieldValue"] = request.FieldValue;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -123666,6 +126874,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FieldValue))
             {
                 query["FieldValue"] = request.FieldValue;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
@@ -124057,6 +127269,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["NoTargetAsOn"] = request.NoTargetAsOn;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -124114,6 +127330,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NoTargetAsOn))
             {
                 query["NoTargetAsOn"] = request.NoTargetAsOn;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
@@ -124201,6 +127421,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Lang"] = request.Lang;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
                 query["SourceIp"] = request.SourceIp;
@@ -124258,6 +127482,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Lang))
             {
                 query["Lang"] = request.Lang;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceIp))
             {
@@ -124460,7 +127688,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the unknown threat detection settings for specified servers.</para>
+        /// <para>Modifies the machine settings for intelligent behavior analytics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -124510,7 +127738,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the unknown threat detection settings for specified servers.</para>
+        /// <para>Modifies the machine settings for intelligent behavior analytics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -124560,7 +127788,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the unknown threat detection settings for specified servers.</para>
+        /// <para>Modifies the machine settings for intelligent behavior analytics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -124578,7 +127806,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the unknown threat detection settings for specified servers.</para>
+        /// <para>Modifies the machine settings for intelligent behavior analytics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -125892,12 +129120,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an image scan task that is not limited by a single primary task.</para>
+        /// <para>Creates an image scan task independently of a single main task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.</para>
+        /// <para>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the <a href="~~PublicSyncAndCreateImageScanTask~~">PublicSyncAndCreateImageScanTask</a> operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -125971,12 +129199,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an image scan task that is not limited by a single primary task.</para>
+        /// <para>Creates an image scan task independently of a single main task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.</para>
+        /// <para>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the <a href="~~PublicSyncAndCreateImageScanTask~~">PublicSyncAndCreateImageScanTask</a> operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -126050,12 +129278,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an image scan task that is not limited by a single primary task.</para>
+        /// <para>Creates an image scan task independently of a single main task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.</para>
+        /// <para>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the <a href="~~PublicSyncAndCreateImageScanTask~~">PublicSyncAndCreateImageScanTask</a> operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -126073,12 +129301,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an image scan task that is not limited by a single primary task.</para>
+        /// <para>Creates an image scan task independently of a single main task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of container images covered by the image scan node and the number of authorizations consumed. This ensures that sufficient authorizations are available for the image scan node and prevents the image scan node from a break due to insufficient authorizations.</para>
+        /// <para>Before calling this operation, call the <a href="~~PublicPreCheckImageScanTask~~">PublicPreCheckImageScanTask</a> operation to query the number of images to be scanned (ScanImageCount) and the number of consumed authorizations to ensure that you have sufficient authorizations. If the returned ScanImageCount is 0, call the <a href="~~PublicSyncAndCreateImageScanTask~~">PublicSyncAndCreateImageScanTask</a> operation to synchronize the target images to Security Center before creating a scan task. This prevents the task from being empty or interrupted due to insufficient authorizations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -126304,7 +129532,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds images to Security Center and creates an image scan task to scan the images.</para>
+        /// <para>Imports an image to the asset center and creates a scan task for the image.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -126350,7 +129578,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds images to Security Center and creates an image scan task to scan the images.</para>
+        /// <para>Imports an image to the asset center and creates a scan task for the image.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -126396,7 +129624,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds images to Security Center and creates an image scan task to scan the images.</para>
+        /// <para>Imports an image to the asset center and creates a scan task for the image.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -126414,7 +129642,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds images to Security Center and creates an image scan task to scan the images.</para>
+        /// <para>Imports an image to the asset center and creates a scan task for the image.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -127044,9 +130272,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.</para>
+        /// <para>Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryGuidTaskListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -127054,9 +130285,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// QueryGuidTaskListResponse
         /// </returns>
-        public QueryGuidTaskListResponse QueryGuidTaskListWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public QueryGuidTaskListResponse QueryGuidTaskListWithOptions(QueryGuidTaskListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "QueryGuidTaskList",
@@ -127074,9 +130314,12 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.</para>
+        /// <para>Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// QueryGuidTaskListRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -127084,9 +130327,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// QueryGuidTaskListResponse
         /// </returns>
-        public async Task<QueryGuidTaskListResponse> QueryGuidTaskListWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<QueryGuidTaskListResponse> QueryGuidTaskListWithOptionsAsync(QueryGuidTaskListRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "QueryGuidTaskList",
@@ -127104,30 +130356,38 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.</para>
+        /// <para>Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryGuidTaskListRequest
+        /// </param>
         /// 
         /// <returns>
         /// QueryGuidTaskListResponse
         /// </returns>
-        public QueryGuidTaskListResponse QueryGuidTaskList()
+        public QueryGuidTaskListResponse QueryGuidTaskList(QueryGuidTaskListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return QueryGuidTaskListWithOptions(runtime);
+            return QueryGuidTaskListWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the completion status and reward information of onboarding tasks. Security Center provides rewards such as value-added service authorizations and log analysis storage capacity for users who complete tasks. You can call this API operation to query the completion status and reward information of configured tasks.</para>
+        /// <para>Security Center provides rewards such as value-added service authorization quotas and log analysis storage capacity for users who complete tasks. Call this operation to query the completion status and reward information of configured tasks.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryGuidTaskListRequest
+        /// </param>
         /// 
         /// <returns>
         /// QueryGuidTaskListResponse
         /// </returns>
-        public async Task<QueryGuidTaskListResponse> QueryGuidTaskListAsync()
+        public async Task<QueryGuidTaskListResponse> QueryGuidTaskListAsync(QueryGuidTaskListRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await QueryGuidTaskListWithOptionsAsync(runtime);
+            return await QueryGuidTaskListWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -127657,6 +130917,14 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["AssetType"] = request.AssetType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthIds))
+            {
+                query["AuthIds"] = request.AuthIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAssetSubType))
             {
                 query["CloudAssetSubType"] = request.CloudAssetSubType;
@@ -127665,9 +130933,17 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["CloudAssetType"] = request.CloudAssetType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterIds))
+            {
+                query["ClusterIds"] = request.ClusterIds;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
             {
                 query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScopeIds))
+            {
+                query["ScopeIds"] = request.ScopeIds;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Vendor))
             {
@@ -127715,6 +130991,14 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["AssetType"] = request.AssetType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AuthIds))
+            {
+                query["AuthIds"] = request.AuthIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAssetSubType))
             {
                 query["CloudAssetSubType"] = request.CloudAssetSubType;
@@ -127723,9 +131007,17 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["CloudAssetType"] = request.CloudAssetType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClusterIds))
+            {
+                query["ClusterIds"] = request.ClusterIds;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
             {
                 query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScopeIds))
+            {
+                query["ScopeIds"] = request.ScopeIds;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Vendor))
             {
@@ -127788,7 +131080,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes container asset data in the asset center.</para>
+        /// <para>Refreshes the container asset data in the asset center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -127830,7 +131122,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes container asset data in the asset center.</para>
+        /// <para>Refreshes the container asset data in the asset center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -127872,7 +131164,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes container asset data in the asset center.</para>
+        /// <para>Refreshes the container asset data in the asset center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -127890,7 +131182,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes container asset data in the asset center.</para>
+        /// <para>Refreshes the container asset data in the asset center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -128276,7 +131568,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the whitelist status at the instance dimension.</para>
+        /// <para>Removes the instance-level whitelist status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -128301,6 +131593,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["InstanceIds"] = request.InstanceIds;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -128322,7 +131618,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the whitelist status at the instance dimension.</para>
+        /// <para>Removes the instance-level whitelist status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -128347,6 +131643,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["InstanceIds"] = request.InstanceIds;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -128368,7 +131668,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the whitelist status at the instance dimension.</para>
+        /// <para>Removes the instance-level whitelist status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -128386,7 +131686,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the whitelist status at the instance dimension.</para>
+        /// <para>Removes the instance-level whitelist status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -128404,7 +131704,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the check items of the configuration assessment feature from the whitelist.</para>
+        /// <para>Removes a check item from the whitelist for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -128432,6 +131732,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
             {
                 query["InstanceIds"] = request.InstanceIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
             {
@@ -128462,7 +131766,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the check items of the configuration assessment feature from the whitelist.</para>
+        /// <para>Removes a check item from the whitelist for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -128490,6 +131794,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
             {
                 query["InstanceIds"] = request.InstanceIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
             {
@@ -128520,7 +131828,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the check items of the configuration assessment feature from the whitelist.</para>
+        /// <para>Removes a check item from the whitelist for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -128538,7 +131846,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes the check items of the configuration assessment feature from the whitelist.</para>
+        /// <para>Removes a check item from the whitelist for cloud platform configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -128687,6 +131995,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确认账户已开通日志后付费模式：可调用 <a href="~~DescribeLogShipperStatus~~">DescribeLogShipperStatus</a> 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ResetLogShipperRequest
         /// </param>
@@ -128736,6 +132049,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确认账户已开通日志后付费模式：可调用 <a href="~~DescribeLogShipperStatus~~">DescribeLogShipperStatus</a> 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ResetLogShipperRequest
@@ -128787,6 +132105,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确认账户已开通日志后付费模式：可调用 <a href="~~DescribeLogShipperStatus~~">DescribeLogShipperStatus</a> 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ResetLogShipperRequest
         /// </param>
@@ -128804,6 +132127,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Resets and upgrades the log analysis feature. You can invoke this operation only in the pay-as-you-go pattern for logs.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需确认账户已开通日志后付费模式：可调用 <a href="~~DescribeLogShipperStatus~~">DescribeLogShipperStatus</a> 接口（From 固定传 sas）查询返回的 LogShipperStatus.PostPaidSupportStatus 字段，值为 yes 表示已支持；若为 no，需先在云安全中心控制台开通日志后付费模式后再调用本接口。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ResetLogShipperRequest
@@ -130072,7 +133400,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Manages the servers to which an application whitelist policy is applied.</para>
+        /// <para>Modifies the servers configured in an application whitelist policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -130130,7 +133458,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Manages the servers to which an application whitelist policy is applied.</para>
+        /// <para>Modifies the servers configured in an application whitelist policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -130188,7 +133516,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Manages the servers to which an application whitelist policy is applied.</para>
+        /// <para>Modifies the servers configured in an application whitelist policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -130206,7 +133534,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Manages the servers to which an application whitelist policy is applied.</para>
+        /// <para>Modifies the servers configured in an application whitelist policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131164,7 +134492,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the region list for asset refresh and synchronization.</para>
+        /// <para>Sets the list of regions for asset refresh synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131188,6 +134516,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionIds))
             {
                 query["RegionIds"] = request.RegionIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Vendor))
             {
@@ -131214,7 +134546,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the region list for asset refresh and synchronization.</para>
+        /// <para>Sets the list of regions for asset refresh synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131238,6 +134570,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionIds))
             {
                 query["RegionIds"] = request.RegionIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Vendor))
             {
@@ -131264,7 +134600,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the region list for asset refresh and synchronization.</para>
+        /// <para>Sets the list of regions for asset refresh synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131282,7 +134618,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the region list for asset refresh and synchronization.</para>
+        /// <para>Sets the list of regions for asset refresh synchronization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131499,6 +134835,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Starts a database scan task.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// StartDiscoverDatabaseTaskRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -131506,9 +134845,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// StartDiscoverDatabaseTaskResponse
         /// </returns>
-        public StartDiscoverDatabaseTaskResponse StartDiscoverDatabaseTaskWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public StartDiscoverDatabaseTaskResponse StartDiscoverDatabaseTaskWithOptions(StartDiscoverDatabaseTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "StartDiscoverDatabaseTask",
@@ -131529,6 +134877,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Starts a database scan task.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// StartDiscoverDatabaseTaskRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -131536,9 +134887,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// StartDiscoverDatabaseTaskResponse
         /// </returns>
-        public async Task<StartDiscoverDatabaseTaskResponse> StartDiscoverDatabaseTaskWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<StartDiscoverDatabaseTaskResponse> StartDiscoverDatabaseTaskWithOptionsAsync(StartDiscoverDatabaseTaskRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "StartDiscoverDatabaseTask",
@@ -131559,13 +134919,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Starts a database scan task.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// StartDiscoverDatabaseTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// StartDiscoverDatabaseTaskResponse
         /// </returns>
-        public StartDiscoverDatabaseTaskResponse StartDiscoverDatabaseTask()
+        public StartDiscoverDatabaseTaskResponse StartDiscoverDatabaseTask(StartDiscoverDatabaseTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return StartDiscoverDatabaseTaskWithOptions(runtime);
+            return StartDiscoverDatabaseTaskWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -131573,18 +134937,22 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Starts a database scan task.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// StartDiscoverDatabaseTaskRequest
+        /// </param>
+        /// 
         /// <returns>
         /// StartDiscoverDatabaseTaskResponse
         /// </returns>
-        public async Task<StartDiscoverDatabaseTaskResponse> StartDiscoverDatabaseTaskAsync()
+        public async Task<StartDiscoverDatabaseTaskResponse> StartDiscoverDatabaseTaskAsync(StartDiscoverDatabaseTaskRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await StartDiscoverDatabaseTaskWithOptionsAsync(runtime);
+            return await StartDiscoverDatabaseTaskWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a honeypot.</para>
+        /// <para>Enables a honeypot.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131630,7 +134998,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a honeypot.</para>
+        /// <para>Enables a honeypot.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131676,7 +135044,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a honeypot.</para>
+        /// <para>Enables a honeypot.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131694,7 +135062,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a honeypot.</para>
+        /// <para>Enables a honeypot.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131715,6 +135083,14 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Starts an IDC scan task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// StartIdcProbeScanRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -131722,9 +135098,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// StartIdcProbeScanResponse
         /// </returns>
-        public StartIdcProbeScanResponse StartIdcProbeScanWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public StartIdcProbeScanResponse StartIdcProbeScanWithOptions(StartIdcProbeScanRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "StartIdcProbeScan",
@@ -131745,6 +135130,14 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Starts an IDC scan task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// StartIdcProbeScanRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -131752,9 +135145,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// StartIdcProbeScanResponse
         /// </returns>
-        public async Task<StartIdcProbeScanResponse> StartIdcProbeScanWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<StartIdcProbeScanResponse> StartIdcProbeScanWithOptionsAsync(StartIdcProbeScanRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "StartIdcProbeScan",
@@ -131775,13 +135177,22 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Starts an IDC scan task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// StartIdcProbeScanRequest
+        /// </param>
+        /// 
         /// <returns>
         /// StartIdcProbeScanResponse
         /// </returns>
-        public StartIdcProbeScanResponse StartIdcProbeScan()
+        public StartIdcProbeScanResponse StartIdcProbeScan(StartIdcProbeScanRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return StartIdcProbeScanWithOptions(runtime);
+            return StartIdcProbeScanWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -131789,13 +135200,22 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Starts an IDC scan task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需已通过 AddIdcProbe 创建 IDC 探针配置；可通过 DescribeIdcProbeList 查询已有的探针配置列表。</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// StartIdcProbeScanRequest
+        /// </param>
+        /// 
         /// <returns>
         /// StartIdcProbeScanResponse
         /// </returns>
-        public async Task<StartIdcProbeScanResponse> StartIdcProbeScanAsync()
+        public async Task<StartIdcProbeScanResponse> StartIdcProbeScanAsync(StartIdcProbeScanRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await StartIdcProbeScanWithOptionsAsync(runtime);
+            return await StartIdcProbeScanWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -132061,7 +135481,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.</para>
+        /// <para>Before calling this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -132112,7 +135532,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.</para>
+        /// <para>Before calling this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -132163,7 +135583,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.</para>
+        /// <para>Before calling this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -132186,7 +135606,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you have sufficient honeypot probe quota. First, create a management node by calling CreateHoneypotNode, then create a honeypot by calling CreateHoneypot. Wait until the honeypot enters the running state before calling this operation.</para>
+        /// <para>Before calling this operation, ensure that you have sufficient honeypot probe quotas. First, call CreateHoneypotNode to create a management node, and then call CreateHoneypot to create a honeypot. Call this operation after the honeypot enters the running state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -132405,6 +135825,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RepairTempParam"] = request.RepairTempParam;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -132466,6 +135890,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RepairTempParam))
             {
                 query["RepairTempParam"] = request.RepairTempParam;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
@@ -132531,6 +135959,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SubmitTenantCheckRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -132538,9 +135969,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// SubmitTenantCheckResponse
         /// </returns>
-        public SubmitTenantCheckResponse SubmitTenantCheckWithOptions(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public SubmitTenantCheckResponse SubmitTenantCheckWithOptions(SubmitTenantCheckRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "SubmitTenantCheck",
@@ -132561,6 +136001,9 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SubmitTenantCheckRequest
+        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -132568,9 +136011,18 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <returns>
         /// SubmitTenantCheckResponse
         /// </returns>
-        public async Task<SubmitTenantCheckResponse> SubmitTenantCheckWithOptionsAsync(AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<SubmitTenantCheckResponse> SubmitTenantCheckWithOptionsAsync(SubmitTenantCheckRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
                 Action = "SubmitTenantCheck",
@@ -132591,13 +136043,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SubmitTenantCheckRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SubmitTenantCheckResponse
         /// </returns>
-        public SubmitTenantCheckResponse SubmitTenantCheck()
+        public SubmitTenantCheckResponse SubmitTenantCheck(SubmitTenantCheckRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return SubmitTenantCheckWithOptions(runtime);
+            return SubmitTenantCheckWithOptions(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -132605,13 +136061,17 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Submits a free one-click scan. The scan scope includes free vulnerability scanning categories and free Cloud Security Posture Management (CSPM) check items.</para>
         /// </summary>
         /// 
+        /// <param name="request">
+        /// SubmitTenantCheckRequest
+        /// </param>
+        /// 
         /// <returns>
         /// SubmitTenantCheckResponse
         /// </returns>
-        public async Task<SubmitTenantCheckResponse> SubmitTenantCheckAsync()
+        public async Task<SubmitTenantCheckResponse> SubmitTenantCheckAsync(SubmitTenantCheckRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            return await SubmitTenantCheckWithOptionsAsync(runtime);
+            return await SubmitTenantCheckWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -132835,6 +136295,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>需使用资源目录的管理账号或云安全中心委派管理员账号调用该接口。AccountIds 中的账号需已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询。首次使用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UnMarkMonitorAccountsRequest
         /// </param>
@@ -132876,6 +136341,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>需使用资源目录的管理账号或云安全中心委派管理员账号调用该接口。AccountIds 中的账号需已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询。首次使用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UnMarkMonitorAccountsRequest
@@ -132919,6 +136389,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>需使用资源目录的管理账号或云安全中心委派管理员账号调用该接口。AccountIds 中的账号需已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询。首次使用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UnMarkMonitorAccountsRequest
         /// </param>
@@ -132936,6 +136411,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Cancel marking for members. Remove followed members from the list. In the Security Center console, the drop-down list above the left-side navigation pane no longer displays the members.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>需使用资源目录的管理账号或云安全中心委派管理员账号调用该接口。AccountIds 中的账号需已存在于资源目录中，可通过 ListAccountsInResourceDirectory 查询。首次使用前需通过 EnableServiceAccessResourceDirectory 开通多账号管理功能。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UnMarkMonitorAccountsRequest
@@ -133524,7 +137004,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the sensitive asset configuration for attack path analysis.</para>
+        /// <para>Updates the sensitive asset configuration for attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -133570,7 +137050,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the sensitive asset configuration for attack path analysis.</para>
+        /// <para>Updates the sensitive asset configuration for attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -133616,7 +137096,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the sensitive asset configuration for attack path analysis.</para>
+        /// <para>Updates the sensitive asset configuration for attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -133634,7 +137114,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the sensitive asset configuration for attack path analysis.</para>
+        /// <para>Updates the sensitive asset configuration for attack paths.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -133988,7 +137468,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Updates a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -134051,6 +137531,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Remark"] = request.Remark;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RiskLevel))
             {
                 query["RiskLevel"] = request.RiskLevel;
@@ -134092,7 +137576,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Updates a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -134155,6 +137639,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Remark"] = request.Remark;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RiskLevel))
             {
                 query["RiskLevel"] = request.RiskLevel;
@@ -134196,7 +137684,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Updates a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -134214,7 +137702,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a custom check item in the Cloud Security Posture Management (CSPM) custom check item feature.</para>
+        /// <para>Updates a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -134232,7 +137720,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update Custom Policy</para>
+        /// <para>Modifies the associated standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -134265,6 +137753,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PolicyType"] = request.PolicyType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -134290,7 +137782,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update Custom Policy</para>
+        /// <para>Modifies the associated standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -134323,6 +137815,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["PolicyType"] = request.PolicyType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -134348,7 +137844,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update Custom Policy</para>
+        /// <para>Modifies the associated standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -134366,7 +137862,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update Custom Policy</para>
+        /// <para>Modifies the associated standard, requirement, or section in the classification settings of a custom check item in Cloud Security Posture Management (CSPM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -134557,6 +138053,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Mode"] = request.Mode;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuids))
             {
                 query["Uuids"] = request.Uuids;
@@ -134602,6 +138102,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mode))
             {
                 query["Mode"] = request.Mode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuids))
             {
@@ -134681,6 +138185,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetDefault))
             {
                 query["TargetDefault"] = request.TargetDefault;
@@ -134727,6 +138235,10 @@ namespace AlibabaCloud.SDK.Sas20181203
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetDefault))
             {
                 query["TargetDefault"] = request.TargetDefault;
@@ -134928,7 +138440,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of file tamper-proofing events.</para>
+        /// <para>Updates the status of a file protection event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -135038,7 +138550,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of file tamper-proofing events.</para>
+        /// <para>Updates the status of a file protection event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -135148,7 +138660,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of file tamper-proofing events.</para>
+        /// <para>Updates the status of a file protection event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -135166,7 +138678,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of file tamper-proofing events.</para>
+        /// <para>Updates the status of a file protection event.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -135376,7 +138888,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of file tamper-proofing rules.</para>
+        /// <para>Updates the status of file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -135400,6 +138912,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeIdList))
             {
                 query["ExcludeIdList"] = request.ExcludeIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdList))
             {
@@ -135446,7 +138962,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of file tamper-proofing rules.</para>
+        /// <para>Updates the status of file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -135470,6 +138986,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExcludeIdList))
             {
                 query["ExcludeIdList"] = request.ExcludeIdList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdList))
             {
@@ -135516,7 +139036,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of file tamper-proofing rules.</para>
+        /// <para>Updates the status of file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -135534,7 +139054,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the status of file tamper-proofing rules.</para>
+        /// <para>Updates the status of file protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -136189,6 +139709,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Limit"] = request.Limit;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -136230,6 +139754,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
             {
                 query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -136432,7 +139960,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a specified honeypot management node.</para>
+        /// <para>Updates the specified honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -136486,7 +140014,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a specified honeypot management node.</para>
+        /// <para>Updates the specified honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -136540,7 +140068,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a specified honeypot management node.</para>
+        /// <para>Updates the specified honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -136558,7 +140086,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a specified honeypot management node.</para>
+        /// <para>Updates the specified honeypot management node.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -136728,8 +140256,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the properties of a specified probe.</para>
+        /// <para>Updates the attributes of a specified probe.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>目标探针需已完成初始化，初始化期间调用本接口会返回 HoneypotProbeNotExist；建议先通过 ListHoneypotProbe 查询探针状态，待初始化完成后再更新。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateHoneypotProbeRequest
@@ -136790,8 +140323,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the properties of a specified probe.</para>
+        /// <para>Updates the attributes of a specified probe.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>目标探针需已完成初始化，初始化期间调用本接口会返回 HoneypotProbeNotExist；建议先通过 ListHoneypotProbe 查询探针状态，待初始化完成后再更新。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateHoneypotProbeRequest
@@ -136852,8 +140390,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the properties of a specified probe.</para>
+        /// <para>Updates the attributes of a specified probe.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>目标探针需已完成初始化，初始化期间调用本接口会返回 HoneypotProbeNotExist；建议先通过 ListHoneypotProbe 查询探针状态，待初始化完成后再更新。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateHoneypotProbeRequest
@@ -136870,8 +140413,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the properties of a specified probe.</para>
+        /// <para>Updates the attributes of a specified probe.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>目标探针需已完成初始化，初始化期间调用本接口会返回 HoneypotProbeNotExist；建议先通过 ListHoneypotProbe 查询探针状态，待初始化完成后再更新。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateHoneypotProbeRequest
@@ -136888,7 +140436,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a probe service.</para>
+        /// <para>Modifies a honeypot probe service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -136974,7 +140522,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a probe service.</para>
+        /// <para>Modifies a honeypot probe service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -137060,7 +140608,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a probe service.</para>
+        /// <para>Modifies a honeypot probe service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -137078,7 +140626,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a probe service.</para>
+        /// <para>Modifies a honeypot probe service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -138591,6 +142139,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdatePostPaidBindRelRequest
         /// </param>
@@ -138656,6 +142209,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdatePostPaidBindRelRequest
@@ -138723,6 +142281,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdatePostPaidBindRelRequest
         /// </param>
@@ -138740,6 +142303,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Changes the protection edition bound to a server after you enable pay-as-you-go billing for Host and Container Security.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需通过 ModifyPostPayModuleSwitch 将按量付费模块开关（PostPayModuleSwitch）中的 POST_HOST 置为 1；若账号已购买包含主机安全的包年包月版本，按量付费与包年包月配置冲突时按量付费不可用，接口返回 ResultCode=7。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdatePostPaidBindRelRequest
@@ -139465,6 +143033,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["Operator"] = request.Operator;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -139514,6 +143086,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Operator))
             {
                 query["Operator"] = request.Operator;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -139575,6 +143151,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Updates the machines included in a batch.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateTargetListByBatchRequest
         /// </param>
@@ -139620,6 +143201,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <summary>
         /// <para>Updates the machines included in a batch.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateTargetListByBatchRequest
@@ -139667,6 +143253,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Updates the machines included in a batch.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateTargetListByBatchRequest
         /// </param>
@@ -139685,6 +143276,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// <para>Updates the machines included in a batch.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需先通过 AddPublishBatch 创建发布批次取得 BatchId；本接口与 AddPublishBatch 均要求账号具备大客户（BigCustomer）资质，可通过 GetCurrentVersionPublish 返回的 Data.BigCustomer 确认。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UpdateTargetListByBatchRequest
         /// </param>
@@ -139700,8 +143296,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the remark for a specified unknown threat detection process.</para>
+        /// <para>Updates the process details of intelligent behavior analytics.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateUnknownThreatDetectProcessRequest
@@ -139746,8 +143347,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the remark for a specified unknown threat detection process.</para>
+        /// <para>Updates the process details of intelligent behavior analytics.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateUnknownThreatDetectProcessRequest
@@ -139792,8 +143398,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the remark for a specified unknown threat detection process.</para>
+        /// <para>Updates the process details of intelligent behavior analytics.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateUnknownThreatDetectProcessRequest
@@ -139810,8 +143421,13 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the remark for a specified unknown threat detection process.</para>
+        /// <para>Updates the process details of intelligent behavior analytics.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>调用前需先通过 ListUnknownThreatDetectMachine 获取服务器 UUID，再通过 AddUnknownThreatDetectProcess 创建进程并取得进程 ID 作为 ProcessId。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateUnknownThreatDetectProcessRequest
@@ -139828,7 +143444,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an intelligent behavior analytics policy.</para>
+        /// <para>Updates the intelligent behavior analytics policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -139886,7 +143502,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an intelligent behavior analytics policy.</para>
+        /// <para>Updates the intelligent behavior analytics policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -139944,7 +143560,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an intelligent behavior analytics policy.</para>
+        /// <para>Updates the intelligent behavior analytics policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -139962,7 +143578,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an intelligent behavior analytics policy.</para>
+        /// <para>Updates the intelligent behavior analytics policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -140113,7 +143729,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -140172,7 +143788,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -140231,7 +143847,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -140254,7 +143870,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Application whitelist is a China-site public preview feature that no longer accepts new applications. Users who have already applied for or are using this feature can call this operation as usual.</para>
+        /// <para>The application whitelist feature is in public preview and is no longer open for new applications. Users who have already applied for or are currently using this feature can call this API operation as usual.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -140517,11 +144133,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:</para>
+        /// <para>Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:</para>
         /// <ol>
-        /// <item><description>A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.</description></item>
+        /// <item><description>A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.</description></item>
         /// <item><description>The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.</description></item>
-        /// <item><description>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain the NodeId of the management node to be upgraded.</description></item>
+        /// <item><description>You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -140577,11 +144193,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:</para>
+        /// <para>Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:</para>
         /// <ol>
-        /// <item><description>A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.</description></item>
+        /// <item><description>A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.</description></item>
         /// <item><description>The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.</description></item>
-        /// <item><description>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain the NodeId of the management node to be upgraded.</description></item>
+        /// <item><description>You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -140637,11 +144253,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:</para>
+        /// <para>Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:</para>
         /// <ol>
-        /// <item><description>A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.</description></item>
+        /// <item><description>A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.</description></item>
         /// <item><description>The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.</description></item>
-        /// <item><description>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain the NodeId of the management node to be upgraded.</description></item>
+        /// <item><description>You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -140665,11 +144281,11 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation to upgrade a honeypot management node version, ensure the following prerequisites are met:</para>
+        /// <para>Before you call this operation to upgrade the version of a honeypot management node, make sure that the following prerequisites are met:</para>
         /// <ol>
-        /// <item><description>A honeypot management node already exists. If no node exists, call the CreateHoneypotNode operation to create one first.</description></item>
+        /// <item><description>A honeypot management node exists. If no node is available, call the CreateHoneypotNode operation to create one.</description></item>
         /// <item><description>The probe quota is greater than zero (TotalProbeCount is greater than 0). The probe quota is allocated by purchasing a Security Center honeypot subscription.</description></item>
-        /// <item><description>You can call the <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> operation to obtain the NodeId of the management node to be upgraded.</description></item>
+        /// <item><description>You can call the ListHoneypotNode operation to obtain the NodeId of the management node to be upgraded.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -140821,7 +144437,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, complete the following steps in order:</para>
+        /// <para>Before you call this operation, complete the following steps in sequence:</para>
         /// <ol>
         /// <item><description>Call <a href="~~CreateHoneypotNode~~">CreateHoneypotNode</a> to create a management node, or call <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query existing nodes and obtain a valid NodeId.</description></item>
         /// <item><description>Call <a href="~~GetHoneyPotUploadPolicyInfo~~">GetHoneyPotUploadPolicyInfo</a> to obtain the OSS upload credentials, upload policy, and Data.Key.</description></item>
@@ -140898,7 +144514,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, complete the following steps in order:</para>
+        /// <para>Before you call this operation, complete the following steps in sequence:</para>
         /// <ol>
         /// <item><description>Call <a href="~~CreateHoneypotNode~~">CreateHoneypotNode</a> to create a management node, or call <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query existing nodes and obtain a valid NodeId.</description></item>
         /// <item><description>Call <a href="~~GetHoneyPotUploadPolicyInfo~~">GetHoneyPotUploadPolicyInfo</a> to obtain the OSS upload credentials, upload policy, and Data.Key.</description></item>
@@ -140975,7 +144591,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, complete the following steps in order:</para>
+        /// <para>Before you call this operation, complete the following steps in sequence:</para>
         /// <ol>
         /// <item><description>Call <a href="~~CreateHoneypotNode~~">CreateHoneypotNode</a> to create a management node, or call <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query existing nodes and obtain a valid NodeId.</description></item>
         /// <item><description>Call <a href="~~GetHoneyPotUploadPolicyInfo~~">GetHoneyPotUploadPolicyInfo</a> to obtain the OSS upload credentials, upload policy, and Data.Key.</description></item>
@@ -141004,7 +144620,7 @@ namespace AlibabaCloud.SDK.Sas20181203
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, complete the following steps in order:</para>
+        /// <para>Before you call this operation, complete the following steps in sequence:</para>
         /// <ol>
         /// <item><description>Call <a href="~~CreateHoneypotNode~~">CreateHoneypotNode</a> to create a management node, or call <a href="~~ListHoneypotNode~~">ListHoneypotNode</a> to query existing nodes and obtain a valid NodeId.</description></item>
         /// <item><description>Call <a href="~~GetHoneyPotUploadPolicyInfo~~">GetHoneyPotUploadPolicyInfo</a> to obtain the OSS upload credentials, upload policy, and Data.Key.</description></item>
@@ -141172,7 +144788,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.</para>
+        /// <para>Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -141211,6 +144827,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RepairConfigs"] = request.RepairConfigs;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -141236,7 +144856,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.</para>
+        /// <para>Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -141275,6 +144895,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["RepairConfigs"] = request.RepairConfigs;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 query["Type"] = request.Type;
@@ -141300,7 +144924,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.</para>
+        /// <para>Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -141318,7 +144942,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Authenticates whether the configuration information entered by a user is compliant with the requirements of the corresponding parameter settings.</para>
+        /// <para>Authenticates whether the configuration information entered by the user is in compliance with the requirements of the corresponding parameter settings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -141372,6 +144996,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
             {
                 query["InstanceIds"] = request.InstanceIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSource))
             {
@@ -141434,6 +145062,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
             {
                 query["InstanceIds"] = request.InstanceIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSource))
             {
@@ -141525,6 +145157,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             {
                 query["InstanceIds"] = request.InstanceIds;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSource))
             {
                 query["TaskSource"] = request.TaskSource;
@@ -141578,6 +145214,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceIds))
             {
                 query["InstanceIds"] = request.InstanceIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceDirectoryAccountId))
+            {
+                query["ResourceDirectoryAccountId"] = request.ResourceDirectoryAccountId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskSource))
             {

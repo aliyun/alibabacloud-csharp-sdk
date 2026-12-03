@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListAttackPathEventResponseBodyAttackPathEventList> AttackPathEventList { get; set; }
         public class ListAttackPathEventResponseBodyAttackPathEventList : TeaModel {
             /// <summary>
-            /// <para>The destination asset.</para>
+            /// <para>The end asset.</para>
             /// </summary>
             [NameInMap("DstAsset")]
             [Validation(Required=false)]
@@ -74,10 +74,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The sensitive asset flag. Valid values:</para>
+                /// <para>Indicates whether the asset is sensitive. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: non-sensitive asset</description></item>
-                /// <item><description><b>1</b>: sensitive asset</description></item>
+                /// <item><description><b>0</b>: The asset is not sensitive.</description></item>
+                /// <item><description><b>1</b>: The asset is sensitive.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? EventId { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the latest detection. Unit: milliseconds.</para>
+            /// <para>The timestamp when the event was last detected. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742869699000</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RiskLevel { get; set; }
 
             /// <summary>
-            /// <para>The source asset.</para>
+            /// <para>The start asset.</para>
             /// </summary>
             [NameInMap("SrcAsset")]
             [Validation(Required=false)]
@@ -227,10 +227,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The sensitive asset flag. Valid values:</para>
+                /// <para>Indicates whether the asset is sensitive. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>0</b>: non-sensitive asset</description></item>
-                /// <item><description><b>1</b>: sensitive asset</description></item>
+                /// <item><description><b>0</b>: The asset is not sensitive.</description></item>
+                /// <item><description><b>1</b>: The asset is sensitive.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -262,7 +262,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListAttackPathEventResponseBodyPageInfo PageInfo { get; set; }
         public class ListAttackPathEventResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page in a paging query.</para>
+            /// <para>The number of entries returned on the current page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in a paging query.</para>
+            /// <para>The current page number for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

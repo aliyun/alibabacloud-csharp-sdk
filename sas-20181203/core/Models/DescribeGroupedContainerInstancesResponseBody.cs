@@ -10,14 +10,44 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeGroupedContainerInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of container asset information returned.</para>
+        /// <para>The list of container assets returned.</para>
         /// </summary>
         [NameInMap("GroupedContainerInstanceList")]
         [Validation(Required=false)]
         public List<DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstanceList> GroupedContainerInstanceList { get; set; }
         public class DescribeGroupedContainerInstancesResponseBodyGroupedContainerInstanceList : TeaModel {
             /// <summary>
-            /// <para>The number of alerts detected in the current pod, application, namespace, or cluster.</para>
+            /// <para>The list of node deployment profiles verified by the server.</para>
+            /// </summary>
+            [NameInMap("AgentDeploymentProfiles")]
+            [Validation(Required=false)]
+            public List<string> AgentDeploymentProfiles { get; set; }
+
+            /// <summary>
+            /// <para>The client detection status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>NOT_INSTALLED</b>: Not installed.</description></item>
+            /// <item><description><b>DETECTED</b>: Client detected.</description></item>
+            /// <item><description><b>UNKNOWN</b>: Unknown.</description></item>
+            /// <item><description><b>UNSUPPORTED</b>: Not supported.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>DETECTED</para>
+            /// </summary>
+            [NameInMap("AgentInstallState")]
+            [Validation(Required=false)]
+            public string AgentInstallState { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether the current version meets the verifiable agent deployment conditions.</para>
+            /// </summary>
+            [NameInMap("AgentInstallSupported")]
+            [Validation(Required=false)]
+            public bool? AgentInstallSupported { get; set; }
+
+            /// <summary>
+            /// <para>The number of alerts generated for the current pod, application, namespace, or cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -27,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AlarmCount { get; set; }
 
             /// <summary>
-            /// <para>The application name.</para>
+            /// <para>The name of the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss-liveness-probe</para>
@@ -35,6 +65,37 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             [NameInMap("AppName")]
             [Validation(Required=false)]
             public string AppName { get; set; }
+
+            /// <summary>
+            /// <para>The audit status. For multi-cloud managed clusters, the value is <b>UNSUPPORTED</b> in the current phase. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>DISABLED</b>: Disabled.</description></item>
+            /// <item><description><b>SYNC_SUCCEEDED</b>: Synchronization succeeded.</description></item>
+            /// <item><description><b>SYNC_FAILED</b>: Synchronization failed.</description></item>
+            /// <item><description><b>UNSUPPORTED</b>: Not supported.</description></item>
+            /// <item><description><b>UNKNOWN</b>: Unknown.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>UNSUPPORTED</para>
+            /// </summary>
+            [NameInMap("AuditLogStatus")]
+            [Validation(Required=false)]
+            public string AuditLogStatus { get; set; }
+
+            /// <summary>
+            /// <para>The audit capability. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>SUPPORTED</b>: Supported.</description></item>
+            /// <item><description><b>UNSUPPORTED_CURRENT_PHASE</b>: Not supported in the current phase.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>UNSUPPORTED_CURRENT_PHASE</para>
+            /// </summary>
+            [NameInMap("AuditLogSupport")]
+            [Validation(Required=false)]
+            public string AuditLogSupport { get; set; }
 
             /// <summary>
             /// <para>The ID of the cluster.</para>
@@ -47,6 +108,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterId { get; set; }
 
             /// <summary>
+            /// <para>The display category of the cluster. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>MANAGED</b>: Managed cluster.</description></item>
+            /// <item><description><b>SELF_MANAGED</b>: Self-managed cluster.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>MANAGED</para>
+            /// </summary>
+            [NameInMap("ClusterKind")]
+            [Validation(Required=false)]
+            public string ClusterKind { get; set; }
+
+            /// <summary>
             /// <para>The name of the cluster.</para>
             /// 
             /// <b>Example:</b>
@@ -57,11 +132,29 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterName { get; set; }
 
             /// <summary>
+            /// <para>The cluster product. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>ACK</b>: Container Service for Kubernetes (ACK).</description></item>
+            /// <item><description><b>EKS</b>: Amazon Elastic Kubernetes Service (EKS).</description></item>
+            /// <item><description><b>AKS</b>: Azure Kubernetes Service (AKS).</description></item>
+            /// <item><description><b>GKE</b>: Google Kubernetes Engine (GKE).</description></item>
+            /// <item><description><b>TKE</b>: Tencent Kubernetes Engine (TKE).</description></item>
+            /// <item><description><b>VKE</b>: Volcengine Kubernetes Engine (VKE).</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>EKS</para>
+            /// </summary>
+            [NameInMap("ClusterProduct")]
+            [Validation(Required=false)]
+            public string ClusterProduct { get; set; }
+
+            /// <summary>
             /// <para>The type of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Kubernetes</b>: dedicated Kubernetes cluster</description></item>
-            /// <item><description><b>ManagedKubernetes</b>: standard managed cluster (edge cluster)</description></item>
-            /// <item><description><b>Ask</b>: standard serverless cluster.</description></item>
+            /// <item><description><b>Kubernetes</b>: Dedicated Kubernetes cluster.</description></item>
+            /// <item><description><b>ManagedKubernetes</b>: Standard managed cluster (edge cluster).</description></item>
+            /// <item><description><b>Ask</b>: Standard serverless cluster.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,7 +165,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterType { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the cluster was created, in milliseconds.</para>
+            /// <para>The timestamp when the cluster was created. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1600076893000</para>
@@ -99,7 +192,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CusterState { get; set; }
 
             /// <summary>
-            /// <para>The total number of baseline checks detected in the current pod, application, namespace, or cluster.</para>
+            /// <para>The total number of baselines detected in the current pod, application, namespace, or cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -109,7 +202,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HcCount { get; set; }
 
             /// <summary>
-            /// <para>The host IP address of the container cluster.</para>
+            /// <para>The number of unique host UUIDs in the union of hosts associated with the trusted cloud and the agent.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("HostCount")]
+            [Validation(Required=false)]
+            public int? HostCount { get; set; }
+
+            /// <summary>
+            /// <para>The IP address of the host in the container cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.114.XX.XX</para>
@@ -179,6 +282,26 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ImageUuid { get; set; }
 
             /// <summary>
+            /// <para>The reason why the agent cannot be installed or the deployment conditions are not verified. Credentials are not included.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>PROFILE_UNSUPPORTED</para>
+            /// </summary>
+            [NameInMap("InstallUnsupportedReason")]
+            [Validation(Required=false)]
+            public string InstallUnsupportedReason { get; set; }
+
+            /// <summary>
+            /// <para>The number of hosts that have trusted client evidence. If the number is unknown, the value is empty.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("InstalledHostCount")]
+            [Validation(Required=false)]
+            public int? InstalledHostCount { get; set; }
+
+            /// <summary>
             /// <para>The number of pods, applications, clusters, or namespaces returned.</para>
             /// 
             /// <b>Example:</b>
@@ -209,7 +332,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Namespace { get; set; }
 
             /// <summary>
-            /// <para>The pod name.</para>
+            /// <para>The number of independent cloud node directories. This does not represent the number of hosts or clients.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("NodeCount")]
+            [Validation(Required=false)]
+            public int? NodeCount { get; set; }
+
+            /// <summary>
+            /// <para>The name of the pod.</para>
             /// 
             /// <b>Example:</b>
             /// <para>csi-plugin-2n****</para>
@@ -229,7 +362,47 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PodIp { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region in which the instance resides.</para>
+            /// <para>The stable account, subscription, or project identifier of the vendor. Credentials are not included.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890**</para>
+            /// </summary>
+            [NameInMap("ProviderAccountId")]
+            [Validation(Required=false)]
+            public string ProviderAccountId { get; set; }
+
+            /// <summary>
+            /// <para>The complete cluster resource identifier of the vendor.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>arn:aws-cn:eks:cn-north-1:1234567890**:cluster/example-cluster</para>
+            /// </summary>
+            [NameInMap("ProviderClusterId")]
+            [Validation(Required=false)]
+            public string ProviderClusterId { get; set; }
+
+            /// <summary>
+            /// <para>The actual time when the cluster was created in the cloud. The value is a UNIX timestamp in milliseconds in UTC. If the time is unknown, the value is empty.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1735689600000</para>
+            /// </summary>
+            [NameInMap("ProviderCreatedAt")]
+            [Validation(Required=false)]
+            public long? ProviderCreatedAt { get; set; }
+
+            /// <summary>
+            /// <para>The region of the cloud vendor. This is different from the public RegionId of POP.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>cn-north-1</para>
+            /// </summary>
+            [NameInMap("ProviderRegionId")]
+            [Validation(Required=false)]
+            public string ProviderRegionId { get; set; }
+
+            /// <summary>
+            /// <para>The region ID of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -239,7 +412,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The number of instances that are at risk.</para>
+            /// <para>The risk assessment status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>ASSESSED</b>: Assessed.</description></item>
+            /// <item><description><b>UNKNOWN</b>: Unknown.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>UNKNOWN</para>
+            /// </summary>
+            [NameInMap("RiskAssessmentState")]
+            [Validation(Required=false)]
+            public string RiskAssessmentState { get; set; }
+
+            /// <summary>
+            /// <para>The number of at-risk instances.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -251,9 +438,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The risk level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>high</b>: high</description></item>
-            /// <item><description><b>medium</b>: medium</description></item>
-            /// <item><description><b>low</b>: low.</description></item>
+            /// <item><description><b>high</b>: High risk.</description></item>
+            /// <item><description><b>medium</b>: Medium risk.</description></item>
+            /// <item><description><b>low</b>: Low risk.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -267,7 +454,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The risk status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>NO</b>: No risk.</description></item>
-            /// <item><description><b>YES</b>: At risk.</description></item>
+            /// <item><description><b>YES</b>: Risk exists.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -278,10 +465,25 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RiskStatus { get; set; }
 
             /// <summary>
-            /// <para>The log audit synchronization switch for the cluster. Valid values:</para>
+            /// <para>The source of the cluster. The value is not inferred based on the host vendor. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: disabled</description></item>
-            /// <item><description><b>1</b>: enabled.</description></item>
+            /// <item><description><b>ACK</b>: ACK cluster.</description></item>
+            /// <item><description><b>SELF_MANAGED</b>: Self-managed cluster.</description></item>
+            /// <item><description><b>MULTICLOUD</b>: Multi-cloud cluster.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>MULTICLOUD</para>
+            /// </summary>
+            [NameInMap("SourceType")]
+            [Validation(Required=false)]
+            public string SourceType { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether log audit synchronization is enabled for the cluster. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>0</b>: Disabled.</description></item>
+            /// <item><description><b>1</b>: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -292,10 +494,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? SyncOpen { get; set; }
 
             /// <summary>
-            /// <para>The log audit synchronization status for the cluster. Valid values:</para>
+            /// <para>The log audit synchronization status of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: synchronization failed</description></item>
-            /// <item><description><b>1</b>: synchronization succeeded.</description></item>
+            /// <item><description><b>0</b>: Synchronization failed.</description></item>
+            /// <item><description><b>1</b>: Synchronization succeeded.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -304,6 +506,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             [NameInMap("SyncStatus")]
             [Validation(Required=false)]
             public int? SyncStatus { get; set; }
+
+            /// <summary>
+            /// <para>The identifier of the cloud vendor. For multi-cloud clusters, the original identifier is used.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>7</para>
+            /// </summary>
+            [NameInMap("Vendor")]
+            [Validation(Required=false)]
+            public int? Vendor { get; set; }
 
             /// <summary>
             /// <para>The number of vulnerabilities detected in the current pod, application, namespace, or cluster.</para>
@@ -345,7 +557,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of container assets displayed on each page in a paging query. Default value: <b>20</b>, which indicates that 20 container assets are displayed on each page.</para>
+            /// <para>The number of container assets displayed per page in a paging query. Default value: <b>20</b>, which indicates that 20 container assets are displayed on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -367,7 +579,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier that Alibaba Cloud generates for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4E5BFDCF-B9DD-430D-9DA4-151BCB581C9D</para>

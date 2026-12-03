@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the check item.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> API to get the check item ID.</para>
+        /// <para>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the check item ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CheckName { get; set; }
 
         /// <summary>
-        /// <para>The page number displayed in a paginated query.</para>
+        /// <para>The page number of the current page returned for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -43,7 +43,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Set the language type for the request and response messages. The default is <b>zh</b>. Values:</para>
+        /// <para>The effective status of the whitelist.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>EFFECTIVE</para>
+        /// </summary>
+        [NameInMap("EffectStatus")]
+        [Validation(Required=false)]
+        public string EffectStatus { get; set; }
+
+        /// <summary>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>zh: Chinese</description></item>
         /// <item><description>en: English</description></item>
@@ -57,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of check items displayed per page in a paginated query. The default value is <b>20</b>, indicating 20 check items per page.</para>
+        /// <para>The number of check items to return on each page for a paging query. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -66,10 +76,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The type of rule. Default is <b>WHITE</b>. Values:</para>
+        /// <para>The rule type. Default value: <b>WHITE</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>WHITE</b>: Add to whitelist</description></item>
+        /// <item><description><b>WHITE</b>: whitelist</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -80,10 +94,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleType { get; set; }
 
         /// <summary>
-        /// <para>The scope where the rule applies. Values:</para>
+        /// <para>The effective scope of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>INSTNACE</b>: Instance</description></item>
-        /// <item><description><b>ITEM</b>: Check item</description></item>
+        /// <item><description><b>INSTNACE</b>: instance</description></item>
+        /// <item><description><b>ITEM</b>: check item</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -94,7 +108,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ScopeType { get; set; }
 
         /// <summary>
-        /// <para>List of task sources.</para>
+        /// <para>The list of task sources.</para>
         /// </summary>
         [NameInMap("TaskSources")]
         [Validation(Required=false)]

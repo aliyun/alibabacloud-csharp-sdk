@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetAgentlessTaskCountBatchRequest : TeaModel {
         /// <summary>
-        /// <para>The detection object type. Valid values:</para>
+        /// <para>The object type for detection. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: host snapshot</description></item>
         /// <item><description><b>2</b>: host image</description></item>

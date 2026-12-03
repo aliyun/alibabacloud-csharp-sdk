@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateHoneypotProbeBindRequest : TeaModel {
         /// <summary>
-        /// <para>The unique ID of the bound service.</para>
+        /// <para>The unique ID of the service binding.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f52e8624-e43c-473c-8312-e0fed384****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<UpdateHoneypotProbeBindRequestBindPortList> BindPortList { get; set; }
         public class UpdateHoneypotProbeBindRequestBindPortList : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to bind the port. Valid values:</para>
+            /// <para>Specifies whether the port is bound. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? BindPort { get; set; }
 
             /// <summary>
-            /// <para>The end port that the probe listens on.</para>
+            /// <para>The ending listening port of the probe.</para>
             /// 
             /// <b>Example:</b>
             /// <para>81</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Proto { get; set; }
 
             /// <summary>
-            /// <para>The start port that the probe listens on.</para>
+            /// <para>The starting listening port of the probe.</para>
             /// 
             /// <b>Example:</b>
             /// <para>81</para>
@@ -113,8 +113,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The service binding type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>forward_honey</b>: forwards traffic to the honeypot.</description></item>
-        /// <item><description><b>scan_port</b>: listens for scans.</description></item>
+        /// <item><description><b>forward_honey</b>: Forwards traffic to a honeypot.</description></item>
+        /// <item><description><b>scan_port</b>: Listens for scans.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BindType { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. The value starts from <b>1</b>. Default value: <b>1</b>, which indicates that the first page is returned.</para>
+        /// <para>The page number of the page to return. Pages start from page <b>1</b>. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -135,9 +135,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The honeypot ID.</para>
+        /// <para>The ID of the honeypot.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.</para>
+        /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to retrieve the value.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HoneypotId { get; set; }
 
         /// <summary>
-        /// <para>The probe service port ID.</para>
+        /// <para>The ID of the probe service port.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1906</para>
@@ -172,9 +172,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.</para>
+        /// <para>The maximum number of entries to return on each page in a paged query. Default value: <b>20</b>. If you leave this paging parameter empty, 20 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
+        /// <para>Do not leave this parameter empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -188,16 +188,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The listening port range.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;tcp\&quot;:\&quot;1-65535\&quot;,\&quot;udp\&quot;:\&quot;1-65535\&quot;}</para>
+        /// <para>{&quot;tcp&quot;:&quot;1-65535&quot;,&quot;udp&quot;:&quot;1-65535&quot;}</para>
         /// </summary>
         [NameInMap("Ports")]
         [Validation(Required=false)]
         public string Ports { get; set; }
 
         /// <summary>
-        /// <para>The probe ID.</para>
+        /// <para>The ID of the probe.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to retrieve the value of this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -208,14 +208,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ProbeId { get; set; }
 
         /// <summary>
-        /// <para>The list of listening IP addresses.</para>
+        /// <para>The list of listener IP addresses.</para>
         /// </summary>
         [NameInMap("ServiceIpList")]
         [Validation(Required=false)]
         public List<string> ServiceIpList { get; set; }
 
         /// <summary>
-        /// <para>The listening port status setting.</para>
+        /// <para>The status setting of the listening port.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

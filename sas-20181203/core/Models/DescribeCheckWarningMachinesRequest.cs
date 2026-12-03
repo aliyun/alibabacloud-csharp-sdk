@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the asset that you don\&quot;t want to query.</para>
+        /// <para>The instance ID of the asset that you don&quot;t want to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2f64e1a0f9316c48*******</para>

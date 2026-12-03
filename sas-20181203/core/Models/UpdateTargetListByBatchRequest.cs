@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The ID of the server group.</para>
             /// <remarks>
-            /// <para>Call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the server group ID.</para>
+            /// <para>You can call the <a href="~~DescribeAllGroups~~">DescribeAllGroups</a> operation to query the server group ID.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -44,8 +44,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The operation type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>add</b>: increase.</description></item>
-            /// <item><description><b>del</b>: delete.</description></item>
+            /// <item><description><b>add</b>: Add.</description></item>
+            /// <item><description><b>del</b>: Delete.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The UUID of the server.</para>
             /// <remarks>
-            /// <para>Call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
+            /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain this parameter.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Uuid { get; set; }
 
             /// <summary>
-            /// <para>The ID of the VPC-connected instance.</para>
+            /// <para>The VPC-connected instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp1ow0rm9t92iza******</para>

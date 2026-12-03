@@ -10,22 +10,22 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateCheckScopeConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The JSON string of the automatic scan configuration. The following fields are included:</para>
+        /// <para>The JSON string for the automatic scan configuration. Fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>autoInclude</b>: specifies whether to enable automatic scanning. Valid values: <b>true</b>: enabled. <b>false</b>: disabled.</description></item>
-        /// <item><description><b>autoRule</b>: the configuration for enabling automatic scanning.</description></item>
-        /// <item><description><b>ruleOperator</b>: the rule operator for the configuration. Set the value to <b>include</b>.</description></item>
-        /// <item><description><b>operator</b>: the logical operator. Set the value to <b>or</b>.</description></item>
+        /// <item><description><b>autoInclude</b>: specifies whether to enable automatic scanning. Valid values: <b>true</b> (enabled) and <b>false</b> (disabled).</description></item>
+        /// <item><description><b>autoRule</b>: the enablement configuration.</description></item>
+        /// <item><description><b>ruleOperator</b>: the enablement configuration rule. Valid value: <b>include</b>.</description></item>
+        /// <item><description><b>operator</b>: the logical operator. Valid value: <b>or</b>.</description></item>
         /// <item><description><b>rule</b>: the rule.</description></item>
-        /// <item><description><b>condition</b>: the rule condition. Valid values: <b>vendor</b>: vendor, <b>assetType</b>: primary asset type, <b>assetSubType</b>: secondary asset type.<remarks>
-        /// <para>For specific meanings, refer to the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
+        /// <item><description><b>condition</b>: the rule condition. Valid values: <b>vendor</b> (vendor), <b>assetType</b> (primary asset type), and <b>assetSubType</b> (secondary asset type).<remarks>
+        /// <para>For more information about the specific meanings, refer to the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
-        /// <para>This parameter is required when AutoType is set to 1 (automatic scan enabled). Provide a valid JSON configuration string. This parameter is not required when AutoType is set to 0.</para>
+        /// <para>If AutoType is set to 1 (enable automatic scanning), this parameter is required and must be a valid JSON configuration string. If AutoType is set to 0, this parameter is optional.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>&quot;{\&quot;autoInclude\&quot;:true,\&quot;autoRule\&quot;:{\&quot;ruleOperator\&quot;:\&quot;include\&quot;,\&quot;operator\&quot;:\&quot;or\&quot;,\&quot;rule\&quot;:[{\&quot;condition\&quot;:\&quot;assetSubType\&quot;,\&quot;ruleOperator\&quot;:\&quot;include\&quot;,\&quot;value\&quot;:[{\&quot;vendor\&quot;:\&quot;0\&quot;,\&quot;assetType\&quot;:\&quot;0\&quot;,\&quot;assetSubType\&quot;:\&quot;100\&quot;}]}]}}&quot;</para>
+        /// <para>&quot;{&quot;autoInclude&quot;:true,&quot;autoRule&quot;:{&quot;ruleOperator&quot;:&quot;include&quot;,&quot;operator&quot;:&quot;or&quot;,&quot;rule&quot;:[{&quot;condition&quot;:&quot;assetSubType&quot;,&quot;ruleOperator&quot;:&quot;include&quot;,&quot;value&quot;:[{&quot;vendor&quot;:&quot;0&quot;,&quot;assetType&quot;:&quot;0&quot;,&quot;assetSubType&quot;:&quot;100&quot;}]}]}}&quot;</para>
         /// </summary>
         [NameInMap("AutoConfig")]
         [Validation(Required=false)]
@@ -34,8 +34,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the automatic scan configuration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Automatic scan is disabled.</description></item>
-        /// <item><description><b>1</b>: Automatically scan newly added cloud assets.</description></item>
+        /// <item><description><b>0</b>: disable automatic scanning</description></item>
+        /// <item><description><b>1</b>: automatically scan new cloud assets</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -46,10 +46,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AutoType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the configuration.</para>
-        /// <remarks>
-        /// <para>Call the <a href="~~GetCheckScopeConfig~~">GetCheckScopeConfig</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The configuration ID. You can call the <a href="~~GetCheckScopeConfig~~">GetCheckScopeConfig</a> operation to query this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00cfa8161da093089e6804ba6a33****</para>
@@ -59,10 +56,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account that corresponds to the member accounts in the resource folder.</para>
-        /// <remarks>
-        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The ID of the Alibaba Cloud account that is the primary account of the member accounts of the resource folder. You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>

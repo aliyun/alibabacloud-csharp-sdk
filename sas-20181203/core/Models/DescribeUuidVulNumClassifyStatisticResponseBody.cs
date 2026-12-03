@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeUuidVulNumClassifyStatisticResponseBody : TeaModel {
         /// <summary>
-        /// <para>The vulnerability statistics returned by asset unique identifier. The key of the map is the host UUID or image ID specified in the request.</para>
+        /// <para>The vulnerability statistics returned based on the unique identifier of the asset. The key of the map is the server UUID or image ID specified in the request.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

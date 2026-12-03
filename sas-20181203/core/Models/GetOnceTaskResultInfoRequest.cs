@@ -10,7 +10,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetOnceTaskResultInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the one-time task.</para>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>176618589410****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the scan task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,28 +34,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The name of the task. Valid values:</para>
+        /// <para>The node name. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>CLIENT_PROBLEM_CHECK</b>: client troubleshooting task</para>
-        /// </description></item>
-        /// <item><description><para><b>CLIENT_DEV_OPS</b>: cloud O\&amp;M task</para>
-        /// </description></item>
-        /// <item><description><para><b>ASSET_SECURITY_CHECK</b>: asset collection task</para>
-        /// </description></item>
-        /// <item><description><para><b>ASSETS_COLLECTION</b>: asset fingerprint collection task</para>
-        /// </description></item>
-        /// <item><description><para><b>IMAGE_SCAN</b>: container image scan task</para>
-        /// </description></item>
-        /// <item><description><para><b>AI_SECURITY_CHECK</b>: AI asset synchronization task</para>
-        /// </description></item>
-        /// <item><description><para><b>IDC_PROBE_SCAN</b>: IDC probe scan task</para>
-        /// </description></item>
-        /// <item><description><para><b>ATTACK_SURFACE_SCAN</b>: attack surface and boundary asset scan task</para>
-        /// </description></item>
-        /// <item><description><para><b>ASSET_EXPOSURE_SCAN</b>: asset exposure scan task</para>
-        /// </description></item>
-        /// <item><description><para><b>VUL_CHECK_TASK</b>: vulnerability scan task</para>
-        /// </description></item>
+        /// <item><description><b>CLIENT_PROBLEM_CHECK</b>: Client troubleshooting node.</description></item>
+        /// <item><description><b>CLIENT_DEV_OPS</b>: Cloud O&amp;M node.</description></item>
+        /// <item><description><b>ASSET_SECURITY_CHECK</b>: Asset collection node.</description></item>
+        /// <item><description><b>ASSETS_COLLECTION</b>: Asset Fingerprints collection node.</description></item>
+        /// <item><description><b>IMAGE_SCAN</b>: Container image scan node.</description></item>
+        /// <item><description><b>AI_SECURITY_CHECK</b>: AI asset synchronization node.</description></item>
+        /// <item><description><b>IDC_PROBE_SCAN</b>: IDC probe scan node.</description></item>
+        /// <item><description><b>ATTACK_SURFACE_SCAN</b>: Attack surface border asset scan node.</description></item>
+        /// <item><description><b>ASSET_EXPOSURE_SCAN</b>: Asset exposure scan node.</description></item>
+        /// <item><description><b>VUL_CHECK_TASK</b>: Vulnerability scanning node.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -54,28 +57,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The type of the task. Valid values:</para>
+        /// <para>The node type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>CLIENT_PROBLEM_CHECK</b>: client troubleshooting task</para>
-        /// </description></item>
-        /// <item><description><para><b>CLIENT_DEV_OPS</b>: cloud O\&amp;M task</para>
-        /// </description></item>
-        /// <item><description><para><b>ASSET_SECURITY_CHECK</b>: asset collection task</para>
-        /// </description></item>
-        /// <item><description><para><b>ASSETS_COLLECTION</b>: asset fingerprint collection task</para>
-        /// </description></item>
-        /// <item><description><para><b>IMAGE_SCAN</b>: container image scan task</para>
-        /// </description></item>
-        /// <item><description><para><b>AI_SECURITY_CHECK</b>: AI asset synchronization task</para>
-        /// </description></item>
-        /// <item><description><para><b>IDC_PROBE_SCAN</b>: IDC probe scan task</para>
-        /// </description></item>
-        /// <item><description><para><b>ATTACK_SURFACE_SCAN</b>: attack surface and boundary asset scan task</para>
-        /// </description></item>
-        /// <item><description><para><b>ASSET_EXPOSURE_SCAN</b>: asset exposure scan task</para>
-        /// </description></item>
-        /// <item><description><para><b>VUL_CHECK_TASK</b>: vulnerability scan task</para>
-        /// </description></item>
+        /// <item><description><b>CLIENT_PROBLEM_CHECK</b>: Client troubleshooting node.</description></item>
+        /// <item><description><b>CLIENT_DEV_OPS</b>: Cloud O&amp;M node.</description></item>
+        /// <item><description><b>ASSET_SECURITY_CHECK</b>: Asset collection node.</description></item>
+        /// <item><description><b>ASSETS_COLLECTION</b>: Asset Fingerprints collection node.</description></item>
+        /// <item><description><b>IMAGE_SCAN</b>: Container image scan node.</description></item>
+        /// <item><description><b>AI_SECURITY_CHECK</b>: AI asset synchronization node.</description></item>
+        /// <item><description><b>IDC_PROBE_SCAN</b>: IDC probe scan node.</description></item>
+        /// <item><description><b>ATTACK_SURFACE_SCAN</b>: Attack surface border asset scan node.</description></item>
+        /// <item><description><b>ASSET_EXPOSURE_SCAN</b>: Asset exposure scan node.</description></item>
+        /// <item><description><b>VUL_CHECK_TASK</b>: Vulnerability scanning node.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The property value in the chart.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;totalCount\&quot;: \&quot;0\&quot;}</para>
+        /// <para>{&quot;totalCount&quot;: &quot;0&quot;}</para>
         /// </summary>
         [NameInMap("PropertyValue")]
         [Validation(Required=false)]

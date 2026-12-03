@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the help information for the check item risk. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>text</b>: text</description></item>
+            /// <item><description><b>text</b>: Text.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The rule definition of the custom check item.</para>
+        /// <para>The definition rule of the custom check item.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the check item description. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>text</b>: text</description></item>
+            /// <item><description><b>text</b>: Text.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The content of the description.</para>
+            /// <para>The specific content of the description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>custom description.</para>
@@ -134,6 +134,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The risk level of the check item. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>HIGH</b>: High risk.</description></item>
@@ -150,7 +163,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RiskLevel { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the sections associated with the check item.</para>
+        /// <para>The array of section IDs associated with the check item.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("SectionIds")]
@@ -165,9 +178,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public CreateCheckItemRequestSolution Solution { get; set; }
         public class CreateCheckItemRequestSolution : TeaModel {
             /// <summary>
-            /// <para>The type of the check item solution information. Valid values:</para>
+            /// <para>The type of the solution information for the check item. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>text</b>: text</description></item>
+            /// <item><description><b>text</b>: Text.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -192,13 +205,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The status of the check item. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>EDIT</b>: Being edited.</description></item>
+        /// <item><description><b>EDIT</b>: Editing.</description></item>
         /// <item><description><b>RELEASE</b>: Published.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Changing the status from <b>Published</b> to <b>Being edited</b> will purge all historical records.</description></item>
-        /// <item><description>Only check items in the <b>Published</b> status can be used for checks.</description></item>
+        /// <item><description>Changing the status from <b>Published</b> to <b>Editing</b> clears all historical records.</description></item>
+        /// <item><description>You can use the check item to perform checks only when it is in the <b>Published</b> state.</description></item>
         /// </list>
         /// </remarks>
         /// <para>This parameter is required.</para>

@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>alihips</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("RuleType")]
             [Validation(Required=false)]
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>online</para>
+            /// <para>0</para>
             /// </summary>
             [NameInMap("Status")]
             [Validation(Required=false)]

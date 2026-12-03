@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyClientUserDefineRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The action type. Valid values:</para>
+        /// <para>The operation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: allow</description></item>
-        /// <item><description><b>1</b>: block.</description></item>
+        /// <item><description><b>0</b>: whitelist</description></item>
+        /// <item><description><b>1</b>: blacklist</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -33,6 +33,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Cmdline")]
         [Validation(Required=false)]
         public string Cmdline { get; set; }
+
+        /// <summary>
+        /// <para>The traffic direction for common IP rules (Type is 9). A value of in indicates inbound, and a value of out indicates outbound.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>out</para>
+        /// </summary>
+        [NameInMap("Direction")]
+        [Validation(Required=false)]
+        public string Direction { get; set; }
 
         /// <summary>
         /// <para>The domain name.</para>
@@ -67,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the custom rule.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to query this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -90,16 +100,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The rule name.</para>
+        /// <remarks>
+        /// <para>Note: If the name length exceeds the limit, the operation returns UserDefineRuleNameTooLong (HTTP 400) with the error message &quot;The custom rule name is too long.&quot;</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>规则****</para>
+        /// <para>Rule****</para>
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The new file path for file rename.</para>
+        /// <para>The new file path for file renaming.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/etc/pam****</para>
@@ -109,7 +122,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string NewFilePath { get; set; }
 
         /// <summary>
-        /// <para>The parent process command line.</para>
+        /// <para>The parent command line.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/usr/sbin/s****</para>
@@ -133,7 +146,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>windows</b>: Windows</description></item>
         /// <item><description><b>linux</b>: Linux</description></item>
-        /// <item><description><b>all</b>: all.</description></item>
+        /// <item><description><b>all</b>: all</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -144,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The port number. This parameter is deprecated.</para>
+        /// <para><b>[Deprecated]</b> The port number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>22</para>
@@ -202,11 +215,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>1</b>: process hash</description></item>
         /// <item><description><b>2</b>: command line</description></item>
         /// <item><description><b>3</b>: process network</description></item>
-        /// <item><description><b>4</b>: file read/write</description></item>
+        /// <item><description><b>4</b>: file read and write</description></item>
         /// <item><description><b>5</b>: registry operation</description></item>
         /// <item><description><b>6</b>: dynamic-link library loading</description></item>
-        /// <item><description><b>7</b>: file rename.</description></item>
+        /// <item><description><b>7</b>: file renaming</description></item>
         /// </list>
+        /// <para>This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message &quot;Invalid Type value&quot;.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

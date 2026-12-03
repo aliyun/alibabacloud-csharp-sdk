@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </description></item>
         /// <item><description><para>2: Suspicious.</para>
         /// </description></item>
-        /// <item><description><para>3: High-risk.</para>
+        /// <item><description><para>3: High risk.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -37,6 +37,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> ExcludeIdList { get; set; }
 
         /// <summary>
+        /// <para>The name of the file.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>test</para>
+        /// </summary>
+        [NameInMap("FileName")]
+        [Validation(Required=false)]
+        public string FileName { get; set; }
+
+        /// <summary>
         /// <para>The list of rule IDs.</para>
         /// </summary>
         [NameInMap("IdList")]
@@ -44,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> IdList { get; set; }
 
         /// <summary>
-        /// <para>The operating system type. Valid values:</para>
+        /// <para>The type of the operating system. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>windows</b>: Windows.</description></item>
         /// <item><description><b>linux</b>: Linux.</description></item>
@@ -58,7 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The rule action. Valid values:</para>
+        /// <para>The action of the rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>block</b>: Block.</para>
         /// </description></item>
@@ -76,7 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleAction { get; set; }
 
         /// <summary>
-        /// <para>The rule name.</para>
+        /// <para>The name of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -86,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to select all rules.</para>
+        /// <para>Specifies whether to select all.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

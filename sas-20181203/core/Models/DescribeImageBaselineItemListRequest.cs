@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The key of the baseline name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Access Key泄露</para>
+        /// <para>Access key leakage</para>
         /// </summary>
         [NameInMap("BaselineNameKey")]
         [Validation(Required=false)]

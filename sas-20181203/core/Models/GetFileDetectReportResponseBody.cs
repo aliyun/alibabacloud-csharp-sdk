@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The threat intelligence event, which is a JSON array.</para>
             /// <para>Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>The threat type. The value is an array. The elements in the array can be DDoS trojans, mining programs, network layer intrusions, network service scans, network sharing and discovery, mining pools, exploits, dark webs, malicious logons, malicious download sources, C\&amp;C servers, webshells, and web attacks.</description></item>
+            /// <item><description>The threat type. The value is an array. The elements in the array can be DDoS trojans, mining programs, network layer intrusions, network service scans, network sharing and discovery, mining pools, exploits, dark webs, malicious logons, malicious download sources, C&amp;C servers, webshells, and web attacks.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The details of the cloud sandbox check results.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;BehaviorData\&quot;: {}, \&quot;ProcessData\&quot;: {}, \&quot;SandboxData\&quot;: {}, \&quot;AttackData\&quot;: [], \&quot;NetworkData\&quot;: {}, \&quot;SolutionData\&quot;: {}, \&quot;FileData\&quot;: {}}</para>
+            /// <para>{&quot;BehaviorData&quot;: {}, &quot;ProcessData&quot;: {}, &quot;SandboxData&quot;: {}, &quot;AttackData&quot;: [], &quot;NetworkData&quot;: {}, &quot;SolutionData&quot;: {}, &quot;FileData&quot;: {}}</para>
             /// </summary>
             [NameInMap("Sandbox")]
             [Validation(Required=false)]

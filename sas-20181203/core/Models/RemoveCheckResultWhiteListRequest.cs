@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class RemoveCheckResultWhiteListRequest : TeaModel {
         /// <summary>
-        /// <para>This parameter is deprecated.</para>
+        /// <para><b>[Deprecated]</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Deprecated</para>
@@ -20,23 +20,27 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CheckGroupId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the check items.</para>
+        /// <para>The list of check item IDs.</para>
         /// </summary>
         [NameInMap("CheckIds")]
         [Validation(Required=false)]
         public List<long?> CheckIds { get; set; }
 
         /// <summary>
-        /// <para>A set of cloud product instance IDs that require validation.</para>
+        /// <para>The set of cloud service instance IDs to be verified.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
         public List<string> InstanceIds { get; set; }
 
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
         /// <para>The ID of the whitelist rule.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to query the IDs of whitelist rules.</para>
+        /// <para>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the whitelist rule ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -47,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? RuleId { get; set; }
 
         /// <summary>
-        /// <para>This parameter is deprecated.</para>
+        /// <para><b>[Deprecated]</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Deprecated</para>

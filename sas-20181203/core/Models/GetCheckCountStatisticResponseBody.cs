@@ -10,31 +10,31 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetCheckCountStatisticResponseBody : TeaModel {
         /// <summary>
-        /// <para>The risk item statistics.</para>
+        /// <para>The list of statistical results for risk items.</para>
         /// </summary>
         [NameInMap("CheckCountStatisticDTO")]
         [Validation(Required=false)]
         public GetCheckCountStatisticResponseBodyCheckCountStatisticDTO CheckCountStatisticDTO { get; set; }
         public class GetCheckCountStatisticResponseBodyCheckCountStatisticDTO : TeaModel {
             /// <summary>
-            /// <para>The risk item statistics.</para>
+            /// <para>The statistical results for risk items.</para>
             /// </summary>
             [NameInMap("CheckCountStatisticItems")]
             [Validation(Required=false)]
             public List<GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatisticItems> CheckCountStatisticItems { get; set; }
             public class GetCheckCountStatisticResponseBodyCheckCountStatisticDTOCheckCountStatisticItems : TeaModel {
                 /// <summary>
-                /// <para>Check item display name</para>
+                /// <para>The display name of the check item.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>开启公网访问</para>
+                /// <para>Enable public network access</para>
                 /// </summary>
                 [NameInMap("CheckShowName")]
                 [Validation(Required=false)]
                 public string CheckShowName { get; set; }
 
                 /// <summary>
-                /// <para>The number of the CPU cores used by the host instance.</para>
+                /// <para>The number of CPU cores of the server instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -76,43 +76,29 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The asset subtype of the cloud service. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>If <b>InstanceTypeName</b> is set to <b>ECS</b>, this parameter supports the following valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para><b>INSTANCE</b></para>
-                /// </description></item>
-                /// <item><description><para><b>DISK</b></para>
-                /// </description></item>
-                /// <item><description><para><b>SECURITY_GROUP</b></para>
-                /// </description></item>
+                /// <item><description>If <b>InstanceType</b> is set to <b>ECS</b>, valid values of this parameter:<list type="bullet">
+                /// <item><description><b>INSTANCE</b></description></item>
+                /// <item><description><b>DISK</b></description></item>
+                /// <item><description><b>SECURITY_GROUP</b></description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description><para>If <b>InstanceTypeName</b> is set to <b>ACR</b>, this parameter supports the following valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para><b>REPOSITORY_ENTERPRISE</b></para>
-                /// </description></item>
-                /// <item><description><para><b>REPOSITORY_PERSON</b></para>
-                /// </description></item>
+                /// <item><description>If <b>InstanceType</b> is set to <b>ACR</b>, valid values of this parameter:<list type="bullet">
+                /// <item><description><b>REPOSITORY_ENTERPRISE</b></description></item>
+                /// <item><description><b>REPOSITORY_PERSON</b></description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description><para>If <b>InstanceTypeName</b> is set to <b>RAM</b>, this parameter supports the following valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><para><b>ALIAS</b></para>
-                /// </description></item>
-                /// <item><description><para><b>USER</b></para>
-                /// </description></item>
-                /// <item><description><para><b>POLICY</b></para>
-                /// </description></item>
-                /// <item><description><para><b>GROUP</b></para>
-                /// </description></item>
+                /// <item><description>If <b>InstanceType</b> is set to <b>RAM</b>, valid values of this parameter:<list type="bullet">
+                /// <item><description><b>ALIAS</b></description></item>
+                /// <item><description><b>USER</b></description></item>
+                /// <item><description><b>POLICY</b></description></item>
+                /// <item><description><b>GROUP</b></description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description><para>If <b>InstanceTypeName</b> is set to <b>WAF</b>, this parameter supports the following valid value:</para>
-                /// <list type="bullet">
+                /// <item><description>If <b>InstanceType</b> is set to <b>WAF</b>, valid values of this parameter:<list type="bullet">
                 /// <item><description><b>DOMAIN</b></description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description><para>If <b>InstanceTypeName</b> is set to other values, this parameter supports the following valid values:</para>
-                /// <list type="bullet">
+                /// <item><description>If <b>InstanceType</b> is set to other values, valid values of this parameter:<list type="bullet">
                 /// <item><description><b>INSTANCE</b></description></item>
                 /// </list>
                 /// </description></item>
@@ -126,24 +112,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InstanceSubTypeName { get; set; }
 
                 /// <summary>
-                /// <para>The asset type. Valid values:</para>
+                /// <para>The asset type. Valid values:  </para>
                 /// <list type="bullet">
-                /// <item><description><para><b>0</b>: Elastic Compute Service (ECS) instance.</para>
-                /// </description></item>
-                /// <item><description><para><b>1</b>: Server Load Balancer (SLB) instance.</para>
-                /// </description></item>
-                /// <item><description><para><b>2</b>: NAT gateway.</para>
-                /// </description></item>
-                /// <item><description><para><b>3</b>: ApsaraDB RDS instance.</para>
-                /// </description></item>
-                /// <item><description><para><b>4</b>: ApsaraDB for MongoDB (MongoDB) instance.</para>
-                /// </description></item>
-                /// <item><description><para><b>5</b>: Tair (Redis OSS-compatible) (Tair) instance.</para>
-                /// </description></item>
-                /// <item><description><para><b>6</b>: container image.</para>
-                /// </description></item>
-                /// <item><description><para><b>7</b>: container.</para>
-                /// </description></item>
+                /// <item><description><b>0</b>: Cloud server</description></item>
+                /// <item><description><b>1</b>: Load balancing</description></item>
+                /// <item><description><b>2</b>: NAT gateway</description></item>
+                /// <item><description><b>3</b>: RDS database</description></item>
+                /// <item><description><b>4</b>: MongoDB database</description></item>
+                /// <item><description><b>5</b>: Redis database</description></item>
+                /// <item><description><b>6</b>: Container image</description></item>
+                /// <item><description><b>7</b>: Container</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -156,50 +134,28 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The asset type of the cloud service. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>ECS</b>: ECS.</para>
-                /// </description></item>
-                /// <item><description><para><b>SLB</b>: SLB.</para>
-                /// </description></item>
-                /// <item><description><para><b>RDS</b>: ApsaraDB RDS.</para>
-                /// </description></item>
-                /// <item><description><para><b>MONGODB</b>: ApsaraDB for MongoDB.</para>
-                /// </description></item>
-                /// <item><description><para><b>KVSTORE</b>: Tair.</para>
-                /// </description></item>
-                /// <item><description><para><b>ACR</b>: Container Registry.</para>
-                /// </description></item>
-                /// <item><description><para><b>CSK</b>: Container Service for Kubernetes (ACK).</para>
-                /// </description></item>
-                /// <item><description><para><b>VPC</b>: Virtual Private Cloud (VPC).</para>
-                /// </description></item>
-                /// <item><description><para><b>ACTIONTRAIL</b>: ActionTrail.</para>
-                /// </description></item>
-                /// <item><description><para><b>CDN</b>: Alibaba Cloud CDN (CDN).</para>
-                /// </description></item>
-                /// <item><description><para><b>CAS</b>: Certificate Management Service (formerly SSL Certificates Service).</para>
-                /// </description></item>
-                /// <item><description><para><b>RDC</b>: Alibaba Cloud DevOps.</para>
-                /// </description></item>
-                /// <item><description><para><b>RAM</b>: Resource Access Management (RAM).</para>
-                /// </description></item>
-                /// <item><description><para><b>DDOS</b>: Anti-DDoS.</para>
-                /// </description></item>
-                /// <item><description><para><b>WAF</b>: Web Application Firewall (WAF).</para>
-                /// </description></item>
-                /// <item><description><para><b>OSS</b>: Object Storage Service (OSS).</para>
-                /// </description></item>
-                /// <item><description><para><b>POLARDB</b>: PolarDB.</para>
-                /// </description></item>
-                /// <item><description><para><b>POSTGRESQL</b>: ApsaraDB RDS for PostgreSQL.</para>
-                /// </description></item>
-                /// <item><description><para><b>MSE</b>: Microservices Engine (MSE).</para>
-                /// </description></item>
-                /// <item><description><para><b>NAS</b>: File Storage NAS (NAS).</para>
-                /// </description></item>
-                /// <item><description><para><b>SDDP</b>: Sensitive Data Discovery and Protection (SDDP).</para>
-                /// </description></item>
-                /// <item><description><para><b>EIP</b>: Elastic IP Address (EIP).</para>
-                /// </description></item>
+                /// <item><description><b>ECS</b>: Elastic Compute Service</description></item>
+                /// <item><description><b>SLB</b>: Server Load Balancer</description></item>
+                /// <item><description><b>RDS</b>: ApsaraDB RDS</description></item>
+                /// <item><description><b>MONGODB</b>: ApsaraDB for MongoDB</description></item>
+                /// <item><description><b>KVSTORE</b>: ApsaraDB for Redis</description></item>
+                /// <item><description><b>ACR</b>: Container Registry</description></item>
+                /// <item><description><b>CSK</b>: Container Service for Kubernetes</description></item>
+                /// <item><description><b>VPC</b>: Virtual Private Cloud</description></item>
+                /// <item><description><b>ACTIONTRAIL</b>: ActionTrail</description></item>
+                /// <item><description><b>CDN</b>: Content Delivery Network</description></item>
+                /// <item><description><b>CAS</b>: Certificate Management Service (formerly SSL Certificates Service)</description></item>
+                /// <item><description><b>RDC</b>: Apsara Devops</description></item>
+                /// <item><description><b>RAM</b>: Resource Access Management</description></item>
+                /// <item><description><b>DDOS</b>: Anti-DDoS</description></item>
+                /// <item><description><b>WAF</b>: Web Application Firewall</description></item>
+                /// <item><description><b>OSS</b>: Object Storage Service</description></item>
+                /// <item><description><b>POLARDB</b>: PolarDB</description></item>
+                /// <item><description><b>POSTGRESQL</b>: PostgreSQL</description></item>
+                /// <item><description><b>MSE</b>: Microservices Engine</description></item>
+                /// <item><description><b>NAS</b>: File Storage NAS</description></item>
+                /// <item><description><b>SDDP</b>: Sensitive Data Discovery and Protection</description></item>
+                /// <item><description><b>EIP</b>: Elastic IP Address</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -210,7 +166,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InstanceTypeName { get; set; }
 
                 /// <summary>
-                /// <para>The public IP address of the host instance.</para>
+                /// <para>The public IP address of the server instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.2.XX.XX</para>
@@ -220,7 +176,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string InternetIp { get; set; }
 
                 /// <summary>
-                /// <para>The private IP address of the host instance.</para>
+                /// <para>The private IP address of the server instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.2.XX.XX</para>
@@ -230,7 +186,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string IntranetIp { get; set; }
 
                 /// <summary>
-                /// <para>The version of the operating system that the host instance runs.</para>
+                /// <para>The kernel version of the instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>linux</para>
@@ -240,7 +196,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Os { get; set; }
 
                 /// <summary>
-                /// <para>The region.</para>
+                /// <para>The region ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai</para>
@@ -250,7 +206,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The number of risk items.</para>
+                /// <para>The number of risks.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>22</para>
@@ -260,7 +216,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? RiskCount { get; set; }
 
                 /// <summary>
-                /// <para>The UUID of the host instance.</para>
+                /// <para>The UUID of the server instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c9107c04-942f-40c1-981a-f1c1****</para>
@@ -270,16 +226,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Uuid { get; set; }
 
                 /// <summary>
-                /// <para>The cloud service provider. Valid values:</para>
+                /// <para>The cloud provider. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>ALIYUN</b>: Alibaba Cloud.</para>
-                /// </description></item>
-                /// <item><description><para><b>TENCENT</b>: Tencent Cloud.</para>
-                /// </description></item>
-                /// <item><description><para><b>MICROSOFT</b>: Microsoft Azure.</para>
-                /// </description></item>
-                /// <item><description><para><b>AWS</b>: AWS.</para>
-                /// </description></item>
+                /// <item><description><b>ALIYUN</b>: Alibaba Cloud</description></item>
+                /// <item><description><b>TENCENT</b>: Tencent Cloud</description></item>
+                /// <item><description><b>MICROSOFT</b>: Azure</description></item>
+                /// <item><description><b>AWS</b>: Amazon Web Services (AWS)</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -290,17 +242,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? Vendor { get; set; }
 
                 /// <summary>
-                /// <para>Vendor name</para>
+                /// <para>The name of the vendor.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>阿里云</para>
+                /// <para>Alibaba Cloud</para>
                 /// </summary>
                 [NameInMap("VendorShowName")]
                 [Validation(Required=false)]
                 public string VendorShowName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the VPC to which the host instance belongs.</para>
+                /// <para>The ID of the VPC to which the server instance belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc-uf60agqq65bs98zoo****</para>
@@ -312,14 +264,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The type of the statistics. Valid values:</para>
+            /// <para>The data statistics type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>user</b>: the top five users that are granted excessive permissions.</para>
-            /// </description></item>
-            /// <item><description><para><b>role</b>: the top five roles that are granted excessive permissions.</para>
-            /// </description></item>
-            /// <item><description><para><b>instance</b>: the top five cloud services on which risks are detected.</para>
-            /// </description></item>
+            /// <item><description><b>user</b>: The top 5 over-authorized users.</description></item>
+            /// <item><description><b>role</b>: The top 5 over-authorized roles.</description></item>
+            /// <item><description><b>instance</b>: The top 5 risky cloud services.</description></item>
+            /// <item><description><b>host</b>: The top 5 servers with baseline risks.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -332,7 +282,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20456DD5-5CBF-5015-9173-12CA4246B***</para>

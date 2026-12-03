@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateUnknownThreatDetectStrategyRequest : TeaModel {
         /// <summary>
-        /// <para>The number of days after the model is initially created before learning stops.</para>
+        /// <para>Specifies the number of days the model continues to learn after initial creation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? DurationDaysAfterInit { get; set; }
 
         /// <summary>
-        /// <para>The number of days after which the model ends if no new processes are added.</para>
+        /// <para>Specifies the number of days without new processes before the model stops.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>The policy name.</para>
+        /// <para>The Policy Name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>strategy****</para>

@@ -9,8 +9,12 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAssetSelectionSelectedTargetRequest : TeaModel {
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
         /// <summary>
-        /// <para>The unique identifier for the current asset selection.</para>
+        /// <para>The unique identifier for this asset selection.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

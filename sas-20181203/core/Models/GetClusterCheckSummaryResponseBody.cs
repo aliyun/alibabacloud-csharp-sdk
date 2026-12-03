@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetClusterCheckSummaryResponseBodyData Data { get; set; }
         public class GetClusterCheckSummaryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The total number of check items that failed the check.</para>
+            /// <para>The total number of failed check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? NotPassCount { get; set; }
 
             /// <summary>
-            /// <para>The number of check items with a high-risk level that failed the check.</para>
+            /// <para>The number of failed high-risk check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? NotPassHighCount { get; set; }
 
             /// <summary>
-            /// <para>The number of check items with a low-risk level that failed the check.</para>
+            /// <para>The number of failed low-risk check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? NotPassLowCount { get; set; }
 
             /// <summary>
-            /// <para>The number of check items with a medium-risk level that failed the check.</para>
+            /// <para>The number of failed medium-risk check items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>

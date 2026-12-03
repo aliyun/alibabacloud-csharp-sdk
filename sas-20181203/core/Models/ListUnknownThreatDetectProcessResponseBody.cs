@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AnalyzeResult { get; set; }
 
             /// <summary>
-            /// <para>The English description of the process behavior.</para>
+            /// <para>The description of the process behavior in English.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Normal system process</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExplanationEn { get; set; }
 
             /// <summary>
-            /// <para>The Chinese description of the process behavior.</para>
+            /// <para>The description of the process behavior in Chinese.</para>
             /// 
             /// <b>Example:</b>
             /// <para>正常系统进程</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ExplanationZh { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the first occurrence.</para>
+            /// <para>The timestamp when the event first occurred.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1694576692000</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<ListUnknownThreatDetectProcessResponseBodyDataTags> Tags { get; set; }
             public class ListUnknownThreatDetectProcessResponseBodyDataTags : TeaModel {
                 /// <summary>
-                /// <para>The English tag of the process.</para>
+                /// <para>The process tag in English.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>System Process</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string TagEn { get; set; }
 
                 /// <summary>
-                /// <para>The Chinese tag of the process.</para>
+                /// <para>The process tag in Chinese.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>System Process</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListUnknownThreatDetectProcessResponseBodyPageInfo PageInfo { get; set; }
         public class ListUnknownThreatDetectProcessResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page.</para>
+            /// <para>The number of entries on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page returned during paging for a paged query.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned on each page during paging for a paged query.</para>
+            /// <para>The maximum number of entries per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

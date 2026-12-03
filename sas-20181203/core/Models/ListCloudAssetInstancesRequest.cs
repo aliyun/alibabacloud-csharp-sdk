@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListCloudAssetInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The data list queried based on keywords.</para>
+        /// <para>The data list to query by keyword.</para>
         /// </summary>
         [NameInMap("CloudAssetQueryData")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Data { get; set; }
 
             /// <summary>
-            /// <para>The query operator. Currently, only INCLUDE is supported.</para>
+            /// <para>The query operator. Only INCLUDE is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>INCLUDE</para>
@@ -46,9 +46,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListCloudAssetInstancesRequestCloudAssetTypes> CloudAssetTypes { get; set; }
         public class ListCloudAssetInstancesRequestCloudAssetTypes : TeaModel {
             /// <summary>
-            /// <para>The subtype of the cloud product.</para>
+            /// <para>The subtype of the cloud service.</para>
             /// <remarks>
-            /// <para>For more information, refer to the AssetSubType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
+            /// <para>For more information, see the AssetSubType parameter of the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the cloud asset.</para>
             /// <remarks>
-            /// <para>For more information, refer to the AssetType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
+            /// <para>For more information, see the AssetType parameter of the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -72,12 +72,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetType { get; set; }
 
             /// <summary>
-            /// <para>The asset vendor. Valid values:</para>
+            /// <para>The vendor of the server. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Alibaba Cloud asset</description></item>
-            /// <item><description><b>1</b>: non-Alibaba Cloud asset</description></item>
+            /// <item><description><b>1</b>: non-cloud asset</description></item>
             /// <item><description><b>2</b>: IDC asset</description></item>
-            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, and <b>7</b>: other cloud asset</description></item>
+            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, and <b>7</b>: other cloud assets</description></item>
             /// <item><description><b>8</b>: lightweight asset</description></item>
             /// </list>
             /// 
@@ -93,11 +93,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the conditions for searching assets. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: the search field.</description></item>
-        /// <item><description><b>value</b>: the value of the search field.</description></item>
-        /// <item><description><b>logicalExp</b>: the logical relationship among multiple search field values. Valid values:<list type="bullet">
-        /// <item><description><b>OR</b>: specifies an <b>OR</b> logical relationship among multiple search field values.</description></item>
-        /// <item><description><b>AND</b>: specifies an <b>AND</b> logical relationship among multiple search field values.<remarks>
+        /// <item><description><b>name</b>: the search criterion.</description></item>
+        /// <item><description><b>value</b>: the value of the search criterion.</description></item>
+        /// <item><description><b>logicalExp</b>: the logical relationship among multiple values of the search criterion. Valid values:<list type="bullet">
+        /// <item><description><b>OR</b>: specifies an <b>OR</b> relationship among multiple values.</description></item>
+        /// <item><description><b>AND</b>: specifies an <b>AND</b> relationship among multiple values.<remarks>
         /// <para>You can call the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation to query the supported search conditions.</para>
         /// </remarks>
         /// </description></item>
@@ -106,14 +106,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;name\&quot;:\&quot;internetIp\&quot;,\&quot;value\&quot;:\&quot;192.168\&quot;,\&quot;logicalExp\&quot;:\&quot;OR\&quot;}]</para>
+        /// <para>[{&quot;name&quot;:&quot;internetIp&quot;,&quot;value&quot;:&quot;192.168&quot;,&quot;logicalExp&quot;:&quot;OR&quot;}]</para>
         /// </summary>
         [NameInMap("Criteria")]
         [Validation(Required=false)]
         public string Criteria { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paged query.</para>
+        /// <para>The page number of the current page returned for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -125,8 +125,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to return sales-related data. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: returns sales-related data.</description></item>
-        /// <item><description><b>false</b>: does not return sales-related data.</description></item>
+        /// <item><description><b>true</b>: The data is returned.</description></item>
+        /// <item><description><b>false</b>: The data is not returned.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("IsSaleData")]
@@ -136,8 +136,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the logical relationship among multiple search conditions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: specifies an <b>OR</b> logical relationship among multiple search conditions.</description></item>
-        /// <item><description><b>AND</b>: specifies an <b>AND</b> logical relationship among multiple search conditions.</description></item>
+        /// <item><description><b>OR</b>: specifies an <b>OR</b> relationship among multiple search conditions.</description></item>
+        /// <item><description><b>AND</b>: specifies an <b>AND</b> relationship among multiple search conditions.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account for the member account in the resource directory.</para>
+        /// <para>The ID of the Alibaba Cloud account of the member accounts in the resource directory.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>

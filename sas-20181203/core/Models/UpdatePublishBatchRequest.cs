@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The name of the release batch.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>批次1</para>
+        /// <para>Batch 1</para>
         /// </summary>
         [NameInMap("BatchName")]
         [Validation(Required=false)]

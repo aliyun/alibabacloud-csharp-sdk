@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The alert whitelisting rule to delete.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;field\&quot;:\&quot;loginSourceIp\&quot;,\&quot;operate\&quot;:\&quot;contains\&quot;,\&quot;eventType\&quot;:\&quot;SIL_AI_ALERT\&quot;,\&quot;eventName\&quot;:\&quot;login_common_ip\&quot;,\&quot;fieldValue\&quot;:\&quot;10.12.XX.XX\&quot;,\&quot;uuids\&quot;:\&quot;\&quot;}]</para>
+        /// <para>[{&quot;field&quot;:&quot;loginSourceIp&quot;,&quot;operate&quot;:&quot;contains&quot;,&quot;eventType&quot;:&quot;SIL_AI_ALERT&quot;,&quot;eventName&quot;:&quot;login_common_ip&quot;,&quot;fieldValue&quot;:&quot;10.12.XX.XX&quot;,&quot;uuids&quot;:&quot;&quot;}]</para>
         /// </summary>
         [NameInMap("DeleteMarkMissParam")]
         [Validation(Required=false)]
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The alert whitelisting rule to add.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;field\&quot;:\&quot;location\&quot;,\&quot;operate\&quot;:\&quot;contains\&quot;,\&quot;eventType\&quot;:\&quot;SIL_AI_ALERT\&quot;,\&quot;eventName\&quot;:\&quot;login_common_ip\&quot;,\&quot;fieldValue\&quot;:\&quot;xx\&quot;,\&quot;uuids\&quot;:\&quot;4296ee47-bf19-4fa4-a4a6-6bxxxxxxxxx\&quot;}]</para>
+        /// <para>[{&quot;field&quot;:&quot;location&quot;,&quot;operate&quot;:&quot;contains&quot;,&quot;eventType&quot;:&quot;SIL_AI_ALERT&quot;,&quot;eventName&quot;:&quot;login_common_ip&quot;,&quot;fieldValue&quot;:&quot;xx&quot;,&quot;uuids&quot;:&quot;4296ee47-bf19-4fa4-a4a6-6bxxxxxxxxx&quot;}]</para>
         /// </summary>
         [NameInMap("InsertMarkMissParam")]
         [Validation(Required=false)]

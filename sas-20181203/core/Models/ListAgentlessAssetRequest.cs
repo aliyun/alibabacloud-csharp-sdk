@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAgentlessAssetRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page for paging in a paged query.</para>
+        /// <para>The page number of the current page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The type of the cloud disk. Valid values:</para>
+        /// <para>The cloud disk type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>system</b>: system cloud disk</para>
         /// </description></item>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the asset instances to query.</para>
+        /// <para>The list of asset instance IDs to query.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page for paging in a paged query.</para>
+        /// <para>The maximum number of entries to return on each page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The type of the operating system.</para>
+        /// <para>The operating system type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CentOS</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ScanRegionId { get; set; }
 
         /// <summary>
-        /// <para>The object type to scan. Valid values:</para>
+        /// <para>The object type of the detection. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>3</b>: user snapshot</para>
         /// </description></item>

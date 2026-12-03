@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The access type of the multi-cloud site. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: no default site is configured, and you can select regions as needed.</description></item>
-        /// <item><description><b>1</b>: the current site is already the default site.</description></item>
+        /// <item><description><b>0</b>: No default site is configured. You can select this site.</description></item>
+        /// <item><description><b>1</b>: The current site is already the default site.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,19 +24,27 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? DefaultRegion { get; set; }
 
         /// <summary>
-        /// <para>The list of regions to be synchronized for the current site.</para>
+        /// <para>The list of regions to synchronize for the current site.</para>
         /// </summary>
         [NameInMap("RegionIds")]
         [Validation(Required=false)]
         public List<string> RegionIds { get; set; }
 
         /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The cloud asset vendor. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Tencent</b>: Tencent Cloud.</description></item>
-        /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud.</description></item>
-        /// <item><description><b>Azure</b>: Azure.</description></item>
-        /// <item><description><b>AWS</b>: AWS.</description></item>
+        /// <item><description><b>Tencent</b>: Tencent Cloud</description></item>
+        /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud</description></item>
+        /// <item><description><b>Azure</b>: Azure</description></item>
+        /// <item><description><b>AWS</b>: AWS</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -43,7 +43,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>02fb3da4-130e-11e9-8e44-0016e04115b</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
@@ -60,9 +63,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigId { get; set; }
 
         /// <summary>
-        /// <para>Configures the check policy by using the IDs of the specified regulations.</para>
+        /// <para>Configures the check policy by using the IDs of the passed requirements.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the regulation IDs. If the ConfigStandardIds parameter is configured, this parameter does not take effect.</para>
+        /// <para>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the requirement IDs. If the ConfigStandardIds parameter is configured, this parameter does not take effect.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("ConfigRequirementIds")]
@@ -70,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigRequirementIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>Configures the check policy by using the IDs of the specified standards.</para>
+        /// <para>Configures the check policy by using the IDs of the passed standards.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the standard IDs.</para>
         /// </remarks>
@@ -82,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The field configuration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>all</b>: Adds all check items.</description></item>
+        /// <item><description><b>all</b>: Add all check items.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -100,26 +103,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<int?> CycleDays { get; set; }
 
         /// <summary>
-        /// <para>The list of days of the month when the policy cycle is monthly.</para>
+        /// <para>The list of days of the month when the policy cycle is set to monthly.</para>
         /// </summary>
         [NameInMap("DaysOfMonth")]
         [Validation(Required=false)]
         public List<int?> DaysOfMonth { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to only precheck the request. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: Only checks the request without performing the actual operation.</description></item>
-        /// <item><description>false: Executes the request normally.</description></item>
-        /// </list>
-        /// <para>Default value: false.</para>
+        /// <para>Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operations are performed. A value of false indicates that the request is normally executed. Default value: false.</para>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to check new check items by default when new check items are added to the selected regulations. Valid values:</para>
+        /// <para>Specifies whether to check new check items by default when new check items are added to the selected requirements. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Enabled.</description></item>
         /// <item><description><b>false</b>: Disabled.</description></item>
@@ -147,12 +145,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? EnableAutoCheck { get; set; }
 
         /// <summary>
-        /// <para>The end time of the check time period, which indicates the hour of the day. The start time and end time must be selected from the following time intervals. Valid values: 6, 12, 18, and 24.</para>
+        /// <para>The end time of the check time period, which indicates the hour of the day. The start time and end time can only be selected from the following time intervals. Valid values: 6, 12, 18, and 24.</para>
         /// <list type="bullet">
-        /// <item><description><b>0~6</b>: If the start time is 0, the end time must be set to 6 on the same day.</description></item>
-        /// <item><description><b>6~12</b>: If the start time is 6, the end time must be set to 12 on the same day.</description></item>
-        /// <item><description><b>12~18</b>: If the start time is 12, the end time must be set to 18 on the same day.</description></item>
-        /// <item><description><b>18~24</b>: If the start time is 18, the end time must be set to 24 on the same day.</description></item>
+        /// <item><description><b>0 to 6</b>: If the start time is 0, the end time must be set to 6 on the same day.</description></item>
+        /// <item><description><b>6 to 12</b>: If the start time is 6, the end time must be set to 12 on the same day.</description></item>
+        /// <item><description><b>12 to 18</b>: If the start time is 12, the end time must be set to 18 on the same day.</description></item>
+        /// <item><description><b>18 to 24</b>: If the start time is 18, the end time must be set to 24 on the same day.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -163,7 +161,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The end time of the check, in seconds from 00:00:00 of the current day. Valid values: 1 to 86400, where 86400 indicates 00:00:00 of the next day. This parameter is optional. If this parameter is not provided, the current value of the policy is retained. This parameter must be paired with StartTimeSeconds. If only one of them is provided, the system returns IllegalParam (paramName=scheduleTime). If both this parameter and StartTime/EndTime are provided, the second-level parameters take precedence, and the hour-level parameters are ignored. The time window span must not be less than 60 seconds. This parameter is not accepted for the system default policy (ConfigId=default) and will be rejected if provided.</para>
+        /// <para>The end time of policy execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32399</para>
@@ -173,13 +171,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? EndTimeSeconds { get; set; }
 
         /// <summary>
-        /// <para>The frequency type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DAILY: Daily.</description></item>
-        /// <item><description>WEEKLY: Weekly.</description></item>
-        /// <item><description>MONTHLY: Monthly.</description></item>
-        /// <item><description>6HOURLY: Every 6 hours.</description></item>
-        /// </list>
+        /// <para>The frequency type. Valid values: DAILY, WEEKLY, MONTHLY, and 6HOURLY (every 6 hours).</para>
         /// 
         /// <b>Example:</b>
         /// <para>DAILY</para>
@@ -236,7 +228,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.</para>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
         /// <remarks>
         /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -256,12 +248,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> StandardIds { get; set; }
 
         /// <summary>
-        /// <para>The start time of the check time period, which indicates the hour of the day. The start time and end time must be selected from the following time intervals. Valid values: 0, 6, 12, and 18.</para>
+        /// <para>The start time of the check time period, which indicates the hour of the day. The start time and end time can only be selected from the following time intervals. Valid values: 0, 6, 12, and 18.</para>
         /// <list type="bullet">
-        /// <item><description><b>0~6</b>: If the start time is 0, the end time must be set to 6 on the same day.</description></item>
-        /// <item><description><b>6~12</b>: If the start time is 6, the end time must be set to 12 on the same day.</description></item>
-        /// <item><description><b>12~18</b>: If the start time is 12, the end time must be set to 18 on the same day.</description></item>
-        /// <item><description><b>18~24</b>: If the start time is 18, the end time must be set to 24 on the same day.</description></item>
+        /// <item><description><b>0 to 6</b>: If the start time is 0, the end time must be set to 6 on the same day.</description></item>
+        /// <item><description><b>6 to 12</b>: If the start time is 6, the end time must be set to 12 on the same day.</description></item>
+        /// <item><description><b>12 to 18</b>: If the start time is 12, the end time must be set to 18 on the same day.</description></item>
+        /// <item><description><b>18 to 24</b>: If the start time is 18, the end time must be set to 24 on the same day.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -272,7 +264,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of the check, in seconds from 00:00:00 of the current day. Valid values: 0 to 86399, which correspond to 00:00:00 to 23:59:59. This parameter is optional. If this parameter is not provided, the current value of the policy is retained. This parameter must be paired with EndTimeSeconds. If only one of them is provided, the system returns IllegalParam (paramName=scheduleTime). If both this parameter and StartTime/EndTime are provided, the second-level parameters take precedence, and the hour-level parameters are ignored. If the two sets of parameters are inconsistent, the server records a WARN log. The time window span must not be less than 60 seconds. The frequency of the system default policy (ConfigId=default) is always 6HOURLY. This parameter is not accepted for the default policy and will be rejected if provided. Under a multi-policy frequency, the actual scan execution time is exactly the second specified by this parameter.</para>
+        /// <para>The start time of policy execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25200</para>
@@ -285,7 +277,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The policy name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test</para>
+        /// <para>sas-demo-strategy</para>
         /// </summary>
         [NameInMap("StrategyName")]
         [Validation(Required=false)]
@@ -306,7 +298,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? SystemConfig { get; set; }
 
         /// <summary>
-        /// <para>The list of cloud providers.</para>
+        /// <para>The list of cloud service providers.</para>
         /// </summary>
         [NameInMap("Vendors")]
         [Validation(Required=false)]

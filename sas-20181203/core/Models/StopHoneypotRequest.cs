@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class StopHoneypotRequest : TeaModel {
         /// <summary>
-        /// <para>The honeypot ID.</para>
+        /// <para>The ID of the honeypot.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain this value.</para>
+        /// <para>You can call the <a href="~~ListHoneypot~~">ListHoneypot</a> operation to obtain the value.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

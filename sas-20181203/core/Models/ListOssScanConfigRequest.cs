@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListOssScanConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The current page number for paged queries.</para>
+        /// <para>The current page number for the paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to display on each page for paged queries.</para>
+        /// <para>The number of entries per page for the paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -42,8 +42,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The business source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OSS</b>: OSS</description></item>
-        /// <item><description><b>NAS</b>: NAS</description></item>
+        /// <item><description><b>OSS</b>: OSS.</description></item>
+        /// <item><description><b>NAS</b>: NAS.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

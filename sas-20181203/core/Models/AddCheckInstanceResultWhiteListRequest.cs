@@ -33,18 +33,51 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? CheckId { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>02fb3da4-130e-11e9-8e44-0016e04115b</para>
         /// </summary>
         [NameInMap("ClientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run. A value of true indicates that only a dry run is performed and the actual operation is not performed. A value of false indicates that the actual operation is performed. Default value: false.</para>
+        /// <para>Specifies whether to only precheck the request. A value of true indicates that only the request is checked and no actual operation is performed. A value of false indicates that the request is normally executed. Default value: false.</para>
         /// </summary>
         [NameInMap("DryRun")]
         [Validation(Required=false)]
         public bool? DryRun { get; set; }
+
+        /// <summary>
+        /// <para>The end time when the whitelist takes effect.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1774915200000</para>
+        /// </summary>
+        [NameInMap("EffectEndTime")]
+        [Validation(Required=false)]
+        public long? EffectEndTime { get; set; }
+
+        /// <summary>
+        /// <para>The start time when the whitelist takes effect.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1767225600000</para>
+        /// </summary>
+        [NameInMap("EffectStartTime")]
+        [Validation(Required=false)]
+        public long? EffectStartTime { get; set; }
+
+        /// <summary>
+        /// <para>The effective mode of the whitelist.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>PERMANENT</para>
+        /// </summary>
+        [NameInMap("EffectType")]
+        [Validation(Required=false)]
+        public string EffectType { get; set; }
 
         /// <summary>
         /// <para>The instance IDs of the assets.</para>
@@ -89,19 +122,32 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The remarks. The value can be up to 65,535 bytes in length.</para>
+        /// <para>The remark. The maximum length is 65,535 bytes.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test</para>
+        /// <para>Sample whitelist remark</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
         public string Remark { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.</para>
+        /// <remarks>
+        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
+
+        /// <summary>
         /// <para>The type of the rule. Default value: <b>WHITE</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>WHITE: Adds the instances to the whitelist.</description></item>
+        /// <item><description>WHITE: Adds the instance to the whitelist.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

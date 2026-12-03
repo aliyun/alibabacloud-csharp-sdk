@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeDomainListRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the page to return in a paged query. Default value: <b>1</b>, which indicates that the first page is returned.</para>
+        /// <para>The number of the page to return. Default value: <b>1</b>, which indicates that the query results are displayed starting from the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The type of the domain name to query. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>root</b>: root domain name</description></item>
-        /// <item><description><b>sub</b>: subdomain name.</description></item>
+        /// <item><description><b>sub</b>: subdomain</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string FuzzyDomain { get; set; }
 
         /// <summary>
-        /// <para>The number of domain names to display on each page in a paged query. Default value: <b>10</b>, which indicates that 10 domain names are displayed on each page.</para>
+        /// <para>The Settings for paging in a paged query. This parameter specifies the number of domain names to return on each page. Default value: <b>10</b>, which indicates that 10 domain names are displayed on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.122.XX.XX</para>

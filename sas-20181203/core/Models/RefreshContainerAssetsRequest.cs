@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class RefreshContainerAssetsRequest : TeaModel {
         /// <summary>
-        /// <para>The Asset Type of the container asset to refresh. Valid values:</para>
+        /// <para>Specifies the Asset Type of the container assets to refresh. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>IMAGE</b>: container image.</description></item>
-        /// <item><description><b>CONTAINER</b>: container.</description></item>
+        /// <item><description><b>IMAGE</b>: Container images.</description></item>
+        /// <item><description><b>CONTAINER</b>: Containers.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

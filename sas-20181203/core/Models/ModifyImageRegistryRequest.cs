@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The image registry ID. Call the <a href="https://help.aliyun.com/document_detail/471986.html">ListImageRegistry</a> operation to obtain this ID.</para>
+        /// <para>The ID of the image registry. You can call the <a href="https://help.aliyun.com/document_detail/471986.html">PageImageRegistry</a> operation to obtain the ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>390103286</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The password.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>Demo****pwd</para>
         /// </summary>
         [NameInMap("Password")]
         [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Port { get; set; }
 
         /// <summary>
-        /// <para>The registry IP address.</para>
+        /// <para>The IP address of the registry.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.0.1</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegistryHostIp { get; set; }
 
         /// <summary>
-        /// <para>The number of images to scan per hour.</para>
+        /// <para>The number of images scanned per hour.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The username.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>demo_user</para>
         /// </summary>
         [NameInMap("UserName")]
         [Validation(Required=false)]

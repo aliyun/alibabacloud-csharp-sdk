@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>1</para>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("HasPreBindSetting")]
             [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListCheckInstanceResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of basic information about the affected instances.</para>
+        /// <para>The basic information about the affected instances.</para>
         /// </summary>
         [NameInMap("BasicData")]
         [Validation(Required=false)]
@@ -37,21 +37,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The instance information displayed for the check item.</para>
+            /// <para>The instance information displayed for the corresponding check item.</para>
             /// </summary>
             [NameInMap("InstanceInfo")]
             [Validation(Required=false)]
             public ListCheckInstanceResultResponseBodyBasicDataInstanceInfo InstanceInfo { get; set; }
             public class ListCheckInstanceResultResponseBodyBasicDataInstanceInfo : TeaModel {
                 /// <summary>
-                /// <para>The current instance information displayed for the remediation configuration.</para>
+                /// <para>The current instance information displayed for the corresponding fix configuration.</para>
                 /// </summary>
                 [NameInMap("Config")]
                 [Validation(Required=false)]
                 public List<ListCheckInstanceResultResponseBodyBasicDataInstanceInfoConfig> Config { get; set; }
                 public class ListCheckInstanceResultResponseBodyBasicDataInstanceInfoConfig : TeaModel {
                     /// <summary>
-                    /// <para>The unique name of the configuration.</para>
+                    /// <para>The unique name of the corresponding configuration.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>prot</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The localized name of the configuration item.</para>
+                    /// <para>The internationalized name of the corresponding configuration item.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>prot</para>
@@ -125,14 +125,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The statuses of the check item. Multiple statuses are separated by commas (,). Valid values:</para>
+            /// <para>The statuses of the check items. Separate multiple statuses with commas (,). Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>PASS</b>: Passed.</description></item>
-            /// <item><description><b>NOT_PASS</b>: Not passed.</description></item>
-            /// <item><description><b>CHECKING</b>: Checking.</description></item>
-            /// <item><description><b>NOT_CHECK</b>: Not checked.</description></item>
-            /// <item><description><b>WHITELIST</b>: Whitelisted.</description></item>
-            /// <item><description><b>FAILED</b>: Failed.</description></item>
+            /// <item><description><b>PASS</b>: passed</description></item>
+            /// <item><description><b>NOT_PASS</b>: not passed</description></item>
+            /// <item><description><b>CHECKING</b>: checking</description></item>
+            /// <item><description><b>NOT_CHECK</b>: not checked</description></item>
+            /// <item><description><b>WHITELIST</b>: whitelisted</description></item>
+            /// <item><description><b>FAILED</b>: failed</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The status exception message for the check item.</para>
+            /// <para>The abnormal status message of the check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The check task failed</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string StatusMessage { get; set; }
 
             /// <summary>
-            /// <para>The multi-cloud vendor account name.</para>
+            /// <para>The name of the multi-cloud vendor account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The list of extended information about the affected instances.</para>
+        /// <para>The extended information about the affected instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{
@@ -183,14 +183,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<Dictionary<string, object>> Checks { get; set; }
 
         /// <summary>
-        /// <para>The metadata for the affected instances display list.</para>
+        /// <para>The metadata of the display list for the affected instance information.</para>
         /// </summary>
         [NameInMap("Columns")]
         [Validation(Required=false)]
         public List<ListCheckInstanceResultResponseBodyColumns> Columns { get; set; }
         public class ListCheckInstanceResultResponseBodyColumns : TeaModel {
             /// <summary>
-            /// <para>The metadata list for the list type.</para>
+            /// <para>The list of metadata for the list type.</para>
             /// </summary>
             [NameInMap("Grids")]
             [Validation(Required=false)]
@@ -219,8 +219,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The type of the check result for the instance. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>text</b>: Text.</description></item>
-                /// <item><description><b>link</b>: Link.</description></item>
+                /// <item><description><b>text</b>: text</description></item>
+                /// <item><description><b>link</b>: link</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -245,8 +245,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether search is supported. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Supported.</description></item>
-            /// <item><description><b>false</b>: Not supported.</description></item>
+            /// <item><description><b>true</b>: yes</description></item>
+            /// <item><description><b>false</b>: no</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -279,8 +279,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The property type of the check result for the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>text</b>: Text.</description></item>
-            /// <item><description><b>link</b>: Link.</description></item>
+            /// <item><description><b>text</b>: text</description></item>
+            /// <item><description><b>link</b>: link</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -293,7 +293,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The paging information displayed for a paging query.</para>
+        /// <para>The information displayed on the page during a paging query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page for a paging query.</para>
+            /// <para>The page number of the current page returned for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -342,7 +342,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3AB18264-8A1B-52A6-A9AF-A886556E0F2E</para>

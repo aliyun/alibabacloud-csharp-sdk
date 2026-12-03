@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Used to mark the starting position for reading. Leave it blank to start from the beginning.</para>
         /// <remarks>
-        /// <para>For the first call, you do not need to fill this in; the response will include the NextToken for the second call, and each subsequent call\&quot;s response will contain the NextToken for the next call.</para>
+        /// <para>For the first call, you do not need to fill this in; the response will include the NextToken for the second call, and each subsequent call&quot;s response will contain the NextToken for the next call.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

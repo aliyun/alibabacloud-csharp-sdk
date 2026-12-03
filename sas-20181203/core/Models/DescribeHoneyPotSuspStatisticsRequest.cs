@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? StatisticsDays { get; set; }
 
         /// <summary>
-        /// <para>Specifies the asset type to query. Valid values:</para>
+        /// <para>Specifies the Asset Type to query. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>vpcInstanceId</b>: VPC-connected instance</description></item>
         /// <item><description><b>uuid</b>: server</description></item>

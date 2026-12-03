@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListOperationProcessResponseBodyPageInfo PageInfo { get; set; }
         public class ListOperationProcessResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries on the current page.</para>
+            /// <para>The number of entries returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page to display in a paged query. This parameter is used for paging.</para>
+            /// <para>The page number of the current page returned for a paged query during paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -65,6 +65,36 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public List<ListOperationProcessResponseBodyProcesses> Processes { get; set; }
         public class ListOperationProcessResponseBodyProcesses : TeaModel {
+            /// <summary>
+            /// <para>The ID of the check item for the current real-time check.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>133</para>
+            /// </summary>
+            [NameInMap("CheckId")]
+            [Validation(Required=false)]
+            public long? CheckId { get; set; }
+
+            /// <summary>
+            /// <para>The name of the check item for the current real-time check.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Sample check item</para>
+            /// </summary>
+            [NameInMap("CheckName")]
+            [Validation(Required=false)]
+            public string CheckName { get; set; }
+
+            /// <summary>
+            /// <para>The final check result of the current check. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). If the final state is not reached, this value is empty.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>5</para>
+            /// </summary>
+            [NameInMap("CheckResult")]
+            [Validation(Required=false)]
+            public int? CheckResult { get; set; }
+
             /// <summary>
             /// <para>The creation time of the task. Unit: milliseconds.</para>
             /// 
@@ -106,7 +136,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The number of completed items.</para>
+            /// <para>The number of completed tasks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>197</para>
@@ -114,6 +144,106 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             [NameInMap("FinishCount")]
             [Validation(Required=false)]
             public int? FinishCount { get; set; }
+
+            /// <summary>
+            /// <para>Indicates whether risks exist in the current check. A value of true indicates that risks exist. A value of false indicates that no risks exist. An empty value indicates that no valid risk conclusion is available.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("HasRisk")]
+            [Validation(Required=false)]
+            public bool? HasRisk { get; set; }
+
+            /// <summary>
+            /// <para>The Asset instance ID for the current real-time check.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>i-example001</para>
+            /// </summary>
+            [NameInMap("InstanceId")]
+            [Validation(Required=false)]
+            public string InstanceId { get; set; }
+
+            /// <summary>
+            /// <para>The previous final state for the same asset and check item. Valid values: 3 (passed), 5 (failed), 6 (execution timed out), and 7 (detection failed). A value of 0 indicates no history. An empty value indicates unknown. Intermediate states are not overwritten.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>3</para>
+            /// </summary>
+            [NameInMap("PreviousStatus")]
+            [Validation(Required=false)]
+            public int? PreviousStatus { get; set; }
+
+            /// <summary>
+            /// <para>The reason code for the termination of the real-time task. For specific values and meanings, refer to the detailed description.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>asset-not-found</para>
+            /// </summary>
+            [NameInMap("ReasonCode")]
+            [Validation(Required=false)]
+            public string ReasonCode { get; set; }
+
+            /// <summary>
+            /// <para>The reason message for the termination of the real-time task, which corresponds to ReasonCode.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>The asset does not exist or is no longer visible</para>
+            /// </summary>
+            [NameInMap("ReasonMessage")]
+            [Validation(Required=false)]
+            public string ReasonMessage { get; set; }
+
+            /// <summary>
+            /// <para>The final result change type. Valid values: CHANGED (changed), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared). Only final states are compared.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CHANGED</para>
+            /// </summary>
+            [NameInMap("ResultChange")]
+            [Validation(Required=false)]
+            public string ResultChange { get; set; }
+
+            /// <summary>
+            /// <para>Indicates whether the final result has changed compared with the previous check. A value of true indicates that the final result has changed. A value of false indicates that the final result remains unchanged. An empty value indicates that the final results cannot be compared. Failures and timeouts are included in the comparison.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("ResultChanged")]
+            [Validation(Required=false)]
+            public bool? ResultChanged { get; set; }
+
+            /// <summary>
+            /// <para>The risk change type. Valid values: NEW_RISK (new risk), RESOLVED (risk resolved), UNCHANGED (unchanged), NO_HISTORY (no history), and UNKNOWN (cannot be compared).</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>NEW_RISK</para>
+            /// </summary>
+            [NameInMap("RiskChange")]
+            [Validation(Required=false)]
+            public string RiskChange { get; set; }
+
+            /// <summary>
+            /// <para>Indicates whether the risk conclusion has changed compared with the previous check. A value of true indicates that the risk conclusion has changed. A value of false indicates that the risk conclusion remains unchanged. An empty value indicates that the risk conclusions cannot be compared.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("RiskChanged")]
+            [Validation(Required=false)]
+            public bool? RiskChanged { get; set; }
+
+            /// <summary>
+            /// <para>The identifier of the cloud service that triggered the current real-time check.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Ecs</para>
+            /// </summary>
+            [NameInMap("ServiceName")]
+            [Validation(Required=false)]
+            public string ServiceName { get; set; }
 
             /// <summary>
             /// <para>The start time of the task. Unit: milliseconds.</para>
@@ -126,12 +256,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The check task status code. Valid values:</para>
+            /// <para>The check task status codes. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: not started.</description></item>
-            /// <item><description>1: checking.</description></item>
-            /// <item><description>2: check completed.</description></item>
-            /// <item><description>3: timed out.</description></item>
+            /// <item><description>0: Not started.</description></item>
+            /// <item><description>1: Checking.</description></item>
+            /// <item><description>2: Check completed.</description></item>
+            /// <item><description>3: Timed out.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -165,13 +295,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskSource { get; set; }
 
             /// <summary>
-            /// <para>The task type. Valid values:</para>
+            /// <para>The task types. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CHECK_ALL: full check.</description></item>
-            /// <item><description>CHECK_POLICY: check performed based on check items in the configured policy.</description></item>
-            /// <item><description>CHECK_SCHEDULE: scheduled check.</description></item>
-            /// <item><description>CHECK_ITEM: check performed based on specified check items.</description></item>
-            /// <item><description>CHECK_INSTANCE: check performed based on specified check items and instances.</description></item>
+            /// <item><description>CHECK_ALL: Full check.</description></item>
+            /// <item><description>CHECK_POLICY: Checks executed based on the check items in the configured policy.</description></item>
+            /// <item><description>CHECK_SCHEDULE: Scheduled checks.</description></item>
+            /// <item><description>CHECK_ITEM: Checks based on specified check items.</description></item>
+            /// <item><description>CHECK_INSTANCE: Checks based on specified check items and instances.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -182,7 +312,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of queried entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>337</para>
@@ -194,7 +324,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F8B6F758-BCD4-597A-8A2C-DA5A552C****</para>

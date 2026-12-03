@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyVulWhitelistTargetRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the whitelist.</para>
+        /// <para>The ID of the vulnerability whitelist.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeVulWhitelist~~">DescribeVulWhitelist</a> operation to query the IDs of whitelists.</para>
+        /// <para>You can call the <a href="~~DescribeVulWhitelist~~">DescribeVulWhitelist</a> operation to obtain the ID of the vulnerability whitelist.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The reason why you add the server to the whitelist.</para>
+        /// <para>The reason for adding the whitelist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1221</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Reason { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>42.120.75.150</para>
@@ -44,22 +44,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The applicable scope of the whitelist. The value of this parameter is in the JSON format and contains the following fields:</para>
+        /// <para>Specifies the scope where the whitelist takes effect. This field is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>type</b>: the type of the applicable scope. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>GroupId</b>: the ID of a server group</description></item>
-        /// <item><description><b>Uuid</b>: the UUID of a server</description></item>
+        /// <item><description><b>type</b>: the scope type. Valid values:<list type="bullet">
+        /// <item><description><b>GroupId</b>: group</description></item>
+        /// <item><description><b>Uuid</b>: server asset</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><b>uuids</b>: the UUIDs of servers</para>
-        /// </description></item>
-        /// <item><description><para><b>groupIds</b>: the IDs of server groups</para>
-        /// </description></item>
-        /// </list>
-        /// <remarks>
-        /// <para> If you leave this parameter empty, all servers are added to the whitelist. If you set the <b>type</b> field to <b>GroupId</b>, you must also specify the <b>groupIds</b> field. If you set the <b>type</b> field to <b>Uuid</b>, you must also specify the <b>uuids</b> field.</para>
+        /// <item><description><b>uuids</b>: the collection of server asset UUIDs.</description></item>
+        /// <item><description><b>groupIds</b>: the collection of group IDs.<remarks>
+        /// <para>If this value is empty, the whitelist applies to all servers. If <b>type</b> is set to <b>GroupId</b>, <b>groupIds</b> cannot be empty. If <b>type</b> is set to <b>Uuid</b>, <b>uuids</b> cannot be empty.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>{

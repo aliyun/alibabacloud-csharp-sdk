@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The maximum number of entries per page when paging is used.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2-</para>
+            /// <para>2</para>
             /// </summary>
             [NameInMap("PageSize")]
             [Validation(Required=false)]

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The name of the container application.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;logtail-ds\&quot;,\&quot;alicloud-monitor-controller\&quot;,\&quot;storage-snapshot-manager\&quot;]</para>
+        /// <para>[&quot;logtail-ds&quot;,&quot;alicloud-monitor-controller&quot;,&quot;storage-snapshot-manager&quot;]</para>
         /// </summary>
         [NameInMap("AppNames")]
         [Validation(Required=false)]

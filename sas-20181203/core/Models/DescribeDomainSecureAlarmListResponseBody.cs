@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>y</para>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("Dealed")]
             [Validation(Required=false)]
@@ -132,7 +132,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The description of the alert event.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The detection model finds that there is a Trojan horse program on your server. The Trojan horse program is a program specially used to invade the user\&quot;s host. Generally, it will download and release another malicious program after being implanted into the system through disguise.</para>
+            /// <para>The detection model finds that there is a Trojan horse program on your server. The Trojan horse program is a program specially used to invade the user&quot;s host. Generally, it will download and release another malicious program after being implanted into the system through disguise.</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The stage of the attack or intrusion.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;authority_maintenance\&quot;]</para>
+            /// <para>[&quot;authority_maintenance&quot;]</para>
             /// </summary>
             [NameInMap("Stages")]
             [Validation(Required=false)]

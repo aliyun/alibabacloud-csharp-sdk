@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ChangeCheckCustomConfigRequestCustomConfigs> CustomConfigs { get; set; }
         public class ChangeCheckCustomConfigRequestCustomConfigs : TeaModel {
             /// <summary>
-            /// <para>The name of the custom configuration item, which is unique within the check item.</para>
+            /// <para>The name of the custom configuration item for the check item. The name must be unique within the same check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SessionTimeMax</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.</para>
+            /// <para>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DELETE</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Operation { get; set; }
 
             /// <summary>
-            /// <para>The user-configured value string of the custom configuration item.</para>
+            /// <para>The user-configured string value of the custom configuration item for the check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>13</para>
@@ -64,8 +64,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The region of the Security Center instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>cn-hangzhou:</b> China</description></item>
-        /// <item><description><b>ap-southeast-1:</b> Singapore</description></item>
+        /// <item><description><b>cn-hangzhou</b>: China (Hangzhou)</description></item>
+        /// <item><description><b>ap-southeast-1</b>: Singapore</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,14 +76,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The repair parameters supported by the repair feature of the check item.</para>
+        /// <para>The repair parameters supported by the check item repair feature.</para>
         /// </summary>
         [NameInMap("RepairConfigs")]
         [Validation(Required=false)]
         public List<ChangeCheckCustomConfigRequestRepairConfigs> RepairConfigs { get; set; }
         public class ChangeCheckCustomConfigRequestRepairConfigs : TeaModel {
             /// <summary>
-            /// <para>The ID of the repair flow used during the repair process.</para>
+            /// <para>The ID of the repair flow corresponding to the repair operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ascgrmscyjgs*********</para>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FlowId { get; set; }
 
             /// <summary>
-            /// <para>The name of the repair parameter, which is unique within the check item.</para>
+            /// <para>The name of the repair parameter for the check item. The name must be unique within the same check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Port</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The operation type of the custom configuration item. Set this parameter to DELETE only when deleting a configuration item. You do not need to specify this parameter for create or update operations.</para>
+            /// <para>The operation type for the custom configuration item of the check item. Set this parameter to DELETE only when you delete the item. You do not need to set this parameter when you create or update the item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DELETE</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Operation { get; set; }
 
             /// <summary>
-            /// <para>The user-configured value string of the repair configuration item.</para>
+            /// <para>The user-configured string value of the repair configuration item for the check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -123,6 +123,19 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Value { get; set; }
 
         }
+
+        /// <summary>
+        /// <para>The ID of the member accounts (Alibaba Cloud account) in the resource folder.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
     }
 

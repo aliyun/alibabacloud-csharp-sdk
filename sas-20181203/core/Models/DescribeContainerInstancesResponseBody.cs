@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The exposure details in JSON format.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;exposedName\&quot;:\&quot;nginx-ingress-lb\&quot;,\&quot;exposedType\&quot;:\&quot;LoadBalancer\&quot;,\&quot;portDOList\&quot;:[{\&quot;name\&quot;:\&quot;http\&quot;,\&quot;nodePort\&quot;:32268,\&quot;port\&quot;:80,\&quot;targetPort\&quot;:80},{\&quot;name\&quot;:\&quot;https\&quot;,\&quot;nodePort\&quot;:32376,\&quot;port\&quot;:443,\&quot;targetPort\&quot;:443}]}]</para>
+            /// <para>[{&quot;exposedName&quot;:&quot;nginx-ingress-lb&quot;,&quot;exposedType&quot;:&quot;LoadBalancer&quot;,&quot;portDOList&quot;:[{&quot;name&quot;:&quot;http&quot;,&quot;nodePort&quot;:32268,&quot;port&quot;:80,&quot;targetPort&quot;:80},{&quot;name&quot;:&quot;https&quot;,&quot;nodePort&quot;:32376,&quot;port&quot;:443,&quot;targetPort&quot;:443}]}]</para>
             /// </summary>
             [NameInMap("ExposedDetail")]
             [Validation(Required=false)]

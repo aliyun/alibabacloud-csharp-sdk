@@ -27,31 +27,31 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetCheckScopeConfigResponseBodyData Data { get; set; }
         public class GetCheckScopeConfigResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The automatic scan configuration as a JSON string. The fields are described as follows:</para>
+            /// <para>The JSON string for the automatic scan configuration. The fields are described as follows:</para>
             /// <list type="bullet">
-            /// <item><description><b>autoInclude</b>: specifies whether to enable automatic scan. Valid values: <b>true</b>: enabled. <b>false</b>: disabled.</description></item>
-            /// <item><description><b>autoRule</b>: the enablement configuration.</description></item>
-            /// <item><description><b>ruleOperator</b>: the enablement configuration rule. The value is <b>include</b>.</description></item>
-            /// <item><description><b>operator</b>: the logical operator. The value is <b>or</b>.</description></item>
-            /// <item><description><b>rule</b>: the rule.</description></item>
-            /// <item><description><b>condition</b>: the rule condition. Valid values: <b>vendor</b>: vendor. <b>assetType</b>: level-1 asset type. <b>assetSubType</b>: level-2 asset type.<remarks>
-            /// <para>For specific meanings, refer to the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
+            /// <item><description><b>autoInclude</b>: Specifies whether to enable automatic scanning. Valid values: <b>true</b>: enabled. <b>false</b>: disabled.</description></item>
+            /// <item><description><b>autoRule</b>: The enablement configuration.</description></item>
+            /// <item><description><b>ruleOperator</b>: The rule for the enablement configuration. Set the value to <b>include</b>.</description></item>
+            /// <item><description><b>operator</b>: The logical operator. Set the value to <b>or</b>.</description></item>
+            /// <item><description><b>rule</b>: The rule.</description></item>
+            /// <item><description><b>condition</b>: The rule condition. Valid values: <b>vendor</b>: vendor, <b>assetType</b>: level-1 asset type, <b>assetSubType</b>: level-2 asset type.<remarks>
+            /// <para>For more information, refer to the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
             /// </remarks>
             /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>&quot;{\&quot;autoInclude\&quot;:true,\&quot;autoRule\&quot;:{\&quot;ruleOperator\&quot;:\&quot;include\&quot;,\&quot;operator\&quot;:\&quot;or\&quot;,\&quot;rule\&quot;:[{\&quot;condition\&quot;:\&quot;assetSubType\&quot;,\&quot;ruleOperator\&quot;:\&quot;include\&quot;,\&quot;value\&quot;:[{\&quot;vendor\&quot;:\&quot;0\&quot;,\&quot;assetType\&quot;:\&quot;0\&quot;,\&quot;assetSubType\&quot;:\&quot;100\&quot;}]}]}}&quot;</para>
+            /// <para>&quot;{&quot;autoInclude&quot;:true,&quot;autoRule&quot;:{&quot;ruleOperator&quot;:&quot;include&quot;,&quot;operator&quot;:&quot;or&quot;,&quot;rule&quot;:[{&quot;condition&quot;:&quot;assetSubType&quot;,&quot;ruleOperator&quot;:&quot;include&quot;,&quot;value&quot;:[{&quot;vendor&quot;:&quot;0&quot;,&quot;assetType&quot;:&quot;0&quot;,&quot;assetSubType&quot;:&quot;100&quot;}]}]}}&quot;</para>
             /// </summary>
             [NameInMap("AutoConfig")]
             [Validation(Required=false)]
             public string AutoConfig { get; set; }
 
             /// <summary>
-            /// <para>The automatic scan configuration type. Valid values:</para>
+            /// <para>The type of the automatic scan configuration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Automatic scan is disabled.</description></item>
-            /// <item><description><b>1</b>: Automatically scan newly added cloud assets.</description></item>
+            /// <item><description><b>0</b>: disable automatic scanning</description></item>
+            /// <item><description><b>1</b>: automatically scan new cloud assets</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -92,10 +92,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The scan scope configuration type. Valid values:</para>
+            /// <para>The type of the scan scope configuration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: scan by instance.</description></item>
-            /// <item><description><b>3</b>: scan all.</description></item>
+            /// <item><description><b>1</b>: scan by instance</description></item>
+            /// <item><description><b>3</b>: scan all</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The message returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7BC55C8F-226E-5AF5-9A2C-2EC43864****</para>
@@ -128,10 +128,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: yes</description></item>
+        /// <item><description><b>false</b>: no</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

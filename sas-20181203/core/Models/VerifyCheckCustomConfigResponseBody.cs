@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class VerifyCheckCustomConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of check parameters that have configuration check errors.</para>
+        /// <para>The list of check parameters that failed the configuration check.</para>
         /// </summary>
         [NameInMap("ErrorCheckConfigs")]
         [Validation(Required=false)]
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ErrorMsg { get; set; }
 
             /// <summary>
-            /// <para>The related configurations that caused this error.</para>
+            /// <para>The related configurations that caused the error.</para>
             /// </summary>
             [NameInMap("LinkErrorConfigs")]
             [Validation(Required=false)]
             public List<VerifyCheckCustomConfigResponseBodyErrorCheckConfigsLinkErrorConfigs> LinkErrorConfigs { get; set; }
             public class VerifyCheckCustomConfigResponseBodyErrorCheckConfigsLinkErrorConfigs : TeaModel {
                 /// <summary>
-                /// <para>The name of the check item configuration. The name is unique within the check item.</para>
+                /// <para>The name of the configuration item for the check item. The name is unique within the same check item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>IpLists</para>
@@ -64,10 +64,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ShowName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the parameter that has an error. Valid values:</para>
+                /// <para>The type of the parameter that caused the error. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>repair: repair parameter</description></item>
-                /// <item><description>custom: custom configuration parameter.</description></item>
+                /// <item><description><b>repair</b>: repair parameter.</description></item>
+                /// <item><description><b>custom</b>: custom configuration parameter.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The name of the custom configuration item for the check item. The name is unique within the check item.</para>
+            /// <para>The name of the custom configuration item for the check item. The name is unique within the same check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IpList</para>
@@ -90,9 +90,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The type of the parameter that has an error. Valid values:</para>
+            /// <para>The type of the parameter that caused the error. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>custom: custom configuration parameter.</description></item>
+            /// <item><description><b>custom</b>: custom configuration parameter.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -115,17 +115,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The error code returned for the custom check item validation.</para>
+        /// <para>The error codes returned for the custom check item validation.</para>
         /// </summary>
         [NameInMap("ErrorCheckCustomConfig")]
         [Validation(Required=false)]
         public VerifyCheckCustomConfigResponseBodyErrorCheckCustomConfig ErrorCheckCustomConfig { get; set; }
         public class VerifyCheckCustomConfigResponseBodyErrorCheckCustomConfig : TeaModel {
             /// <summary>
-            /// <para>The error code returned upon failure. This parameter is not returned upon success. Valid values:</para>
+            /// <para>The error code returned when the validation fails. This parameter is not returned when the validation succeeds. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>CspmVerifyCheckCustomItemNoPass</b>: The asset did not pass the custom rule that was configured.</description></item>
-            /// <item><description><b>CspmVerifyCheckCustomItemError</b>: A validation error occurred because the input rule has issues.</description></item>
+            /// <item><description><b>CspmVerifyCheckCustomItemNoPass</b>: The asset failed the configured custom rule.</description></item>
+            /// <item><description><b>CspmVerifyCheckCustomItemError</b>: A validation error occurred because the input rule is invalid.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The list of repair parameters that have configuration check errors.</para>
+        /// <para>The list of repair parameters that failed the configuration check.</para>
         /// </summary>
         [NameInMap("ErrorRepairConfigs")]
         [Validation(Required=false)]
@@ -175,14 +175,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ErrorMsg { get; set; }
 
             /// <summary>
-            /// <para>The related configurations that caused this error.</para>
+            /// <para>The related configurations that caused the error.</para>
             /// </summary>
             [NameInMap("LinkErrorConfigs")]
             [Validation(Required=false)]
             public List<VerifyCheckCustomConfigResponseBodyErrorRepairConfigsLinkErrorConfigs> LinkErrorConfigs { get; set; }
             public class VerifyCheckCustomConfigResponseBodyErrorRepairConfigsLinkErrorConfigs : TeaModel {
                 /// <summary>
-                /// <para>The name of the check item configuration. The name is unique within the check item.</para>
+                /// <para>The name of the configuration item for the check item. The name is unique within the same check item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>IpList</para>
@@ -202,10 +202,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ShowName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the parameter that has an error. Valid values:</para>
+                /// <para>The type of the parameter that caused the error. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>repair: repair parameter</description></item>
-                /// <item><description>custom: custom configuration parameter.</description></item>
+                /// <item><description><b>repair</b>: repair parameter.</description></item>
+                /// <item><description><b>custom</b>: custom configuration parameter.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The name of the repair configuration item for the check item. The name is unique within the check item.</para>
+            /// <para>The name of the repair configuration item for the check item. The name is unique within the same check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IpLists</para>
@@ -228,9 +228,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The type of the parameter that has an error. Valid values:</para>
+            /// <para>The type of the parameter that caused the error. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>repair: repair parameter.</description></item>
+            /// <item><description><b>repair</b>: repair parameter.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The name of the repair parameter for the check item. The name is unique within the check item.</para>
+            /// <para>The name of the repair parameter for the check item. The name is unique within the same check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>172.26.49.XX</para>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7532B7EE-7CE7-5F4D-BF04-B12447DD****</para>

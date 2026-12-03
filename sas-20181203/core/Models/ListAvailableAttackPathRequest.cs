@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAvailableAttackPathRequest : TeaModel {
         /// <summary>
-        /// <para>The language type for requests and responses. Values:</para>
+        /// <para>The language of the request and response messages. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>

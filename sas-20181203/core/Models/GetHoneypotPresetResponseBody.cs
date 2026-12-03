@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneypotPresetResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned. The status code <b>200</b> indicates that the request was successful. Other status codes indicate that the request failed. You can identify the cause of the failure based on the status code.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The information about the honeypot template.</para>
+        /// <para>The honeypot template data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetHoneypotPresetResponseBodyData Data { get; set; }
         public class GetHoneypotPresetResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The name of the management node.</para>
+            /// <para>The name of the honeypot management node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>managerNodename</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ControlNodeName { get; set; }
 
             /// <summary>
-            /// <para>An array that consists of the configurations of the uploaded file.</para>
+            /// <para>The file parameters.</para>
             /// </summary>
             [NameInMap("FileInfoList")]
             [Validation(Required=false)]
             public List<GetHoneypotPresetResponseBodyDataFileInfoList> FileInfoList { get; set; }
             public class GetHoneypotPresetResponseBodyDataFileInfoList : TeaModel {
                 /// <summary>
-                /// <para>The ID of the uploaded file.</para>
+                /// <para>The file ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HONEYPOT_FILE/1765_167040128****</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string FileId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the uploaded file.</para>
+                /// <para>The file name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HONEYPOT_FILE****</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string HoneypotImageName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the honeypot template.</para>
+            /// <para>The unique ID of the honeypot template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>94fd8805-d178-4361-84d3-de47fb4e****</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string HoneypotPresetId { get; set; }
 
             /// <summary>
-            /// <para>The custom configuration of the honeypot template.</para>
+            /// <para>The custom parameters of the honeypot template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;trojan_git&quot;:&quot;zip&quot;,&quot;burp&quot;:&quot;open&quot;,&quot;portrait_option&quot;:&quot;true&quot;}</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Meta { get; set; }
 
             /// <summary>
-            /// <para>The ID of the management node.</para>
+            /// <para>The unique ID of the management node.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a882e590-b87b-45a6-87b9-d0a3e5a0****</para>
@@ -136,10 +136,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PresetName { get; set; }
 
             /// <summary>
-            /// <para>The type of the honeypot template. Valid values:</para>
+            /// <para>The templatetype. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>TEMP</b>: automatically generated template</description></item>
-            /// <item><description><b>CUSTOM</b>: custom template</description></item>
+            /// <item><description><b>TEMP</b>: automatically generated</description></item>
+            /// <item><description><b>CUSTOM</b>: custom</description></item>
             /// <item><description><b>DEFAULT</b>: default template</description></item>
             /// </list>
             /// 
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The HTTP status code returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message returned.</para>
+        /// <para>The message returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>38AFE393-88E8-5642-B3E2-D57C6E76025D</para>
@@ -183,10 +183,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

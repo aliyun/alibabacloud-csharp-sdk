@@ -17,27 +17,37 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeContainerCriteriaResponseBodyCriteriaList> CriteriaList { get; set; }
         public class DescribeContainerCriteriaResponseBodyCriteriaList : TeaModel {
             /// <summary>
-            /// <para>The name of the query condition.</para>
+            /// <para>The JSON string of multi-level filter values. The region filter returns available regions grouped by cloud provider ID (vendor) and region group (regionIds). This parameter can be empty if there are no multi-level filter values.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[{&quot;vendor&quot;:7,&quot;regionIds&quot;:{&quot;default&quot;:[&quot;cn-north-1&quot;]}}]</para>
+            /// </summary>
+            [NameInMap("MultiValues")]
+            [Validation(Required=false)]
+            public string MultiValues { get; set; }
+
+            /// <summary>
+            /// <para>The name of the search criterion. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>instanceId</b>: container instance ID.</description></item>
-            /// <item><description><b>clusterId</b>: cluster ID.</description></item>
-            /// <item><description><b>regionId</b>: container region.</description></item>
-            /// <item><description><b>clusterName</b>: cluster name.</description></item>
-            /// <item><description><b>image</b>: image name.</description></item>
-            /// <item><description><b>imageRepoName</b>: image repository name.</description></item>
-            /// <item><description><b>imageRepoNamespace</b>: image repository namespace.</description></item>
-            /// <item><description><b>imageRepoTag</b>: image repository tag.</description></item>
-            /// <item><description><b>imageDigest</b>: image digest.</description></item>
-            /// <item><description><b>clusterType</b>: cluster type.</description></item>
-            /// <item><description><b>hostIp</b>: public IP address.</description></item>
-            /// <item><description><b>pod</b>: pod.</description></item>
-            /// <item><description><b>podIp</b>: pod IP address.</description></item>
-            /// <item><description><b>containerId</b>: container ID.</description></item>
-            /// <item><description><b>vulStatus</b>: whether the container has vulnerabilities.</description></item>
-            /// <item><description><b>alarmStatus</b>: whether the container has security alerts.</description></item>
-            /// <item><description><b>riskStatus</b>: whether the container has risks.</description></item>
-            /// <item><description><b>riskLevel</b>: container risk level.</description></item>
-            /// <item><description><b>containerScope</b>: container type.</description></item>
+            /// <item><description><b>instanceId</b>: Container instance ID.</description></item>
+            /// <item><description><b>clusterId</b>: Cluster ID.</description></item>
+            /// <item><description><b>regionId</b>: Container region.</description></item>
+            /// <item><description><b>clusterName</b>: Cluster name.</description></item>
+            /// <item><description><b>image</b>: Image name.</description></item>
+            /// <item><description><b>imageRepoName</b>: Image repository name.</description></item>
+            /// <item><description><b>imageRepoNamespace</b>: Image repository namespace.</description></item>
+            /// <item><description><b>imageRepoTag</b>: Image repository tag.</description></item>
+            /// <item><description><b>imageDigest</b>: Image digest.</description></item>
+            /// <item><description><b>clusterType</b>: Cluster type.</description></item>
+            /// <item><description><b>hostIp</b>: Public IP address.</description></item>
+            /// <item><description><b>pod</b>: Pod.</description></item>
+            /// <item><description><b>podIp</b>: Pod IP address.</description></item>
+            /// <item><description><b>containerId</b>: Container ID.</description></item>
+            /// <item><description><b>vulStatus</b>: Whether the container has vulnerabilities.</description></item>
+            /// <item><description><b>alarmStatus</b>: Whether the container has security alerts.</description></item>
+            /// <item><description><b>riskStatus</b>: Whether the container has risks.</description></item>
+            /// <item><description><b>riskLevel</b>: Container risk level.</description></item>
+            /// <item><description><b>containerScope</b>: Container type.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -48,10 +58,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The type of the query condition. Valid values:</para>
+            /// <para>The type of the search criterion. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>input</b>: You must manually enter the query field.</description></item>
-            /// <item><description><b>select</b>: You must select a subtype of the query condition from a drop-down list.</description></item>
+            /// <item><description><b>input</b>: Requires manual input for the search field.</description></item>
+            /// <item><description><b>select</b>: Requires selecting the subtype of the search criterion from a drop-down list.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -62,9 +72,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The available options when <b>Type</b> (the type of the query condition) is <b>select</b>.</para>
+            /// <para>The available options when <b>Type</b> is <b>select</b>.</para>
             /// <remarks>
-            /// <para>When <b>Type</b> (the type of the query condition) is <b>input</b>, this parameter returns an empty value.</para>
+            /// <para>If <b>Type</b> is <b>input</b>, this parameter is empty.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

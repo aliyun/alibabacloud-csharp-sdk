@@ -10,16 +10,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class UpdateAttackPathWhitelistRequest : TeaModel {
         /// <summary>
-        /// <para>The list of cloud assets in the attack path.</para>
+        /// <para>The list of cloud service assets in the attack path.</para>
         /// </summary>
         [NameInMap("AttackPathAssetList")]
         [Validation(Required=false)]
         public List<UpdateAttackPathWhitelistRequestAttackPathAssetList> AttackPathAssetList { get; set; }
         public class UpdateAttackPathWhitelistRequestAttackPathAssetList : TeaModel {
             /// <summary>
-            /// <para>The subtype of the cloud asset.</para>
+            /// <para>The subtype of the cloud service asset.</para>
             /// <remarks>
-            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the subtype of the cloud asset.</para>
+            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the subtype of the cloud service asset.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -30,9 +30,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetSubType { get; set; }
 
             /// <summary>
-            /// <para>The type of the cloud asset.</para>
+            /// <para>The type of the cloud service asset.</para>
             /// <remarks>
-            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the type of the cloud asset.</para>
+            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the type of the cloud service asset.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -43,9 +43,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetType { get; set; }
 
             /// <summary>
-            /// <para>Instance ID of the cloud asset instance.</para>
+            /// <para>Instance ID of the cloud service asset instance.</para>
             /// <remarks>
-            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query instance ID of the cloud asset instance.</para>
+            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query instance ID of the cloud service asset instance.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -58,8 +58,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The node type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>start</b>: start node.</description></item>
-            /// <item><description><b>end</b>: end node.</description></item>
+            /// <item><description><b>start</b>: The start node.</description></item>
+            /// <item><description><b>end</b>: The end node.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -70,9 +70,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NodeType { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the cloud asset instance.</para>
+            /// <para>The region ID of the cloud service asset instance.</para>
             /// <remarks>
-            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the region ID of the cloud asset instance.</para>
+            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the region ID of the cloud service asset instance.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -83,9 +83,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The vendor of the cloud asset.</para>
+            /// <para>The vendor of the cloud service asset.</para>
             /// <remarks>
-            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the vendor of the cloud asset.</para>
+            /// <para>You can call <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> to query the vendor of the cloud service asset.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -160,8 +160,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The whitelist type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ALL_ASSET</b>: all assets.</description></item>
-        /// <item><description><b>PART_ASSET</b>: partial assets.</description></item>
+        /// <item><description><b>ALL_ASSET</b>: All assets.</description></item>
+        /// <item><description><b>PART_ASSET</b>: Partial assets.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

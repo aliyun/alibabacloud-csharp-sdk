@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeDomainDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the domain name or website to query.</para>
+        /// <para>The domain name or website name to query.</para>
         /// <remarks>
-        /// <para>Fuzzy match is not supported. Enter the complete domain name or website name.</para>
+        /// <para>Fuzzy search is not supported. You must enter the complete domain name or website name.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the access source.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.XX.XX</para>

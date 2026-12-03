@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GenerateK8sAccessInfoResponseBodyData Data { get; set; }
         public class GenerateK8sAccessInfoResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The Alibaba Cloud UID of the user.</para>
+            /// <para>The Alibaba Cloud user ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1766185894104***</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The SLS Logstore for audit logs.</para>
+            /// <para>The SLS Logstore for the audit log.</para>
             /// 
             /// <b>Example:</b>
             /// <para>audit-cf6baf6afa106eca665296fdf68b65bf</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AuditLogStore { get; set; }
 
             /// <summary>
-            /// <para>The SLS project for audit logs.</para>
+            /// <para>The SLS project for the audit log.</para>
             /// 
             /// <b>Example:</b>
             /// <para>k8s-log-custom-your-project-sd89ehaaa</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AuditProject { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the server.</para>
+            /// <para>The ID of the region where the server is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AuditRegionId { get; set; }
 
             /// <summary>
-            /// <para>The cluster ID.</para>
+            /// <para>The ID of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c8ca91e0907d94efaba7fb0827eb9****</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterId { get; set; }
 
             /// <summary>
-            /// <para>The cluster name.</para>
+            /// <para>The name of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The CPU architecture, which can be ARM architecture or x86 architecture. Examples:</para>
+            /// <para>The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:</para>
             /// <list type="bullet">
             /// <item><description><para>arm64</para>
             /// </description></item>
@@ -93,6 +93,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CpuArch { get; set; }
 
             /// <summary>
+            /// <para>The normalized deployment JSON snapshot, which includes the template version, profile, and declarative node selection expression.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;templateVersion&quot;:&quot;cloud-k8s-compat-v2&quot;,&quot;profileCodes&quot;:[&quot;EKS_STANDARD&quot;],&quot;nodeMatchExpressions&quot;:[{&quot;key&quot;:&quot;kubernetes.io/os&quot;,&quot;operator&quot;:&quot;In&quot;,&quot;values&quot;:[&quot;linux&quot;]}]}</para>
+            /// </summary>
+            [NameInMap("DeploymentConfig")]
+            [Validation(Required=false)]
+            public string DeploymentConfig { get; set; }
+
+            /// <summary>
             /// <para>The expiration time, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
@@ -103,7 +113,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ExpireDate { get; set; }
 
             /// <summary>
-            /// <para>The server group ID.</para>
+            /// <para>The ID of the server group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11618788</para>
@@ -111,6 +121,20 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             [NameInMap("GroupId")]
             [Validation(Required=false)]
             public string GroupId { get; set; }
+
+            /// <summary>
+            /// <para>The host group policy. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>ASSIGN_SELECTED_GROUP</b>: Uses the selected group.</description></item>
+            /// <item><description><b>KEEP_EXISTING_DEFAULT_FOR_NEW</b>: Retains the existing group or uses the default group.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>KEEP_EXISTING_DEFAULT_FOR_NEW</para>
+            /// </summary>
+            [NameInMap("GroupPolicy")]
+            [Validation(Required=false)]
+            public string GroupPolicy { get; set; }
 
             /// <summary>
             /// <para>The installation key for the server.</para>
@@ -122,10 +146,30 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             [Validation(Required=false)]
             public string InstallKey { get; set; }
 
+            /// <summary>
+            /// <para>The installation policy version. If omitted, historical records retain the v1 semantics.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>cloud-k8s-install-v2</para>
+            /// </summary>
+            [NameInMap("InstallPolicyVersion")]
+            [Validation(Required=false)]
+            public string InstallPolicyVersion { get; set; }
+
+            /// <summary>
+            /// <para>The independent multi-cloud installation record ID. This ID does not replace the ClusterId.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1</para>
+            /// </summary>
+            [NameInMap("InstallationId")]
+            [Validation(Required=false)]
+            public long? InstallationId { get; set; }
+
         }
 
         /// <summary>
-        /// <para>The unique request ID generated by Alibaba Cloud for this request.</para>
+        /// <para>The unique identifier generated by Alibaba Cloud for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>061955B2-BC40-589F-AF63-C40A901EE279</para>
@@ -133,6 +177,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
+
+        /// <summary>
+        /// <para>Indicates whether the request is successful.</para>
+        /// </summary>
+        [NameInMap("Success")]
+        [Validation(Required=false)]
+        public bool? Success { get; set; }
 
     }
 

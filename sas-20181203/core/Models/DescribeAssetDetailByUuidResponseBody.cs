@@ -22,11 +22,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: Elastic Compute Service (ECS) server.</description></item>
             /// <item><description><b>1</b>: Server Load Balancer (SLB).</description></item>
             /// <item><description><b>2</b>: NAT gateway.</description></item>
-            /// <item><description><b>3</b>: ApsaraDB RDS database.</description></item>
+            /// <item><description><b>3</b>: RDS database.</description></item>
             /// <item><description><b>4</b>: MongoDB database.</description></item>
             /// <item><description><b>5</b>: Redis database.</description></item>
-            /// <item><description><b>6</b>: container image.</description></item>
-            /// <item><description><b>7</b>: container.</description></item>
+            /// <item><description><b>6</b>: Container image.</description></item>
+            /// <item><description><b>7</b>: Container.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AssetType { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the asset authorization was bound, in milliseconds.</para>
+            /// <para>The timestamp when the asset authorization was bound. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1627974044000</para>
@@ -78,11 +78,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? Bind { get; set; }
 
             /// <summary>
-            /// <para>The status of the China China agent client. Valid values:  </para>
+            /// <para>The status of the Security Center agent. Valid values:  </para>
             /// <list type="bullet">
-            /// <item><description><b>pause</b>: Protection paused.</description></item>
-            /// <item><description><b>online</b>: Protected.</description></item>
-            /// <item><description><b>offline</b>: Not protected.</description></item>
+            /// <item><description><b>pause</b>: Protection is paused.</description></item>
+            /// <item><description><b>online</b>: The server is protected.</description></item>
+            /// <item><description><b>offline</b>: The server is unprotected.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClientStatus { get; set; }
 
             /// <summary>
-            /// <para>The version of the agent client.</para>
+            /// <para>The version of the Security Center agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2.0.0</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Cpu { get; set; }
 
             /// <summary>
-            /// <para>The CPU details.</para>
+            /// <para>The detailed CPU information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Intel(R) Xeon(R) Platinum 8163 CPU @ 2.50GHz</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CpuInfo { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when Security Center recorded the asset information, in milliseconds.</para>
+            /// <para>The timestamp when Security Center recorded the current asset information. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1603863599000</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The collection of disk information.</para>
+            /// <para>The disk information.</para>
             /// </summary>
             [NameInMap("DiskInfoList")]
             [Validation(Required=false)]
@@ -142,8 +142,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether the asset is an Alibaba Cloud asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Alibaba Cloud asset.</description></item>
-            /// <item><description><b>1</b>: Non-Alibaba Cloud asset.</description></item>
+            /// <item><description><b>0</b>: The asset is an Alibaba Cloud asset.</description></item>
+            /// <item><description><b>1</b>: The asset is not an Alibaba Cloud asset.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The IP address assigned by ECS.</para>
+            /// <para>The IP address assigned to the ECS instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.XX.XX</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> MacList { get; set; }
 
             /// <summary>
-            /// <para>The memory size, in GB.</para>
+            /// <para>The memory size. Unit: GB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32</para>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Mem { get; set; }
 
             /// <summary>
-            /// <para>The memory size, in MB.</para>
+            /// <para>The memory size. Unit: MB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>512</para>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Os { get; set; }
 
             /// <summary>
-            /// <para>The operating system version and architecture of the server.</para>
+            /// <para>The bit version of the server operating system.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Linux 64bit</para>
@@ -288,12 +288,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string OsDetail { get; set; }
 
             /// <summary>
-            /// <para>The operating system name of the server.</para>
+            /// <para>The name of the server operating system.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>CentOS Linux 8.0.1905</para>
             /// </summary>
             [NameInMap("OsName")]
             [Validation(Required=false)]
@@ -340,7 +338,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SysInfo { get; set; }
 
             /// <summary>
-            /// <para>The tag of the server.</para>
+            /// <para>The tags of the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InternetIp</para>
@@ -360,7 +358,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Uuid { get; set; }
 
             /// <summary>
-            /// <para>The ID of the VPC instance where the server resides.</para>
+            /// <para>The VPC-connected instance ID of the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp1fs3bwonlfq503w****</para>
@@ -372,7 +370,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>39031E31-6BBA-5C99-A870-D807E78918CD</para>

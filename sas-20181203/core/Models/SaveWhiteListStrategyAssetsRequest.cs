@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class SaveWhiteListStrategyAssetsRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,19 +24,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The operation that you want to perform. This parameter is in the JSON format. The value is case-sensitive. The value contains the following fields:</para>
+        /// <para>The operations. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter. This parameter includes the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>status</b>: the operation. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><b>0</b>: the delete operation.</description></item>
-        /// <item><description><b>1</b>: the add operation.</description></item>
+        /// <item><description><b>status</b>: the operation. Valid values:<list type="bullet">
+        /// <item><description><b>0</b>: delete</description></item>
+        /// <item><description><b>1</b>: add</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><b>target</b>: the UUID of the server.</para>
-        /// </description></item>
+        /// <item><description><b>target</b>: the UUID of the asset. For more information about the valid values of this field, see the description.</description></item>
         /// </list>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the value of <b>target</b> from the response parameter Uuid.</para>
+        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the value of the <b>target</b> field.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -50,8 +48,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the policy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: learning policy.</description></item>
-        /// <item><description><b>2</b>: application policy.</description></item>
+        /// <item><description><b>1</b>: learning policy</description></item>
+        /// <item><description><b>2</b>: application policy</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -63,7 +61,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? RelationType { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.</para>
+        /// <para>The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>115.193.XX.XX</para>
@@ -75,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the policy.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query the ID.</para>
+        /// <para>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

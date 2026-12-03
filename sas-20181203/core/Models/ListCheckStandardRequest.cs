@@ -33,8 +33,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -43,6 +43,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("Lang")]
         [Validation(Required=false)]
         public string Lang { get; set; }
+
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
+        [NameInMap("ResourceDirectoryAccountId")]
+        [Validation(Required=false)]
+        public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
         /// <para>The list of task sources.</para>
@@ -54,11 +62,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The list of cloud vendors. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ALIYUN</b>: Alibaba Cloud.</description></item>
-        /// <item><description><b>TENCENT</b>: Tencent Cloud.</description></item>
-        /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud.</description></item>
-        /// <item><description><b>MICROSOFT</b>: Azure.</description></item>
-        /// <item><description><b>AWS</b>: Amazon Web Services (AWS).</description></item>
+        /// <item><description><b>ALIYUN</b>: Alibaba Cloud</description></item>
+        /// <item><description><b>TENCENT</b>: Tencent Cloud</description></item>
+        /// <item><description><b>HUAWEICLOUD</b>: Huawei Cloud</description></item>
+        /// <item><description><b>MICROSOFT</b>: Azure</description></item>
+        /// <item><description><b>AWS</b>: Amazon Web Services (AWS)</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Vendors")]

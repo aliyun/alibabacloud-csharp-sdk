@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The container application name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;alicloud-monitor-controller\&quot;]</para>
+            /// <para>[&quot;alicloud-monitor-controller&quot;]</para>
             /// </summary>
             [NameInMap("AppNames")]
             [Validation(Required=false)]

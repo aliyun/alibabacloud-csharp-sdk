@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The properties.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;DomainName\&quot;: {\&quot;SupportScratchDetection\&quot;: False, \&quot;Description\&quot;: \&quot;The name of the domain.\&quot;, \&quot;Required\&quot;: True, \&quot;UpdateAllowed\&quot;: False, \&quot;Type\&quot;: \&quot;string\&quot;, \&quot;Immutable\&quot;: False}}</para>
+                /// <para>{&quot;DomainName&quot;: {&quot;SupportScratchDetection&quot;: False, &quot;Description&quot;: &quot;The name of the domain.&quot;, &quot;Required&quot;: True, &quot;UpdateAllowed&quot;: False, &quot;Type&quot;: &quot;string&quot;, &quot;Immutable&quot;: False}}</para>
                 /// </summary>
                 [NameInMap("Properties")]
                 [Validation(Required=false)]

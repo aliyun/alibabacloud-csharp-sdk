@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetFileProtectClientRuleDashboardResponseBodyData Data { get; set; }
         public class GetFileProtectClientRuleDashboardResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The total number of web tamper-proofing licenses.</para>
+            /// <para>The total number of file tamper-proofing authorizations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AuthTotal { get; set; }
 
             /// <summary>
-            /// <para>The number of bound tamper-proofing licenses.</para>
+            /// <para>The number of bound tamper-proofing authorizations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? BindCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of web tamper-proofing rules.</para>
+            /// <para>The total number of file tamper-proofing rules.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? ProtectedDirectoriesCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of online web tamper-proofing clients.</para>
+            /// <para>The total number of online file tamper-proofing clients.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>

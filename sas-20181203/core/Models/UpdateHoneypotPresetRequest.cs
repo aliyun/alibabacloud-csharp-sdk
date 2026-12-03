@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The unique ID of the honeypot template.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~ListHoneypotPreset~~">ListHoneypotPreset</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -34,10 +34,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HoneypotPresetId { get; set; }
 
         /// <summary>
-        /// <para>The language of the content in the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,8 +51,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>portrait_option</b>: social tracing</description></item>
-        /// <item><description><b>burp</b>: Burp countermeasure</description></item>
-        /// <item><description><b>trojan_git</b>: Git countermeasure.</description></item>
+        /// <item><description><b>burp</b>: Burp countermeasures</description></item>
+        /// <item><description><b>trojan_git</b>: Git countermeasures</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

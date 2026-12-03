@@ -10,14 +10,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListCloudAssetSchemasResponseBody : TeaModel {
         /// <summary>
-        /// <para>List of asset structure definitions</para>
+        /// <para>The list of asset schema definitions.</para>
         /// </summary>
         [NameInMap("CloudAssetSchemas")]
         [Validation(Required=false)]
         public List<ListCloudAssetSchemasResponseBodyCloudAssetSchemas> CloudAssetSchemas { get; set; }
         public class ListCloudAssetSchemasResponseBodyCloudAssetSchemas : TeaModel {
             /// <summary>
-            /// <para>Subtype of the cloud product.</para>
+            /// <para>The subtype of the cloud service asset.</para>
+            /// <remarks>
+            /// <para>You can call the <a href="~~ListCloudAssetInstances~~">ListCloudAssetInstances</a> operation to query the subtypes of cloud service assets.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -27,33 +30,33 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetSubType { get; set; }
 
             /// <summary>
-            /// <para>The type of the cloud asset. Valid values:</para>
+            /// <para>The cloud asset type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Elastic Compute Service (ECS).</description></item>
-            /// <item><description><b>1</b>: Server Load Balancer (SLB).</description></item>
-            /// <item><description><b>3</b>: ApsaraDB RDS.</description></item>
-            /// <item><description><b>4</b>: ApsaraDB for MongoDB.</description></item>
-            /// <item><description><b>5</b>: ApsaraDB for Redis.</description></item>
-            /// <item><description><b>6</b>: Container Registry.</description></item>
-            /// <item><description><b>8</b>: Container Service for Kubernetes.</description></item>
-            /// <item><description><b>9</b>: Virtual Private Cloud (VPC).</description></item>
-            /// <item><description><b>11</b>: ActionTrail.</description></item>
-            /// <item><description><b>12</b>: Alibaba Cloud CDN (CDN).</description></item>
-            /// <item><description><b>13</b>: Certificate Management Service.</description></item>
-            /// <item><description><b>14</b>: Apsara Devops.</description></item>
-            /// <item><description><b>15</b>: Resource Access Management (RAM).</description></item>
-            /// <item><description><b>16</b>: Anti-DDoS.</description></item>
-            /// <item><description><b>17</b>: Web Application Firewall (WAF).</description></item>
-            /// <item><description><b>18</b>: Object Storage Service (OSS).</description></item>
-            /// <item><description><b>19</b>: PolarDB.</description></item>
-            /// <item><description><b>20</b>: ApsaraDB RDS for PostgreSQL.</description></item>
-            /// <item><description><b>21</b>: Microservices Engine (MSE).</description></item>
-            /// <item><description><b>22</b>: File Storage NAS (NAS).</description></item>
-            /// <item><description><b>23</b>: Data Security Center (DSC).</description></item>
-            /// <item><description><b>24</b>: Elastic IP Address (EIP).</description></item>
-            /// <item><description><b>25</b>: Identity as a Service (IDaaS)-Employee Identity and Access Management (EIAM).</description></item>
-            /// <item><description><b>26</b>: PolarDB-X.</description></item>
-            /// <item><description><b>27</b>: Elasticsearch.</description></item>
+            /// <item><description><b>0</b>: ECS server</description></item>
+            /// <item><description><b>1</b>: load balancing</description></item>
+            /// <item><description><b>3</b>: ApsaraDB RDS</description></item>
+            /// <item><description><b>4</b>: ApsaraDB for MongoDB</description></item>
+            /// <item><description><b>5</b>: ApsaraDB for Redis</description></item>
+            /// <item><description><b>6</b>: Container Registry</description></item>
+            /// <item><description><b>8</b>: Container Service for Kubernetes</description></item>
+            /// <item><description><b>9</b>: Virtual Private Cloud (VPC)</description></item>
+            /// <item><description><b>11</b>: ActionTrail</description></item>
+            /// <item><description><b>12</b>: Alibaba Cloud CDN</description></item>
+            /// <item><description><b>13</b>: Certificate Management Service</description></item>
+            /// <item><description><b>14</b>: Yunxiao</description></item>
+            /// <item><description><b>15</b>: Resource Access Management (RAM)</description></item>
+            /// <item><description><b>16</b>: Anti-DDoS</description></item>
+            /// <item><description><b>17</b>: Web Application Firewall (WAF)</description></item>
+            /// <item><description><b>18</b>: Object Storage Service (OSS)</description></item>
+            /// <item><description><b>19</b>: PolarDB</description></item>
+            /// <item><description><b>20</b>: ApsaraDB for PostgreSQL</description></item>
+            /// <item><description><b>21</b>: Microservices Engine</description></item>
+            /// <item><description><b>22</b>: File Storage NAS</description></item>
+            /// <item><description><b>23</b>: Data Security Center</description></item>
+            /// <item><description><b>24</b>: Elastic IP Address (EIP)</description></item>
+            /// <item><description><b>25</b>: EIAM</description></item>
+            /// <item><description><b>26</b>: PolarDB-X</description></item>
+            /// <item><description><b>27</b>: Elasticsearch</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -64,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetType { get; set; }
 
             /// <summary>
-            /// <para>Asset structure definition name</para>
+            /// <para>The name of the asset schema definition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACS_ECS_Disk</para>
@@ -74,23 +77,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DataName { get; set; }
 
             /// <summary>
-            /// <para>Current asset structure definition text.</para>
+            /// <para>The text of the current asset schema definition.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;associatedData\&quot;:[{\&quot;assetSubType\&quot;:100,\&quot;assetType\&quot;:0,\&quot;dataName\&quot;:\&quot;ACS_ECS_Instance\&quot;,\&quot;properties\&quot;:[{\&quot;name\&quot;:\&quot;InstanceId\&quot;,\&quot;path\&quot;:\&quot;InstanceId\&quot;}],\&quot;vendor\&quot;:0}],\&quot;description\&quot;:\&quot;The ID of the instance to which the disk is attached.\&quot;,\&quot;example\&quot;:\&quot;i-bp67acfmxazb4q****\&quot;,\&quot;name\&quot;:\&quot;InstanceId\&quot;,\&quot;type\&quot;:\&quot;STRING\&quot;,\&quot;withAssociatedData\&quot;:true},{\&quot;description\&quot;:\&quot;Disk name\&quot;,\&quot;example\&quot;:\&quot;testDiskName\&quot;,\&quot;name\&quot;:\&quot;DiskName\&quot;,\&quot;type\&quot;:\&quot;STRING\&quot;},{\&quot;description\&quot;:\&quot;Only encrypted disks\&quot;,\&quot;example\&quot;:\&quot;false\&quot;,\&quot;name\&quot;:\&quot;Encrypted\&quot;,\&quot;type\&quot;:\&quot;BOOLEAN\&quot;},{\&quot;description\&quot;:\&quot;Disk status\&quot;,\&quot;example\&quot;:\&quot;In_use\&quot;,\&quot;name\&quot;:\&quot;Status\&quot;,\&quot;type\&quot;:\&quot;STRING\&quot;},{\&quot;description\&quot;:\&quot;Disk category\&quot;,\&quot;example\&quot;:\&quot;cloud_ssd\&quot;,\&quot;name\&quot;:\&quot;Category\&quot;,\&quot;type\&quot;:\&quot;STRING\&quot;},{\&quot;description\&quot;:\&quot;Disk type\&quot;,\&quot;example\&quot;:\&quot;system\&quot;,\&quot;name\&quot;:\&quot;Type\&quot;,\&quot;type\&quot;:\&quot;STRING\&quot;},{\&quot;description\&quot;:\&quot;Specifies whether to set an automatic snapshot policy for the disk.\&quot;,\&quot;example\&quot;:\&quot;false\&quot;,\&quot;name\&quot;:\&quot;EnableAutomatedSnapshotPolicy\&quot;,\&quot;type\&quot;:\&quot;BOOLEAN\&quot;},{\&quot;description\&quot;:\&quot;The ID of the automatic snapshot policy.\&quot;,\&quot;example\&quot;:\&quot;sp-bp67acfmxazb4p****\&quot;,\&quot;name\&quot;:\&quot;AutoSnapshotPolicyId\&quot;,\&quot;type\&quot;:\&quot;STRING\&quot;},{\&quot;description\&quot;:\&quot;Disk, local disk, or elastic ephemeral disk ID\&quot;,\&quot;example\&quot;:\&quot;d-bp18um4r4f2fve24****\&quot;,\&quot;name\&quot;:\&quot;DiskId\&quot;,\&quot;type\&quot;:\&quot;STRING\&quot;}]</para>
+            /// <para>[{&quot;associatedData&quot;:[{&quot;assetSubType&quot;:100,&quot;assetType&quot;:0,&quot;dataName&quot;:&quot;ACS_ECS_Instance&quot;,&quot;properties&quot;:[{&quot;name&quot;:&quot;InstanceId&quot;,&quot;path&quot;:&quot;InstanceId&quot;}],&quot;vendor&quot;:0}],&quot;description&quot;:&quot;The ID of the instance to which the disk is attached.&quot;,&quot;example&quot;:&quot;i-bp67acfmxazb4q****&quot;,&quot;name&quot;:&quot;InstanceId&quot;,&quot;type&quot;:&quot;STRING&quot;,&quot;withAssociatedData&quot;:true},{&quot;description&quot;:&quot;Disk name&quot;,&quot;example&quot;:&quot;testDiskName&quot;,&quot;name&quot;:&quot;DiskName&quot;,&quot;type&quot;:&quot;STRING&quot;},{&quot;description&quot;:&quot;Only encrypted disks&quot;,&quot;example&quot;:&quot;false&quot;,&quot;name&quot;:&quot;Encrypted&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;},{&quot;description&quot;:&quot;Disk status&quot;,&quot;example&quot;:&quot;In_use&quot;,&quot;name&quot;:&quot;Status&quot;,&quot;type&quot;:&quot;STRING&quot;},{&quot;description&quot;:&quot;Disk category&quot;,&quot;example&quot;:&quot;cloud_ssd&quot;,&quot;name&quot;:&quot;Category&quot;,&quot;type&quot;:&quot;STRING&quot;},{&quot;description&quot;:&quot;Disk type&quot;,&quot;example&quot;:&quot;system&quot;,&quot;name&quot;:&quot;Type&quot;,&quot;type&quot;:&quot;STRING&quot;},{&quot;description&quot;:&quot;Specifies whether to set an automatic snapshot policy for the disk.&quot;,&quot;example&quot;:&quot;false&quot;,&quot;name&quot;:&quot;EnableAutomatedSnapshotPolicy&quot;,&quot;type&quot;:&quot;BOOLEAN&quot;},{&quot;description&quot;:&quot;The ID of the automatic snapshot policy.&quot;,&quot;example&quot;:&quot;sp-bp67acfmxazb4p****&quot;,&quot;name&quot;:&quot;AutoSnapshotPolicyId&quot;,&quot;type&quot;:&quot;STRING&quot;},{&quot;description&quot;:&quot;Disk, local disk, or elastic ephemeral disk ID&quot;,&quot;example&quot;:&quot;d-bp18um4r4f2fve24****&quot;,&quot;name&quot;:&quot;DiskId&quot;,&quot;type&quot;:&quot;STRING&quot;}]</para>
             /// </summary>
             [NameInMap("Properties")]
             [Validation(Required=false)]
             public string Properties { get; set; }
 
             /// <summary>
-            /// <para>The source of the server. Valid values:</para>
+            /// <para>The server vendor. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: an asset provided by Alibaba Cloud.</description></item>
-            /// <item><description><b>1</b>: a third-party cloud server</description></item>
-            /// <item><description><b>2</b>: a server in a data center</description></item>
-            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, and <b>7</b>: other cloud asset</description></item>
-            /// <item><description><b>8</b>: a lightweight asset</description></item>
+            /// <item><description><b>0</b>: Alibaba Cloud</description></item>
+            /// <item><description><b>1</b>: Off-cloud asset</description></item>
+            /// <item><description><b>2</b>: IDC asset</description></item>
+            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, <b>7</b>: Other cloud assets</description></item>
+            /// <item><description><b>8</b>: Lightweight asset</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -110,7 +113,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListCloudAssetSchemasResponseBodyPageInfo PageInfo { get; set; }
         public class ListCloudAssetSchemasResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page.</para>
+            /// <para>The number of check items returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -120,7 +123,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>Current page number.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -130,7 +133,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per page.</para>
+            /// <para>The number of account asset fingerprint entries to display on each page in paging queries. Default value: <b>10</b>, which indicates that 10 account asset fingerprint entries are displayed on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -152,7 +155,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F8B6F758-BCD4-597A-8A2C-DA5A552C****</para>
@@ -162,9 +165,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. Values: </para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call was successful. </description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
         /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 

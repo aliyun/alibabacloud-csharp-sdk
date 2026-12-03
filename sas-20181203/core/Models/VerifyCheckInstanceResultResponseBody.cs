@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The operation code of the cloud service configuration check task. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Throttling</b>: Throttling.</description></item>
-            /// <item><description><b>ActionTrailUnauthorized</b>: Unauthorized error.</description></item>
+            /// <item><description><b>ActionTrialUnauthorized</b>: Unauthorized error.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

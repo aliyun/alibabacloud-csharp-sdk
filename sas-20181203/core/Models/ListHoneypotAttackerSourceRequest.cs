@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end time in UNIX timestamp format.</para>
+        /// <para>The end time. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1676945366221</para>
@@ -32,8 +32,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SrcIp { get; set; }
 
         /// <summary>
-        /// <para>The start time in UNIX timestamp format.</para>
+        /// <para>The start time. The value is a UNIX timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1674007632124</para>

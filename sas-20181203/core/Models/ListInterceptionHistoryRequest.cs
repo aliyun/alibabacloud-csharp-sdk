@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paged query.</para>
+        /// <para>The page number of the current page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -43,24 +43,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The alert name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>异常访问。</para>
+        /// <para>Unusual access</para>
         /// </summary>
         [NameInMap("HistoryName")]
         [Validation(Required=false)]
         public string HistoryName { get; set; }
 
         /// <summary>
-        /// <para>The types of exception events.</para>
+        /// <para>The type of the unusual event.</para>
         /// </summary>
         [NameInMap("InterceptionTypes")]
         [Validation(Required=false)]
         public List<int?> InterceptionTypes { get; set; }
 
         /// <summary>
-        /// <para>The language type for the request and response messages. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paged query.</para>
+        /// <para>The maximum number of entries to return on each page in a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

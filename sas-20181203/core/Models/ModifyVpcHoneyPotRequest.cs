@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyVpcHoneyPotRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable or disable the honeypot. Valid values:</para>
+        /// <para>Specifies the action to perform on the cloud honeypot instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>disable</b></description></item>
-        /// <item><description><b>enable</b></description></item>
+        /// <item><description><b>disable</b>: Suspends the instance.</description></item>
+        /// <item><description><b>enable</b>: Starts the instance.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -25,9 +25,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string HoneyPotAction { get; set; }
 
         /// <summary>
-        /// <para>The ID of the virtual private cloud (VPC) on which the honeypot is deployed.</para>
+        /// <para>The VPC ID of the cloud honeypot instance to take effect.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeVpcHoneyPotList~~">DescribeVpcHoneyPotList</a> operation to query the IDs of VPCs.</para>
+        /// <para>You can call the <a href="~~DescribeVpcHoneyPotList~~">DescribeVpcHoneyPotList</a> operation to obtain the VPC ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

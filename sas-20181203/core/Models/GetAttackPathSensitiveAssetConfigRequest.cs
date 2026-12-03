@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetAttackPathSensitiveAssetConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the attack path sensitive asset configuration.</para>
+        /// <para>The ID of the sensitive asset setting for the attack path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>apsac-123</para>
@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The configuration type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>asset_instance: asset.</description></item>
+        /// <item><description>asset_instance: Asset.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

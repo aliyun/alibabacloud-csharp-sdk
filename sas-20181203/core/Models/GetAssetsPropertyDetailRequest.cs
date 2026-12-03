@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>lkm</b>: kernel module</description></item>
         /// <item><description><b>autorun</b>: startup item</description></item>
-        /// <item><description><b>web_server</b>: web site.</description></item>
+        /// <item><description><b>web_server</b>: web site</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -36,9 +36,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The aggregation item name of the Asset Fingerprints to query.</para>
+        /// <para>The name of the aggregation item for Asset Fingerprints to query.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~GetAssetsPropertyItem~~">GetAssetsPropertyItem</a> operation to obtain this parameter.</para>
+        /// <para>Invoke the <a href="~~GetAssetsPropertyItem~~">GetAssetsPropertyItem</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,10 +49,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ItemName { get; set; }
 
         /// <summary>
-        /// <para>The language type of the request and response messages. Valid values:</para>
+        /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,9 +63,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The token that marks the starting position for the query. Leave this parameter empty to query from the beginning.</para>
+        /// <para>The token that marks the starting position of the current read operation. If this parameter is left empty, the read operation starts from the beginning.</para>
         /// <remarks>
-        /// <para>Do not specify this parameter for the first call. The response includes the NextToken value for the next call. Each subsequent response contains the NextToken value for the following call.</para>
+        /// <para>You do not need to specify this parameter for the first call. The response to the first call contains the NextToken value for the second call, and the response to each subsequent call contains the NextToken value for the next call.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -76,9 +76,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries per page for a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned per page by default.</para>
+        /// <para>The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned on each page during paging.</para>
         /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
+        /// <para>Do not leave this parameter empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The server name or IP address.</para>
+        /// <para>The name or IP address of the server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.XX.XX</para>
@@ -108,22 +108,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The name of the search criterion. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>remarkItemName</b>: the aggregation item name of Asset Fingerprints. Fuzzy match is supported.</description></item>
+            /// <item><description><b>remarkItemName</b>: the name of the aggregation item for Asset Fingerprints. Fuzzy match is supported.</description></item>
             /// </list>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description><list type="bullet">
-            /// <item><description>When <b>Biz</b> is set to <b>web_server</b>, <b>remarkItemName</b> indicates the domain name.</description></item>
-            /// </list>
-            /// </description></item>
-            /// <item><description><list type="bullet">
-            /// <item><description>When <b>Biz</b> is set to <b>lkm</b>, <b>remarkItemName</b> indicates the module name.</description></item>
-            /// </list>
-            /// </description></item>
-            /// <item><description><list type="bullet">
-            /// <item><description>When <b>Biz</b> is set to <b>autorun</b>, <b>remarkItemName</b> indicates the startup item path.</description></item>
-            /// </list>
-            /// </description></item>
+            /// <item><description>If <b>Biz</b> is set to <b>web_server</b>, <b>remarkItemName</b> specifies the domain name.</description></item>
+            /// <item><description>If <b>Biz</b> is set to <b>lkm</b>, <b>remarkItemName</b> specifies the module name.</description></item>
+            /// <item><description>If <b>Biz</b> is set to <b>autorun</b>, <b>remarkItemName</b> specifies the path of the startup item.</description></item>
             /// </list>
             /// </remarks>
             /// 
@@ -147,10 +138,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to use the NextToken method to retrieve the vulnerability list. If this parameter is used, TotalCount is no longer returned. Valid values:</para>
+        /// <para>Specifies whether to use the NextToken method to retrieve list data. If you use this parameter, TotalCount is not returned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Use the NextToken method.</description></item>
-        /// <item><description><b>false</b>: Do not use the NextToken method.</description></item>
+        /// <item><description><b>true</b>: uses the NextToken method.</description></item>
+        /// <item><description><b>false</b>: does not use the NextToken method.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

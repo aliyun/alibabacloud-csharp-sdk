@@ -10,33 +10,23 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class PublicSyncAndCreateImageScanTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the images. The value of this parameter is in the JSON format and contains the following fields:</para>
+        /// <para>The information about the images to be imported to the asset center. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>RegistryType</b>: the type of the image repository. Valid values:</para>
-        /// <list type="bullet">
+        /// <item><description><b>RegistryType</b>: The type of the image repository. Valid values:<list type="bullet">
         /// <item><description>acr</description></item>
         /// <item><description>harbor</description></item>
         /// <item><description>quay</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><b>RepoId</b>: the ID of the image repository.</para>
-        /// </description></item>
-        /// <item><description><para><b>InstanceId</b>: the ID of the Container Registry instance to which the image repository belongs.</para>
-        /// </description></item>
-        /// <item><description><para><b>RepoNamespace</b>: the namespace to which the image repository belongs.</para>
-        /// </description></item>
-        /// <item><description><para><b>RegionId</b>: the region ID of the image.</para>
-        /// </description></item>
-        /// <item><description><para><b>RepoName</b>: the name of the image repository.</para>
-        /// </description></item>
-        /// <item><description><para><b>Digest</b>: the digest of the image.</para>
-        /// </description></item>
-        /// <item><description><para><b>Tag</b>: the tag that is added to the image.</para>
-        /// </description></item>
-        /// <item><description><para><b>CreateTime</b>: the timestamp when the image was created. Unit: milliseconds.</para>
-        /// </description></item>
-        /// <item><description><para><b>UpdateTime</b>: the timestamp when the image was updated. Unit: milliseconds.</para>
-        /// </description></item>
+        /// <item><description><b>RepoId</b>: The ID of the image repository.</description></item>
+        /// <item><description><b>InstanceId</b>: The ID of the ACR instance.</description></item>
+        /// <item><description><b>RepoNamespace</b>: The namespace of the image repository.</description></item>
+        /// <item><description><b>RegionId</b>: The region ID of the image.</description></item>
+        /// <item><description><b>RepoName</b>: The name of the image repository.</description></item>
+        /// <item><description><b>Digest</b>: The digest of the image.</description></item>
+        /// <item><description><b>Tag</b>: The tag of the image.</description></item>
+        /// <item><description><b>CreateTime</b>: The timestamp when the image was created. Unit: milliseconds.</description></item>
+        /// <item><description><b>UpdateTime</b>: The timestamp when the image was updated. Unit: milliseconds.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -48,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Images { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The IP address of the access source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.X.X</para>

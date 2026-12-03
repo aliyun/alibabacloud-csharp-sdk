@@ -19,13 +19,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The alert notification level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>0: no alert</para>
+            /// <item><description><para>0: No alert.</para>
             /// </description></item>
-            /// <item><description><para>1: reminder</para>
+            /// <item><description><para>1: Reminder.</para>
             /// </description></item>
-            /// <item><description><para>2: suspicious</para>
+            /// <item><description><para>2: Suspicious.</para>
             /// </description></item>
-            /// <item><description><para>3: high-risk</para>
+            /// <item><description><para>3: High-risk.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The file path.</para>
+            /// <para>The path of the file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/data/*</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string FilePath { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the event was first detected. Unit: milliseconds.</para>
+            /// <para>The time when the event was first detected. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1694576692000</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FirstTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the event was handled. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the event was handled. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1694576692000</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? HandleTime { get; set; }
 
             /// <summary>
-            /// <para>The event ID.</para>
+            /// <para>The ID of the event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3719</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string IntranetIp { get; set; }
 
             /// <summary>
-            /// <para>The most recent time when the event occurred. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the event last occurred. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1694576692000</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>WRITE</b>: File write.</description></item>
             /// <item><description><b>READ</b>: File read.</description></item>
             /// <item><description><b>RENAME</b>: File rename.</description></item>
-            /// <item><description><b>CHOWN</b>: Setting the file owner and file group.</description></item>
+            /// <item><description><b>CHOWN</b>: Change of file owner and group.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Operation { get; set; }
 
             /// <summary>
-            /// <para>The operating system type. Valid values:</para>
+            /// <para>The type of the operating system. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>windows</b>: Windows.</description></item>
             /// <item><description><b>linux</b>: Linux.</description></item>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Platform { get; set; }
 
             /// <summary>
-            /// <para>The process path.</para>
+            /// <para>The path of the process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c:/<em>Unity</em></para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ProcPath { get; set; }
 
             /// <summary>
-            /// <para>The process permission.</para>
+            /// <para>The permissions of the process.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rwxr-xr-x</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The rule action. Valid values:</para>
+            /// <para>The action of the rule. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>block</b>: Block.</para>
             /// </description></item>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RuleAction { get; set; }
 
             /// <summary>
-            /// <para>The rule name.</para>
+            /// <para>The name of the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-rule-1</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RuleName { get; set; }
 
             /// <summary>
-            /// <para>The event status. Valid values:</para>
+            /// <para>The status of the event. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>0: Unhandled. </description></item>
             /// <item><description>1: Handled.</description></item>
@@ -268,7 +268,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListFileProtectClientEventResponseBodyPageInfo PageInfo { get; set; }
         public class ListFileProtectClientEventResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of the page to return in a paged query.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -278,7 +278,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries to return on each page in a paged query.</para>
+            /// <para>The maximum number of entries to return per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

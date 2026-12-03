@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListHoneypotRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paged query.</para>
+        /// <para>The page number of the current page when paging is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The list of honeypot IDs.</para>
+        /// <para>The honeypot IDs.</para>
         /// </summary>
         [NameInMap("HoneypotIds")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string NodeName { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page in a paged query.</para>
+        /// <para>The maximum number of entries to return on each page when paging is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

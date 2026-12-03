@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateHoneypotNodeRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to allow the honeypot to access the Internet. Valid values:</para>
+        /// <para>Specifies whether to allow honeypots to access the Internet. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Allowed.</description></item>
         /// <item><description><b>false</b>: Not allowed.</description></item>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string NodeName { get; set; }
 
         /// <summary>
-        /// <para>The list of allowed CIDR blocks. This parameter is required. At least one allowed CIDR block must be specified, such as 0.0.0.0/0. If this parameter is not specified, the API returns InvalidParam (400).</para>
+        /// <para>The allowed CIDR blocks. This parameter is required. You must specify at least one allowed CIDR block, such as 0.0.0.0/0. If this parameter is not specified, the API returns InvalidParam (400).</para>
         /// </summary>
         [NameInMap("SecurityGroupProbeIpList")]
         [Validation(Required=false)]

@@ -22,22 +22,22 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The attack type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>9: SQL Server brute-force attacks</description></item>
-        /// <item><description>5: SSH brute-force attacks</description></item>
-        /// <item><description>6: RDP brute-force attacks</description></item>
-        /// <item><description>101: Java Struts2 attack blocked</description></item>
-        /// <item><description>102: Redis attack blocked</description></item>
-        /// <item><description>103: China Chopper (AntSword) WebShell communication</description></item>
-        /// <item><description>104: China Chopper WebShell communication</description></item>
-        /// <item><description>133: XISE WebShell communication</description></item>
-        /// <item><description>161: WebShell upload</description></item>
-        /// <item><description>209: PHP WebShell upload</description></item>
-        /// <item><description>210: JSP WebShell upload</description></item>
-        /// <item><description>211: ASP WebShell upload</description></item>
-        /// <item><description>215: Special extension WebShell upload</description></item>
-        /// <item><description>ai_webshell: WebShell upload intelligent defense</description></item>
-        /// <item><description>java_common_rce: Java common RCE vulnerability blocked</description></item>
-        /// <item><description>alinet_webrce: Adaptive web attack defense</description></item>
+        /// <item><description>9: SQL Server brute-force attacks.</description></item>
+        /// <item><description>5: SSH brute-force attacks.</description></item>
+        /// <item><description>6: RDP brute-force attacks.</description></item>
+        /// <item><description>101: Java Struts2 attack interception.</description></item>
+        /// <item><description>102: Redis attack interception.</description></item>
+        /// <item><description>103: AntSword WebShell communication.</description></item>
+        /// <item><description>104: China Chopper WebShell communication.</description></item>
+        /// <item><description>133: XISE WebShell communication.</description></item>
+        /// <item><description>161: WebShell upload.</description></item>
+        /// <item><description>209: PHP WebShell upload.</description></item>
+        /// <item><description>210: JSP WebShell upload.</description></item>
+        /// <item><description>211: ASP WebShell upload.</description></item>
+        /// <item><description>215: WebShell upload with special suffix.</description></item>
+        /// <item><description>ai_webshell: Intelligent defense against WebShell upload.</description></item>
+        /// <item><description>java_common_rce: Interception of common Java RCE vulnerabilities.</description></item>
+        /// <item><description>alinet_webrce: Adaptive web attack defense.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AttackType { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return in a paging query.</para>
+        /// <para>The page number of the current page for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The Attack Target Ports of the Attack Target.</para>
+        /// <para>The attack target ports.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9085</para>
@@ -68,8 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DstPort { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the end time.</para>
-        /// <para>This parameter is required. If this parameter is not specified, the API returns HTTP 400.</para>
+        /// <para>The timestamp of the end time. This parameter is required. If it is not provided, the API returns an HTTP 400 error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1753152532550</para>
@@ -79,10 +78,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -93,7 +92,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paging query.</para>
+        /// <para>The maximum number of entries per page for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -103,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The Attack Source IP Addresses.</para>
+        /// <para>The attack source IP addresses.</para>
         /// 
         /// <b>Example:</b>
         /// <para>185.237.96.***</para>
@@ -113,9 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SrcIp { get; set; }
 
         /// <summary>
-        /// <para>The timestamp of the start time.</para>
-        /// <para>This parameter is a UNIX timestamp. Unit: milliseconds.</para>
-        /// <para>This parameter is required. If this parameter is not specified, the API returns HTTP 400.</para>
+        /// <para>The timestamp of the start time. The value is a UNIX timestamp in milliseconds. This parameter is required. If it is not provided, the API returns an HTTP 400 error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1752547732549</para>

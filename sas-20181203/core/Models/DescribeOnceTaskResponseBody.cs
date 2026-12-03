@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeOnceTaskResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeOnceTaskResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of client tasks displayed on the current page for paging.</para>
+            /// <para>The number of client tasks displayed on the current page in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page for paging.</para>
+            /// <para>The current page number in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of client tasks per page for paging. Default value: <b>20</b>, which indicates that each page contains 20 client tasks.</para>
+            /// <para>The number of client tasks per page in a paged query. Default value: <b>20</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -78,18 +78,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The task execution details. This parameter is in JSON format.</para>
             /// <list type="bullet">
-            /// <item><description><b>causeCode</b>: The return code for the troubleshooting cause.</description></item>
-            /// <item><description><b>causeMsg</b>: The return message for the troubleshooting cause.</description></item>
-            /// <item><description><b>resCode</b>: The troubleshooting return code.</description></item>
-            /// <item><description><b>resMsg</b>: The troubleshooting return message.</description></item>
-            /// <item><description><b>problemType</b>: The problem type.</description></item>
-            /// <item><description><b>dispatchType</b>: The task dispatch method.</description></item>
-            /// <item><description><b>uuid</b>: The server UUID.</description></item>
-            /// <item><description><b>instanceId</b>: The server instance ID.</description></item>
-            /// <item><description><b>internetIp</b>: The public IP address of the server.</description></item>
-            /// <item><description><b>intranetIp</b>: The private IP address of the server.</description></item>
-            /// <item><description><b>instanceName</b>: The server instance name.</description></item>
-            /// <item><description><b>url</b>: The download link for the troubleshooting log.</description></item>
+            /// <item><description><b>causeCode</b>: return code for the troubleshooting cause</description></item>
+            /// <item><description><b>causeMsg</b>: return message for the troubleshooting cause</description></item>
+            /// <item><description><b>resCode</b>: troubleshooting return code</description></item>
+            /// <item><description><b>resMsg</b>: troubleshooting return message</description></item>
+            /// <item><description><b>problemType</b>: problem type</description></item>
+            /// <item><description><b>dispatchType</b>: task delivery method</description></item>
+            /// <item><description><b>uuid</b>: server UUID</description></item>
+            /// <item><description><b>instanceId</b>: server instance ID</description></item>
+            /// <item><description><b>internetIp</b>: public IP address of the server</description></item>
+            /// <item><description><b>intranetIp</b>: private IP address of the server</description></item>
+            /// <item><description><b>instanceName</b>: server instance name</description></item>
+            /// <item><description><b>url</b>: download link for the troubleshooting log</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             ///                   &quot;1003&quot;
             ///             ],
             ///             &quot;resMsg&quot;: [
-            ///                   &quot;powershell -executionpolicy bypass -c \&quot;(New-Object Net.WebClient).DownloadFile(\&quot;<a href="http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe%5C%5C">http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe\\</a>&quot;, $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(\&quot;.\\\\aegis_checker.exe\&quot;))\&quot;; \&quot;./aegis_checker.exe -b eyJtb2RlIjoxLCJqc3J2X2RvbWFpbiI6W10sImlzc3VlIjoib2ZmbGluZSIsInVwZGF0ZV9kb21haW4iOltdLCJ1dWlkIjoiaW5ldC1lYWUwNDg2Ny0wMDJmLTQyM2QtYWYwMC1jNzJjZDYyOWIyNDgiLCJjbWRfaWR4IjoiNDRjZThiZWI3ZGYyYTQxMjQ1NGM4ZDc5OTE1ODI1MzMifQ==\&quot;&quot;
+            ///                   &quot;powershell -executionpolicy bypass -c &quot;(New-Object Net.WebClient).DownloadFile(&quot;<a href="http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe%5C">http://aegis.alicdn.com/download/aegis_client_self_check/win32/aegis_checker.exe\</a>&quot;, $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(&quot;.\\aegis_checker.exe&quot;))&quot;; &quot;./aegis_checker.exe -b eyJtb2RlIjoxLCJqc3J2X2RvbWFpbiI6W10sImlzc3VlIjoib2ZmbGluZSIsInVwZGF0ZV9kb21haW4iOltdLCJ1dWlkIjoiaW5ldC1lYWUwNDg2Ny0wMDJmLTQyM2QtYWYwMC1jNzJjZDYyOWIyNDgiLCJjbWRfaWR4IjoiNDRjZThiZWI3ZGYyYTQxMjQ1NGM4ZDc5OTE1ODI1MzMifQ==&quot;&quot;
             ///             ],
             ///             &quot;problemType&quot;: &quot;offline&quot;,
             ///             &quot;uuid&quot;: &quot;inet-eae04867-002f-423d-af00-c72cd629****&quot;
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? SuccessCount { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the task actually ends. Unit: milliseconds.</para>
+            /// <para>The timestamp when the task actually ended. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1650267989000</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string TaskName { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the task actually starts. Unit: milliseconds.</para>
+            /// <para>The timestamp when the task actually started. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649732012000</para>
@@ -196,10 +196,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The task status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Started.</description></item>
-            /// <item><description><b>2</b>: Completed.</description></item>
-            /// <item><description><b>3</b>: Failed.</description></item>
-            /// <item><description><b>4</b>: Timed out.</description></item>
+            /// <item><description><b>1</b>: started</description></item>
+            /// <item><description><b>2</b>: completed</description></item>
+            /// <item><description><b>3</b>: failed</description></item>
+            /// <item><description><b>4</b>: timed out</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -212,12 +212,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The text object of the task status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: Pending.</description></item>
-            /// <item><description><b>START</b>: Started.</description></item>
-            /// <item><description><b>DISPATCH</b>: Self-check command issued.</description></item>
-            /// <item><description><b>SUCCESS</b>: Self-check completed.</description></item>
-            /// <item><description><b>FAIL</b>: Execution failed.</description></item>
-            /// <item><description><b>TIMEOUT</b>: Timed out.</description></item>
+            /// <item><description><b>INIT</b>: pending</description></item>
+            /// <item><description><b>START</b>: started</description></item>
+            /// <item><description><b>DISPATCH</b>: self-check command delivered</description></item>
+            /// <item><description><b>SUCCESS</b>: self-check completed</description></item>
+            /// <item><description><b>FAIL</b>: execution failed</description></item>
+            /// <item><description><b>TIMEOUT</b>: timed out</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

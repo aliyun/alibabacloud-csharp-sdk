@@ -50,8 +50,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies the whitelist status of the process. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: remove from the whitelist</description></item>
-        /// <item><description><b>2</b>: add to the whitelist</description></item>
+        /// <item><description><b>1</b>: remove from whitelist</description></item>
+        /// <item><description><b>2</b>: add to whitelist</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The ID of the policy.</para>
+        /// <para>The policy ID.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeWhiteListStrategyList~~">DescribeWhiteListStrategyList</a> operation to query the ID.</para>
         /// </remarks>

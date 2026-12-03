@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of image information.</para>
+        /// <para>The list of images.</para>
         /// </summary>
         [NameInMap("ImageInstanceList")]
         [Validation(Required=false)]
@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AlarmCount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether security alerts exist for the image. Valid values:</para>
+            /// <para>Specifies whether security alerts exist for the image. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b>: security alerts exist.</description></item>
-            /// <item><description><b>NO</b>: no security alerts exist.</description></item>
+            /// <item><description><b>YES</b>: Security alerts exist.</description></item>
+            /// <item><description><b>NO</b>: No security alerts exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,10 +41,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AlarmStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the image has been deployed. Valid values:</para>
+            /// <para>Specifies whether the image is deployed. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: not deployed.</description></item>
-            /// <item><description><b>1</b>: deployed.</description></item>
+            /// <item><description><b>0</b>: The image is not deployed.</description></item>
+            /// <item><description><b>1</b>: The image is deployed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Deployed { get; set; }
 
             /// <summary>
-            /// <para>The digest value of the image.</para>
+            /// <para>The digest of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>a5ccdd9b166b67e02954aa9b618fe19b7968bd56a15463d2ad7f2643ba5b****</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Digest { get; set; }
 
             /// <summary>
-            /// <para>The endpoint addresses of the image resource.</para>
+            /// <para>The endpoint of the image resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[]</para>
@@ -85,10 +85,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? HcCount { get; set; }
 
             /// <summary>
-            /// <para>The baseline risk status. Valid values:</para>
+            /// <para>Specifies whether baseline risks exist. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NO</b>: no baseline risk exists.</description></item>
-            /// <item><description><b>YES</b>: baseline risk exists.</description></item>
+            /// <item><description><b>NO</b>: No baseline risks exist.</description></item>
+            /// <item><description><b>YES</b>: Baseline risks exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastScanTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region where the image is located.</para>
+            /// <para>The region ID of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -169,12 +169,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The registry type of the image. Valid values:</para>
+            /// <para>The type of the image registry. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>acr</b>: ACR.</description></item>
-            /// <item><description><b>harbor</b>: Harbor.</description></item>
-            /// <item><description><b>quay</b>: Quay.</description></item>
-            /// <item><description><b>CI/CD</b>: CI/CD repository type.</description></item>
+            /// <item><description><b>acr</b>: acr.</description></item>
+            /// <item><description><b>harbor</b>: harbor.</description></item>
+            /// <item><description><b>quay</b>: quay.</description></item>
+            /// <item><description><b>CI/CD</b>: CI/CD repository.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -208,17 +208,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The namespace of the image repository.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>N/A</para>
+            /// <para>sas-demo</para>
             /// </summary>
             [NameInMap("RepoNamespace")]
             [Validation(Required=false)]
             public string RepoNamespace { get; set; }
 
             /// <summary>
-            /// <para>The repository type. Valid values:</para>
+            /// <para>The type of the repository. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>private</b>: private repository.</description></item>
-            /// <item><description><b>public</b>: public repository.</description></item>
+            /// <item><description><b>private</b>: Private repository.</description></item>
+            /// <item><description><b>public</b>: Public repository.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -229,10 +229,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RepoType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a risk exists. Valid values:</para>
+            /// <para>Specifies whether risks exist. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NO</b>: no risk.</description></item>
-            /// <item><description><b>YES</b>: risk exists.</description></item>
+            /// <item><description><b>NO</b>: No risks exist.</description></item>
+            /// <item><description><b>YES</b>: Risks exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RiskStatus { get; set; }
 
             /// <summary>
-            /// <para>The scan progress of the image. Value range: 0 to 100.</para>
+            /// <para>The scan progress of the image. Valid values: 0 to 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -255,9 +255,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The error code of the image scan result. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>TASK_NOT_EXISTS</b>: the task does not exist.</description></item>
-            /// <item><description><b>TASK_NOT_SUPPORT_REGION</b>: the task does not support the region.</description></item>
-            /// <item><description><b>forbid_create_repeat_task</b>: repeated tasks are not allowed.</description></item>
+            /// <item><description><b>TASK_NOT_EXISTS</b>: The task does not exist.</description></item>
+            /// <item><description><b>TASK_NOT_SUPPORT_REGION</b>: The task is not supported in the region.</description></item>
+            /// <item><description><b>forbid_create_repeat_task</b>: Duplicate tasks are not allowed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -268,22 +268,22 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ScaResult { get; set; }
 
             /// <summary>
-            /// <para>The image scan status. Valid values:</para>
+            /// <para>The scan status of the image. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INIT</b>: image scan pending.</description></item>
-            /// <item><description><b>START</b>: image scan started.</description></item>
-            /// <item><description><b>MESSAGE_SEND</b>: image scan message sent.</description></item>
-            /// <item><description><b>START_RUN</b>: image analysis task started.</description></item>
-            /// <item><description><b>DOWNLOAD</b>: image scan downloaded.</description></item>
-            /// <item><description><b>PRE_ANALYZER</b>: image pre-analysis started.</description></item>
-            /// <item><description><b>WEB_SHELL_ANALYZER</b>: image WebShell analysis completed.</description></item>
-            /// <item><description><b>CVE_ANALYZER</b>: image CVE analysis completed.</description></item>
-            /// <item><description><b>BIN_ANALYZER</b>: image binary analysis completed.</description></item>
-            /// <item><description><b>OTHER_ANALYZER</b>: image extended analysis completed.</description></item>
-            /// <item><description><b>SUCCESS</b>: image scan completed.</description></item>
-            /// <item><description><b>PRE_ANALYZER_SUCCESS</b>: image pre-analysis completed.</description></item>
-            /// <item><description><b>FAIL</b>: image scan failed.</description></item>
-            /// <item><description><b>TIMEOUT</b>: image scan timed out.</description></item>
+            /// <item><description><b>INIT</b>: The image scan is pending.</description></item>
+            /// <item><description><b>START</b>: The image scan has started.</description></item>
+            /// <item><description><b>MESSAGE_SEND</b>: The image scan message has been sent.</description></item>
+            /// <item><description><b>START_RUN</b>: The image analysis task has started.</description></item>
+            /// <item><description><b>DOWNLOAD</b>: The image has been downloaded for scanning.</description></item>
+            /// <item><description><b>PRE_ANALYZER</b>: The image pre-analysis has started.</description></item>
+            /// <item><description><b>WEB_SHELL_ANALYZER</b>: The image WebShell analysis is complete.</description></item>
+            /// <item><description><b>CVE_ANALYZER</b>: The image CVE analysis is complete.</description></item>
+            /// <item><description><b>BIN_ANALYZER</b>: The image binary analysis is complete.</description></item>
+            /// <item><description><b>OTHER_ANALYZER</b>: The image extended analysis is complete.</description></item>
+            /// <item><description><b>SUCCESS</b>: The image scan is complete.</description></item>
+            /// <item><description><b>PRE_ANALYZER_SUCCESS</b>: The image pre-analysis is complete.</description></item>
+            /// <item><description><b>FAIL</b>: The image scan failed.</description></item>
+            /// <item><description><b>TIMEOUT</b>: The image scan timed out.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ScaStatus { get; set; }
 
             /// <summary>
-            /// <para>The business tag of the image.</para>
+            /// <para>The tag for the business purpose of the image.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PAI</para>
@@ -304,9 +304,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SourceBizTag { get; set; }
 
             /// <summary>
-            /// <para>The image status. Valid values:</para>
+            /// <para>The status of the image. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>NORMAL</b>: normal.</description></item>
+            /// <item><description><b>NORMAL</b>: Normal.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -347,10 +347,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? VulCount { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether vulnerabilities exist in the image. Valid values:</para>
+            /// <para>Specifies whether vulnerabilities exist in the image. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>YES</b>: vulnerabilities exist.</description></item>
-            /// <item><description><b>NO</b>: no vulnerabilities exist.</description></item>
+            /// <item><description><b>YES</b>: Vulnerabilities exist.</description></item>
+            /// <item><description><b>NO</b>: No vulnerabilities exist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -363,14 +363,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The pagination information of the query result.</para>
+        /// <para>The pagination information of the query results.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public DescribeImageInstancesResponseBodyPageInfo PageInfo { get; set; }
         public class DescribeImageInstancesResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of images displayed on the current page of the returned results.</para>
+            /// <para>The number of images returned on the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -380,7 +380,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page in the paged query.</para>
+            /// <para>The page number of the current page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -390,7 +390,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The number of entries of image information displayed on each page in the paged query.</para>
+            /// <para>The number of images returned on each page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -400,7 +400,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of images.</para>
+            /// <para>The total number of images returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>69</para>
@@ -412,7 +412,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BE120DAB-F4E7-4C53-ADC3-A97578ABF384</para>

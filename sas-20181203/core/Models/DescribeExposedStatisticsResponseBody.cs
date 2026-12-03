@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeExposedStatisticsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The total number of high-risk vulnerabilities that are exposed on the Internet and can be exploited by hackers.</para>
+        /// <para>The total number of high-severity vulnerabilities exposed to the Internet that can be exploited by attackers.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedAsapVulCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of system components (such as OpenSSL and OpenSSH) on your servers that are exposed on the Internet.</para>
+        /// <para>The total number of system components, such as OpenSSL and OpenSSH, on your servers that are exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedComponentCount { get; set; }
 
         /// <summary>
-        /// <para>The number of ApsaraDB for MongoDB database assets exposed on the Internet.</para>
+        /// <para>The number of ApsaraDB for MongoDB database assets exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedDdsCount { get; set; }
 
         /// <summary>
-        /// <para>The number of ECS assets exposed on the Internet.</para>
+        /// <para>The number of ECS assets exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedEcsCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of assets exposed on the Internet.</para>
+        /// <para>The total number of assets exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedInstanceCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of IP addresses exposed on the Internet.</para>
+        /// <para>The total number of IP addresses exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedIpCount { get; set; }
 
         /// <summary>
-        /// <para>The number of ApsaraDB for Redis database assets exposed on the Internet.</para>
+        /// <para>The number of ApsaraDB for Redis database assets exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedKvstoreCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of medium-risk vulnerabilities that are exposed on the Internet and can be exploited by hackers.</para>
+        /// <para>The total number of medium-severity vulnerabilities exposed to the Internet that can be exploited by attackers.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedLaterVulCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of low-risk vulnerabilities that are exposed on the Internet and can be exploited by hackers.</para>
+        /// <para>The total number of low-severity vulnerabilities exposed to the Internet that can be exploited by attackers.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedNntfVulCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of ports exposed on the Internet.</para>
+        /// <para>The total number of ports exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedPortCount { get; set; }
 
         /// <summary>
-        /// <para>The number of RDS database assets exposed on the Internet.</para>
+        /// <para>The number of ApsaraDB RDS database assets exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedRdsCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of system keys on your servers that are exposed on the Internet.</para>
+        /// <para>The total number of system keys on your servers that are exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ExposedWeekPasswordMachineCount { get; set; }
 
         /// <summary>
-        /// <para>The total number of gateway assets (Server Load Balancer and NAT Gateway) exposed on the Internet.</para>
+        /// <para>The total number of gateway assets, such as load balancers and NAT gateways, that are exposed to the Internet.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? GatewayAssetCount { get; set; }
 
         /// <summary>
-        /// <para>The ID of this request, which is a unique identifier generated by Alibaba Cloud for the request. It can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4B897D10-B3CD-4A93-A5FA-591F3ED12A86</para>
