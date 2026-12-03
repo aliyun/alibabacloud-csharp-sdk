@@ -127,11 +127,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
                     public List<string> Keywords { get; set; }
 
                     /// <summary>
-                    /// <para>The trigger type. Valid values:\
-                    /// TurnLimit: Maximum number of interaction turns.\
-                    /// IntelligentVoiceAssistant: Intelligent voice assistant.\
-                    /// InteractiveVoiceResponse: Extension number transfer.\
-                    /// KeyWords: Custom interception.</para>
+                    /// <para>The trigger type. Valid values:<br>TurnLimit: Maximum number of interaction turns.<br>IntelligentVoiceAssistant: Intelligent voice assistant.<br>InteractiveVoiceResponse: Extension number transfer.<br>KeyWords: Custom interception.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>TurnLimit</para>
@@ -155,8 +151,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             }
 
             /// <summary>
-            /// <para>The delay before playing the initial greeting after the call is connected.\
-            /// Unit: milliseconds.</para>
+            /// <para>The delay before playing the initial greeting after the call is connected.<br>Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000</para>
@@ -237,7 +232,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
                 /// <para>The prompt for model generation.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Generate a short transition phrase based on the user\&quot;s latest reply in the following conversation record. The phrase should help the customer service agent connect the conversation naturally and smoothly. Requirements:</para>
+                /// <para>Generate a short transition phrase based on the user&quot;s latest reply in the following conversation record. The phrase should help the customer service agent connect the conversation naturally and smoothly. Requirements:</para>
                 /// <ol>
                 /// <item><description>Use colloquial expressions common in customer service scenarios, and maintain a natural, polite, and neutral tone..</description></item>
                 /// </ol>
@@ -331,8 +326,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
         public UpdateScriptVersionRequestScriptProfile ScriptProfile { get; set; }
         public class UpdateScriptVersionRequestScriptProfile : TeaModel {
             /// <summary>
-            /// <para>The AgentKey of the chatbot.\
-            /// This parameter is required when NluEngine is set to BEEBOT for the current scenario.</para>
+            /// <para>The AgentKey of the chatbot.<br>This parameter is required when NluEngine is set to BEEBOT for the current scenario.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1309723684579735_p_beebot_public</para>
@@ -352,7 +346,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
                 /// <para>The prompt JSON.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;prompts\&quot;:\&quot;I am a chatbot.\&quot;}</para>
+                /// <para>{&quot;prompts&quot;:&quot;I am a chatbot.&quot;}</para>
                 /// </summary>
                 [NameInMap("PromptsJson")]
                 [Validation(Required=false)]
@@ -371,8 +365,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             }
 
             /// <summary>
-            /// <para>The chatbot type.\
-            /// This parameter is required when NluEngine is set to BEEBOT for the current scenario.</para>
+            /// <para>The chatbot type.<br>This parameter is required when NluEngine is set to BEEBOT for the current scenario.</para>
             /// 
             /// <b>Example:</b>
             /// <para>LITE</para>
@@ -382,8 +375,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             public string BuilderType { get; set; }
 
             /// <summary>
-            /// <para>The chatbot ID.\
-            /// This parameter is required when NluEngine is set to BEEBOT for the current scenario.</para>
+            /// <para>The chatbot ID.<br>This parameter is required when NluEngine is set to BEEBOT for the current scenario.</para>
             /// 
             /// <b>Example:</b>
             /// <para>chatbot-cn-MQuyjjb666</para>
@@ -400,8 +392,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             public UpdateScriptVersionRequestScriptProfileFunctionMeta FunctionMeta { get; set; }
             public class UpdateScriptVersionRequestScriptProfileFunctionMeta : TeaModel {
                 /// <summary>
-                /// <para>The ID of the function service.\
-                /// This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
+                /// <para>The ID of the function service.<br>This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>9b752bbb-805a-4d3e-9013-eab5555c3fef</para>
@@ -411,8 +402,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
                 public string FunctionId { get; set; }
 
                 /// <summary>
-                /// <para>The function service name.\
-                /// This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
+                /// <para>The function service name.<br>This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>my_funciton</para>
@@ -422,8 +412,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
                 public string FunctionName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the function trigger.\
-                /// This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
+                /// <para>The name of the function trigger.<br>This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>defaultTrigger</para>
@@ -433,8 +422,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
                 public string HttpTriggerName { get; set; }
 
                 /// <summary>
-                /// <para>The URL of the function trigger.\
-                /// This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
+                /// <para>The URL of the function trigger.<br>This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://chat-xxxxx-v-yewiundukb.cn-hangzhou-xxx.run">http://chat-xxxxx-v-yewiundukb.cn-hangzhou-xxx.run</a></para>
@@ -444,8 +432,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
                 public string HttpTriggerUrl { get; set; }
 
                 /// <summary>
-                /// <para>The region where the function service resides.\
-                /// This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
+                /// <para>The region where the function service resides.<br>This parameter is required when NluEngine is set to FUNCTION for the current scenario.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -457,8 +444,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             }
 
             /// <summary>
-            /// <para>The dialogue model.\
-            /// This parameter is required when NluEngine is set to PROMPTS for the current scenario.</para>
+            /// <para>The dialogue model.<br>This parameter is required when NluEngine is set to PROMPTS for the current scenario.</para>
             /// 
             /// <b>Example:</b>
             /// <para>qwen-plus</para>
@@ -565,9 +551,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             public string NlsEngine { get; set; }
 
             /// <summary>
-            /// <para>The pitch.\
-            /// Valid values: -500 to 500.\
-            /// Default value: 0.</para>
+            /// <para>The pitch.<br>Valid values: -500 to 500.<br>Default value: 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -606,9 +590,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             }
 
             /// <summary>
-            /// <para>The speech rate.\
-            /// Valid values: -500 to 500.\
-            /// Default value: 0.</para>
+            /// <para>The speech rate.<br>Valid values: -500 to 500.<br>Default value: 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -628,9 +610,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             public string Voice { get; set; }
 
             /// <summary>
-            /// <para>The volume.\
-            /// Valid values: 0 to 100.\
-            /// Default value: 50.</para>
+            /// <para>The volume.<br>Valid values: 0 to 100.<br>Default value: 50.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>

@@ -216,9 +216,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
                 public string Prompt { get; set; }
 
                 /// <summary>
-                /// <para>The silence timeout in milliseconds.\
-                /// If the user remains silent beyond this value, the silence timeout prompt is played.\
-                /// Valid values: 2000 to 10000.</para>
+                /// <para>The silence timeout in milliseconds.<br>If the user remains silent beyond this value, the silence timeout prompt is played.<br>Valid values: 2000 to 10000.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5000</para>
@@ -240,7 +238,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
                 /// <para>The prompt for AI-generated transition phrases.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Based on the user\&quot;s latest reply in the conversation record below, generate a short transition phrase to help the agent continue the conversation naturally and smoothly. Requirements:</para>
+                /// <para>Based on the user&quot;s latest reply in the conversation record below, generate a short transition phrase to help the agent continue the conversation naturally and smoothly. Requirements:</para>
                 /// <ol>
                 /// <item><description>Use colloquial expressions common in customer service scenarios, keeping the tone natural, polite, and neutral..</description></item>
                 /// </ol>

@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             /// <para>The label definition.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;name\&quot;:\&quot;Overall Satisfaction\&quot;,\&quot;description\&quot;:\&quot;Collect evaluation information on overall satisfaction with the service\&quot;,\&quot;candidateValues\&quot;:[\&quot;Very Satisfied\&quot;,\&quot;Satisfied\&quot;,\&quot;Average\&quot;,\&quot;Dissatisfied\&quot;,\&quot;Very Dissatisfied\&quot;]},{\&quot;name\&quot;:\&quot;Service Highlights\&quot;,\&quot;description\&quot;:\&quot;Customer description of service highlights or satisfactory aspects\&quot;,\&quot;candidateValues\&quot;:[]},{\&quot;name\&quot;:\&quot;Improvement Suggestions\&quot;,\&quot;description\&quot;:\&quot;Customer description of improvement suggestions\&quot;,\&quot;candidateValues\&quot;:[]},{\&quot;name\&quot;:\&quot;Service Efficiency\&quot;,\&quot;description\&quot;:\&quot;Customer feedback on service response speed and timeliness of service completion\&quot;,\&quot;candidateValues\&quot;:[]},{\&quot;name\&quot;:\&quot;Employee Attitude\&quot;,\&quot;description\&quot;:\&quot;Customer evaluation of the professionalism and attitude of service personnel\&quot;,\&quot;candidateValues\&quot;:[]},{\&quot;name\&quot;:\&quot;Willingness to Choose Again\&quot;,\&quot;description\&quot;:\&quot;Whether the customer is willing to choose again\&quot;,\&quot;candidateValues\&quot;:[\&quot;Yes\&quot;,\&quot;No\&quot;]}]</para>
+            /// <para>[{&quot;name&quot;:&quot;Overall Satisfaction&quot;,&quot;description&quot;:&quot;Collect evaluation information on overall satisfaction with the service&quot;,&quot;candidateValues&quot;:[&quot;Very Satisfied&quot;,&quot;Satisfied&quot;,&quot;Average&quot;,&quot;Dissatisfied&quot;,&quot;Very Dissatisfied&quot;]},{&quot;name&quot;:&quot;Service Highlights&quot;,&quot;description&quot;:&quot;Customer description of service highlights or satisfactory aspects&quot;,&quot;candidateValues&quot;:[]},{&quot;name&quot;:&quot;Improvement Suggestions&quot;,&quot;description&quot;:&quot;Customer description of improvement suggestions&quot;,&quot;candidateValues&quot;:[]},{&quot;name&quot;:&quot;Service Efficiency&quot;,&quot;description&quot;:&quot;Customer feedback on service response speed and timeliness of service completion&quot;,&quot;candidateValues&quot;:[]},{&quot;name&quot;:&quot;Employee Attitude&quot;,&quot;description&quot;:&quot;Customer evaluation of the professionalism and attitude of service personnel&quot;,&quot;candidateValues&quot;:[]},{&quot;name&quot;:&quot;Willingness to Choose Again&quot;,&quot;description&quot;:&quot;Whether the customer is willing to choose again&quot;,&quot;candidateValues&quot;:[&quot;Yes&quot;,&quot;No&quot;]}]</para>
             /// </summary>
             [NameInMap("Labels")]
             [Validation(Required=false)]
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             /// <para>The template details.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;name\&quot;:\&quot;Li Ming\&quot;,\&quot;gender\&quot;:\&quot;Male\&quot;}</para>
+            /// <para>{&quot;name&quot;:&quot;Li Ming&quot;,&quot;gender&quot;:&quot;Male&quot;}</para>
             /// </summary>
             [NameInMap("Schema")]
             [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.OutboundBot20251111.Models
             /// <para>The variable definition.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;name\&quot;:\&quot;name\&quot;,\&quot;description\&quot;:\&quot;Customer name\&quot;},{\&quot;name\&quot;:\&quot;gender\&quot;,\&quot;description\&quot;:\&quot;Customer gender\&quot;}]</para>
+            /// <para>[{&quot;name&quot;:&quot;name&quot;,&quot;description&quot;:&quot;Customer name&quot;},{&quot;name&quot;:&quot;gender&quot;,&quot;description&quot;:&quot;Customer gender&quot;}]</para>
             /// </summary>
             [NameInMap("Variables")]
             [Validation(Required=false)]
