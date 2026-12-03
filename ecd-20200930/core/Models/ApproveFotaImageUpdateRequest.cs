@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the image FOTA upgrade task.</para>
+        /// <para>The ID of the image FOTA upgrade task.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

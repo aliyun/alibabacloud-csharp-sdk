@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class CheckUserTagsResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether the instance has the specified tags.</para>
+        /// <para>Indicates whether user instances have the specified tags.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

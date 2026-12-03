@@ -1626,7 +1626,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms the FOTA upgrade for an image based on the region ID, image ID, and upgrade task identifier.</para>
+        /// <para>Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1676,7 +1676,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms the FOTA upgrade for an image based on the region ID, image ID, and upgrade task identifier.</para>
+        /// <para>Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1726,7 +1726,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms the FOTA upgrade for an image based on the region ID, image ID, and upgrade task identifier.</para>
+        /// <para>Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1744,7 +1744,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms the FOTA upgrade for an image based on the region ID, image ID, and upgrade task identifier.</para>
+        /// <para>Confirms the FOTA upgrade of an image based on the region, image ID, and upgrade task ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3586,7 +3586,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether an instance has the specified tags.</para>
+        /// <para>Checks whether user instances have the specified tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3632,7 +3632,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether an instance has the specified tags.</para>
+        /// <para>Checks whether user instances have the specified tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3678,7 +3678,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether an instance has the specified tags.</para>
+        /// <para>Checks whether user instances have the specified tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3696,7 +3696,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether an instance has the specified tags.</para>
+        /// <para>Checks whether user instances have the specified tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14718,6 +14718,134 @@ namespace AlibabaCloud.SDK.Ecd20200930
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CreateTemplateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates user tags based on the region ID and tag list.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserTagsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserTagsResponse
+        /// </returns>
+        public CreateUserTagsResponse CreateUserTagsWithOptions(CreateUserTagsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tags))
+            {
+                query["Tags"] = request.Tags;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateUserTags",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateUserTagsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates user tags based on the region ID and tag list.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserTagsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserTagsResponse
+        /// </returns>
+        public async Task<CreateUserTagsResponse> CreateUserTagsWithOptionsAsync(CreateUserTagsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tags))
+            {
+                query["Tags"] = request.Tags;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateUserTags",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateUserTagsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates user tags based on the region ID and tag list.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserTagsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserTagsResponse
+        /// </returns>
+        public CreateUserTagsResponse CreateUserTags(CreateUserTagsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateUserTagsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates user tags based on the region ID and tag list.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserTagsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserTagsResponse
+        /// </returns>
+        public async Task<CreateUserTagsResponse> CreateUserTagsAsync(CreateUserTagsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateUserTagsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
