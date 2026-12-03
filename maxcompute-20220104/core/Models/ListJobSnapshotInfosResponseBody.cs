@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListJobSnapshotInfosResponseBodyDataJobInfoList> JobInfoList { get; set; }
             public class ListJobSnapshotInfosResponseBodyDataJobInfoList : TeaModel {
                 /// <summary>
-                /// <para>The requested CPU resources of the job at the snapshot time. Unit: Core.</para>
+                /// <para>The CPU request of the job at the snapshot time. Unit: Core.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>200</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? CpuUsage { get; set; }
 
                 /// <summary>
-                /// <para>The CPU fulfillment rate of the job at the snapshot time, which is calculated as CPU usage divided by requested CPU resources.</para>
+                /// <para>The CPU fulfillment rate of the job at the snapshot time, which is calculated by dividing the CPU usage by the CPU request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.5</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ExtNodeId { get; set; }
 
                 /// <summary>
-                /// <para>The account ID of the task owner.</para>
+                /// <para>The task owner account ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>duty_2</para>
@@ -83,6 +83,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [Validation(Required=false)]
                 public string ExtPlantFrom { get; set; }
 
+                /// <summary>
+                /// <para>The identifier of the external platform from which the job was submitted, such as DataWorks.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>dataworks</para>
+                /// </summary>
                 [NameInMap("extPlatformId")]
                 [Validation(Required=false)]
                 public string ExtPlatformId { get; set; }
@@ -138,7 +144,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? MaxMemoryPct { get; set; }
 
                 /// <summary>
-                /// <para>The requested memory resources of the job at the snapshot time. Unit: MB.</para>
+                /// <para>The memory request of the job at the snapshot time. Unit: MB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>409600</para>
@@ -158,7 +164,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? MemoryUsage { get; set; }
 
                 /// <summary>
-                /// <para>The memory fulfillment rate of the job at the snapshot time, which is calculated as memory usage divided by requested memory resources.</para>
+                /// <para>The memory fulfillment rate of the job at the snapshot time, which is calculated by dividing the memory usage by the memory request.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -168,7 +174,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? MemoryUsageToRequestRatio { get; set; }
 
                 /// <summary>
-                /// <para>The CPU usage ratio of a subscription job at the snapshot time, which is calculated as CPU usage divided by the sum of reserved CPU and elastic reserved CPU. This parameter is not returned for pay-as-you-go jobs.</para>
+                /// <para>The CPU usage ratio of a subscription job at the snapshot time, which is calculated by dividing the CPU usage by the sum of reserved CPU and elastic reserved CPU. This parameter is not available for pay-as-you-go jobs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.6</para>
@@ -178,7 +184,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? MinCpuPct { get; set; }
 
                 /// <summary>
-                /// <para>The memory usage ratio of a subscription job at the observation time, which is calculated as memory usage divided by the sum of reserved memory and elastic reserved memory. This parameter is not returned for pay-as-you-go jobs.</para>
+                /// <para>The memory usage ratio of a subscription job at the observation time, which is calculated by dividing the memory usage by the sum of reserved memory and elastic reserved memory. This parameter is not available for pay-as-you-go jobs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.6</para>
@@ -238,7 +244,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Region { get; set; }
 
                 /// <summary>
-                /// <para>The time when the job started running.</para>
+                /// <para>The time when the job started to run.</para>
                 /// <remarks>
                 /// <para>The time when the job obtained the first compute resource. The value is a UNIX timestamp in seconds.</para>
                 /// </remarks>
@@ -251,7 +257,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? RunningAtTime { get; set; }
 
                 /// <summary>
-                /// <para>The running duration, which is the time from when the job started running to the snapshot time. If the job has not started running, this parameter is empty. Unit: s.</para>
+                /// <para>The running duration, which is the time from the start time to the snapshot time. If the job has not started, this parameter is empty. Unit: s.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>43</para>
@@ -271,7 +277,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Signature { get; set; }
 
                 /// <summary>
-                /// <para>The snapshot time. The value is a UNIX timestamp, Unit: s.</para>
+                /// <para>The snapshot time. The value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1736821848</para>
@@ -283,7 +289,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <summary>
                 /// <para>The job status.</para>
                 /// <remarks>
-                /// <para>The status of a job in a snapshot is always running.</para>
+                /// <para>The status of a snapshot job is always running.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -294,7 +300,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The time when the job was submitted. The value is a UNIX timestamp, Unit: s.</para>
+                /// <para>The time when the job was submitted. The value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1736821785</para>
@@ -314,7 +320,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string TenantId { get; set; }
 
                 /// <summary>
-                /// <para>The total duration, which is the time from when the job was submitted to the snapshot time. Unit: s.</para>
+                /// <para>The total duration, which is the time from the submission time to the snapshot time. Unit: s.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>63</para>
@@ -324,7 +330,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? TotalTime { get; set; }
 
                 /// <summary>
-                /// <para>The waiting duration, which is the time from when the job was submitted to when it started running. If the job has not started running, the value is the time from when the job was submitted to the snapshot time. Unit: s.</para>
+                /// <para>The waiting duration, which is the time from the submission time to the start time of the job. If the job has not started, this is the time from the submission time to the snapshot time. Unit: s.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -392,9 +398,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <list type="bullet">
         /// <item><description>1xx: Informational. The request was received and is being processed.</description></item>
         /// <item><description>2xx: Success. The request was successfully received, understood, and accepted by the server.</description></item>
-        /// <item><description>3xx: Redirection. The request was redirected, and further action is required to complete it.</description></item>
-        /// <item><description>4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</description></item>
-        /// <item><description>5xx: Server error. The server failed to fulfill the request due to other reasons.</description></item>
+        /// <item><description>3xx: Redirection. The request was redirected, and further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client Error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</description></item>
+        /// <item><description>5xx: Server Error. The server failed to fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

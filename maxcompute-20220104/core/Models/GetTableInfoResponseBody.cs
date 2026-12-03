@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetTableInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response result.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetTableInfoResponseBodyData Data { get; set; }
         public class GetTableInfoResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether automatic refresh of the materialized view is enabled. This parameter is returned only when the type is materialized view.</para>
+            /// <para>Specifies whether automatic refresh is enabled for the materialized view. This parameter is returned only for materialized views.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public bool? AutoRefreshEnabled { get; set; }
 
             /// <summary>
-            /// <para>The clustering properties. This parameter is returned only when the table type is clustered table.</para>
+            /// <para>The clustering properties. This parameter is returned only for clustered tables.</para>
             /// </summary>
             [NameInMap("clusterInfo")]
             [Validation(Required=false)]
@@ -115,10 +115,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string CreateTableDDL { get; set; }
 
             /// <summary>
-            /// <para>The creation time. The time is in ISO 8601 format and in the UTC time zone.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2022-01-17T07:07:47Z</para>
+            /// <para>1782409156000</para>
             /// </summary>
             [NameInMap("creationTime")]
             [Validation(Required=false)]
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? FileNum { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the table is an external table. This parameter is returned only when the type is table.</para>
+            /// <para>Indicates whether the object is an external table. This parameter is returned only for tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public bool? IsExternalTable { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the data in the materialized view is invalid due to changes in the source table data. This parameter is returned only when the type is materialized view.</para>
+            /// <para>Indicates whether the data of the materialized view is invalid due to changes in the source table data. This parameter is returned only for materialized views.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -165,40 +165,40 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public bool? IsOutdated { get; set; }
 
             /// <summary>
-            /// <para>The time when the data of the table or view was last accessed. This parameter is returned only when the table is a non-partitioned table.</para>
+            /// <para>The last data access time of the table or view. This parameter is returned only for non-partitioned tables.</para>
             /// <remarks>
-            /// <para>This data has been gradually collected since July 2023. If the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.</para>
+            /// <para>This data has been collected gradually since July 2023. The last_access_time cannot be collected if the table has not been accessed after the upgrade, or if it is accessed through ALGO jobs or Hologres direct reads.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
-            /// <para>2023-11-21T02:05:56Z</para>
+            /// <para>1782409157000</para>
             /// </summary>
             [NameInMap("lastAccessTime")]
             [Validation(Required=false)]
             public long? LastAccessTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the DDL statement of the table or view was last modified.</para>
+            /// <para>The last DDL modification time of the table or view.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2023-11-21T02:05:56Z</para>
+            /// <para>1782409157000</para>
             /// </summary>
             [NameInMap("lastDDLTime")]
             [Validation(Required=false)]
             public long? LastDDLTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the data of the table or view was last modified. The time is in ISO 8601 format and in the UTC time zone.</para>
+            /// <para>The last data modification time of the table or view. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2023-11-21T02:05:56Z</para>
+            /// <para>1782409156000</para>
             /// </summary>
             [NameInMap("lastModifiedTime")]
             [Validation(Required=false)]
             public long? LastModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The lifecycle in days.</para>
+            /// <para>The lifecycle, in days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>-1</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Lifecycle { get; set; }
 
             /// <summary>
-            /// <para>The external table location. This parameter is returned only when the type is external table.</para>
+            /// <para>The external table location. This parameter is returned only for external tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>oss://oss-cn-hangzhou-internal.aliyuncs.com/oss-mc-test/Demo1/</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Location { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the table is a &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations">materialized view</a>
+            /// <para>Indicates whether the object is a &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations">materialized view</a>
             /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations">materialized view</a>.</para>
             /// 
             /// <b>Example:</b>
@@ -289,7 +289,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only when the type is external table.</para>
+            /// <para>The ARN of AliyunODPSDefaultRole in RAM. This parameter is returned only for external tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acs:ram::xxxxx:role/aliyunodpsdefaultrole</para>
@@ -299,7 +299,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string OdpsPropertiesRolearn { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether to ignore the header. This parameter is returned only when the type is external table.</para>
+            /// <para>Specifies whether to ignore the header. This parameter is returned only for external tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -309,7 +309,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public bool? OdpsSqlTextOptionFlushHeader { get; set; }
 
             /// <summary>
-            /// <para>The number of header lines to ignore. This parameter is returned only when the type is external table.</para>
+            /// <para>The number of header lines to ignore. This parameter is returned only for external tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -319,7 +319,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? OdpsTextOptionHeaderLinesCount { get; set; }
 
             /// <summary>
-            /// <para>The account information of the owner of the table or view.</para>
+            /// <para>The owner account of the table or view.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALIYUN$odps****@aliyunid.com</para>
@@ -360,7 +360,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The partition name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>ds=\&quot;20190130\&quot;</para>
+                /// <para>ds=&quot;20190130&quot;</para>
                 /// </summary>
                 [NameInMap("name")]
                 [Validation(Required=false)]
@@ -399,7 +399,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string ProjectName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether query rewrite through the materialized view is allowed. This parameter is returned only when the type is materialized view.</para>
+            /// <para>Specifies whether query rewrite through the materialized view is allowed. This parameter is returned only for materialized views.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -419,7 +419,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Schema { get; set; }
 
             /// <summary>
-            /// <para>The data size of the table. If the table is a non-partitioned table, the value is the data size of the table. If the table is a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in the partitioned table. Unit: bytes.</para>
+            /// <para>The data size of the table. For a non-partitioned table, the value is the data size of the table. For a partitioned table, the system does not calculate the data size of the table, and the value is NULL. The PARTITIONS view contains the data size of each partition in a partitioned table. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5372</para>
@@ -429,7 +429,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? Size { get; set; }
 
             /// <summary>
-            /// <para>The external table parser. This parameter is returned only when the type is external table.</para>
+            /// <para>The external table parser. This parameter is returned only for external tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>com.aliyun.odps.CsvStorageHandler</para>
@@ -450,7 +450,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string TableLabel { get; set; }
 
             /// <summary>
-            /// <para>The name of the Tablestore table to be accessed. This parameter is returned only when the type is external table.</para>
+            /// <para>The name of the Tablestore table to be accessed. This parameter is returned only for external tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ots_tpch_orders</para>
@@ -460,7 +460,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string TablesotreTableName { get; set; }
 
             /// <summary>
-            /// <para>The columns of the Tablestore table to be accessed by MaxCompute, including the primary key columns and attribute columns. This parameter is returned only when the type is external table.</para>
+            /// <para>The columns of the Tablestore table to be accessed by MaxCompute, including primary key columns and attribute columns. This parameter is returned only for external tables.</para>
             /// 
             /// <b>Example:</b>
             /// <para>o_orderkey,o_orderdate,o_custkey,o_orderstatus,o_totalprice</para>
@@ -474,7 +474,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// <list type="bullet">
             /// <item><description><b>internal</b>: Internal table.</description></item>
             /// <item><description><b>external</b>: External table.</description></item>
-            /// <item><description><b>view</b>: View.</description></item>
+            /// <item><description><b>virtualView</b>: View.</description></item>
             /// <item><description><b>materializedView</b>: &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/materialized-view-operations">Materialized view</a>
             /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/user-guide/materialized-view-operations">Materialized view</a>.</description></item>
             /// </list>
@@ -487,7 +487,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The statement used to create the view. This parameter is returned only when the type is view.</para>
+            /// <para>The statement used to create the view. This parameter is returned only for views.</para>
             /// 
             /// <b>Example:</b>
             /// <para>select shop_name, sum(total_price) from sale_detail group by shop_name</para>

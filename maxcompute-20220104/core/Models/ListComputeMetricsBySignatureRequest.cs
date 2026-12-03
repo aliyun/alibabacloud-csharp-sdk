@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListComputeMetricsBySignatureRequest : TeaModel {
         /// <summary>
-        /// <para>The end time for the query. This value is a UNIX timestamp representing milliseconds.</para>
+        /// <para>The end date. The value is a UNIX timestamp in milliseconds. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1718590596556</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string JobOwner { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The project names.</para>
+        /// <para>The list of instance names.</para>
         /// </summary>
         [NameInMap("projectNames")]
         [Validation(Required=false)]
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Signature { get; set; }
 
         /// <summary>
-        /// <para>The start time for the query. This value is a UNIX timestamp representing milliseconds.</para>
+        /// <para>The start date. The value is a UNIX timestamp in milliseconds. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1715393576201</para>
@@ -87,9 +87,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? StartDate { get; set; }
 
         /// <summary>
-        /// <para>The metering type.</para>
+        /// <para>The metering type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>ComputationSql</c>: the metering data of SQL jobs that are performed on internal tables.</description></item>
+        /// <item><description>ComputationSql: the metering data of SQL jobs that operate on internal tables.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("types")]

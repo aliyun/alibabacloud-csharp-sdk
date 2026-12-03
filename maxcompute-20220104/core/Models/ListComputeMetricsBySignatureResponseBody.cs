@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListComputeMetricsBySignatureResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data payload of the response.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries on the current page.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -37,21 +37,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>An array containing the compute metrics for each signature.</para>
+            /// <para>The list of signature-level statistics.</para>
             /// </summary>
             [NameInMap("signatureComputeMetrics")]
             [Validation(Required=false)]
             public List<ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics> SignatureComputeMetrics { get; set; }
             public class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetrics : TeaModel {
                 /// <summary>
-                /// <para>A list of instances.</para>
+                /// <para>The list of instances.</para>
                 /// </summary>
                 [NameInMap("instances")]
                 [Validation(Required=false)]
                 public List<ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstances> Instances { get; set; }
                 public class ListComputeMetricsBySignatureResponseBodyDataSignatureComputeMetricsInstances : TeaModel {
                     /// <summary>
-                    /// <para>The end time of the instance.</para>
+                    /// <para>The end time of the job execution. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1766780295000</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string InstanceId { get; set; }
 
                     /// <summary>
-                    /// <para>The start time of the instance.</para>
+                    /// <para>The start time of the job execution. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1765765291000</para>
@@ -83,14 +83,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>A list of project names.</para>
+                /// <para>The list of instance names.</para>
                 /// </summary>
                 [NameInMap("projectNames")]
                 [Validation(Required=false)]
                 public List<string> ProjectNames { get; set; }
 
                 /// <summary>
-                /// <para>The signature of the SQL job.</para>
+                /// <para>The SQL job signature.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>YF3JMiEXEvZVmGzUXz6G4MtWVJk=</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Unit { get; set; }
 
                 /// <summary>
-                /// <para>The compute usage.</para>
+                /// <para>The usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>32.67767215706408</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries that match the query.</para>
+            /// <para>The total number of returned entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60</para>
@@ -134,18 +134,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The HTTP status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>1xx</c>: Informational - The server has received the request and is processing it.</para>
-        /// </description></item>
-        /// <item><description><para><c>2xx</c>: Success - The server successfully received, understood, and accepted the request.</para>
-        /// </description></item>
-        /// <item><description><para><c>3xx</c>: Redirection - Further action is required to complete the request.</para>
-        /// </description></item>
-        /// <item><description><para><c>4xx</c>: Client Error - The request contains invalid syntax or cannot be fulfilled.</para>
-        /// </description></item>
-        /// <item><description><para><c>5xx</c>: Server Error - The server failed to fulfill a valid request.</para>
-        /// </description></item>
+        /// <item><description>1xx: Informational response. The request was received and is being processed.</description></item>
+        /// <item><description>2xx: Success. The request was successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection. The request was redirected, and further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled.</description></item>
+        /// <item><description>5xx: Server error. The server failed to fulfill the request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

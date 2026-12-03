@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.</para>
+                /// <para>The MaxCompute schema corresponding to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. The default value is the same as the source database name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>default</para>
@@ -306,7 +306,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PageNum { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The page size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

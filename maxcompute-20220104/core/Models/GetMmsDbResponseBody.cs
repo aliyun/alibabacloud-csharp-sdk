@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetMmsDbResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetMmsDbResponseBodyData Data { get; set; }
         public class GetMmsDbResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The database description.</para>
+            /// <para>The description of the database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>for mms_test</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The MaxCompute schema corresponding to the source database. If the destination MaxCompute project does not enable the schema layer, this value is null. By default, this value matches the source database name.</para>
+            /// <para>The MaxCompute schema that corresponds to the source database. If the schema layer is not enabled for the destination MaxCompute project, this value is null. By default, this value is the same as the name of the source database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DstProjectName { get; set; }
 
             /// <summary>
-            /// <para>Other information stored in JSON format.</para>
+            /// <para>The additional information stored in JSON format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Extra { get; set; }
 
             /// <summary>
-            /// <para>The database ID.</para>
+            /// <para>The ID of the database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>63</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The last DDL time.</para>
+            /// <para>last ddl time</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-17 15:44:42</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Location { get; set; }
 
             /// <summary>
-            /// <para>The database name.</para>
+            /// <para>The name of the database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mms_test</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? NumRows { get; set; }
 
             /// <summary>
-            /// <para>The database owner.</para>
+            /// <para>The owner of the database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>System user</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? Partitions { get; set; }
 
             /// <summary>
-            /// <para>The partitions that are being migrated.</para>
+            /// <para>The partitions being migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>200</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PartitionsDoing { get; set; }
 
             /// <summary>
-            /// <para>The number of partitions whose migration is complete.</para>
+            /// <para>The partitions that have been migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1400</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PartitionsDone { get; set; }
 
             /// <summary>
-            /// <para>The partitions that failed during migration.</para>
+            /// <para>The partitions that failed to migrate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>400</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PartitionsFailed { get; set; }
 
             /// <summary>
-            /// <para>The size of the database in bytes.</para>
+            /// <para>The size of the database data, in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>323232332</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? Tables { get; set; }
 
             /// <summary>
-            /// <para>The tables that are being migrated.</para>
+            /// <para>The tables being migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? TablesDoing { get; set; }
 
             /// <summary>
-            /// <para>Tables for which migration has completed</para>
+            /// <para>The tables that have been migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120</para>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? TablesFailed { get; set; }
 
             /// <summary>
-            /// <para>The tables whose migration is partially complete.</para>
+            /// <para>The tables that are partially migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? TablesPartDone { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the metadata is updated.</para>
+            /// <para>Indicates whether the metadata has been updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>90D64EB6-2962-5B1C-A039-BC41C8176C7F</para>

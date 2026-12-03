@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class CreateComputeQuotaPlanResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>Returns success if the operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -42,16 +42,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>1xx: informational response. The request is received and is being processed.</para>
-        /// </description></item>
-        /// <item><description><para>2xx: success. The request is successfully received, understood, and accepted by the server.</para>
-        /// </description></item>
-        /// <item><description><para>3xx: redirection. The request is redirected, and further actions are required to complete the request.</para>
-        /// </description></item>
-        /// <item><description><para>4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.</para>
-        /// </description></item>
-        /// <item><description><para>5xx: server error. The server cannot meet requirements due to other reasons.</para>
-        /// </description></item>
+        /// <item><description>1xx: Informational - The request was received and is being processed.</description></item>
+        /// <item><description>2xx: Success - The request was successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection - The request was redirected, and further action is required to complete it.</description></item>
+        /// <item><description>4xx: Client error - The request contains bad syntax, invalid parameters, or cannot be fulfilled due to specific request conditions.</description></item>
+        /// <item><description>5xx: Server error - The server failed to fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -62,7 +57,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0b87b7e716665825896565060e87a4</para>

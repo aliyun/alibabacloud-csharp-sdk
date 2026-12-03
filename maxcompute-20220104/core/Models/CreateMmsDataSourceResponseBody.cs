@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public CreateMmsDataSourceResponseBodyData Data { get; set; }
         public class CreateMmsDataSourceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The data source ID.</para>
+            /// <para>The ID of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>18</para>

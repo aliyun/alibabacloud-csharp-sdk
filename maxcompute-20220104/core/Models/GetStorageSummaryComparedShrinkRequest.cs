@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetStorageSummaryComparedShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The start date.</para>
+        /// <para>The start date.
+        /// The format is YYYYMMDD.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +22,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string BeginDate { get; set; }
 
         /// <summary>
-        /// <para>The end date.</para>
+        /// <para>The end date.
+        /// The format is YYYYMMDD.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,7 +51,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The tenant ID. You can log on to the MaxCompute console and choose <b>Tenant Property</b> in the navigation pane on the left to view the tenant ID.</para>
+        /// <para>The tenant ID. To view the tenant ID, log on to the MaxCompute console and choose <b>Tenant Management</b> &gt; <b>Tenant Properties</b> in the left-side navigation pane.</para>
         /// 
         /// <b>Example:</b>
         /// <para>483212237127906</para>

@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListComputeQuotaPlanResponseBodyDataPlanList> PlanList { get; set; }
             public class ListComputeQuotaPlanResponseBodyDataPlanList : TeaModel {
                 /// <summary>
-                /// <para>The time when the plan was created.</para>
+                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1731394621890</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Cluster { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the quota was created.</para>
+                    /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1730247361356</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public long? CreateTime { get; set; }
 
                     /// <summary>
-                    /// <para>The creator of the resource. This is the UID of an Alibaba Cloud account.</para>
+                    /// <para>The UID of the Alibaba Cloud account that created the resource.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>672863518</para>
@@ -128,14 +128,42 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     [Validation(Required=false)]
                     public ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter Parameter { get; set; }
                     public class ListComputeQuotaPlanResponseBodyDataPlanListQuotaParameter : TeaModel {
+                        /// <summary>
+                        /// <para>The auto-scaling upper limit in compute units (CUs) for general-purpose CPU computing of the level-1 quota. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit for general-purpose CPU computing of a level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>10</para>
+                        /// </summary>
+                        [NameInMap("autoScaleCPULimit")]
+                        [Validation(Required=false)]
+                        public long? AutoScaleCPULimit { get; set; }
+
+                        /// <summary>
+                        /// <para>The number of elastic reserved CUs.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>0</para>
+                        /// </summary>
                         [NameInMap("elasticReservedCU")]
                         [Validation(Required=false)]
                         public long? ElasticReservedCU { get; set; }
 
+                        /// <summary>
+                        /// <para>The maximum number of CUs.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>0</para>
+                        /// </summary>
                         [NameInMap("maxCU")]
                         [Validation(Required=false)]
                         public long? MaxCU { get; set; }
 
+                        /// <summary>
+                        /// <para>The minimum number of CUs.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>0</para>
+                        /// </summary>
                         [NameInMap("minCU")]
                         [Validation(Required=false)]
                         public long? MinCU { get; set; }
@@ -180,7 +208,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public string Cluster { get; set; }
 
                         /// <summary>
-                        /// <para>The time when the quota was created.</para>
+                        /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1730946421757</para>
@@ -190,7 +218,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public long? CreateTime { get; set; }
 
                         /// <summary>
-                        /// <para>The creator of the resource. This is the UID of an Alibaba Cloud account.</para>
+                        /// <para>The UID of the Alibaba Cloud account that created the resource.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>672863518</para>
@@ -247,14 +275,42 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         [Validation(Required=false)]
                         public ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter Parameter { get; set; }
                         public class ListComputeQuotaPlanResponseBodyDataPlanListQuotaSubQuotaInfoListParameter : TeaModel {
+                            /// <summary>
+                            /// <para>The auto-scaling upper limit in CUs for general-purpose CPU computing of the level-2 quota. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call the UpdateComputeQuotaPlan operation, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit for the level-2 quota for general-purpose CPU computing cannot be a positive number.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>5</para>
+                            /// </summary>
+                            [NameInMap("autoScaleCPULimit")]
+                            [Validation(Required=false)]
+                            public long? AutoScaleCPULimit { get; set; }
+
+                            /// <summary>
+                            /// <para>The number of elastic reserved CUs.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>0</para>
+                            /// </summary>
                             [NameInMap("elasticReservedCU")]
                             [Validation(Required=false)]
                             public long? ElasticReservedCU { get; set; }
 
+                            /// <summary>
+                            /// <para>The maximum number of CUs.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>0</para>
+                            /// </summary>
                             [NameInMap("maxCU")]
                             [Validation(Required=false)]
                             public long? MaxCU { get; set; }
 
+                            /// <summary>
+                            /// <para>The minimum number of CUs.</para>
+                            /// 
+                            /// <b>Example:</b>
+                            /// <para>0</para>
+                            /// </summary>
                             [NameInMap("minCU")]
                             [Validation(Required=false)]
                             public long? MinCU { get; set; }
@@ -324,7 +380,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string TenantId { get; set; }
 
                     /// <summary>
-                    /// <para>This corresponds to the resourceSystemType field of the control cluster.</para>
+                    /// <para>The resourceSystemType field of the corresponding control cluster.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>FUXI_ONLINE</para>

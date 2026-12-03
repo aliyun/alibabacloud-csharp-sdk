@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public CreateMmsJobResponseBodyData Data { get; set; }
         public class CreateMmsJobResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the asynchronous task that is created for the migration job.</para>
+            /// <para>The ID of the asynchronous task for creating the migration job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>

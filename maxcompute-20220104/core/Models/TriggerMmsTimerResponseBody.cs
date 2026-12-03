@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class TriggerMmsTimerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the timer.</para>
+        /// <para>timer id</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

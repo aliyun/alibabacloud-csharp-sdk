@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class DeleteRoleResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data. A value of <c>success</c> indicates that the operation succeeded.</para>
+        /// <para>The returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

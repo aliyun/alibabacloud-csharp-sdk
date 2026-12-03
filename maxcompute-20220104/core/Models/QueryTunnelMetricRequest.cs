@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class QueryTunnelMetricRequest : TeaModel {
         /// <summary>
-        /// <para>A list of HTTP status codes for requests.</para>
+        /// <para>The list of HTTP status codes of the requests.</para>
         /// </summary>
         [NameInMap("codeList")]
         [Validation(Required=false)]
         public List<int?> CodeList { get; set; }
 
         /// <summary>
-        /// <para>A list of grouping criteria.</para>
+        /// <para>The list of grouping criteria.</para>
         /// </summary>
         [NameInMap("groupList")]
         [Validation(Required=false)]
         public List<string> GroupList { get; set; }
 
         /// <summary>
-        /// <para>A list of operation types.</para>
+        /// <para>The list of operation types.</para>
         /// </summary>
         [NameInMap("operationList")]
         [Validation(Required=false)]
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Project { get; set; }
 
         /// <summary>
-        /// <para>The nickname of the level-2 Tunnel quota.</para>
-        /// <para>The nickname of a shared quota is <c>default</c>.</para>
-        /// <para>The format of a dedicated quota nickname is <c>quotaNickname#subQuotaNickname</c>.</para>
+        /// <para>The nickname of the Tunnel level-2 quota.</para>
+        /// <para>The nickname of a shared quota is default.</para>
+        /// <para>The nickname of an exclusive quota is in the format of quotaNickname#subQuotaNickname.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -53,17 +53,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string QuotaNickname { get; set; }
 
         /// <summary>
-        /// <para>A list of table names.</para>
-        /// <para>The tables belong to a project. Therefore, if <c>tableList</c> is not empty, <c>project</c> cannot be empty.</para>
+        /// <para>The list of table names.</para>
+        /// <para>Tables belong to a project. Therefore, if tableList is not empty, project cannot be empty.</para>
         /// </summary>
         [NameInMap("tableList")]
         [Validation(Required=false)]
         public List<string> TableList { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of data entries to return.</para>
-        /// <para>This parameter takes effect when the grouping criterion includes <c>table</c> or <c>ip</c>.</para>
-        /// <para>The default value is 10. The maximum value is 100.</para>
+        /// <para>The limit on the number of data records.</para>
+        /// <para>This parameter takes effect when the grouping criterion includes table or ip.</para>
+        /// <para>Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? TopN { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range for the query.</para>
+        /// <para>The end time of the query time range. The value is a UNIX timestamp in seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range for the query.</para>
+        /// <para>The start time of the query time range. The value is a UNIX timestamp in seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -95,8 +95,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The data aggregation policy. The default value is <c>max</c>.</para>
-        /// <para>Data is collected at a frequency of 1 minute. If you query data over a long time range, the automatic step size for data display may exceed 1 minute. In this case, metrics are aggregated. This parameter specifies the aggregation logic.</para>
+        /// <para>The data aggregation strategy. Default value: max.</para>
+        /// <para>The data collection frequency is 1 minute. When the query time range is large, the adaptive step size for data display exceeds 1 minute, and the metrics are aggregated. This parameter specifies the data aggregation logic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>max</para>

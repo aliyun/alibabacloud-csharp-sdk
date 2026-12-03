@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class SumComputeMetricsByUsageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The usage data for each metering type.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<SumComputeMetricsByUsageResponseBodyData> Data { get; set; }
         public class SumComputeMetricsByUsageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The daily usage statistics.</para>
+            /// <para>The list of daily usage statistics.</para>
             /// </summary>
             [NameInMap("dailyComputeMetrics")]
             [Validation(Required=false)]
             public List<SumComputeMetricsByUsageResponseBodyDataDailyComputeMetrics> DailyComputeMetrics { get; set; }
             public class SumComputeMetricsByUsageResponseBodyDataDailyComputeMetrics : TeaModel {
                 /// <summary>
-                /// <para>The date of the usage, in <c>yyyyMMdd</c> format.</para>
+                /// <para>The statistics date. The format is yyyyMMdd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20260413</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DateTime { get; set; }
 
                 /// <summary>
-                /// <para>The unit of compute usage.</para>
+                /// <para>The unit of computing usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GBCplx</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Unit { get; set; }
 
                 /// <summary>
-                /// <para>The total usage for the day.</para>
+                /// <para>The usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.149683987</para>
@@ -57,12 +57,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 
             /// <summary>
             /// <para>The metering type.</para>
-            /// <para><c>ComputationSql</c>: Metering data for SQL jobs on internal tables.</para>
-            /// <para><c>ComputationSqlOTS</c>: Metering data for SQL jobs on OTS external tables.</para>
-            /// <para><c>ComputationSqlOSS</c>: Metering data for SQL jobs on OSS external tables.</para>
-            /// <para><c>MapReduce</c>: Metering data for MapReduce jobs.</para>
-            /// <para><c>spark</c>: Metering data for Spark jobs.</para>
-            /// <para><c>mars</c>: Metering data for Mars jobs.</para>
+            /// <list type="bullet">
+            /// <item><description>ComputationSql: Metering data for SQL jobs that operate on internal tables.</description></item>
+            /// <item><description>ComputationSqlOTS: Metering data for SQL jobs that operate on OTS external tables.</description></item>
+            /// <item><description>ComputationSqlOSS: Metering data for SQL jobs that operate on OSS external tables.</description></item>
+            /// <item><description>MapReduce: Metering data for MapReduce jobs.</description></item>
+            /// <item><description>spark: Metering data for Spark jobs.</description></item>
+            /// <item><description>mars: Metering data for Mars jobs.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>ComputationSql</para>
@@ -76,16 +78,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description><para><c>1xx</c>: Informational response. The request is received and is being processed.</para>
-        /// </description></item>
-        /// <item><description><para><c>2xx</c>: Success. The request was successfully received, understood, and accepted.</para>
-        /// </description></item>
-        /// <item><description><para><c>3xx</c>: Redirection. Further action is required to complete the request.</para>
-        /// </description></item>
-        /// <item><description><para><c>4xx</c>: Client error. The request has invalid syntax or cannot be fulfilled.</para>
-        /// </description></item>
-        /// <item><description><para><c>5xx</c>: Server error. The server failed to fulfill an otherwise valid request.</para>
-        /// </description></item>
+        /// <item><description>1xx: Informational - The request was received and is being processed.</description></item>
+        /// <item><description>2xx: Success - The request was successfully received, understood, and accepted.</description></item>
+        /// <item><description>3xx: Redirection - Further action is needed to complete the request.</description></item>
+        /// <item><description>4xx: Client error - The request contains bad syntax or cannot be fulfilled.</description></item>
+        /// <item><description>5xx: Server error - The server failed to fulfill an apparently valid request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

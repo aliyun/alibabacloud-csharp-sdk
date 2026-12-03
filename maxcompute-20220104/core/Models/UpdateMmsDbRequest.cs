@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class UpdateMmsDbRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the destination schema in MaxCompute.</para>
+        /// <para>The MaxCompute schema that corresponds to the source database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>

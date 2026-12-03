@@ -10,16 +10,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListJobMetricRequest : TeaModel {
         /// <summary>
-        /// <para>The grouping basis.</para>
-        /// <remarks>
-        /// <para>Valid values:</para>
+        /// <para>The grouping criterion. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>project: grouping and aggregation by project</description></item>
         /// <item><description>quota: grouping and aggregation by quota</description></item>
         /// <item><description>type: grouping and aggregation by job type</description></item>
         /// <item><description>status: grouping and aggregation by job status</description></item>
         /// </list>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>project</para>
@@ -56,7 +53,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public List<string> Project { get; set; }
 
         /// <summary>
-        /// <para>The list of compute quota nicknames used for filtering.</para>
+        /// <para>The list of compute quota nicknames used for filtering jobs.</para>
         /// </summary>
         [NameInMap("quota")]
         [Validation(Required=false)]

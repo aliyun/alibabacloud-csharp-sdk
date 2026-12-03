@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public ListMmsJobsRequestSorter Sorter { get; set; }
         public class ListMmsJobsRequestSorter : TeaModel {
             /// <summary>
-            /// <para>Sorting by status</para>
+            /// <para>Specifies the sort order by status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>desc</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string DstTableName { get; set; }
 
         /// <summary>
-        /// <para>The name of the data source.</para>
+        /// <para>The data source name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>demo</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The number of items to return per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The name of the source database.</para>
+        /// <para>The source database name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_db_1</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SrcDbName { get; set; }
 
         /// <summary>
-        /// <para>The name of the source table.</para>
+        /// <para>The source table name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test_table_1</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SrcTableName { get; set; }
 
         /// <summary>
-        /// <para>The status of the migration job.</para>
+        /// <para>The migration plan status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DOING</para>
@@ -106,17 +106,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the job is stopped.</para>
+        /// <para>Specifies whether the job is stopped.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>false</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("stopped")]
         [Validation(Required=false)]
         public long? Stopped { get; set; }
 
         /// <summary>
-        /// <para>The timer ID.</para>
+        /// <para>timer id</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

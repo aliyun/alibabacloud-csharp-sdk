@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class UpdateProjectModelTierResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>&quot;data&quot;:{
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If the request fails, an error code is returned.</para>
+        /// <item><description><para>The business error code returned when success is false.</para>
         /// </description></item>
-        /// <item><description><para>If the request is successful, this parameter is empty.</para>
+        /// <item><description><para>An empty value returned when success is true.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. A value other than 200 indicates that the operation failed.</para>
+        /// <para>Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>73207140-0FD5-588A-B11A-3CE093924196</para>

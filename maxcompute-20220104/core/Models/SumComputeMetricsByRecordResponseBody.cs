@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public List<SumComputeMetricsByRecordResponseBodyData> Data { get; set; }
         public class SumComputeMetricsByRecordResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>A list of daily usage records.</para>
+            /// <para>The list of daily usage records.</para>
             /// </summary>
             [NameInMap("dailyComputeRecords")]
             [Validation(Required=false)]
             public List<SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords> DailyComputeRecords { get; set; }
             public class SumComputeMetricsByRecordResponseBodyDataDailyComputeRecords : TeaModel {
                 /// <summary>
-                /// <para>The statistics date. The format is yyyyMMdd.</para>
+                /// <para>The statistical date. The format is yyyyMMdd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20260411</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DateTime { get; set; }
 
                 /// <summary>
-                /// <para>This day\&quot;s usage as a percentage of the total usage for the specified period. The value does not include a percent sign (%).</para>
+                /// <para>The percentage of the usage out of the total current usage. The value does not include the percent sign.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>50</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? Percentage { get; set; }
 
                 /// <summary>
-                /// <para>The record count.</para>
+                /// <para>The number of records.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1200</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The usage type. For example: ComputationSql</para>
+            /// <para>The usage type. Example: ComputationSql.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ComputationSql</para>
@@ -70,16 +70,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>1xx: Informational. The server has received the request and is processing it.</para>
-        /// </description></item>
-        /// <item><description><para>2xx: Success. The server successfully received, understood, and accepted the request.</para>
-        /// </description></item>
-        /// <item><description><para>3xx: Redirection. The client must take further action to complete the request.</para>
-        /// </description></item>
-        /// <item><description><para>4xx: Client-side error. The request contains invalid syntax or parameters and cannot be fulfilled.</para>
-        /// </description></item>
-        /// <item><description><para>5xx: Server-side error. The server failed to fulfill a valid request.</para>
-        /// </description></item>
+        /// <item><description>1xx: Informational - The request was received and is being processed.</description></item>
+        /// <item><description>2xx: Success - The request was successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection - The request was redirected, and further action is required to complete it.</description></item>
+        /// <item><description>4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</description></item>
+        /// <item><description>5xx: Server error - The server failed to fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

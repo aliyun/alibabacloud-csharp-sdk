@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListJobMetricResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -34,14 +34,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListJobMetricResponseBodyDataMetrics> Metrics { get; set; }
             public class ListJobMetricResponseBodyDataMetrics : TeaModel {
                 /// <summary>
-                /// <para>The metric-related information.</para>
+                /// <para>The metric information.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;type&quot;:&quot;total&quot;}</para>
                 /// </summary>
                 [NameInMap("metric")]
                 [Validation(Required=false)]
                 public Dictionary<string, string> Metric { get; set; }
 
                 /// <summary>
-                /// <para>The metric value information.</para>
+                /// <para>The metric values.</para>
                 /// </summary>
                 [NameInMap("values")]
                 [Validation(Required=false)]
@@ -94,11 +97,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description>1xx: Informational response. The request was received and is being processed.</description></item>
-        /// <item><description>2xx: Success. The request action was successfully received, understood, and accepted by the server.</description></item>
-        /// <item><description>3xx: Redirection. The request was redirected, and further action is required to complete it.</description></item>
-        /// <item><description>4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific request conditions.</description></item>
-        /// <item><description>5xx: Server error. The server failed to fulfill the request due to other reasons.</description></item>
+        /// <item><description>1xx: Informational. The request was received and is being processed.</description></item>
+        /// <item><description>2xx: Success. The request was successfully received, understood, and accepted.</description></item>
+        /// <item><description>3xx: Redirection. Further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client error. The request contains bad syntax or cannot be fulfilled.</description></item>
+        /// <item><description>5xx: Server error. The server failed to fulfill the request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

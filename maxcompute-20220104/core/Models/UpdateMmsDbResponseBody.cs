@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <para>The returned result.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>success</para>
+        /// <para>123456</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]

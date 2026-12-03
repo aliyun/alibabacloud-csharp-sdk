@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? Required { get; set; }
 
                     /// <summary>
-                    /// <para>The specific file type when the type is file, such as .keytab.</para>
+                    /// <para>The subtype of the configuration. When the type is file, the subType specifies the specific file type, such as .keytab.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>.keytab</para>
@@ -278,6 +278,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 
                 /// <summary>
                 /// <para>The cause of the metadata update task failure.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>unexpected exception</para>
                 /// </summary>
                 [NameInMap("scanErrMsg")]
                 [Validation(Required=false)]
@@ -296,10 +299,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <summary>
                 /// <para>The status of the metadata update task. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>DOING: The task is running.</description></item>
-                /// <item><description>DONE: The task succeeded.</description></item>
-                /// <item><description>FAILED: The task failed.</description></item>
+                /// <item><description>DOING: Running.</description></item>
+                /// <item><description>DONE: Successful.</description></item>
+                /// <item><description>FAILED: Failed.</description></item>
                 /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>DONE</para>
                 /// </summary>
                 [NameInMap("scanStatus")]
                 [Validation(Required=false)]

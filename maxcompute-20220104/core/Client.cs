@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "MaxCompute";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -96,13 +99,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activate a Quota Plan Immediately.</para>
+        /// <para>Immediately activates a quota plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -138,13 +141,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activate a Quota Plan Immediately.</para>
+        /// <para>Immediately activates a quota plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -180,13 +183,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activate a Quota Plan Immediately.</para>
+        /// <para>Immediately activates a quota plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
         /// </description>
         /// 
         /// <returns>
@@ -201,13 +204,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activate a Quota Plan Immediately.</para>
+        /// <para>Immediately activates a quota plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
         /// </description>
         /// 
         /// <returns>
@@ -222,13 +225,438 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a quota plan.</para>
+        /// <para>Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelAgentChatRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelAgentChatResponse
+        /// </returns>
+        public CancelAgentChatResponse CancelAgentChatWithOptions(CancelAgentChatRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentType))
+            {
+                body["agentType"] = request.AgentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                body["conversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedTurnId))
+            {
+                body["expectedTurnId"] = request.ExpectedTurnId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelAgentChat",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/chat/cancel",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelAgentChatResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelAgentChatRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelAgentChatResponse
+        /// </returns>
+        public async Task<CancelAgentChatResponse> CancelAgentChatWithOptionsAsync(CancelAgentChatRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentType))
+            {
+                body["agentType"] = request.AgentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                body["conversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedTurnId))
+            {
+                body["expectedTurnId"] = request.ExpectedTurnId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelAgentChat",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/chat/cancel",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelAgentChatResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelAgentChatRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelAgentChatResponse
+        /// </returns>
+        public CancelAgentChatResponse CancelAgentChat(CancelAgentChatRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CancelAgentChatWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops the ongoing agent generation in a specified conversation and clears pending confirmation operations.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelAgentChatRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelAgentChatResponse
+        /// </returns>
+        public async Task<CancelAgentChatResponse> CancelAgentChatAsync(CancelAgentChatRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CancelAgentChatWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Provides the public endpoint for the MaxAgent service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\&quot;s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ChatSseRequest
+        /// </param>
+        /// <param name="headers">
+        /// ChatSseHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ChatSseResponse
+        /// </returns>
+        public ChatSseResponse ChatSseWithOptions(ChatSseRequest request, ChatSseHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentType))
+            {
+                query["agentType"] = request.AgentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AnalysisMode))
+            {
+                query["analysisMode"] = request.AnalysisMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AnalysisRunId))
+            {
+                query["analysisRunId"] = request.AnalysisRunId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChatId))
+            {
+                query["chatId"] = request.ChatId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommandId))
+            {
+                query["commandId"] = request.CommandId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardContext))
+            {
+                query["dashboardContext"] = request.DashboardContext;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectName))
+            {
+                query["projectName"] = request.ProjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectSchemaModel))
+            {
+                query["projectSchemaModel"] = request.ProjectSchemaModel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Prompt))
+            {
+                query["prompt"] = request.Prompt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportOnCompletion))
+            {
+                query["reportOnCompletion"] = request.ReportOnCompletion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaName))
+            {
+                query["schemaName"] = request.SchemaName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SemanticPackId))
+            {
+                query["semanticPackId"] = request.SemanticPackId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["source"] = request.Source;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AkProven))
+            {
+                realHeaders["AkProven"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AkProven);
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsAcceptLanguage))
+            {
+                realHeaders["x-acs-accept-language"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsAcceptLanguage);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ChatSse",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/chat/sse",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "string",
+            };
+            return TeaModel.ToObject<ChatSseResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Provides the public endpoint for the MaxAgent service.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\&quot;s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ChatSseRequest
+        /// </param>
+        /// <param name="headers">
+        /// ChatSseHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ChatSseResponse
+        /// </returns>
+        public async Task<ChatSseResponse> ChatSseWithOptionsAsync(ChatSseRequest request, ChatSseHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentType))
+            {
+                query["agentType"] = request.AgentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AnalysisMode))
+            {
+                query["analysisMode"] = request.AnalysisMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AnalysisRunId))
+            {
+                query["analysisRunId"] = request.AnalysisRunId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChatId))
+            {
+                query["chatId"] = request.ChatId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CommandId))
+            {
+                query["commandId"] = request.CommandId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DashboardContext))
+            {
+                query["dashboardContext"] = request.DashboardContext;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectName))
+            {
+                query["projectName"] = request.ProjectName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProjectSchemaModel))
+            {
+                query["projectSchemaModel"] = request.ProjectSchemaModel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Prompt))
+            {
+                query["prompt"] = request.Prompt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReportOnCompletion))
+            {
+                query["reportOnCompletion"] = request.ReportOnCompletion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SchemaName))
+            {
+                query["schemaName"] = request.SchemaName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SemanticPackId))
+            {
+                query["semanticPackId"] = request.SemanticPackId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Source))
+            {
+                query["source"] = request.Source;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.AkProven))
+            {
+                realHeaders["AkProven"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.AkProven);
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.XAcsAcceptLanguage))
+            {
+                realHeaders["x-acs-accept-language"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.XAcsAcceptLanguage);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ChatSse",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/chat/sse",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "string",
+            };
+            return TeaModel.ToObject<ChatSseResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Provides the public endpoint for the MaxAgent service.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\&quot;s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ChatSseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ChatSseResponse
+        /// </returns>
+        public ChatSseResponse ChatSse(ChatSseRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ChatSseHeaders headers = new ChatSseHeaders();
+            return ChatSseWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Provides the public endpoint for the MaxAgent service.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls this API to use the MaxAgent intelligent service, which provides features such as product consultation, business data query, and job diagnostics for MaxCompute. The API streams the agent\&quot;s reasoning process, reply messages, and artifact events by using Server-Sent Events (SSE). Multiple calls with the same chatId share the same conversation context.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ChatSseRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ChatSseResponse
+        /// </returns>
+        public async Task<ChatSseResponse> ChatSseAsync(ChatSseRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            ChatSseHeaders headers = new ChatSseHeaders();
+            return await ChatSseWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of elastic reserved CUs in MaxCompute.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The level-2 quota CU configuration in the request failed validation.
+        /// <b>Solution</b> The sum of <c>minCU</c> for all level-2 quotas must equal the <c>minCU</c> of the level-1 quota, and the <c>maxCU</c> of each level-2 quota must be greater than or equal to its <c>minCU</c>. Modify the request based on the specific values in the <c>Message</c> and try again.</para>
+        /// <h3><c>QUOTA_PLAN_DUPLICATE</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The sub-quota configuration of the plan to be created duplicates an existing plan.
+        /// <b>Solution</b> The <c>Message</c> provides the names of the existing plan and the plan to be created. Call <c>ListComputeQuotaPlan</c> to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using <c>UpdateComputeSubQuota</c>, re-query the Default plan and compare again.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -278,13 +706,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a quota plan.</para>
+        /// <para>Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of elastic reserved CUs in MaxCompute.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The level-2 quota CU configuration in the request failed validation.
+        /// <b>Solution</b> The sum of <c>minCU</c> for all level-2 quotas must equal the <c>minCU</c> of the level-1 quota, and the <c>maxCU</c> of each level-2 quota must be greater than or equal to its <c>minCU</c>. Modify the request based on the specific values in the <c>Message</c> and try again.</para>
+        /// <h3><c>QUOTA_PLAN_DUPLICATE</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The sub-quota configuration of the plan to be created duplicates an existing plan.
+        /// <b>Solution</b> The <c>Message</c> provides the names of the existing plan and the plan to be created. Call <c>ListComputeQuotaPlan</c> to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using <c>UpdateComputeSubQuota</c>, re-query the Default plan and compare again.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -334,13 +769,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a quota plan.</para>
+        /// <para>Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of elastic reserved CUs in MaxCompute.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The level-2 quota CU configuration in the request failed validation.
+        /// <b>Solution</b> The sum of <c>minCU</c> for all level-2 quotas must equal the <c>minCU</c> of the level-1 quota, and the <c>maxCU</c> of each level-2 quota must be greater than or equal to its <c>minCU</c>. Modify the request based on the specific values in the <c>Message</c> and try again.</para>
+        /// <h3><c>QUOTA_PLAN_DUPLICATE</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The sub-quota configuration of the plan to be created duplicates an existing plan.
+        /// <b>Solution</b> The <c>Message</c> provides the names of the existing plan and the plan to be created. Call <c>ListComputeQuotaPlan</c> to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using <c>UpdateComputeSubQuota</c>, re-query the Default plan and compare again.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -359,13 +801,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a quota plan.</para>
+        /// <para>Creates a named plan for an existing compute level-1 quota to save the compute unit (CU) allocation for the level-1 quota and all existing level-2 quotas. After the plan is created, you can use the associated scheduling operation to configure the execution time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of elastic reserved CUs in MaxCompute.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The level-2 quota CU configuration in the request failed validation.
+        /// <b>Solution</b> The sum of <c>minCU</c> for all level-2 quotas must equal the <c>minCU</c> of the level-1 quota, and the <c>maxCU</c> of each level-2 quota must be greater than or equal to its <c>minCU</c>. Modify the request based on the specific values in the <c>Message</c> and try again.</para>
+        /// <h3><c>QUOTA_PLAN_DUPLICATE</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The sub-quota configuration of the plan to be created duplicates an existing plan.
+        /// <b>Solution</b> The <c>Message</c> provides the names of the existing plan and the plan to be created. Call <c>ListComputeQuotaPlan</c> to query the plans under the same quota and compare the corresponding sub-quota configurations. If an existing plan meets your requirements, you can reuse it. Changing only the plan name does not resolve the configuration duplication. After using <c>UpdateComputeSubQuota</c>, re-query the Default plan and compare again.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -384,7 +833,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).</para>
+        /// <para>Creates a data source for data migration from the data source to MaxCompute by using MMA.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -442,7 +891,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).</para>
+        /// <para>Creates a data source for data migration from the data source to MaxCompute by using MMA.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -500,7 +949,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).</para>
+        /// <para>Creates a data source for data migration from the data source to MaxCompute by using MMA.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -519,7 +968,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a data source to perform data migration from the data source to MaxCompute through Migration Service (MMA 4.0).</para>
+        /// <para>Creates a data source for data migration from the data source to MaxCompute by using MMA.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -538,8 +987,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a job to pull metadata from a data source.</para>
+        /// <para>Pulls the metadata of a data source.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The JSON request body is missing or fails validation.
+        /// <b>Solution</b> Send a JSON object. If you do not need to limit the scan scope, use an empty object <c>{}</c>. If you specify <c>dbName</c> or <c>tableNames</c>, make sure that the former is a string and the latter is an array of strings.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateMmsFetchMetadataJobRequest
@@ -588,8 +1045,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a job to pull metadata from a data source.</para>
+        /// <para>Pulls the metadata of a data source.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The JSON request body is missing or fails validation.
+        /// <b>Solution</b> Send a JSON object. If you do not need to limit the scan scope, use an empty object <c>{}</c>. If you specify <c>dbName</c> or <c>tableNames</c>, make sure that the former is a string and the latter is an array of strings.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateMmsFetchMetadataJobRequest
@@ -638,8 +1103,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a job to pull metadata from a data source.</para>
+        /// <para>Pulls the metadata of a data source.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The JSON request body is missing or fails validation.
+        /// <b>Solution</b> Send a JSON object. If you do not need to limit the scan scope, use an empty object <c>{}</c>. If you specify <c>dbName</c> or <c>tableNames</c>, make sure that the former is a string and the latter is an array of strings.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateMmsFetchMetadataJobRequest
@@ -657,8 +1130,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a job to pull metadata from a data source.</para>
+        /// <para>Pulls the metadata of a data source.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The JSON request body is missing or fails validation.
+        /// <b>Solution</b> Send a JSON object. If you do not need to limit the scan scope, use an empty object <c>{}</c>. If you specify <c>dbName</c> or <c>tableNames</c>, make sure that the former is a string and the latter is an array of strings.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateMmsFetchMetadataJobRequest
@@ -678,6 +1159,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <summary>
         /// <para>Creates a data migration task.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The migration job parameters failed validation. For example, the source objects referenced in <c>srcDbName</c> or <c>tables</c> are not within the visible scope of the current data source.
+        /// <b>Solution</b> If <c>Message</c> is a JSON string, parse the <c>errors</c> field to view the specific fields and causes. Verify the databases and tables based on <c>sourceId</c>. If necessary, use <c>ListMmsDbs</c> and <c>ListMmsTables</c> to query the currently visible objects, correct the parameters, and retry.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateMmsJobRequest
@@ -809,6 +1298,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Creates a data migration task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The migration job parameters failed validation. For example, the source objects referenced in <c>srcDbName</c> or <c>tables</c> are not within the visible scope of the current data source.
+        /// <b>Solution</b> If <c>Message</c> is a JSON string, parse the <c>errors</c> field to view the specific fields and causes. Verify the databases and tables based on <c>sourceId</c>. If necessary, use <c>ListMmsDbs</c> and <c>ListMmsTables</c> to query the currently visible objects, correct the parameters, and retry.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateMmsJobRequest
         /// </param>
@@ -939,6 +1436,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Creates a data migration task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The migration job parameters failed validation. For example, the source objects referenced in <c>srcDbName</c> or <c>tables</c> are not within the visible scope of the current data source.
+        /// <b>Solution</b> If <c>Message</c> is a JSON string, parse the <c>errors</c> field to view the specific fields and causes. Verify the databases and tables based on <c>sourceId</c>. If necessary, use <c>ListMmsDbs</c> and <c>ListMmsTables</c> to query the currently visible objects, correct the parameters, and retry.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateMmsJobRequest
         /// </param>
@@ -958,6 +1463,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Creates a data migration task.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The migration job parameters failed validation. For example, the source objects referenced in <c>srcDbName</c> or <c>tables</c> are not within the visible scope of the current data source.
+        /// <b>Solution</b> If <c>Message</c> is a JSON string, parse the <c>errors</c> field to view the specific fields and causes. Verify the databases and tables based on <c>sourceId</c>. If necessary, use <c>ListMmsDbs</c> and <c>ListMmsTables</c> to query the currently visible objects, correct the parameters, and retry.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateMmsJobRequest
         /// </param>
@@ -974,12 +1487,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled data migration task.</para>
+        /// <para>Creates a scheduled task for data migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transfer service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <h2>Prerequisites</h2>
+        /// <para><c>srcDbName</c> must be the name of a database that has been imported under the data source <c>sourceId</c>. First, call UpdateMmsDataSource (<c>action=START</c>) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available <c>srcDbName</c>.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The parameters of the scheduled migration task failed validation. For example, <c>srcDbName</c> is missing, or the referenced database or table cannot be found in the specified data source.
+        /// <b>Solution</b> If <c>Message</c> is a JSON string, parse the <c>errors</c> field to locate the specific field. Check whether the database and table referenced by <c>srcDbName</c> have completed metadata import based on the preceding prerequisites, and then retry.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1085,12 +1605,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled data migration task.</para>
+        /// <para>Creates a scheduled task for data migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transfer service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <h2>Prerequisites</h2>
+        /// <para><c>srcDbName</c> must be the name of a database that has been imported under the data source <c>sourceId</c>. First, call UpdateMmsDataSource (<c>action=START</c>) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available <c>srcDbName</c>.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The parameters of the scheduled migration task failed validation. For example, <c>srcDbName</c> is missing, or the referenced database or table cannot be found in the specified data source.
+        /// <b>Solution</b> If <c>Message</c> is a JSON string, parse the <c>errors</c> field to locate the specific field. Check whether the database and table referenced by <c>srcDbName</c> have completed metadata import based on the preceding prerequisites, and then retry.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1196,12 +1723,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled data migration task.</para>
+        /// <para>Creates a scheduled task for data migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transfer service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <h2>Prerequisites</h2>
+        /// <para><c>srcDbName</c> must be the name of a database that has been imported under the data source <c>sourceId</c>. First, call UpdateMmsDataSource (<c>action=START</c>) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available <c>srcDbName</c>.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The parameters of the scheduled migration task failed validation. For example, <c>srcDbName</c> is missing, or the referenced database or table cannot be found in the specified data source.
+        /// <b>Solution</b> If <c>Message</c> is a JSON string, parse the <c>errors</c> field to locate the specific field. Check whether the database and table referenced by <c>srcDbName</c> have completed metadata import based on the preceding prerequisites, and then retry.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1220,12 +1754,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled data migration task.</para>
+        /// <para>Creates a scheduled task for data migration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transfer service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <h2>Prerequisites</h2>
+        /// <para><c>srcDbName</c> must be the name of a database that has been imported under the data source <c>sourceId</c>. First, call UpdateMmsDataSource (<c>action=START</c>) to start the data source. Then, call CreateMmsFetchMetadataJob to trigger a metadata scan, and use GetMmsFetchMetadataJob to confirm that the scan is complete. After the scan results are imported, call ListMmsDbs to obtain the available <c>srcDbName</c>.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The parameters of the scheduled migration task failed validation. For example, <c>srcDbName</c> is missing, or the referenced database or table cannot be found in the specified data source.
+        /// <b>Solution</b> If <c>Message</c> is a JSON string, parse the <c>errors</c> field to locate the specific field. Check whether the database and table referenced by <c>srcDbName</c> have completed metadata import based on the preceding prerequisites, and then retry.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1496,12 +2037,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.</para>
+        /// <para>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before using this operation, make sure that you fully understand the billing method and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1559,12 +2100,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.</para>
+        /// <para>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before using this operation, make sure that you fully understand the billing method and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1622,12 +2163,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.</para>
+        /// <para>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before using this operation, make sure that you fully understand the billing method and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1646,12 +2187,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, automatic payment is deducted.</para>
+        /// <para>Creates a quota. When you activate MaxCompute for the first time, you must first create a pay-as-you-go quota. If you create a subscription quota, fees are automatically deducted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before using this operation, make sure that you fully understand the billing method and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/product/maxcompute/pricing?spm=5176.30275541.J_ZGek9Blx07Hclc3Ddt9dg.2.19502f3dPPfezu&scm=20140722.S_card@@%E4%BA%A7%E5%93%81@@143540.S_new~UND~card.ID_card@@%E4%BA%A7%E5%93%81@@143540-RL_MaxCompute-LOC_2024SPSearchCard-OR_ser-PAR1_213c994b17738148516424527d0d07-V_4-RE_new9-P0_0-P1_0">pricing</a> of MaxCompute.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1810,7 +2351,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a role at the MaxCompute project level.</para>
+        /// <para>Creates a project-level role in MaxCompute.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1851,7 +2392,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a role at the MaxCompute project level.</para>
+        /// <para>Creates a project-level role in MaxCompute.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1892,7 +2433,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a role at the MaxCompute project level.</para>
+        /// <para>Creates a project-level role in MaxCompute.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1911,7 +2452,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a role at the MaxCompute project level.</para>
+        /// <para>Creates a project-level role in MaxCompute.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1930,7 +2471,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute quota plan.</para>
+        /// <para>Deletes a MaxCompute compute quota plan.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -1966,7 +2507,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute quota plan.</para>
+        /// <para>Deletes a MaxCompute compute quota plan.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2002,7 +2543,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute quota plan.</para>
+        /// <para>Deletes a MaxCompute compute quota plan.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2017,7 +2558,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute quota plan.</para>
+        /// <para>Deletes a MaxCompute compute quota plan.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2032,7 +2573,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.</para>
+        /// <para>Deletes an MMA data source, including its migration plans and metadata.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2068,7 +2609,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.</para>
+        /// <para>Deletes an MMA data source, including its migration plans and metadata.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2104,7 +2645,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.</para>
+        /// <para>Deletes an MMA data source, including its migration plans and metadata.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2119,7 +2660,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute Migration Assist (MMA) data source and its associated migration plans and metadata.</para>
+        /// <para>Deletes an MMA data source, including its migration plans and metadata.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2134,7 +2675,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute Migration Assist (MMA) data migration plan.</para>
+        /// <para>Deletes an MMA data migration plan.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2170,7 +2711,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute Migration Assist (MMA) data migration plan.</para>
+        /// <para>Deletes an MMA data migration plan.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2206,7 +2747,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute Migration Assist (MMA) data migration plan.</para>
+        /// <para>Deletes an MMA data migration plan.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2221,7 +2762,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute Migration Assist (MMA) data migration plan.</para>
+        /// <para>Deletes an MMA data migration plan.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2236,13 +2777,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a timer from a specified data source.</para>
+        /// <para>Deletes a scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -2278,13 +2818,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a timer from a specified data source.</para>
+        /// <para>Deletes a scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -2320,13 +2859,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a timer from a specified data source.</para>
+        /// <para>Deletes a scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission.</para>
         /// </description>
         /// 
         /// <returns>
@@ -2341,13 +2879,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a timer from a specified data source.</para>
+        /// <para>Deletes a scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive resource groups and elastic reserved computing resources of the Data Transfer Service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission.</para>
         /// </description>
         /// 
         /// <returns>
@@ -2362,7 +2899,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.</para>
+        /// <para>Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2408,7 +2945,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.</para>
+        /// <para>Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2454,7 +2991,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.</para>
+        /// <para>Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2473,7 +3010,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a MaxCompute project. This operation is irreversible. Use this API with caution.</para>
+        /// <para>Deletes a MaxCompute project. This operation is irreversible. Use caution when calling this API.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2748,7 +3285,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>GetComputeEffectivePlan.</para>
+        /// <para>Retrieves the active compute quota plan.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2784,7 +3321,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>GetComputeEffectivePlan.</para>
+        /// <para>Retrieves the active compute quota plan.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2820,7 +3357,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>GetComputeEffectivePlan.</para>
+        /// <para>Retrieves the active compute quota plan.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2835,7 +3372,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>GetComputeEffectivePlan.</para>
+        /// <para>Retrieves the active compute quota plan.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2850,7 +3387,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get detailed information of a single compute quota plan.</para>
+        /// <para>Queries the details of a single compute quota plan.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2886,7 +3423,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get detailed information of a single compute quota plan.</para>
+        /// <para>Queries the details of a single compute quota plan.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2922,7 +3459,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get detailed information of a single compute quota plan.</para>
+        /// <para>Queries the details of a single compute quota plan.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -2937,7 +3474,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Get detailed information of a single compute quota plan.</para>
+        /// <para>Queries the details of a single compute quota plan.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3082,7 +3619,153 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about a job.</para>
+        /// <para>Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetConversationMessagesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetConversationMessagesResponse
+        /// </returns>
+        public GetConversationMessagesResponse GetConversationMessagesWithOptions(string conversationId, GetConversationMessagesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RefreshRuns))
+            {
+                query["refreshRuns"] = request.RefreshRuns;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetConversationMessages",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/messages",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetConversationMessagesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetConversationMessagesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetConversationMessagesResponse
+        /// </returns>
+        public async Task<GetConversationMessagesResponse> GetConversationMessagesWithOptionsAsync(string conversationId, GetConversationMessagesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RefreshRuns))
+            {
+                query["refreshRuns"] = request.RefreshRuns;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetConversationMessages",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/conversations/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(conversationId) + "/messages",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetConversationMessagesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetConversationMessagesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetConversationMessagesResponse
+        /// </returns>
+        public GetConversationMessagesResponse GetConversationMessages(string conversationId, GetConversationMessagesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetConversationMessagesWithOptions(conversationId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the message history of a specified session, including reply content, execution process blocks, and timelines, and optionally refreshes the status of analysis runs.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetConversationMessagesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetConversationMessagesResponse
+        /// </returns>
+        public async Task<GetConversationMessagesResponse> GetConversationMessagesAsync(string conversationId, GetConversationMessagesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetConversationMessagesWithOptionsAsync(conversationId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the basic information of a single job.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3118,7 +3801,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about a job.</para>
+        /// <para>Retrieves the basic information of a single job.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3154,7 +3837,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about a job.</para>
+        /// <para>Retrieves the basic information of a single job.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3169,7 +3852,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries basic information about a job.</para>
+        /// <para>Retrieves the basic information of a single job.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3366,25 +4049,25 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.</para>
+        /// <para>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</para>
+        /// <para>Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</para>
         /// <h2>Procedure</h2>
         /// <ol>
-        /// <item><description>Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.</description></item>
-        /// <item><description>Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</description></item>
-        /// <item><description>Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.</description></item>
+        /// <item><description>Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.</description></item>
+        /// <item><description>Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</description></item>
+        /// <item><description>Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.</description></item>
         /// </ol>
         /// <h2>File and usage instructions</h2>
         /// <list type="bullet">
-        /// <item><description>The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</description></item>
+        /// <item><description>The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</description></item>
         /// <item><description>Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.</description></item>
-        /// <item><description>This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</description></item>
-        /// <item><description>If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.</description></item>
-        /// <item><description>The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.</description></item>
+        /// <item><description>This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</description></item>
+        /// <item><description>If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.</description></item>
+        /// <item><description>The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3431,25 +4114,25 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.</para>
+        /// <para>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</para>
+        /// <para>Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</para>
         /// <h2>Procedure</h2>
         /// <ol>
-        /// <item><description>Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.</description></item>
-        /// <item><description>Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</description></item>
-        /// <item><description>Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.</description></item>
+        /// <item><description>Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.</description></item>
+        /// <item><description>Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</description></item>
+        /// <item><description>Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.</description></item>
         /// </ol>
         /// <h2>File and usage instructions</h2>
         /// <list type="bullet">
-        /// <item><description>The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</description></item>
+        /// <item><description>The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</description></item>
         /// <item><description>Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.</description></item>
-        /// <item><description>This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</description></item>
-        /// <item><description>If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.</description></item>
-        /// <item><description>The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.</description></item>
+        /// <item><description>This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</description></item>
+        /// <item><description>If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.</description></item>
+        /// <item><description>The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3496,25 +4179,25 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.</para>
+        /// <para>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</para>
+        /// <para>Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</para>
         /// <h2>Procedure</h2>
         /// <ol>
-        /// <item><description>Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.</description></item>
-        /// <item><description>Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</description></item>
-        /// <item><description>Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.</description></item>
+        /// <item><description>Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.</description></item>
+        /// <item><description>Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</description></item>
+        /// <item><description>Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.</description></item>
         /// </ol>
         /// <h2>File and usage instructions</h2>
         /// <list type="bullet">
-        /// <item><description>The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</description></item>
+        /// <item><description>The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</description></item>
         /// <item><description>Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.</description></item>
-        /// <item><description>This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</description></item>
-        /// <item><description>If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.</description></item>
-        /// <item><description>The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.</description></item>
+        /// <item><description>This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</description></item>
+        /// <item><description>If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.</description></item>
+        /// <item><description>The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3534,25 +4217,25 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time it is generated.</para>
+        /// <para>Retrieves the download link for the offline Logview file of an instance in a specified MaxCompute project. The link is valid for 10 minutes from the time of generation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Generates the offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</para>
+        /// <para>Generates an offline Logview file for a specified MaxCompute instance and returns a presigned Object Storage Service (OSS) download URL.</para>
         /// <h2>Procedure</h2>
         /// <ol>
-        /// <item><description>Specify the project name by using the project path parameter and the instance ID in the project by using the instance parameter.</description></item>
-        /// <item><description>Select useVpcEndpoint based on the download environment: If this parameter is not specified or is set to false, the default OSS endpoint is used. If this parameter is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</description></item>
-        /// <item><description>Obtain the URL from the data field in the success response and download the file before the link expires. The link expires 10 minutes after it is generated. If the link expires, call this operation again to obtain a new link.</description></item>
+        /// <item><description>Specify the project name by using the project path parameter, and specify the instance ID in the project by using the instance parameter.</description></item>
+        /// <item><description>Set useVpcEndpoint based on the download environment. If this parameter is not specified or is set to false, the default OSS endpoint is used. If it is set to true, the OSS VPC endpoint configured on the server is used. The download client must have network access to the selected endpoint.</description></item>
+        /// <item><description>Obtain the URL from the data field in the success response, and download the file within the validity period of the URL. The URL expires 10 minutes after it is generated. If the URL expires, call this operation again to obtain a new URL.</description></item>
         /// </ol>
         /// <h2>File and usage instructions</h2>
         /// <list type="bullet">
-        /// <item><description>The downloaded file is named logview_detail_{project}_{instance}.txt. The file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</description></item>
+        /// <item><description>The downloaded file is named logview_detail_{project}_{instance}.txt, and the file content is offline Logview data in UTF-8 encoded JSON format. The specific data varies based on the instance task type and available information, and is not guaranteed to include execution results.</description></item>
         /// <item><description>Each call rebuilds and uploads the offline Logview data. The same file object path is used for the same project and instance, and a subsequent upload overwrites the previous content.</description></item>
-        /// <item><description>This operation returns a download URL instead of a file stream upon success. A success response identifies the request by using requestId and returns the download link in the data field. The httpCode, errorCode, and errorMsg fields are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</description></item>
-        /// <item><description>If useVpcEndpoint is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back to the default endpoint.</description></item>
-        /// <item><description>The sample URL in the data field is desensitized and is used only to illustrate the format. It cannot be used for actual downloads.</description></item>
+        /// <item><description>This operation returns a download URL upon success and does not directly return a file stream. A success response identifies the request by using requestId and returns the download URL in data. httpCode, errorCode, and errorMsg are common response fields. These fields are not assigned values when this operation is successfully processed, but they are not guaranteed to be omitted from the response.</description></item>
+        /// <item><description>If useVpcEndpoint is set to true and the server does not have an OSS VPC endpoint configured, URL generation fails and does not automatically fall back to the default endpoint.</description></item>
+        /// <item><description>The sample URL in data is masked and is used only to illustrate the format. It cannot be used for actual downloads.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3572,7 +4255,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a single asynchronous task in MMA.</para>
+        /// <para>Retrieves a single MMA asynchronous task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3608,7 +4291,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a single asynchronous task in MMA.</para>
+        /// <para>Retrieves a single MMA asynchronous task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3644,7 +4327,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a single asynchronous task in MMA.</para>
+        /// <para>Retrieves a single MMA asynchronous task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3659,7 +4342,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a single asynchronous task in MMA.</para>
+        /// <para>Retrieves a single MMA asynchronous task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3674,7 +4357,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves the details of a single MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3724,7 +4407,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves the details of a single MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3774,7 +4457,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves the details of a single MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3793,7 +4476,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a single MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves the details of a single MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3812,7 +4495,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a database from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a database in an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3848,7 +4531,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a database from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a database in an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3884,7 +4567,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a database from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a database in an MMA data source.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3899,7 +4582,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a database from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a database in an MMA data source.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3914,7 +4597,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.</para>
+        /// <para>Retrieves the details of a single MMA metadata retrieval task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3950,7 +4633,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.</para>
+        /// <para>Retrieves the details of a single MMA metadata retrieval task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3986,7 +4669,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.</para>
+        /// <para>Retrieves the details of a single MMA metadata retrieval task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4001,7 +4684,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a MaxCompute Migration Assist (MMA) job that fetches metadata.</para>
+        /// <para>Retrieves the details of a single MMA metadata retrieval task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4018,6 +4701,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <summary>
         /// <para>Retrieves the details of a single MMA migration plan.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+        /// <b>Solution</b> Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.</para>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -4055,6 +4746,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Retrieves the details of a single MMA migration plan.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+        /// <b>Solution</b> Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.</para>
+        /// </description>
+        /// 
         /// <param name="headers">
         /// map
         /// </param>
@@ -4091,6 +4790,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Retrieves the details of a single MMA migration plan.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+        /// <b>Solution</b> Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.</para>
+        /// </description>
+        /// 
         /// <returns>
         /// GetMmsJobResponse
         /// </returns>
@@ -4106,6 +4813,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Retrieves the details of a single MMA migration plan.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The requested migration job is not found under the specified data source, or the job is not visible to the current caller.
+        /// <b>Solution</b> Verify the sourceId, and then call ListMmsJobs to query the visible jobs under the data source. Correct the jobId based on the job ID in the Message and retry.</para>
+        /// </description>
+        /// 
         /// <returns>
         /// GetMmsJobResponse
         /// </returns>
@@ -4118,8 +4833,162 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.</para>
         /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetMmsNetworkBandwidthRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMmsNetworkBandwidthResponse
+        /// </returns>
+        public GetMmsNetworkBandwidthResponse GetMmsNetworkBandwidthWithOptions(GetMmsNetworkBandwidthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["endTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Networklink))
+            {
+                query["networklink"] = request.Networklink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["startTime"] = request.StartTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetMmsNetworkBandwidth",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/mms/observation/networkBandwidth",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetMmsNetworkBandwidthResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetMmsNetworkBandwidthRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMmsNetworkBandwidthResponse
+        /// </returns>
+        public async Task<GetMmsNetworkBandwidthResponse> GetMmsNetworkBandwidthWithOptionsAsync(GetMmsNetworkBandwidthRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["endTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Networklink))
+            {
+                query["networklink"] = request.Networklink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["startTime"] = request.StartTime;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetMmsNetworkBandwidth",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/mms/observation/networkBandwidth",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetMmsNetworkBandwidthResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetMmsNetworkBandwidthRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMmsNetworkBandwidthResponse
+        /// </returns>
+        public GetMmsNetworkBandwidthResponse GetMmsNetworkBandwidth(GetMmsNetworkBandwidthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetMmsNetworkBandwidthWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the average bandwidth, per-minute bandwidth details, and effective maximum bandwidth of a specified NetworkLink for the current user within a given time range.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetMmsNetworkBandwidthRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetMmsNetworkBandwidthResponse
+        /// </returns>
+        public async Task<GetMmsNetworkBandwidthResponse> GetMmsNetworkBandwidthAsync(GetMmsNetworkBandwidthRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetMmsNetworkBandwidthWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves a partition in an MMA data source.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+        /// <b>Solution</b> Verify the <c>sourceId</c> and <c>partitionId</c> values. Call <c>ListMmsPartitions</c> under the corresponding table to query visible partitions, and confirm the partition ID before querying.</para>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -4154,8 +5023,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a partition in an MMA data source.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+        /// <b>Solution</b> Verify the <c>sourceId</c> and <c>partitionId</c> values. Call <c>ListMmsPartitions</c> under the corresponding table to query visible partitions, and confirm the partition ID before querying.</para>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -4190,8 +5067,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a partition in an MMA data source.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+        /// <b>Solution</b> Verify the <c>sourceId</c> and <c>partitionId</c> values. Call <c>ListMmsPartitions</c> under the corresponding table to query visible partitions, and confirm the partition ID before querying.</para>
+        /// </description>
         /// 
         /// <returns>
         /// GetMmsPartitionResponse
@@ -4205,8 +5090,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a partition from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a partition in an MMA data source.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The requested partition is not found under the specified data source, or the partition is invisible to the current caller.
+        /// <b>Solution</b> Verify the <c>sourceId</c> and <c>partitionId</c> values. Call <c>ListMmsPartitions</c> under the corresponding table to query visible partitions, and confirm the partition ID before querying.</para>
+        /// </description>
         /// 
         /// <returns>
         /// GetMmsPartitionResponse
@@ -4220,7 +5113,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a table from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a specific table in an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4256,7 +5149,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a table from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a specific table in an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4292,7 +5185,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a table from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a specific table in an MMA data source.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4307,7 +5200,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a table from a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Retrieves a specific table in an MMA data source.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4322,7 +5215,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specific migration task.</para>
+        /// <para>Retrieves the details of a single migration task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4358,7 +5251,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specific migration task.</para>
+        /// <para>Retrieves the details of a single migration task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4394,7 +5287,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specific migration task.</para>
+        /// <para>Retrieves the details of a single migration task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4409,7 +5302,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a specific migration task.</para>
+        /// <para>Retrieves the details of a single migration task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4424,12 +5317,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>GetMmsTimer</para>
+        /// <para>Queries the configuration and status of a specified data migration scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API, review the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for dedicated resource groups and elastic reserved computing resources used for data transfer.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or scheduled task cannot be found in the current call scope.
+        /// <b>Solution</b> First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -4465,12 +5363,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>GetMmsTimer</para>
+        /// <para>Queries the configuration and status of a specified data migration scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API, review the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for dedicated resource groups and elastic reserved computing resources used for data transfer.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or scheduled task cannot be found in the current call scope.
+        /// <b>Solution</b> First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -4506,12 +5409,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>GetMmsTimer</para>
+        /// <para>Queries the configuration and status of a specified data migration scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API, review the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for dedicated resource groups and elastic reserved computing resources used for data transfer.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or scheduled task cannot be found in the current call scope.
+        /// <b>Solution</b> First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.</para>
         /// </description>
         /// 
         /// <returns>
@@ -4526,12 +5434,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>GetMmsTimer</para>
+        /// <para>Queries the configuration and status of a specified data migration scheduled task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before using this API, review the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for dedicated resource groups and elastic reserved computing resources used for data transfer.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or scheduled task cannot be found in the current call scope.
+        /// <b>Solution</b> First, check Message to determine whether the missing item is a data source or a scheduled task. Use ListMmsDataSources to verify sourceId, and then use ListMmsTimers to verify timerId under the data source.</para>
         /// </description>
         /// 
         /// <returns>
@@ -4676,7 +5589,145 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the basic information about a MaxCompute project.</para>
+        /// <para>Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetProgressRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetProgressResponse
+        /// </returns>
+        public GetProgressResponse GetProgressWithOptions(GetProgressRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["pageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["pageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetProgress",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/mms/observation/progress",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetProgressResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetProgressRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetProgressResponse
+        /// </returns>
+        public async Task<GetProgressResponse> GetProgressWithOptionsAsync(GetProgressRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNum))
+            {
+                query["pageNum"] = request.PageNum;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["pageSize"] = request.PageSize;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetProgress",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/mms/observation/progress",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetProgressResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetProgressRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetProgressResponse
+        /// </returns>
+        public GetProgressResponse GetProgress(GetProgressRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetProgressWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the migration partitions, data volume, and node progress for each data source of the current user in the current region by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetProgressRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetProgressResponse
+        /// </returns>
+        public async Task<GetProgressResponse> GetProgressAsync(GetProgressRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetProgressWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the basic information of a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4730,7 +5781,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the basic information about a MaxCompute project.</para>
+        /// <para>Queries the basic information of a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4784,7 +5835,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the basic information about a MaxCompute project.</para>
+        /// <para>Queries the basic information of a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4803,7 +5854,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the basic information about a MaxCompute project.</para>
+        /// <para>Queries the basic information of a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4822,7 +5873,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the <c>QueryQuota</c> operation. The request parameters, response parameters, and features of the two operations are the same.</para>
+        /// <para>Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4880,7 +5931,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the <c>QueryQuota</c> operation. The request parameters, response parameters, and features of the two operations are the same.</para>
+        /// <para>Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4938,7 +5989,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the <c>QueryQuota</c> operation. The request parameters, response parameters, and features of the two operations are the same.</para>
+        /// <para>Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4957,7 +6008,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve information for the specified level-1 quota group. Warning: This operation will be decommissioned on July 31, 2024. It will be replaced by the <c>QueryQuota</c> operation. The request parameters, response parameters, and features of the two operations are the same.</para>
+        /// <para>Queries the information of a specified first-level quota group. Note: This API operation will be retired on July 31, 2024. The QueryQuota API operation will be provided as a replacement, with identical request parameters, response elements, and features.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4976,7 +6027,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information of a quota plan.</para>
+        /// <para>Retrieves quota plan information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5026,7 +6077,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information of a quota plan.</para>
+        /// <para>Retrieves quota plan information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5076,7 +6127,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information of a quota plan.</para>
+        /// <para>Retrieves quota plan information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5095,7 +6146,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the information of a quota plan.</para>
+        /// <para>Retrieves quota plan information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5714,7 +6765,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the policy that is attached to a project-level role.</para>
+        /// <para>Retrieves the policy authorization content of a project-level role.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -5750,7 +6801,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the policy that is attached to a project-level role.</para>
+        /// <para>Retrieves the policy authorization content of a project-level role.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -5786,7 +6837,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the policy that is attached to a project-level role.</para>
+        /// <para>Retrieves the policy authorization content of a project-level role.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -5801,7 +6852,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the policy that is attached to a project-level role.</para>
+        /// <para>Retrieves the policy authorization content of a project-level role.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -6006,6 +7057,152 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSpeedRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSpeedResponse
+        /// </returns>
+        public GetSpeedResponse GetSpeedWithOptions(GetSpeedRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.End))
+            {
+                query["end"] = request.End;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Interval))
+            {
+                query["interval"] = request.Interval;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Start))
+            {
+                query["start"] = request.Start;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSpeed",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/mms/observation/speed",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSpeedResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSpeedRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSpeedResponse
+        /// </returns>
+        public async Task<GetSpeedResponse> GetSpeedWithOptionsAsync(GetSpeedRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.End))
+            {
+                query["end"] = request.End;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Interval))
+            {
+                query["interval"] = request.Interval;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Start))
+            {
+                query["start"] = request.Start;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSpeed",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/mms/observation/speed",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSpeedResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSpeedRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSpeedResponse
+        /// </returns>
+        public GetSpeedResponse GetSpeed(GetSpeedRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetSpeedWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the statistics on the data volume of completed migration tasks for each data source in the current region by day or hour.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSpeedRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSpeedResponse
+        /// </returns>
+        public async Task<GetSpeedResponse> GetSpeedAsync(GetSpeedRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetSpeedWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the total storage information.</para>
         /// </summary>
         /// 
@@ -6152,7 +7349,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a summary of storage usage.</para>
+        /// <para>Retrieves storage usage information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6206,7 +7403,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a summary of storage usage.</para>
+        /// <para>Retrieves storage usage information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6260,7 +7457,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a summary of storage usage.</para>
+        /// <para>Retrieves storage usage information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6279,7 +7476,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a summary of storage usage.</para>
+        /// <para>Retrieves storage usage information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6298,7 +7495,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the year-on-year (YoY) change in storage usage.</para>
+        /// <para>Retrieves the year-over-year changes in storage trends.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6366,7 +7563,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the year-on-year (YoY) change in storage usage.</para>
+        /// <para>Retrieves the year-over-year changes in storage trends.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -6434,7 +7631,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the year-on-year (YoY) change in storage usage.</para>
+        /// <para>Retrieves the year-over-year changes in storage trends.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6453,7 +7650,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the year-on-year (YoY) change in storage usage.</para>
+        /// <para>Retrieves the year-over-year changes in storage trends.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6472,7 +7669,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</para>
+        /// <para>Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6522,7 +7719,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</para>
+        /// <para>Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6572,7 +7769,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</para>
+        /// <para>Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6591,7 +7788,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</para>
+        /// <para>Retrieves information about MaxCompute internal tables, views, external tables, clustered tables, or transactional tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6712,8 +7909,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates a running job.</para>
+        /// <para>Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b>: The <c>instanceId</c> in the request did not pass the MaxQA job validation.
+        /// <b>Solution</b>: If you receive <c>invalid MaxQA job</c>, use <c>ListJobInfos</c> to verify the <c>instanceId</c> and job status. Confirm that the job to be stopped is the target job and is still running before you retry.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// KillJobsRequest
@@ -6763,8 +7968,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates a running job.</para>
+        /// <para>Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b>: The <c>instanceId</c> in the request did not pass the MaxQA job validation.
+        /// <b>Solution</b>: If you receive <c>invalid MaxQA job</c>, use <c>ListJobInfos</c> to verify the <c>instanceId</c> and job status. Confirm that the job to be stopped is the target job and is still running before you retry.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// KillJobsRequest
@@ -6814,8 +8027,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates a running job.</para>
+        /// <para>Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b>: The <c>instanceId</c> in the request did not pass the MaxQA job validation.
+        /// <b>Solution</b>: If you receive <c>invalid MaxQA job</c>, use <c>ListJobInfos</c> to verify the <c>instanceId</c> and job status. Confirm that the job to be stopped is the target job and is still running before you retry.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// KillJobsRequest
@@ -6833,8 +8054,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates a running job.</para>
+        /// <para>Stops multiple specified MaxCompute job instances in batches. Each item requires both the instance ID and the project name. Multiple instances in a single request are processed independently. If one item fails, other instances may have already been stopped.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b>: The <c>instanceId</c> in the request did not pass the MaxQA job validation.
+        /// <b>Solution</b>: If you receive <c>invalid MaxQA job</c>, use <c>ListJobInfos</c> to verify the <c>instanceId</c> and job status. Confirm that the job to be stopped is the target job and is still running before you retry.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// KillJobsRequest
@@ -6848,6 +8077,184 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await KillJobsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListArtifactsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListArtifactsResponse
+        /// </returns>
+        public ListArtifactsResponse ListArtifactsWithOptions(ListArtifactsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Archived))
+            {
+                query["archived"] = request.Archived;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                query["conversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ManagedOnly))
+            {
+                query["managedOnly"] = request.ManagedOnly;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Search))
+            {
+                query["search"] = request.Search;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListArtifacts",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/artifacts",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListArtifactsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListArtifactsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListArtifactsResponse
+        /// </returns>
+        public async Task<ListArtifactsResponse> ListArtifactsWithOptionsAsync(ListArtifactsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Archived))
+            {
+                query["archived"] = request.Archived;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                query["conversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ManagedOnly))
+            {
+                query["managedOnly"] = request.ManagedOnly;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Search))
+            {
+                query["search"] = request.Search;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListArtifacts",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/artifacts",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListArtifactsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListArtifactsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListArtifactsResponse
+        /// </returns>
+        public ListArtifactsResponse ListArtifacts(ListArtifactsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListArtifactsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the list of analysis artifacts for the current account. You can filter the results by session and artifact type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListArtifactsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListArtifactsResponse
+        /// </returns>
+        public async Task<ListArtifactsResponse> ListArtifactsAsync(ListArtifactsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListArtifactsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7054,12 +8461,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>View detailed compute usage for jobs by Signature.</para>
+        /// <para>Queries the details of job compute usage by signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Gets job details by signature.</para>
+        /// <para>Queries the details of jobs by signature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7137,12 +8544,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>View detailed compute usage for jobs by Signature.</para>
+        /// <para>Queries the details of job compute usage by signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Gets job details by signature.</para>
+        /// <para>Queries the details of jobs by signature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7220,12 +8627,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>View detailed compute usage for jobs by Signature.</para>
+        /// <para>Queries the details of job compute usage by signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Gets job details by signature.</para>
+        /// <para>Queries the details of jobs by signature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7244,12 +8651,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>View detailed compute usage for jobs by Signature.</para>
+        /// <para>Queries the details of job compute usage by signature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Gets job details by signature.</para>
+        /// <para>Queries the details of jobs by signature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7366,6 +8773,176 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ListComputeQuotaPlanWithOptionsAsync(nickname, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListConversationsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListConversationsResponse
+        /// </returns>
+        public ListConversationsResponse ListConversationsWithOptions(ListConversationsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentType))
+            {
+                query["agentType"] = request.AgentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                query["conversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["status"] = request.Status;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListConversations",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/conversations",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListConversationsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListConversationsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListConversationsResponse
+        /// </returns>
+        public async Task<ListConversationsResponse> ListConversationsWithOptionsAsync(ListConversationsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentType))
+            {
+                query["agentType"] = request.AgentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                query["conversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Status))
+            {
+                query["status"] = request.Status;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListConversations",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/conversations",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListConversationsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListConversationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListConversationsResponse
+        /// </returns>
+        public ListConversationsResponse ListConversations(ListConversationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListConversationsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query on the agent session list for the current account. You can filter the results by status, agent type, keyword, and session ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListConversationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListConversationsResponse
+        /// </returns>
+        public async Task<ListConversationsResponse> ListConversationsAsync(ListConversationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListConversationsWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7524,12 +9101,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of projects for cost analysis over a specified time period.</para>
+        /// <para>Retrieves the list of instances that require cost analysis for a specific time period.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the projects for which cost analysis is required.</para>
+        /// <para>Retrieves the projects that require cost analysis.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7579,12 +9156,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of projects for cost analysis over a specified time period.</para>
+        /// <para>Retrieves the list of instances that require cost analysis for a specific time period.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the projects for which cost analysis is required.</para>
+        /// <para>Retrieves the projects that require cost analysis.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7634,12 +9211,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of projects for cost analysis over a specified time period.</para>
+        /// <para>Retrieves the list of instances that require cost analysis for a specific time period.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the projects for which cost analysis is required.</para>
+        /// <para>Retrieves the projects that require cost analysis.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7658,12 +9235,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of projects for cost analysis over a specified time period.</para>
+        /// <para>Retrieves the list of instances that require cost analysis for a specific time period.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the projects for which cost analysis is required.</para>
+        /// <para>Retrieves the projects that require cost analysis.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7682,7 +9259,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists jobs.</para>
+        /// <para>Queries a list of jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7814,7 +9391,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists jobs.</para>
+        /// <para>Queries a list of jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7946,7 +9523,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists jobs.</para>
+        /// <para>Queries a list of jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7965,7 +9542,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists jobs.</para>
+        /// <para>Queries a list of jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8457,8 +10034,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and price</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and price</a> for MaxCompute Reserved CUs.</para>
+        /// <para>Before calling this API operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8513,8 +10089,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and price</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and price</a> for MaxCompute Reserved CUs.</para>
+        /// <para>Before calling this API operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8569,8 +10144,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and price</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and price</a> for MaxCompute Reserved CUs.</para>
+        /// <para>Before calling this API operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8594,8 +10168,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and price</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and price</a> for MaxCompute Reserved CUs.</para>
+        /// <para>Before calling this API operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8950,7 +10523,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists migration jobs.</para>
+        /// <para>Queries the list of migration jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9036,7 +10609,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists migration jobs.</para>
+        /// <para>Queries the list of migration jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9122,7 +10695,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists migration jobs.</para>
+        /// <para>Queries the list of migration jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9141,7 +10714,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists migration jobs.</para>
+        /// <para>Queries the list of migration jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9160,7 +10733,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the partitions in a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Lists the partitions in an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -9256,7 +10829,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the partitions in a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Lists the partitions in an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -9352,7 +10925,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the partitions in a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Lists the partitions in an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9371,7 +10944,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the partitions in a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Lists the partitions in an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9644,7 +11217,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the execution logs of a single migration task.</para>
+        /// <para>Lists the execution logs for a single migration task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -9680,7 +11253,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the execution logs of a single migration task.</para>
+        /// <para>Lists the execution logs for a single migration task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -9716,7 +11289,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the execution logs of a single migration task.</para>
+        /// <para>Lists the execution logs for a single migration task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -9731,7 +11304,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the execution logs of a single migration task.</para>
+        /// <para>Lists the execution logs for a single migration task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -9746,7 +11319,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of migration tasks.</para>
+        /// <para>Retrieves a list of migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9832,7 +11405,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of migration tasks.</para>
+        /// <para>Retrieves a list of migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9918,7 +11491,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of migration tasks.</para>
+        /// <para>Retrieves a list of migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9937,7 +11510,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of migration tasks.</para>
+        /// <para>Retrieves a list of migration tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9956,12 +11529,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the logs of scheduled tasks.</para>
+        /// <para>ListMmsTimerLogs</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10011,12 +11584,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the logs of scheduled tasks.</para>
+        /// <para>ListMmsTimerLogs</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10066,12 +11639,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the logs of scheduled tasks.</para>
+        /// <para>ListMmsTimerLogs</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10090,12 +11663,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the logs of scheduled tasks.</para>
+        /// <para>ListMmsTimerLogs</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for data transfer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10114,12 +11687,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists scheduled tasks for data migration.</para>
+        /// <para>ListMmsTimers</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10185,12 +11758,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists scheduled tasks for data migration.</para>
+        /// <para>ListMmsTimers</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10256,12 +11829,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists scheduled tasks for data migration.</para>
+        /// <para>ListMmsTimers</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10280,12 +11853,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists scheduled tasks for data migration.</para>
+        /// <para>ListMmsTimers</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10406,7 +11979,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users in a project.</para>
+        /// <para>Retrieves the list of users in a project.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -10442,7 +12015,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users in a project.</para>
+        /// <para>Retrieves the list of users in a project.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -10478,7 +12051,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users in a project.</para>
+        /// <para>Retrieves the list of users in a project.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -10493,7 +12066,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of users in a project.</para>
+        /// <para>Retrieves the list of users in a project.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -10508,7 +12081,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists MaxCompute projects</para>
+        /// <para>Retrieves a list of MaxCompute projects.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10598,7 +12171,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists MaxCompute projects</para>
+        /// <para>Retrieves a list of MaxCompute projects.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10688,7 +12261,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists MaxCompute projects</para>
+        /// <para>Retrieves a list of MaxCompute projects.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10707,7 +12280,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists MaxCompute projects</para>
+        /// <para>Retrieves a list of MaxCompute projects.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10904,7 +12477,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains quota plans.</para>
+        /// <para>Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10954,7 +12527,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains quota plans.</para>
+        /// <para>Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11004,7 +12577,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains quota plans.</para>
+        /// <para>Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11023,7 +12596,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains quota plans.</para>
+        /// <para>Queries existing plans under a specified quota and returns the plan names, creation time, and quota configurations. You can use the returned plan names to update plans or configure scheduling.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11196,7 +12769,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains MaxCompute project-level roles.</para>
+        /// <para>Retrieves the list of project-level roles in a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -11232,7 +12805,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains MaxCompute project-level roles.</para>
+        /// <para>Retrieves the list of project-level roles in a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -11268,7 +12841,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains MaxCompute project-level roles.</para>
+        /// <para>Retrieves the list of project-level roles in a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -11283,7 +12856,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains MaxCompute project-level roles.</para>
+        /// <para>Retrieves the list of project-level roles in a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -11512,7 +13085,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the storage details of MaxCompute projects.</para>
+        /// <para>Retrieves the storage details of a project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11590,7 +13163,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the storage details of MaxCompute projects.</para>
+        /// <para>Retrieves the storage details of a project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11668,7 +13241,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the storage details of MaxCompute projects.</para>
+        /// <para>Retrieves the storage details of a project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11687,7 +13260,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the storage details of MaxCompute projects.</para>
+        /// <para>Retrieves the storage details of a project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11706,7 +13279,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the table storage details of a MaxCompute project.</para>
+        /// <para>Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11798,7 +13371,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the table storage details of a MaxCompute project.</para>
+        /// <para>Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11890,7 +13463,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the table storage details of a MaxCompute project.</para>
+        /// <para>Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11909,7 +13482,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the table storage details of a MaxCompute project.</para>
+        /// <para>Queries the table storage details within a MaxCompute project and schema for a specified statistical date. Supports filtering by table name and storage type, and returns paginated results. The response includes storage usage, file count, access volume, and the storage change rate compared to historical snapshots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11928,7 +13501,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains tables in a MaxCompute project.</para>
+        /// <para>Retrieves a list of tables in a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11990,7 +13563,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains tables in a MaxCompute project.</para>
+        /// <para>Retrieves a list of tables in a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12052,7 +13625,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains tables in a MaxCompute project.</para>
+        /// <para>Retrieves a list of tables in a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12071,7 +13644,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains tables in a MaxCompute project.</para>
+        /// <para>Retrieves a list of tables in a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12090,109 +13663,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).</para>
-        /// </summary>
-        /// 
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListTunnelQuotaTimerResponse
-        /// </returns>
-        public ListTunnelQuotaTimerResponse ListTunnelQuotaTimerWithOptions(string nickname, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListTunnelQuotaTimer",
-                Version = "2022-01-04",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/tunnel/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(nickname) + "/timers",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListTunnelQuotaTimerResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).</para>
-        /// </summary>
-        /// 
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// ListTunnelQuotaTimerResponse
-        /// </returns>
-        public async Task<ListTunnelQuotaTimerResponse> ListTunnelQuotaTimerWithOptionsAsync(string nickname, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "ListTunnelQuotaTimer",
-                Version = "2022-01-04",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/tunnel/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(nickname) + "/timers",
-                Method = "GET",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<ListTunnelQuotaTimerResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).</para>
-        /// </summary>
-        /// 
-        /// <returns>
-        /// ListTunnelQuotaTimerResponse
-        /// </returns>
-        public ListTunnelQuotaTimerResponse ListTunnelQuotaTimer(string nickname)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return ListTunnelQuotaTimerWithOptions(nickname, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Displays the time-specific configuration of an exclusive resource group for Tunnel (referred to as Tunnel quota).</para>
-        /// </summary>
-        /// 
-        /// <returns>
-        /// ListTunnelQuotaTimerResponse
-        /// </returns>
-        public async Task<ListTunnelQuotaTimerResponse> ListTunnelQuotaTimerAsync(string nickname)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await ListTunnelQuotaTimerWithOptionsAsync(nickname, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Obtains users in a MaxCompute project.</para>
+        /// <para>Retrieves all users under a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12242,7 +13713,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains users in a MaxCompute project.</para>
+        /// <para>Retrieves all users under a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12292,7 +13763,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains users in a MaxCompute project.</para>
+        /// <para>Retrieves all users under a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12311,7 +13782,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains users in a MaxCompute project.</para>
+        /// <para>Retrieves all users under a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12330,7 +13801,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains information about the users who are assigned a project-level role.</para>
+        /// <para>Retrieves the list of users bound to a project-level role.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -12366,7 +13837,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains information about the users who are assigned a project-level role.</para>
+        /// <para>Retrieves the list of users bound to a project-level role.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -12402,7 +13873,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains information about the users who are assigned a project-level role.</para>
+        /// <para>Retrieves the list of users bound to a project-level role.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -12417,7 +13888,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains information about the users who are assigned a project-level role.</para>
+        /// <para>Retrieves the list of users bound to a project-level role.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -12428,6 +13899,352 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ListUsersByRoleWithOptionsAsync(projectName, roleName, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDataAnalysisGraphRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryDataAnalysisGraphResponse
+        /// </returns>
+        public QueryDataAnalysisGraphResponse QueryDataAnalysisGraphWithOptions(QueryDataAnalysisGraphRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasourceId))
+            {
+                body["datasourceId"] = request.DatasourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasourceName))
+            {
+                body["datasourceName"] = request.DatasourceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasourceType))
+            {
+                body["datasourceType"] = request.DatasourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
+            {
+                body["direction"] = request.Direction;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domain))
+            {
+                body["domain"] = request.Domain;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DomainRootsOnly))
+            {
+                body["domainRootsOnly"] = request.DomainRootsOnly;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Hops))
+            {
+                body["hops"] = request.Hops;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Key))
+            {
+                body["key"] = request.Key;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Label))
+            {
+                body["label"] = request.Label;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                body["limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MatchMode))
+            {
+                body["matchMode"] = request.MatchMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxEdges))
+            {
+                body["maxEdges"] = request.MaxEdges;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxNodes))
+            {
+                body["maxNodes"] = request.MaxNodes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxTaskRoots))
+            {
+                body["maxTaskRoots"] = request.MaxTaskRoots;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Operation))
+            {
+                body["operation"] = request.Operation;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Page))
+            {
+                body["page"] = request.Page;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                body["query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RelationType))
+            {
+                body["relationType"] = request.RelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                body["scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Size))
+            {
+                body["size"] = request.Size;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Skeleton))
+            {
+                body["skeleton"] = request.Skeleton;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceKey))
+            {
+                body["sourceKey"] = request.SourceKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetKey))
+            {
+                body["targetKey"] = request.TargetKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskRoots))
+            {
+                body["taskRoots"] = request.TaskRoots;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UsageFilter))
+            {
+                body["usageFilter"] = request.UsageFilter;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.View))
+            {
+                body["view"] = request.View;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Zone))
+            {
+                body["zone"] = request.Zone;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneMode))
+            {
+                body["zoneMode"] = request.ZoneMode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryDataAnalysisGraph",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/data-graphs/global-graph",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryDataAnalysisGraphResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDataAnalysisGraphRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryDataAnalysisGraphResponse
+        /// </returns>
+        public async Task<QueryDataAnalysisGraphResponse> QueryDataAnalysisGraphWithOptionsAsync(QueryDataAnalysisGraphRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasourceId))
+            {
+                body["datasourceId"] = request.DatasourceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasourceName))
+            {
+                body["datasourceName"] = request.DatasourceName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DatasourceType))
+            {
+                body["datasourceType"] = request.DatasourceType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
+            {
+                body["direction"] = request.Direction;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Domain))
+            {
+                body["domain"] = request.Domain;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DomainRootsOnly))
+            {
+                body["domainRootsOnly"] = request.DomainRootsOnly;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Hops))
+            {
+                body["hops"] = request.Hops;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Key))
+            {
+                body["key"] = request.Key;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Label))
+            {
+                body["label"] = request.Label;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                body["limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MatchMode))
+            {
+                body["matchMode"] = request.MatchMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxEdges))
+            {
+                body["maxEdges"] = request.MaxEdges;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxNodes))
+            {
+                body["maxNodes"] = request.MaxNodes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxTaskRoots))
+            {
+                body["maxTaskRoots"] = request.MaxTaskRoots;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Operation))
+            {
+                body["operation"] = request.Operation;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Page))
+            {
+                body["page"] = request.Page;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Query))
+            {
+                body["query"] = request.Query;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RelationType))
+            {
+                body["relationType"] = request.RelationType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scope))
+            {
+                body["scope"] = request.Scope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Size))
+            {
+                body["size"] = request.Size;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Skeleton))
+            {
+                body["skeleton"] = request.Skeleton;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceKey))
+            {
+                body["sourceKey"] = request.SourceKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TargetKey))
+            {
+                body["targetKey"] = request.TargetKey;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskRoots))
+            {
+                body["taskRoots"] = request.TaskRoots;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UsageFilter))
+            {
+                body["usageFilter"] = request.UsageFilter;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.View))
+            {
+                body["view"] = request.View;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Zone))
+            {
+                body["zone"] = request.Zone;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneMode))
+            {
+                body["zoneMode"] = request.ZoneMode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryDataAnalysisGraph",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/data-graphs/global-graph",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryDataAnalysisGraphResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDataAnalysisGraphRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryDataAnalysisGraphResponse
+        /// </returns>
+        public QueryDataAnalysisGraphResponse QueryDataAnalysisGraph(QueryDataAnalysisGraphRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return QueryDataAnalysisGraphWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the data analytics graph. If the operation parameter is not specified, the full graph is returned based on the data source. If the operation parameter is specified, the corresponding incremental graph operation is executed, such as business domain query, node expansion, search, and data source directory.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryDataAnalysisGraphRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryDataAnalysisGraphResponse
+        /// </returns>
+        public async Task<QueryDataAnalysisGraphResponse> QueryDataAnalysisGraphAsync(QueryDataAnalysisGraphRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await QueryDataAnalysisGraphWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -12768,7 +14585,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries time-series metrics of data storage.</para>
+        /// <para>Retrieves the time series metrics for storage data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12828,7 +14645,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries time-series metrics of data storage.</para>
+        /// <para>Retrieves the time series metrics for storage data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12888,7 +14705,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries time-series metrics of data storage.</para>
+        /// <para>Retrieves the time series metrics for storage data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12907,7 +14724,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries time-series metrics of data storage.</para>
+        /// <para>Retrieves the time series metrics for storage data.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12926,19 +14743,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric data for the Tunnel Data Transmission Service within a specified time range.</para>
+        /// <para>Queries the metric data of the Tunnel data transfer service within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>You can use this API to query various Tunnel metrics, such as slot usage (<c>slot_usage</c>), slot usage limit (<c>slot_max</c>), throughput (<c>throughput</c>), throughput rate (<c>throughput_speed</c>), and number of requests (<c>request</c>).</description></item>
-        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.</description></item>
-        /// <item><description>The <c>metric</c> parameter is also required. It specifies the type of metric to query.</description></item>
-        /// <item><description>Depending on the value of <c>metric</c>, you may need to specify additional parameters for filtering to refine your query. These parameters include <c>quotaNickname</c>, <c>project</c>, <c>tableList</c>, <c>operationList</c>, <c>codeList</c>, <c>groupList</c>, and <c>topN</c>.</description></item>
-        /// <item><description>For some <c>metric</c> values, you must specify other parameters. For example, if <c>groupList</c> contains <c>table</c> or <c>ip</c>, you must specify the <c>project</c> parameter and other required parameters. In this case, the system returns only the top N results.</description></item>
-        /// <item><description>The <c>strategy</c> parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is <c>max</c>.</description></item>
-        /// <item><description>Ensure all parameters meet the requirements in this document to prevent request failures.</description></item>
+        /// <item><description>This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).</description></item>
+        /// <item><description>startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.</description></item>
+        /// <item><description>The metric parameter is also required and is used to specify the exact metric type to query.</description></item>
+        /// <item><description>Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.</description></item>
+        /// <item><description>Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.</description></item>
+        /// <item><description>The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.</description></item>
+        /// <item><description>Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13023,19 +14841,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric data for the Tunnel Data Transmission Service within a specified time range.</para>
+        /// <para>Queries the metric data of the Tunnel data transfer service within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>You can use this API to query various Tunnel metrics, such as slot usage (<c>slot_usage</c>), slot usage limit (<c>slot_max</c>), throughput (<c>throughput</c>), throughput rate (<c>throughput_speed</c>), and number of requests (<c>request</c>).</description></item>
-        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.</description></item>
-        /// <item><description>The <c>metric</c> parameter is also required. It specifies the type of metric to query.</description></item>
-        /// <item><description>Depending on the value of <c>metric</c>, you may need to specify additional parameters for filtering to refine your query. These parameters include <c>quotaNickname</c>, <c>project</c>, <c>tableList</c>, <c>operationList</c>, <c>codeList</c>, <c>groupList</c>, and <c>topN</c>.</description></item>
-        /// <item><description>For some <c>metric</c> values, you must specify other parameters. For example, if <c>groupList</c> contains <c>table</c> or <c>ip</c>, you must specify the <c>project</c> parameter and other required parameters. In this case, the system returns only the top N results.</description></item>
-        /// <item><description>The <c>strategy</c> parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is <c>max</c>.</description></item>
-        /// <item><description>Ensure all parameters meet the requirements in this document to prevent request failures.</description></item>
+        /// <item><description>This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).</description></item>
+        /// <item><description>startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.</description></item>
+        /// <item><description>The metric parameter is also required and is used to specify the exact metric type to query.</description></item>
+        /// <item><description>Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.</description></item>
+        /// <item><description>Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.</description></item>
+        /// <item><description>The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.</description></item>
+        /// <item><description>Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13120,19 +14939,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric data for the Tunnel Data Transmission Service within a specified time range.</para>
+        /// <para>Queries the metric data of the Tunnel data transfer service within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>You can use this API to query various Tunnel metrics, such as slot usage (<c>slot_usage</c>), slot usage limit (<c>slot_max</c>), throughput (<c>throughput</c>), throughput rate (<c>throughput_speed</c>), and number of requests (<c>request</c>).</description></item>
-        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.</description></item>
-        /// <item><description>The <c>metric</c> parameter is also required. It specifies the type of metric to query.</description></item>
-        /// <item><description>Depending on the value of <c>metric</c>, you may need to specify additional parameters for filtering to refine your query. These parameters include <c>quotaNickname</c>, <c>project</c>, <c>tableList</c>, <c>operationList</c>, <c>codeList</c>, <c>groupList</c>, and <c>topN</c>.</description></item>
-        /// <item><description>For some <c>metric</c> values, you must specify other parameters. For example, if <c>groupList</c> contains <c>table</c> or <c>ip</c>, you must specify the <c>project</c> parameter and other required parameters. In this case, the system returns only the top N results.</description></item>
-        /// <item><description>The <c>strategy</c> parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is <c>max</c>.</description></item>
-        /// <item><description>Ensure all parameters meet the requirements in this document to prevent request failures.</description></item>
+        /// <item><description>This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).</description></item>
+        /// <item><description>startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.</description></item>
+        /// <item><description>The metric parameter is also required and is used to specify the exact metric type to query.</description></item>
+        /// <item><description>Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.</description></item>
+        /// <item><description>Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.</description></item>
+        /// <item><description>The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.</description></item>
+        /// <item><description>Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13152,19 +14972,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries metric data for the Tunnel Data Transmission Service within a specified time range.</para>
+        /// <para>Queries the metric data of the Tunnel data transfer service within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>You can use this API to query various Tunnel metrics, such as slot usage (<c>slot_usage</c>), slot usage limit (<c>slot_max</c>), throughput (<c>throughput</c>), throughput rate (<c>throughput_speed</c>), and number of requests (<c>request</c>).</description></item>
-        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are required. They specify the start and end of the time range for the query. The values are UNIX timestamps in seconds.</description></item>
-        /// <item><description>The <c>metric</c> parameter is also required. It specifies the type of metric to query.</description></item>
-        /// <item><description>Depending on the value of <c>metric</c>, you may need to specify additional parameters for filtering to refine your query. These parameters include <c>quotaNickname</c>, <c>project</c>, <c>tableList</c>, <c>operationList</c>, <c>codeList</c>, <c>groupList</c>, and <c>topN</c>.</description></item>
-        /// <item><description>For some <c>metric</c> values, you must specify other parameters. For example, if <c>groupList</c> contains <c>table</c> or <c>ip</c>, you must specify the <c>project</c> parameter and other required parameters. In this case, the system returns only the top N results.</description></item>
-        /// <item><description>The <c>strategy</c> parameter defines the data aggregation logic. This logic is used when the automatic step size exceeds 60 seconds over a long time range. The default value is <c>max</c>.</description></item>
-        /// <item><description>Ensure all parameters meet the requirements in this document to prevent request failures.</description></item>
+        /// <item><description>This API supports querying various Tunnel metrics, including slot usage (slot_usage), maximum slot limit (slot_max), throughput (throughput), throughput speed (throughput_speed), and request count (request).</description></item>
+        /// <item><description>startTime and endTime are required parameters, representing the start and end timestamps (in seconds) of the query time range, respectively.</description></item>
+        /// <item><description>The metric parameter is also required and is used to specify the exact metric type to query.</description></item>
+        /// <item><description>Depending on the metric value, additional filter parameters such as quotaNickname, project, tableList, operationList, codeList, groupList, and topN may be required to further refine the query conditions.</description></item>
+        /// <item><description>Note that for certain specific metric values (for example, when groupList includes table or ip), you must specify the related project (project) and other required parameters, and the system will forcibly return the Top N results.</description></item>
+        /// <item><description>The strategy parameter defines the data aggregation logic when the adaptive step size exceeds 60 seconds over a long time range. The default value is max.</description></item>
+        /// <item><description>Make sure all provided parameters meet the requirements listed in the documentation to avoid request failures.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13184,19 +15005,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the Tunnel Data Transmission Service for a specified time range.</para>
+        /// <para>Queries the detailed data of the Tunnel data transfer service within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>You can use this API to query Tunnel metrics, including slot usage details (<c>slot_usage_detail</c>), throughput details (<c>throughput_detail</c>), and a throughput summary (<c>throughput_summary</c>).</description></item>
-        /// <item><description>The <c>quotaNickname</c> and <c>project</c> parameters cannot both be empty.</description></item>
-        /// <item><description>If the <c>groupList</c> parameter includes <c>table</c> or <c>ip</c>, the <c>project</c> parameter is required. If groupList includes <c>ip</c>, the <c>tableList</c> parameter is also required.</description></item>
-        /// <item><description>The <c>orderColumn</c> parameter supports <c>maxValue</c>, <c>minValue</c>, <c>avgValue</c>, and <c>sumValue</c> (only for <c>throughput_summary</c>). If this parameter is omitted, the results are not sorted.</description></item>
-        /// <item><description>The <c>ascOrder</c> parameter defaults to <c>false</c> (descending order).</description></item>
-        /// <item><description>The <c>limit</c> parameter specifies the number of results to return, with a default of 10 and a maximum of 100.</description></item>
+        /// <item><description>This API supports querying various Tunnel metrics, including slot usage details (<c>slot_usage_detail</c>), throughput details (<c>throughput_detail</c>), and throughput summary (<c>throughput_summary</c>).</description></item>
+        /// <item><description>The <c>quotaNickname</c> and <c>project</c> parameters cannot be empty at the same time.</description></item>
+        /// <item><description>When <c>groupList</c> contains <c>table</c> or <c>ip</c>, the <c>project</c> parameter must be specified. If it contains <c>ip</c>, the <c>tableList</c> parameter must also be specified.</description></item>
+        /// <item><description><c>orderColumn</c> supports <c>maxValue</c>, <c>minValue</c>, <c>avgValue</c>, and <c>sumValue</c> (only applicable to <c>throughput_summary</c>). The default value is empty, which means no sorting is applied.</description></item>
+        /// <item><description>The default value of <c>ascOrder</c> is <c>false</c>, which indicates descending order.</description></item>
+        /// <item><description>The <c>limit</c> parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13285,19 +15106,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the Tunnel Data Transmission Service for a specified time range.</para>
+        /// <para>Queries the detailed data of the Tunnel data transfer service within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>You can use this API to query Tunnel metrics, including slot usage details (<c>slot_usage_detail</c>), throughput details (<c>throughput_detail</c>), and a throughput summary (<c>throughput_summary</c>).</description></item>
-        /// <item><description>The <c>quotaNickname</c> and <c>project</c> parameters cannot both be empty.</description></item>
-        /// <item><description>If the <c>groupList</c> parameter includes <c>table</c> or <c>ip</c>, the <c>project</c> parameter is required. If groupList includes <c>ip</c>, the <c>tableList</c> parameter is also required.</description></item>
-        /// <item><description>The <c>orderColumn</c> parameter supports <c>maxValue</c>, <c>minValue</c>, <c>avgValue</c>, and <c>sumValue</c> (only for <c>throughput_summary</c>). If this parameter is omitted, the results are not sorted.</description></item>
-        /// <item><description>The <c>ascOrder</c> parameter defaults to <c>false</c> (descending order).</description></item>
-        /// <item><description>The <c>limit</c> parameter specifies the number of results to return, with a default of 10 and a maximum of 100.</description></item>
+        /// <item><description>This API supports querying various Tunnel metrics, including slot usage details (<c>slot_usage_detail</c>), throughput details (<c>throughput_detail</c>), and throughput summary (<c>throughput_summary</c>).</description></item>
+        /// <item><description>The <c>quotaNickname</c> and <c>project</c> parameters cannot be empty at the same time.</description></item>
+        /// <item><description>When <c>groupList</c> contains <c>table</c> or <c>ip</c>, the <c>project</c> parameter must be specified. If it contains <c>ip</c>, the <c>tableList</c> parameter must also be specified.</description></item>
+        /// <item><description><c>orderColumn</c> supports <c>maxValue</c>, <c>minValue</c>, <c>avgValue</c>, and <c>sumValue</c> (only applicable to <c>throughput_summary</c>). The default value is empty, which means no sorting is applied.</description></item>
+        /// <item><description>The default value of <c>ascOrder</c> is <c>false</c>, which indicates descending order.</description></item>
+        /// <item><description>The <c>limit</c> parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13386,19 +15207,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the Tunnel Data Transmission Service for a specified time range.</para>
+        /// <para>Queries the detailed data of the Tunnel data transfer service within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>You can use this API to query Tunnel metrics, including slot usage details (<c>slot_usage_detail</c>), throughput details (<c>throughput_detail</c>), and a throughput summary (<c>throughput_summary</c>).</description></item>
-        /// <item><description>The <c>quotaNickname</c> and <c>project</c> parameters cannot both be empty.</description></item>
-        /// <item><description>If the <c>groupList</c> parameter includes <c>table</c> or <c>ip</c>, the <c>project</c> parameter is required. If groupList includes <c>ip</c>, the <c>tableList</c> parameter is also required.</description></item>
-        /// <item><description>The <c>orderColumn</c> parameter supports <c>maxValue</c>, <c>minValue</c>, <c>avgValue</c>, and <c>sumValue</c> (only for <c>throughput_summary</c>). If this parameter is omitted, the results are not sorted.</description></item>
-        /// <item><description>The <c>ascOrder</c> parameter defaults to <c>false</c> (descending order).</description></item>
-        /// <item><description>The <c>limit</c> parameter specifies the number of results to return, with a default of 10 and a maximum of 100.</description></item>
+        /// <item><description>This API supports querying various Tunnel metrics, including slot usage details (<c>slot_usage_detail</c>), throughput details (<c>throughput_detail</c>), and throughput summary (<c>throughput_summary</c>).</description></item>
+        /// <item><description>The <c>quotaNickname</c> and <c>project</c> parameters cannot be empty at the same time.</description></item>
+        /// <item><description>When <c>groupList</c> contains <c>table</c> or <c>ip</c>, the <c>project</c> parameter must be specified. If it contains <c>ip</c>, the <c>tableList</c> parameter must also be specified.</description></item>
+        /// <item><description><c>orderColumn</c> supports <c>maxValue</c>, <c>minValue</c>, <c>avgValue</c>, and <c>sumValue</c> (only applicable to <c>throughput_summary</c>). The default value is empty, which means no sorting is applied.</description></item>
+        /// <item><description>The default value of <c>ascOrder</c> is <c>false</c>, which indicates descending order.</description></item>
+        /// <item><description>The <c>limit</c> parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13418,19 +15239,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the Tunnel Data Transmission Service for a specified time range.</para>
+        /// <para>Queries the detailed data of the Tunnel data transfer service within a specified time range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Usage notes</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>You can use this API to query Tunnel metrics, including slot usage details (<c>slot_usage_detail</c>), throughput details (<c>throughput_detail</c>), and a throughput summary (<c>throughput_summary</c>).</description></item>
-        /// <item><description>The <c>quotaNickname</c> and <c>project</c> parameters cannot both be empty.</description></item>
-        /// <item><description>If the <c>groupList</c> parameter includes <c>table</c> or <c>ip</c>, the <c>project</c> parameter is required. If groupList includes <c>ip</c>, the <c>tableList</c> parameter is also required.</description></item>
-        /// <item><description>The <c>orderColumn</c> parameter supports <c>maxValue</c>, <c>minValue</c>, <c>avgValue</c>, and <c>sumValue</c> (only for <c>throughput_summary</c>). If this parameter is omitted, the results are not sorted.</description></item>
-        /// <item><description>The <c>ascOrder</c> parameter defaults to <c>false</c> (descending order).</description></item>
-        /// <item><description>The <c>limit</c> parameter specifies the number of results to return, with a default of 10 and a maximum of 100.</description></item>
+        /// <item><description>This API supports querying various Tunnel metrics, including slot usage details (<c>slot_usage_detail</c>), throughput details (<c>throughput_detail</c>), and throughput summary (<c>throughput_summary</c>).</description></item>
+        /// <item><description>The <c>quotaNickname</c> and <c>project</c> parameters cannot be empty at the same time.</description></item>
+        /// <item><description>When <c>groupList</c> contains <c>table</c> or <c>ip</c>, the <c>project</c> parameter must be specified. If it contains <c>ip</c>, the <c>tableList</c> parameter must also be specified.</description></item>
+        /// <item><description><c>orderColumn</c> supports <c>maxValue</c>, <c>minValue</c>, <c>avgValue</c>, and <c>sumValue</c> (only applicable to <c>throughput_summary</c>). The default value is empty, which means no sorting is applied.</description></item>
+        /// <item><description>The default value of <c>ascOrder</c> is <c>false</c>, which indicates descending order.</description></item>
+        /// <item><description>The <c>limit</c> parameter defines the maximum number of returned results. The default value is 10, and the maximum value is 100.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13450,8 +15271,202 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RespondAgentActionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RespondAgentActionResponse
+        /// </returns>
+        public RespondAgentActionResponse RespondAgentActionWithOptions(RespondAgentActionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActionId))
+            {
+                body["actionId"] = request.ActionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActionKind))
+            {
+                body["actionKind"] = request.ActionKind;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentType))
+            {
+                body["agentType"] = request.AgentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                body["conversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Decision))
+            {
+                body["decision"] = request.Decision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FreeText))
+            {
+                body["freeText"] = request.FreeText;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OptionIds))
+            {
+                body["optionIds"] = request.OptionIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseText))
+            {
+                body["responseText"] = request.ResponseText;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RespondAgentAction",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/chat/respond",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RespondAgentActionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RespondAgentActionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RespondAgentActionResponse
+        /// </returns>
+        public async Task<RespondAgentActionResponse> RespondAgentActionWithOptionsAsync(RespondAgentActionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActionId))
+            {
+                body["actionId"] = request.ActionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ActionKind))
+            {
+                body["actionKind"] = request.ActionKind;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AgentType))
+            {
+                body["agentType"] = request.AgentType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                body["conversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Decision))
+            {
+                body["decision"] = request.Decision;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FreeText))
+            {
+                body["freeText"] = request.FreeText;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OptionIds))
+            {
+                body["optionIds"] = request.OptionIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResponseText))
+            {
+                body["responseText"] = request.ResponseText;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RespondAgentAction",
+                Version = "2022-01-04",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/ai/chat/respond",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RespondAgentActionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RespondAgentActionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RespondAgentActionResponse
+        /// </returns>
+        public RespondAgentActionResponse RespondAgentAction(RespondAgentActionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return RespondAgentActionWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Responds to pending confirmation actions (approvals) or clarification questions generated during an agent run to allow the agent to continue execution.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RespondAgentActionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RespondAgentActionResponse
+        /// </returns>
+        public async Task<RespondAgentActionResponse> RespondAgentActionAsync(RespondAgentActionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await RespondAgentActionWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retries a data migration job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+        /// <b>Solution</b> Use <c>ListMmsJobs</c> to verify that the <c>jobId</c> belongs to the current <c>sourceId</c>. Check the job status and destination before calling the retry operation.</para>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -13489,6 +15504,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Retries a data migration job.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+        /// <b>Solution</b> Use <c>ListMmsJobs</c> to verify that the <c>jobId</c> belongs to the current <c>sourceId</c>. Check the job status and destination before calling the retry operation.</para>
+        /// </description>
+        /// 
         /// <param name="headers">
         /// map
         /// </param>
@@ -13525,6 +15548,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Retries a data migration job.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+        /// <b>Solution</b> Use <c>ListMmsJobs</c> to verify that the <c>jobId</c> belongs to the current <c>sourceId</c>. Check the job status and destination before calling the retry operation.</para>
+        /// </description>
+        /// 
         /// <returns>
         /// RetryMmsJobResponse
         /// </returns>
@@ -13540,6 +15571,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Retries a data migration job.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The migration job to be retried is not found under the specified data source, or the job is not visible to the current caller.
+        /// <b>Solution</b> Use <c>ListMmsJobs</c> to verify that the <c>jobId</c> belongs to the current <c>sourceId</c>. Check the job status and destination before calling the retry operation.</para>
+        /// </description>
+        /// 
         /// <returns>
         /// RetryMmsJobResponse
         /// </returns>
@@ -13552,13 +15591,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries a migration task.</para>
+        /// <para>Retries a data migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for the data transfer service, dedicated resource groups, and elastic reserved compute resources.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13598,13 +15636,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries a migration task.</para>
+        /// <para>Retries a data migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for the data transfer service, dedicated resource groups, and elastic reserved compute resources.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13644,13 +15681,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries a migration task.</para>
+        /// <para>Retries a data migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for the data transfer service, dedicated resource groups, and elastic reserved compute resources.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13669,13 +15705,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries a migration task.</para>
+        /// <para>Retries a data migration task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for the data transfer service, dedicated resource groups, and elastic reserved compute resources.</para>
+        /// <para>Before calling this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for the data transmission service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13696,6 +15731,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <summary>
         /// <para>Starts a data migration job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or the migration job to be started cannot be found in the current call scope.
+        /// <b>Solution</b> Identify the object to check based on the <c>Message</c>. First, verify the <c>sourceId</c>, and then use <c>ListMmsJobs</c> to confirm that the <c>jobId</c> belongs to the data source.</para>
+        /// </description>
         /// 
         /// <param name="headers">
         /// map
@@ -13733,6 +15776,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Starts a data migration job.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or the migration job to be started cannot be found in the current call scope.
+        /// <b>Solution</b> Identify the object to check based on the <c>Message</c>. First, verify the <c>sourceId</c>, and then use <c>ListMmsJobs</c> to confirm that the <c>jobId</c> belongs to the data source.</para>
+        /// </description>
+        /// 
         /// <param name="headers">
         /// map
         /// </param>
@@ -13769,6 +15820,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <para>Starts a data migration job.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or the migration job to be started cannot be found in the current call scope.
+        /// <b>Solution</b> Identify the object to check based on the <c>Message</c>. First, verify the <c>sourceId</c>, and then use <c>ListMmsJobs</c> to confirm that the <c>jobId</c> belongs to the data source.</para>
+        /// </description>
+        /// 
         /// <returns>
         /// StartMmsJobResponse
         /// </returns>
@@ -13783,6 +15842,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// <summary>
         /// <para>Starts a data migration job.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or the migration job to be started cannot be found in the current call scope.
+        /// <b>Solution</b> Identify the object to check based on the <c>Message</c>. First, verify the <c>sourceId</c>, and then use <c>ListMmsJobs</c> to confirm that the <c>jobId</c> belongs to the data source.</para>
+        /// </description>
         /// 
         /// <returns>
         /// StartMmsJobResponse
@@ -13898,12 +15965,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Summarizes cost information by instance or billable item.</para>
+        /// <para>Queries cost information by instance or billable item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Summarizes cost information by instance or billable item.</para>
+        /// <para>Queries cost information by instance or billable item.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13965,12 +16032,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Summarizes cost information by instance or billable item.</para>
+        /// <para>Queries cost information by instance or billable item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Summarizes cost information by instance or billable item.</para>
+        /// <para>Queries cost information by instance or billable item.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14032,12 +16099,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Summarizes cost information by instance or billable item.</para>
+        /// <para>Queries cost information by instance or billable item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Summarizes cost information by instance or billable item.</para>
+        /// <para>Queries cost information by instance or billable item.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14056,12 +16123,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Summarizes cost information by instance or billable item.</para>
+        /// <para>Queries cost information by instance or billable item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Summarizes cost information by instance or billable item.</para>
+        /// <para>Queries cost information by instance or billable item.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14080,12 +16147,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a daily summary of costs, grouped by instance or billable item.</para>
+        /// <para>Aggregates daily costs by instance or billing item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a daily summary of costs, grouped by instance or billable item.</para>
+        /// <para>Aggregates daily costs by instance or billing item.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14147,12 +16214,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a daily summary of costs, grouped by instance or billable item.</para>
+        /// <para>Aggregates daily costs by instance or billing item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a daily summary of costs, grouped by instance or billable item.</para>
+        /// <para>Aggregates daily costs by instance or billing item.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14214,12 +16281,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a daily summary of costs, grouped by instance or billable item.</para>
+        /// <para>Aggregates daily costs by instance or billing item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a daily summary of costs, grouped by instance or billable item.</para>
+        /// <para>Aggregates daily costs by instance or billing item.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14238,12 +16305,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a daily summary of costs, grouped by instance or billable item.</para>
+        /// <para>Aggregates daily costs by instance or billing item.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves a daily summary of costs, grouped by instance or billable item.</para>
+        /// <para>Aggregates daily costs by instance or billing item.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14262,12 +16329,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calculates the total number of usage records.</para>
+        /// <para>Counts the number of usage records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calculates the total number of usage records over a specified time range.</para>
+        /// <para>Counts the number of usage records.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14321,12 +16388,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calculates the total number of usage records.</para>
+        /// <para>Counts the number of usage records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calculates the total number of usage records over a specified time range.</para>
+        /// <para>Counts the number of usage records.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14380,12 +16447,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calculates the total number of usage records.</para>
+        /// <para>Counts the number of usage records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calculates the total number of usage records over a specified time range.</para>
+        /// <para>Counts the number of usage records.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14404,12 +16471,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calculates the total number of usage records.</para>
+        /// <para>Counts the number of usage records.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calculates the total number of usage records over a specified time range.</para>
+        /// <para>Counts the number of usage records.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14428,12 +16495,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Aggregates compute usage by scanned data volume or CU usage.</para>
+        /// <para>Queries the usage statistics of scan-based computing or CU-hour computing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Aggregates compute usage by scanned data volume or CU usage.</para>
+        /// <para>Queries the usage statistics of scan-based computing or CU-hour computing.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14491,12 +16558,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Aggregates compute usage by scanned data volume or CU usage.</para>
+        /// <para>Queries the usage statistics of scan-based computing or CU-hour computing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Aggregates compute usage by scanned data volume or CU usage.</para>
+        /// <para>Queries the usage statistics of scan-based computing or CU-hour computing.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14554,12 +16621,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Aggregates compute usage by scanned data volume or CU usage.</para>
+        /// <para>Queries the usage statistics of scan-based computing or CU-hour computing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Aggregates compute usage by scanned data volume or CU usage.</para>
+        /// <para>Queries the usage statistics of scan-based computing or CU-hour computing.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14578,12 +16645,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Aggregates compute usage by scanned data volume or CU usage.</para>
+        /// <para>Queries the usage statistics of scan-based computing or CU-hour computing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Aggregates compute usage by scanned data volume or CU usage.</para>
+        /// <para>Queries the usage statistics of scan-based computing or CU-hour computing.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14602,8 +16669,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>View a daily breakdown of costs by instance or billable item.</para>
+        /// <para>Queries the daily billing details by instance or billable item.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the daily billing details by instance or billable item.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SumDailyBillsByItemRequest
@@ -14672,8 +16744,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>View a daily breakdown of costs by instance or billable item.</para>
+        /// <para>Queries the daily billing details by instance or billable item.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the daily billing details by instance or billable item.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SumDailyBillsByItemRequest
@@ -14742,8 +16819,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>View a daily breakdown of costs by instance or billable item.</para>
+        /// <para>Queries the daily billing details by instance or billable item.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the daily billing details by instance or billable item.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SumDailyBillsByItemRequest
@@ -14761,8 +16843,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>View a daily breakdown of costs by instance or billable item.</para>
+        /// <para>Queries the daily billing details by instance or billable item.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the daily billing details by instance or billable item.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// SumDailyBillsByItemRequest
@@ -14780,7 +16867,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.</para>
+        /// <para>Queries the storage information for each category or project on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14838,7 +16925,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.</para>
+        /// <para>Queries the storage information for each category or project on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14896,7 +16983,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.</para>
+        /// <para>Queries the storage information for each category or project on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14915,7 +17002,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves aggregated storage metrics over a specified date range, grouped by project or storage class.</para>
+        /// <para>Queries the storage information for each category or project on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14934,12 +17021,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries storage usage statistics by storage type.</para>
+        /// <para>Queries the storage usage by storage type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries storage usage statistics by storage type.</para>
+        /// <para>Queries the storage usage by storage type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14997,12 +17084,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries storage usage statistics by storage type.</para>
+        /// <para>Queries the storage usage by storage type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries storage usage statistics by storage type.</para>
+        /// <para>Queries the storage usage by storage type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15060,12 +17147,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries storage usage statistics by storage type.</para>
+        /// <para>Queries the storage usage by storage type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries storage usage statistics by storage type.</para>
+        /// <para>Queries the storage usage by storage type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15084,12 +17171,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries storage usage statistics by storage type.</para>
+        /// <para>Queries the storage usage by storage type.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries storage usage statistics by storage type.</para>
+        /// <para>Queries the storage usage by storage type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15108,8 +17195,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a timer for a specific datasource.</para>
+        /// <para>Triggers a scheduled data migration task immediately.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+        /// <b>Solution</b> Verify the <c>sourceId</c> based on the <c>Message</c>, and then call <c>ListMmsTimers</c> to query the visible <c>timerId</c> under the data source. Confirm the target task before triggering it.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// TriggerMmsTimerRequest
@@ -15148,8 +17243,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a timer for a specific datasource.</para>
+        /// <para>Triggers a scheduled data migration task immediately.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+        /// <b>Solution</b> Verify the <c>sourceId</c> based on the <c>Message</c>, and then call <c>ListMmsTimers</c> to query the visible <c>timerId</c> under the data source. Confirm the target task before triggering it.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// TriggerMmsTimerRequest
@@ -15188,8 +17291,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a timer for a specific datasource.</para>
+        /// <para>Triggers a scheduled data migration task immediately.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+        /// <b>Solution</b> Verify the <c>sourceId</c> based on the <c>Message</c>, and then call <c>ListMmsTimers</c> to query the visible <c>timerId</c> under the data source. Confirm the target task before triggering it.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// TriggerMmsTimerRequest
@@ -15207,8 +17318,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a timer for a specific datasource.</para>
+        /// <para>Triggers a scheduled data migration task immediately.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Error codes and troubleshooting</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The specified data source or the scheduled task to be triggered cannot be found in the current call scope.
+        /// <b>Solution</b> Verify the <c>sourceId</c> based on the <c>Message</c>, and then call <c>ListMmsTimers</c> to query the visible <c>timerId</c> under the data source. Confirm the target task before triggering it.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// TriggerMmsTimerRequest
@@ -15226,13 +17345,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update the ComputeQuotaPlan.</para>
+        /// <para>Updates a quota plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15282,13 +17400,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update the ComputeQuotaPlan.</para>
+        /// <para>Updates a quota plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15338,13 +17455,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update the ComputeQuotaPlan.</para>
+        /// <para>Updates a quota plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15363,13 +17479,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Update the ComputeQuotaPlan.</para>
+        /// <para>Updates a quota plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that before using this interface, you have fully understood the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">Pricing and Charges</a> of MaxCompute Elastic Reserved CU.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15388,12 +17503,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the time-based schedule for a computing quota.</para>
+        /// <para>Updates the time-based plan for a compute quota.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of reserved compute units (CUs) in MaxCompute.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15440,12 +17555,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the time-based schedule for a computing quota.</para>
+        /// <para>Updates the time-based plan for a compute quota.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of reserved compute units (CUs) in MaxCompute.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15492,12 +17607,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the time-based schedule for a computing quota.</para>
+        /// <para>Updates the time-based plan for a compute quota.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of reserved compute units (CUs) in MaxCompute.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15516,12 +17631,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the time-based schedule for a computing quota.</para>
+        /// <para>Updates the time-based plan for a compute quota.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of reserved compute units (CUs) in MaxCompute.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15540,8 +17655,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.</para>
+        /// <para>Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateComputeSubQuotaRequest
@@ -15586,8 +17706,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.</para>
+        /// <para>Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateComputeSubQuotaRequest
@@ -15632,8 +17757,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.</para>
+        /// <para>Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateComputeSubQuotaRequest
@@ -15651,8 +17781,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic configuration of a MaxCompute quota, including adding or deleting level-2 quotas, defining the basic attributes of a level-2 quota, and configuring compute units (CUs) for a quota plan that is in effect.</para>
+        /// <para>Updates the complete secondary quota configuration under a compute primary quota. This operation supports adding, retaining, modifying, or deleting secondary quotas. Read the current configuration and retain all secondary quotas that are still in use before you submit the request.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/computing-pricing-1">billing methods and pricing</a> of MaxCompute elastic reserved CUs.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateComputeSubQuotaRequest
@@ -15670,7 +17805,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Refetches the metadata of an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15728,7 +17863,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Refetches the metadata of an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15786,7 +17921,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Refetches the metadata of an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15805,7 +17940,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Refreshes the metadata of a MaxCompute Migration Assist (MMA) data source.</para>
+        /// <para>Refetches the metadata of an MMA data source.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15824,12 +17959,25 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the metadata of a specified database.</para>
+        /// <para>Updates the destination and status of an MMS database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of Data Transmission Service dedicated resource groups and elastic reserved computing resources.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transfer.</para>
+        /// <h2>Before you begin</h2>
+        /// <ol>
+        /// <item><description>Call CreateMmsDataSource to create a data source and obtain the <c>sourceId</c>.</description></item>
+        /// <item><description>Make sure that the data source is in the <c>STARTED</c> state. You can call UpdateMmsDataSource and set <c>action=START</c> to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.</description></item>
+        /// <item><description>Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.</description></item>
+        /// <item><description>Call ListMmsDbs to query the database records generated by the scan and obtain the <c>dbId</c>, and then call this operation.
+        /// MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.</description></item>
+        /// </ol>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+        /// <b>Solution</b> Verify the <c>sourceId</c>. Use <c>ListMmsDbs</c> to obtain the IDs of databases visible under this data source, and confirm the <c>dbId</c> before updating.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15883,12 +18031,25 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the metadata of a specified database.</para>
+        /// <para>Updates the destination and status of an MMS database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of Data Transmission Service dedicated resource groups and elastic reserved computing resources.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transfer.</para>
+        /// <h2>Before you begin</h2>
+        /// <ol>
+        /// <item><description>Call CreateMmsDataSource to create a data source and obtain the <c>sourceId</c>.</description></item>
+        /// <item><description>Make sure that the data source is in the <c>STARTED</c> state. You can call UpdateMmsDataSource and set <c>action=START</c> to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.</description></item>
+        /// <item><description>Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.</description></item>
+        /// <item><description>Call ListMmsDbs to query the database records generated by the scan and obtain the <c>dbId</c>, and then call this operation.
+        /// MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.</description></item>
+        /// </ol>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+        /// <b>Solution</b> Verify the <c>sourceId</c>. Use <c>ListMmsDbs</c> to obtain the IDs of databases visible under this data source, and confirm the <c>dbId</c> before updating.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15942,12 +18103,25 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the metadata of a specified database.</para>
+        /// <para>Updates the destination and status of an MMS database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of Data Transmission Service dedicated resource groups and elastic reserved computing resources.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transfer.</para>
+        /// <h2>Before you begin</h2>
+        /// <ol>
+        /// <item><description>Call CreateMmsDataSource to create a data source and obtain the <c>sourceId</c>.</description></item>
+        /// <item><description>Make sure that the data source is in the <c>STARTED</c> state. You can call UpdateMmsDataSource and set <c>action=START</c> to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.</description></item>
+        /// <item><description>Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.</description></item>
+        /// <item><description>Call ListMmsDbs to query the database records generated by the scan and obtain the <c>dbId</c>, and then call this operation.
+        /// MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.</description></item>
+        /// </ol>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+        /// <b>Solution</b> Verify the <c>sourceId</c>. Use <c>ListMmsDbs</c> to obtain the IDs of databases visible under this data source, and confirm the <c>dbId</c> before updating.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15966,12 +18140,25 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the metadata of a specified database.</para>
+        /// <para>Updates the destination and status of an MMS database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of Data Transmission Service dedicated resource groups and elastic reserved computing resources.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transfer.</para>
+        /// <h2>Before you begin</h2>
+        /// <ol>
+        /// <item><description>Call CreateMmsDataSource to create a data source and obtain the <c>sourceId</c>.</description></item>
+        /// <item><description>Make sure that the data source is in the <c>STARTED</c> state. You can call UpdateMmsDataSource and set <c>action=START</c> to start the data source. CreateMmsFetchMetadataJob also automatically starts data sources that are not running when automatic start and stop is enabled.</description></item>
+        /// <item><description>Call CreateMmsFetchMetadataJob to initiate a metadata scan, and wait for the scan to complete by calling GetMmsFetchMetadataJob.</description></item>
+        /// <item><description>Call ListMmsDbs to query the database records generated by the scan and obtain the <c>dbId</c>, and then call this operation.
+        /// MMS does not provide the CreateMmsDb operation. Database records are automatically generated by metadata scans based on the databases in the actual data source.</description></item>
+        /// </ol>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The database to be updated cannot be found under the specified data source, or the database is not visible to the current caller.
+        /// <b>Solution</b> Verify the <c>sourceId</c>. Use <c>ListMmsDbs</c> to obtain the IDs of databases visible under this data source, and confirm the <c>dbId</c> before updating.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15995,8 +18182,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved computing resources.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved compute resources.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+        /// <b>Solution</b> Check the <c>sourceId</c> and use <c>ListMmsTables</c> to obtain the visible <c>tableId</c>. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16059,8 +18250,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved computing resources.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved compute resources.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+        /// <b>Solution</b> Check the <c>sourceId</c> and use <c>ListMmsTables</c> to obtain the visible <c>tableId</c>. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16123,8 +18318,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved computing resources.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved compute resources.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+        /// <b>Solution</b> Check the <c>sourceId</c> and use <c>ListMmsTables</c> to obtain the visible <c>tableId</c>. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16148,8 +18347,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved computing resources.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups for data transmission and elastic reserved compute resources.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>OBJECT_NOT_EXIST</c> (HTTP 404)</h3>
+        /// <para><b>Cause</b> The table to be updated is not found in the specified data source, or the table is invisible to the current caller.
+        /// <b>Solution</b> Check the <c>sourceId</c> and use <c>ListMmsTables</c> to obtain the visible <c>tableId</c>. If the table does not appear in the result, check whether the metadata scan of the corresponding database is complete, and then refresh the list.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16173,8 +18376,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for Data Transmission Service exclusive resource groups and elastic reserved computing resources.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The structure or fields in the request body for updating tables failed validation.
+        /// <b>Solution</b> Include <c>dbName</c>, <c>tableNames</c>, and the <c>status</c> to be updated in the JSON request body. Check whether <c>dbName</c> and <c>tableNames</c> are complete, correct the request, and try again.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16245,8 +18451,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for Data Transmission Service exclusive resource groups and elastic reserved computing resources.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The structure or fields in the request body for updating tables failed validation.
+        /// <b>Solution</b> Include <c>dbName</c>, <c>tableNames</c>, and the <c>status</c> to be updated in the JSON request body. Check whether <c>dbName</c> and <c>tableNames</c> are complete, correct the request, and try again.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16317,8 +18526,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for Data Transmission Service exclusive resource groups and elastic reserved computing resources.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The structure or fields in the request body for updating tables failed validation.
+        /// <b>Solution</b> Include <c>dbName</c>, <c>tableNames</c>, and the <c>status</c> to be updated in the JSON request body. Check whether <c>dbName</c> and <c>tableNames</c> are complete, correct the request, and try again.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16342,8 +18554,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this API, make sure that you understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for Data Transmission Service exclusive resource groups and elastic reserved computing resources.</para>
+        /// <para>Make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of exclusive resource groups and elastic reserved compute resources for Data Transmission Service before you call this operation.</para>
+        /// <h2>Error codes and troubleshooting.</h2>
+        /// <h3><c>ILLEGAL_ARGUMENT</c> (HTTP 400)</h3>
+        /// <para><b>Cause</b> The structure or fields in the request body for updating tables failed validation.
+        /// <b>Solution</b> Include <c>dbName</c>, <c>tableNames</c>, and the <c>status</c> to be updated in the JSON request body. Check whether <c>dbName</c> and <c>tableNames</c> are complete, correct the request, and try again.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16362,12 +18577,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a scheduled task.</para>
+        /// <para>UpdateMmsTimer</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16429,12 +18644,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a scheduled task.</para>
+        /// <para>UpdateMmsTimer</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16496,12 +18711,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a scheduled task.</para>
+        /// <para>UpdateMmsTimer</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16520,12 +18735,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a scheduled task.</para>
+        /// <para>UpdateMmsTimer</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> of dedicated resource groups and elastic reserved compute resources for Data Transmission Service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16932,7 +19147,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the IP address whitelist of a MaxCompute project.</para>
+        /// <para>Updates the IP address whitelist for a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16973,7 +19188,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the IP address whitelist of a MaxCompute project.</para>
+        /// <para>Updates the IP address whitelist for a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17014,7 +19229,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the IP address whitelist of a MaxCompute project.</para>
+        /// <para>Updates the IP address whitelist for a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17033,7 +19248,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the IP address whitelist of a MaxCompute project.</para>
+        /// <para>Updates the IP address whitelist for a MaxCompute project.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17052,7 +19267,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a project\&quot;s Layer 2 model to a Layer 3 model.</para>
+        /// <para>Upgrades the two-level model of a project to a three-level model.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -17088,7 +19303,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a project\&quot;s Layer 2 model to a Layer 3 model.</para>
+        /// <para>Upgrades the two-level model of a project to a three-level model.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -17124,7 +19339,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a project\&quot;s Layer 2 model to a Layer 3 model.</para>
+        /// <para>Upgrades the two-level model of a project to a three-level model.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -17139,7 +19354,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades a project\&quot;s Layer 2 model to a Layer 3 model.</para>
+        /// <para>Upgrades the two-level model of a project to a three-level model.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -17154,7 +19369,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a quota plan.</para>
+        /// <para>Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17205,7 +19420,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a quota plan.</para>
+        /// <para>Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17256,7 +19471,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a quota plan.</para>
+        /// <para>Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17275,7 +19490,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a quota plan.</para>
+        /// <para>Updates the existing plan for a specified quota, including the compute unit (CU) configurations for the primary quota and secondary quotas. The plan name in the request must match the planName in the path.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17294,7 +19509,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling plan for a quota plan.</para>
+        /// <para>Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17345,7 +19560,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling plan for a quota plan.</para>
+        /// <para>Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17396,7 +19611,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling plan for a quota plan.</para>
+        /// <para>Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17415,7 +19630,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling plan for a quota plan.</para>
+        /// <para>Updates the daily schedule of a quota or triggers a scheduled execution. Use daily for daily schedules and once for manual triggers. Submit the two operations in separate requests.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17430,158 +19645,6 @@ namespace AlibabaCloud.SDK.MaxCompute20220104
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await UpdateQuotaScheduleWithOptionsAsync(nickname, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Before you call this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive Data Transmission Service resource groups and elastic reserved computing resources.</para>
-        /// </description>
-        /// 
-        /// <param name="request">
-        /// UpdateTunnelQuotaTimerRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateTunnelQuotaTimerResponse
-        /// </returns>
-        public UpdateTunnelQuotaTimerResponse UpdateTunnelQuotaTimerWithOptions(string nickname, UpdateTunnelQuotaTimerRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Timezone))
-            {
-                query["timezone"] = request.Timezone;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.TeaUtil.Common.ToArray(request.Body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UpdateTunnelQuotaTimer",
-                Version = "2022-01-04",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/tunnel/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(nickname) + "/timers",
-                Method = "PUT",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UpdateTunnelQuotaTimerResponse>(CallApi(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Before you call this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive Data Transmission Service resource groups and elastic reserved computing resources.</para>
-        /// </description>
-        /// 
-        /// <param name="request">
-        /// UpdateTunnelQuotaTimerRequest
-        /// </param>
-        /// <param name="headers">
-        /// map
-        /// </param>
-        /// <param name="runtime">
-        /// runtime options for this request RuntimeOptions
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateTunnelQuotaTimerResponse
-        /// </returns>
-        public async Task<UpdateTunnelQuotaTimerResponse> UpdateTunnelQuotaTimerWithOptionsAsync(string nickname, UpdateTunnelQuotaTimerRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
-        {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
-            Dictionary<string, object> query = new Dictionary<string, object>(){};
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Timezone))
-            {
-                query["timezone"] = request.Timezone;
-            }
-            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
-            {
-                Headers = headers,
-                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
-                Body = AlibabaCloud.TeaUtil.Common.ToArray(request.Body),
-            };
-            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
-            {
-                Action = "UpdateTunnelQuotaTimer",
-                Version = "2022-01-04",
-                Protocol = "HTTPS",
-                Pathname = "/api/v1/tunnel/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(nickname) + "/timers",
-                Method = "PUT",
-                AuthType = "AK",
-                Style = "ROA",
-                ReqBodyType = "json",
-                BodyType = "json",
-            };
-            return TeaModel.ToObject<UpdateTunnelQuotaTimerResponse>(await CallApiAsync(params_, req, runtime));
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Before you call this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive Data Transmission Service resource groups and elastic reserved computing resources.</para>
-        /// </description>
-        /// 
-        /// <param name="request">
-        /// UpdateTunnelQuotaTimerRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateTunnelQuotaTimerResponse
-        /// </returns>
-        public UpdateTunnelQuotaTimerResponse UpdateTunnelQuotaTimer(string nickname, UpdateTunnelQuotaTimerRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return UpdateTunnelQuotaTimerWithOptions(nickname, request, headers, runtime);
-        }
-
-        /// <term><b>Summary:</b></term>
-        /// <summary>
-        /// <para>Updates the time-based auto-scaling configuration for an exclusive resource group for Data Transmission Service (Tunnel Quota).</para>
-        /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>Before you call this operation, ensure that you fully understand the &lt;props=&quot;china&quot;&gt;<a href="https://help.aliyun.com/zh/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/maxcompute/product-overview/data-transfer-fees-hourly-billing">billing methods and pricing</a> for exclusive Data Transmission Service resource groups and elastic reserved computing resources.</para>
-        /// </description>
-        /// 
-        /// <param name="request">
-        /// UpdateTunnelQuotaTimerRequest
-        /// </param>
-        /// 
-        /// <returns>
-        /// UpdateTunnelQuotaTimerResponse
-        /// </returns>
-        public async Task<UpdateTunnelQuotaTimerResponse> UpdateTunnelQuotaTimerAsync(string nickname, UpdateTunnelQuotaTimerRequest request)
-        {
-            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
-            Dictionary<string, string> headers = new Dictionary<string, string>(){};
-            return await UpdateTunnelQuotaTimerWithOptionsAsync(nickname, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>

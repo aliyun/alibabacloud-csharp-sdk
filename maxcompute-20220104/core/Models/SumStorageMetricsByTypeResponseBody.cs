@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class SumStorageMetricsByTypeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<SumStorageMetricsByTypeResponseBodyDataDailyStorageMetrics> DailyStorageMetrics { get; set; }
             public class SumStorageMetricsByTypeResponseBodyDataDailyStorageMetrics : TeaModel {
                 /// <summary>
-                /// <para>The statistics date. Format: yyyyMMdd.</para>
+                /// <para>The statistical date. The format is yyyyMMdd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20260410</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DateTime { get; set; }
 
                 /// <summary>
-                /// <para>The storage usage percentage.</para>
+                /// <para>The percentage of storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>50</para>
@@ -127,10 +127,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
         /// <item><description>1xx: Informational response. The request has been received and is being processed.</description></item>
-        /// <item><description>2xx: Success. The request has been successfully received, understood, and accepted by the server.</description></item>
-        /// <item><description>3xx: Redirection. The request is redirected. Further action is required to complete the request.</description></item>
-        /// <item><description>4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be fulfilled.</description></item>
-        /// <item><description>5xx: Server error. The server cannot fulfill the request due to other reasons.</description></item>
+        /// <item><description>2xx: Success. The request action has been successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection. The request has been redirected, and further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client error. The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</description></item>
+        /// <item><description>5xx: Server error. The server is unable to fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class SumBillsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the billing cycle.</para>
+        /// <para>The end time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1776232895313</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? EndDate { get; set; }
 
         /// <summary>
-        /// <para>A list of instance names. This parameter is not required if <c>statsType</c> is set to <c>FEE_ITEM</c>.</para>
+        /// <para>The list of instance names. If statsType is set to FEE_ITEM, you do not need to specify this parameter.</para>
         /// </summary>
         [NameInMap("projectNames")]
         [Validation(Required=false)]
         public List<string> ProjectNames { get; set; }
 
         /// <summary>
-        /// <para>The start time of the billing cycle.</para>
+        /// <para>The start time of the cost statistics epoch. The value is a UNIX timestamp in milliseconds. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1715393576201</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? StartDate { get; set; }
 
         /// <summary>
-        /// <para>The dimension by which to summarize costs. Valid values: <c>PROJECT</c> (by instance) and <c>FEE_ITEM</c> (by billable item).</para>
+        /// <para>The statistics type. Valid values: PROJECT (instance) and FEE_ITEM (billable item).</para>
         /// 
         /// <b>Example:</b>
         /// <para>PROJECT</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string StatsType { get; set; }
 
         /// <summary>
-        /// <para>The number of top results to return after sorting by cost.</para>
+        /// <para>The number of top items to return after the costs are sorted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

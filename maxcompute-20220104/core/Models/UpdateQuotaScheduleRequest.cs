@@ -10,35 +10,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class UpdateQuotaScheduleRequest : TeaModel {
         /// <summary>
-        /// <para>The request body parameters.</para>
+        /// <para>A JSON array. For daily schedule items, specify type=daily, plan, condition.at, and timezone. Both condition.at and the optional condition.after use the 24-hour HH:mm format. The timezone defaults to UTC+8. To manually trigger an execution, send a separate item with type=once and plan. A maximum of one once item is allowed per request.</para>
         /// 
         /// <b>Example:</b>
-        /// <h1>The quota plan immediately takes effect.</h1>
         /// <para>[
-        ///   {
-        ///     &quot;type&quot;: &quot;once&quot;,
-        ///     &quot;plan&quot;: &quot;planA&quot;,
-        ///     &quot;operator&quot;: &quot;userA&quot;
-        ///   }
-        /// ]</para>
-        /// <h1>The quota plan is scheduled on a regular basis.</h1>
-        /// <para>[
-        ///   {
-        ///     &quot;id&quot;: &quot;etl_time&quot;,
-        ///     &quot;type&quot;: &quot;daily&quot;,
-        ///     &quot;condition&quot;: {
-        ///       &quot;at&quot;: &quot;0800&quot;
-        ///     },
-        ///     &quot;plan&quot;: &quot;planA&quot;
-        ///   },
-        ///   {
-        ///     &quot;id&quot;: &quot;bi&quot;,
-        ///     &quot;type&quot;: &quot;daily&quot;,
-        ///     &quot;condition&quot;: {
-        ///       &quot;at&quot;: &quot;0900&quot;
-        ///     },
-        ///     &quot;plan&quot;: &quot;planB&quot;
-        ///   }
+        ///   {
+        ///     &quot;id&quot;: &quot;business_hours&quot;,
+        ///     &quot;type&quot;: &quot;daily&quot;,
+        ///     &quot;condition&quot;: {
+        ///       &quot;at&quot;: &quot;08:30&quot;
+        ///     },
+        ///     &quot;plan&quot;: &quot;business_hours&quot;,
+        ///     &quot;timezone&quot;: &quot;UTC+8&quot;
+        ///   }
         /// ]</para>
         /// </summary>
         [NameInMap("body")]
@@ -46,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Body { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region.</para>
+        /// <para>The region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-chengdu</para>
@@ -56,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>478403690625249</para>

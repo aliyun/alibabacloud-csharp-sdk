@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public UpdateMmsDataSourceResponseBodyData Data { get; set; }
         public class UpdateMmsDataSourceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the asynchronous task. When you test the data source configuration, this ID is used to obtain the test result.</para>
+            /// <para>The ID of the asynchronous task. This ID is used to obtain the test result when testing the data source configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? AsyncTaskId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the data source.</para>
+            /// <para>The data source ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000017</para>

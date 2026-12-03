@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Msg { get; set; }
 
             /// <summary>
-            /// <para>The ID of the data source.</para>
+            /// <para>The data source ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000015</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? SourceId { get; set; }
 
             /// <summary>
-            /// <para>The status of the migration task.</para>
+            /// <para>The migration task status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DATA_DOING</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The ID of the migration task.</para>
+            /// <para>The migration task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4023</para>

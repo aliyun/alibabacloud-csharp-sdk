@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetMmsTaskResponseBodyData Data { get; set; }
         public class GetMmsTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The creation time of the task.</para>
+            /// <para>The creation time of the node. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-10-25 04:21:01</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DstTableName { get; set; }
 
             /// <summary>
-            /// <para>The end time of the task.</para>
+            /// <para>The end time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-10-25 07:21:01</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string JobName { get; set; }
 
             /// <summary>
-            /// <para>The number of times the task has been retried.</para>
+            /// <para>The number of retries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? RetriedTimes { get; set; }
 
             /// <summary>
-            /// <para>Indicates if the task is running.</para>
+            /// <para>Indicates whether the task is running.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string SrcDbName { get; set; }
 
             /// <summary>
-            /// <para>The name of the source schema. This refers to the schema in a Layer 3 namespace.</para>
+            /// <para>The source schema name in the three-level namespace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string SrcTableName { get; set; }
 
             /// <summary>
-            /// <para>The start time of the task.</para>
+            /// <para>The start time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-10-25 06:21:01</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>Indicates if the task is stopped.</para>
+            /// <para>Indicates whether the task is stopped.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>

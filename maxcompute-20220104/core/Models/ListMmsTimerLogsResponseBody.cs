@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListMmsTimerLogsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the asynchronous task created by the scheduled task to create a migration job.</para>
+                /// <para>The asynchronous task ID of the migration job created by the scheduled task</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1003476</para>

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public ListUsersByRoleResponseBodyData Data { get; set; }
         public class ListUsersByRoleResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The users.</para>
+            /// <para>The list of users.</para>
             /// </summary>
             [NameInMap("users")]
             [Validation(Required=false)]
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0be3e0bb16654558425251398e27a9</para>

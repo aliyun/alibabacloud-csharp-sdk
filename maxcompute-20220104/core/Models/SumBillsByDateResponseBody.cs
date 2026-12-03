@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class SumBillsByDateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of results.</para>
+        /// <para>The list of returned results.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<SumBillsByDateResponseBodyData> Data { get; set; }
         public class SumBillsByDateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The total cost for the specified <c>dateTime</c>.</para>
+            /// <para>The total cost of the billing items under the current dateTime dimension.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Currency { get; set; }
 
             /// <summary>
-            /// <para>The date of the statistics, in <c>yyyyMMdd</c> format.</para>
+            /// <para>The statistical date. The format is yyyyMMdd.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20250719</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DateTime { get; set; }
 
             /// <summary>
-            /// <para>A list of billable items.</para>
+            /// <para>The list of billing items.</para>
             /// </summary>
             [NameInMap("itemBills")]
             [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Currency { get; set; }
 
                 /// <summary>
-                /// <para>The name of the item. The value of this parameter depends on the <c>statsType</c> parameter in the request. If <c>statsType</c> is <c>PROJECT</c>, this parameter indicates the instance name. If <c>statsType</c> is <c>FEE_ITEM</c>, this parameter can be a value such as <c>DRStorage</c>, <c>ComputationSql</c>, or <c>Storage</c>.</para>
+                /// <para>The name of the billing item. If the billing item type is PROJECT, this parameter indicates the instance name. If the billing item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or similar.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>projectName</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ItemName { get; set; }
 
                 /// <summary>
-                /// <para>The item\&quot;s cost as a percentage of the total daily cost. This value does not include a percent sign (%).</para>
+                /// <para>The percentage of the cost in the current total cost. The value does not include the percent sign.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>50</para>

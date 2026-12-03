@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetStorageSizeSummaryRequest : TeaModel {
         /// <summary>
-        /// <para>The date of statistics. The value is at the day level. The format is YYYYMMdd.</para>
+        /// <para>The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20241205</para>

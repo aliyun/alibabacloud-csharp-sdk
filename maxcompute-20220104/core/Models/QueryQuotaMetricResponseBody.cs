@@ -35,6 +35,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public class QueryQuotaMetricResponseBodyDataMetrics : TeaModel {
                 /// <summary>
                 /// <para>The metric metadata information.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;unit&quot;:&quot;Core&quot;,&quot;type&quot;:&quot;totalUsedCpu&quot;}</para>
                 /// </summary>
                 [NameInMap("metric")]
                 [Validation(Required=false)]
@@ -50,7 +53,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The name of the observed metric.</para>
+            /// <para>The name of the monitoring metric.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cpu</para>
@@ -85,7 +88,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>plan \&quot;***\&quot; does not exist</para>
+        /// <para>plan &quot;***&quot; does not exist</para>
         /// </summary>
         [NameInMap("errorMsg")]
         [Validation(Required=false)]
@@ -97,8 +100,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <item><description>1xx: Informational. The request was received and is being processed.</description></item>
         /// <item><description>2xx: Success. The request was successfully received, understood, and accepted by the server.</description></item>
         /// <item><description>3xx: Redirection. The request was redirected, and further action is required to complete it.</description></item>
-        /// <item><description>4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.</description></item>
-        /// <item><description>5xx: Server error. The server failed to fulfill the request due to other reasons.</description></item>
+        /// <item><description>4xx: Client error. The request contains invalid parameters or bad syntax, or specific request conditions cannot be met.</description></item>
+        /// <item><description>5xx: Server error. The server cannot fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

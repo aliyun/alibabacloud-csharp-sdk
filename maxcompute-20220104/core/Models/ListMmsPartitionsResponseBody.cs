@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListMmsPartitionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListMmsPartitionsResponseBodyData Data { get; set; }
         public class ListMmsPartitionsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of partitions.</para>
+            /// <para>The list of returned partitions.</para>
             /// </summary>
             [NameInMap("objectList")]
             [Validation(Required=false)]
             public List<ListMmsPartitionsResponseBodyDataObjectList> ObjectList { get; set; }
             public class ListMmsPartitionsResponseBodyDataObjectList : TeaModel {
                 /// <summary>
-                /// <para>The ID of the database that contains the partition. The term &quot;database&quot; refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</para>
+                /// <para>The ID of the database to which the partition belongs. The metadata hierarchy name for &quot;database&quot; varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>196</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? DbId { get; set; }
 
                 /// <summary>
-                /// <para>The database name. The term &quot;database&quot; refers to different metadata layers across data sources. For example, it maps to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</para>
+                /// <para>The database name. The metadata hierarchy name for &quot;database&quot; varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>d1</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DbName { get; set; }
 
                 /// <summary>
-                /// <para>The destination MaxCompute project name.</para>
+                /// <para>The name of the destination MaxCompute project.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mms_test</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DstProjectName { get; set; }
 
                 /// <summary>
-                /// <para>The destination MaxCompute schema name. This field is empty for MaxCompute projects that do not use schemas.</para>
+                /// <para>The name of the destination MaxCompute schema. This value is empty for MaxCompute projects where the schema feature is not enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>default</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DstSchemaName { get; set; }
 
                 /// <summary>
-                /// <para>The destination MaxCompute table name.</para>
+                /// <para>The name of the destination MaxCompute table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>default</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DstTableName { get; set; }
 
                 /// <summary>
-                /// <para>The destination MaxCompute partition value. By default, this matches the source partition value.</para>
+                /// <para>The destination MaxCompute partition value. By default, this value is the same as the source partition value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>p1=1/p2=abc</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The time when the DDL was last changed.</para>
+                /// <para>lastDdlTime</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-12-17 15:44:42</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PageNum { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The page size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

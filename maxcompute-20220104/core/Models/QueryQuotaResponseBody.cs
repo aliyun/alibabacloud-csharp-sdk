@@ -145,11 +145,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// <para>The quota description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;minCU&quot;:10,	
-            /// &quot;adhocCU&quot;:0,
-            /// &quot;maxCU&quot;:10,
-            /// &quot;schedulerType&quot;:&quot;Fair&quot;,
-            /// }</para>
+            /// <para>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</para>
             /// </summary>
             [NameInMap("parameter")]
             [Validation(Required=false)]
@@ -436,7 +432,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The quota description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;maxCU\&quot;: 10, \&quot;minCU\&quot;: 10, \&quot;adhocCU\&quot;: 0, \&quot;schedulerType\&quot;: \&quot;Fifo\&quot;}</para>
+                /// <para>{&quot;maxCU&quot;:10,&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;schedulerType&quot;:&quot;Fifo&quot;}</para>
                 /// </summary>
                 [NameInMap("parameter")]
                 [Validation(Required=false)]

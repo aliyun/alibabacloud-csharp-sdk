@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The specification type. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>OdpsStandard: the pay-as-you-go billing method Standard Edition.</description></item>
-                /// <item><description>OdpsSpot: the pay-as-you-go billing method Off-peak Edition.</description></item>
+                /// <item><description>OdpsSpot: the pay-as-you-go billing method Spot Edition.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -108,9 +108,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// </description></item>
                 /// <item><description><para>MapReduce: metering data of MapReduce jobs.</para>
                 /// </description></item>
-                /// <item><description><para>spark: metering data of Spark jobs.</para>
+                /// <item><description><para>Spark: metering data of Spark jobs.</para>
                 /// </description></item>
-                /// <item><description><para>mars: metering data of Mars jobs.</para>
+                /// <item><description><para>Mars: metering data of Mars jobs.</para>
                 /// </description></item>
                 /// </list>
                 /// 

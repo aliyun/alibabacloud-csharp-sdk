@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string LastDdlTime { get; set; }
 
             /// <summary>
-            /// <para>Sorts by number of rows.</para>
+            /// <para>Sorts by the number of rows.</para>
             /// 
             /// <b>Example:</b>
             /// <para>desc</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The maximum lastDdlTime value.</para>
+        /// <para>The maximum value of lastDdlTime.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-12-17 19:44:42</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string LastDdlTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The minimum lastDdlTime value.</para>
+        /// <para>The minimum value of lastDdlTime.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-12-17 15:44:42</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string LastDdlTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The page number to return.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public List<string> Status { get; set; }
 
         /// <summary>
-        /// <para>The ID of the table that contains the partition.</para>
+        /// <para>The ID of the table to which the partition belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20323</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string TableName { get; set; }
 
         /// <summary>
-        /// <para>Filters partitions whose metadata has been updated.</para>
+        /// <para>Filters partitions with updated metadata.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

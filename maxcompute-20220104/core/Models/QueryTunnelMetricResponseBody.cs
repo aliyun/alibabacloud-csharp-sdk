@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public QueryTunnelMetricResponseBodyData Data { get; set; }
         public class QueryTunnelMetricResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The category of the metric.</para>
+            /// <para>The category to which the observation metric belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tunnel</para>
@@ -34,14 +34,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<QueryTunnelMetricResponseBodyDataMetrics> Metrics { get; set; }
             public class QueryTunnelMetricResponseBodyDataMetrics : TeaModel {
                 /// <summary>
-                /// <para>The metadata of the metric.</para>
+                /// <para>The metadata information of the metric.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;project&quot;:&quot;prjName&quot;}</para>
                 /// </summary>
                 [NameInMap("metric")]
                 [Validation(Required=false)]
                 public Dictionary<string, string> Metric { get; set; }
 
                 /// <summary>
-                /// <para>A list of metric values.</para>
+                /// <para>The list of metric values.</para>
                 /// </summary>
                 [NameInMap("values")]
                 [Validation(Required=false)]
@@ -50,7 +53,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The name of the metric.</para>
+            /// <para>The name of the observation metric.</para>
             /// 
             /// <b>Example:</b>
             /// <para>slot_usage</para>
@@ -92,7 +95,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. If this parameter is not empty and the value is not 200, the operation failed.</para>
+        /// <para>Indicates whether the request is successful. If the value is not empty and is not 200, the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

@@ -10,14 +10,15 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetStorageSummaryComparedResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetStorageSummaryComparedResponseBodyData Data { get; set; }
         public class GetStorageSummaryComparedResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The start date.</para>
+            /// <para>The start date.
+            /// The format is YYYYMMDD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20250601</para>
@@ -27,7 +28,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string BeginDate { get; set; }
 
             /// <summary>
-            /// <para>The end date.</para>
+            /// <para>The end date.
+            /// The format is YYYYMMDD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20250604</para>
@@ -37,16 +39,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string EndDate { get; set; }
 
             /// <summary>
-            /// <para>The year-on-year (YoY) change rate of the storage usage from the start date to the end date. Valid values:</para>
+            /// <para>The year-over-year changes in storage volumes from the start date to the end date. Includes the following metrics:</para>
             /// <list type="bullet">
-            /// <item><description><para>lowFreqStorageRate</para>
-            /// </description></item>
-            /// <item><description><para>totalStorageRate</para>
-            /// </description></item>
-            /// <item><description><para>standardStorageRate</para>
-            /// </description></item>
-            /// <item><description><para>longTermStorageRate</para>
-            /// </description></item>
+            /// <item><description>lowFreqStorageRate</description></item>
+            /// <item><description>totalStorageRate</description></item>
+            /// <item><description>standardStorageRate</description></item>
+            /// <item><description>longTermStorageRate</description></item>
             /// </list>
             /// </summary>
             [NameInMap("rate")]
@@ -54,16 +52,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public Dictionary<string, double?> Rate { get; set; }
 
             /// <summary>
-            /// <para>The unit of the change in the storage usage from the start date to the end date. Valid values:</para>
+            /// <para>The units of the changes in storage volumes from the start date to the end date. Includes the following metrics:</para>
             /// <list type="bullet">
-            /// <item><description><para>lowFreqStorageUnit</para>
-            /// </description></item>
-            /// <item><description><para>totalStorageUnit</para>
-            /// </description></item>
-            /// <item><description><para>standardStorageUnit</para>
-            /// </description></item>
-            /// <item><description><para>longTermStorageUnit</para>
-            /// </description></item>
+            /// <item><description>lowFreqStorageUnit</description></item>
+            /// <item><description>totalStorageUnit</description></item>
+            /// <item><description>standardStorageUnit</description></item>
+            /// <item><description>longTermStorageUnit</description></item>
             /// </list>
             /// </summary>
             [NameInMap("unit")]
@@ -71,16 +65,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public Dictionary<string, string> Unit { get; set; }
 
             /// <summary>
-            /// <para>The change in the storage usage from the start date to the end date. Valid values:</para>
+            /// <para>The changes in storage volumes from the start date to the end date. Includes the following metrics:</para>
             /// <list type="bullet">
-            /// <item><description><para>lowFreqStorage</para>
-            /// </description></item>
-            /// <item><description><para>totalStorage</para>
-            /// </description></item>
-            /// <item><description><para>standardStorage</para>
-            /// </description></item>
-            /// <item><description><para>longTermStorage</para>
-            /// </description></item>
+            /// <item><description>lowFreqStorage</description></item>
+            /// <item><description>totalStorage</description></item>
+            /// <item><description>standardStorage</description></item>
+            /// <item><description>longTermStorage</description></item>
             /// </list>
             /// </summary>
             [NameInMap("value")]
@@ -103,25 +93,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>plan \&quot;***\&quot; does not exist</para>
+        /// <para>plan &quot;***&quot; does not exist</para>
         /// </summary>
         [NameInMap("errorMsg")]
         [Validation(Required=false)]
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The HTTP status code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>1xx: informational response. The request is received and is being processed.</para>
-        /// </description></item>
-        /// <item><description><para>2xx: success. The request is successfully received, understood, and accepted by the server.</para>
-        /// </description></item>
-        /// <item><description><para>3xx: redirection. The request is redirected. You must take further action to complete the request.</para>
-        /// </description></item>
-        /// <item><description><para>4xx: client error. The request contains invalid parameters or syntax, or fails to meet specific conditions.</para>
-        /// </description></item>
-        /// <item><description><para>5xx: server error. The server cannot fulfill the request for other reasons.</para>
-        /// </description></item>
+        /// <item><description>1xx: Informational response. The request was received and is being processed.</description></item>
+        /// <item><description>2xx: Success. The request was successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection. The request was redirected, and further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client error. The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.</description></item>
+        /// <item><description>5xx: Server error. The server failed to fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

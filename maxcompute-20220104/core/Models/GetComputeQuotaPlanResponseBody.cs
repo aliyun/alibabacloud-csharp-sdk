@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetComputeQuotaPlanResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetComputeQuotaPlanResponseBodyData Data { get; set; }
         public class GetComputeQuotaPlanResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The time when the quota plan was created.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1730946421757</para>
@@ -27,10 +27,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Whether it is currently effective.</para>
+            /// <para>Specifies whether the quota plan is currently in effect.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true</description></item>
+            /// <item><description>An effective quota plan cannot be deleted, meaning isEffective is true.</description></item>
             /// </list>
             /// </remarks>
             /// 
@@ -52,14 +52,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The details of the quota.</para>
+            /// <para>The quota attributes.</para>
             /// </summary>
             [NameInMap("quota")]
             [Validation(Required=false)]
             public GetComputeQuotaPlanResponseBodyDataQuota Quota { get; set; }
             public class GetComputeQuotaPlanResponseBodyDataQuota : TeaModel {
                 /// <summary>
-                /// <para>Cluster ID.</para>
+                /// <para>The cluster ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AT-120N</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Cluster { get; set; }
 
                 /// <summary>
-                /// <para>Creation time.</para>
+                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1719886322347</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>Creator\&quot;s cloud account UID.</para>
+                /// <para>The UID of the Alibaba Cloud account that created the quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>672863518</para>
@@ -119,14 +119,24 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string NickName { get; set; }
 
                 /// <summary>
-                /// <para>CU value parameters for the level-1 quota.</para>
+                /// <para>The compute unit (CU) parameters of the level-1 quota.</para>
                 /// </summary>
                 [NameInMap("parameter")]
                 [Validation(Required=false)]
                 public GetComputeQuotaPlanResponseBodyDataQuotaParameter Parameter { get; set; }
                 public class GetComputeQuotaPlanResponseBodyDataQuotaParameter : TeaModel {
                     /// <summary>
-                    /// <para>The value of elastic Reserved CUs.</para>
+                    /// <para>The auto-scaling upper limit for general-purpose CPU compute level-1 quotas, in CUs. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. The auto-scaling upper limit of a general-purpose CPU compute level-2 quota cannot exceed this value. During validation, an unconfigured upper limit is treated as 0. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all general-purpose CPU compute level-2 quotas that originally had a positive upper limit.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>10</para>
+                    /// </summary>
+                    [NameInMap("autoScaleCPULimit")]
+                    [Validation(Required=false)]
+                    public long? AutoScaleCPULimit { get; set; }
+
+                    /// <summary>
+                    /// <para>The number of elastic reserved CUs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>50</para>
@@ -136,7 +146,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public long? ElasticReservedCU { get; set; }
 
                     /// <summary>
-                    /// <para>The value of maxCU in Reserved CUs.</para>
+                    /// <para>The upper limit of reserved CUs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>50</para>
@@ -146,7 +156,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public long? MaxCU { get; set; }
 
                     /// <summary>
-                    /// <para>The value of minCU in Reserved CUs.</para>
+                    /// <para>The minimum number of reserved CUs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>50</para>
@@ -158,7 +168,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>Region ID.</para>
+                /// <para>The region ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-beijing</para>
@@ -168,7 +178,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>Resource status.</para>
+                /// <para>The resource status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ON</para>
@@ -185,7 +195,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public List<GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList> SubQuotaInfoList { get; set; }
                 public class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoList : TeaModel {
                     /// <summary>
-                    /// <para>Cluster ID.</para>
+                    /// <para>The cluster ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AT-120N</para>
@@ -195,7 +205,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Cluster { get; set; }
 
                     /// <summary>
-                    /// <para>Creation time.</para>
+                    /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1718155201628</para>
@@ -205,7 +215,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public long? CreateTime { get; set; }
 
                     /// <summary>
-                    /// <para>Creator cloud account UID.</para>
+                    /// <para>The UID of the Alibaba Cloud account that created the quota.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>672863518</para>
@@ -245,14 +255,24 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string NickName { get; set; }
 
                     /// <summary>
-                    /// <para>The parameters of the level-2 quota.</para>
+                    /// <para>The CU parameters.</para>
                     /// </summary>
                     [NameInMap("parameter")]
                     [Validation(Required=false)]
                     public GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter Parameter { get; set; }
                     public class GetComputeQuotaPlanResponseBodyDataQuotaSubQuotaInfoListParameter : TeaModel {
                         /// <summary>
-                        /// <para>The value of elastic Reserved CUs.</para>
+                        /// <para>The auto-scaling upper limit for general-purpose CPU compute level-2 quotas, in CUs. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. When you call UpdateComputeQuotaPlan, if you do not specify this parameter, the original value of the plan is retained. During validation, an unconfigured upper limit is treated as 0. Therefore, if the level-1 upper limit is 0 or unconfigured, the upper limit of a general-purpose CPU compute level-2 quota cannot be a positive number.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>5</para>
+                        /// </summary>
+                        [NameInMap("autoScaleCPULimit")]
+                        [Validation(Required=false)]
+                        public long? AutoScaleCPULimit { get; set; }
+
+                        /// <summary>
+                        /// <para>The number of elastic reserved CUs.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>50</para>
@@ -262,7 +282,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public long? ElasticReservedCU { get; set; }
 
                         /// <summary>
-                        /// <para>whether to enable the priority feature.</para>
+                        /// <para>Specifies whether priority is enabled.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true/false</para>
@@ -272,7 +292,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public bool? EnablePriority { get; set; }
 
                         /// <summary>
-                        /// <para>Whether it is exclusive.</para>
+                        /// <para>Specifies whether the quota is exclusive.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true/false</para>
@@ -282,7 +302,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public bool? ForceReservedMin { get; set; }
 
                         /// <summary>
-                        /// <para>The value of maxCU in Reserved CUs.</para>
+                        /// <para>The upper limit of reserved CUs.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>50</para>
@@ -292,7 +312,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public long? MaxCU { get; set; }
 
                         /// <summary>
-                        /// <para>The value of minCU in Reserved CUs.</para>
+                        /// <para>The minimum number of reserved CUs.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>50</para>
@@ -302,7 +322,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public long? MinCU { get; set; }
 
                         /// <summary>
-                        /// <para>Scheduling policy.</para>
+                        /// <para>The scheduling policy.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Fifo/Fair</para>
@@ -312,7 +332,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public string SchedulerType { get; set; }
 
                         /// <summary>
-                        /// <para>The upper limit for CUs that can be concurrently used by a job scheduled to the quota.</para>
+                        /// <para>The CU upper limit for a single job.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>50</para>
@@ -324,7 +344,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>Region ID.</para>
+                    /// <para>The region ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cn-beijing</para>
@@ -334,7 +354,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string RegionId { get; set; }
 
                     /// <summary>
-                    /// <para>Resource status.</para>
+                    /// <para>The resource status.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ON</para>
@@ -344,7 +364,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Status { get; set; }
 
                     /// <summary>
-                    /// <para>Tenant ID.</para>
+                    /// <para>The tenant ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>478403690625249</para>
@@ -354,7 +374,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string TenantId { get; set; }
 
                     /// <summary>
-                    /// <para>The type of quota.</para>
+                    /// <para>The resourceSystemType field of the corresponding control cluster.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>FUXI_ONLINE</para>
@@ -364,7 +384,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>Version number.</para>
+                    /// <para>The version number.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1386</para>
@@ -376,7 +396,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>Tenant ID.</para>
+                /// <para>The tenant ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>478403690625249</para>
@@ -386,7 +406,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string TenantId { get; set; }
 
                 /// <summary>
-                /// <para>Corresponds to the <c>resourceSystemType</c> field of the control cluster.</para>
+                /// <para>The resourceSystemType field of the corresponding control cluster.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FUXI_ONLINE</para>
@@ -396,7 +416,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>Version number.</para>
+                /// <para>The version number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1964</para>
@@ -423,7 +443,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>plan \&quot;***\&quot; does not exist</para>
+        /// <para>plan &quot;***&quot; does not exist</para>
         /// </summary>
         [NameInMap("errorMsg")]
         [Validation(Required=false)]
@@ -432,16 +452,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>1xx: informational response. The request is received and is being processed.</para>
-        /// </description></item>
-        /// <item><description><para>2xx: success. The request is successfully received, understood, and accepted by the server.</para>
-        /// </description></item>
-        /// <item><description><para>3xx: redirection. The request is redirected, and further actions are required to complete the request.</para>
-        /// </description></item>
-        /// <item><description><para>4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.</para>
-        /// </description></item>
-        /// <item><description><para>5xx: server error. The server cannot meet requirements due to other reasons.</para>
-        /// </description></item>
+        /// <item><description>1xx: Informational - The request has been received and is being processed.</description></item>
+        /// <item><description>2xx: Success - The request action has been successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection - The request has been redirected, and further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client error - The request contains invalid parameters, bad syntax, or specific request conditions cannot be met.</description></item>
+        /// <item><description>5xx: Server error - The server failed to fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

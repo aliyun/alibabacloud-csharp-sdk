@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListResourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The comment.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>file type resource</para>
+                /// <para>File type resource</para>
                 /// </summary>
                 [NameInMap("comment")]
                 [Validation(Required=false)]
@@ -64,10 +64,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ContentMD5 { get; set; }
 
                 /// <summary>
-                /// <para>The creation time in ISO 8601 format in the UTC time zone.</para>
+                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2022-01-29T03:34:09Z</para>
+                /// <para>1792552276000</para>
                 /// </summary>
                 [NameInMap("creationTime")]
                 [Validation(Required=false)]
@@ -84,10 +84,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DisplayName { get; set; }
 
                 /// <summary>
-                /// <para>The last modification time in ISO 8601 format in the UTC time zone.</para>
+                /// <para>The time when the resource was last modified. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2023-04-18T06:15:05Z</para>
+                /// <para>1681798505000</para>
                 /// </summary>
                 [NameInMap("lastModifiedTime")]
                 [Validation(Required=false)]
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Schema { get; set; }
 
                 /// <summary>
-                /// <para>The size of the resource.</para>
+                /// <para>The size.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? Size { get; set; }
 
                 /// <summary>
-                /// <para>The resource type.</para>
+                /// <para>The type of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>file</para>

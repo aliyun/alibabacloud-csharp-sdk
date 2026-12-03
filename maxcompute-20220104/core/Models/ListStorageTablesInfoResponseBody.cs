@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListStorageTablesInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListStorageTablesInfoResponseBodyData Data { get; set; }
         public class ListStorageTablesInfoResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The date on which the statistics are collected.</para>
+            /// <para>The statistical snapshot date corresponding to the results on the current page. The format is yyyyMMdd.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20241205</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The table storage information.</para>
+            /// <para>The table storage details on the current page. An empty list is returned if no matching results are found.</para>
             /// </summary>
             [NameInMap("storageTableInfoList")]
             [Validation(Required=false)]
             public List<ListStorageTablesInfoResponseBodyDataStorageTableInfoList> StorageTableInfoList { get; set; }
             public class ListStorageTablesInfoResponseBodyDataStorageTableInfoList : TeaModel {
                 /// <summary>
-                /// <para>The date on which the statistics are collected. This value is not returned.</para>
+                /// <para>The statistical date. This field is not returned. The format is YYYYMMDD.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20241205</para>
@@ -74,9 +74,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? IsPartitioned { get; set; }
 
                 /// <summary>
-                /// <para>The time when the table was last accessed. This value is returned when the table is a non-partitioned table.</para>
+                /// <para>The last time the table data was accessed. This field is returned only for non-partitioned tables.</para>
                 /// <remarks>
-                /// <para>The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the last access time cannot be collected.</para>
+                /// <para>The collection of this data has been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the last_access_time cannot be collected.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? LastAccessTime { get; set; }
 
                 /// <summary>
-                /// <para>The storage usage at the long-term storage tier.</para>
+                /// <para>The long-term storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? LongTermStorage { get; set; }
 
                 /// <summary>
-                /// <para>The number of long-term storage files.</para>
+                /// <para>The number of files in long-term storage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? LongTermStorageFileCount { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the storage usage at the long-term storage tier.</para>
+                /// <para>The unit of long-term storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>B</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string LongTermStorageUnit { get; set; }
 
                 /// <summary>
-                /// <para>The storage usage at the low-frequency tier.</para>
+                /// <para>The infrequent access storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? LowFreqStorage { get; set; }
 
                 /// <summary>
-                /// <para>The number of low-frequency storage files.</para>
+                /// <para>The number of files in infrequent access storage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? LowFreqStorageFileCount { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the storage usage at the low-frequency storage tier.</para>
+                /// <para>The unit of infrequent access storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>B</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string LowFreqStorageUnit { get; set; }
 
                 /// <summary>
-                /// <para>The project name.</para>
+                /// <para>The name of the project.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>odps_project</para>
@@ -157,17 +157,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ProjectName { get; set; }
 
                 /// <summary>
-                /// <para>The change rate of the total storage usage compared with that of the recent {$recentDays} days.</para>
+                /// <para>The total storage change rate. It is calculated by using the following formula: (Storage usage on the statistical date - Storage usage in the historical snapshot) / Storage usage in the historical snapshot. A decimal value is returned. For example, 0.25 indicates a 25% increase. A null value is returned if the historical snapshot does not exist or the storage usage is 0.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>0</para>
+                /// <para>0.25</para>
                 /// </summary>
                 [NameInMap("rate")]
                 [Validation(Required=false)]
                 public double? Rate { get; set; }
 
                 /// <summary>
-                /// <para>The schema name.</para>
+                /// <para>The name of the schema.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>schema</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string SchemaName { get; set; }
 
                 /// <summary>
-                /// <para>The storage usage at the standard storage tier.</para>
+                /// <para>The standard storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>600</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? StandardStorage { get; set; }
 
                 /// <summary>
-                /// <para>The number of standard storage files.</para>
+                /// <para>The number of files in standard storage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? StandardStorageFileCount { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the storage usage at the standard storage tier.</para>
+                /// <para>The unit of standard storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>KB</para>
@@ -207,16 +207,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string StandardStorageUnit { get; set; }
 
                 /// <summary>
-                /// <para>The table storage type.</para>
+                /// <para>The storage type of the table. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>standard</para>
-                /// </description></item>
-                /// <item><description><para>lowfrequency</para>
-                /// </description></item>
-                /// <item><description><para>longterm</para>
-                /// </description></item>
-                /// <item><description><para>unknown: This value is returned when the table is a partitioned table. You can call the ListStoragePartitionsInfo operation to query the storage type of each partition.</para>
-                /// </description></item>
+                /// <item><description>standard: standard storage</description></item>
+                /// <item><description>lowfrequency: infrequent access storage</description></item>
+                /// <item><description>longterm: long-term storage</description></item>
+                /// <item><description>unknown: returned when the table is a partitioned table. You must call ListStoragePartitionsInfo to query the storage type of each partition.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -227,7 +223,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string StorageType { get; set; }
 
                 /// <summary>
-                /// <para>The table name.</para>
+                /// <para>The name of the table.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>bank_data</para>
@@ -239,19 +235,18 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <summary>
                 /// <para>The access frequency.</para>
                 /// <remarks>
-                /// </remarks>
                 /// <list type="bullet">
-                /// <item><description><para>Access behaviors include:</para>
-                /// </description></item>
-                /// <item><description><para>The table is used as the input table of an SQL task.</para>
-                /// </description></item>
-                /// <item><description><para>The table is downloaded by Tunnel.</para>
-                /// </description></item>
-                /// <item><description><para>The table is read by calling the Storage API. The partition granularity of the partitioned table is not available. Each time an access operation is performed, the access frequency is incremented by 1.</para>
-                /// </description></item>
-                /// <item><description><para>The data collection method is upgraded from July 2023. If the data is not accessed after the upgrade or is accessed by using ALGO jobs or the direct read method of Hologres, the access frequency cannot be collected.</para>
-                /// </description></item>
+                /// <item><description>Access behaviors include:<remarks>
+                /// <list type="bullet">
+                /// <item><description>The table is used as an input table in SQL computing tasks.</description></item>
+                /// <item><description>The table is downloaded through Tunnel.</description></item>
+                /// <item><description>The table is read by calling the Read operation of StorageAPI (partition-level data for partitioned tables is not currently available). The access frequency increases by 1 for each additional access.</description></item>
                 /// </list>
+                /// </remarks>
+                /// </description></item>
+                /// <item><description>The statistics for this data have been gradually upgraded since July 2023. If the table has not been accessed after the upgrade, or if it was accessed through ALGO jobs or Hologres direct read, the access frequency cannot be calculated.</description></item>
+                /// </list>
+                /// </remarks>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -263,7 +258,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <summary>
                 /// <para>The total amount of accessed data.</para>
                 /// <remarks>
-                /// <para>The amount of data that is read by all access behaviors.</para>
+                /// <para>The total volume of data read by all access behaviors.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -284,7 +279,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string TotalInputAmountUnit { get; set; }
 
                 /// <summary>
-                /// <para>The total storage usage. For a partitioned table, this parameter indicates the sum of the storage usage of all partitions. If the storage types of partitions are different, the value is the sum of the storage usage of each storage type.</para>
+                /// <para>The total storage usage. For a partitioned table, this is the sum of the storage usage of all partitions. If the partitions have different storage types, this is the sum of the storage usage of all types.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>600</para>
@@ -316,7 +311,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of returned results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -350,16 +345,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>1xx: informational response. The request is received and is being processed.</para>
-        /// </description></item>
-        /// <item><description><para>2xx: success. The request is successfully received, understood, and accepted by the server.</para>
-        /// </description></item>
-        /// <item><description><para>3xx: redirection. The request is redirected, and further actions are required to complete the request.</para>
-        /// </description></item>
-        /// <item><description><para>4xx: client error. The request contains invalid request parameters and syntaxes, or specific request conditions cannot be met.</para>
-        /// </description></item>
-        /// <item><description><para>5xx: server error. The server cannot meet requirements due to other reasons.</para>
-        /// </description></item>
+        /// <item><description>1xx: Informational. The request was received and is being processed.</description></item>
+        /// <item><description>2xx: Success. The request was successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection. The request was redirected, and further action is required to complete it.</description></item>
+        /// <item><description>4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.</description></item>
+        /// <item><description>5xx: Server error. The server failed to fulfill the request due to an internal error.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public ListProjectUsersResponseBodyData Data { get; set; }
         public class ListProjectUsersResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>An array that contains users.</para>
+            /// <para>The list of users.</para>
             /// </summary>
             [NameInMap("users")]
             [Validation(Required=false)]
             public List<ListProjectUsersResponseBodyDataUsers> Users { get; set; }
             public class ListProjectUsersResponseBodyDataUsers : TeaModel {
                 /// <summary>
-                /// <para>The name of the user.</para>
+                /// <para>The username.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>userA</para>

@@ -10,18 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class KillJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The list of jobs to terminate. The instanceId is obtained from the job instance ID returned by ListJobInfos, and the projectName is obtained from the project name returned by ListProjects.</para>
+        /// <para>The JSON array where each item contains an instanceId and a projectName. The instanceId is the instance ID returned by ListJobInfos, and the projectName is the name of the project to which the instance belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[
-        ///       {
-        ///             &quot;instanceId&quot;: &quot;&quot;,
-        ///             &quot;projectName&quot;: &quot;&quot;
-        ///       },
-        ///       {
-        ///             &quot;instanceId&quot;: &quot;&quot;,
-        ///             &quot;projectName&quot;: &quot;&quot;
-        ///       }
+        ///   {
+        ///     &quot;instanceId&quot;: &quot;20250108103000456ab1c2d3e4f&quot;,
+        ///     &quot;projectName&quot;: &quot;example_project&quot;
+        ///   }
         /// ]</para>
         /// </summary>
         [NameInMap("body")]

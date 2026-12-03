@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListPackagesResponseBodyDataCreatedPackages> CreatedPackages { get; set; }
             public class ListPackagesResponseBodyDataCreatedPackages : TeaModel {
                 /// <summary>
-                /// <para>The creation time. The format is ISO 8601 and the time zone is UTC.</para>
+                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2022-08-02T02:30:34Z</para>
+                /// <para>1789616106000</para>
                 /// </summary>
                 [NameInMap("createTime")]
                 [Validation(Required=false)]
@@ -53,10 +53,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListPackagesResponseBodyDataInstalledPackages> InstalledPackages { get; set; }
             public class ListPackagesResponseBodyDataInstalledPackages : TeaModel {
                 /// <summary>
-                /// <para>The installation time. The format is ISO 8601 and the time zone is UTC.</para>
+                /// <para>The installation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2022-09-02T02:30:34Z</para>
+                /// <para>1655262766000</para>
                 /// </summary>
                 [NameInMap("installTime")]
                 [Validation(Required=false)]
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The project to which the package belongs. This parameter is required if the package is installed.</para>
+                /// <para>The project to which the package belongs. If the package is installed, this parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>projectB</para>

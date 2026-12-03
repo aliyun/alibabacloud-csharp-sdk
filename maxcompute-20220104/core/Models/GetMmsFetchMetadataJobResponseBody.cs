@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetMmsFetchMetadataJobResponseBodyData Data { get; set; }
         public class GetMmsFetchMetadataJobResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The time when metadata synchronization ended.</para>
+            /// <para>The time when the metadata synchronization ended. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-16 19:10:07</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The progress of metadata synchronization. Valid values: 1 to 10000.</para>
+            /// <para>The metadata synchronization progress. Valid values: 1 to 10000.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5000</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public float? Progress { get; set; }
 
             /// <summary>
-            /// <para>The result of metadata synchronization.</para>
+            /// <para>The metadata synchronization result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;databases&quot;:5,&quot;tables&quot;:75,&quot;partitions&quot;:215}</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? SourceId { get; set; }
 
             /// <summary>
-            /// <para>The time when metadata synchronization started.</para>
+            /// <para>The time when the metadata synchronization started. The format is YYYY-MM-DD HH:mm:ss, and the time zone is the same as the default time zone of the JVM in the server runtime environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-16 19:09:37</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The status of the asynchronous task for metadata synchronization.</para>
+            /// <para>The status of the asynchronous node for metadata synchronization.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SCAN_DOING</para>

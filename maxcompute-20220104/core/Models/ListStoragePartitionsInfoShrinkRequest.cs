@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public bool? AscOrder { get; set; }
 
         /// <summary>
-        /// <para>The statistical date at the day level. Specify the time parameter in the YYYYMMdd format.</para>
+        /// <para>The statistical date at the day level. Specify the date in the YYYYMMdd format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The partition name for fuzzy matching.</para>
+        /// <para>The partition name prefix for fuzzy matching.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20241201</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The name of the schema.</para>
+        /// <para>The schema to which the table belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>schema</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>The storage types.</para>
+        /// <para>The storage type.</para>
         /// </summary>
         [NameInMap("types")]
         [Validation(Required=false)]

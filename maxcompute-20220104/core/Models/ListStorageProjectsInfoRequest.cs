@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public bool? AscOrder { get; set; }
 
         /// <summary>
-        /// <para>The statistical date, in the YYYYMMdd format. Data is collected on a daily basis.</para>
+        /// <para>The statistical date. The granularity is day. Specify the time parameter in the <c>YYYYMMdd</c> format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ProjectPrefix { get; set; }
 
         /// <summary>
-        /// <para>The number of days used for comparison.</para>
+        /// <para>The number of days for year-over-year comparison.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

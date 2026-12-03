@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListMmsDataSourceConfigItemsResponseBody : TeaModel {
         /// <summary>
-        /// <para>A list of configuration items.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Desc { get; set; }
 
             /// <summary>
-            /// <para>The enumerated values for the configuration item.</para>
+            /// <para>The enumerated values for the configuration value.</para>
             /// </summary>
             [NameInMap("enums")]
             [Validation(Required=false)]
             public List<string> Enums { get; set; }
 
             /// <summary>
-            /// <para>The group to which the configuration item belongs.</para>
+            /// <para>The configuration group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>group.basic</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The placeholder for the configuration value.</para>
+            /// <para>The sample value of the configuration item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>project</para>
@@ -84,14 +84,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public bool? Required { get; set; }
 
             /// <summary>
-            /// <para>The sub-items of the configuration item.</para>
+            /// <para>The child configuration items.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;false&quot;:[{&quot;key&quot;:&quot;azure.auth.method&quot;,&quot;type&quot;:&quot;string&quot;,&quot;required&quot;:true,&quot;enums&quot;:[&quot;SAS&quot;,&quot;Service Principal&quot;]}]}</para>
             /// </summary>
             [NameInMap("subItems")]
             [Validation(Required=false)]
             public Dictionary<string, object> SubItems { get; set; }
 
             /// <summary>
-            /// <para>The file type. This parameter is valid only when <c>type</c> is <c>file</c>. For example, .keytab.</para>
+            /// <para>The specific file type when the type is file, such as .keytab.</para>
             /// 
             /// <b>Example:</b>
             /// <para>.keytab</para>
@@ -111,7 +114,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The value of the configuration item.</para>
+            /// <para>The configuration value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>p1=1/p2=abc</para>

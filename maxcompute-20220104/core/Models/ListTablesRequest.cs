@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListTablesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the marker after which the returned list begins.</para>
+        /// <para>Specifies the marker from which results are returned in alphabetical order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Y29tbWlzc2lvbl9leHRlcm5hbF91cmdlXzFfd3Ih</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Marker { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page.</para>
+        /// <para>The maximum number of results to return per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? MaxItem { get; set; }
 
         /// <summary>
-        /// <para>The names of the returned resources. The names must start with the value specified by the prefix parameter. If the prefix parameter is set to a, the names of the returned resources must start with a.</para>
+        /// <para>Specifies the prefix for the returned resource names. Only resources whose names start with the specified prefix are returned. For example, if the prefix is a, all returned resource names start with a.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Prefix { get; set; }
 
         /// <summary>
-        /// <para>The name of the schema.</para>
+        /// <para>The schema name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SchemaName { get; set; }
 
         /// <summary>
-        /// <para>The type of the table.</para>
+        /// <para>The table type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>internal</para>

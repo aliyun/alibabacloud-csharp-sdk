@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class QueryTunnelMetricDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -24,17 +24,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<QueryTunnelMetricDetailResponseBodyDataMetrics> Metrics { get; set; }
             public class QueryTunnelMetricDetailResponseBodyDataMetrics : TeaModel {
                 /// <summary>
-                /// <para>The metric metadata.</para>
+                /// <para>The metric metadata information.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;project&quot;:&quot;prjName&quot;}</para>
                 /// </summary>
                 [NameInMap("metric")]
                 [Validation(Required=false)]
                 public Dictionary<string, string> Metric { get; set; }
 
                 /// <summary>
-                /// <para>The metric\&quot;s numerical values.</para>
+                /// <para>The metric value information.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>&quot;avgValue&quot;:&quot;11.5&quot;</para>
+                /// <para>{&quot;avgValue&quot;:&quot;11.5&quot;}</para>
                 /// </summary>
                 [NameInMap("value")]
                 [Validation(Required=false)]
@@ -43,7 +46,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The metric name.</para>
+            /// <para>The name of the observation metric.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tableA</para>
@@ -68,14 +71,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>plan \&quot;***\&quot; does not exist</para>
+        /// <para>plan &quot;***&quot; does not exist</para>
         /// </summary>
         [NameInMap("errorMsg")]
         [Validation(Required=false)]
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The HTTP status code returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

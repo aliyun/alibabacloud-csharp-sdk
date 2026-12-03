@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList> StorageProjectInfoList { get; set; }
             public class ListStorageProjectsInfoResponseBodyDataStorageProjectInfoList : TeaModel {
                 /// <summary>
-                /// <para>The statistical date. Data is collected on a daily basis. Specify the date in the YYYYMMDD format.</para>
+                /// <para>The statistical date. The granularity is day. Specify the time parameter in the <c>YYYYMMdd</c> format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20250528</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? LongTermStorage { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the long-term storage usage.</para>
+                /// <para>The unit of long-term storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GB</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? LowFreqStorage { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the low-frequency storage usage.</para>
+                /// <para>The unit of low-frequency storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GB</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ProjectName { get; set; }
 
                 /// <summary>
-                /// <para>The rate of change in the total storage usage compared with {$recentDays} days ago.</para>
+                /// <para>The year-over-year comparison of the total storage usage over the recent {$recentDays} days.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.011872406445069006</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? RecycleBinStorage { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the recycle bin storage usage.</para>
+                /// <para>The unit of recycle bin storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>B</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? StandardStorage { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the standard storage usage.</para>
+                /// <para>The unit of standard storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>GB</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string StandardStorageUnit { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp of the last data update.</para>
+                /// <para>The timestamp when the data was last updated.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1749105045512</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? TotalStorage { get; set; }
 
                 /// <summary>
-                /// <para>The unit of the total storage usage.</para>
+                /// <para>The unit of total storage usage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>TB</para>
@@ -230,11 +230,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description>1xx: Informational. The request was received and is being processed.</description></item>
-        /// <item><description>2xx: Success. The action requested by the client was successfully received, understood, and accepted by the server.</description></item>
-        /// <item><description>3xx: Redirection. The request was redirected, and further action is required to complete it.</description></item>
-        /// <item><description>4xx: Client error. The request contains bad syntax, invalid parameters, or cannot be fulfilled.</description></item>
-        /// <item><description>5xx: Server error. The server failed to fulfill the request.</description></item>
+        /// <item><description>1xx: Informational responses - The request was received and is being processed.</description></item>
+        /// <item><description>2xx: Success - The request was successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection - The request was redirected, and further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client error - The request contains invalid parameters, bad syntax, or cannot be fulfilled due to specific conditions.</description></item>
+        /// <item><description>5xx: Server error - The server failed to fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

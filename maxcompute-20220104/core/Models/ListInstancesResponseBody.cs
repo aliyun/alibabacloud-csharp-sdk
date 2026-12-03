@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. If the value of this parameter is not 200, the request failed.</para>
+        /// <para>Indicates whether the operation is successful. If the value is not null and is not 200, the operation failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

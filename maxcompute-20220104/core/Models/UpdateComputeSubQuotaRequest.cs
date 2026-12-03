@@ -10,32 +10,32 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class UpdateComputeSubQuotaRequest : TeaModel {
         /// <summary>
-        /// <para>The list of level-2 quotas.</para>
+        /// <para>The complete list of target secondary quotas. Each item must contain a unique nickName and the compute resource parameter. If you submit an empty list or omit this list, the system processes it as an empty target list.</para>
         /// </summary>
         [NameInMap("subQuotaInfoList")]
         [Validation(Required=false)]
         public List<UpdateComputeSubQuotaRequestSubQuotaInfoList> SubQuotaInfoList { get; set; }
         public class UpdateComputeSubQuotaRequestSubQuotaInfoList : TeaModel {
             /// <summary>
-            /// <para>The nickname of the level-2 quota.</para>
+            /// <para>The nickname of the secondary quota. Nicknames in the same request must be unique.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>os_ComputeQuota</para>
+            /// <para>example_compute_batch</para>
             /// </summary>
             [NameInMap("nickName")]
             [Validation(Required=false)]
             public string NickName { get; set; }
 
             /// <summary>
-            /// <para>The parameters of the level-2 quota.</para>
+            /// <para>The compute resource configuration of the secondary quota. The value of minCU cannot be greater than the value of maxCU for the same secondary quota, and the sum of minCU values of all secondary quotas cannot exceed the minCU value of the primary quota.</para>
             /// </summary>
             [NameInMap("parameter")]
             [Validation(Required=false)]
             public UpdateComputeSubQuotaRequestSubQuotaInfoListParameter Parameter { get; set; }
             public class UpdateComputeSubQuotaRequestSubQuotaInfoListParameter : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to enable the priority feature.</para>
+                /// <para>Specifies whether to enable priority.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? EnablePriority { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the quota is strongly exclusive.</para>
+                /// <para>Specifies whether the resources are exclusive.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -55,9 +55,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? ForceReservedMin { get; set; }
 
                 /// <summary>
-                /// <para>The value of minCU in Reserved CUs.</para>
+                /// <para>The upper limit of reserved CUs.</para>
                 /// <remarks>
-                /// <para>The value of maxCU must be less than or equal to the value of maxCU in the level-1 quota that you purchased.</para>
+                /// <list type="bullet">
+                /// <item><description>The maxCU value of a secondary quota cannot exceed the maxCU value of the primary quota.</description></item>
+                /// </list>
                 /// </remarks>
                 /// <para>This parameter is required.</para>
                 /// 
@@ -69,13 +71,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? MaxCU { get; set; }
 
                 /// <summary>
-                /// <para>The value of maxCU in Reserved CUs.</para>
+                /// <para>The guaranteed reserved CUs.</para>
                 /// <remarks>
                 /// <list type="bullet">
-                /// <item><description><para>The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.</para>
-                /// </description></item>
-                /// <item><description><para>The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.</para>
-                /// </description></item>
+                /// <item><description>The minCU value of a secondary quota cannot exceed its own maxCU value.</description></item>
+                /// <item><description>The sum of minCU values of all secondary quotas cannot exceed the minCU value of the primary quota.</description></item>
                 /// </list>
                 /// </remarks>
                 /// <para>This parameter is required.</para>
@@ -88,17 +88,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? MinCU { get; set; }
 
                 /// <summary>
-                /// <para>Scheduling policy of the quota.</para>
+                /// <para>The scheduling policy.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Fifo/Fair</para>
+                /// <para>Fifo</para>
                 /// </summary>
                 [NameInMap("schedulerType")]
                 [Validation(Required=false)]
                 public string SchedulerType { get; set; }
 
                 /// <summary>
-                /// <para>The upper limit for CUs that can be concurrently used by a job scheduled to the quota.</para>
+                /// <para>The CU limit for a single job.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
@@ -110,12 +110,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The type of quota.</para>
-            /// <remarks>
-            /// <list type="bullet">
-            /// <item><description>FUXI_OFFLINE(default) : Quotas of this type are used to run batch jobs.</description></item>
-            /// </list>
-            /// </remarks>
+            /// <para>The quota type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FUXI_OFFLINE</para>

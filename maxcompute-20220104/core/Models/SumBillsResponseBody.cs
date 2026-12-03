@@ -10,24 +10,24 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class SumBillsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public SumBillsResponseBodyData Data { get; set; }
         public class SumBillsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The currency used for all cost values.</para>
+            /// <para>The currency. This is a fixed value.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>CNY</para>
+            /// <para>RMB</para>
             /// </summary>
             [NameInMap("currency")]
             [Validation(Required=false)]
             public string Currency { get; set; }
 
             /// <summary>
-            /// <para>A list of billable items.</para>
+            /// <para>The list of billable items.</para>
             /// </summary>
             [NameInMap("itemBills")]
             [Validation(Required=false)]
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The currency.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>CNY</para>
+                /// <para>RMB</para>
                 /// </summary>
                 [NameInMap("currency")]
                 [Validation(Required=false)]
                 public string Currency { get; set; }
 
                 /// <summary>
-                /// <para>The item name. When the request\&quot;s <c>statsType</c> is <c>PROJECT</c>, this is the instance name. When <c>statsType</c> is <c>FEE_ITEM</c>, this is the billable item type (for example, <c>DRStorage</c>, <c>ComputationSql</c>, or <c>Storage</c>).</para>
+                /// <para>The item name. If the billable item type is PROJECT, this field indicates the instance name. If the billable item type is FEE_ITEM, the value can be DRStorage, ComputationSql, Storage, or other values.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>projectName</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ItemName { get; set; }
 
                 /// <summary>
-                /// <para>The percentage of the total cost that this item represents. The value does not include a percent sign (%).</para>
+                /// <para>The percentage of the cost relative to the total cost. The value does not include the percent sign.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>56.12</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The total cost of all returned billable items.</para>
+            /// <para>The total cost of the billable items.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123.56</para>

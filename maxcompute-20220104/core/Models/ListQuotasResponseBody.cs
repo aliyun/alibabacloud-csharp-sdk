@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListQuotasResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.</para>
+        /// <para>The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAdDWBF2w6Olxc+cMPjUtUMo/CvPe4IK7f7kIQFrIZjyc</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public ListQuotasResponseBodyData Data { get; set; }
         public class ListQuotasResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The pagination token. This operation supports only sequential pagination. A non-empty NextToken value indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.</para>
+            /// <para>The pagination token. This operation supports only sequential pagination. If the returned NextToken value is not empty, it indicates that more data is available. Pass the NextToken value as a parameter in the next request to retrieve the next page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;abcde&quot;</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The marker after which the results are returned in alphabetical order.</para>
+            /// <para>Specifies the marker after which results are returned in alphabetical order.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</para>
@@ -102,8 +102,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     /// <summary>
                     /// <para>The billing method. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>subscription: subscription quota.</description></item>
-                    /// <item><description>payasyougo: pay-as-you-go quota.</description></item>
+                    /// <item><description>subscription: Subscription quota.</description></item>
+                    /// <item><description>payasyougo: Pay-as-you-go quota.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -146,10 +146,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Cluster { get; set; }
 
                 /// <summary>
-                /// <para>The time when the resource was created. The time follows the ISO 8601 standard in UTC.</para>
+                /// <para>The time when the resource was created. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2022-09-06T02:14:44Z</para>
+                /// <para>1768900730582</para>
                 /// </summary>
                 [NameInMap("createTime")]
                 [Validation(Required=false)]
@@ -199,11 +199,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The description of the quota.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{&quot;minCU&quot;:10,	
-                /// &quot;adhocCU&quot;:0,
-                /// &quot;maxCU&quot;:10,
-                /// &quot;schedulerType&quot;:&quot;Fair&quot;,
-                /// }</para>
+                /// <para>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</para>
                 /// </summary>
                 [NameInMap("parameter")]
                 [Validation(Required=false)]
@@ -256,7 +252,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>The time-sharing information.</para>
+                /// <para>The schedule information.</para>
                 /// </summary>
                 [NameInMap("scheduleInfo")]
                 [Validation(Required=false)]
@@ -273,7 +269,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string CurrPlan { get; set; }
 
                     /// <summary>
-                    /// <para>The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                    /// <para>The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0800</para>
@@ -293,7 +289,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string NextPlan { get; set; }
 
                     /// <summary>
-                    /// <para>The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                    /// <para>The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1700</para>
@@ -303,7 +299,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string NextTime { get; set; }
 
                     /// <summary>
-                    /// <para>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.</para>
+                    /// <para>The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>planC</para>
@@ -313,7 +309,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string OncePlan { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                    /// <para>The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1500</para>
@@ -371,8 +367,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         /// <summary>
                         /// <para>The billing method. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>subscription: indicates a subscription quota.</description></item>
-                        /// <item><description>payasyougo: indicates a pay-as-you-go quota.</description></item>
+                        /// <item><description>subscription: subscription quota</description></item>
+                        /// <item><description>payasyougo: pay-as-you-go quota</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -415,10 +411,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Cluster { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the resource was created. The time follows the ISO 8601 standard in UTC.</para>
+                    /// <para>The time when the resource was created. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>2022-09-06T02:14:44Z</para>
+                    /// <para>1768900730582</para>
                     /// </summary>
                     [NameInMap("createTime")]
                     [Validation(Required=false)]
@@ -435,7 +431,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string CreatorId { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the secondary quota.</para>
+                    /// <para>The secondary quota ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1000048</para>
@@ -445,7 +441,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the secondary quota.</para>
+                    /// <para>The secondary quota name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>subquotaA</para>
@@ -455,7 +451,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The nickname of the secondary quota.</para>
+                    /// <para>The nickname of the sub-quota.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>subquotaA</para>
@@ -468,20 +464,28 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     /// <para>The description of the quota.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{&quot;minCU&quot;:10,	
-                    /// &quot;adhocCU&quot;:0,
-                    /// &quot;maxCU&quot;:10,
-                    /// &quot;schedulerType&quot;:&quot;Fair&quot;,
-                    /// }</para>
+                    /// <para>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</para>
                     /// </summary>
                     [NameInMap("parameter")]
                     [Validation(Required=false)]
                     public ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter Parameter { get; set; }
                     public class ListQuotasResponseBodyDataQuotaInfoListSubQuotaInfoListParameter : TeaModel {
+                        /// <summary>
+                        /// <para>The number of pay-as-you-go concurrent slots for the secondary Data Transmission Service EPS resource group.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>0</para>
+                        /// </summary>
                         [NameInMap("adhocSlot")]
                         [Validation(Required=false)]
                         public long? AdhocSlot { get; set; }
 
+                        /// <summary>
+                        /// <para>The CPU upper limit for automatic scaling.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>0</para>
+                        /// </summary>
                         [NameInMap("autoScaleCPULimit")]
                         [Validation(Required=false)]
                         public long? AutoScaleCPULimit { get; set; }
@@ -497,7 +501,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public long? ElasticReservedCU { get; set; }
 
                         /// <summary>
-                        /// <para>Specifies whether priority is enabled.</para>
+                        /// <para>Specifies whether to enable priority.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -507,7 +511,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public bool? EnablePriority { get; set; }
 
                         /// <summary>
-                        /// <para>Specifies whether the quota is exclusive.</para>
+                        /// <para>Specifies whether the resources are exclusive.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -527,12 +531,18 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         [Validation(Required=false)]
                         public long? MaxCU { get; set; }
 
+                        /// <summary>
+                        /// <para>The upper limit of GPU resources for the secondary compute resource group, in GU.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>0</para>
+                        /// </summary>
                         [NameInMap("maxGu")]
                         [Validation(Required=false)]
                         public long? MaxGu { get; set; }
 
                         /// <summary>
-                        /// <para>The minimum number of reserved CUs.</para>
+                        /// <para>The guaranteed amount of reserved CUs.</para>
                         /// <para>This parameter is required.</para>
                         /// 
                         /// <b>Example:</b>
@@ -542,6 +552,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         [Validation(Required=false)]
                         public long? MinCU { get; set; }
 
+                        /// <summary>
+                        /// <para>The guaranteed amount of GPU resources for the secondary compute resource group, in GU.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>0</para>
+                        /// </summary>
                         [NameInMap("minGu")]
                         [Validation(Required=false)]
                         public long? MinGu { get; set; }
@@ -557,7 +573,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public string SchedulerType { get; set; }
 
                         /// <summary>
-                        /// <para>The CU limit for a single job.</para>
+                        /// <para>The CU upper limit for a single job.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>10</para>
@@ -566,6 +582,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         [Validation(Required=false)]
                         public long? SingleJobCULimit { get; set; }
 
+                        /// <summary>
+                        /// <para>The total number of concurrent slots for the secondary Data Transmission Service EPS resource group.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>0</para>
+                        /// </summary>
                         [NameInMap("slotNum")]
                         [Validation(Required=false)]
                         public long? SlotNum { get; set; }
@@ -573,7 +595,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>The ID of the parent resource.</para>
+                    /// <para>The parent resource ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -619,7 +641,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>The time-sharing information.</para>
+                    /// <para>The schedule information.</para>
                     /// </summary>
                     [NameInMap("scheduleInfo")]
                     [Validation(Required=false)]
@@ -636,7 +658,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public string CurrPlan { get; set; }
 
                         /// <summary>
-                        /// <para>The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                        /// <para>The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0800</para>
@@ -656,7 +678,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public string NextPlan { get; set; }
 
                         /// <summary>
-                        /// <para>The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                        /// <para>The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1700</para>
@@ -666,7 +688,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public string NextTime { get; set; }
 
                         /// <summary>
-                        /// <para>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.</para>
+                        /// <para>The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>planC</para>
@@ -676,7 +698,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public string OncePlan { get; set; }
 
                         /// <summary>
-                        /// <para>The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                        /// <para>The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1500</para>
@@ -738,7 +760,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string TenantId { get; set; }
 
                     /// <summary>
-                    /// <para>Corresponds to the resourceSystemType field of the control cluster.</para>
+                    /// <para>The resourceSystemType field of the control cluster.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>FUXI_ONLINE</para>
@@ -780,7 +802,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string TenantId { get; set; }
 
                 /// <summary>
-                /// <para>Corresponds to the resourceSystemType field of the control cluster.</para>
+                /// <para>The resourceSystemType field of the control cluster.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FUXI_ONLINE</para>
@@ -804,7 +826,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The marker after which the results are returned in alphabetical order.</para>
+        /// <para>Specifies the marker after which results are returned in alphabetical order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</para>
@@ -869,8 +891,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <summary>
                 /// <para>The billing method. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>subscription: subscription quota.</description></item>
-                /// <item><description>payasyougo: pay-as-you-go quota.</description></item>
+                /// <item><description>subscription: Subscription quota.</description></item>
+                /// <item><description>payasyougo: Pay-as-you-go quota.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -916,7 +938,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// <para>The time when the resource was created. The time follows the ISO 8601 standard in UTC.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2022-09-06T02:14:44Z</para>
+            /// <para>1662430484000</para>
             /// </summary>
             [NameInMap("createTime")]
             [Validation(Required=false)]
@@ -966,18 +988,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// <para>The description of the quota.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;minCU&quot;:10,	
-            /// &quot;adhocCU&quot;:0,
-            /// &quot;maxCU&quot;:10,
-            /// &quot;schedulerType&quot;:&quot;Fair&quot;,
-            /// }</para>
+            /// <para>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</para>
             /// </summary>
             [NameInMap("parameter")]
             [Validation(Required=false)]
             public Dictionary<string, object> Parameter { get; set; }
 
             /// <summary>
-            /// <para>The ID of the parent resource.</para>
+            /// <para>The parent resource ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>null</para>
@@ -1040,7 +1058,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string CurrPlan { get; set; }
 
                 /// <summary>
-                /// <para>The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                /// <para>The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0800</para>
@@ -1060,7 +1078,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string NextPlan { get; set; }
 
                 /// <summary>
-                /// <para>The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                /// <para>The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1700</para>
@@ -1070,7 +1088,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string NextTime { get; set; }
 
                 /// <summary>
-                /// <para>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.</para>
+                /// <para>The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>planC</para>
@@ -1080,7 +1098,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string OncePlan { get; set; }
 
                 /// <summary>
-                /// <para>The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                /// <para>The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1500</para>
@@ -1138,8 +1156,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     /// <summary>
                     /// <para>The billing method. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>subscription: subscription quota.</description></item>
-                    /// <item><description>payasyougo: pay-as-you-go quota.</description></item>
+                    /// <item><description>subscription: Subscription quota.</description></item>
+                    /// <item><description>payasyougo: Pay-as-you-go quota.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -1185,7 +1203,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The time when the resource was created. The time follows the ISO 8601 standard in UTC.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2022-09-06T02:14:44Z</para>
+                /// <para>1662430484000</para>
                 /// </summary>
                 [NameInMap("createTime")]
                 [Validation(Required=false)]
@@ -1202,7 +1220,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string CreatorId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the secondary quota.</para>
+                /// <para>The secondary quota ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000048</para>
@@ -1212,7 +1230,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Id { get; set; }
 
                 /// <summary>
-                /// <para>The name of the secondary quota.</para>
+                /// <para>The secondary quota name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>subquotaA</para>
@@ -1222,7 +1240,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The alias of the secondary quota.</para>
+                /// <para>The secondary quota alias.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>subquotaA</para>
@@ -1235,20 +1253,28 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <para>The description of the quota.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{&quot;minCU&quot;:10,	
-                /// &quot;adhocCU&quot;:0,
-                /// &quot;maxCU&quot;:10,
-                /// &quot;schedulerType&quot;:&quot;Fair&quot;,
-                /// }</para>
+                /// <para>{&quot;minCU&quot;:10,&quot;adhocCU&quot;:0,&quot;maxCU&quot;:10,&quot;schedulerType&quot;:&quot;Fair&quot;}</para>
                 /// </summary>
                 [NameInMap("parameter")]
                 [Validation(Required=false)]
                 public ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter Parameter { get; set; }
                 public class ListQuotasResponseBodyQuotaInfoListSubQuotaInfoListParameter : TeaModel {
+                    /// <summary>
+                    /// <para>The number of pay-as-you-go concurrent slots in the secondary data transfer EPS resource group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
                     [NameInMap("adhocSlot")]
                     [Validation(Required=false)]
                     public long? AdhocSlot { get; set; }
 
+                    /// <summary>
+                    /// <para>The CPU upper limit for automatic scaling.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
                     [NameInMap("autoScaleCPULimit")]
                     [Validation(Required=false)]
                     public long? AutoScaleCPULimit { get; set; }
@@ -1264,7 +1290,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public long? ElasticReservedCU { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether priority is enabled.</para>
+                    /// <para>Specifies whether to enable priority.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -1274,7 +1300,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? EnablePriority { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the quota is exclusive.</para>
+                    /// <para>Specifies whether the resources are exclusive.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -1294,12 +1320,18 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     [Validation(Required=false)]
                     public long? MaxCU { get; set; }
 
+                    /// <summary>
+                    /// <para>The upper limit of GPU resources in the secondary compute resource group. Unit: GU.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
                     [NameInMap("maxGu")]
                     [Validation(Required=false)]
                     public long? MaxGu { get; set; }
 
                     /// <summary>
-                    /// <para>The minimum number of reserved CUs.</para>
+                    /// <para>The guaranteed amount of reserved CUs.</para>
                     /// <para>This parameter is required.</para>
                     /// 
                     /// <b>Example:</b>
@@ -1309,6 +1341,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     [Validation(Required=false)]
                     public long? MinCU { get; set; }
 
+                    /// <summary>
+                    /// <para>The guaranteed amount of GPU resources in the secondary compute resource group. Unit: GU.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
                     [NameInMap("minGu")]
                     [Validation(Required=false)]
                     public long? MinGu { get; set; }
@@ -1324,7 +1362,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string SchedulerType { get; set; }
 
                     /// <summary>
-                    /// <para>The CU limit for a single job.</para>
+                    /// <para>The CU upper limit for a single job.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -1333,6 +1371,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     [Validation(Required=false)]
                     public long? SingleJobCULimit { get; set; }
 
+                    /// <summary>
+                    /// <para>The total number of concurrent slots in the secondary data transfer EPS resource group.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>0</para>
+                    /// </summary>
                     [NameInMap("slotNum")]
                     [Validation(Required=false)]
                     public long? SlotNum { get; set; }
@@ -1340,7 +1384,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>The ID of the parent resource.</para>
+                /// <para>The parent resource ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1403,7 +1447,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string CurrPlan { get; set; }
 
                     /// <summary>
-                    /// <para>The time when currPlan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                    /// <para>The time when currPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0800</para>
@@ -1423,7 +1467,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string NextPlan { get; set; }
 
                     /// <summary>
-                    /// <para>The time when next_plan is scheduled. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                    /// <para>The time when nextPlan is scheduled. The format is HHmm. For example, 0800 indicates 08:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1700</para>
@@ -1433,7 +1477,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string NextTime { get; set; }
 
                     /// <summary>
-                    /// <para>The quota plan that takes effect immediately. This parameter is not empty if the user triggers immediate effect and the plan is different from curr_plan.</para>
+                    /// <para>The quota plan that takes effect immediately. This field is not empty if the user triggers immediate effect and the plan is different from currPlan.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>planC</para>
@@ -1443,7 +1487,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string OncePlan { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the immediate effect is triggered. The time is in HHmm format. For example, 0800 indicates 08:00.</para>
+                    /// <para>The time when the immediate effect is triggered. The format is HHmm. For example, 0800 indicates 08:00.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1500</para>
@@ -1505,7 +1549,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string TenantId { get; set; }
 
                 /// <summary>
-                /// <para>Corresponds to the resourceSystemType field of the control cluster.</para>
+                /// <para>The resourceSystemType field of the control cluster.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FUXI_ONLINE</para>
@@ -1547,7 +1591,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string TenantId { get; set; }
 
             /// <summary>
-            /// <para>Corresponds to the resourceSystemType field of the control cluster.</para>
+            /// <para>The resourceSystemType field of the control cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FUXI_ONLINE</para>

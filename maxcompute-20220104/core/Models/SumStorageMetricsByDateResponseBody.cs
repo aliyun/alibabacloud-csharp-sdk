@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class SumStorageMetricsByDateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public List<SumStorageMetricsByDateResponseBodyData> Data { get; set; }
         public class SumStorageMetricsByDateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The date of the statistics. The format is yyyyMMdd.</para>
+            /// <para>The statistics date. The format is yyyyMMdd.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20250719</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DateTime { get; set; }
 
             /// <summary>
-            /// <para>The list of storage usage of a specified type.</para>
+            /// <para>The list of storage usage for the specified type.</para>
             /// </summary>
             [NameInMap("itemStorageMetrics")]
             [Validation(Required=false)]
             public List<SumStorageMetricsByDateResponseBodyDataItemStorageMetrics> ItemStorageMetrics { get; set; }
             public class SumStorageMetricsByDateResponseBodyDataItemStorageMetrics : TeaModel {
                 /// <summary>
-                /// <para>If the type is PROJECT, this parameter indicates the project name. If the type is STORAGE_TYPE, this parameter indicates the storage type.</para>
+                /// <para>The item name. If the specified type is PROJECT, this parameter indicates the project name. If the specified type is STORAGE_TYPE, this parameter indicates the storage type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>prj</para>
@@ -68,12 +68,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// <summary>
             /// <para>The storage type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Storage: Standard.</para>
-            /// </description></item>
-            /// <item><description><para>LowFreqStorage: Infrequent Access (IA).</para>
-            /// </description></item>
-            /// <item><description><para>ColdStorage: Archive.</para>
-            /// </description></item>
+            /// <item><description>Storage: Standard storage.</description></item>
+            /// <item><description>LowFreqStorage: Low-frequency storage.</description></item>
+            /// <item><description>ColdStorage: Long-term storage.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -84,7 +81,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string StorageType { get; set; }
 
             /// <summary>
-            /// <para>The unit of the total storage.</para>
+            /// <para>The unit of the total storage usage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GB</para>
@@ -94,7 +91,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Unit { get; set; }
 
             /// <summary>
-            /// <para>The total storage.</para>
+            /// <para>The total storage usage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>329.503338</para>
@@ -108,16 +105,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>1xx: Informational. The request is received and the process is continuing.</para>
-        /// </description></item>
-        /// <item><description><para>2xx: Success. The request is successfully received, understood, and accepted.</para>
-        /// </description></item>
-        /// <item><description><para>3xx: Redirection. Further action needs to be taken to complete the request.</para>
-        /// </description></item>
-        /// <item><description><para>4xx: Client Error. The request contains bad syntax or cannot be fulfilled.</para>
-        /// </description></item>
-        /// <item><description><para>5xx: Server Error. The server fails to fulfill an apparently valid request.</para>
-        /// </description></item>
+        /// <item><description>1xx: Informational response. The request is received and is being processed.</description></item>
+        /// <item><description>2xx: Success. The request action is successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection. The request is redirected, and further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client error. The request contains incorrect parameters, bad syntax, or specific request conditions cannot be met.</description></item>
+        /// <item><description>5xx: Server error. The server cannot fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

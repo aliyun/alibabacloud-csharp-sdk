@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DbName { get; set; }
 
             /// <summary>
-            /// <para>The destination MaxCompute table name. By default, this name matches the original table name.</para>
+            /// <para>The name of the destination MaxCompute table. By default, this name is the same as the source table name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DstName { get; set; }
 
             /// <summary>
-            /// <para>The destination MaxCompute project name.</para>
+            /// <para>The name of the destination MaxCompute project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mms_test</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DstProjectName { get; set; }
 
             /// <summary>
-            /// <para>The destination MaxCompute schema name. This value is null if the destination MaxCompute project does not enable the schema layer.</para>
+            /// <para>The name of the destination MaxCompute schema. If the schema layer is not enabled for the destination MaxCompute project, this value is null.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Extra { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the table is a partitioned table.</para>
+            /// <para>Specifies whether the table is a partitioned table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public bool? HasPartitions { get; set; }
 
             /// <summary>
-            /// <para>The table ID.</para>
+            /// <para>table ID</para>
             /// 
             /// <b>Example:</b>
             /// <para>22</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The input format.</para>
+            /// <para>inputFormat</para>
             /// 
             /// <b>Example:</b>
             /// <para>org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string InputFormat { get; set; }
 
             /// <summary>
-            /// <para>The last DDL time.</para>
+            /// <para>lastDdlTime</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-17 15:44:42</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? NumRows { get; set; }
 
             /// <summary>
-            /// <para>The output format.</para>
+            /// <para>outputFormat</para>
             /// 
             /// <b>Example:</b>
             /// <para>org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string OutputFormat { get; set; }
 
             /// <summary>
-            /// <para>The owner of the table.</para>
+            /// <para>The table owner.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Hive</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? Partitions { get; set; }
 
             /// <summary>
-            /// <para>The number of partitions that are being migrated.</para>
+            /// <para>The number of partitions being migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PartitionsDoing { get; set; }
 
             /// <summary>
-            /// <para>The number of partitions that are migrated.</para>
+            /// <para>The number of partitions that have been migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -214,14 +214,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public GetMmsTableResponseBodyDataSchema Schema { get; set; }
             public class GetMmsTableResponseBodyDataSchema : TeaModel {
                 /// <summary>
-                /// <para>All common columns.</para>
+                /// <para>All regular columns.</para>
                 /// </summary>
                 [NameInMap("columns")]
                 [Validation(Required=false)]
                 public List<GetMmsTableResponseBodyDataSchemaColumns> Columns { get; set; }
                 public class GetMmsTableResponseBodyDataSchemaColumns : TeaModel {
                     /// <summary>
-                    /// <para>The comment of the column.</para>
+                    /// <para>The column comment.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>user id</para>
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the column can be null.</para>
+                    /// <para>Specifies whether the column is nullable.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? Nullable { get; set; }
 
                     /// <summary>
-                    /// <para>The data type of the column.</para>
+                    /// <para>The column type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bigint</para>
@@ -273,7 +273,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>The comment of the table.</para>
+                /// <para>The table comment.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>for mms test</para>
@@ -293,14 +293,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>All partition key columns.</para>
+                /// <para>All partition columns.</para>
                 /// </summary>
                 [NameInMap("partitions")]
                 [Validation(Required=false)]
                 public List<GetMmsTableResponseBodyDataSchemaPartitions> Partitions { get; set; }
                 public class GetMmsTableResponseBodyDataSchemaPartitions : TeaModel {
                     /// <summary>
-                    /// <para>The comment of the column.</para>
+                    /// <para>The column comment.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>first partition level</para>
@@ -330,7 +330,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the column can be null.</para>
+                    /// <para>Specifies whether the column is nullable.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -340,7 +340,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? Nullable { get; set; }
 
                     /// <summary>
-                    /// <para>The data type of the column.</para>
+                    /// <para>The column type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>string</para>
@@ -354,7 +354,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The serializer/deserializer (SerDe).</para>
+            /// <para>serde</para>
             /// 
             /// <b>Example:</b>
             /// <para>org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe</para>
@@ -414,7 +414,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the metadata is updated.</para>
+            /// <para>Specifies whether the metadata is updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>

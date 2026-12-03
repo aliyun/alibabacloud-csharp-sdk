@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class DeleteMmsTimerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the deleted timer.</para>
+        /// <para>The ID of the deleted data source.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>success</para>
+        /// <para>123456</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]

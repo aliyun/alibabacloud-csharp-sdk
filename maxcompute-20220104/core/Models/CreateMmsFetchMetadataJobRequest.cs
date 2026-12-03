@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class CreateMmsFetchMetadataJobRequest : TeaModel {
         /// <summary>
-        /// <para>Updates metadata for the specified source database, schema, or dataset.</para>
+        /// <para>Updates the metadata of the specified source database, schema, or dataset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>Updates metadata for the specified source tables.</para>
+        /// <para>Specifies the source tables whose metadata you want to update.</para>
         /// </summary>
         [NameInMap("tableNames")]
         [Validation(Required=false)]

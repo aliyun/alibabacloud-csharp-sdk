@@ -10,25 +10,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class QueryStorageMetricRequest : TeaModel {
         /// <summary>
-        /// <para>The names of the projects.</para>
+        /// <para>The project name.</para>
         /// </summary>
         [NameInMap("projectList")]
         [Validation(Required=false)]
         public List<string> ProjectList { get; set; }
 
         /// <summary>
-        /// <para>The storage class. Valid values include the following:</para>
+        /// <para>The storage type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>totalStorage</para>
-        /// </description></item>
-        /// <item><description><para>longTermStorage</para>
-        /// </description></item>
-        /// <item><description><para>lowFreqStorage</para>
-        /// </description></item>
-        /// <item><description><para>standardStorage</para>
-        /// </description></item>
-        /// <item><description><para>recycleBinStorage</para>
-        /// </description></item>
+        /// <item><description>totalStorage</description></item>
+        /// <item><description>longTermStorage</description></item>
+        /// <item><description>lowFreqStorage</description></item>
+        /// <item><description>standardStorage</description></item>
+        /// <item><description>recycleBinStorage</description></item>
         /// </list>
         /// </summary>
         [NameInMap("typeList")]
@@ -36,7 +31,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public List<string> TypeList { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query.</para>
+        /// <para>The end time of the query range. The value is a UNIX timestamp in seconds. The value must be later than the start time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -47,7 +42,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range to query.</para>
+        /// <para>The start time of the query range. The value is a UNIX timestamp in seconds. The value must be greater than 0 and earlier than the end time.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

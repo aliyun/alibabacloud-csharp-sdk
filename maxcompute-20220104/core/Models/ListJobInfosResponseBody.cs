@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? CuUsage { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the execution. The value is a UNIX timestamp in seconds.</para>
+                /// <para>The end time of the job. The value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ExtNodeName { get; set; }
 
                 /// <summary>
-                /// <para>The person in charge of the execution.</para>
+                /// <para>The execution owner.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>duty_2</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string RoleSessionName { get; set; }
 
                 /// <summary>
-                /// <para>The start time of the job execution. The value is a UNIX timestamp in seconds.</para>
+                /// <para>The start time of the job. The value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1672112113</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? RunningAtTime { get; set; }
 
                 /// <summary>
-                /// <para>The execution duration. Unit: seconds.</para>
+                /// <para>The running time. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>800</para>
@@ -272,6 +272,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 
                     /// <summary>
                     /// <para>The node information for data skew and data bloat. This parameter is returned only when the diagnosis scenario is data skew or data bloat.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;jobinsight_data_skew_node&quot;:&quot;Worker M1#10000_0&quot;}</para>
                     /// </summary>
                     [NameInMap("params")]
                     [Validation(Required=false)]
@@ -390,7 +393,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string TenantId { get; set; }
 
                 /// <summary>
-                /// <para>The total execution duration.</para>
+                /// <para>The total running time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>900</para>
@@ -432,7 +435,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of returned entries.</para>
+            /// <para>The total number of returned results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>64</para>
@@ -444,7 +447,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. If the value is not null and is not 200, the request failed.</para>
+        /// <para>Indicates whether the request is successful. If the value is not empty and is not 200, the request failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

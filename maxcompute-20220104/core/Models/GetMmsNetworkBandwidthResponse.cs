@@ -8,7 +8,7 @@ using Tea;
 
 namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
-    public class UpdateTunnelQuotaTimerResponse : TeaModel {
+    public class GetMmsNetworkBandwidthResponse : TeaModel {
         [NameInMap("headers")]
         [Validation(Required=false)]
         public Dictionary<string, string> Headers { get; set; }
@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 
         [NameInMap("body")]
         [Validation(Required=false)]
-        public UpdateTunnelQuotaTimerResponseBody Body { get; set; }
+        public GetMmsNetworkBandwidthResponseBody Body { get; set; }
 
     }
 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class UpdateComputeQuotaPlanRequest : TeaModel {
         /// <summary>
-        /// <para>The name of quota plan.</para>
+        /// <para>The name of the quota plan.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,23 +21,37 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The parameters of quota plan.</para>
+        /// <para>The quota properties.</para>
         /// </summary>
         [NameInMap("quota")]
         [Validation(Required=false)]
         public UpdateComputeQuotaPlanRequestQuota Quota { get; set; }
         public class UpdateComputeQuotaPlanRequestQuota : TeaModel {
             /// <summary>
-            /// <para>The parameters of level-1 quota.</para>
+            /// <para>The properties of the level-1 quota.</para>
             /// </summary>
             [NameInMap("parameter")]
             [Validation(Required=false)]
             public UpdateComputeQuotaPlanRequestQuotaParameter Parameter { get; set; }
             public class UpdateComputeQuotaPlanRequestQuotaParameter : TeaModel {
                 /// <summary>
-                /// <para>The value of elastic Reserved CUs in the level-1 quota.</para>
+                /// <para>The auto-scaling upper limit for general-purpose CPU computing of the level-1 quota, in CUs. The value must be a non-negative integer and cannot exceed the maxCU of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. If you do not specify this parameter when you call the UpdateComputeQuotaPlan operation, the original value of the plan is retained. The auto-scaling upper limit of a level-2 quota for general-purpose CPU computing cannot exceed this value. If the upper limit is not configured, it is treated as 0 during validation. If you change the level-1 upper limit to 0, you must also explicitly set the upper limit to 0 in the same request for all level-2 quotas for general-purpose CPU computing that originally had a positive upper limit.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>10</para>
+                /// </summary>
+                [NameInMap("autoScaleCPULimit")]
+                [Validation(Required=false)]
+                public long? AutoScaleCPULimit { get; set; }
+
+                /// <summary>
+                /// <para>The number of elastic reserved CUs for the level-1 quota.</para>
                 /// <remarks>
-                /// <para>The default value is 0. The maximum value of this parameter must be equal to the number of subscription-based reserved CUs and cannot exceed 10,000 CUs.</para>
+                /// <list type="bullet">
+                /// <item><description>The ElasticReservedCU of the level-1 quota must be a multiple of 50.</description></item>
+                /// <item><description>The ElasticReservedCU of the level-1 quota must be greater than or equal to 0.</description></item>
+                /// <item><description>The ElasticReservedCU of the level-1 quota must be less than or equal to the MaxCU of the level-1 quota.</description></item>
+                /// </list>
                 /// </remarks>
                 /// <para>This parameter is required.</para>
                 /// 
@@ -69,16 +83,29 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string NickName { get; set; }
 
                 /// <summary>
-                /// <para>The parameters of the level-2 quota.</para>
+                /// <para>The properties of the level-2 quota.</para>
                 /// </summary>
                 [NameInMap("parameter")]
                 [Validation(Required=false)]
                 public UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter Parameter { get; set; }
                 public class UpdateComputeQuotaPlanRequestQuotaSubQuotaInfoListParameter : TeaModel {
                     /// <summary>
-                    /// <para>The value of elastic Reserved CUs.</para>
+                    /// <para>The auto-scaling upper limit for general-purpose CPU computing of the level-2 quota, in CUs. The value must be a non-negative integer and cannot exceed the auto-scaling upper limit of the level-1 quota. A value of 0 indicates that auto-scaling is disabled. If you do not specify this parameter when you call the UpdateComputeQuotaPlan operation, the original value of the plan is retained. If the upper limit is not configured, it is treated as 0 during validation. Therefore, if the level-1 upper limit is 0 or not configured, the upper limit of the level-2 quota for general-purpose CPU computing cannot be a positive number.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>5</para>
+                    /// </summary>
+                    [NameInMap("autoScaleCPULimit")]
+                    [Validation(Required=false)]
+                    public long? AutoScaleCPULimit { get; set; }
+
+                    /// <summary>
+                    /// <para>The number of elastic reserved CUs.</para>
                     /// <remarks>
-                    /// <para>The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota.</para>
+                    /// <list type="bullet">
+                    /// <item><description>The ElasticReservedCU of the level-2 quota must be greater than or equal to 0. </description></item>
+                    /// <item><description>The sum of the ElasticReservedCU of all level-2 quotas must be equal to the ElasticReservedCU of the level-1 quota.</description></item>
+                    /// </list>
                     /// </remarks>
                     /// <para>This parameter is required.</para>
                     /// 
@@ -90,9 +117,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public long? ElasticReservedCU { get; set; }
 
                     /// <summary>
-                    /// <para>The value of maxCU in Reserved CUs.</para>
+                    /// <para>The upper limit of reserved CUs.</para>
                     /// <remarks>
-                    /// <para>The value of maxCU must be less than or equal to the value of maxCU in the level-1 quota that you purchased.</para>
+                    /// <list type="bullet">
+                    /// <item><description>The maxCU of the level-2 quota cannot exceed the maxCU of the level-1 quota.</description></item>
+                    /// </list>
                     /// </remarks>
                     /// <para>This parameter is required.</para>
                     /// 
@@ -104,13 +133,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public long? MaxCU { get; set; }
 
                     /// <summary>
-                    /// <para>The value of minCU in Reserved CUs.</para>
+                    /// <para>The guaranteed number of reserved CUs.</para>
                     /// <remarks>
                     /// <list type="bullet">
-                    /// <item><description><para>The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.</para>
-                    /// </description></item>
-                    /// <item><description><para>The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.</para>
-                    /// </description></item>
+                    /// <item><description>The sum of the minCU of all level-2 quotas must be equal to the minCU of the level-1 quota.</description></item>
+                    /// <item><description>The minCU of the level-2 quota cannot exceed its own maxCU.</description></item>
                     /// </list>
                     /// </remarks>
                     /// <para>This parameter is required.</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListQuotasPlansRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the region.</para>
+        /// <para>The destination region ID. If Settings are not specified, the contextual region of the current invoke is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-beijing</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tenant.</para>
+        /// <para>The tenant ID. If Settings are not specified, the contextual tenant of the current invoke is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>478403690625249</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class UpdateMmsTableRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the destination MaxCompute table. If you do not specify this parameter, the source table name is used.</para>
+        /// <para>The name of the destination MaxCompute table. By default, the name is the same as the original table name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dst_table_name</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string DstProjectName { get; set; }
 
         /// <summary>
-        /// <para>The schema of the destination MaxCompute project.</para>
+        /// <para>The destination MaxCompute schema.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>

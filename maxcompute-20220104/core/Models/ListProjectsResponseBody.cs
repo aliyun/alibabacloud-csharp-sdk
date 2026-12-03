@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListProjectsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned results.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ListProjectsResponseBodyData Data { get; set; }
         public class ListProjectsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The pagination token. The current operation only supports sequential pagination. A non-empty nextToken value indicates that more data is available. You can use the nextToken value as a parameter to query the next page.</para>
+            /// <para>The pagination token. This operation only supports sequential pagination. A non-empty nextToken value indicates that more data is available. You can use the nextToken value as a parameter to query the next page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6kvikyUl3ChyRxN+qLPvtOb</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The marker used to specify the starting point of the returned results. The results are sorted in alphabetical order and returned starting from the first item after the marker.</para>
+            /// <para>The marker. The results are sorted in alphabetical order and returned starting from the first item after this marker.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Comment { get; set; }
 
                 /// <summary>
-                /// <para>The total storage size. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size after data compression at the project level.</para>
+                /// <para>The total storage usage. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size after compression at the project level.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16489027</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string CostStorage { get; set; }
 
                 /// <summary>
-                /// <para>The creation time. The time is a UNIX timestamp in milliseconds.</para>
+                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1704380838000</para>
@@ -84,9 +84,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? CreatedTime { get; set; }
 
                 /// <summary>
-                /// <para>The default compute quota.
-                /// This is used to allocate compute resources. If no compute quota is specified, jobs initiated in the project consume resources from the default quota. For more information about how to use compute resources, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources">Use of computing resources</a>
-                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources">Use of computing resources</a>.</para>
+                /// <para>The default compute quota. This quota is used to allocate compute resources. If no compute quota is specified, jobs initiated in this project consume resources from the default quota. For more information about how to use compute resources, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources">Use of compute resources</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources">Use of compute resources</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>os_PayAsYouGoQuota</para>
@@ -131,7 +130,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>The project names.</para>
+                /// <para>The project name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>odps_project</para>
@@ -158,7 +157,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public ListProjectsResponseBodyDataProjectsProperties Properties { get; set; }
                 public class ListProjectsResponseBodyDataProjectsProperties : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to allow full table scans in the project. Full table scans consume a large amount of resources. To improve processing efficiency, this feature is disabled by default.</para>
+                    /// <para>Specifies whether full table scans are allowed in the project. Full table scans consume a large amount of resources. To improve processing efficiency, this feature is disabled by default.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -168,7 +167,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? AllowFullScan { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable the DECIMAL data type of MaxCompute V2.0 for the project.</para>
+                    /// <para>Specifies whether the DECIMAL data type of MaxCompute V2.0 is enabled for the project.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -180,8 +179,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     /// <summary>
                     /// <para>Specifies whether to enable EPS resource group routing for the data transfer service.</para>
                     /// <list type="bullet">
-                    /// <item><description>true: Data transfer tasks submitted by default in the project use the bound EPS resource group for the data transfer service.</description></item>
-                    /// <item><description>false: Data transfer tasks submitted by default in the project use the shared EPS resource group for the data transfer service.</description></item>
+                    /// <item><description>true: Data transfer tasks submitted by default in this project use the attached EPS resource group for the data transfer service.</description></item>
+                    /// <item><description>false: Data transfer tasks submitted by default in this project use the shared EPS resource group for the data transfer service.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -209,9 +208,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public string Algorithm { get; set; }
 
                         /// <summary>
-                        /// <para>Specifies whether to enable data encryption for the project. For more information about data encryption, see 
-                        /// &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>
-                        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>.</para>
+                        /// <para>Specifies whether the data encryption feature is enabled for the project. For more information about data encryption, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>
+                        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -221,7 +219,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public bool? Enable { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the key used for data encryption. Valid values include the default key (MaxCompute Default Key) and Bring Your Own Key (BYOK). The default key is a default key created internally by MaxCompute.</para>
+                        /// <para>The type of the key used for data encryption. Valid values include the default key (MaxCompute Default Key) and bring your own key (BYOK). The default key is a default key created internally by MaxCompute.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>dafault</para>
@@ -240,8 +238,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public ListProjectsResponseBodyDataProjectsPropertiesExternalProjectProperties ExternalProjectProperties { get; set; }
                     public class ListProjectsResponseBodyDataProjectsPropertiesExternalProjectProperties : TeaModel {
                         /// <summary>
-                        /// <para>Specifies whether the project is an external project of &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>
-                        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>.</para>
+                        /// <para>Specifies whether the project is an external project of &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>
+                        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -284,7 +282,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         /// <list type="bullet">
                         /// <item><description><b>mandatory</b>: The LIFECYCLE clause is required. You must specify a lifecycle for the table.</description></item>
                         /// <item><description><b>optional</b>: The LIFECYCLE clause is optional when you create a table. If you do not specify a lifecycle for the table, the table never expires.</description></item>
-                        /// <item><description><b>inherit</b>: If you do not specify a lifecycle for a table when you create the table, the lifecycle of the table is the value of the odps.table.lifecycle.value parameter.</description></item>
+                        /// <item><description><b>inherit</b>: If you do not specify a lifecycle for the table when you create it, the lifecycle of the table is the value of the odps.table.lifecycle.value property.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -307,7 +305,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>The time zone of the project, which is the odps.sql.timezone property.</para>
+                    /// <para>The time zone of the project, which corresponds to the <c>odps.sql.timezone</c> property.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Asia/Shanghai</para>
@@ -317,12 +315,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Timezone { get; set; }
 
                     /// <summary>
-                    /// <para>The EPS resource group of the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts">data transfer service</a>
-                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts">data transfer service</a> bound to the project.</para>
+                    /// <para>The EPS resource group of the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts">data transfer service</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts">data transfer service</a> attached to the project.</para>
                     /// <list type="bullet">
-                    /// <item><description><para>Default (shared EPS resource group for the data transfer service): The project is not allowed to use the subscription EPS resource group for the data transfer service. Regardless of the default EPS resource group setting, data transfer tasks submitted by default in this project automatically use the Default EPS resource group.</para>
+                    /// <item><description><para>Default (shared EPS resource group for the data transfer service): The project is not allowed to use the subscription data transfer EPS resource group. Regardless of the default data transfer EPS resource group setting, data transfer tasks submitted by default in this project automatically use the Default EPS resource group.</para>
                     /// </description></item>
-                    /// <item><description><para>Subscription EPS resource group for the data transfer service: The project is allowed to use the subscription EPS resource group for the data transfer service.</para>
+                    /// <item><description><para>Subscription data transfer EPS resource group: The project is allowed to use the subscription data transfer EPS resource group.</para>
                     /// </description></item>
                     /// </list>
                     /// 
@@ -334,14 +332,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string TunnelQuota { get; set; }
 
                     /// <summary>
-                    /// <para>The data type edition. Valid values:</para>
+                    /// <para>The data type version. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>1</b>: MaxCompute V1.0 data type edition</description></item>
-                    /// <item><description><b>2</b>: MaxCompute V2.0 data type edition</description></item>
-                    /// <item><description><b>hive</b>: Hive-compatible data type edition</description></item>
+                    /// <item><description><b>1</b>: version 1.0</description></item>
+                    /// <item><description><b>2</b>: version 2.0</description></item>
+                    /// <item><description><b>hive</b>: Hive-compatible data types</description></item>
                     /// </list>
-                    /// <para>For more information about the differences among the three data type editions, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions">Data type editions</a>
-                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions">Data type editions</a>.</para>
+                    /// <para>For more information about the differences among the three data type versions, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions">Data type editions</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions">Data type editions</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -399,8 +397,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public ListProjectsResponseBodyDataProjectsSecurityProperties SecurityProperties { get; set; }
                 public class ListProjectsResponseBodyDataProjectsSecurityProperties : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/download-control">download control</a>
-                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control">download control</a> feature. By default, this feature is disabled.</para>
+                    /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control">download control</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">download control</a> feature. By default, this feature is disabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -410,8 +408,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? EnableDownloadPrivilege { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">label-based access control</a>
-                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control">label-based access control</a> feature. By default, this feature is disabled.</para>
+                    /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control">label-based access control</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">label-based access control</a> feature. By default, this feature is disabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -431,7 +429,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? ObjectCreatorHasAccessPermission { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to allow object creators to have authorization permissions on the objects. By default, this is allowed.</para>
+                    /// <para>Specifies whether to allow object creators to grant permissions on the objects. By default, this is allowed.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -441,15 +439,15 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? ObjectCreatorHasGrantPermission { get; set; }
 
                     /// <summary>
-                    /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
-                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> properties.</para>
+                    /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> properties.</para>
                     /// </summary>
                     [NameInMap("projectProtection")]
                     [Validation(Required=false)]
                     public ListProjectsResponseBodyDataProjectsSecurityPropertiesProjectProtection ProjectProtection { get; set; }
                     public class ListProjectsResponseBodyDataProjectsSecurityPropertiesProjectProtection : TeaModel {
                         /// <summary>
-                        /// <para>If you enable data protection for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.</para>
+                        /// <para>If the data protection mechanism is enabled for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>{
@@ -478,8 +476,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public string ExceptionPolicy { get; set; }
 
                         /// <summary>
-                        /// <para>Specifies whether to enable the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
-                        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> for the project to prohibit or allow data stream out of the project. The default enabling status is disabled.</para>
+                        /// <para>Specifies whether to enable the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
+                        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> for the project to prohibit or allow data streams to flow out of the project. The default enabling status is disabled.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -491,8 +489,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a>
-                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a> feature. By default, this feature is enabled.</para>
+                    /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a> feature. By default, this feature is enabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -502,8 +500,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? UsingAcl { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a>
-                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a> feature. By default, this feature is enabled.</para>
+                    /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a> feature. By default, this feature is enabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -531,9 +529,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to support schema-based storage.
-                /// MaxCompute supports schemas, which are located under projects and used to classify objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations">Schema-related operations</a>
-                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations">Schema-related operations</a>.</para>
+                /// <para>Specifies whether schema-based storage is supported. MaxCompute supports schemas, which are located under projects and used to classify objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations">Schema-related operations</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations">Schema-related operations</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>

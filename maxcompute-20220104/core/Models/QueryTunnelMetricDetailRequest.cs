@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class QueryTunnelMetricDetailRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to sort the results in ascending order. If you set this parameter to <c>true</c>, the results are sorted in ascending order. If you set this to <c>false</c> or leave it unspecified, the results are sorted in descending order.</para>
+        /// <para>Specifies whether to sort in ascending order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public bool? AscOrder { get; set; }
 
         /// <summary>
-        /// <para>A list of error codes to filter the results.</para>
+        /// <para>The list of error codes.</para>
         /// </summary>
         [NameInMap("codeList")]
         [Validation(Required=false)]
         public List<long?> CodeList { get; set; }
 
         /// <summary>
-        /// <para>The list of grouping dimensions.</para>
+        /// <para>The list of grouping criteria.</para>
         /// </summary>
         [NameInMap("groupList")]
         [Validation(Required=false)]
         public List<string> GroupList { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return. Default: 10. Maximum: 100.</para>
+        /// <para>The maximum number of query results to return. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? Limit { get; set; }
 
         /// <summary>
-        /// <para>A list of operation types.</para>
+        /// <para>The list of operation types.</para>
         /// </summary>
         [NameInMap("operationList")]
         [Validation(Required=false)]
@@ -71,9 +71,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Project { get; set; }
 
         /// <summary>
-        /// <para>The nickname of the level-2 tunnel quota.</para>
-        /// <para>The nickname for a shared quota is <c>default</c>.</para>
-        /// <para>For an exclusive quota, the nickname is in the <c>quotaNickname#subQuotaNickname</c> format.</para>
+        /// <para>The nickname of the Tunnel level-2 quota.</para>
+        /// <para>The nickname of a shared quota is default.</para>
+        /// <para>The nickname of an exclusive quota is in the format of quotaNickname#subQuotaNickname.</para>
         /// 
         /// <b>Example:</b>
         /// <para>quota_A</para>
@@ -83,15 +83,15 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string QuotaNickname { get; set; }
 
         /// <summary>
-        /// <para>A list of table names.</para>
-        /// <para>The <c>project</c> parameter is required if you specify a list of tables. All tables must belong to the specified project.</para>
+        /// <para>The list of table names.</para>
+        /// <para>Tables belong to a project. Therefore, if tableList is not empty, project cannot be empty.</para>
         /// </summary>
         [NameInMap("tableList")]
         [Validation(Required=false)]
         public List<string> TableList { get; set; }
 
         /// <summary>
-        /// <para>The end of the query time range. This is a Unix timestamp in seconds.</para>
+        /// <para>The end time of the query time range. The value is a UNIX timestamp in seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The start of the query time range. This is a Unix timestamp in seconds.</para>
+        /// <para>The start time of the query time range. The value is a UNIX timestamp in seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

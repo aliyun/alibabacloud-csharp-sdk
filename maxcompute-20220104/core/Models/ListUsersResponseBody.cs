@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public ListUsersResponseBodyData Data { get; set; }
         public class ListUsersResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The page number of the returned page.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per page.</para>
+            /// <para>The number of entries displayed on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of returned entries.</para>
+            /// <para>The total number of returned results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>64</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? TotalCount { get; set; }
 
             /// <summary>
-            /// <para>The users.</para>
+            /// <para>The list of users.</para>
             /// </summary>
             [NameInMap("users")]
             [Validation(Required=false)]
             public List<ListUsersResponseBodyDataUsers> Users { get; set; }
             public class ListUsersResponseBodyDataUsers : TeaModel {
                 /// <summary>
-                /// <para>The ID of the Alibaba Cloud account.</para>
+                /// <para>The account ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>16783562****</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string AccountId { get; set; }
 
                 /// <summary>
-                /// <para>The username of the account.</para>
+                /// <para>The account name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Bob@</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string AccountName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the account.</para>
+                /// <para>The account type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ALIYUN</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DisplayName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the tenant.</para>
+                /// <para>The tenant ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1567253789</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0a06dd4816687424611405643e3730</para>

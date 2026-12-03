@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class SumStorageMetricsByTypeRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).</para>
+        /// <para>The end time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1718590596556</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? EndDate { get; set; }
 
         /// <summary>
-        /// <para>The instance name.</para>
+        /// <para>The instance names.</para>
         /// </summary>
         [NameInMap("projectNames")]
         [Validation(Required=false)]
         public List<string> ProjectNames { get; set; }
 
         /// <summary>
-        /// <para>The start time of the statistical period. This parameter is required. Unit: milliseconds (UNIX timestamp).</para>
+        /// <para>The start time of the statistical period. The value is a millisecond-level timestamp. This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1715393576201</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? StartDate { get; set; }
 
         /// <summary>
-        /// <para>The statistics type. Valid values:</para>
+        /// <para>The statistical type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>PROJECT: instance.</description></item>
         /// <item><description>STORAGE_TYPE: storage type.</description></item>

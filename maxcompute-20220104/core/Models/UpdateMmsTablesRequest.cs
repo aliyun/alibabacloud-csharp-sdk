@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class UpdateMmsTablesRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the database that contains the source tables to be updated.</para>
+        /// <para>The name of the database to which the tables to be modified belong.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>The destination MaxCompute project.</para>
+        /// <para>The name of the destination MaxCompute project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pj</para>
@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The list of source tables to be updated.</para>
+        /// <para>The list of names of the tables to be modified.</para>
         /// </summary>
         [NameInMap("tableNames")]
         [Validation(Required=false)]
         public List<string> TableNames { get; set; }
 
         /// <summary>
-        /// <para>This parameter is deprecated.</para>
+        /// <para>Deprecated</para>
         /// </summary>
         [NameInMap("tables")]
         [Validation(Required=false)]

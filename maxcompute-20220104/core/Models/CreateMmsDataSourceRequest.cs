@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class CreateMmsDataSourceRequest : TeaModel {
         /// <summary>
-        /// <para>The data source configurations. Call ListMmsDataSourceConfigItems first to retrieve the valid and required configuration items for the target data source type, and then construct this object accordingly.</para>
+        /// <para>The data source configurations. Call ListMmsDataSourceConfigItems to obtain valid and required configuration items based on the target data source type before constructing this object.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;bigquery.project.id&quot;:&quot;example-project&quot;}</para>
         /// </summary>
         [NameInMap("config")]
         [Validation(Required=false)]

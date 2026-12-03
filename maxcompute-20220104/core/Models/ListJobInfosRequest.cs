@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListJobInfosRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to sort the results in ascending order.</para>
+        /// <para>The sort order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -45,14 +45,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? From { get; set; }
 
         /// <summary>
-        /// <para>The job instance Id.</para>
+        /// <para>The job instance IDs.</para>
         /// </summary>
         [NameInMap("instanceIdList")]
         [Validation(Required=false)]
         public List<string> InstanceIdList { get; set; }
 
         /// <summary>
-        /// <para>The list of job owners.</para>
+        /// <para>The job owners.</para>
         /// </summary>
         [NameInMap("jobOwnerList")]
         [Validation(Required=false)]
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string QuotaNickname { get; set; }
 
         /// <summary>
-        /// <para>The intelligent diagnostics tags.</para>
+        /// <para>The intelligent diagnosis tags.</para>
         /// </summary>
         [NameInMap("sceneTagList")]
         [Validation(Required=false)]
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

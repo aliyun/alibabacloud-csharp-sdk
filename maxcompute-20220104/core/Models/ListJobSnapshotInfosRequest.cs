@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The start timestamp.</para>
         /// <remarks>
-        /// <para>This parameter is invalid. The end timestamp specifies the snapshot time to query.</para>
+        /// <para>This parameter is invalid. The end timestamp is the snapshot time that you want to view.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? From { get; set; }
 
         /// <summary>
-        /// <para>The job instance Id.</para>
+        /// <para>The job instance IDs.</para>
         /// </summary>
         [NameInMap("instanceIdList")]
         [Validation(Required=false)]

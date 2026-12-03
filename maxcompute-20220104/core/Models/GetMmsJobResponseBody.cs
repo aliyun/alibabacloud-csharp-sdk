@@ -24,14 +24,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public GetMmsJobResponseBodyDataConfig Config { get; set; }
             public class GetMmsJobResponseBodyDataConfig : TeaModel {
                 /// <summary>
-                /// <para>The column name mapping in the format of {source column name: destination column name}.</para>
+                /// <para>The mapping between source column names and destination column names.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;c-1&quot;:&quot;c_1&quot;}</para>
                 /// </summary>
                 [NameInMap("columnMapping")]
                 [Validation(Required=false)]
                 public Dictionary<string, string> ColumnMapping { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable verification. The current verification method executes SELECT COUNT on both the source and destination to compare row counts.</para>
+                /// <para>Specifies whether to enable verification. Currently, the verification method executes a SELECT COUNT statement on both the source and destination to compare the number of rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -41,7 +44,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? EnableVerification { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable incremental migration. Only new partitions or modified partitions are migrated. Modified partitions are re-migrated.</para>
+                /// <para>The incremental migration configuration. When enabled, only new or changed partitions are migrated. Note that changed partitions are migrated again.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -51,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? Increment { get; set; }
 
                 /// <summary>
-                /// <para>The additional configuration information.</para>
+                /// <para>Other configuration information.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;spark.executor.mem&quot;: &quot;2g&quot;}</para>
@@ -61,14 +64,20 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public Dictionary<string, object> Others { get; set; }
 
                 /// <summary>
-                /// <para>The partition filter expressions. Specifies the partition filter expression for a given table.</para>
+                /// <para>The partition filter expressions. This parameter configures the partition filter expression for a specified table.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;student&quot;:&quot;p1 &gt;= &quot;2022-03-04&quot; and (p2 = 10 or p3 &gt; 20) and p4 in (&quot;abc&quot;, &quot;cde&quot;)&quot;}</para>
                 /// </summary>
                 [NameInMap("partitionFilters")]
                 [Validation(Required=false)]
                 public Dictionary<string, string> PartitionFilters { get; set; }
 
                 /// <summary>
-                /// <para>The list of partition IDs of the tables to migrate. This parameter takes effect when type is set to Partitions.</para>
+                /// <para>The list of partition IDs of the tables to be migrated. This parameter is used when type is set to Partitions.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>[123,132]</para>
                 /// </summary>
                 [NameInMap("partitions")]
                 [Validation(Required=false)]
@@ -85,35 +94,38 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? SchemaOnly { get; set; }
 
                 /// <summary>
-                /// <para>The list of tables to exclude from migration. This parameter takes effect when type is set to Database.</para>
+                /// <para>The list of tables to be excluded from migration. This parameter is used when type is set to Database.</para>
                 /// </summary>
                 [NameInMap("tableBlackList")]
                 [Validation(Required=false)]
                 public List<string> TableBlackList { get; set; }
 
                 /// <summary>
-                /// <para>The mapping from source table names to destination table names.</para>
+                /// <para>The mapping between source table names and destination table names.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;a&quot;:&quot;a1&quot;}</para>
                 /// </summary>
                 [NameInMap("tableMapping")]
                 [Validation(Required=false)]
                 public Dictionary<string, string> TableMapping { get; set; }
 
                 /// <summary>
-                /// <para>The list of tables to migrate. This parameter takes effect when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.</para>
+                /// <para>The list of tables to be migrated. This parameter is used when type is set to Database. If tableWhiteList is not specified, all tables in the corresponding database are migrated.</para>
                 /// </summary>
                 [NameInMap("tableWhiteList")]
                 [Validation(Required=false)]
                 public List<string> TableWhiteList { get; set; }
 
                 /// <summary>
-                /// <para>The list of table names to migrate. This parameter takes effect when type is set to Tables.</para>
+                /// <para>The list of table names to be migrated. This parameter is used when type is set to Tables.</para>
                 /// </summary>
                 [NameInMap("tables")]
                 [Validation(Required=false)]
                 public List<string> Tables { get; set; }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> Valid values: MOCK, HIVE (hive udtf task), HIVE_DATAX (hive datax task), COPY_TASK (ODPS Copy Task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, BIGQUERY.</para>
+                /// <para><b>[Deprecated]</b> The task type. Valid values: MOCK, HIVE (Hive UDTF task), HIVE_DATAX (Hive DataX task), COPY_TASK (ODPS copy task), ODPS_INSERT_OVERWRITE (ODPS simple insert overwrite task), MC2MC_VERIFY, OSS, HIVE_OSS, HIVE_SPARK, and BIGQUERY.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>BIGQUERY</para>
@@ -135,7 +147,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The creation time in the format of YYYY-MM-DD HH:mm:ss.</para>
+            /// <para>The creation time in the YYYY-MM-DD HH:mm:ss format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-17 15:44:17</para>
@@ -175,7 +187,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DstSchemaName { get; set; }
 
             /// <summary>
-            /// <para>The expected migration completion time. A smaller eta value indicates a higher priority for the migration task.</para>
+            /// <para>The expected migration completion time. Note: A smaller ETA value indicates a higher priority for the migration task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-05-06</para>
@@ -235,7 +247,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string SrcDbName { get; set; }
 
             /// <summary>
-            /// <para>The source schema name in a three-level namespace.</para>
+            /// <para>The source schema name, which is the schema in the three-level namespace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -255,7 +267,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the job is stopped.</para>
+            /// <para>Indicates whether the migration job is stopped.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -285,7 +297,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? TaskNum { get; set; }
 
             /// <summary>
-            /// <para>The migration scope. Valid values: Database, Tables, Partitions.</para>
+            /// <para>The migration scope.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Tables</para>

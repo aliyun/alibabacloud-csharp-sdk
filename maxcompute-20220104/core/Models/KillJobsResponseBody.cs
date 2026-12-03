@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class KillJobsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>Returns success if the operation is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. If the value is not empty and is not 200, the operation failed.</para>
+        /// <para>Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

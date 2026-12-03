@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetComputeEffectivePlanResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetComputeEffectivePlanResponseBodyData Data { get; set; }
         public class GetComputeEffectivePlanResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The time when the quota plan was created.</para>
+            /// <para>The creation time of the plan. The example is a Unix timestamp in milliseconds represented as a string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1714356241163</para>
@@ -27,13 +27,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Whether it is currently effective.</para>
-            /// <remarks>
-            /// <para>A Quota plan that has taken effect cannot be deleted, i.e., isEffective=true</para>
-            /// </remarks>
+            /// <para>Indicates whether the plan is effective.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>true/false</para>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("isEffective")]
             [Validation(Required=false)]
@@ -50,14 +47,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The details of the quota.</para>
+            /// <para>The quota attributes.</para>
             /// </summary>
             [NameInMap("quota")]
             [Validation(Required=false)]
             public GetComputeEffectivePlanResponseBodyDataQuota Quota { get; set; }
             public class GetComputeEffectivePlanResponseBodyDataQuota : TeaModel {
                 /// <summary>
-                /// <para>The ID of the cluster.</para>
+                /// <para>The cluster ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AT-120N</para>
@@ -67,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Cluster { get; set; }
 
                 /// <summary>
-                /// <para>The time when the level-1 quota was created.</para>
+                /// <para>The creation time. A Unix timestamp in milliseconds is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1719886322347</para>
@@ -77,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the Alibaba Cloud account that is used to create the resource.</para>
+                /// <para>The UID of the Alibaba Cloud account of the creator.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>672863518</para>
@@ -117,7 +114,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string NickName { get; set; }
 
                 /// <summary>
-                /// <para>The description of the level-2 quota.</para>
+                /// <para>The compute unit (CU) parameter of the level-1 quota.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{
@@ -145,7 +142,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The status of the resource.</para>
+                /// <para>The resource status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ON</para>
@@ -155,14 +152,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The list of subquotas.</para>
+                /// <para>The list of level-2 quotas.</para>
                 /// </summary>
                 [NameInMap("subQuotaInfoList")]
                 [Validation(Required=false)]
                 public List<GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList> SubQuotaInfoList { get; set; }
                 public class GetComputeEffectivePlanResponseBodyDataQuotaSubQuotaInfoList : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the cluster.</para>
+                    /// <para>The cluster ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AT-120N</para>
@@ -172,7 +169,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Cluster { get; set; }
 
                     /// <summary>
-                    /// <para>The time when the resource was created.</para>
+                    /// <para>The creation time. A Unix timestamp in milliseconds is used.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1718155201628</para>
@@ -182,7 +179,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public long? CreateTime { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the Alibaba Cloud account that is used to create the resource.</para>
+                    /// <para>The ID of the creator.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>672863518</para>
@@ -222,7 +219,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string NickName { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the level-2 quota.</para>
+                    /// <para>The quota configuration parameters.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{
@@ -250,7 +247,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string RegionId { get; set; }
 
                     /// <summary>
-                    /// <para>Resource status.</para>
+                    /// <para>The resource status.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ON</para>
@@ -260,7 +257,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Status { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the tenant.</para>
+                    /// <para>The tenant ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>478403690625249</para>
@@ -270,7 +267,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string TenantId { get; set; }
 
                     /// <summary>
-                    /// <para>The type of quota.</para>
+                    /// <para>The quota type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>FUXI_ONLINE</para>
@@ -292,7 +289,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>The ID of the tenant.</para>
+                /// <para>The tenant ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>478403690625249</para>
@@ -302,7 +299,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string TenantId { get; set; }
 
                 /// <summary>
-                /// <para>The type of quota.</para>
+                /// <para>The quota type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FUXI_ONLINE</para>
@@ -339,7 +336,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>plan \&quot;***\&quot; does not exist</para>
+        /// <para>plan &quot;***&quot; does not exist</para>
         /// </summary>
         [NameInMap("errorMsg")]
         [Validation(Required=false)]
@@ -348,16 +345,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description><para>1xx: informational response. The request is received and is being processed.</para>
-        /// </description></item>
-        /// <item><description><para>2xx: success. The request is successfully received, understood, and accepted by the server.</para>
-        /// </description></item>
-        /// <item><description><para>3xx: redirection. The request is redirected, and further actions are required to complete the request.</para>
-        /// </description></item>
-        /// <item><description><para>4xx: client error. The request contains invalid request parameters or syntaxes, or specific request conditions cannot be met.</para>
-        /// </description></item>
-        /// <item><description><para>5xx: server error. The server cannot meet requirements due to other reasons.</para>
-        /// </description></item>
+        /// <item><description>1xx: Informational - The request has been received and is being processed.</description></item>
+        /// <item><description>2xx: Success - The request action has been successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection - The request has been redirected, and further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client error - The request contains incorrect parameters or syntax, or specific request conditions cannot be met.</description></item>
+        /// <item><description>5xx: Server error - The server is unable to fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -368,7 +360,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>688003E1-D1B4-5468-957E-2FFB3AC8D79B</para>

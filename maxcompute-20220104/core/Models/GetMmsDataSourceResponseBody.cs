@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetMmsDataSourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetMmsDataSourceResponseBodyData Data { get; set; }
         public class GetMmsDataSourceResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the data source instance or its associated agent is started.</para>
+            /// <para>Specifies whether the data source instance or the associated agent is online.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -27,24 +27,24 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public bool? AgentIsOnline { get; set; }
 
             /// <summary>
-            /// <para>The configurations of the data source.</para>
+            /// <para>The configurations related to the data source.</para>
             /// </summary>
             [NameInMap("config")]
             [Validation(Required=false)]
             public List<GetMmsDataSourceResponseBodyDataConfig> Config { get; set; }
             public class GetMmsDataSourceResponseBodyDataConfig : TeaModel {
                 /// <summary>
-                /// <para>The description of the configuration.</para>
+                /// <para>The configuration description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Range partition table migration method</para>
+                /// <para>Migration method for range-partitioned tables</para>
                 /// </summary>
                 [NameInMap("desc")]
                 [Validation(Required=false)]
                 public string Desc { get; set; }
 
                 /// <summary>
-                /// <para>The enumeration values of the configuration.</para>
+                /// <para>The enumerated values of the configuration.</para>
                 /// </summary>
                 [NameInMap("enums")]
                 [Validation(Required=false)]
@@ -71,17 +71,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The name of the configuration.</para>
+                /// <para>The configuration name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Range partition table migration method</para>
+                /// <para>Migration method for range-partitioned tables</para>
                 /// </summary>
                 [NameInMap("name")]
                 [Validation(Required=false)]
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The example value of the configuration.</para>
+                /// <para>The placeholder text for the configuration input.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Cluster or Partition</para>
@@ -101,14 +101,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? Required { get; set; }
 
                 /// <summary>
-                /// <para>Child configuration items. Some configuration items depend on the values of other configuration items. These dependent configurations are considered child items of the configurations they depend on.</para>
+                /// <para>The sub-items of the configuration. Some configuration items depend on the values of other configuration items. These dependent configurations are represented as sub-items of the items they depend on.</para>
                 /// </summary>
                 [NameInMap("subItems")]
                 [Validation(Required=false)]
                 public Dictionary<string, object> SubItems { get; set; }
 
                 /// <summary>
-                /// <para>If the type is file, this parameter specifies the file type, such as .keytab.</para>
+                /// <para>The specific file type when the type is file, such as .keytab.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>.keytab</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string SubType { get; set; }
 
                 /// <summary>
-                /// <para>The type of the configuration. Valid values: boolean, int, map, string, password, and file.</para>
+                /// <para>The configuration type. Valid values: boolean, int, map, string, password, and file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>string</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The value of the configuration.</para>
+                /// <para>The configuration value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Partition</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             }
 
             /// <summary>
-            /// <para>The time when the data source was created.</para>
+            /// <para>The creation time of the data source. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-17 09:29:58</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? DbNum { get; set; }
 
             /// <summary>
-            /// <para>The default MaxCompute destination project name.</para>
+            /// <para>The name of the default MaxCompute destination project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mms_test</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public List<string> DstProjects { get; set; }
 
             /// <summary>
-            /// <para>The reason why the data source instance failed to be started or shut down. This parameter is returned only when the status is START_FAILED or STOP_FAILED.</para>
+            /// <para>The reason why the data source instance failed to start or stop when the status is START_FAILED or STOP_FAILED.</para>
             /// 
             /// <b>Example:</b>
             /// <para>unexpected exception</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string ErrMsg { get; set; }
 
             /// <summary>
-            /// <para>The ID of the data source.</para>
+            /// <para>The data source ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2000015</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The last time when the metadata was synchronized.</para>
+            /// <para>The latest metadata synchronization time. The format is YYYY-MM-DD HH:mm:ss. The time zone is consistent with the default time zone of the JVM in the server runtime environment.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-17 15:44:17</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The ID of the MaxCompute network connectivity, which is the region ID.</para>
+            /// <para>The mapping of the MaxCompute network connectivity ID to the region ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-2zebqp6uojhdla46677tl:cn-shanghai</para>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PartitionsDoingNum { get; set; }
 
             /// <summary>
-            /// <para>The number of partitions that are migrated.</para>
+            /// <para>The number of partitions that have been migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11113</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? PartitionsDoneNum { get; set; }
 
             /// <summary>
-            /// <para>The number of partitions that failed to be migrated.</para>
+            /// <para>The number of partitions that failed to migrate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>32</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? TablesDoingNum { get; set; }
 
             /// <summary>
-            /// <para>The number of tables that are migrated.</para>
+            /// <para>The number of tables that have been migrated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16</para>
@@ -327,7 +327,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? TablesDoneNum { get; set; }
 
             /// <summary>
-            /// <para>The number of tables that failed to be migrated.</para>
+            /// <para>The number of tables that failed to migrate.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -347,7 +347,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? TablesPartDoneNum { get; set; }
 
             /// <summary>
-            /// <para>The type of the data source.</para>
+            /// <para>The data source type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BIGQUERY</para>

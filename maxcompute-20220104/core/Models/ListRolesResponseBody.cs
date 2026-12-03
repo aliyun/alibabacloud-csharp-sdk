@@ -17,28 +17,28 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public ListRolesResponseBodyData Data { get; set; }
         public class ListRolesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The MaxCompute project-level roles.</para>
+            /// <para>The list of roles.</para>
             /// </summary>
             [NameInMap("roles")]
             [Validation(Required=false)]
             public List<ListRolesResponseBodyDataRoles> Roles { get; set; }
             public class ListRolesResponseBodyDataRoles : TeaModel {
                 /// <summary>
-                /// <para>The ACL-based permissions that are granted to the role.</para>
+                /// <para>The ACL authorization information of the role.</para>
                 /// </summary>
                 [NameInMap("acl")]
                 [Validation(Required=false)]
                 public ListRolesResponseBodyDataRolesAcl Acl { get; set; }
                 public class ListRolesResponseBodyDataRolesAcl : TeaModel {
                     /// <summary>
-                    /// <para>The function.</para>
+                    /// <para>The functions.</para>
                     /// </summary>
                     [NameInMap("function")]
                     [Validation(Required=false)]
                     public List<ListRolesResponseBodyDataRolesAclFunction> Function { get; set; }
                     public class ListRolesResponseBodyDataRolesAclFunction : TeaModel {
                         /// <summary>
-                        /// <para>The operations that were performed on the function.</para>
+                        /// <para>The operations on the function.</para>
                         /// </summary>
                         [NameInMap("actions")]
                         [Validation(Required=false)]
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>The instance.</para>
+                    /// <para>The instances.</para>
                     /// </summary>
                     [NameInMap("instance")]
                     [Validation(Required=false)]
                     public List<ListRolesResponseBodyDataRolesAclInstance> Instance { get; set; }
                     public class ListRolesResponseBodyDataRolesAclInstance : TeaModel {
                         /// <summary>
-                        /// <para>The operations that were performed on the instance.</para>
+                        /// <para>The operations on the instance.</para>
                         /// </summary>
                         [NameInMap("actions")]
                         [Validation(Required=false)]
@@ -83,14 +83,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>The package.</para>
+                    /// <para>Package</para>
                     /// </summary>
                     [NameInMap("package")]
                     [Validation(Required=false)]
                     public List<ListRolesResponseBodyDataRolesAclPackage> Package { get; set; }
                     public class ListRolesResponseBodyDataRolesAclPackage : TeaModel {
                         /// <summary>
-                        /// <para>The operations that were performed on the package.</para>
+                        /// <para>The operations on the package.</para>
                         /// </summary>
                         [NameInMap("actions")]
                         [Validation(Required=false)]
@@ -109,14 +109,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>The project.</para>
+                    /// <para>The projects.</para>
                     /// </summary>
                     [NameInMap("project")]
                     [Validation(Required=false)]
                     public List<ListRolesResponseBodyDataRolesAclProject> Project { get; set; }
                     public class ListRolesResponseBodyDataRolesAclProject : TeaModel {
                         /// <summary>
-                        /// <para>The operations that were performed on the project.</para>
+                        /// <para>The operations on the project.</para>
                         /// </summary>
                         [NameInMap("actions")]
                         [Validation(Required=false)]
@@ -135,14 +135,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>The resource.</para>
+                    /// <para>The resources.</para>
                     /// </summary>
                     [NameInMap("resource")]
                     [Validation(Required=false)]
                     public List<ListRolesResponseBodyDataRolesAclResource> Resource { get; set; }
                     public class ListRolesResponseBodyDataRolesAclResource : TeaModel {
                         /// <summary>
-                        /// <para>The operations that were performed on the resource.</para>
+                        /// <para>The operations on the resource.</para>
                         /// </summary>
                         [NameInMap("actions")]
                         [Validation(Required=false)]
@@ -161,14 +161,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>The table.</para>
+                    /// <para>The tables.</para>
                     /// </summary>
                     [NameInMap("table")]
                     [Validation(Required=false)]
                     public List<ListRolesResponseBodyDataRolesAclTable> Table { get; set; }
                     public class ListRolesResponseBodyDataRolesAclTable : TeaModel {
                         /// <summary>
-                        /// <para>The operations that were performed on the table.</para>
+                        /// <para>The operations on the table.</para>
                         /// </summary>
                         [NameInMap("actions")]
                         [Validation(Required=false)]
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The policy that is attached to the role.</para>
+                /// <para>The policy authorization information of the role.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0a06dfe716686526652451361e80ae</para>

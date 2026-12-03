@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetMmsPartitionResponseBodyData Data { get; set; }
         public class GetMmsPartitionResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the database that contains the partition. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.</para>
+            /// <para>The ID of the database where the partition resides. The metadata hierarchy name for &quot;database&quot; varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? DbId { get; set; }
 
             /// <summary>
-            /// <para>The name of the database. The name for this metadata layer depends on the data source. For example, it is a Dataset in BigQuery, a Database in Hive, or a Schema in Databricks and MaxCompute.</para>
+            /// <para>The database name. The metadata hierarchy name for &quot;database&quot; varies across different data sources. For example, it corresponds to Dataset in BigQuery, Database in Hive, Schema in Databricks, and Schema in MaxCompute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DbName { get; set; }
 
             /// <summary>
-            /// <para>The name of the destination MaxCompute project.</para>
+            /// <para>The destination MaxCompute project name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mms_test</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DstProjectName { get; set; }
 
             /// <summary>
-            /// <para>The name of the destination MaxCompute schema. This parameter is null if the destination MaxCompute project does not use a schema layer.</para>
+            /// <para>The destination MaxCompute schema name. This value is null if the schema layer is not enabled for the destination MaxCompute project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>default</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DstSchemaName { get; set; }
 
             /// <summary>
-            /// <para>The name of the destination MaxCompute table.</para>
+            /// <para>The destination MaxCompute table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string DstTableName { get; set; }
 
             /// <summary>
-            /// <para>The value of the destination MaxCompute partition. By default, this value is the same as the source partition value.</para>
+            /// <para>The destination MaxCompute partition value. By default, this value is the same as the source partition value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>p1=1/p2=abc</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? Id { get; set; }
 
             /// <summary>
-            /// <para>The time of the last DDL operation.</para>
+            /// <para>lastDdlTime</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-17 15:44:42</para>

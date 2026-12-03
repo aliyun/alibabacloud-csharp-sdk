@@ -10,13 +10,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class UpdateMmsDataSourceRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the update operation:</para>
-        /// <ol>
-        /// <item><description>UPDATE_CONFIG: updates the data source configuration.</description></item>
-        /// <item><description>START: starts the data source instance.</description></item>
-        /// <item><description>STOP: shuts down the data source instance.</description></item>
-        /// <item><description>RENAME: renames the data source.</description></item>
-        /// </ol>
+        /// <para>The type of update operation. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>UPDATE_CONFIG: Updates the data source configuration.</description></item>
+        /// <item><description>START: Starts the data source instance.</description></item>
+        /// <item><description>STOP: Stops the data source instance.</description></item>
+        /// <item><description>RENAME: Renames the data source.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>UPDATE_CONFIG</para>
@@ -26,7 +26,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Action { get; set; }
 
         /// <summary>
-        /// <para>The data source configuration. The configuration items vary based on the data source.</para>
+        /// <para>The data source configuration. Configuration items vary depending on the data source.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;mc.sql.hints&quot;:{&quot;odps.sql.decimal.odps2&quot;:true}}</para>
         /// </summary>
         [NameInMap("config")]
         [Validation(Required=false)]
@@ -43,7 +46,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>Tests the data source configuration.</para>
+        /// <para>Specifies whether to test the data source configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

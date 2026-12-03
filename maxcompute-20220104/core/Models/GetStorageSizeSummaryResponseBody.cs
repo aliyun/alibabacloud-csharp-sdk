@@ -17,7 +17,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetStorageSizeSummaryResponseBodyData Data { get; set; }
         public class GetStorageSizeSummaryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The date of statistics.</para>
+            /// <para>The statistical date.
+            /// The format is YYYYMMDD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20241205</para>
@@ -27,7 +28,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Date { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the last data update.</para>
+            /// <para>The timestamp when the data was last updated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1749090705919</para>
@@ -37,16 +38,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? Timestamp { get; set; }
 
             /// <summary>
-            /// <para>The unit of the storage metric usage. It includes:</para>
+            /// <para>The unit of the storage metric usage, including:</para>
             /// <list type="bullet">
-            /// <item><description><para>lowFreqStorage</para>
-            /// </description></item>
-            /// <item><description><para>standardStorage</para>
-            /// </description></item>
-            /// <item><description><para>longTermStorage</para>
-            /// </description></item>
-            /// <item><description><para>totalStorage</para>
-            /// </description></item>
+            /// <item><description>lowFreqStorage</description></item>
+            /// <item><description>standardStorage</description></item>
+            /// <item><description>longTermStorage</description></item>
+            /// <item><description>totalStorage</description></item>
             /// </list>
             /// </summary>
             [NameInMap("unit")]
@@ -54,16 +51,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public Dictionary<string, string> Unit { get; set; }
 
             /// <summary>
-            /// <para>The storage metrics. It includes:</para>
+            /// <para>The storage metrics, including:</para>
             /// <list type="bullet">
-            /// <item><description><para>lowFreqStorage</para>
-            /// </description></item>
-            /// <item><description><para>standardStorage</para>
-            /// </description></item>
-            /// <item><description><para>longTermStorage</para>
-            /// </description></item>
-            /// <item><description><para>totalStorage</para>
-            /// </description></item>
+            /// <item><description>lowFreqStorage</description></item>
+            /// <item><description>standardStorage</description></item>
+            /// <item><description>longTermStorage</description></item>
+            /// <item><description>totalStorage</description></item>
             /// </list>
             /// </summary>
             [NameInMap("value")]
@@ -73,11 +66,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The business error code or an empty value.</para>
+        /// <para>The business error code or a null value.</para>
         /// <list type="bullet">
         /// <item><description><para>If success is false, a business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>If success is true, an empty value is returned.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -89,7 +82,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The description of the error.</para>
+        /// <para>The error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>this quota is not exist.</para>
@@ -99,7 +92,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the business is successful. If this parameter is not empty and the value is not 200, the business fails.</para>
+        /// <para>Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

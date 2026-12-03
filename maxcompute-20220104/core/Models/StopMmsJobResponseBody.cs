@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class StopMmsJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data migration ID.</para>
+        /// <para>The ID of the data migration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>88</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? Data { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8023D058-62B7-5C49-8EB6-AD9BA7942BC5</para>

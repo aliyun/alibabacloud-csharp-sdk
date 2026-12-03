@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>Specifies whether to use the OSS VPC endpoint to generate the download link. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>false: Uses the default OSS endpoint.</description></item>
-        /// <item><description>true: Uses the OSS VPC endpoint configured on the server. The download client must have network access to this endpoint.
-        /// Default value: false. If this parameter is set to true and no OSS VPC endpoint is configured on the server, link generation fails and does not automatically fall back.</description></item>
+        /// <item><description>false: The default OSS endpoint is used.</description></item>
+        /// <item><description>true: The OSS VPC endpoint configured on the server is used. The download client must have network access to this endpoint.
+        /// Default value: false. If this parameter is set to true and the server does not have an OSS VPC endpoint configured, link generation fails and does not automatically fall back.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("useVpcEndpoint")]

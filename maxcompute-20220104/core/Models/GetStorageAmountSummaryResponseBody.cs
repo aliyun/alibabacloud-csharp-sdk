@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetStorageAmountSummaryResponseBodyData Data { get; set; }
         public class GetStorageAmountSummaryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The date for statistics collection, in the YYYYMMdd format.</para>
+            /// <para>The statistical date in the YYYYMMdd format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20241205</para>
@@ -27,32 +27,36 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Date { get; set; }
 
             /// <summary>
-            /// <para>The timestamp. This API operation does not return this field.</para>
+            /// <para>The timestamp. This API does not return this data.</para>
             /// 
             /// <b>Example:</b>
-            /// <list type="bullet">
-            /// <item><description></description></item>
-            /// </list>
+            /// <para>1749090705919</para>
             /// </summary>
             [NameInMap("timestamp")]
             [Validation(Required=false)]
             public long? Timestamp { get; set; }
 
             /// <summary>
-            /// <para>The unit of the storage metric. This API operation does not return this field.</para>
+            /// <para>The unit of the storage metric. This API does not return this data.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{}</para>
             /// </summary>
             [NameInMap("unit")]
             [Validation(Required=false)]
             public Dictionary<string, string> Unit { get; set; }
 
             /// <summary>
-            /// <para>The storage metrics. Valid values:</para>
+            /// <para>The storage metrics, including:</para>
             /// <list type="bullet">
             /// <item><description>projectAmount</description></item>
             /// <item><description>schemaAmount</description></item>
             /// <item><description>tableAmount</description></item>
             /// <item><description>partitionAmount</description></item>
             /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;projectAmount&quot;:16}</para>
             /// </summary>
             [NameInMap("value")]
             [Validation(Required=false)]
@@ -61,11 +65,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
-        /// <para>The business error code, or an empty value.</para>
+        /// <para>The business error code or a null value.</para>
         /// <list type="bullet">
         /// <item><description><para>If success is false, a business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>If success is true, an empty value is returned.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -87,7 +91,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code that indicates whether the business request was successful. A non-empty value other than 200 indicates a business processing failure.</para>
+        /// <para>Indicates whether the operation is successful. If the value is not empty and is not 200, the operation failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

@@ -10,14 +10,17 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class CreateMmsJobRequest : TeaModel {
         /// <summary>
-        /// <para>{Source column name: Destination column name}</para>
+        /// <para>The mapping between source column names and destination column names.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;source_column&quot;:&quot;target_column&quot;}</para>
         /// </summary>
         [NameInMap("columnMapping")]
         [Validation(Required=false)]
         public Dictionary<string, string> ColumnMapping { get; set; }
 
         /// <summary>
-        /// <para>The destination MaxCompute project.</para>
+        /// <para>The name of the destination MaxCompute project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mms_test</para>
@@ -27,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string DstDbName { get; set; }
 
         /// <summary>
-        /// <para>The destination MaxCompute schema.</para>
+        /// <para>The name of the destination MaxCompute schema.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -37,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string DstSchemaName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to migrate table data.</para>
+        /// <para>Specifies whether to migrate the table data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -47,7 +50,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public bool? EnableDataMigration { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to migrate table schemas.</para>
+        /// <para>Specifies whether to migrate the table schema.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -57,7 +60,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public bool? EnableSchemaMigration { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable data verification. The current verification method is to execute SELECT COUNT(\*) on the source and destination to compare the number of rows.</para>
+        /// <para>Specifies whether to enable verification. Currently, verification is performed by executing SELECT COUNT on both the source and destination to compare the number of rows.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -67,7 +70,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public bool? EnableVerification { get; set; }
 
         /// <summary>
-        /// <para>The expected completion time of the migration. Note: A smaller eta value gives the migration task higher priority.</para>
+        /// <para>The expected completion time of the migration. Note: A smaller ETA value indicates a higher priority for the migration task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2025-02-04</para>
@@ -77,7 +80,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Eta { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform an incremental migration. In an incremental migration, only new or changed partitions are migrated. Note that changed partitions are re-migrated.</para>
+        /// <para>Incremental migration: migrates only new or changed partitions. Note that changed partitions are re-migrated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -98,13 +101,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 
         /// <summary>
         /// <para>Other configuration information.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("others")]
         [Validation(Required=false)]
         public Dictionary<string, object> Others { get; set; }
 
         /// <summary>
-        /// <para>{Table name: Partition filter expression}</para>
+        /// <para>The partition filter expressions mapped by table name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;student&quot;:&quot;p1 &gt;= &quot;2022-03-04&quot; and (p2 = 10 or p3 &gt; 20) and p4 in (&quot;abc&quot;, &quot;cde&quot;)&quot;}</para>
         /// </summary>
         [NameInMap("partitionFilters")]
         [Validation(Required=false)]
@@ -128,7 +137,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public bool? SchemaOnly { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data source.</para>
+        /// <para>The data source ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2000014</para>
@@ -158,7 +167,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SrcDbName { get; set; }
 
         /// <summary>
-        /// <para>The name of the source schema. This is the schema in a Layer 3 namespace.</para>
+        /// <para>The name of the source schema in the three-level namespace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -168,21 +177,24 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SrcSchemaName { get; set; }
 
         /// <summary>
-        /// <para>The blacklist of tables.</para>
+        /// <para>The table blacklist.</para>
         /// </summary>
         [NameInMap("tableBlackList")]
         [Validation(Required=false)]
         public List<string> TableBlackList { get; set; }
 
         /// <summary>
-        /// <para>{Source table: Destination table}</para>
+        /// <para>The mapping between source tables and destination tables.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;t1&quot;:&quot;t1_1&quot;}</para>
         /// </summary>
         [NameInMap("tableMapping")]
         [Validation(Required=false)]
         public Dictionary<string, string> TableMapping { get; set; }
 
         /// <summary>
-        /// <para>The whitelist of tables. Note: If you configure both a whitelist and a blacklist, only the blacklist takes effect.</para>
+        /// <para>The table whitelist. Note: If both a whitelist and a blacklist are specified, only the blacklist takes effect.</para>
         /// </summary>
         [NameInMap("tableWhiteList")]
         [Validation(Required=false)]

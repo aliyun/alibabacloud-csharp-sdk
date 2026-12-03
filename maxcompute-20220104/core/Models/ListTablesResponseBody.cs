@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public ListTablesResponseBodyData Data { get; set; }
         public class ListTablesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates the marker after which the returned list begins.</para>
+            /// <para>Specifies the marker from which results are returned in alphabetical order.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Marker { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page.</para>
+            /// <para>The maximum number of results to return per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -37,24 +37,24 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public int? MaxItem { get; set; }
 
             /// <summary>
-            /// <para>The information about tables.</para>
+            /// <para>The table information.</para>
             /// </summary>
             [NameInMap("tables")]
             [Validation(Required=false)]
             public List<ListTablesResponseBodyDataTables> Tables { get; set; }
             public class ListTablesResponseBodyDataTables : TeaModel {
                 /// <summary>
-                /// <para>The time when the table was created.</para>
+                /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2022-01-17T07:07:47Z</para>
+                /// <para>1719974304000</para>
                 /// </summary>
                 [NameInMap("creationTime")]
                 [Validation(Required=false)]
                 public long? CreationTime { get; set; }
 
                 /// <summary>
-                /// <para>The display name of the table.</para>
+                /// <para>The display name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sale_detail</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string DisplayName { get; set; }
 
                 /// <summary>
-                /// <para>The name of the table.</para>
+                /// <para>The table name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sale_detail</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The owner of the table.</para>
+                /// <para>The table owner.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>188785396123****</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Schema { get; set; }
 
                 /// <summary>
-                /// <para>The type of the table.</para>
+                /// <para>The table type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>internal</para>

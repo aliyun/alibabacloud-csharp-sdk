@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetMmsAsyncTaskResponseBodyData Data { get; set; }
         public class GetMmsAsyncTaskResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-17 15:44:00</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The end time of the execution. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-17 17:44:17</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? SourceId { get; set; }
 
             /// <summary>
-            /// <para>The start time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The start time of the execution. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-12-17 15:44:17</para>

@@ -10,8 +10,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListProjectsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to list the built-in <b>SYSTEM_CATALOG</b> project. This project provides information such as project metadata and usage history. For more information, see the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tenant-level-information-schema">Information Schema</a>
-        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tenant-level-information-schema">Information Schema</a> feature.</para>
+        /// <para>Specifies whether to list the built-in <b>SYSTEM_CATALOG</b> project. This project provides information such as project metadata and usage history. For more information, see the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tenant-level-information-schema">Information Schema</a>
+        /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tenant-level-information-schema">Information Schema</a> feature.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public bool? ListSystemCatalog { get; set; }
 
         /// <summary>
-        /// <para>The marker used to specify the starting point of the returned results. The results are sorted in alphabetical order and returned starting from the first item after the marker.</para>
+        /// <para>The marker. The results are sorted in alphabetical order and returned starting from the first item after this marker.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cHlvZHBzX3VkZl8xMDExNV8xNDU3NDI4NDkzKg==</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? MaxItem { get; set; }
 
         /// <summary>
-        /// <para>The prefix used to filter the returned resource names. The returned resource names must start with the specified prefix. For example, if the prefix is a, all returned resource names start with a.</para>
+        /// <para>The prefix used to filter the returned resource names. The returned resource names must start with the specified prefix. For example, if the prefix is set to a, all returned resource names start with a.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string SaleTags { get; set; }
 
         /// <summary>
-        /// <para>The field used to sort the results. Currently, only createdTime is supported.</para>
+        /// <para>The field by which to sort the results. Currently, only createdTime is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>createdTime</para>

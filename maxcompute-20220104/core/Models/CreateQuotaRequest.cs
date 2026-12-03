@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class CreateQuotaRequest : TeaModel {
         /// <summary>
-        /// <para>The billing method. Valid values: payasyougo (pay-as-you-go) and subscription.</para>
+        /// <para>The billing method. Valid values: payasyougo (pay-as-you-go) and subscription (subscription).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The commodity code. Example: On Alibaba Cloud China Website (<a href="http://www.aliyun.com">www.aliyun.com</a>), the commodity code for pay-as-you-go is odps and the commodity code for subscription is odpsplus. On Alibaba Cloud International Website (<a href="http://www.alibabacloud.com">www.alibabacloud.com</a>), the commodity code for pay-as-you-go is odps_intl and the commodity code for subscription is odpsplus_intl.</para>
+        /// <para>The commodity code. For example, on the Alibaba Cloud China site, the commodity code is odps for pay-as-you-go and odpsplus for subscription. On the Alibaba Cloud International site, the commodity code is odps_intl for pay-as-you-go and odpsplus_intl for subscription.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -37,11 +37,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <para>Notice: </para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>This parameter is required only for subscription quotas.
-        /// The minimum unit for cu is 50.
-        /// ord_time supports monthly (month) and yearly (year) billing.</para>
+        /// <item><description><para>Required only when the billing method is subscription.
+        /// The minimum value for cu is 50.
+        /// ord_time supports month and year.</para>
         /// </description></item>
-        /// <item><description><para>After creation, commodityData cannot be modified. To modify it, go to the MaxCompute console.</para>
+        /// <item><description><para>commodityData cannot be modified after the quota is created. To modify the specifications, use the MaxCompute console.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 
         /// <summary>
         /// <remarks>
-        /// <para>Notice: This parameter is required only for subscription quotas.</para>
+        /// <para>Notice: Required only when the billing method is subscription.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
