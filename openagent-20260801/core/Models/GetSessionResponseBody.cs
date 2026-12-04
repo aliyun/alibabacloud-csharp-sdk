@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
 {
     public class GetSessionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The ID of the last run.</para>
+            /// <para>The ID of the most recent run.</para>
             /// 
             /// <b>Example:</b>
             /// <para>run_example_001</para>
@@ -37,7 +37,16 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string LastRunId { get; set; }
 
             /// <summary>
-            /// <para>The status of the last run. Valid values: <c>PENDING</c> (pending), <c>RUNNING</c> (running), <c>WAITING_USER</c> (waiting for interrupt handling), <c>COMPLETED</c> (completed), <c>FAILED</c> (failed), <c>CANCELLED</c> (cancelled), and <c>REJECTED</c> (rejected).</para>
+            /// <para>The status of the most recent run. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><c>PENDING</c>: Pending.</description></item>
+            /// <item><description><c>RUNNING</c>: Running.</description></item>
+            /// <item><description><c>WAITING_USER</c>: Waiting for interrupt handling.</description></item>
+            /// <item><description><c>COMPLETED</c>: Completed.</description></item>
+            /// <item><description><c>FAILED</c>: Failed.</description></item>
+            /// <item><description><c>CANCELLED</c>: Cancelled.</description></item>
+            /// <item><description><c>REJECTED</c>: Rejected.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETED</para>
@@ -45,6 +54,19 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             [NameInMap("lastRunStatus")]
             [Validation(Required=false)]
             public string LastRunStatus { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the model most recently selected for the session. This parameter is not returned if no model has been selected.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>qwen4-max</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>false</c>
+            /// </summary>
+            [NameInMap("modelId")]
+            [Validation(Required=false)]
+            public string ModelId { get; set; }
 
             /// <summary>
             /// <para>Indicates whether the session is pinned.</para>
@@ -57,7 +79,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public bool? Pinned { get; set; }
 
             /// <summary>
-            /// <para>The ID of the session.</para>
+            /// <para>The session ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>session_example_001</para>
@@ -67,7 +89,15 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>The session status. Valid values: <c>IDLE</c> (idle), <c>ACTIVE</c> (running), <c>WAITING_USER_INPUT</c> (waiting for user input), <c>WAITING_APPROVAL</c> (waiting for user confirmation), <c>WAITING_OUT_OF_BAND_APPROVAL</c> (waiting for out-of-band approval), and <c>CLOSED</c> (closed).</para>
+            /// <para>The session status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><c>IDLE</c>: Idle.</description></item>
+            /// <item><description><c>ACTIVE</c>: Running.</description></item>
+            /// <item><description><c>WAITING_USER_INPUT</c>: Waiting for user input.</description></item>
+            /// <item><description><c>WAITING_APPROVAL</c>: Waiting for user confirmation.</description></item>
+            /// <item><description><c>WAITING_OUT_OF_BAND_APPROVAL</c>: Waiting for out-of-band approval.</description></item>
+            /// <item><description><c>CLOSED</c>: Closed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>IDLE</para>
@@ -77,7 +107,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The title of the session.</para>
+            /// <para>The session title.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Cloud resource inspection example</para>
@@ -85,16 +115,6 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             [NameInMap("title")]
             [Validation(Required=false)]
             public string Title { get; set; }
-
-            /// <summary>
-            /// <para>Indicates whether session UI enhancement is enabled. Valid values: true (enabled) and false (disabled). This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>true</para>
-            /// </summary>
-            [NameInMap("uiEnabled")]
-            [Validation(Required=false)]
-            public bool? UiEnabled { get; set; }
 
             /// <summary>
             /// <para>The time when the session was last updated, in ISO 8601 format.</para>
@@ -109,7 +129,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>
@@ -119,7 +139,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

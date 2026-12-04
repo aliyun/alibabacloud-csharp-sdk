@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public bool? Pinned { get; set; }
 
             /// <summary>
-            /// <para>The session ID.</para>
+            /// <para>The ID of the session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>session_example_001</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>The session status. Valid values: <c>IDLE</c> (idle), <c>ACTIVE</c> (running), <c>WAITING_USER_INPUT</c> (waiting for user input), <c>WAITING_APPROVAL</c> (waiting for user confirmation), <c>WAITING_OUT_OF_BAND_APPROVAL</c> (waiting for out-of-band approval), and <c>CLOSED</c> (closed).</para>
+            /// <para>The status of the session. Valid values: <c>IDLE</c> (idle), <c>ACTIVE</c> (running), <c>WAITING_USER_INPUT</c> (waiting for user input), <c>WAITING_APPROVAL</c> (waiting for user confirmation), <c>WAITING_OUT_OF_BAND_APPROVAL</c> (waiting for out-of-band approval), and <c>CLOSED</c> (closed).</para>
             /// 
             /// <b>Example:</b>
             /// <para>IDLE</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The session title.</para>
+            /// <para>The title of the session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Cloud resource inspection example</para>
@@ -85,16 +85,6 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             [NameInMap("title")]
             [Validation(Required=false)]
             public string Title { get; set; }
-
-            /// <summary>
-            /// <para>Indicates whether session UI enhancement is enabled. A value of true indicates that the feature is enabled, and a value of false indicates that the feature is disabled. This feature is supported only for common sessions. If this field is not returned, the feature is considered disabled.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>true</para>
-            /// </summary>
-            [NameInMap("uiEnabled")]
-            [Validation(Required=false)]
-            public bool? UiEnabled { get; set; }
 
             /// <summary>
             /// <para>The time when the session was last updated. The time is in RFC 3339 format.</para>
@@ -109,7 +99,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request. You can use the ID to locate and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

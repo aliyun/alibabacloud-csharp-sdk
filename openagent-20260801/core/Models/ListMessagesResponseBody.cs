@@ -17,6 +17,106 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public ListMessagesResponseBodyData Data { get; set; }
         public class ListMessagesResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The latest context observation of the current session. It has the same structure as the value of SSE openagent.context.usage and does not roll back with historical pagination or runId filtering. The value is null when no run exists.</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("contextUsage")]
+            [Validation(Required=false)]
+            public ListMessagesResponseBodyDataContextUsage ContextUsage { get; set; }
+            public class ListMessagesResponseBodyDataContextUsage : TeaModel {
+                /// <summary>
+                /// <para>The maximum context capacity available for the current run, in tokens. When the capacity is unknown, this value is null along with used and usedPercentage.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>100000</para>
+                /// 
+                /// <b>if can be null:</b>
+                /// <c>true</c>
+                /// </summary>
+                [NameInMap("limit")]
+                [Validation(Required=false)]
+                public long? Limit { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the run to which the context capacity snapshot belongs.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>run_example_001</para>
+                /// </summary>
+                [NameInMap("runId")]
+                [Validation(Required=false)]
+                public string RunId { get; set; }
+
+                /// <summary>
+                /// <para>The unit. The value is fixed as token.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>token</para>
+                /// </summary>
+                [NameInMap("unit")]
+                [Validation(Required=false)]
+                public string Unit { get; set; }
+
+                /// <summary>
+                /// <para>The number of tokens used in the current context. When the capacity is unknown, this value is null along with limit and usedPercentage.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>31000</para>
+                /// 
+                /// <b>if can be null:</b>
+                /// <c>true</c>
+                /// </summary>
+                [NameInMap("used")]
+                [Validation(Required=false)]
+                public long? Used { get; set; }
+
+                /// <summary>
+                /// <para>The context usage ratio, which is equal to used divided by limit, without being multiplied by 100. For example, 0.31 indicates 31%. Results of 0 and greater than 1 are retained. When the capacity is unknown, this value is null along with used and limit.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0.31</para>
+                /// 
+                /// <b>if can be null:</b>
+                /// <c>true</c>
+                /// </summary>
+                [NameInMap("usedPercentage")]
+                [Validation(Required=false)]
+                public double? UsedPercentage { get; set; }
+
+                /// <summary>
+                /// <para>The ordered version of the capacity snapshot. The run is compared first, and then the observation within the same run is compared. A larger version indicates a newer observation.</para>
+                /// </summary>
+                [NameInMap("version")]
+                [Validation(Required=false)]
+                public ListMessagesResponseBodyDataContextUsageVersion Version { get; set; }
+                public class ListMessagesResponseBodyDataContextUsageVersion : TeaModel {
+                    /// <summary>
+                    /// <para>The capacity observation version sequence number within the same run. Observations with unknown capacity also carry a version.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>3</para>
+                    /// </summary>
+                    [NameInMap("observation")]
+                    [Validation(Required=false)]
+                    public long? Observation { get; set; }
+
+                    /// <summary>
+                    /// <para>The run version sequence number, which is used to compare the order of capacity snapshots across different runs.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>42</para>
+                    /// </summary>
+                    [NameInMap("run")]
+                    [Validation(Required=false)]
+                    public long? Run { get; set; }
+
+                }
+
+            }
+
+            /// <summary>
             /// <para>The pagination token for the next page. A value of null indicates that no more data is available.</para>
             /// 
             /// <b>Example:</b>
@@ -91,7 +191,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                     public string Error { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the message.</para>
+                    /// <para>The message ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>message_example_001</para>
@@ -139,6 +239,16 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                                     public string Action { get; set; }
 
                                     /// <summary>
+                                    /// <para>待审批的命令原文</para>
+                                    /// 
+                                    /// <b>Example:</b>
+                                    /// <para>aliyun ecs DescribeInstances</para>
+                                    /// </summary>
+                                    [NameInMap("command")]
+                                    [Validation(Required=false)]
+                                    public string Command { get; set; }
+
+                                    /// <summary>
                                     /// <para>The description of the operation pending approval.</para>
                                     /// 
                                     /// <b>Example:</b>
@@ -151,7 +261,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                                 }
 
                                 /// <summary>
-                                /// <para>The ID of the associated approval ticket.</para>
+                                /// <para>The ID of the associated approval request.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>approval_example_001</para>
@@ -171,7 +281,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                                 public string ApprovalUrl { get; set; }
 
                                 /// <summary>
-                                /// <para>Indicates whether the approval can be canceled.</para>
+                                /// <para>Specifies whether the approval can be canceled.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>true</para>
@@ -213,7 +323,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                             public string ExpiresAt { get; set; }
 
                             /// <summary>
-                            /// <para>The ID of the interrupt.</para>
+                            /// <para>The interrupt ID.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>interrupt_example_001</para>
@@ -226,7 +336,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                             /// <para>The interrupt prompt displayed to the user.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>Provide the target region</para>
+                            /// <para>Specify the target region</para>
                             /// </summary>
                             [NameInMap("message")]
                             [Validation(Required=false)]
@@ -243,7 +353,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                             public Dictionary<string, object> Metadata { get; set; }
 
                             /// <summary>
-                            /// <para>The reason for the interrupt. Valid values: <c>tool_call</c> (the tool invocation needs to be processed), <c>input_required</c> (user input is required), <c>confirmation</c> (confirmation is required), and <c>out_of_band_approval</c> (waiting for out-of-band approval).</para>
+                            /// <para>The reason for the interrupt. Valid values: <c>tool_call</c> (a tool invocation needs to be processed), <c>input_required</c> (user input is required), <c>confirmation</c> (confirmation is required), and <c>out_of_band_approval</c> (waiting for out-of-band approval).</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>input_required</para>
@@ -275,7 +385,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                         }
 
                         /// <summary>
-                        /// <para>The type of the interrupt result. The value is fixed to <c>interrupt</c>.</para>
+                        /// <para>The type of the interrupt result. The value is fixed as <c>interrupt</c>.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>interrupt</para>
@@ -341,7 +451,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                             public string InterruptId { get; set; }
 
                             /// <summary>
-                            /// <para>The processing result for the corresponding interrupt. The result must comply with the responseSchema of the interrupt.</para>
+                            /// <para>The processing result for the corresponding interrupt, which must comply with the responseSchema of the interrupt.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>{&quot;region&quot;:&quot;cn-hangzhou&quot;}</para>
@@ -451,7 +561,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                         }
 
                         /// <summary>
-                        /// <para>The ID of the tool invocation.</para>
+                        /// <para>The tool invocation ID.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>tool_call_example_001</para>
@@ -471,7 +581,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                         public Dictionary<string, object> Metadata { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the tool invocation. The value is fixed to <c>function</c>.</para>
+                        /// <para>The type of the tool invocation. The value is fixed as <c>function</c>.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>function</para>
@@ -509,7 +619,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. You can use the ID to locate and troubleshoot issues.</para>
+        /// <para>The request ID, which is used to locate and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

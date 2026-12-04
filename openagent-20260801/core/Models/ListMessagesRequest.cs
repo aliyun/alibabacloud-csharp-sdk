@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Do not pass this parameter in the first request. For subsequent requests, use the value returned from the previous page.</para>
+        /// <para>The pagination token. Do not specify this parameter for the first request. For subsequent requests, use the value returned from the previous page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-next-token</para>

@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</para>
+        /// <para>Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -238,10 +238,6 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 body["title"] = request.Title;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UiEnabled))
-            {
-                body["uiEnabled"] = request.UiEnabled;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
@@ -279,7 +275,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</para>
+        /// <para>Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -302,10 +298,6 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 body["title"] = request.Title;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UiEnabled))
-            {
-                body["uiEnabled"] = request.UiEnabled;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
@@ -343,7 +335,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</para>
+        /// <para>Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -367,7 +359,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a session and returns the session information. Use the returned sessionId when sending messages, querying records, and updating the session.</para>
+        /// <para>Creates a session and returns the session information. Use the returned sessionId to send messages, query records, and update the session in subsequent operations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -823,7 +815,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.</para>
+        /// <para>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -868,7 +860,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.</para>
+        /// <para>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -913,7 +905,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.</para>
+        /// <para>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -937,7 +929,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its last run.</para>
+        /// <para>Queries the title, status, and pinned status of a specified session, as well as the ID and status of its most recent run.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -961,7 +953,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.</para>
+        /// <para>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1020,7 +1012,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.</para>
+        /// <para>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1079,7 +1071,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.</para>
+        /// <para>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1103,7 +1095,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on the message timeline of a specified session. Use the returned nextToken for paging.</para>
+        /// <para>Queries the message timeline of a specified session in pages. Use the returned nextToken to obtain the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1122,12 +1114,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists sessions.</para>
+        /// <para>Lists the sessions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.</para>
+        /// <para>Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1177,12 +1169,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists sessions.</para>
+        /// <para>Lists the sessions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.</para>
+        /// <para>Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1232,12 +1224,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists sessions.</para>
+        /// <para>Lists the sessions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.</para>
+        /// <para>Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1256,12 +1248,12 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists sessions.</para>
+        /// <para>Lists the sessions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the list of sessions accessible to the current identity used to invoke. Use the returned nextToken to retrieve the next page.</para>
+        /// <para>Performs a paged query for the list of sessions accessible to the identity used to invoke the API. Use the returned nextToken to retrieve the next page.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1285,7 +1277,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.</para>
+        /// <para>Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1316,6 +1308,10 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
             {
                 body["content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelId))
+            {
+                body["modelId"] = request.ModelId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Resume))
             {
@@ -1365,7 +1361,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.</para>
+        /// <para>Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1396,6 +1392,10 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
             {
                 body["content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelId))
+            {
+                body["modelId"] = request.ModelId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Resume))
             {
@@ -1445,7 +1445,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.</para>
+        /// <para>Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1469,7 +1469,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Sends a message to a specified session, submits interrupt processing results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) event stream.</para>
+        /// <para>Sends a message to a specified session, submits interrupt handling results, or reconnects to a specified run. Returns the run progress and results through a Server-Sent Events (SSE) stream.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1643,7 +1643,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.</para>
+        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1670,10 +1670,6 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 body["title"] = request.Title;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UiEnabled))
-            {
-                body["uiEnabled"] = request.UiEnabled;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
@@ -1711,7 +1707,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.</para>
+        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1738,10 +1734,6 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 body["title"] = request.Title;
-            }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UiEnabled))
-            {
-                body["uiEnabled"] = request.UiEnabled;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
@@ -1779,7 +1771,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.</para>
+        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1803,7 +1795,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the title or pinned status of a specified session. You must specify at least one of the title and pinned parameters. Fields that are not specified remain unchanged.</para>
+        /// <para>Updates the title or pinned status of a specified session. Specify at least one of the title and pinned fields. Fields that are not specified remain unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
