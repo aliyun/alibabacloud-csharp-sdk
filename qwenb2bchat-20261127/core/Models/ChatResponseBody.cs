@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
 {
     public class ChatResponseBody : TeaModel {
         /// <summary>
-        /// <para>After HTTP audio output is enabled, the complete JSON can return audio frames in <c>audioFrames</c>. When <c>type</c> is <c>audio</c>, <c>data</c> is Base64 audio data, and <c>last</c> is a Boolean identifier for the final frame. When <c>type</c> is <c>error</c>, it may contain <c>code</c>, <c>requestId</c>, and <c>message</c>. It can be empty or omitted when no audio is present.</para>
+        /// <para>After HTTP audio output is enabled, the complete JSON can return audio frames in audioFrames. When type is audio, data is Base64-encoded audio data, and last is a Boolean identifier for the final frame. When type is error, it may contain code, requestId, and message. It can be empty or omitted when no audio is available.</para>
         /// </summary>
         [NameInMap("audioFrames")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The Base64 data of the audio frame. The value for the final frame can be an empty string.</para>
+            /// <para>The Base64-encoded data of the audio frame. The value for the final frame can be an empty string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SUQz</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The ID used to associate the audio error with the current business request.</para>
+            /// <para>The ID used to correlate audio errors with the current business request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>req-example-001</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The frame type. <c>audio</c> indicates audio, and <c>error</c> indicates processing failure.</para>
+            /// <para>The frame type. audio indicates an audio frame, and error indicates a processing failure.</para>
             /// 
             /// <b>Example:</b>
             /// <para>audio</para>
@@ -79,14 +79,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         }
 
         /// <summary>
-        /// <para>The information used to associate the response frame with the original business request and session.</para>
+        /// <para>The information used to correlate response frames with the original business request and session.</para>
         /// </summary>
         [NameInMap("communication")]
         [Validation(Required=false)]
         public ChatResponseBodyCommunication Communication { get; set; }
         public class ChatResponseBodyCommunication : TeaModel {
             /// <summary>
-            /// <para>The business request ID to which the current response belongs. When returned, it is consistent with <c>communication.requestId</c> in the request.</para>
+            /// <para>The ID of the business request to which the current response belongs. When returned, it is consistent with communication.requestId in the request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>req-example-001</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The optional integer that serves as the business response frame identifier. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.</para>
+            /// <para>The optional integer that identifies the business response frame. It can be 0 for gateway multi-frame aggregation. It does not represent a sequence number that can sort all network frames, nor is it a session or request ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public long? ResponseId { get; set; }
 
             /// <summary>
-            /// <para>The customer session ID to which the current response belongs.</para>
+            /// <para>The ID of the customer session to which the current response belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>session-example-001</para>
@@ -118,14 +118,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         }
 
         /// <summary>
-        /// <para>The optional business object. Fields appear based on the actual response. For single-frame HTTP audio responses, the <c>data</c> field may directly be a Base64 string. For the complete polymorphic audio structure, refer to the API description. Clients must not assume that all fixed fields are present.</para>
+        /// <para>The optional business object, with fields appearing based on the actual response. For single-frame HTTP audio responses, the data field may also be a Base64 string directly. For the complete structure of polymorphic audio, refer to the operation description. Clients must not assume that all fixed fields are always present.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public ChatResponseBodyData Data { get; set; }
         public class ChatResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The optional business debugging information, which can be omitted or null. It may contain <c>intentLabel</c> in supported joint debugging scenarios. Read the specific structure and return timing based on the actual response.</para>
+            /// <para>The optional business debugging information, which can be omitted or null. It may contain intentLabel in supported joint debugging scenarios. Read the specific structure and return timing based on the actual response.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;intentLabel&quot;:&quot;image_search&quot;}</para>
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public object Debug { get; set; }
 
             /// <summary>
-            /// <para>The optional extended information attached to the business response. <c>inputResources</c> is an array of processing results for the input resources in the current round. Elements may contain <c>contentIndex</c>, <c>type</c>, <c>resourceId</c>, <c>url</c>, and <c>fileName</c>. <c>contentIndex</c> is the zero-based index of the original message <c>content</c> array, and text blocks are also counted.</para>
+            /// <para>The optional extension information attached to the business response. inputResources is an array of processing results for the input resources in the current round. Elements may contain contentIndex, type, resourceId, url, and fileName. contentIndex is the zero-based index of the original message content array, and text blocks are also counted.</para>
             /// </summary>
             [NameInMap("extraInfo")]
             [Validation(Required=false)]
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                 public List<ChatResponseBodyDataExtraInfoInputResources> InputResources { get; set; }
                 public class ChatResponseBodyDataExtraInfoInputResources : TeaModel {
                     /// <summary>
-                    /// <para>The zero-based index, counted according to the original <c>content</c> array, including text blocks.</para>
+                    /// <para>The zero-based index, counted according to the original content array, including text blocks.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -203,31 +203,31 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             }
 
             /// <summary>
-            /// <para>The optional array that may contain multiple body, process, or card messages. The <c>multi_load/iframe</c> text is a cumulative snapshot. Do not repeatedly concatenate the full text of each frame. Do not always fetch only <c>messages[0]</c>.</para>
+            /// <para>The optional array that may contain multiple body, process, or card messages. The multi_load/iframe text is a cumulative snapshot, and the full text is not repeatedly concatenated for each frame. Do not always retrieve only messages[0].</para>
             /// </summary>
             [NameInMap("messages")]
             [Validation(Required=false)]
             public List<ChatResponseBodyDataMessages> Messages { get; set; }
             public class ChatResponseBodyDataMessages : TeaModel {
                 /// <summary>
-                /// <para>The optional polymorphic content, parsed based on <c>mimeType</c>. The <c>multi_load/iframe</c> content is usually a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled according to their respective types. Do not force-cast any <c>content</c> to a string.</para>
+                /// <para>The optional polymorphic content, parsed based on the mimeType. The multi_load/iframe content is typically a cumulative text snapshot, and subsequent frames update the current content. Process and card messages are handled according to their respective types. Do not force cast any content to a string.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Image as follows [(image_waterfall_1)]</para>
+                /// <para>Images are as follows [(image_waterfall_1)]</para>
                 /// </summary>
                 [NameInMap("content")]
                 [Validation(Required=false)]
                 public object Content { get; set; }
 
                 /// <summary>
-                /// <para>The optional and extensible message metadata. Body messages can provide cards through <c>multiLoad</c>. Process messages can include <c>sourceSeq</c>, <c>type</c>, <c>barTitle</c>, and <c>content</c> based on the type, which are used to associate and display the corresponding content.</para>
+                /// <para>The optional and extensible message metadata. Body messages can provide cards through multiLoad. Process messages can include sourceSeq, type, barTitle, and content based on the type, which are used to associate and display the corresponding content.</para>
                 /// </summary>
                 [NameInMap("metaData")]
                 [Validation(Required=false)]
                 public ChatResponseBodyDataMessagesMetaData MetaData { get; set; }
                 public class ChatResponseBodyDataMessagesMetaData : TeaModel {
                     /// <summary>
-                    /// <para>The context title used to display the current process. For the processing status, see the <c>status</c> of the corresponding message.</para>
+                    /// <para>The context title used to display the current process. For the processing status, refer to the status of the corresponding message.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Issue analysis</para>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     public string BarTitle { get; set; }
 
                     /// <summary>
-                    /// <para>The data structure varies with the module type. In <c>bar/progress</c>, the thinking process uses <c>body</c>, tools and completion prompts use <c>title</c>, and materials or images retrieved during the process use <c>docs</c> and <c>images</c> respectively. For complete keys and examples, refer to the integration guide.</para>
+                    /// <para>The data structure varies based on the module type. In bar/progress, the thinking process uses body, tools and completion prompts use title, and materials or images retrieved during the process use docs and images respectively. For complete keys and examples, refer to the integration guide.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;body&quot;:&quot;Analyzing the issue&quot;,&quot;status&quot;:&quot;processing&quot;}</para>
@@ -247,14 +247,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     public object Content { get; set; }
 
                     /// <summary>
-                    /// <para>The list of structured content associated with the body, such as image-text cards, returned by message type.</para>
+                    /// <para>The list of structured content associated with the body, such as image and text cards, returned based on the message type.</para>
                     /// </summary>
                     [NameInMap("multiLoad")]
                     [Validation(Required=false)]
                     public List<ChatResponseBodyDataMessagesMetaDataMultiLoad> MultiLoad { get; set; }
                     public class ChatResponseBodyDataMessagesMetaDataMultiLoad : TeaModel {
                         /// <summary>
-                        /// <para>The optional content. The structure varies with the card type. Image-text cards may contain resources.</para>
+                        /// <para>The optional content, with a structure that varies based on the card type. Image and text cards may contain a list of resources.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>{&quot;list&quot;:[{&quot;imageUrl&quot;:&quot;<a href="https://images.example.com/cat.png%22%7D%5D%7D">https://images.example.com/cat.png&quot;}]}</a></para>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     }
 
                     /// <summary>
-                    /// <para>Associates updates of the same module based on the current request and <c>sourceSeq</c>. A new complete snapshot replaces the old snapshot.</para>
+                    /// <para>Associates updates of the same module based on the current request and sourceSeq. A new complete snapshot replaces the old snapshot.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>thinking-1</para>
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                     public string SourceSeq { get; set; }
 
                     /// <summary>
-                    /// <para>The process module type, such as <c>bar_thinking</c>, <c>bar_tool</c>, <c>bar_think_finish</c>, <c>bar_ref_source_inline</c>, or <c>bar_image_inline</c>. Select the display component based on the actual type.</para>
+                    /// <para>The process module type, such as bar_thinking, bar_tool, bar_think_finish, bar_ref_source_inline, or bar_image_inline. Select the display component based on the actual type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>bar_thinking</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                 }
 
                 /// <summary>
-                /// <para>The message type. Parse the body, progress, and optional signals and follow-up questions based on this value. For common types, refer to the integration guide.</para>
+                /// <para>The message type. Parse the body, progress, optional signals, and follow-up questions based on this value. For common types, refer to the integration guide.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>multi_load/iframe</para>
@@ -318,7 +318,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
                 public string MimeType { get; set; }
 
                 /// <summary>
-                /// <para>The optional message status, such as <c>processing</c> or <c>complete</c>. The <c>complete</c> status only ends this message and does not replace the SSE <c>event:complete</c>. Neither HTTP 200 nor a single message <c>complete</c> status is sufficient to determine the success of the entire stream.</para>
+                /// <para>The optional message status, such as processing or complete. The complete status only ends the current message and does not replace the SSE event:complete. An HTTP 200 status code or a single message with the complete status is not sufficient to determine the success of the entire stream.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>complete</para>
@@ -332,14 +332,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         }
 
         /// <summary>
-        /// <para>The optional error object. If it appears, handle it as a failure. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize associating with the HTTP <c>X-Request-Id</c>.</para>
+        /// <para>The optional error object. If it appears, treat the call as failed. During the preparation phase, an error HTTP status code and JSON can be returned. For identified business errors, HTTP 200 can be retained, and an error final frame can be used after the first SSE frame is submitted. Prioritize using the HTTP X-Request-Id for correlation.</para>
         /// </summary>
         [NameInMap("error")]
         [Validation(Required=false)]
         public ChatResponseBodyError Error { get; set; }
         public class ChatResponseBodyError : TeaModel {
             /// <summary>
-            /// <para>The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on <c>code</c> rather than relying on the full text of <c>message</c>. A numeric business code of 500 does not necessarily mean the HTTP status is 500.</para>
+            /// <para>The optional error code, which can be a string or a number, indicating the specific error type of the service or agent. Programs should make judgments based on the code and not rely on the full text of the message. A numeric business code of 500 does not necessarily mean that the HTTP status code is 500.</para>
             /// 
             /// <b>Example:</b>
             /// <para>INVALID_REQUEST</para>
@@ -349,7 +349,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public object Code { get; set; }
 
             /// <summary>
-            /// <para>The description text of the business error.</para>
+            /// <para>The descriptive text of the business error.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Invalid request parameters</para>
@@ -359,7 +359,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The business request correlation ID for failed calls, used to troubleshoot issues.</para>
+            /// <para>The business request correlation ID for failed calls, used for troubleshooting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>req-example-001</para>
@@ -371,7 +371,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         }
 
         /// <summary>
-        /// <para>The optional string or numeric value. A successful business response may return the number 0. Non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must comprehensively evaluate the error, HTTP status, and stream end frame.</para>
+        /// <para>The optional string or numeric value. A value of 0 indicates a successful business response. Non-zero or failure codes are treated as errors. The absence of this field does not automatically indicate a failure. You must comprehensively evaluate the error, HTTP status, and stream end frame.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -391,7 +391,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The optional business request correlation ID at the top level of the response. The POP request ID is provided by the <c>x-acs-request-id</c> response header.</para>
+        /// <para>The optional business request correlation ID at the top level of the response. The POP request ID is provided by the x-acs-request-id response header.</para>
         /// 
         /// <b>Example:</b>
         /// <para>req-example-001</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
 {
     public class OpenServiceRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to activate the service. This is a required JSON boolean value with no default value. Set to <c>false</c> to validate the API, authentication, identity, and request parameters only. A successful validation returns <c>TEST_OK</c> without actual activation. Set to <c>true</c> to initiate service activation. If <c>OPENING</c> is returned, the activation is still in progress. Repeatedly sending <c>true</c> still triggers an activation operation and is not a read-only status query. String values such as <c>true</c> or <c>false</c> are invalid.</para>
+        /// <para>Specifies whether to actually activate the service. This is a required JSON Boolean value with no default value. <c>false</c> only verifies the interface, authentication, identity, and request parameters, and returns <c>TEST_OK</c> upon success without actual activation. <c>true</c> initiates service activation; if <c>OPENING</c> is returned, it is still being processed. Repeatedly sending <c>true</c> is still an activation operation, not a read-only status query. The strings <c>&quot;true&quot;</c> and <c>&quot;false&quot;</c> are invalid.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -19,6 +19,16 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         [NameInMap("openBenefits")]
         [Validation(Required=false)]
         public bool? OpenBenefits { get; set; }
+
+        /// <summary>
+        /// <para>The tenant name displayed in the management console during the initial self-service activation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Sample Technology</para>
+        /// </summary>
+        [NameInMap("tenantName")]
+        [Validation(Required=false)]
+        public string TenantName { get; set; }
 
     }
 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
 {
     public class ManageAgentEntitlementsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The current entitlement edition. A value of <c>NONE</c> indicates that no edition is currently assigned.</para>
+        /// <para>The current entitlement edition. A value of <c>NONE</c> indicates that there is no current edition.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,14 +32,14 @@ namespace AlibabaCloud.SDK.QwenB2BChat20261127.Models
         public bool? Effective { get; set; }
 
         /// <summary>
-        /// <para>The error details returned upon failure, including the error code, error message, and request correlation ID.</para>
+        /// <para>The error details returned when the request fails, including the error code, message, and request correlation ID.</para>
         /// </summary>
         [NameInMap("error")]
         [Validation(Required=false)]
         public ManageAgentEntitlementsResponseBodyError Error { get; set; }
         public class ManageAgentEntitlementsResponseBodyError : TeaModel {
             /// <summary>
-            /// <para>The machine-readable error code.</para>
+            /// <para>The error code that can be identified by programs.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
