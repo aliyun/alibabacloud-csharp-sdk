@@ -1,3 +1,6 @@
+2026-12-04 Version: 3.13.0
+- Generated csharp 2025-05-07 for RdsAi.
+
 2026-12-01 Version: 3.12.2
 - Update API CreateContextDatabaseSyncConnection: add request parameters EgressAllowlist.
 - Update API CreateContextDatabaseSyncConnection: add request parameters SourceDomain.

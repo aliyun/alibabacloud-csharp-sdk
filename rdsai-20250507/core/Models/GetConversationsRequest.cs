@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string LastId { get; set; }
 
         /// <summary>
-        /// <para>The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100.</para>
+        /// <para>The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Limit { get; set; }
 
         /// <summary>
-        /// <para>The pin mark for application favorites.</para>
+        /// <para>The pinning mark for favorite applications.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -48,6 +48,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         [NameInMap("Pinned")]
         [Validation(Required=false)]
         public string Pinned { get; set; }
+
+        /// <summary>
+        /// <para>The UUID of the scheduled task.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>68c91a09-59e0-4050-b477-5188653c82d4</para>
+        /// </summary>
+        [NameInMap("ScheduleId")]
+        [Validation(Required=false)]
+        public string ScheduleId { get; set; }
 
         /// <summary>
         /// <para>The sorting criterion.</para>

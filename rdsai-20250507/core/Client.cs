@@ -722,6 +722,14 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FlowId))
+            {
+                query["FlowId"] = request.FlowId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScheduleId))
+            {
+                query["ScheduleId"] = request.ScheduleId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
             {
                 query["TaskId"] = request.TaskId;
@@ -768,6 +776,14 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FlowId))
+            {
+                query["FlowId"] = request.FlowId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScheduleId))
+            {
+                query["ScheduleId"] = request.ScheduleId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
             {
                 query["TaskId"] = request.TaskId;
@@ -3861,18 +3877,18 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an RDS AI application instance.</para>
+        /// <para>Deletes an ApsaraDB RDS AI application instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable DPI engine</h3>
-        /// <para>RDS PostgreSQL</para>
+        /// <h3>Supported DPI engines</h3>
+        /// <para>ApsaraDB RDS for PostgreSQL</para>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
         /// <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a>
-        /// Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must <a href="https://help.aliyun.com/document_detail/96749.html">manual release the instance</a> and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</para>
+        /// Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a <a href="https://help.aliyun.com/document_detail/96749.html">manual release</a> of the instance and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and the <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3890,6 +3906,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ArchiveToOss))
+            {
+                query["ArchiveToOss"] = request.ArchiveToOss;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
@@ -3927,18 +3947,18 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an RDS AI application instance.</para>
+        /// <para>Deletes an ApsaraDB RDS AI application instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable DPI engine</h3>
-        /// <para>RDS PostgreSQL</para>
+        /// <h3>Supported DPI engines</h3>
+        /// <para>ApsaraDB RDS for PostgreSQL</para>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
         /// <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a>
-        /// Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must <a href="https://help.aliyun.com/document_detail/96749.html">manual release the instance</a> and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</para>
+        /// Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a <a href="https://help.aliyun.com/document_detail/96749.html">manual release</a> of the instance and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and the <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3956,6 +3976,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ArchiveToOss))
+            {
+                query["ArchiveToOss"] = request.ArchiveToOss;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
@@ -3993,18 +4017,18 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an RDS AI application instance.</para>
+        /// <para>Deletes an ApsaraDB RDS AI application instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable DPI engine</h3>
-        /// <para>RDS PostgreSQL</para>
+        /// <h3>Supported DPI engines</h3>
+        /// <para>ApsaraDB RDS for PostgreSQL</para>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
         /// <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a>
-        /// Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must <a href="https://help.aliyun.com/document_detail/96749.html">manual release the instance</a> and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</para>
+        /// Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a <a href="https://help.aliyun.com/document_detail/96749.html">manual release</a> of the instance and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and the <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4023,18 +4047,18 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an RDS AI application instance.</para>
+        /// <para>Deletes an ApsaraDB RDS AI application instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable DPI engine</h3>
-        /// <para>RDS PostgreSQL</para>
+        /// <h3>Supported DPI engines</h3>
+        /// <para>ApsaraDB RDS for PostgreSQL</para>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you proceed.
         /// <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a>
-        /// Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance or the Internet NAT gateway that were created along with the project. You must <a href="https://help.aliyun.com/document_detail/96749.html">manual release the instance</a> and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</para>
+        /// Notice: Deleting an RDS Supabase project does not automatically delete the ApsaraDB RDS for PostgreSQL instance and the NAT gateway that were created when the project was created. You must perform a <a href="https://help.aliyun.com/document_detail/96749.html">manual release</a> of the instance and delete the <a href="https://help.aliyun.com/document_detail/121139.html">Internet NAT gateway</a> and the <a href="https://help.aliyun.com/document_detail/121527.html">EIP</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -8637,6 +8661,238 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentUsageEntitlementRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentUsageEntitlementResponse
+        /// </returns>
+        public GetAgentUsageEntitlementResponse GetAgentUsageEntitlementWithOptions(GetAgentUsageEntitlementRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentUsageEntitlement",
+                Version = "2025-05-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentUsageEntitlementResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentUsageEntitlementRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentUsageEntitlementResponse
+        /// </returns>
+        public async Task<GetAgentUsageEntitlementResponse> GetAgentUsageEntitlementWithOptionsAsync(GetAgentUsageEntitlementRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentUsageEntitlement",
+                Version = "2025-05-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentUsageEntitlementResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentUsageEntitlementRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentUsageEntitlementResponse
+        /// </returns>
+        public GetAgentUsageEntitlementResponse GetAgentUsageEntitlement(GetAgentUsageEntitlementRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetAgentUsageEntitlementWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentUsageEntitlementRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentUsageEntitlementResponse
+        /// </returns>
+        public async Task<GetAgentUsageEntitlementResponse> GetAgentUsageEntitlementAsync(GetAgentUsageEntitlementRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetAgentUsageEntitlementWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the total settled Credit usage, usage by category, and daily trends for a specified month.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentUsageOverviewRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentUsageOverviewResponse
+        /// </returns>
+        public GetAgentUsageOverviewResponse GetAgentUsageOverviewWithOptions(GetAgentUsageOverviewRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupBy))
+            {
+                query["GroupBy"] = request.GroupBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Month))
+            {
+                query["Month"] = request.Month;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentUsageOverview",
+                Version = "2025-05-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentUsageOverviewResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the total settled Credit usage, usage by category, and daily trends for a specified month.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentUsageOverviewRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentUsageOverviewResponse
+        /// </returns>
+        public async Task<GetAgentUsageOverviewResponse> GetAgentUsageOverviewWithOptionsAsync(GetAgentUsageOverviewRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupBy))
+            {
+                query["GroupBy"] = request.GroupBy;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Month))
+            {
+                query["Month"] = request.Month;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentUsageOverview",
+                Version = "2025-05-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentUsageOverviewResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the total settled Credit usage, usage by category, and daily trends for a specified month.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentUsageOverviewRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentUsageOverviewResponse
+        /// </returns>
+        public GetAgentUsageOverviewResponse GetAgentUsageOverview(GetAgentUsageOverviewRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetAgentUsageOverviewWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the total settled Credit usage, usage by category, and daily trends for a specified month.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentUsageOverviewRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentUsageOverviewResponse
+        /// </returns>
+        public async Task<GetAgentUsageOverviewResponse> GetAgentUsageOverviewAsync(GetAgentUsageOverviewRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetAgentUsageOverviewWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the list of large language models supported by the current RDS Supabase AI gateway.</para>
         /// </summary>
         /// 
@@ -10798,6 +11054,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             {
                 query["Pinned"] = request.Pinned;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScheduleId))
+            {
+                query["ScheduleId"] = request.ScheduleId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
             {
                 query["SortBy"] = request.SortBy;
@@ -10859,6 +11119,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Pinned))
             {
                 query["Pinned"] = request.Pinned;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScheduleId))
+            {
+                query["ScheduleId"] = request.ScheduleId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SortBy))
             {
@@ -11218,6 +11482,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             {
                 query["Limit"] = request.Limit;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScheduleId))
+            {
+                query["ScheduleId"] = request.ScheduleId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
             {
                 query["WorkspaceId"] = request.WorkspaceId;
@@ -11279,6 +11547,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
             {
                 query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ScheduleId))
+            {
+                query["ScheduleId"] = request.ScheduleId;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WorkspaceId))
             {
@@ -12085,6 +12357,318 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentUsageConversationsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentUsageConversationsResponse
+        /// </returns>
+        public ListAgentUsageConversationsResponse ListAgentUsageConversationsWithOptions(ListAgentUsageConversationsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChannelIds))
+            {
+                query["ChannelIds"] = request.ChannelIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cursor))
+            {
+                query["Cursor"] = request.Cursor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelIds))
+            {
+                query["ModelIds"] = request.ModelIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Month))
+            {
+                query["Month"] = request.Month;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sources))
+            {
+                query["Sources"] = request.Sources;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentUsageConversations",
+                Version = "2025-05-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentUsageConversationsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentUsageConversationsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentUsageConversationsResponse
+        /// </returns>
+        public async Task<ListAgentUsageConversationsResponse> ListAgentUsageConversationsWithOptionsAsync(ListAgentUsageConversationsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChannelIds))
+            {
+                query["ChannelIds"] = request.ChannelIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cursor))
+            {
+                query["Cursor"] = request.Cursor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelIds))
+            {
+                query["ModelIds"] = request.ModelIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Month))
+            {
+                query["Month"] = request.Month;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Sources))
+            {
+                query["Sources"] = request.Sources;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentUsageConversations",
+                Version = "2025-05-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentUsageConversationsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentUsageConversationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentUsageConversationsResponse
+        /// </returns>
+        public ListAgentUsageConversationsResponse ListAgentUsageConversations(ListAgentUsageConversationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListAgentUsageConversationsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentUsageConversationsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentUsageConversationsResponse
+        /// </returns>
+        public async Task<ListAgentUsageConversationsResponse> ListAgentUsageConversationsAsync(ListAgentUsageConversationsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListAgentUsageConversationsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the settled credit usage aggregated by message for a specified session by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentUsageMessagesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentUsageMessagesResponse
+        /// </returns>
+        public ListAgentUsageMessagesResponse ListAgentUsageMessagesWithOptions(ListAgentUsageMessagesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                query["ConversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cursor))
+            {
+                query["Cursor"] = request.Cursor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelIds))
+            {
+                query["ModelIds"] = request.ModelIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Month))
+            {
+                query["Month"] = request.Month;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentUsageMessages",
+                Version = "2025-05-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentUsageMessagesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the settled credit usage aggregated by message for a specified session by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentUsageMessagesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentUsageMessagesResponse
+        /// </returns>
+        public async Task<ListAgentUsageMessagesResponse> ListAgentUsageMessagesWithOptionsAsync(ListAgentUsageMessagesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConversationId))
+            {
+                query["ConversationId"] = request.ConversationId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Cursor))
+            {
+                query["Cursor"] = request.Cursor;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Limit))
+            {
+                query["Limit"] = request.Limit;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ModelIds))
+            {
+                query["ModelIds"] = request.ModelIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Month))
+            {
+                query["Month"] = request.Month;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentUsageMessages",
+                Version = "2025-05-07",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentUsageMessagesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the settled credit usage aggregated by message for a specified session by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentUsageMessagesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentUsageMessagesResponse
+        /// </returns>
+        public ListAgentUsageMessagesResponse ListAgentUsageMessages(ListAgentUsageMessagesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListAgentUsageMessagesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the settled credit usage aggregated by message for a specified session by using paging.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentUsageMessagesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentUsageMessagesResponse
+        /// </returns>
+        public async Task<ListAgentUsageMessagesResponse> ListAgentUsageMessagesAsync(ListAgentUsageMessagesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListAgentUsageMessagesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves custom API keys.</para>
         /// </summary>
         /// 
@@ -12245,12 +12829,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the API keys for a context database.</para>
+        /// <para>Lists ContextDB API keys.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists the API keys under a specified member. The plaintext key values are not returned.</para>
+        /// <para>Lists the API keys under a specified member without returning the plaintext.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12304,12 +12888,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the API keys for a context database.</para>
+        /// <para>Lists ContextDB API keys.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists the API keys under a specified member. The plaintext key values are not returned.</para>
+        /// <para>Lists the API keys under a specified member without returning the plaintext.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12363,12 +12947,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the API keys for a context database.</para>
+        /// <para>Lists ContextDB API keys.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists the API keys under a specified member. The plaintext key values are not returned.</para>
+        /// <para>Lists the API keys under a specified member without returning the plaintext.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12386,12 +12970,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the API keys for a context database.</para>
+        /// <para>Lists ContextDB API keys.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists the API keys under a specified member. The plaintext key values are not returned.</para>
+        /// <para>Lists the API keys under a specified member without returning the plaintext.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12621,12 +13205,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists ContextDB members.</para>
+        /// <para>Lists the members of a ContextDB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.</para>
+        /// <para>Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12676,12 +13260,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists ContextDB members.</para>
+        /// <para>Lists the members of a ContextDB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.</para>
+        /// <para>Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12731,12 +13315,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists ContextDB members.</para>
+        /// <para>Lists the members of a ContextDB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.</para>
+        /// <para>Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12754,12 +13338,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists ContextDB members.</para>
+        /// <para>Lists the members of a ContextDB.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Lists all members in a specified workspace, along with a list of API keys for each member. Plaintext keys are not returned.</para>
+        /// <para>Lists all members in the specified workspace. Each member includes a list of their API keys. Plaintext keys are not returned.</para>
         /// </description>
         /// 
         /// <param name="request">

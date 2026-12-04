@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             /// <para>The reply.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The instance rm-bp14as9914vd3**** you inquired about has a disk usage of 23%, so no storage expansion is needed at the moment. If you need to view detailed configurations, check performance monitoring, or perform other operations on a specific instance, please let me know your specific requirements.</para>
+            /// <para>The disk usage of instance rm-bp14as9914vd3**** is 23%, so no expansion is required at this time. If you need to view the detailed configuration or performance monitoring of a specific instance, or perform other operations, let me know</para>
             /// </summary>
             [NameInMap("Answer")]
             [Validation(Required=false)]
@@ -131,15 +131,19 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ToolName { get; set; }
 
                 /// <summary>
+                /// <para>The content carried by the event. The content varies based on the event type.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>用户询问实例 pgm-example12345678（PostgreSQL，cn-hangzhou）的存储扩容方法。先检索相关文档，再查询实例配置。</para>
-                /// <para>当前会话处于只读模式，仅提供操作说明，不执行变更。</para>
+                /// <para>The user asks about the storage expansion method for instance pgm-example12345678 (PostgreSQL, cn-hangzhou). First retrieve relevant documents, then query the instance configuration.</para>
+                /// <para>The current session is in read-only mode, providing only operation instructions without executing changes</para>
                 /// </summary>
                 [NameInMap("answer")]
                 [Validation(Required=false)]
                 public string Answer { get; set; }
 
                 /// <summary>
+                /// <para>The event type. For example, thinking indicates a thinking event.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>thinking</para>
                 /// </summary>
@@ -160,6 +164,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Feedback { get; set; }
 
             /// <summary>
+            /// <para>The time when the message generation was completed. The value is a UNIX timestamp in seconds. This field is empty if the generation is not complete.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1767323076</para>
             /// </summary>
@@ -168,6 +174,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string GenerationFinishedAt { get; set; }
 
             /// <summary>
+            /// <para>The time when the message started to be generated. The value is a UNIX timestamp in seconds.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1767323045</para>
             /// </summary>
@@ -176,6 +184,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string GenerationStartedAt { get; set; }
 
             /// <summary>
+            /// <para>The message generation status. For example, completed indicates that the generation is complete.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>completed</para>
             /// </summary>
@@ -194,6 +204,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Id { get; set; }
 
             /// <summary>
+            /// <para>The ID of the last sent streaming event. You can use this ID to identify the output progress.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>5561345587003-4</para>
             /// </summary>
@@ -201,11 +213,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             [Validation(Required=false)]
             public string LastSentEntryId { get; set; }
 
+            /// <summary>
+            /// <para>The list of attachments associated with this message.</para>
+            /// </summary>
             [NameInMap("MessageFiles")]
             [Validation(Required=false)]
             public List<GetMessagesResponseBodyDataMessageFiles> MessageFiles { get; set; }
             public class GetMessagesResponseBodyDataMessageFiles : TeaModel {
                 /// <summary>
+                /// <para>The ID of the message attachment record.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>ac6bff58-75b7-43b2-8149-7dcc1c57cf11</para>
                 /// </summary>
@@ -214,6 +231,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string Id { get; set; }
 
                 /// <summary>
+                /// <para>The link used to preview the attachment.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://example.com/3493759g.png?x-oss-date=20260102T030405Z&x-oss-expires=723&x-oss-signature-version=OSS4********A256&x-oss-credential=PC******zb&x-oss-signature=">https://example.com/3493759g.png?x-oss-date=20260102T030405Z&amp;x-oss-expires=723&amp;x-oss-signature-version=OSS4********A256&amp;x-oss-credential=PC******zb&amp;x-oss-signature=</a></para>
                 /// </summary>
@@ -222,6 +241,8 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string PreviewUrl { get; set; }
 
                 /// <summary>
+                /// <para>The attachment type. For example, image indicates an image.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>image</para>
                 /// </summary>
@@ -245,7 +266,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             /// <para>The query statement.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Disk usage of instance rm-bp14as9914vd3**** and whether capacity expansion is required</para>
+            /// <para>What is the disk usage of instance rm-bp14as9914vd3****, and does it need to be expanded?</para>
             /// </summary>
             [NameInMap("Query")]
             [Validation(Required=false)]
@@ -258,6 +279,12 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             [Validation(Required=false)]
             public List<object> RetrieverResources { get; set; }
 
+            /// <summary>
+            /// <para>The streaming output ID used during message generation. This field can be empty.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>xa:stream:msg:7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2</para>
+            /// </summary>
             [NameInMap("StreamKey")]
             [Validation(Required=false)]
             public string StreamKey { get; set; }

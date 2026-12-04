@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public List<ListContextDatabaseApiKeysResponseBodyKeys> Keys { get; set; }
         public class ListContextDatabaseApiKeysResponseBodyKeys : TeaModel {
             /// <summary>
-            /// <para>The time when the API key was created.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-05-28T17:59:55Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The API key description.</para>
+            /// <para>The description of the API key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>for nightly cron</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string ExpiresAt { get; set; }
 
             /// <summary>
-            /// <para>The suffix of the API key.</para>
+            /// <para>The display suffix of the API key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>33631c</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string KeyPrefix { get; set; }
 
             /// <summary>
-            /// <para>The time when the API key was last used.</para>
+            /// <para>The last used time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-06-01T08:30:12Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string LastUsedAt { get; set; }
 
             /// <summary>
-            /// <para>The API key name.</para>
+            /// <para>The name of the API key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-key</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string RevokedAt { get; set; }
 
             /// <summary>
-            /// <para>The API key status.</para>
+            /// <para>The status of the API key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>active</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>This field is empty.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>(null)</para>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("MaxResults")]
         [Validation(Required=false)]

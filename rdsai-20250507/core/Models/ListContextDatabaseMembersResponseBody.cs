@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>The maximum number of entries per page. This field is empty.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>(null)</para>
+        /// <para>20</para>
         /// </summary>
         [NameInMap("MaxResults")]
         [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ConversationId { get; set; }
 
         /// <summary>
-        /// <para>The event output mode. Valid values: inline and separate. Default value: inline. When set to inline, tool invoke events, child node events, and document events are unified into the answer field of the event where event = message. When set to separate, tool invoke events, child node events, and document events have their own respective events.</para>
+        /// <para>The event output type. Valid values: inline and separate. Default value: inline. When set to inline, tool invocation events, subtask events, and document events are unified into the answer field of event = message. When set to separate, tool invocation events, subtask events, and document events have their own respective events.</para>
         /// 
         /// <b>Example:</b>
         /// <para>inline</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string EventMode { get; set; }
 
         /// <summary>
-        /// <para>The list of attachments included in the current conversation round. References uploaded files by using UploadFileId.</para>
+        /// <para>The list of attachments carried in the current conversation round. References uploaded files by using UploadFileId.</para>
         /// </summary>
         [NameInMap("Files")]
         [Validation(Required=false)]
         public List<ChatMessagesRequestFiles> Files { get; set; }
         public class ChatMessagesRequestFiles : TeaModel {
             /// <summary>
-            /// <para>The file transfer method. Set this parameter to local_file and provide the UploadFileId when referencing an uploaded file.</para>
+            /// <para>The file transfer method. Set this parameter to local_file and provide UploadFileId when referencing an uploaded file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>local_file</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string TransferMethod { get; set; }
 
             /// <summary>
-            /// <para>The attachment type. A value of image indicates an image. The actual supported types are determined by the file upload configuration of the application.</para>
+            /// <para>The attachment type. image indicates an image. The actual supported types are determined by the file upload configuration of the application.</para>
             /// 
             /// <b>Example:</b>
             /// <para>image</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the knowledge base of the current workspace.</para>
+            /// <para>The identifier of the uploaded file. The ContextDB management agent can use the UploadFileId returned by the current workspace knowledge base.</para>
             /// 
             /// <b>Example:</b>
             /// <para>00000000-0000-4000-8000-000000000001</para>
@@ -86,6 +86,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public ChatMessagesRequestInputs Inputs { get; set; }
         public class ChatMessagesRequestInputs : TeaModel {
             /// <summary>
+            /// <para>The connection flow execution ID. Passed by the connection flow during the initial trigger, and the original value is reused for retries of the same trigger.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>exec-20261202-081542-001</para>
+            /// </summary>
+            [NameInMap("AppFlowExecutionId")]
+            [Validation(Required=false)]
+            public string AppFlowExecutionId { get; set; }
+
+            /// <summary>
             /// <para>The custom agent ID.</para>
             /// 
             /// <b>Example:</b>
@@ -106,7 +116,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string EnableThinking { get; set; }
 
             /// <summary>
-            /// <para>The IM flow ID. Used to bind messages to a registered IM channel when a conversation is initiated through an IM channel.</para>
+            /// <para>The IM flow ID. When a conversation is initiated through an IM channel, this parameter is used to bind the message to a registered IM channel.</para>
             /// 
             /// <b>Example:</b>
             /// <para>flow-xxxxxxxxxx</para>
@@ -156,6 +166,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string ResumeCallId { get; set; }
 
             /// <summary>
+            /// <para>The scheduled task UUID. Pass this parameter together with FlowId when a scheduled task is triggered or a conversation is resumed in the original running session.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>68c91a09-59e0-4050-b477-5188653c82d4</para>
+            /// </summary>
+            [NameInMap("ScheduledTaskId")]
+            [Validation(Required=false)]
+            public string ScheduledTaskId { get; set; }
+
+            /// <summary>
             /// <para>The thinking depth.</para>
             /// 
             /// <b>Example:</b>
@@ -176,7 +196,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Timezone { get; set; }
 
             /// <summary>
-            /// <para>Specifies the tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). If specified, updates the approval mode of the current conversation.</para>
+            /// <para>The tool approval mode for the current conversation. Valid values: read_only (read-only, rejects write tools), manual (write tools require manual approval), and auto (automatically determined by the approval sub-agent; escalated to manual approval when needs_human is returned). Passing this parameter updates the approval mode of the current conversation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>manual</para>
@@ -211,7 +231,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>The query content.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Disk usage of instance rm-bp14as9914vd3****, and whether it needs to be scaled up</para>
+        /// <para>Disk usage of instance rm-bp14as9914vd3**** and whether capacity expansion is required</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]

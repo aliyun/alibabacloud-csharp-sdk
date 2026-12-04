@@ -1,0 +1,74 @@
+// This file is auto-generated, don't edit it. Thanks.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Tea;
+
+namespace AlibabaCloud.SDK.RdsAi20250507.Models
+{
+    public class ListAgentUsageConversationsRequest : TeaModel {
+        /// <summary>
+        /// <para>The UUIDs of the IM channels. Separate multiple values with commas. This parameter takes effect only when the IM source is selected.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec</para>
+        /// </summary>
+        [NameInMap("ChannelIds")]
+        [Validation(Required=false)]
+        public string ChannelIds { get; set; }
+
+        /// <summary>
+        /// <para>The NextCursor value returned from the previous query.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12-02T08:15:42|14bd2b24-0cb1-4b13-8c58-ec472830824f</para>
+        /// </summary>
+        [NameInMap("Cursor")]
+        [Validation(Required=false)]
+        public string Cursor { get; set; }
+
+        /// <summary>
+        /// <para>The number of entries per page. Valid values: 1 to 100. Default value: 50.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>50</para>
+        /// </summary>
+        [NameInMap("Limit")]
+        [Validation(Required=false)]
+        public int? Limit { get; set; }
+
+        /// <summary>
+        /// <para>The model IDs. Separate multiple values with commas. If a match is found, the total consumption of the session or message is displayed.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>qwen4-max</para>
+        /// </summary>
+        [NameInMap("ModelIds")]
+        [Validation(Required=false)]
+        public string ModelIds { get; set; }
+
+        /// <summary>
+        /// <para>The calendar month in the YYYY-MM format. If omitted, the current month is queried.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12</para>
+        /// </summary>
+        [NameInMap("Month")]
+        [Validation(Required=false)]
+        public string Month { get; set; }
+
+        /// <summary>
+        /// <para>The usage sources. Valid values: chat, im, scheduled_task, and ai_post. Separate multiple values with commas.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>chat,im</para>
+        /// </summary>
+        [NameInMap("Sources")]
+        [Validation(Required=false)]
+        public string Sources { get; set; }
+
+    }
+
+}

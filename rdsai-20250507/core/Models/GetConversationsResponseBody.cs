@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Introduction { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the session is running.</para>
+            /// <para>The running status of the session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -65,6 +65,26 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             [NameInMap("Name")]
             [Validation(Required=false)]
             public string Name { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the message that first triggered the scheduled task. This parameter is returned only when a scheduled task is specified.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2</para>
+            /// </summary>
+            [NameInMap("ScheduledMessageId")]
+            [Validation(Required=false)]
+            public string ScheduledMessageId { get; set; }
+
+            /// <summary>
+            /// <para>The trigger type of the first run of the scheduled task. This parameter is returned only when the task run record provides a trigger type.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>scheduled</para>
+            /// </summary>
+            [NameInMap("ScheduledTriggerType")]
+            [Validation(Required=false)]
+            public string ScheduledTriggerType { get; set; }
 
             /// <summary>
             /// <para>The session status.</para>
@@ -89,7 +109,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether more pages are available.</para>
+        /// <para>Indicates whether more pages exist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -99,7 +119,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string HasMore { get; set; }
 
         /// <summary>
-        /// <para>The paging Settings for the number of entries per page in a paged query. Valid values: 1 to 100. Default value: 100.</para>
+        /// <para>The Settings for the number of entries per page during paging in a paged query. Valid values: 1 to 100. Default value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ConversationId { get; set; }
 
         /// <summary>
-        /// <para>The event output type. Valid values: inline and separate. Default value: inline. In inline mode, tool invocation events, child node events, and document events are unified into the answer field of the event where event = message. In separate mode, tool invocation events, child node events, and document events have their own respective events.</para>
+        /// <para>The event output type. Valid values: inline and separate. Default value: inline. When this parameter is set to inline, tool invocation events, subtask events, and document events are unified into the answer field of the message event. When this parameter is set to separate, tool invocation events, subtask events, and document events have their own event fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>inline</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string FlowId { get; set; }
 
         /// <summary>
-        /// <para>The number of rows per page for paging. Valid values: 1 to 100. Default value: 100.</para>
+        /// <para>The number of rows per page in a paged query. Valid values: 1 to 100. Default value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -58,6 +58,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         [NameInMap("Limit")]
         [Validation(Required=false)]
         public long? Limit { get; set; }
+
+        /// <summary>
+        /// <para>The scheduled task UUID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>68c91a09-59e0-4050-b477-5188653c82d4</para>
+        /// </summary>
+        [NameInMap("ScheduleId")]
+        [Validation(Required=false)]
+        public string ScheduleId { get; set; }
 
         /// <summary>
         /// <para>The ContextDB workspace ID.</para>
