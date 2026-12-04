@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data. For more information, see the Data response data structure description below.</para>
+        /// <para>The returned data. For more information, see the Data response structure description below.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]

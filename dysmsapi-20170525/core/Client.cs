@@ -7055,7 +7055,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review details of a signature after the application is submitted.</para>
+        /// <para>Queries the review details of a text message signature after the application is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7063,10 +7063,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <list type="bullet">
         /// <item><description>You can query only the information of signatures that are <b>created for the first time</b> or <b>most recently approved</b>.</description></item>
         /// <item><description>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
-        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</description></item>
-        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
+        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling text message review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved text message signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
         /// <item><description>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</description></item>
-        /// <item><description>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</description></item>
+        /// <item><description>The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7121,7 +7121,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review details of a signature after the application is submitted.</para>
+        /// <para>Queries the review details of a text message signature after the application is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7129,10 +7129,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <list type="bullet">
         /// <item><description>You can query only the information of signatures that are <b>created for the first time</b> or <b>most recently approved</b>.</description></item>
         /// <item><description>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
-        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</description></item>
-        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
+        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling text message review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved text message signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
         /// <item><description>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</description></item>
-        /// <item><description>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</description></item>
+        /// <item><description>The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7187,7 +7187,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review details of a signature after the application is submitted.</para>
+        /// <para>Queries the review details of a text message signature after the application is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7195,10 +7195,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <list type="bullet">
         /// <item><description>You can query only the information of signatures that are <b>created for the first time</b> or <b>most recently approved</b>.</description></item>
         /// <item><description>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
-        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</description></item>
-        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
+        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling text message review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved text message signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
         /// <item><description>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</description></item>
-        /// <item><description>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</description></item>
+        /// <item><description>The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7217,7 +7217,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the review details of a signature after the application is submitted.</para>
+        /// <para>Queries the review details of a text message signature after the application is submitted.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -7225,10 +7225,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <list type="bullet">
         /// <item><description>You can query only the information of signatures that are <b>created for the first time</b> or <b>most recently approved</b>.</description></item>
         /// <item><description>For more information about the changes to the new and original API operations, see <a href="https://help.aliyun.com/document_detail/2806975.html">Announcement on updating the signature and template API operations of Short Message Service</a>.</description></item>
-        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended during statutory holidays.</description></item>
-        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling SMS review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
+        /// <item><description>Review duration: In most cases, Alibaba Cloud completes the review within 2 hours after a signature is submitted. Review working hours are 09:00 to 19:00 from Monday to Sunday. The review time is extended for statutory holidays.</description></item>
+        /// <item><description>If a signature fails the review, the reason for the failure is returned. Refer to <a href="https://help.aliyun.com/document_detail/65990.html">Suggestions for handling text message review failures</a>, call the <a href="https://help.aliyun.com/document_detail/2807428.html">UpdateSmsSign</a> operation, or modify the unapproved text message signature on the <a href="https://dysms.console.aliyun.com/domestic/text/sign">Signature Management</a> page.</description></item>
         /// <item><description>You can call the <a href="~~QuerySmsSignList~~">QuerySmsSignList</a> operation to query all signatures under your account, including the signature review status, signature type, and signature name.</description></item>
-        /// <item><description>The queries per second (QPS) limit per user for this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable frequency.</description></item>
+        /// <item><description>The queries per second (QPS) limit for a single user on this operation is 150. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10243,6 +10243,222 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the sending details of 5G messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryRCSSendRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSSendRecordsResponse
+        /// </returns>
+        public QueryRCSSendRecordsResponse QueryRCSSendRecordsWithOptions(QueryRCSSendRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
+            {
+                query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PhoneNumber))
+            {
+                query["PhoneNumber"] = request.PhoneNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RcsId))
+            {
+                query["RcsId"] = request.RcsId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadStatus))
+            {
+                query["ReadStatus"] = request.ReadStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendStatus))
+            {
+                query["SendStatus"] = request.SendStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendTimeEnd))
+            {
+                query["SendTimeEnd"] = request.SendTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendTimeStart))
+            {
+                query["SendTimeStart"] = request.SendTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendType))
+            {
+                query["SendType"] = request.SendType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
+            {
+                query["TemplateCode"] = request.TemplateCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateFormat))
+            {
+                query["TemplateFormat"] = request.TemplateFormat;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryRCSSendRecords",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryRCSSendRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the sending details of 5G messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryRCSSendRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSSendRecordsResponse
+        /// </returns>
+        public async Task<QueryRCSSendRecordsResponse> QueryRCSSendRecordsWithOptionsAsync(QueryRCSSendRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
+            {
+                query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PhoneNumber))
+            {
+                query["PhoneNumber"] = request.PhoneNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RcsId))
+            {
+                query["RcsId"] = request.RcsId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadStatus))
+            {
+                query["ReadStatus"] = request.ReadStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendStatus))
+            {
+                query["SendStatus"] = request.SendStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendTimeEnd))
+            {
+                query["SendTimeEnd"] = request.SendTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendTimeStart))
+            {
+                query["SendTimeStart"] = request.SendTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendType))
+            {
+                query["SendType"] = request.SendType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
+            {
+                query["TemplateCode"] = request.TemplateCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateFormat))
+            {
+                query["TemplateFormat"] = request.TemplateFormat;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryRCSSendRecords",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryRCSSendRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the sending details of 5G messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryRCSSendRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSSendRecordsResponse
+        /// </returns>
+        public QueryRCSSendRecordsResponse QueryRCSSendRecords(QueryRCSSendRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return QueryRCSSendRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the sending details of 5G messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryRCSSendRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSSendRecordsResponse
+        /// </returns>
+        public async Task<QueryRCSSendRecordsResponse> QueryRCSSendRecordsAsync(QueryRCSSendRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await QueryRCSSendRecordsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the details of a 5G message template.</para>
         /// </summary>
         /// 
@@ -10399,6 +10615,190 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await QueryRCSTemplateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of upstream 5G messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryRCSUpRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSUpRecordsResponse
+        /// </returns>
+        public QueryRCSUpRecordsResponse QueryRCSUpRecordsWithOptions(QueryRCSUpRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
+            {
+                query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InReplyToRcsId))
+            {
+                query["InReplyToRcsId"] = request.InReplyToRcsId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PhoneNumber))
+            {
+                query["PhoneNumber"] = request.PhoneNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendTimeEnd))
+            {
+                query["SendTimeEnd"] = request.SendTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendTimeStart))
+            {
+                query["SendTimeStart"] = request.SendTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
+            {
+                query["TemplateCode"] = request.TemplateCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpType))
+            {
+                query["UpType"] = request.UpType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryRCSUpRecords",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryRCSUpRecordsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of upstream 5G messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryRCSUpRecordsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSUpRecordsResponse
+        /// </returns>
+        public async Task<QueryRCSUpRecordsResponse> QueryRCSUpRecordsWithOptionsAsync(QueryRCSUpRecordsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
+            {
+                query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InReplyToRcsId))
+            {
+                query["InReplyToRcsId"] = request.InReplyToRcsId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PhoneNumber))
+            {
+                query["PhoneNumber"] = request.PhoneNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendTimeEnd))
+            {
+                query["SendTimeEnd"] = request.SendTimeEnd;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SendTimeStart))
+            {
+                query["SendTimeStart"] = request.SendTimeStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SignName))
+            {
+                query["SignName"] = request.SignName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateCode))
+            {
+                query["TemplateCode"] = request.TemplateCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpType))
+            {
+                query["UpType"] = request.UpType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "QueryRCSUpRecords",
+                Version = "2017-05-25",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<QueryRCSUpRecordsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of upstream 5G messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryRCSUpRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSUpRecordsResponse
+        /// </returns>
+        public QueryRCSUpRecordsResponse QueryRCSUpRecords(QueryRCSUpRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return QueryRCSUpRecordsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of upstream 5G messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// QueryRCSUpRecordsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// QueryRCSUpRecordsResponse
+        /// </returns>
+        public async Task<QueryRCSUpRecordsResponse> QueryRCSUpRecordsAsync(QueryRCSUpRecordsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await QueryRCSUpRecordsWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -14195,7 +14595,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends the first downstream 5G message.</para>
+        /// <para>Sends an initial outbound 5G message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14208,28 +14608,28 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <h3>Usage notes</h3>
         /// <list type="bullet">
         /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
-        /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
+        /// <item><description>Initial outbound messages do not need to be associated with an inbound message ID.</description></item>
         /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to a text message.</description></item>
-        /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
+        /// <item><description>Delivery results are pushed through receipt messages, which carry the BizId and OutId.</description></item>
         /// </list>
         /// <h3>Supported scope</h3>
         /// <list type="bullet">
         /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
-        /// <item><description>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<list type="bullet">
-        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
-        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
-        /// <item><description>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</description></item>
-        /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
-        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</description></item>
-        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</description></item>
-        /// <item><description>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</description></item>
+        /// <item><description>Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:<list type="bullet">
+        /// <item><description>iPhone 11 and later, with iOS 18.1 and later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.</description></item>
+        /// <item><description>Xiaomi 2 to 15, with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.</description></item>
+        /// <item><description>vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.</description></item>
+        /// <item><description>OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.</description></item>
+        /// <item><description>Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</description></item>
+        /// <item><description>Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
         /// <item><description>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</description></item>
         /// </list>
         /// </description>
@@ -14293,7 +14693,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends the first downstream 5G message.</para>
+        /// <para>Sends an initial outbound 5G message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14306,28 +14706,28 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <h3>Usage notes</h3>
         /// <list type="bullet">
         /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
-        /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
+        /// <item><description>Initial outbound messages do not need to be associated with an inbound message ID.</description></item>
         /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to a text message.</description></item>
-        /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
+        /// <item><description>Delivery results are pushed through receipt messages, which carry the BizId and OutId.</description></item>
         /// </list>
         /// <h3>Supported scope</h3>
         /// <list type="bullet">
         /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
-        /// <item><description>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<list type="bullet">
-        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
-        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
-        /// <item><description>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</description></item>
-        /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
-        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</description></item>
-        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</description></item>
-        /// <item><description>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</description></item>
+        /// <item><description>Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:<list type="bullet">
+        /// <item><description>iPhone 11 and later, with iOS 18.1 and later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.</description></item>
+        /// <item><description>Xiaomi 2 to 15, with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.</description></item>
+        /// <item><description>vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.</description></item>
+        /// <item><description>OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.</description></item>
+        /// <item><description>Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</description></item>
+        /// <item><description>Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
         /// <item><description>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</description></item>
         /// </list>
         /// </description>
@@ -14391,7 +14791,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends the first downstream 5G message.</para>
+        /// <para>Sends an initial outbound 5G message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14404,28 +14804,28 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <h3>Usage notes</h3>
         /// <list type="bullet">
         /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
-        /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
+        /// <item><description>Initial outbound messages do not need to be associated with an inbound message ID.</description></item>
         /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to a text message.</description></item>
-        /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
+        /// <item><description>Delivery results are pushed through receipt messages, which carry the BizId and OutId.</description></item>
         /// </list>
         /// <h3>Supported scope</h3>
         /// <list type="bullet">
         /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
-        /// <item><description>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<list type="bullet">
-        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
-        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
-        /// <item><description>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</description></item>
-        /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
-        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</description></item>
-        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</description></item>
-        /// <item><description>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</description></item>
+        /// <item><description>Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:<list type="bullet">
+        /// <item><description>iPhone 11 and later, with iOS 18.1 and later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.</description></item>
+        /// <item><description>Xiaomi 2 to 15, with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.</description></item>
+        /// <item><description>vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.</description></item>
+        /// <item><description>OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.</description></item>
+        /// <item><description>Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</description></item>
+        /// <item><description>Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
         /// <item><description>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</description></item>
         /// </list>
         /// </description>
@@ -14445,7 +14845,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends the first downstream 5G message.</para>
+        /// <para>Sends an initial outbound 5G message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -14458,28 +14858,28 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525
         /// <h3>Usage notes</h3>
         /// <list type="bullet">
         /// <item><description>Supports sending 5G message templates such as plain text and rich media cards.</description></item>
-        /// <item><description>The first downstream message does not need to be associated with an upstream message ID.</description></item>
+        /// <item><description>Initial outbound messages do not need to be associated with an inbound message ID.</description></item>
         /// <item><description>If the terminal does not support 5G messages, the message automatically falls back to a text message.</description></item>
-        /// <item><description>The sending result is pushed through a receipt message, which carries the BizId and OutId.</description></item>
+        /// <item><description>Delivery results are pushed through receipt messages, which carry the BizId and OutId.</description></item>
         /// </list>
         /// <h3>Supported scope</h3>
         /// <list type="bullet">
         /// <item><description>Supported carriers: China Mobile, China Unicom, and China Telecom.</description></item>
-        /// <item><description>Supported terminals: The terminal operating system or messaging app must support 5G messages, and the corresponding switches must be turned on. Supported terminal operating systems and messaging apps include:<list type="bullet">
-        /// <item><description>iPhone 11 or later with iOS 18.1 or later.</description></item>
-        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 or later.</description></item>
-        /// <item><description>Xiaomi 2 to 15, with Messaging app version 12.3.2.7.</description></item>
-        /// <item><description>Honor MagicOS or Magic UI 4.0 or later, with Smart SMS plugin version 8.0.1.300 or later.</description></item>
-        /// <item><description>vivo with Android 7.0 or later, FuntouchOS or OriginOS, Quick App framework version 1.09.40900 or later, and Messaging app version 6.0.0 or later.</description></item>
-        /// <item><description>OPPO with ColorOS 11 or later, or ColorOS 7.0 or later with Android 10 to 11, Quick App version 5.7 or later, and Messaging app version 5.17 or later.</description></item>
-        /// <item><description>Samsung with One UI 4.1 or later, and Messages app version 13.2.20.13.</description></item>
+        /// <item><description>Supported terminals: Requires support from the terminal operating system or SMS app, and the corresponding switches must be enabled. Supported terminal operating systems and SMS apps include:<list type="bullet">
+        /// <item><description>iPhone 11 and later, with iOS 18.1 and later.</description></item>
+        /// <item><description>Huawei HarmonyOS 2.0, or EMUI 9.0 to 11.0, with Messages app version 11.1.0.551 and later.</description></item>
+        /// <item><description>Xiaomi 2 to 15, with SMS app version 12.3.2.7.</description></item>
+        /// <item><description>Honor Magic OS or Magic UI 4.0 and later, with Smart SMS plugin 8.0.1.300 and later.</description></item>
+        /// <item><description>vivo Android 7.0 and later, FuntouchOS or OriginOS, with Quick App framework version 1.09.40900 and later, and SMS app 6.0.0 and later.</description></item>
+        /// <item><description>OPPO ColorOS 11 and later, or ColorOS 7.0 and later with Android 10 to 11, Quick App 5.7 and later, and SMS app 5.17 and later.</description></item>
+        /// <item><description>Samsung OneUI 4.1 and later, with SMS app 13.2.20.13.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>Mobile terminals must also turn on switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information service, and information card display based on the device model.</description></item>
+        /// <item><description>Mobile terminals must also enable switches for 5G, RCS messaging, smart SMS recognition, rich text SMS, smart information services, and information card display based on the device model.</description></item>
         /// </list>
         /// <h3>QPS limits</h3>
         /// <list type="bullet">
-        /// <item><description>The queries per second (QPS) limit for a single user is 1,000. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
+        /// <item><description>The QPS limit for a single user calling this operation is 1,000 requests per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.</description></item>
         /// <item><description>The maximum message sending rate is 300 messages per second. Messages that exceed the maximum sending rate are queued and sent one by one.</description></item>
         /// </list>
         /// </description>

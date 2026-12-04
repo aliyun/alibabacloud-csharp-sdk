@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The status code of the request.</para>
         /// <list type="bullet">
-        /// <item><description>A value of OK indicates that the request is successful.</description></item>
+        /// <item><description>A return value of OK indicates that the request was successful.</description></item>
         /// <item><description>For other error codes, see <a href="https://help.aliyun.com/document_detail/101346.html">API error codes</a>.</description></item>
         /// </list>
         /// 
@@ -36,21 +36,26 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         /// <summary>
         /// <para>The response body of the API.</para>
         /// <list type="bullet">
-        /// <item><description>signName: the signature name, which is the name of the created signature.</description></item>
-        /// <item><description>signOrderId: the order ID of the signature, which is the unique identifier of the associated signature order.</description></item>
-        /// <item><description>signCode: the signature code, which is the unique numeric ID of the signature in the system.</description></item>
-        /// <item><description>signId: the signature ID, which is the unique numeric ID of the signature in the system.</description></item>
+        /// <item><description>signName: the signature name. The name of the created signature.</description></item>
+        /// <item><description>signOrderId: the signature order ID. The unique identifier of the associated signature order.</description></item>
+        /// <item><description>signCode: the signature code. The unique digital ID of the signature in the system.</description></item>
+        /// <item><description>signId: the signature ID. The unique digital ID of the signature in the system.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;signId&quot;: &quot;2006746****&quot;, &quot;signCode&quot;: &quot;SIGN_100000184736042_174416475****_hpMd1&quot;, &quot;signOrderId&quot;: 2246979****, &quot;signName&quot;: u&quot;\u8d5b\u745e\u5a05\u808c\u80a4\u7ba1\u7406&quot;}</para>
+        /// <para>{
+        ///     &quot;signName&quot;: &quot;Test digital signature 202&quot;,
+        ///     &quot;signOrderId&quot;: 34001,
+        ///     &quot;signCode&quot;: &quot;DIGSIGN_110000009310001_1762276397669_kL6eq&quot;,
+        ///     &quot;signId&quot;: 5376065
+        ///   }</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public Dictionary<string, object> Data { get; set; }
 
         /// <summary>
-        /// <para>The message that indicates whether the API call is successful.</para>
+        /// <para>The message that indicates whether the API call was successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example</para>
@@ -70,10 +75,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call is successful. Valid values:</para>
+        /// <para>Specifies whether the API call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call is successful.</description></item>
-        /// <item><description><b>false</b>: The call fails.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

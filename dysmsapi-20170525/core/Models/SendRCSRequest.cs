@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
 {
     public class SendRCSRequest : TeaModel {
         /// <summary>
-        /// <para>The fallback configuration for 5G messages. Pass a JSON string to specify the time threshold, target template, and template variables for falling back to text messages.</para>
-        /// <para>If <c>FallbackStrategy</c> is omitted, the message does not fall back to a text message after a 5G message sending failure.</para>
+        /// <para>The fallback configuration for 5G messages. Pass this parameter as a JSON string to specify the time threshold, target template, and template variables for falling back to text messages.</para>
+        /// <para>If FallbackStrategy is omitted, the message is not sent as a text message after a 5G message delivery failure.</para>
         /// <list type="bullet">
-        /// <item><description><c>fallbackTimeThreshold</c> (Object, optional): The fallback time threshold. If <c>FallbackStrategy</c> is passed but this field is omitted, the default relative time of 120 minutes is used. If this field is passed, both <c>type</c> and <c>value</c> are required.<list type="bullet">
-        /// <item><description><c>type</c> (String): Set to <c>RELATIVE</c> for relative time, or <c>ABSOLUTE</c> for absolute time.</description></item>
-        /// <item><description><c>value</c>: If <c>type</c> is <c>RELATIVE</c>, pass an integer from 1 to 4320, in minutes. If <c>type</c> is <c>ABSOLUTE</c>, pass a string in the <c>yyyy-MM-dd HH:mm:ss</c> format.</description></item>
+        /// <item><description>fallbackTimeThreshold (Object, optional): Sets the fallback time threshold. If FallbackStrategy is passed but this field is omitted, the default relative time of 120 minutes is used. If this field is passed, both type and value are required.<list type="bullet">
+        /// <item><description>type (String): Set to RELATIVE for relative time, or ABSOLUTE for absolute time.</description></item>
+        /// <item><description>value: If type is RELATIVE, pass an integer from 1 to 4320, in minutes. If type is ABSOLUTE, pass a string in the yyyy-MM-dd HH:mm:ss format.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><c>fallbackPolicies</c> (Array, required): The fallback policies. The current list length must be 1. List elements contain the following fields:<list type="bullet">
-        /// <item><description><c>priority</c> (Integer, optional): The fallback priority. Currently fixed to 1. Other values are processed as 1.</description></item>
-        /// <item><description><c>targetSmsType</c> (String, required): The target fallback type. Currently, only <c>SMS</c> (text message) is supported.</description></item>
-        /// <item><description><c>targetTemplateCode</c> (String, required): The code of the text message template used for fallback.</description></item>
-        /// <item><description><c>templateVariables</c> (Object, optional): The key-value pairs of the fallback template variables. The key names must match the variable names in the template. The system passes them through with the original key names.</description></item>
-        /// <item><description><c>extraParams</c> (Object, optional): The extended parameters. For example, provide the signature name through <c>signName</c>.</description></item>
+        /// <item><description>fallbackPolicies (Array, required): Specifies the fallback policies. The current list length must be 1. List elements contain the following fields:<list type="bullet">
+        /// <item><description>priority (Integer, optional): Specifies the fallback priority. Currently fixed to 1. Other values are processed as 1.</description></item>
+        /// <item><description>targetSmsType (String, required): Specifies the target fallback type. Currently, only SMS (text message) is supported.</description></item>
+        /// <item><description>targetTemplateCode (String, required): Specifies the text message template code used for fallback.</description></item>
+        /// <item><description>templateVariables (Object, optional): Passes the key-value pairs of the fallback template variables. The key names must match the variable names in the template, and the system passes them through using the original key names.</description></item>
+        /// <item><description>extraParams (Object, optional): Passes extended parameters.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string FallbackStrategy { get; set; }
 
         /// <summary>
-        /// <para>The external transaction extension field, which is carried in the receipt message.</para>
+        /// <para>The external transaction ID extension field, which is carried in the receipt message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12391244932857</para>
@@ -94,10 +94,10 @@ namespace AlibabaCloud.SDK.Dysmsapi20170525.Models
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The template parameters in JSON format, such as {&quot;username&quot;:&quot;Li&quot;,&quot;account&quot;:&quot;1001112&quot;}.</para>
+        /// <para>The template parameters in JSON format, such as {&quot;username&quot;:&quot;John&quot;,&quot;account&quot;:&quot;1001112&quot;}.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;username&quot;:&quot;Li&quot;,&quot;account&quot;:&quot;1001112&quot;}</para>
+        /// <para>{&quot;username&quot;:&quot;John&quot;,&quot;account&quot;:&quot;1001112&quot;}</para>
         /// </summary>
         [NameInMap("TemplateParam")]
         [Validation(Required=false)]
