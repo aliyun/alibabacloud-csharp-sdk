@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <para>The source flow code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example value</para>
+        /// <para>Sample value</para>
         /// </summary>
         [NameInMap("CreateFromFlowCode")]
         [Validation(Required=false)]
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <para>The source flow version.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example value example value example value</para>
+        /// <para>Sample value</para>
         /// </summary>
         [NameInMap("CreateFromFlowVersion")]
         [Validation(Required=false)]
@@ -83,15 +83,25 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         [Validation(Required=false)]
         public Dictionary<string, object> LifeCycleExtendDataV2 { get; set; }
 
+        /// <summary>
+        /// <para>The creation mode.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>AI</para>
+        /// </summary>
+        [NameInMap("Mode")]
+        [Validation(Required=false)]
+        public string Mode { get; set; }
+
         [NameInMap("OwnerId")]
         [Validation(Required=false)]
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The flow remark.</para>
+        /// <para>The remark of the flow.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Trigger and deliver a verification template through the API</para>
+        /// <para>Trigger verification template delivery via API</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
@@ -106,7 +116,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The flow title.</para>
+        /// <para>The title of the flow.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WhatsApp auto-reply</para>

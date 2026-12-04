@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string BizExtendShrink { get; set; }
 
         /// <summary>
-        /// <para>The imported flow DSL data, which is a JSON-formatted string. You can orchestrate the flow components on the canvas in the Flow Editor in advance, save the flow, and then click <b>Settings</b> &gt; <b>Export</b> in the upper-right corner of the canvas to export and view it as a JSON data file.</para>
+        /// <para>The imported flow DSL data, which is a JSON-formatted string. You can orchestrate flow components on the canvas in the flow editor in advance, save the flow, and then click <b>Settings</b> &gt; <b>Export</b> in the upper-right corner of the canvas orchestration page to export and view it as a JSON data file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The remark of the flow.</para>
+        /// <para>The flow remark.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Trigger subscription</para>
@@ -72,7 +72,17 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The title of the flow.</para>
+        /// <para>The template ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>12</para>
+        /// </summary>
+        [NameInMap("TemplateId")]
+        [Validation(Required=false)]
+        public long? TemplateId { get; set; }
+
+        /// <summary>
+        /// <para>The flow title.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WhatsApp trigger subscription</para>

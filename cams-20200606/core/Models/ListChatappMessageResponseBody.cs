@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 {
     public class ListChatappMessageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The access denied details.</para>
+        /// <para>The access denial details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>None</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public List<ListChatappMessageResponseBodyData> Data { get; set; }
         public class ListChatappMessageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The business number.</para>
+            /// <para>The business phone number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>86183********</para>
@@ -115,9 +115,9 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             /// <summary>
             /// <para>The name of the upstream or downstream message. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>DOWN: downstream message.</para>
+            /// <item><description><para>DOWN: Downstream message.</para>
             /// </description></item>
-            /// <item><description><para>UP: upstream message.</para>
+            /// <item><description><para>UP: Upstream message.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public string FailBackContent { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the message falls back to SMS. Valid values:</para>
+            /// <para>Specifies whether to fall back to SMS. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>Y: Yes.</para>
             /// </description></item>
@@ -255,7 +255,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
             public string Month { get; set; }
 
             /// <summary>
-            /// <para>The sending time in ISO 8601 format, including the time zone offset.</para>
+            /// <para>The sending time, in ISO 8601 format with a time zone offset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-07-11T01:16:49.761+00:00</para>
@@ -337,10 +337,10 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The call is successful.</description></item>
-        /// <item><description><b>false</b>: The call fails.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

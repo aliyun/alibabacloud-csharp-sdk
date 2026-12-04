@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
 {
     public class ListChatappMessageShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The business number.</para>
+        /// <para>The business phone number.</para>
         /// <list type="bullet">
-        /// <item><description>For a WhatsApp channel, you can view the business number on the <a href="https://chatapp.console.aliyun.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>WABA Management</b> &gt; <b>Number Management</b> page.</description></item>
+        /// <item><description>For a WhatsApp channel, you can view the business phone number on the <a href="https://chatapp.console.aliyun.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>WABA Management</b> &gt; <b>Number Management</b> page.</description></item>
         /// </list>
         /// <para>&lt;props=&quot;intl&quot;&gt;- For a Viber channel, you can view the Service ID on the <a href="https://chatapp.console.aliyun.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>Service Account Management</b> page.</para>
         /// <para>This parameter is required.</para>
@@ -27,9 +27,9 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <summary>
         /// <para>The channel type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>whatsapp</b></para>
+        /// <item><description><para><b>whatsapp</b>.</para>
         /// </description></item>
-        /// <item><description><para><b>viber</b></para>
+        /// <item><description><para><b>viber</b>.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -85,8 +85,8 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         /// <summary>
         /// <para>The message type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DOWN: downstream message.</description></item>
-        /// <item><description>UP: upstream message.</description></item>
+        /// <item><description>DOWN: Downstream message.</description></item>
+        /// <item><description>UP: Upstream message.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string EventAction { get; set; }
 
         /// <summary>
-        /// <para>The batch message ID. You can view the batch message ID on the <a href="https://chatapp.console.alibabacloud.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>Message List</b> &gt; <b>Batch Sending List</b> page.</para>
+        /// <para>The batch message ID. You can view the batch message ID on the <a href="https://chatapp.console.alibabacloud.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>Message List</b> &gt; <b>Batch Send List</b> page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9292****</para>
@@ -107,8 +107,10 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string GroupMessageId { get; set; }
 
         /// <summary>
+        /// <para>The message item.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>示例值</para>
+        /// <para>Sample value</para>
         /// </summary>
         [NameInMap("MessageItem")]
         [Validation(Required=false)]
@@ -175,7 +177,7 @@ namespace AlibabaCloud.SDK.Cams20200606.Models
         public string TemplateCode { get; set; }
 
         /// <summary>
-        /// <para>The user phone number. This refers to the user phone number that you imported when sending messages on the <a href="https://chatapp.console.aliyun.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>Message Sending</b> page.</para>
+        /// <para>The user phone number. This is the phone number that you imported when sending messages on the <a href="https://chatapp.console.aliyun.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>Send Messages</b> page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>86138***</para>

@@ -2742,12 +2742,12 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a WABA to the northbound interface.</para>
+        /// <para>Binds a Waba to a northbound interface.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.</para>
+        /// <para>The QPS limit for this API operation is 10 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2805,12 +2805,12 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a WABA to the northbound interface.</para>
+        /// <para>Binds a Waba to a northbound interface.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.</para>
+        /// <para>The QPS limit for this API operation is 10 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2868,12 +2868,12 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a WABA to the northbound interface.</para>
+        /// <para>Binds a Waba to a northbound interface.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.</para>
+        /// <para>The QPS limit for this API operation is 10 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2891,12 +2891,12 @@ namespace AlibabaCloud.SDK.Cams20200606
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Binds a WABA to the northbound interface.</para>
+        /// <para>Binds a Waba to a northbound interface.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. Exceeding this limit triggers throttling, which may affect your services. Call this API operation at a reasonable frequency.</para>
+        /// <para>The QPS limit for this API operation is 10 requests per second per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4292,8 +4292,8 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can use this operation to create a flow, or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> interface.</description></item>
-        /// <item><description>After creating a flow, refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component description</a> for canvas orchestration.</description></item>
+        /// <item><description>You can call this operation to create a flow, or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</description></item>
+        /// <item><description>After you create a flow, refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component documentation</a> to orchestrate the canvas.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4353,6 +4353,10 @@ namespace AlibabaCloud.SDK.Cams20200606
             {
                 query["LifeCycleExtendDataV2"] = request.LifeCycleExtendDataV2Shrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mode))
+            {
+                query["Mode"] = request.Mode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
             {
                 query["OwnerId"] = request.OwnerId;
@@ -4400,8 +4404,8 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can use this operation to create a flow, or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> interface.</description></item>
-        /// <item><description>After creating a flow, refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component description</a> for canvas orchestration.</description></item>
+        /// <item><description>You can call this operation to create a flow, or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</description></item>
+        /// <item><description>After you create a flow, refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component documentation</a> to orchestrate the canvas.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4461,6 +4465,10 @@ namespace AlibabaCloud.SDK.Cams20200606
             {
                 query["LifeCycleExtendDataV2"] = request.LifeCycleExtendDataV2Shrink;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Mode))
+            {
+                query["Mode"] = request.Mode;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
             {
                 query["OwnerId"] = request.OwnerId;
@@ -4508,8 +4516,8 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can use this operation to create a flow, or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> interface.</description></item>
-        /// <item><description>After creating a flow, refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component description</a> for canvas orchestration.</description></item>
+        /// <item><description>You can call this operation to create a flow, or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</description></item>
+        /// <item><description>After you create a flow, refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component documentation</a> to orchestrate the canvas.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4534,8 +4542,8 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can use this operation to create a flow, or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> interface.</description></item>
-        /// <item><description>After creating a flow, refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component description</a> for canvas orchestration.</description></item>
+        /// <item><description>You can call this operation to create a flow, or manually create a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</description></item>
+        /// <item><description>After you create a flow, refer to <a href="https://help.aliyun.com/document_detail/2836818.html">Flow Editor component documentation</a> to orchestrate the canvas.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4560,9 +4568,9 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</description></item>
-        /// <item><description>Before calling this operation, ensure that you have the exported flow DSL data.</description></item>
-        /// <item><description>If you do not have the exported flow DSL data, click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.</description></item>
+        /// <item><description>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have the exported flow DSL data.</description></item>
+        /// <item><description>If you do not have the exported flow DSL data, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page, orchestrate canvas components, save the flow, and then export it as a JSON data file.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4614,6 +4622,10 @@ namespace AlibabaCloud.SDK.Cams20200606
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 query["Title"] = request.Title;
@@ -4645,9 +4657,9 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</description></item>
-        /// <item><description>Before calling this operation, ensure that you have the exported flow DSL data.</description></item>
-        /// <item><description>If you do not have the exported flow DSL data, click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.</description></item>
+        /// <item><description>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have the exported flow DSL data.</description></item>
+        /// <item><description>If you do not have the exported flow DSL data, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page, orchestrate canvas components, save the flow, and then export it as a JSON data file.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4699,6 +4711,10 @@ namespace AlibabaCloud.SDK.Cams20200606
             {
                 query["ResourceOwnerId"] = request.ResourceOwnerId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TemplateId))
+            {
+                query["TemplateId"] = request.TemplateId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
             {
                 query["Title"] = request.Title;
@@ -4730,9 +4746,9 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</description></item>
-        /// <item><description>Before calling this operation, ensure that you have the exported flow DSL data.</description></item>
-        /// <item><description>If you do not have the exported flow DSL data, click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.</description></item>
+        /// <item><description>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have the exported flow DSL data.</description></item>
+        /// <item><description>If you do not have the exported flow DSL data, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page, orchestrate canvas components, save the flow, and then export it as a JSON data file.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4757,9 +4773,9 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a>.</description></item>
-        /// <item><description>Before calling this operation, ensure that you have the exported flow DSL data.</description></item>
-        /// <item><description>If you do not have the exported flow DSL data, click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> to go to the canvas orchestration interface, orchestrate the canvas components, save the flow, and then export it as a JSON data file.</description></item>
+        /// <item><description>You can call this operation to create and import a flow, or manually create and import a flow in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console.</description></item>
+        /// <item><description>Before calling this operation, make sure that you have the exported flow DSL data.</description></item>
+        /// <item><description>If you do not have the exported flow DSL data, you can click the flow name in the <a href="https://chatapp.console.aliyun.com/ChatFlowBuilder">Flow Editor</a> console to go to the canvas orchestration page, orchestrate canvas components, save the flow, and then export it as a JSON data file.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -19317,8 +19333,8 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <description>
         /// <list type="bullet">
         /// <item><description>You can call this operation to query the message list, or view it on the <a href="https://chatapp.console.aliyun.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>Message List</b> page.</description></item>
-        /// <item><description>This operation only supports querying the message list for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.</description></item>
+        /// <item><description>This API only supports querying the message list for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, bound a phone number or business account ID, created and approved a template, and sent messages through the channel.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -19442,8 +19458,8 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <description>
         /// <list type="bullet">
         /// <item><description>You can call this operation to query the message list, or view it on the <a href="https://chatapp.console.aliyun.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>Message List</b> page.</description></item>
-        /// <item><description>This operation only supports querying the message list for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.</description></item>
+        /// <item><description>This API only supports querying the message list for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, bound a phone number or business account ID, created and approved a template, and sent messages through the channel.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -19567,8 +19583,8 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <description>
         /// <list type="bullet">
         /// <item><description>You can call this operation to query the message list, or view it on the <a href="https://chatapp.console.aliyun.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>Message List</b> page.</description></item>
-        /// <item><description>This operation only supports querying the message list for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.</description></item>
+        /// <item><description>This API only supports querying the message list for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, bound a phone number or business account ID, created and approved a template, and sent messages through the channel.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -19594,8 +19610,8 @@ namespace AlibabaCloud.SDK.Cams20200606
         /// <description>
         /// <list type="bullet">
         /// <item><description>You can call this operation to query the message list, or view it on the <a href="https://chatapp.console.aliyun.com/CustomerList"><b>Channel Management</b></a> &gt; <b>Management</b> &gt; <b>Message List</b> page.</description></item>
-        /// <item><description>This operation only supports querying the message list for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</description></item>
-        /// <item><description>Before you call this operation, make sure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, associated a phone number or business account ID, created and approved a template, and sent messages by using the channel.</description></item>
+        /// <item><description>This API only supports querying the message list for WhatsApp&lt;props=&quot;intl&quot;&gt; and Viber channels.</description></item>
+        /// <item><description>Before calling this operation, ensure that you have created a WhatsApp&lt;props=&quot;intl&quot;&gt; or Viber channel, bound a phone number or business account ID, created and approved a template, and sent messages through the channel.</description></item>
         /// </list>
         /// </description>
         /// 
