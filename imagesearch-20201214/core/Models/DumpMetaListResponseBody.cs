@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public DumpMetaListResponseBodyData Data { get; set; }
         public class DumpMetaListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The collection of metadata export tasks.</para>
+            /// <para>The metadata export tasks.</para>
             /// </summary>
             [NameInMap("DumpMetaList")]
             [Validation(Required=false)]
@@ -26,8 +26,8 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
                 /// <summary>
                 /// <para>The error code. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>0: Succeeded.</description></item>
-                /// <item><description>Non-zero: Failed.</description></item>
+                /// <item><description>0: The task is successful.</description></item>
+                /// <item><description>Non-zero: The task failed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The task ID.</para>
+                /// <para>The ID of the task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>500</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>The URL for downloading the result. The URL is valid for two hours.</para>
+                /// <para>The download URL of the result. The URL is valid for 2 hours.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://imagesearchname.oss-cn-shanghai.aliyuncs.com/xxx">https://imagesearchname.oss-cn-shanghai.aliyuncs.com/xxx</a></para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
                 public string Msg { get; set; }
 
                 /// <summary>
-                /// <para>The task status. Valid values:</para>
+                /// <para>The status of the task. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>PROCESSING: The task is being processed.</description></item>
                 /// <item><description>FAIL: The task failed.</description></item>
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
                 public string UtcCreate { get; set; }
 
                 /// <summary>
-                /// <para>The time when the task was last updated. Unit: milliseconds.</para>
+                /// <para>The time when the task was updated. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1629095760000</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned.</para>
+            /// <para>The number of entries returned on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B3137727-7D6E-488C-BA21-0E034C38A879</para>

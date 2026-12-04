@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 {
     public class DeleteImageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. Valid values:</para>
+        /// <para>The error code.</para>
         /// <list type="bullet">
-        /// <item><description>0: success.</description></item>
-        /// <item><description>Non-zero value: failure.</description></item>
+        /// <item><description>0: Success.</description></item>
+        /// <item><description>Non-zero: Failure.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public DeleteImageResponseBodyData Data { get; set; }
         public class DeleteImageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The deleted PicName.</para>
+            /// <para>The names of the deleted images.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5555.jpg</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

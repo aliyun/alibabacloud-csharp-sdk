@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 {
     public class IncreaseListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The batch task information.</para>
+        /// <para>The returned batch task information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             }
 
             /// <summary>
-            /// <para>The current page number.</para>
+            /// <para>The current page number of the returned results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned.</para>
+            /// <para>The number of returned entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B3137727-7D6E-488C-BA21-0E034C38A879</para>

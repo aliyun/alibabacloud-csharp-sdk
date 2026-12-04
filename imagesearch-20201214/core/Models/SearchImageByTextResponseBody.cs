@@ -17,10 +17,10 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public SearchImageByTextResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class SearchImageByTextResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The action for the authentication request.</para>
+            /// <para>The action of the authentication request.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>imagesearch:SearchImageByText</para>
             /// </summary>
             [NameInMap("AuthAction")]
             [Validation(Required=false)]
@@ -57,20 +57,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The encrypted complete diagnostic message.</para>
+            /// <para>The encoded full diagnostic message.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxxx</para>
+            /// <para>Message</para>
             /// </summary>
             [NameInMap("EncodedDiagnosticMessage")]
             [Validation(Required=false)]
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>Valid values:</para>
+            /// <para>The type of the no-permission error. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ImplicitDeny: no policy is matched.</description></item>
-            /// <item><description>ExplicitDeny: an explicit Deny policy is matched.</description></item>
+            /// <item><description>ImplicitDeny: No policy is matched.</description></item>
+            /// <item><description>ExplicitDeny: A deny policy is explicitly matched.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string NoPermissionType { get; set; }
 
             /// <summary>
-            /// <para>The type of the policy that caused the access denial.</para>
+            /// <para>The type of the policy that causes the access denial.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PauseNotify</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? CategoryId { get; set; }
 
             /// <summary>
-            /// <para>The custom content defined by the user.</para>
+            /// <para>The custom content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zidingyi</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string CustomContent { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? IntAttr { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? IntAttr2 { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? IntAttr3 { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             /// <summary>
             /// <para>The image similarity score. Valid values: 0 to 1.</para>
             /// <remarks>
-            /// <para>You must upgrade the SDK to V3.1.1 to use this feature.</para>
+            /// <para>This field is available only after you upgrade the SDK to V3.1.1.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -193,40 +193,40 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public float? Score { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxx</para>
+            /// <para>Sample attribute value</para>
             /// </summary>
             [NameInMap("StrAttr")]
             [Validation(Required=false)]
             public string StrAttr { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxx</para>
+            /// <para>Sample attribute value</para>
             /// </summary>
             [NameInMap("StrAttr2")]
             [Validation(Required=false)]
             public string StrAttr2 { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxx</para>
+            /// <para>Sample attribute value</para>
             /// </summary>
             [NameInMap("StrAttr3")]
             [Validation(Required=false)]
             public string StrAttr3 { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxx</para>
+            /// <para>Sample attribute value</para>
             /// </summary>
             [NameInMap("StrAttr4")]
             [Validation(Required=false)]
@@ -235,10 +235,10 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         }
 
         /// <summary>
-        /// <para>The error code. Valid values:</para>
+        /// <para>The error code.</para>
         /// <list type="bullet">
-        /// <item><description>0: successful.</description></item>
-        /// <item><description>Non-zero value: failed.</description></item>
+        /// <item><description>0: Success.</description></item>
+        /// <item><description>Non-zero: Failure.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -249,14 +249,14 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The overview of the search results.</para>
+        /// <para>The summary of the search results.</para>
         /// </summary>
         [NameInMap("Head")]
         [Validation(Required=false)]
         public SearchImageByTextResponseBodyHead Head { get; set; }
         public class SearchImageByTextResponseBodyHead : TeaModel {
             /// <summary>
-            /// <para>The number of results returned.</para>
+            /// <para>The number of returned results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -267,6 +267,11 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 
             /// <summary>
             /// <para>The number of matched results in the instance.</para>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <item><description><b>[Deprecated]</b> This field is deprecated.</description></item>
+            /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>10000</para>
@@ -276,7 +281,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? DocsReturn { get; set; }
 
             /// <summary>
-            /// <para>The time consumed by the search, in milliseconds.</para>
+            /// <para>The time taken for the search, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>95</para>
@@ -298,7 +303,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string Msg { get; set; }
 
         /// <summary>
-        /// <para>The category information.</para>
+        /// <para>All category information.</para>
         /// </summary>
         [NameInMap("PicInfo")]
         [Validation(Required=false)]
@@ -346,7 +351,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

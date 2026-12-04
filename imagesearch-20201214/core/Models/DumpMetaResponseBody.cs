@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 {
     public class DumpMetaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned result of the task execution.</para>
+        /// <para>The task execution result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string DumpMetaStatus { get; set; }
 
             /// <summary>
-            /// <para>The task ID.</para>
+            /// <para>The ID of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>500</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>36C43E96-8F68-44AA-B1AF-B1F7AB94A6C1</para>

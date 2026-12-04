@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 {
     public class SearchImageByFilterResponseBody : TeaModel {
         /// <summary>
-        /// <para>The product description information returned.</para>
+        /// <para>The description information of all returned products.</para>
         /// </summary>
         [NameInMap("Auctions")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? CategoryId { get; set; }
 
             /// <summary>
-            /// <para>The user-defined content.</para>
+            /// <para>The custom content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zidingyi</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string CustomContent { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? IntAttr { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? IntAttr2 { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? IntAttr3 { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string ProductId { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string StrAttr { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string StrAttr2 { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string StrAttr3 { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -139,10 +139,10 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         }
 
         /// <summary>
-        /// <para>The error code.</para>
+        /// <para>The error code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: success.</description></item>
-        /// <item><description>Non-zero: failure.</description></item>
+        /// <item><description>0: The request is successful.</description></item>
+        /// <item><description>Non-zero: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string Msg { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B3137727-7D6E-488C-BA21-0E034C38A879</para>

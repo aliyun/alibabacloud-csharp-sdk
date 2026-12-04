@@ -10,9 +10,11 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 {
     public class CheckImageExistsRequest : TeaModel {
         /// <summary>
-        /// <para>Image Search instance name. Supports up to 20 characters.<br>If you have already purchased an Image Search instance, you can logon to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view it.<br>If you have not purchased an Image Search instance, see <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.  </para>
+        /// <para>The name of the Image Search instance. The name can be up to 20 characters in length.
+        /// If you have purchased an Image Search instance, you can log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
+        /// If you have not purchased an Image Search instance, refer to <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</para>
         /// <remarks>
-        /// <para>The instance name here is not the instance ID. Please distinguish between them when using.</para>
+        /// <para>The instance name is different from the instance ID. Make sure to distinguish between them.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>Image name.</para>
+        /// <para>The image name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +37,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string PicName { get; set; }
 
         /// <summary>
-        /// <para>Product ID.</para>
+        /// <para>The product ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

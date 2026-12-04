@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public DetailResponseBodyInstance Instance { get; set; }
         public class DetailResponseBodyInstance : TeaModel {
             /// <summary>
-            /// <para>The maximum image capacity of the plan. Unit: 10,000.</para>
+            /// <para>The capacity of the service plan. Unit: 10,000.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The QPS of the plan.</para>
+            /// <para>The QPS of the service plan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -58,8 +58,19 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 
             /// <summary>
             /// <para>The Image Search model.</para>
-            /// <para>&lt;props=&quot;intl&quot;&gt;Valid values: 0: product image search. 1: generic image search.
-            /// &lt;props=&quot;china&quot;&gt;Valid values: 0: product image search. 1: generic image search. 2: fabric search. 3 and 7: trademark search. 4: copyright search. 5: furniture search. 6: hardware search..</para>
+            /// <para>&lt;props=&quot;intl&quot;&gt;Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>0: product image search.</description></item>
+            /// <item><description>1: generic image search.
+            /// &lt;props=&quot;china&quot;&gt;Valid values:</description></item>
+            /// <item><description>0: product image search.</description></item>
+            /// <item><description>1: generic image search.</description></item>
+            /// <item><description>2: fabric search.</description></item>
+            /// <item><description>3 and 7: trademark search.</description></item>
+            /// <item><description>4: copyright search.</description></item>
+            /// <item><description>5: furniture search.</description></item>
+            /// <item><description>6: hardware search.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -111,7 +122,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

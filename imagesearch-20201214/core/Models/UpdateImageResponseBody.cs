@@ -12,9 +12,12 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         /// <summary>
         /// <para>The error code.</para>
         /// <list type="bullet">
-        /// <item><description>0: The request was successful.</description></item>
-        /// <item><description>Non-zero: The request failed.</description></item>
+        /// <item><description>0: Success.</description></item>
+        /// <item><description>Non-zero: Failure.</description></item>
         /// </list>
+        /// 
+        /// <b>Example:</b>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
@@ -22,6 +25,9 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 
         /// <summary>
         /// <para>The error message.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>success</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -29,13 +35,19 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 
         /// <summary>
         /// <para>The request ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>E0845DE6-52AF-4B50-9F15-51ED4044E6AB</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 {
     public class CompareSimilarByImageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The authentication response details.</para>
+        /// <para>The access denied details.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
         public CompareSimilarByImageResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class CompareSimilarByImageResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The action for the authentication request.</para>
+            /// <para>The action in the authorization request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxx</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>The authentication principal information.</para>
+            /// <para>The display name of the principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>111</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string AuthPrincipalDisplayName { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud account ID of the authentication principal.</para>
+            /// <para>The ID of the Alibaba Cloud account that owns the principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>222</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string AuthPrincipalOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The type of the authentication principal.</para>
+            /// <para>The type of the principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SubUser</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The encrypted diagnostic message.</para>
+            /// <para>The encoded complete diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>xxxxxx</para>
@@ -67,10 +67,10 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>Valid values:</para>
+            /// <para>The type of the no-permission error. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ImplicitDeny: no policy is matched.</description></item>
-            /// <item><description>ExplicitDeny: an explicit Deny policy is matched.</description></item>
+            /// <item><description>ImplicitDeny: No policy is matched.</description></item>
+            /// <item><description>ExplicitDeny: A Deny policy is explicitly matched.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string NoPermissionType { get; set; }
 
             /// <summary>
-            /// <para>The type of the policy that caused the access denial.</para>
+            /// <para>The type of the policy that causes the access denial.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AccountLevelIdentityBasedPolicy</para>
@@ -95,8 +95,8 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         /// <summary>
         /// <para>The error code. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: success.</description></item>
-        /// <item><description>Non-zero: failure.</description></item>
+        /// <item><description>0: The request is successful.</description></item>
+        /// <item><description>Non-zero: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The image similarity score. Valid values: 0 to 1.</para>
+        /// <para>The similarity score of the images. Valid values: 0 to 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.85</para>

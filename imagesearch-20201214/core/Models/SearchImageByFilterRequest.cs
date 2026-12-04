@@ -10,15 +10,14 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 {
     public class SearchImageByFilterRequest : TeaModel {
         /// <summary>
-        /// <para>The filter conditions. The operators supported by int_attr include in, not in, greater than (&gt;), greater than or equal to (&gt;=), less than (&lt;), less than or equal to (&lt;=), and equal to (=). The operators supported by str_attr include in, not in, equal to (=), and not equal to (!=). Multiple conditions can be connected by AND and OR.
-        /// Examples:</para>
+        /// <para>The filter conditions. The supported operators for int_attr are in, not in, greater than (&gt;), greater than or equal to (&gt;=), less than (&lt;), less than or equal to (&lt;=), and equal to (=). The supported operators for str_attr are in, not in, equal to (=), and not equal to (!=). You can use AND and OR to connect multiple conditions. Examples:</para>
         /// <list type="bullet">
         /// <item><description>int_attr &gt;= 100.</description></item>
         /// <item><description>str_attr != &quot;value1&quot;.</description></item>
         /// <item><description>int_attr = 1000 AND str_attr = &quot;value1&quot;.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>A maximum of 4,096 characters are supported.</para>
+        /// <para>The filter conditions can be up to 4,096 characters in length.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -30,11 +29,9 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string Filter { get; set; }
 
         /// <summary>
-        /// <para>The name of the Image Search instance. The name can be up to 20 characters in length.
-        /// If you have purchased an Image Search instance, you can log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance.
-        /// If you have not purchased an Image Search instance, see <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</para>
+        /// <para>The name of the Image Search instance. The name can be up to 20 characters in length. If you have purchased an Image Search instance, you can log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name. If you have not purchased an Image Search instance, refer to <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</para>
         /// <remarks>
-        /// <para>The instance name is not the instance ID. Make sure that you can distinguish between them.</para>
+        /// <para>The instance name is not the instance ID. Make sure to distinguish between them.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -56,7 +53,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public int? Num { get; set; }
 
         /// <summary>
-        /// <para>The start position of the results to return. Valid values: 0 to 499. Default value: 0.</para>
+        /// <para>The starting position of the results to return. Valid values: 0 to 499. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

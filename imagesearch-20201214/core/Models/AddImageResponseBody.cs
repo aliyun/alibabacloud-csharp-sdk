@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         /// <summary>
         /// <para>The error code.</para>
         /// <list type="bullet">
-        /// <item><description>0: success.</description></item>
-        /// <item><description>Non-zero: failure.</description></item>
+        /// <item><description>0: The request is successful.</description></item>
+        /// <item><description>Non-zero: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         /// <summary>
         /// <para>The error message.</para>
         /// <remarks>
-        /// <para>No data is returned for successful requests. Error messages are returned for failed requests.</para>
+        /// <para>No data is returned for a successful request. An error message is returned for a failed request.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public AddImageResponseBodyPicInfo PicInfo { get; set; }
         public class AddImageResponseBodyPicInfo : TeaModel {
             /// <summary>
-            /// <para>The information about all categories supported by the system.</para>
+            /// <para>All categories supported by the system.</para>
             /// </summary>
             [NameInMap("AllCategories")]
             [Validation(Required=false)]
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             }
 
             /// <summary>
-            /// <para>The category prediction result. If the user specifies a category in the request, the specified category is used.</para>
+            /// <para>The category prediction result. If a category is specified in the request, the specified category is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>88888888</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             /// <summary>
             /// <para>The collection of subject identification results.</para>
             /// <remarks>
-            /// <para>Upgrade to V3.1.1 or later to use this feature.</para>
+            /// <para>You must upgrade the SDK to V3.1.1 or later to use this parameter.</para>
             /// </remarks>
             /// </summary>
             [NameInMap("MultiRegion")]
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public List<AddImageResponseBodyPicInfoMultiRegion> MultiRegion { get; set; }
             public class AddImageResponseBodyPicInfoMultiRegion : TeaModel {
                 /// <summary>
-                /// <para>The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the user specifies a subject region in the request, the specified region is used.</para>
+                /// <para>The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 specifies the upper-left corner and x2,y2 specifies the lower-right corner. If a subject area is specified in the request, the specified subject area is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>94,691,206,650</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             }
 
             /// <summary>
-            /// <para>The subject identification result. The subject region of the image, in the format of <c>x1,x2,y1,y2</c>, where <c>x1,y1</c> is the upper-left point and <c>x2,y2</c> is the lower-right point. If the user specifies a subject region in the request, the specified region is used.</para>
+            /// <para>The subject identification result. The subject area of the image. The format is <c>x1,x2,y1,y2</c>, where <c>x1,y1</c> specifies the upper-left corner and <c>x2,y2</c> specifies the lower-right corner. If a subject area is specified in the request, the specified subject area is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>94,691,206,650</para>

@@ -1,3 +1,6 @@
+2026-12-04 Version: 4.3.2
+- Generated csharp 2020-12-14 for ImageSearch.
+
 2026-06-25 Version: 4.4.0
 - Support API SearchImageByFilter.
 

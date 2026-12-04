@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
 {
     public class SearchImageByPicResponseBody : TeaModel {
         /// <summary>
-        /// <para>The descriptions of all returned products.</para>
+        /// <para>The description information of all returned products.</para>
         /// </summary>
         [NameInMap("Auctions")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? CategoryId { get; set; }
 
             /// <summary>
-            /// <para>The user-defined content.</para>
+            /// <para>The custom content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zidingyi</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string CustomContent { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? IntAttr { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? IntAttr2 { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? IntAttr3 { get; set; }
 
             /// <summary>
-            /// <para>The integer type attribute.</para>
+            /// <para>The integer attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             /// <summary>
             /// <para>The image similarity score. Valid values: 0 to 1.</para>
             /// <remarks>
-            /// <para>You must upgrade to V3.1.1 to use this feature.</para>
+            /// <para>To use this field, you must upgrade the SDK to V3.1.1.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -113,13 +113,13 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             /// <para>The system scoring information.</para>
             /// <remarks>
             /// <list type="bullet">
-            /// <item><description>This field is deprecated. Use Score instead.</description></item>
+            /// <item><description><b>[Deprecated]</b> This field is deprecated. We recommend that you use Score.</description></item>
             /// </list>
             /// </remarks>
             /// <list type="bullet">
-            /// <item><description>SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A higher value indicates higher relevance to the query image. The scoring varies depending on the algorithm model.</description></item>
-            /// <item><description>When the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.</description></item>
-            /// <item><description>For other category values, the value range of SortExprValues is 0 to 5.37633353624177e+24. This score reaches its maximum when two images are identical.</description></item>
+            /// <item><description>SortExprValues is a semicolon-separated tuple. The first value indicates the relevance score of the image. A larger value indicates a higher relevance to the queried image. This varies based on the algorithm model.</description></item>
+            /// <item><description>If the category is 0 to 2, the value range of SortExprValues is 0 to 7.33136443711219e+24.</description></item>
+            /// <item><description>If the category is other values, the value range of SortExprValues is 0 to 5.37633353624177e+24. The score reaches the maximum value when the two images are exactly the same.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string SortExprValues { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string StrAttr { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string StrAttr2 { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public string StrAttr3 { get; set; }
 
             /// <summary>
-            /// <para>The string type attribute.</para>
+            /// <para>The string attribute.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -174,8 +174,8 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         /// <summary>
         /// <para>The error code.</para>
         /// <list type="bullet">
-        /// <item><description>0: successful.</description></item>
-        /// <item><description>Non-zero: failed.</description></item>
+        /// <item><description>0: Success.</description></item>
+        /// <item><description>Non-zero: Failure.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -186,14 +186,14 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The overview of the search results.</para>
+        /// <para>The summary of the search results.</para>
         /// </summary>
         [NameInMap("Head")]
         [Validation(Required=false)]
         public SearchImageByPicResponseBodyHead Head { get; set; }
         public class SearchImageByPicResponseBodyHead : TeaModel {
             /// <summary>
-            /// <para>The number of results returned.</para>
+            /// <para>The number of returned results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -203,7 +203,12 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? DocsFound { get; set; }
 
             /// <summary>
-            /// <para>The number of results matched in the instance.</para>
+            /// <para>The number of matched results in the instance.</para>
+            /// <remarks>
+            /// <list type="bullet">
+            /// <item><description><b>[Deprecated]</b> This field is deprecated.</description></item>
+            /// </list>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>10000</para>
@@ -213,7 +218,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public int? DocsReturn { get; set; }
 
             /// <summary>
-            /// <para>The search duration, in milliseconds.</para>
+            /// <para>The time taken for the search, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>95</para>
@@ -235,7 +240,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string Msg { get; set; }
 
         /// <summary>
-        /// <para>The information such as category prediction and subject identification results.</para>
+        /// <para>The information such as the category prediction and subject identification results.</para>
         /// </summary>
         [NameInMap("PicInfo")]
         [Validation(Required=false)]
@@ -271,7 +276,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             }
 
             /// <summary>
-            /// <para>The category prediction result. If the category is specified in the request, the value specified in the request is used.</para>
+            /// <para>The category prediction result. If a category is specified in the request, the specified category is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>88888888</para>
@@ -283,7 +288,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             /// <summary>
             /// <para>The collection of subject identification results.</para>
             /// <remarks>
-            /// <para>You must upgrade to V3.1.1 to use this feature.</para>
+            /// <para>To use this field, you must upgrade the SDK to V3.1.1.</para>
             /// </remarks>
             /// </summary>
             [NameInMap("MultiRegion")]
@@ -291,7 +296,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             public List<SearchImageByPicResponseBodyPicInfoMultiRegion> MultiRegion { get; set; }
             public class SearchImageByPicResponseBodyPicInfoMultiRegion : TeaModel {
                 /// <summary>
-                /// <para>The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the subject region is specified in the request, the value specified in the request is used.</para>
+                /// <para>The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 represents the upper-left corner and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>280,486,232,351</para>
@@ -303,7 +308,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
             }
 
             /// <summary>
-            /// <para>The subject identification result. The subject region of the image, in the format of x1,x2,y1,y2, where x1,y1 is the upper-left point and x2,y2 is the lower-right point. If the subject region is specified in the request, the value specified in the request is used.</para>
+            /// <para>The subject identification result. The subject area of the image. The format is x1,x2,y1,y2, where x1,y1 represents the upper-left corner and x2,y2 represents the lower-right corner. If a subject area is specified in the request, the specified subject area is used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>280,486,232,351</para>

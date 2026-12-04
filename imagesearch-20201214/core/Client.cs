@@ -18,20 +18,10 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "ImageSearch";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
-            this._endpointMap = new Dictionary<string, string>
-            {
-                {"eu-central-1", "imagesearch.eu-central-1.aliyuncs.com"},
-                {"cn-shenzhen", "imagesearch.cn-shenzhen.aliyuncs.com"},
-                {"cn-shanghai", "imagesearch.cn-shanghai.aliyuncs.com"},
-                {"cn-hongkong", "imagesearch.cn-hongkong.aliyuncs.com"},
-                {"cn-hangzhou", "imagesearch.cn-hangzhou.aliyuncs.com"},
-                {"cn-beijing", "imagesearch.cn-beijing.aliyuncs.com"},
-                {"ap-southeast-2", "imagesearch.ap-southeast-2.aliyuncs.com"},
-                {"ap-southeast-1", "imagesearch.ap-southeast-1.aliyuncs.com"},
-                {"ap-south-1", "imagesearch.ap-south-1.aliyuncs.com"},
-                {"ap-northeast-1", "imagesearch.ap-northeast-1.aliyuncs.com"},
-            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("imagesearch", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -259,16 +249,16 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.</para>
+        /// <para>Adds image information to an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation adds image information to an Image Search instance.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-        /// Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+        /// For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -370,16 +360,16 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.</para>
+        /// <para>Adds image information to an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation adds image information to an Image Search instance.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-        /// Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+        /// For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -481,16 +471,16 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.</para>
+        /// <para>Adds image information to an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation adds image information to an Image Search instance.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-        /// Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+        /// For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -508,16 +498,16 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the AddImage operation, which adds image information to an Image Search instance.</para>
+        /// <para>Adds image information to an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation adds image information to an Image Search instance.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>An instance with a maximum image capacity of 100,000 has a default concurrency of 1, which means that a maximum of 1 image addition request can be processed per second.
-        /// Instances with other image capacities have a default concurrency of 5, which means that a maximum of 5 image addition requests can be processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>For an instance with a maximum image capacity of 100,000, the default concurrency is 1. This means the instance can process up to 1 image addition request per second.
+        /// For instances with other image capacities, the default concurrency is 5. This means the instance can process up to 5 image addition requests per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -614,7 +604,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -622,7 +612,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 addImageReq.PicContent = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             AddImageResponse addImageResp = AddImageWithOptions(addImageReq, runtime);
@@ -710,7 +700,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -718,7 +708,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 addImageReq.PicContent = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             AddImageResponse addImageResp = await AddImageWithOptionsAsync(addImageReq, runtime);
@@ -727,17 +717,17 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>CheckImageExists</para>
+        /// <para>Checks whether an image exists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>How-To</h2>
-        /// <para>This API is used to query image information in an Image Search instance based on an image.</para>
-        /// <h2>QPS Limit</h2>
-        /// <para>The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.</para>
-        /// <h3>SDK Version Guide</h3>
-        /// <para>Upgrade the Image SDK to version V3.1.1 to use the &quot;subject identification&quot; and &quot;similarity score&quot; features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries image information in an Image Search instance based on an image.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -787,17 +777,17 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>CheckImageExists</para>
+        /// <para>Checks whether an image exists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>How-To</h2>
-        /// <para>This API is used to query image information in an Image Search instance based on an image.</para>
-        /// <h2>QPS Limit</h2>
-        /// <para>The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.</para>
-        /// <h3>SDK Version Guide</h3>
-        /// <para>Upgrade the Image SDK to version V3.1.1 to use the &quot;subject identification&quot; and &quot;similarity score&quot; features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries image information in an Image Search instance based on an image.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -847,17 +837,17 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>CheckImageExists</para>
+        /// <para>Checks whether an image exists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>How-To</h2>
-        /// <para>This API is used to query image information in an Image Search instance based on an image.</para>
-        /// <h2>QPS Limit</h2>
-        /// <para>The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.</para>
-        /// <h3>SDK Version Guide</h3>
-        /// <para>Upgrade the Image SDK to version V3.1.1 to use the &quot;subject identification&quot; and &quot;similarity score&quot; features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries image information in an Image Search instance based on an image.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -875,17 +865,17 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>CheckImageExists</para>
+        /// <para>Checks whether an image exists.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>How-To</h2>
-        /// <para>This API is used to query image information in an Image Search instance based on an image.</para>
-        /// <h2>QPS Limit</h2>
-        /// <para>The default maximum queries per second (QPS) for query operations can be viewed in the console. It corresponds to the Visit Frequency (QPS) you selected when purchasing the instance. Supported QPS values are 1, 5, and 10.</para>
-        /// <h3>SDK Version Guide</h3>
-        /// <para>Upgrade the Image SDK to version V3.1.1 to use the &quot;subject identification&quot; and &quot;similarity score&quot; features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries image information in an Image Search instance based on an image.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -903,7 +893,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Compares two images and returns a similarity score.</para>
+        /// <para>Compares the similarity between two images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -953,7 +943,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Compares two images and returns a similarity score.</para>
+        /// <para>Compares the similarity between two images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1003,7 +993,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Compares two images and returns a similarity score.</para>
+        /// <para>Compares the similarity between two images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1021,7 +1011,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Compares two images and returns a similarity score.</para>
+        /// <para>Compares the similarity between two images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1118,7 +1108,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1126,7 +1116,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 compareSimilarByImageReq.PrimaryPicContent = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecondaryPicContentObject))
@@ -1144,7 +1134,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1152,7 +1142,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 compareSimilarByImageReq.SecondaryPicContent = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             CompareSimilarByImageResponse compareSimilarByImageResp = CompareSimilarByImageWithOptions(compareSimilarByImageReq, runtime);
@@ -1240,7 +1230,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1248,7 +1238,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 compareSimilarByImageReq.PrimaryPicContent = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecondaryPicContentObject))
@@ -1266,7 +1256,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -1274,7 +1264,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 compareSimilarByImageReq.SecondaryPicContent = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             CompareSimilarByImageResponse compareSimilarByImageResp = await CompareSimilarByImageWithOptionsAsync(compareSimilarByImageReq, runtime);
@@ -1283,20 +1273,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.</para>
+        /// <para>Deletes image information from an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to delete image information from an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation deletes image information from an Image Search instance.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.</description></item>
+        /// <item><description>If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.</description></item>
         /// </list>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1354,20 +1344,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.</para>
+        /// <para>Deletes image information from an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to delete image information from an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation deletes image information from an Image Search instance.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.</description></item>
+        /// <item><description>If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.</description></item>
         /// </list>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1425,20 +1415,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.</para>
+        /// <para>Deletes image information from an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to delete image information from an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation deletes image information from an Image Search instance.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.</description></item>
+        /// <item><description>If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.</description></item>
         /// </list>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1456,20 +1446,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the DeleteImage operation, which is used to delete image information from an Image Search instance.</para>
+        /// <para>Deletes image information from an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to delete image information from an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation deletes image information from an Image Search instance.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If the specified image does not exist in the Image Search instance, this operation still returns a success response. Do not use the response to determine whether the image exists.</description></item>
+        /// <item><description>If the specified image does not exist in the Image Search instance, the operation still returns a success response. You cannot use the response to determine whether the image exists.</description></item>
         /// </list>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for delete operations is 20, which means a maximum of 20 delete requests can be processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for delete operations is 20. This means that a maximum of 20 delete requests can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1487,18 +1477,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.</para>
+        /// <para>Queries the information about an Image Search instance by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation queries instance information from an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the information about an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1540,18 +1530,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.</para>
+        /// <para>Queries the information about an Image Search instance by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation queries instance information from an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the information about an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1593,18 +1583,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.</para>
+        /// <para>Queries the information about an Image Search instance by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation queries instance information from an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the information about an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1622,18 +1612,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the Detail operation, which queries information about an Image Search instance by name.</para>
+        /// <para>Queries the information about an Image Search instance by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation queries instance information from an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the information about an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1651,20 +1641,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.</para>
+        /// <para>Creates a metadata export task for an Image Search instance based on the instance name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation submits a metadata export task to an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <para>The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.</para>
         /// <remarks>
-        /// <para>You cannot submit a new metadata export task while the previous metadata export task is still in progress.</para>
+        /// <para>You cannot submit a new metadata export task until the previous one is completed.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1707,20 +1697,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.</para>
+        /// <para>Creates a metadata export task for an Image Search instance based on the instance name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation submits a metadata export task to an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <para>The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.</para>
         /// <remarks>
-        /// <para>You cannot submit a new metadata export task while the previous metadata export task is still in progress.</para>
+        /// <para>You cannot submit a new metadata export task until the previous one is completed.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1763,20 +1753,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.</para>
+        /// <para>Creates a metadata export task for an Image Search instance based on the instance name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation submits a metadata export task to an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <para>The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.</para>
         /// <remarks>
-        /// <para>You cannot submit a new metadata export task while the previous metadata export task is still in progress.</para>
+        /// <para>You cannot submit a new metadata export task until the previous one is completed.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1795,20 +1785,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the DumpMeta operation, which creates a metadata export task for Image Search by name.</para>
+        /// <para>Creates a metadata export task for an Image Search instance based on the instance name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation submits a metadata export task to an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for submit operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <para>The default concurrency for the submit operation is 1. A maximum of one request can be processed per second.</para>
         /// <remarks>
-        /// <para>You cannot submit a new metadata export task while the previous metadata export task is still in progress.</para>
+        /// <para>You cannot submit a new metadata export task until the previous one is completed.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1827,18 +1817,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.</para>
+        /// <para>Queries the metadata export tasks in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation queries metadata export tasks in an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for query operations is 1. A maximum of one request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1892,18 +1882,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.</para>
+        /// <para>Queries the metadata export tasks in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation queries metadata export tasks in an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for query operations is 1. A maximum of one request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1957,18 +1947,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.</para>
+        /// <para>Queries the metadata export tasks in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation queries metadata export tasks in an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for query operations is 1. A maximum of one request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1986,18 +1976,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the DumpMetaList operation, which queries the list of metadata export tasks in an Image Search instance.</para>
+        /// <para>Queries the metadata export tasks in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Usage notes</h2>
         /// <para>This operation queries metadata export tasks in an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for query operations is 1. A maximum of one request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2015,20 +2005,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.</para>
+        /// <para>Creates a batch task for an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to submit a batch task to an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation submits a batch task to an Image Search instance.</para>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;For more information about the product or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us by using DingTalk group 35035130.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
+        /// <h2>QPS limits</h2>
         /// <para>Only one batch task can run at a time.</para>
         /// <remarks>
-        /// <para>You cannot submit a new batch task until the previous batch task is complete.</para>
+        /// <para>You cannot submit a new batch task if the previous batch task is not completed.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2083,20 +2073,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.</para>
+        /// <para>Creates a batch task for an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to submit a batch task to an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation submits a batch task to an Image Search instance.</para>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;For more information about the product or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us by using DingTalk group 35035130.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
+        /// <h2>QPS limits</h2>
         /// <para>Only one batch task can run at a time.</para>
         /// <remarks>
-        /// <para>You cannot submit a new batch task until the previous batch task is complete.</para>
+        /// <para>You cannot submit a new batch task if the previous batch task is not completed.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2151,20 +2141,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.</para>
+        /// <para>Creates a batch task for an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to submit a batch task to an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation submits a batch task to an Image Search instance.</para>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;For more information about the product or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us by using DingTalk group 35035130.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
+        /// <h2>QPS limits</h2>
         /// <para>Only one batch task can run at a time.</para>
         /// <remarks>
-        /// <para>You cannot submit a new batch task until the previous batch task is complete.</para>
+        /// <para>You cannot submit a new batch task if the previous batch task is not completed.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2183,20 +2173,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the syntax and provides examples of the IncreaseInstance operation, which is used to create a batch task for an Image Search instance by name.</para>
+        /// <para>Creates a batch task for an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to submit a batch task to an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation submits a batch task to an Image Search instance.</para>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;For more information about the product or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us by using DingTalk group 35035130.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
+        /// <h2>QPS limits</h2>
         /// <para>Only one batch task can run at a time.</para>
         /// <remarks>
-        /// <para>You cannot submit a new batch task until the previous batch task is complete.</para>
+        /// <para>You cannot submit a new batch task if the previous batch task is not completed.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2215,18 +2205,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.</para>
+        /// <para>Queries the batch tasks in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to query batch tasks in an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries batch tasks in an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2288,18 +2278,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.</para>
+        /// <para>Queries the batch tasks in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to query batch tasks in an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries batch tasks in an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2361,18 +2351,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.</para>
+        /// <para>Queries the batch tasks in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to query batch tasks in an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries batch tasks in an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2390,18 +2380,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of batch tasks in an Image Search instance by calling the IncreaseList operation. This topic describes the syntax and provides examples.</para>
+        /// <para>Queries the batch tasks in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to query batch tasks in an Image Search instance.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries batch tasks in an Image Search instance.</para>
         /// <remarks>
-        /// <para>For more product details or technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for query operations is 1, which means a maximum of 1 request is processed per second.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The default concurrency for query operations is 1. A maximum of 1 request can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2419,7 +2409,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.</para>
+        /// <para>This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2473,7 +2463,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.</para>
+        /// <para>This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2527,7 +2517,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.</para>
+        /// <para>This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2545,7 +2535,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchImageByFilter, which is used to query image information in an Image Search instance based on filter conditions.</para>
+        /// <para>This topic describes the syntax and examples of SearchImageByFilter, which is used to perform a conditional query for image information in an Image Search instance based on filter conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2563,18 +2553,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.</para>
+        /// <para>Queries image information in an Image Search instance by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Operation description</h3>
+        /// <h3>Usage notes</h3>
         /// <para>This operation queries image information in an Image Search instance by name (ProductId and PicName).</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h3>QPS limit</h3>
-        /// <para>The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2650,18 +2640,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.</para>
+        /// <para>Queries image information in an Image Search instance by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Operation description</h3>
+        /// <h3>Usage notes</h3>
         /// <para>This operation queries image information in an Image Search instance by name (ProductId and PicName).</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h3>QPS limit</h3>
-        /// <para>The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2737,18 +2727,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.</para>
+        /// <para>Queries image information in an Image Search instance by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Operation description</h3>
+        /// <h3>Usage notes</h3>
         /// <para>This operation queries image information in an Image Search instance by name (ProductId and PicName).</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h3>QPS limit</h3>
-        /// <para>The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2766,18 +2756,18 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of the SearchByName operation, which is used to query image information in an Image Search instance by name.</para>
+        /// <para>Queries image information in an Image Search instance by name.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Operation description</h3>
+        /// <h3>Usage notes</h3>
         /// <para>This operation queries image information in an Image Search instance by name (ProductId and PicName).</para>
         /// <remarks>
-        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h3>QPS limit</h3>
-        /// <para>The default maximum query rate can be viewed in the console. It is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
+        /// <h3>QPS limits</h3>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your purchase and supports 1 QPS, 5 QPS, and 10 QPS.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2795,20 +2785,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.</para>
+        /// <para>Queries the information about images in an Image Search instance based on a specified image.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to search for image information in an Image Search instance by image.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the information about images in an Image Search instance based on a specified image.</para>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
-        /// <h3>SDK version description</h3>
-        /// <para>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2888,20 +2878,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.</para>
+        /// <para>Queries the information about images in an Image Search instance based on a specified image.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to search for image information in an Image Search instance by image.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the information about images in an Image Search instance based on a specified image.</para>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
-        /// <h3>SDK version description</h3>
-        /// <para>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2981,20 +2971,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.</para>
+        /// <para>Queries the information about images in an Image Search instance based on a specified image.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to search for image information in an Image Search instance by image.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the information about images in an Image Search instance based on a specified image.</para>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
-        /// <h3>SDK version description</h3>
-        /// <para>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3012,20 +3002,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchByPic, which is used to search for image information in an Image Search instance by image.</para>
+        /// <para>Queries the information about images in an Image Search instance based on a specified image.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to search for image information in an Image Search instance by image.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the information about images in an Image Search instance based on a specified image.</para>
         /// <remarks>
-        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through DingTalk group (35035130).</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value that you selected when you made the purchase. The supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
-        /// <h3>SDK version description</h3>
-        /// <para>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is based on your selection at the time of purchase. Supported values are 1, 5, and 10.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>The Image Search SDK is upgraded to V3.1.1, which supports the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3122,7 +3112,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -3130,7 +3120,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 searchImageByPicReq.PicContent = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             SearchImageByPicResponse searchImageByPicResp = SearchImageByPicWithOptions(searchImageByPicReq, runtime);
@@ -3218,7 +3208,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -3226,7 +3216,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 searchImageByPicReq.PicContent = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             SearchImageByPicResponse searchImageByPicResp = await SearchImageByPicWithOptionsAsync(searchImageByPicReq, runtime);
@@ -3235,20 +3225,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.</para>
+        /// <para>Queries the image information in an Image Search instance based on text.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.</para>
         /// <remarks>
         /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
-        /// <h3>SDK version description</h3>
-        /// <para>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3316,20 +3306,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.</para>
+        /// <para>Queries the image information in an Image Search instance based on text.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.</para>
         /// <remarks>
         /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
-        /// <h3>SDK version description</h3>
-        /// <para>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3397,20 +3387,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.</para>
+        /// <para>Queries the image information in an Image Search instance based on text.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.</para>
         /// <remarks>
         /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
-        /// <h3>SDK version description</h3>
-        /// <para>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3428,20 +3418,20 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>This topic describes the syntax and examples of SearchImageByText, which is used to search for image information in an Image Search instance based on text.</para>
+        /// <para>Queries the image information in an Image Search instance based on text.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>This operation is used to search for image information in an Image Search instance based on text. This operation is available only for instances whose service type is product multimodal search.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the image information in an Image Search instance based on text. This operation is available only for instances whose service type is multimodal product search.</para>
         /// <remarks>
         /// <para>&lt;props=&quot;china&quot;&gt;For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</para>
         /// </remarks>
-        /// <h2>QPS limit</h2>
-        /// <para>You can view the default maximum access frequency for query operations in the console. The frequency is the QPS value you selected at the time of purchase. Currently supported values are 1 QPS, 5 QPS, and 10 QPS.</para>
-        /// <h3>SDK version description</h3>
-        /// <para>Upgrade the Image Search SDK to V3.1.1 to use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>You can view the default maximum queries per second (QPS) for query operations in the console. The QPS is the value that you selected when you purchased the instance. Valid values: 1, 5, and 10.</para>
+        /// <h3>SDK version notes</h3>
+        /// <para>If you upgrade the Image Search SDK to V3.1.1, you can use the multi-subject identification and similarity score features. For more information, see <a href="https://help.aliyun.com/document_detail/179188.html">Java SDK</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3459,27 +3449,27 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the image information in an Image Search instance.</para>
+        /// <para>Modifies the image information in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Usage notes</h2>
-        /// <para>This operation updates the image information in an Image Search instance based on the product ID and image name.</para>
+        /// <para>This operation modifies image information in an Image Search instance based on the product ID and image name.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The instance must meet the creation date requirements.
+        /// <item><description>The instance must meet specific creation time requirements.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+        /// <item><description>Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.</description></item>
-        /// <item><description>For more information about the product and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</description></item>
+        /// <item><description>Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.</description></item>
+        /// <item><description>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.</para>
+        /// <para>The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3567,27 +3557,27 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the image information in an Image Search instance.</para>
+        /// <para>Modifies the image information in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Usage notes</h2>
-        /// <para>This operation updates the image information in an Image Search instance based on the product ID and image name.</para>
+        /// <para>This operation modifies image information in an Image Search instance based on the product ID and image name.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The instance must meet the creation date requirements.
+        /// <item><description>The instance must meet specific creation time requirements.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+        /// <item><description>Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.</description></item>
-        /// <item><description>For more information about the product and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</description></item>
+        /// <item><description>Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.</description></item>
+        /// <item><description>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.</para>
+        /// <para>The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3675,27 +3665,27 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the image information in an Image Search instance.</para>
+        /// <para>Modifies the image information in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Usage notes</h2>
-        /// <para>This operation updates the image information in an Image Search instance based on the product ID and image name.</para>
+        /// <para>This operation modifies image information in an Image Search instance based on the product ID and image name.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The instance must meet the creation date requirements.
+        /// <item><description>The instance must meet specific creation time requirements.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+        /// <item><description>Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.</description></item>
-        /// <item><description>For more information about the product and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</description></item>
+        /// <item><description>Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.</description></item>
+        /// <item><description>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.</para>
+        /// <para>The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3713,27 +3703,27 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the image information in an Image Search instance.</para>
+        /// <para>Modifies the image information in an Image Search instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Usage notes</h2>
-        /// <para>This operation updates the image information in an Image Search instance based on the product ID and image name.</para>
+        /// <para>This operation modifies image information in an Image Search instance based on the product ID and image name.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The instance must meet the creation date requirements.
+        /// <item><description>The instance must meet specific creation time requirements.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
         /// </list>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Instances created after June 2021 in the Shanghai and Hangzhou regions are supported. Instances in other regions can be used normally.
+        /// <item><description>Instances created in the China (Shanghai) and China (Hangzhou) regions after June 2021 are supported. Instances in other regions are supported as usual.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
-        /// <item><description>Instances created after December 2021 in the Singapore region are supported. Instances in other regions are currently unavailable.</description></item>
-        /// <item><description>For more information about the product and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</description></item>
+        /// <item><description>Instances created in the Singapore region after December 2021 are supported. Instances in other regions are not supported.</description></item>
+        /// <item><description>For more product details and technical support, click <a href="https://www.aliyun.com/core/online-consult?from=aZgW6LJHr2">Online Consultation</a> or contact us through the DingTalk group (35035130).</description></item>
         /// </list>
         /// <h2>QPS limit</h2>
-        /// <para>The default concurrency for update operations is 20, which means that a maximum of 20 requests can be processed per second.</para>
+        /// <para>The default concurrency for update operations is 20, which means a maximum of 20 requests can be processed per second.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3747,6 +3737,30 @@ namespace AlibabaCloud.SDK.ImageSearch20201214
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateImageWithOptionsAsync(request, runtime);
+        }
+
+        public Dictionary<string, object> _uploadOSSObject(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return PostOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return _postOSSObject(bucketName, form, runtime);
+        }
+
+        public async Task<Dictionary<string, object>> _uploadOSSObjectAsync(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return await PostOSSObjectWithURLAsync(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return await _postOSSObjectAsync(bucketName, form, runtime);
         }
 
     }

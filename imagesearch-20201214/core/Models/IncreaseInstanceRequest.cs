@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         /// <summary>
         /// <para>The name of the bucket.</para>
         /// <remarks>
-        /// <para>Only a bucket in the same region as the instance is supported.</para>
+        /// <para>Only buckets in the same region as the instance are supported.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -34,11 +34,11 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string CallbackAddress { get; set; }
 
         /// <summary>
-        /// <para>The name of the Image Search instance. The name can be up to 20 characters in length.
-        /// If you have purchased an Image Search instance, log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
+        /// <para>The name of the Image Search instance. The name can contain up to 20 characters.
+        /// If you have already purchased an Image Search instance, log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
         /// If you have not purchased an Image Search instance, refer to <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</para>
         /// <remarks>
-        /// <para>The instance name is not the instance ID. Make sure that you distinguish between the two.</para>
+        /// <para>The instance name is different from the instance ID. Make sure to distinguish between them.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -50,9 +50,9 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The absolute path of the increment.meta file in OSS. The path must start with a forward slash (/) and must not end with a forward slash (/).</para>
+        /// <para>The absolute path of the increment.meta file in OSS. The path must start with a forward slash (/) and must not end with a forward slash.</para>
         /// <remarks>
-        /// <para>Prepare the increment.meta file in advance. For more information, see <a href="https://help.aliyun.com/document_detail/66580.html">Batch operations</a>.</para>
+        /// <para>You must prepare the increment.meta file in advance. For more information, see <a href="https://help.aliyun.com/document_detail/66580.html">Batch operations</a>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

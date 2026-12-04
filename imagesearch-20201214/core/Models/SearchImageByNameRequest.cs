@@ -14,11 +14,11 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         /// <list type="bullet">
         /// <item><description>For product image search, if you specify a category, the specified category is used. If you do not specify a category, the system predicts the category. You can obtain the predicted category from the response.
         /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>For fabric, trademark, generic, home furnishing, and industrial hardware searches, the system sets the category to 88888888 regardless of whether you specify a category.</description></item>
+        /// <item><description>For cloth, trademark, generic, furniture, and industrial hardware search, the system sets the category to 88888888 regardless of whether a category is specified.</description></item>
         /// </list>
         /// <para>&lt;props=&quot;intl&quot;&gt;</para>
         /// <list type="bullet">
-        /// <item><description>For generic image search, the system sets the category to 88888888 regardless of whether you specify a category..</description></item>
+        /// <item><description>For generic image search, the system sets the category to 88888888 regardless of whether a category is specified.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -29,9 +29,9 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public int? CategoryId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to deduplicate results based on ProductId.</para>
+        /// <para>Specifies whether to deduplicate data based on the ProductId parameter.</para>
         /// <remarks>
-        /// <para>Set this parameter to true to enable deduplication.</para>
+        /// <para>This parameter takes effect only when it is set to true.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public bool? DistinctProductId { get; set; }
 
         /// <summary>
-        /// <para>The filter condition. The int_attr field supports the following operators: in, not in, greater than (&gt;), greater than or equal to (&gt;=), less than (&lt;), less than or equal to (&lt;=), and equal to (=). The str_attr field supports the following operators: in, not in, equal to (=), and not equal to (!=). Multiple conditions can be connected by using AND and OR.
+        /// <para>The filter condition. The int_attr parameter supports the following operators: in, not in, greater than (&gt;), greater than or equal to (&gt;=), less than (&lt;), less than or equal to (&lt;=), and equal to (=). The str_attr parameter supports the following operators: in, not in, equal to (=), and not equal to (!=). You can use AND and OR to connect multiple conditions.
         /// Examples:</para>
         /// <list type="bullet">
         /// <item><description>int_attr&gt;=100.</description></item>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         /// <item><description>int_attr=1000 AND str_attr=&quot;value1&quot;.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>The maximum length is 4,096 characters.</para>
+        /// <para>The filter condition can be up to 4,096 characters in length.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         /// If you have purchased an Image Search instance, log on to the <a href="https://imagesearch.console.aliyun.com/">Image Search console</a> to view the instance name.
         /// If you have not purchased an Image Search instance, refer to <a href="https://help.aliyun.com/document_detail/179178.html">Activate the service</a> and <a href="https://help.aliyun.com/document_detail/66569.html">Create an instance</a>.</para>
         /// <remarks>
-        /// <para>The instance name is not the instance ID. Make sure you distinguish between them.</para>
+        /// <para>The instance name is different from the instance ID. Make sure to distinguish between them.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string ProductId { get; set; }
 
         /// <summary>
-        /// <para>The similarity score threshold. If you specify this parameter, only images with a similarity score greater than or equal to the threshold are returned. Valid values: 0.00 to 1.00. Up to two decimal places are supported. Default value: 0.00.</para>
+        /// <para>The similarity score threshold. If you specify this parameter, only images with a similarity score greater than or equal to the threshold are returned. Valid values: 0.00 to 1.00. The value can be accurate to two decimal places. Default value: 0.00.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.50</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.ImageSearch20201214.Models
         public string ScoreThreshold { get; set; }
 
         /// <summary>
-        /// <para>The start position of the results to return. Valid values: 0 to 499. Default value: 0.</para>
+        /// <para>The starting position of the results to return. Valid values: 0 to 499. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
