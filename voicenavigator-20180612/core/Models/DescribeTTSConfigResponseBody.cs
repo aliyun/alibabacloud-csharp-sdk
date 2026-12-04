@@ -47,12 +47,16 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         /// <para>The iFLYTEK engine parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Voice\&quot;:\&quot;aisjinger\&quot;}</para>
+        /// <para>{&quot;Voice&quot;:&quot;aisjinger&quot;}</para>
         /// </summary>
         [NameInMap("EngineXunfei")]
         [Validation(Required=false)]
         public string EngineXunfei { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>{&quot;isVoiceStudio&quot;:&quot;true&quot;,&quot;thirdVoiceConfigUuid&quot;:&quot;6c876a0569c59fcbb08978c95cd895a9&quot;}</para>
+        /// </summary>
         [NameInMap("ExtParams")]
         [Validation(Required=false)]
         public string ExtParams { get; set; }
@@ -101,7 +105,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         /// <para>The TTS correction dictionary.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;pronunciation\&quot;:\&quot;huanqian\&quot;,\&quot;word\&quot;:\&quot;huaiqian\&quot;}]</para>
+        /// <para>[{&quot;pronunciation&quot;:&quot;huanqian&quot;,&quot;word&quot;:&quot;huaiqian&quot;}]</para>
         /// </summary>
         [NameInMap("TtsOverrides")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
 {
     public class ListInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The instance array.</para>
+        /// <para>The array of instances.</para>
         /// </summary>
         [NameInMap("Instances")]
         [Validation(Required=false)]
@@ -64,6 +64,16 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
             public string InstanceId { get; set; }
 
             /// <summary>
+            /// <para>The configured concurrency upper limit for the navigation instance. The value equals the sum of the guaranteed concurrency, valid subscribed shared concurrency, and valid hybrid shared concurrency. This value does not represent the real-time remaining concurrency. If the upper-level concurrency configuration is insufficient to cover the configured guaranteed concurrency, this parameter returns -1.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>20</para>
+            /// </summary>
+            [NameInMap("MaxAvailableConcurrency")]
+            [Validation(Required=false)]
+            public long? MaxAvailableConcurrency { get; set; }
+
+            /// <summary>
             /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
@@ -77,7 +87,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
             /// <para>The operator.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>Zhang San</para>
             /// </summary>
             [NameInMap("ModifyUserName")]
             [Validation(Required=false)]
@@ -111,6 +121,26 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
             public List<string> Numbers { get; set; }
 
             /// <summary>
+            /// <para>Specifies whether the navigation instance is allowed to use the subscribed shared concurrency of the associated Cloud Call Center instance. A value of true indicates that the navigation instance is allowed to use the shared concurrency. A value of false indicates that the navigation instance does not use the shared concurrency.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("SharedConcurrencyEnabled")]
+            [Validation(Required=false)]
+            public bool? SharedConcurrencyEnabled { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether the navigation instance is allowed to use the hybrid billing shared concurrency. This parameter returns true only when the tenant uses the hybrid billing mode and both the associated Cloud Call Center instance and the navigation instance have hybrid sharing enabled. Otherwise, this parameter returns false.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
+            [NameInMap("SharedHybridConcurrencyEnabled")]
+            [Validation(Required=false)]
+            public bool? SharedHybridConcurrencyEnabled { get; set; }
+
+            /// <summary>
             /// <para>The instance status.</para>
             /// 
             /// <b>Example:</b>
@@ -121,10 +151,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The instance ID.</para>
-            /// <remarks>
-            /// <para>If UnionSource is set to CCC, UnionInstanceId is the instance ID of Cloud Call Center.</para>
-            /// </remarks>
+            /// <para>The instance ID. If UnionSource is set to CCC, this parameter indicates the ID of the Cloud Call Center instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zhyl</para>

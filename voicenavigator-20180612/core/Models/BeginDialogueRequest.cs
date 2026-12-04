@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         /// <para>The session context.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;channelId\&quot;:\&quot;fe2559d3-5fc9-4fa5-8314-32b9f762791d\&quot;}</para>
+        /// <para>{&quot;channelId&quot;:&quot;fe2559d3-5fc9-4fa5-8314-32b9f762791d&quot;}</para>
         /// </summary>
         [NameInMap("InitialContext")]
         [Validation(Required=false)]

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string ChatbotName { get; set; }
 
         /// <summary>
-        /// <para>The instance ID.</para>
+        /// <para>The navigation instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,14 +40,32 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         [Validation(Required=false)]
         public string InstanceId { get; set; }
 
+        /// <summary>
+        /// <para>The natural language understanding (NLU) service parameters, represented as a JSON object string. The specific content varies based on the service type used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;isCCCAgent&quot;:false,&quot;agentId&quot;:&quot;2983269&quot;,&quot;agentKey&quot;:&quot;02c067813310259ba3e143c5c41a3d58&quot;,&quot;agentLlm&quot;:&quot;true&quot;}</para>
+        /// </summary>
         [NameInMap("NluServiceParamsJson")]
         [Validation(Required=false)]
         public string NluServiceParamsJson { get; set; }
 
+        /// <summary>
+        /// <para>The natural language understanding (NLU) service type.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CCC_AUTHORIZED</para>
+        /// </summary>
         [NameInMap("NluServiceType")]
         [Validation(Required=false)]
         public string NluServiceType { get; set; }
 
+        /// <summary>
+        /// <para>The integration source of the associated instance. Set the value to CCC when integrating with Cloud Call Center.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CCC</para>
+        /// </summary>
         [NameInMap("UnionSource")]
         [Validation(Required=false)]
         public string UnionSource { get; set; }

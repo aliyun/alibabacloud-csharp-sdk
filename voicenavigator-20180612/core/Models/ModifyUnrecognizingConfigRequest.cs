@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>I don\&quot;t understand what you mean, please say it again</para>
+        /// <para>I don&quot;t understand what you mean, please say it again</para>
         /// </summary>
         [NameInMap("Prompt")]
         [Validation(Required=false)]

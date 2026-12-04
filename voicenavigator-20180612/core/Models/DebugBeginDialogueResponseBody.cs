@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         /// <para>The parameters of the action instruction.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;predictStopLongPauseConfig&quot;:&quot;{\&quot;NoSemantics\&quot;:1800, \&quot;PauseIntent\&quot;:2500, \&quot;IncompleteSemantics\&quot;:2000}&quot;,&quot;predictStopNluResponseMinTime&quot;:400,&quot;streamEnd&quot;:true,&quot;predictStopNluResponseMiddleWaitTime&quot;:5000,&quot;asrMaxEndSilence&quot;:600,&quot;predictStopAsrDelay&quot;:250,&quot;asrMaxBeginSilence&quot;:5000,&quot;predictStopVad&quot;:300,&quot;predictStopLongPause&quot;:1400,&quot;enableStreamChat&quot;:true}</para>
+        /// <para>{&quot;predictStopLongPauseConfig&quot;:&quot;{&quot;NoSemantics&quot;:1800, &quot;PauseIntent&quot;:2500, &quot;IncompleteSemantics&quot;:2000}&quot;,&quot;predictStopNluResponseMinTime&quot;:400,&quot;streamEnd&quot;:true,&quot;predictStopNluResponseMiddleWaitTime&quot;:5000,&quot;asrMaxEndSilence&quot;:600,&quot;predictStopAsrDelay&quot;:250,&quot;asrMaxBeginSilence&quot;:5000,&quot;predictStopVad&quot;:300,&quot;predictStopLongPause&quot;:1400,&quot;enableStreamChat&quot;:true}</para>
         /// </summary>
         [NameInMap("ActionParams")]
         [Validation(Required=false)]

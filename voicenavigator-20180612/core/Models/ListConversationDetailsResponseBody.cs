@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
             public string Speaker { get; set; }
 
             /// <summary>
-            /// <para>The speaker\&quot;s utterance.</para>
+            /// <para>The speaker&quot;s utterance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>你好</para>

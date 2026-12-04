@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         /// <para>The action parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;duration\&quot;:31340,\&quot;endTime\&quot;:1638243934786,\&quot;hangUpDirection\&quot;:\&quot;ivr\&quot;,\&quot;startTime\&quot;:1638243903446}</para>
+        /// <para>{&quot;duration&quot;:31340,&quot;endTime&quot;:1638243934786,&quot;hangUpDirection&quot;:&quot;ivr&quot;,&quot;startTime&quot;:1638243903446}</para>
         /// </summary>
         [NameInMap("ActionParams")]
         [Validation(Required=false)]

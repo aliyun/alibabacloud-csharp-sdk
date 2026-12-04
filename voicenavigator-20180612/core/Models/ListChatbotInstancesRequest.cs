@@ -19,11 +19,19 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         [Validation(Required=false)]
         public string InstanceId { get; set; }
 
+        /// <summary>
+        /// <para>The parameters of the Natural Language Understanding (NLU) service, represented as a JSON object string. The specific content varies based on the service type used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;agentId&quot;:&quot;1609032&quot;,&quot;agentLlm&quot;:&quot;true&quot;,&quot;isCCCAgent&quot;:&quot;false&quot;,&quot;agentKey&quot;:&quot;930def31e0d7dd2f7e9bc0927781c93d&quot;}</para>
+        /// </summary>
         [NameInMap("NluServiceParamsJson")]
         [Validation(Required=false)]
         public string NluServiceParamsJson { get; set; }
 
         /// <summary>
+        /// <para>The type of the Natural Language Understanding (NLU) service.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>CCC_AUTHORIZED</para>
         /// </summary>
@@ -53,6 +61,8 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// <para>The integration source of the associated instance. Set this parameter to CCC when integrating with Cloud Call Center.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>CCC</para>
         /// </summary>

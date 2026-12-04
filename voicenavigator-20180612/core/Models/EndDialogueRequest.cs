@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         /// <para>The hang-up parameters, in a JSON string.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;duration\&quot;:40,\&quot;endTime\&quot;:1645082505345,\&quot;hangUpDirection\&quot;:\&quot;ivr\&quot;,\&quot;hasLastPlaybackCompleted\&quot;:true,\&quot;startTime\&quot;:1645082505305}</para>
+        /// <para>{&quot;duration&quot;:40,&quot;endTime&quot;:1645082505345,&quot;hangUpDirection&quot;:&quot;ivr&quot;,&quot;hasLastPlaybackCompleted&quot;:true,&quot;startTime&quot;:1645082505305}</para>
         /// </summary>
         [NameInMap("HangUpParams")]
         [Validation(Required=false)]

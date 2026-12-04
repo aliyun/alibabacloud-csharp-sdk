@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string AccessKey { get; set; }
 
         /// <summary>
-        /// <para>The AppKey of the third-party voice configuration.</para>
+        /// <para>The AppKey for the third-party speech configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>be******</para>
@@ -61,6 +61,8 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string InstanceId { get; set; }
 
         /// <summary>
+        /// <para>The NLS service type.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>Authorized</para>
         /// </summary>
@@ -69,6 +71,8 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string NlsServiceType { get; set; }
 
         /// <summary>
+        /// <para>The pitch.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
@@ -98,7 +102,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string SpeechRate { get; set; }
 
         /// <summary>
-        /// <para>The audition text.</para>
+        /// <para>The text to be previewed.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

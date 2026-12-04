@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
 {
     public class ModifyTTSConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The personalized custom voice ID.</para>
+        /// <para>The custom voice ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dc458bba-5a25-4cbc-b5c2</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string AliCustomizedVoice { get; set; }
 
         /// <summary>
-        /// <para>The AppKey of the third-party voice configuration.</para>
+        /// <para>The AppKey for the third-party voice configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5b358afc</para>
@@ -29,6 +29,12 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         [Validation(Required=false)]
         public string AppKey { get; set; }
 
+        /// <summary>
+        /// <para>The background music name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>llgisdrn.wav</para>
+        /// </summary>
         [NameInMap("BackgroundMusicName")]
         [Validation(Required=false)]
         public string BackgroundMusicName { get; set; }
@@ -47,12 +53,18 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         /// <para>The iFLYTEK engine parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Voice\&quot;:\&quot;aisjinger\&quot;}</para>
+        /// <para>{&quot;Voice&quot;:&quot;aisjinger&quot;}</para>
         /// </summary>
         [NameInMap("EngineXunfei")]
         [Validation(Required=false)]
         public string EngineXunfei { get; set; }
 
+        /// <summary>
+        /// <para>The TTS extended parameters.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;thirdVoiceConfigUuid&quot;:&quot;4805535c5dda69d482a6134a831dbc38&quot;}</para>
+        /// </summary>
         [NameInMap("ExtParams")]
         [Validation(Required=false)]
         public string ExtParams { get; set; }
@@ -69,7 +81,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The TTS service invoke type.</para>
+        /// <para>The type used to invoke the TTS service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Managed</para>
@@ -99,17 +111,17 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string SpeechRate { get; set; }
 
         /// <summary>
-        /// <para>The TTS error correction dictionary.</para>
+        /// <para>The TTS correction dictionary.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;pronunciation\&quot;:\&quot;huanqian\&quot;,\&quot;word\&quot;:\&quot;huaiqian\&quot;}]</para>
+        /// <para>[{&quot;pronunciation&quot;:&quot;Huanqian&quot;,&quot;word&quot;:&quot;repay money&quot;}]</para>
         /// </summary>
         [NameInMap("TtsOverrides")]
         [Validation(Required=false)]
         public string TtsOverrides { get; set; }
 
         /// <summary>
-        /// <para>The TTS error correction dictionary ID.</para>
+        /// <para>The TTS correction dictionary ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>94001ae8-72fd-4f93-84dc-e58e2b20363b</para>

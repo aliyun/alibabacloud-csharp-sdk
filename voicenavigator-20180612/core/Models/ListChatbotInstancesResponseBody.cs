@@ -47,6 +47,8 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
             public string InstanceId { get; set; }
 
             /// <summary>
+            /// <para>The introduction of the chatbot.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>‘’</para>
             /// </summary>

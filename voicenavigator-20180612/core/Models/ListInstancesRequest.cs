@@ -30,21 +30,21 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The NLU type and the filter condition for the source of dialog capabilities. If you do not specify this parameter, all types are selected. Valid values:</para>
+        /// <para>The NLU type and the filter condition for the source of dialog capabilities. If you do not specify this parameter, all sources are selected. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>MANAGED: <b>[Deprecated]</b> Managed.</para>
+        /// <item><description><para>MANAGED: Managed. <b>[Deprecated]</b></para>
         /// </description></item>
-        /// <item><description><para>AUTHORIZED: Authorized. Public cloud: Chatbot service.</para>
+        /// <item><description><para>AUTHORIZED: Authorized. Public cloud: Intelligent Robot service.</para>
         /// </description></item>
         /// <item><description><para>PROVIDED: Private. Configured by specifying the AccessKey ID, AccessKey secret, and chatEndpoint in the O&amp;M console.</para>
         /// </description></item>
-        /// <item><description><para>CCC_AUTHORIZED: Uses Chatbot authorized by Cloud Call Center.</para>
+        /// <item><description><para>CCC_AUTHORIZED: Chatbot authorized by Cloud Call Center.</para>
         /// </description></item>
-        /// <item><description><para>CCC_FUNCTION: Uses Alibaba Cloud Function Compute.</para>
+        /// <item><description><para>CCC_FUNCTION: Alibaba Cloud Function Compute.</para>
         /// </description></item>
-        /// <item><description><para>SSE_FUNCTION: Uses streaming function services. Supports Function Compute with Server-Sent Events (SSE) for integrating third-party large language model chatbots.</para>
+        /// <item><description><para>SSE_FUNCTION: Streaming function service. Function Compute that supports Server-Sent Events (SSE), used to integrate with third-party large language model chatbots.</para>
         /// </description></item>
-        /// <item><description><para>PROMPTS: Integrates with foundation models such as Qwen.</para>
+        /// <item><description><para>PROMPTS: Integrated with foundation models such as Qwen.</para>
         /// </description></item>
         /// <item><description><para>LOCAL: Apsara Stack. Local Chatbot.</para>
         /// </description></item>
@@ -104,10 +104,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The instance ID.</para>
-        /// <remarks>
-        /// <para>If UnionSource is set to CCC, set UnionInstanceId to the instance ID of Cloud Call Center.</para>
-        /// </remarks>
+        /// <para>The instance ID. If UnionSource is set to CCC, set UnionInstanceId to the ID of the Cloud Call Center instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zhyl</para>

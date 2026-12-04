@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Auditions a TTS voice.</para>
+        /// <para>Previews the text-to-speech (TTS) voice.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Auditions a TTS voice.</para>
+        /// <para>Previews the text-to-speech (TTS) voice.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -374,7 +374,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Auditions a TTS voice.</para>
+        /// <para>Previews the text-to-speech (TTS) voice.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -392,7 +392,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Auditions a TTS voice.</para>
+        /// <para>Previews the text-to-speech (TTS) voice.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3634,7 +3634,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists instances.</para>
+        /// <para>Queries a list of instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3672,7 +3672,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists instances.</para>
+        /// <para>Queries a list of instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3710,7 +3710,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists instances.</para>
+        /// <para>Queries a list of instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3728,7 +3728,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists instances.</para>
+        /// <para>Queries a list of instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4098,7 +4098,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paginated list of intelligent navigation instances for the current tenant.</para>
+        /// <para>Retrieves a paginated list of intelligent navigation instances for the current tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4136,7 +4136,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paginated list of intelligent navigation instances for the current tenant.</para>
+        /// <para>Retrieves a paginated list of intelligent navigation instances for the current tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4174,7 +4174,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paginated list of intelligent navigation instances for the current tenant.</para>
+        /// <para>Retrieves a paginated list of intelligent navigation instances for the current tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4192,7 +4192,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paginated list of intelligent navigation instances for the current tenant.</para>
+        /// <para>Retrieves a paginated list of intelligent navigation instances for the current tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4603,6 +4603,14 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
             {
                 query["Name"] = request.Name;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SharedConcurrencyEnabled))
+            {
+                query["SharedConcurrencyEnabled"] = request.SharedConcurrencyEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SharedHybridConcurrencyEnabled))
+            {
+                query["SharedHybridConcurrencyEnabled"] = request.SharedHybridConcurrencyEnabled;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -4656,6 +4664,14 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
             {
                 query["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SharedConcurrencyEnabled))
+            {
+                query["SharedConcurrencyEnabled"] = request.SharedConcurrencyEnabled;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SharedHybridConcurrencyEnabled))
+            {
+                query["SharedHybridConcurrencyEnabled"] = request.SharedHybridConcurrencyEnabled;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {

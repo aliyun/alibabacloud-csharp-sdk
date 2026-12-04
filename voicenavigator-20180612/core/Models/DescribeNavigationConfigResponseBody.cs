@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.VoiceNavigator20180612.Models
             /// <para>The action parameters, such as the redirect target.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{ \&quot;skillGroupId\&quot;: \&quot;fallbackSkillGroup\&quot; }</para>
+            /// <para>{ &quot;skillGroupId&quot;: &quot;fallbackSkillGroup&quot; }</para>
             /// </summary>
             [NameInMap("FinalActionParams")]
             [Validation(Required=false)]
