@@ -3087,7 +3087,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3150,7 +3150,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3213,7 +3213,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3236,7 +3236,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. To simplify this process, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3495,8 +3495,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a vendor.
-        /// Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \&quot;The order doesn\&quot;t exist or is expired.\&quot;. Purchase or renew the service before calling this operation.</para>
+        /// <para>Creates a vendor. Before you call this operation, make sure that you have purchased the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error &quot;The order doesn\&quot;t exist or is expired.&quot;. Purchase or renew the service before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3555,8 +3554,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a vendor.
-        /// Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \&quot;The order doesn\&quot;t exist or is expired.\&quot;. Purchase or renew the service before calling this operation.</para>
+        /// <para>Creates a vendor. Before you call this operation, make sure that you have purchased the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error &quot;The order doesn\&quot;t exist or is expired.&quot;. Purchase or renew the service before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3615,8 +3613,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a vendor.
-        /// Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \&quot;The order doesn\&quot;t exist or is expired.\&quot;. Purchase or renew the service before calling this operation.</para>
+        /// <para>Creates a vendor. Before you call this operation, make sure that you have purchased the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error &quot;The order doesn\&quot;t exist or is expired.&quot;. Purchase or renew the service before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3639,8 +3636,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a vendor.
-        /// Before you begin: Before calling this operation, you must purchase the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error message \&quot;The order doesn\&quot;t exist or is expired.\&quot;. Purchase or renew the service before calling this operation.</para>
+        /// <para>Creates a vendor. Before you call this operation, make sure that you have purchased the Cloud SIEM service and have a valid order. If you have not purchased the service or the order has expired, the API returns the error &quot;The order doesn\&quot;t exist or is expired.&quot;. Purchase or renew the service before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3663,7 +3659,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3722,7 +3718,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3781,7 +3777,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3804,7 +3800,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4124,7 +4120,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deletes a specified data source.
-        /// Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.</para>
+        /// Before you begin: The calling account must have a valid subscription to the SIEM data source management value-added service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4184,7 +4180,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deletes a specified data source.
-        /// Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.</para>
+        /// Before you begin: The calling account must have a valid subscription to the SIEM data source management value-added service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4244,7 +4240,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deletes a specified data source.
-        /// Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.</para>
+        /// Before you begin: The calling account must have a valid subscription to the SIEM data source management value-added service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4268,7 +4264,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Deletes a specified data source.
-        /// Before you begin: The calling account must have a valid subscription to the value-added service for SIEM data source management.</para>
+        /// Before you begin: The calling account must have a valid subscription to the SIEM data source management value-added service.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4647,7 +4643,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON Configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4706,7 +4702,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON Configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4765,7 +4761,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON Configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4788,7 +4784,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON Configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4811,7 +4807,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4874,7 +4870,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4937,7 +4933,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4960,7 +4956,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves highly complex JSON Configurations. To help you configure it, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter is a complex JSON configuration. We provide a supporting utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5155,7 +5151,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5214,7 +5210,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5273,7 +5269,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5296,7 +5292,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help you with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5491,7 +5487,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5554,7 +5550,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5617,7 +5613,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5640,7 +5636,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5658,13 +5654,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a collection policy.</para>
+        /// <para>Stops the ingestion policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5718,13 +5713,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a collection policy.</para>
+        /// <para>Stops the ingestion policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5778,13 +5772,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a collection policy.</para>
+        /// <para>Stops the ingestion policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5802,13 +5795,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a collection policy.</para>
+        /// <para>Stops the ingestion policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5831,7 +5823,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5894,7 +5886,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5957,7 +5949,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5980,7 +5972,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7730,7 +7722,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the count of detection rules.</para>
+        /// <para>Retrieves the counts of detection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7780,7 +7772,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the count of detection rules.</para>
+        /// <para>Retrieves the counts of detection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7830,7 +7822,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the count of detection rules.</para>
+        /// <para>Retrieves the counts of detection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7848,7 +7840,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the count of detection rules.</para>
+        /// <para>Retrieves the counts of detection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8722,12 +8714,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the normalization rule version information.</para>
+        /// <para>Retrieves the information about a standardization rule version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8785,12 +8777,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the normalization rule version information.</para>
+        /// <para>Retrieves the information about a standardization rule version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8848,12 +8840,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the normalization rule version information.</para>
+        /// <para>Retrieves the information about a standardization rule version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8871,12 +8863,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the normalization rule version information.</para>
+        /// <para>Retrieves the information about a standardization rule version.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig request parameter is a complex JSON configuration. To simplify this, we provide a utility class with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The request parameter JsonConfig is a highly complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10547,7 +10539,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10622,7 +10614,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10697,7 +10689,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10720,7 +10712,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11166,7 +11158,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of datasets.</para>
+        /// <para>Retrieves the list of data sets.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11266,7 +11258,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of datasets.</para>
+        /// <para>Retrieves the list of data sets.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11366,7 +11358,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of datasets.</para>
+        /// <para>Retrieves the list of data sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11384,7 +11376,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of datasets.</para>
+        /// <para>Retrieves the list of data sets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11402,13 +11394,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data source templates.</para>
+        /// <para>Queries datasource templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -11476,13 +11467,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data source templates.</para>
+        /// <para>Queries datasource templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -11550,13 +11540,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data source templates.</para>
+        /// <para>Queries datasource templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11574,13 +11563,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries data source templates.</para>
+        /// <para>Queries datasource templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13702,12 +13690,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of normalization rule versions.</para>
+        /// <para>Retrieves the list of normalization rule versions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13769,12 +13757,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of normalization rule versions.</para>
+        /// <para>Retrieves the list of normalization rule versions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13836,12 +13824,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of normalization rule versions.</para>
+        /// <para>Retrieves the list of normalization rule versions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13859,12 +13847,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of normalization rule versions.</para>
+        /// <para>Retrieves the list of normalization rule versions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig input parameter is a complex JSON configuration. We provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The request parameter JsonConfig is a highly complex JSON configuration. To simplify this, we provide a utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14542,12 +14530,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of products.</para>
+        /// <para>List products</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -14627,12 +14615,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of products.</para>
+        /// <para>List products</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -14712,12 +14700,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of products.</para>
+        /// <para>List products</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14735,12 +14723,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of products.</para>
+        /// <para>List products</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a highly complex JSON configuration. A utility class with specific configuration examples is provided. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig parameter in the request is a complex JSON configuration. We provide a helper utility class for configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15978,13 +15966,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of vendors.</para>
+        /// <para>Retrieves a list of vendors.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -16060,13 +16047,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of vendors.</para>
+        /// <para>Retrieves a list of vendors.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -16142,13 +16128,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of vendors.</para>
+        /// <para>Retrieves a list of vendors.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16166,13 +16151,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of vendors.</para>
+        /// <para>Retrieves a list of vendors.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time restrictions.
-        /// Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17790,12 +17774,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a data ingestion policy.</para>
+        /// <para>Updates the ingestion policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.</para>
+        /// <para>Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17861,12 +17845,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a data ingestion policy.</para>
+        /// <para>Updates the ingestion policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.</para>
+        /// <para>Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17932,12 +17916,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a data ingestion policy.</para>
+        /// <para>Updates the ingestion policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.</para>
+        /// <para>Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17955,12 +17939,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a data ingestion policy.</para>
+        /// <para>Updates the ingestion policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are subject to frequency and time limits. A maximum of two notifications are sent to each user per day between 08:00 and 20:00.</para>
+        /// <para>Notification sending is subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00, and no notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17978,12 +17962,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a data ingestion template.</para>
+        /// <para>Updates the data ingestion template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18049,12 +18033,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a data ingestion template.</para>
+        /// <para>Updates the data ingestion template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18120,12 +18104,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a data ingestion template.</para>
+        /// <para>Updates the data ingestion template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18143,12 +18127,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a data ingestion template.</para>
+        /// <para>Updates the data ingestion template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this period.</para>
+        /// <para>Notifications are subject to frequency and time limits. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent at other times.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18171,7 +18155,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18256,7 +18240,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18341,7 +18325,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18364,7 +18348,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Notifications are limited by frequency and time. Each user can receive a maximum of two notifications per day between 08:00 and 20:00. Notifications are not sent outside this time range.</para>
+        /// <para>Notification delivery is subject to frequency and time limits. Each user can receive up to two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18567,7 +18551,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18668,7 +18652,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18769,7 +18753,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18792,7 +18776,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a complex JSON configuration. To help you configure it, we provide a utility class with specific configuration examples. Refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -18815,7 +18799,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves highly complex JSON configurations. To simplify this, we provide a supporting utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -18910,7 +18894,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves highly complex JSON configurations. To simplify this, we provide a supporting utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -19005,7 +18989,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves highly complex JSON configurations. To simplify this, we provide a supporting utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19028,7 +19012,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The JsonConfig input parameter accepts a complex JSON configuration. To simplify this process, a supporting tool class is available. For more information, see the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves highly complex JSON configurations. To simplify this, we provide a supporting utility class to help with specific configuration examples. For more information, refer to <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20567,7 +20551,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. To help with specific configuration examples, we provide a utility class. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20634,7 +20618,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. To help with specific configuration examples, we provide a utility class. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20701,7 +20685,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. To help with specific configuration examples, we provide a utility class. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20724,7 +20708,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The input parameter JsonConfig is a complex JSON configuration. To help with specific configuration examples, a utility class is provided. Refer to the <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
+        /// <para>The JsonConfig request parameter involves complex JSON configurations. To help with specific configuration examples, we provide a utility class. For more information, see <a href="https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java">Demo</a>.</para>
         /// </description>
         /// 
         /// <param name="request">

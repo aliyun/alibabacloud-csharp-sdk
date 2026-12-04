@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <list type="bullet">
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.
-        /// Note: This parameter is actually required. If it is omitted, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;.</description></item>
+        /// Note: This parameter is required. If you omit this parameter, the API returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,10 +25,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
+        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: The assets are located outside China.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

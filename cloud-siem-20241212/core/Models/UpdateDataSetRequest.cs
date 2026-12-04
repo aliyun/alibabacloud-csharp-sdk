@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class UpdateDataSetRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the dataset.</para>
+        /// <para>The dataset description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lmftest desc</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataSetFileName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the dataset.</para>
+        /// <para>The dataset ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataSetId { get; set; }
 
         /// <summary>
-        /// <para>The name of the dataset.</para>
+        /// <para>The dataset name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lmftest</para>
@@ -51,12 +51,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataSetName { get; set; }
 
         /// <summary>
-        /// <para>The status of the dataset. Valid values:</para>
+        /// <para>The dataset status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: Delete.</para>
-        /// </description></item>
-        /// <item><description><para>1: Enable.</para>
-        /// </description></item>
+        /// <item><description>0: deleted</description></item>
+        /// <item><description>1: enabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -67,19 +65,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? DataSetStatus { get; set; }
 
         /// <summary>
-        /// <para>The IP address types that the recognizer can detect.</para>
+        /// <para>The types of IP addresses recognized by the recognizer.</para>
         /// </summary>
         [NameInMap("IpWhitelistRecognizers")]
         [Validation(Required=false)]
         public List<UpdateDataSetRequestIpWhitelistRecognizers> IpWhitelistRecognizers { get; set; }
         public class UpdateDataSetRequestIpWhitelistRecognizers : TeaModel {
             /// <summary>
-            /// <para>The automatic detection status. Valid values:</para>
+            /// <para>The automatic recognition status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>enabled: Enabled.</para>
-            /// </description></item>
-            /// <item><description><para>disabled: Disabled.</para>
-            /// </description></item>
+            /// <item><description>enabled: enabled</description></item>
+            /// <item><description>disabled: disabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -90,26 +86,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string AutoRecognizeStatus { get; set; }
 
             /// <summary>
-            /// <para>The IP address type that the recognizer can detect. Valid values:</para>
+            /// <para>The type of IP address recognized by the recognizer. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>sas_vulnerability_scanner_ip: The IP addresses of the Security Center web vulnerability scanner.</para>
-            /// </description></item>
-            /// <item><description><para>waf_back_source_ip: The back-to-origin IP addresses of Web Application Firewall (WAF).</para>
-            /// </description></item>
-            /// <item><description><para>ddos_back_source_ip: The back-to-origin IP addresses of Anti-DDoS.</para>
-            /// </description></item>
-            /// <item><description><para>esa_back_source_ip: The back-to-origin IP addresses of Edge Security Acceleration (ESA) nodes.</para>
-            /// </description></item>
-            /// <item><description><para>ecs_public_ip: The public IP addresses of Elastic Compute Service (ECS) instances.</para>
-            /// </description></item>
-            /// <item><description><para>slb_public_ip: The public IP addresses of Server Load Balancer (SLB).</para>
-            /// </description></item>
-            /// <item><description><para>vpc_eip: The elastic IP addresses (EIPs).</para>
-            /// </description></item>
-            /// <item><description><para>cdn_back_source_ip: The back-to-origin IP addresses of Alibaba Cloud CDN.</para>
-            /// </description></item>
-            /// <item><description><para>ga_back_source_ip: The back-to-origin IP addresses of Global Accelerator (GA).</para>
-            /// </description></item>
+            /// <item><description>sas_vulnerability_scanner_ip: the IP address of the Security Center web vulnerability scanner</description></item>
+            /// <item><description>waf_back_source_ip: the back-to-origin IP addresses of Web Application Firewall (WAF)</description></item>
+            /// <item><description>ddos_back_source_ip: the back-to-origin IP addresses of Anti-DDoS</description></item>
+            /// <item><description>esa_back_source_ip: the back-to-origin node IP addresses of Edge Security Acceleration (ESA)</description></item>
+            /// <item><description>ecs_public_ip: the public IP addresses of Elastic Computing Service (ECS) servers</description></item>
+            /// <item><description>slb_public_ip: the public IP addresses of load balancing SLB instances</description></item>
+            /// <item><description>vpc_eip: the elastic IP address (EIP)</description></item>
+            /// <item><description>cdn_back_source_ip: the back-to-origin IP addresses of Content Delivery Network (CDN)</description></item>
+            /// <item><description>ga_back_source_ip: the back-to-origin IP addresses of Global Accelerator (GA)</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -120,12 +107,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string IpWhitelistRecognizerType { get; set; }
 
             /// <summary>
-            /// <para>The detection scope. Valid values:</para>
+            /// <para>The recognition scope. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>current_account: The current account only.</para>
-            /// </description></item>
-            /// <item><description><para>rd_accounts: Multiple accounts are enabled.</para>
-            /// </description></item>
+            /// <item><description>current_account: the current account only</description></item>
+            /// <item><description>rd_accounts: accounts in the resource directory</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -140,10 +125,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The language of the response message. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b> (default): Chinese.</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English.</para>
-        /// </description></item>
+        /// <item><description><b>zh</b> (default): Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -154,12 +137,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The region where the Data Management center for threat analysis is located. Select a region based on the location of your assets. Valid values:</para>
+        /// <para>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>cn-hangzhou: Assets are in the Chinese mainland.</para>
-        /// </description></item>
-        /// <item><description><para>ap-southeast-1: Assets are in a region outside China.</para>
-        /// </description></item>
+        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -170,7 +151,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The user ID of a member. An administrator can use this parameter to switch to the member&quot;s view.</para>
+        /// <para>The ID of the member whose perspective the administrator assumes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>

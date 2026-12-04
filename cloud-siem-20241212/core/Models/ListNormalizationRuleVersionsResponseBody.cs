@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ListNormalizationRuleVersionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries to return.</para>
+        /// <para>The maximum number of entries returned for this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. You do not need to specify this parameter for the first request or if no more results exist. If more results exist, set this parameter to the NextToken value returned by the previous API call.</para>
+        /// <para>The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions> NormalizationRuleVersions { get; set; }
         public class ListNormalizationRuleVersionsResponseBodyNormalizationRuleVersions : TeaModel {
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733269771123</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The normalization rule expression.</para>
+            /// <para>The expression of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleExpression { get; set; }
 
             /// <summary>
-            /// <para>The normalization rule ID.</para>
+            /// <para>The ID of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>nr-z0b2ssjteut85uoh9nzp</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public int? NormalizationRuleVersion { get; set; }
 
             /// <summary>
-            /// <para>The update time.</para>
+            /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733269771123</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6276D891-*****-55B2-87B9-74D413F7****</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of records. The current operation response does not return this field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>57</para>

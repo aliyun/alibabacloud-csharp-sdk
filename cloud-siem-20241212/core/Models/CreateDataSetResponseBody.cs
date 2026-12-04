@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class CreateDataSetResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result of the dataset creation.</para>
+        /// <para>The dataset creation result.</para>
         /// </summary>
         [NameInMap("DataSetRecordStatistic")]
         [Validation(Required=false)]

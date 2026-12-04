@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ListDataIngestionTemplatesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of data ingestion templates.</para>
+        /// <para>The data ingestion templates.</para>
         /// </summary>
         [NameInMap("DataIngestionTemplates")]
         [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataIngestionMode { get; set; }
 
             /// <summary>
-            /// <para>The data accessed state. Valid values:</para>
+            /// <para>The accessed state of data ingestion. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>enabled: Enabled.</description></item>
             /// <item><description>disabled: Disabled.</description></item>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The current page number.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6276D891-*****-55B2-87B9-74D413F7****</para>

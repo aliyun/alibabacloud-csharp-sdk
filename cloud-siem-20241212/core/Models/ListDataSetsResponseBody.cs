@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ListDataSetsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of datasets.</para>
+        /// <para>The list of data sets.</para>
         /// </summary>
         [NameInMap("DataSets")]
         [Validation(Required=false)]
         public List<ListDataSetsResponseBodyDataSets> DataSets { get; set; }
         public class ListDataSetsResponseBodyDataSets : TeaModel {
             /// <summary>
-            /// <para>The creation time. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the data set was created. The value is a UNIX timestamp. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1713787368000</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The dataset description.</para>
+            /// <para>The description of the data set.</para>
             /// 
             /// <b>Example:</b>
             /// <para>lmftest desc</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSetDescription { get; set; }
 
             /// <summary>
-            /// <para>The unique key name of the dataset.</para>
+            /// <para>The unique key name of the data set.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ip</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSetFieldKeyName { get; set; }
 
             /// <summary>
-            /// <para>The field names of the dataset.</para>
+            /// <para>The field names of the data set.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;ip&quot;,&quot;region&quot;]</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSetFieldNames { get; set; }
 
             /// <summary>
-            /// <para>The name of the uploaded dataset file.</para>
+            /// <para>The name of the uploaded data set file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloudsiem-dataset/1358117679873357_174338773****.csv</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSetFileName { get; set; }
 
             /// <summary>
-            /// <para>The dataset ID.</para>
+            /// <para>The data set ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dataset-t8ha6p7k61rmniqw****</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSetId { get; set; }
 
             /// <summary>
-            /// <para>The dataset name.</para>
+            /// <para>The data set name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>lmftest</para>
@@ -87,14 +87,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSetName { get; set; }
 
             /// <summary>
-            /// <para>The dataset reference data.</para>
+            /// <para>The references of the data set.</para>
             /// </summary>
             [NameInMap("DataSetReferences")]
             [Validation(Required=false)]
             public List<ListDataSetsResponseBodyDataSetsDataSetReferences> DataSetReferences { get; set; }
             public class ListDataSetsResponseBodyDataSetsDataSetReferences : TeaModel {
                 /// <summary>
-                /// <para>The dataset ID.</para>
+                /// <para>The data set ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dataset-nhcrmjpx1zsorlaq****</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string DataSetId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the rule or playbook associated with the dataset.</para>
+                /// <para>The ID of the rule or playbook associated with the data set.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>456232</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string DataSetReferenceId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the rule or playbook associated with the dataset.</para>
+                /// <para>The name of the rule or playbook associated with the data set.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>playbook_name</para>
@@ -124,10 +124,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string DataSetReferenceName { get; set; }
 
                 /// <summary>
-                /// <para>The type of service associated with the dataset. Valid values:</para>
+                /// <para>The type of the service associated with the data set. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>custom_rule: custom rule.</description></item>
-                /// <item><description>playbook: playbook.</description></item>
+                /// <item><description>custom_rule: Custom rule.</description></item>
+                /// <item><description>playbook: Playbook.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -140,10 +140,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The dataset status. Valid values:</para>
+            /// <para>The status of the data set. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: deleted.</description></item>
-            /// <item><description>1: enabled.</description></item>
+            /// <item><description>0: Deleted.</description></item>
+            /// <item><description>1: Enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -154,10 +154,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public int? DataSetStatus { get; set; }
 
             /// <summary>
-            /// <para>The dataset type. Valid values:</para>
+            /// <para>The type of the data set. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>custom: custom dataset.</description></item>
-            /// <item><description>preset: predefined dataset.</description></item>
+            /// <item><description>custom: Custom.</description></item>
+            /// <item><description>preset: Preset.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -177,8 +177,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 /// <summary>
                 /// <para>The automatic recognition status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>enabled: enabled.</description></item>
-                /// <item><description>disabled: disabled.</description></item>
+                /// <item><description>enabled: Enabled.</description></item>
+                /// <item><description>disabled: Disabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -189,17 +189,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string AutoRecognizeStatus { get; set; }
 
                 /// <summary>
-                /// <para>The IP type identified by the recognizer. Valid values:</para>
+                /// <para>The type of IP address recognized by the recognizer. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.</description></item>
-                /// <item><description>waf_back_source_ip: back-to-origin IP addresses of Web Application Firewall (WAF).</description></item>
-                /// <item><description>ddos_back_source_ip: back-to-origin IP addresses of Anti-DDoS.</description></item>
-                /// <item><description>esa_back_source_ip: back-to-origin node IP addresses of Edge Security Acceleration (ESA).</description></item>
-                /// <item><description>ecs_public_ip: public IP addresses of Elastic Compute Service (ECS) instances.</description></item>
-                /// <item><description>slb_public_ip: public IP addresses of Server Load Balancer (SLB) instances.</description></item>
-                /// <item><description>vpc_eip: elastic IP addresses (EIPs).</description></item>
-                /// <item><description>cdn_back_source_ip: back-to-origin IP addresses of Content Delivery Network (CDN).</description></item>
-                /// <item><description>ga_back_source_ip: back-to-origin IP addresses of Global Accelerator (GA).</description></item>
+                /// <item><description>sas_vulnerability_scanner_ip: The IP addresses of the web vulnerability scanner in Security Center.</description></item>
+                /// <item><description>waf_back_source_ip: The back-to-origin IP addresses of Web Application Firewall (WAF).</description></item>
+                /// <item><description>ddos_back_source_ip: The back-to-origin IP addresses of Anti-DDoS.</description></item>
+                /// <item><description>esa_back_source_ip: The back-to-origin node IP addresses of Edge secure acceleration (ESA).</description></item>
+                /// <item><description>ecs_public_ip: The public IP addresses of Elastic Computing Service (ECS) servers.</description></item>
+                /// <item><description>slb_public_ip: The public IP addresses of load balancing SLB instances.</description></item>
+                /// <item><description>vpc_eip: The elastic IP addresses (EIPs).</description></item>
+                /// <item><description>cdn_back_source_ip: The back-to-origin IP addresses of Content Delivery Network (CDN).</description></item>
+                /// <item><description>ga_back_source_ip: The back-to-origin IP addresses of Global Accelerator (GA).</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -212,8 +212,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 /// <summary>
                 /// <para>The recognition scope. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>current_account: current account only.</description></item>
-                /// <item><description>rd_accounts: multi-account enabled.</description></item>
+                /// <item><description>current_account: Current account only.</description></item>
+                /// <item><description>rd_accounts: Multi-account enabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string RecognizeScope { get; set; }
 
                 /// <summary>
-                /// <para>The update time. This value is a UNIX timestamp in milliseconds.</para>
+                /// <para>The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1713787368000</para>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The update time. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the data set was updated. The value is a UNIX timestamp. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1713787368000</para>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results to return when you use the NextToken-based pagination method. Valid values: 1 to 100. Default value: 50.</para>
+        /// <para>The maximum number of results returned for each query when the NextToken method is used. Value range: 1 to 100. Default value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -258,7 +258,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query.</para>
+        /// <para>The token to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>57</para>

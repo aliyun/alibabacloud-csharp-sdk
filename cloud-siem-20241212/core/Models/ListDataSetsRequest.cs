@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ListDataSetsRequest : TeaModel {
         /// <summary>
-        /// <para>The dataset ID.</para>
+        /// <para>The data set ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dataset-qt0n8246gs9nackg****</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataSetId { get; set; }
 
         /// <summary>
-        /// <para>The list of dataset IDs.</para>
+        /// <para>The list of data set IDs.</para>
         /// </summary>
         [NameInMap("DataSetIds")]
         [Validation(Required=false)]
         public List<string> DataSetIds { get; set; }
 
         /// <summary>
-        /// <para>The dataset name.</para>
+        /// <para>The data set name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lmftest</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataSetName { get; set; }
 
         /// <summary>
-        /// <para>The dataset status. Valid values:</para>
+        /// <para>The status of the data set. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: deleted.</description></item>
-        /// <item><description>1: enabled.</description></item>
+        /// <item><description>0: Deleted.</description></item>
+        /// <item><description>1: Enabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,10 +51,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? DataSetStatus { get; set; }
 
         /// <summary>
-        /// <para>The dataset type. Valid values:</para>
+        /// <para>The type of the data set. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>custom: custom dataset.</description></item>
-        /// <item><description>preset: predefined dataset.</description></item>
+        /// <item><description>custom: Custom.</description></item>
+        /// <item><description>preset: Preset.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -65,11 +65,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataSetType { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the response message. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.
-        /// This parameter is required in practice. If you do not specify this parameter, the API returns a 400 error (The specified Lang can not be empty.). Valid values: zh and en.</description></item>
+        /// This parameter is actually required. If this parameter is not specified, the API returns a 400 error (The specified Lang can not be empty.). Valid values: zh and en.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return when you use the NextToken-based pagination method. Valid values: 1 to 100. Default value: 50.</para>
+        /// <para>The maximum number of results returned for each query when the NextToken method is used. Value range: 1 to 100. Default value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query.</para>
+        /// <para>The token to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -100,10 +100,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values:</para>
+        /// <para>The sort direction. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>asc</b> (default): ascending order.</description></item>
-        /// <item><description><b>desc</b>: descending order.</description></item>
+        /// <item><description><b>asc</b> (default): Ascending order.</description></item>
+        /// <item><description><b>desc</b>: Descending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -114,10 +114,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string OrderDirection { get; set; }
 
         /// <summary>
-        /// <para>The field used for sorting. Valid values:</para>
+        /// <para>The sort field. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>GmtCreate: creation time.</description></item>
-        /// <item><description>GmtModified: update time.</description></item>
+        /// <item><description>GmtCreate: Creation time.</description></item>
+        /// <item><description>GmtModified: Update time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -148,10 +148,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region where the threat analysis data management center resides. Specify the management center based on the region of your assets. Valid values:</para>
+        /// <para>The location of the data management center for Threat Analysis. Select the location based on the region of the assets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: The assets reside in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: The assets reside outside China.</description></item>
+        /// <item><description>cn-hangzhou: The assets are in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: The assets are outside China.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the member to which the administrator switches the view.</para>
+        /// <para>The user ID of the member whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>

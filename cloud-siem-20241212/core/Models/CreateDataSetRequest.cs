@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<CreateDataSetRequestIpWhitelistRecognizers> IpWhitelistRecognizers { get; set; }
         public class CreateDataSetRequestIpWhitelistRecognizers : TeaModel {
             /// <summary>
-            /// <para>The status of automatic recognition. Valid values:</para>
+            /// <para>The automatic recognition status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>enabled: Enabled.</description></item>
             /// <item><description>disabled: Disabled.</description></item>
@@ -104,14 +104,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The type of IP address recognized by the recognizer. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>sas_vulnerability_scanner_ip: IP addresses of the Security Center web vulnerability scanner.</description></item>
+            /// <item><description>sas_vulnerability_scanner_ip: IP addresses of the Security Center vulnerability web scanner.</description></item>
             /// <item><description>waf_back_source_ip: Back-to-origin IP addresses of Web Application Firewall (WAF).</description></item>
             /// <item><description>ddos_back_source_ip: Back-to-origin IP addresses of Anti-DDoS.</description></item>
             /// <item><description>esa_back_source_ip: Back-to-origin node IP addresses of Edge Security Acceleration (ESA).</description></item>
-            /// <item><description>ecs_public_ip: Public IP addresses of Elastic Compute Service (ECS) instances (cloud servers).</description></item>
-            /// <item><description>slb_public_ip: Public IP addresses of load balancing SLB instances.</description></item>
+            /// <item><description>ecs_public_ip: Public IP addresses of cloud server instances, specifically public IP addresses of Elastic Compute Service (ECS) instances.</description></item>
+            /// <item><description>slb_public_ip: Public IP addresses of Server Load Balancer (SLB) instances.</description></item>
             /// <item><description>vpc_eip: Elastic IP addresses (EIPs).</description></item>
-            /// <item><description>cdn_back_source_ip: Back-to-origin IP addresses of Alibaba Cloud Content Delivery Network (CDN).</description></item>
+            /// <item><description>cdn_back_source_ip: Back-to-origin IP addresses of Content Delivery Network (CDN).</description></item>
             /// <item><description>ga_back_source_ip: Back-to-origin IP addresses of Global Accelerator (GA).</description></item>
             /// </list>
             /// 
@@ -123,9 +123,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string IpWhitelistRecognizerType { get; set; }
 
             /// <summary>
-            /// <para>The scope of recognition. Valid values:</para>
+            /// <para>The recognition scope. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>current_account: Only the current account.</description></item>
+            /// <item><description>current_account: Current account only.</description></item>
             /// <item><description>rd_accounts: Multiple accounts.</description></item>
             /// </list>
             /// 
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user whose perspective the administrator assumes.</para>
+        /// <para>The ID of the user whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>

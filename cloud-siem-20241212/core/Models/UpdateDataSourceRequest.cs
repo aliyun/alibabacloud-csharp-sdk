@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class UpdateDataSourceRequest : TeaModel {
         /// <summary>
-        /// <para>The data source. Valid values:</para>
+        /// <para>The source of the data. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>center</description></item>
         /// <item><description>custom</description></item>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataSourceFrom { get; set; }
 
         /// <summary>
-        /// <para>The data source ID. This parameter is required and specifies the ID of the data source to update. If it is not provided, the API returns a 400 error.</para>
+        /// <para>The ID of the data source. Note: This parameter is actually required and is used to specify the ID of the data source to be updated. If you do not specify this parameter, the API returns a 400 error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ds-014frtpy28m5ct2eoyo1</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DataSourceId { get; set; }
 
         /// <summary>
-        /// <para>The data source name.</para>
+        /// <para>The name of the data source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ActiontrailLog</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<UpdateDataSourceRequestDataSourceStores> DataSourceStores { get; set; }
         public class UpdateDataSourceRequestDataSourceStores : TeaModel {
             /// <summary>
-            /// <para>The data source. Valid values:</para>
+            /// <para>The source of the data. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>center</description></item>
             /// <item><description>custom</description></item>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSourceStoreFrom { get; set; }
 
             /// <summary>
-            /// <para>The log storage ID.</para>
+            /// <para>The ID of the log storage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSourceStoreId { get; set; }
 
             /// <summary>
-            /// <para>The Simple Log Service project name.</para>
+            /// <para>The name of the Simple Log Service project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyun-cloudsiem-data-173326*******-cn-hangzhou</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string LogProjectName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the log storage region.</para>
+            /// <para>The log storage region ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string LogRegionId { get; set; }
 
             /// <summary>
-            /// <para>The Simple Log Service Logstore name.</para>
+            /// <para>The name of the Simple Log Service Logstore.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-rds-sqlaudit</para>
@@ -117,10 +117,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The language of the response messages. Valid values:</para>
+        /// <para>The language of the response message. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
-        /// <item><description><b>en</b>: English. This parameter is required. If it is not provided, the service returns a 400 error.</description></item>
+        /// <item><description><b>en</b>: English. This parameter is actually required. If you do not specify this parameter, the service returns a 400 error.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The Simple Log Service project name.</para>
+        /// <para>The name of the Simple Log Service project.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aliyun-cloudsiem-data-173326*******-cn-hangzhou</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string LogProjectName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the log storage region.</para>
+        /// <para>The log storage region ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -151,7 +151,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string LogRegionId { get; set; }
 
         /// <summary>
-        /// <para>The Simple Log Service Logstore name.</para>
+        /// <para>The name of the Simple Log Service Logstore.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-rds-sqlaudit</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string LogStoreName { get; set; }
 
         /// <summary>
-        /// <para>The user ID for data ingestion.</para>
+        /// <para>The ID of the user for data ingestion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>173326*******</para>
@@ -173,8 +173,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The field used to sort the rule list. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>GmtModified: Sort by modification time.</description></item>
-        /// <item><description>Id: Sort by rule ID (default).</description></item>
+        /// <item><description>GmtModified: Sorts by modification time.</description></item>
+        /// <item><description>Id: Sorts by rule ID (default).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -185,10 +185,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string OrderField { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of the threat analysis service is located. Select the management center region based on the region where your assets reside. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Assets are located outside China.</description></item>
+        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The user ID of the member account that the administrator switches to.</para>
+        /// <para>The ID of the user whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>173326*******</para>

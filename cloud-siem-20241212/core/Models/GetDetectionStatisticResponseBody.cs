@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class GetDetectionStatisticResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detection rule counts.</para>
+        /// <para>The counts of detection rules.</para>
         /// </summary>
         [NameInMap("DetectionStatistic")]
         [Validation(Required=false)]
@@ -57,6 +57,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public int? DetectionRuleTestCount { get; set; }
 
             /// <summary>
+            /// <para>The number of entity aggregation rules.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("EntityAggregationRuleCount")]
+            [Validation(Required=false)]
+            public int? EntityAggregationRuleCount { get; set; }
+
+            /// <summary>
             /// <para>The number of graph computing rules.</para>
             /// 
             /// <b>Example:</b>
@@ -75,6 +85,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             [NameInMap("PassthroughRuleCount")]
             [Validation(Required=false)]
             public int? PassthroughRuleCount { get; set; }
+
+            /// <summary>
+            /// <para>The number of scheduled aggregation rules.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("ScheduleRuleCount")]
+            [Validation(Required=false)]
+            public int? ScheduleRuleCount { get; set; }
 
             /// <summary>
             /// <para>The number of same-type aggregation rules.</para>

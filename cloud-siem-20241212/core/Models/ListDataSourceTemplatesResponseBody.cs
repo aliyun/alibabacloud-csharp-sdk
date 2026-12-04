@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ListDataSourceTemplatesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of data source templates.</para>
+        /// <para>The list of datasource templates.</para>
         /// </summary>
         [NameInMap("DataSourceTemplates")]
         [Validation(Required=false)]
         public List<ListDataSourceTemplatesResponseBodyDataSourceTemplates> DataSourceTemplates { get; set; }
         public class ListDataSourceTemplatesResponseBodyDataSourceTemplates : TeaModel {
             /// <summary>
-            /// <para>Indicates whether automatic discovery of new users is enabled. Valid values:</para>
+            /// <para>Specifies whether to automatically discover new users. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>enabled: Enabled.</description></item>
             /// <item><description>disabled: Disabled.</description></item>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string AutoScanNew { get; set; }
 
             /// <summary>
-            /// <para>The creation time. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733269771123</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The data source origin. Valid values:</para>
+            /// <para>The data source. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>center</description></item>
             /// <item><description>custom</description></item>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSourceFrom { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether automatic discovery of new data sources is enabled.</para>
+            /// <para>Specifies whether to automatically discover new datasources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public bool? DataSourceRecognizeEnabled { get; set; }
 
             /// <summary>
-            /// <para>The data source recognizer.</para>
+            /// <para>The datasource recognizer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alibaba_cloud_actiontrail_event_ingestion</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSourceRecognizer { get; set; }
 
             /// <summary>
-            /// <para>The data source template ID.</para>
+            /// <para>The datasource template ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alibaba_cloud_actiontrail_event_ingestion</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSourceTemplateId { get; set; }
 
             /// <summary>
-            /// <para>The data source template name.</para>
+            /// <para>The datasource template name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alibaba_cloud_actiontrail_event_ingestion</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public List<string> LogUserIds { get; set; }
 
             /// <summary>
-            /// <para>The update time. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733269771123</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
