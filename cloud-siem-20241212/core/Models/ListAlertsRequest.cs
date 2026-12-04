@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Type\&quot;:\&quot;cost\&quot;,\&quot;Max\&quot;:\&quot;200\&quot;}</para>
+        /// <para>{&quot;Type&quot;:&quot;cost&quot;,&quot;Max&quot;:&quot;200&quot;}</para>
         /// </summary>
         [NameInMap("QueryCondition")]
         [Validation(Required=false)]

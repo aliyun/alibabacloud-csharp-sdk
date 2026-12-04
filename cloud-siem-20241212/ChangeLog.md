@@ -1,3 +1,6 @@
+2026-12-04 Version: 2.8.3
+- Generated csharp 2024-12-12 for cloud-siem.
+
 2026-11-24 Version: 2.8.2
 - Update API GetDataStorage: add request parameters WithAutoKeyDetect.
 - Update API GetDataStorage: add response parameters Body.Data.NormalizationLogStores.$.AutoKeyDetect.

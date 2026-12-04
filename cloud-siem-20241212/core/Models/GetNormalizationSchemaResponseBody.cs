@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the normalized rule category.</para>
+            /// <para>The ID of the normalization rule category.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NETWORK_CATEGORY</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationCategoryId { get; set; }
 
             /// <summary>
-            /// <para>The source of the field. Valid values: normalized: normalized field, native: native field.</para>
+            /// <para>The field source. Valid values: normalized: Normalized field, native: Native field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>native</para>
@@ -84,11 +84,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string NormalizationFieldExample { get; set; }
 
                 /// <summary>
-                /// <para>The source of the normalization field. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>preset: built-in.</description></item>
-                /// <item><description>custom: custom.</description></item>
-                /// </list>
+                /// <para>The source of the normalization field. Valid values: preset and custom.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>preset</para>
@@ -98,7 +94,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string NormalizationFieldFrom { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether indexes are created for all keys of a JSON normalization field.</para>
+                /// <para>Indicates whether indexes are created for all keys of a JSON normalization field.</para>
                 /// </summary>
                 [NameInMap("NormalizationFieldJsonIndexAll")]
                 [Validation(Required=false)]
@@ -162,21 +158,21 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                     public string NormalizationFieldName { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the key of a JSON normalization field is required.</para>
+                    /// <para>Indicates whether the key for a JSON normalization field is required.</para>
                     /// </summary>
                     [NameInMap("NormalizationFieldRequired")]
                     [Validation(Required=false)]
                     public bool? NormalizationFieldRequired { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the normalization field name is a system built-in name.</para>
+                    /// <para>Indicates whether the key is a system built-in standard field name.</para>
                     /// </summary>
                     [NameInMap("NormalizationFieldReserved")]
                     [Validation(Required=false)]
                     public bool? NormalizationFieldReserved { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the key of a JSON normalization field is tokenized.</para>
+                    /// <para>Indicates whether the key for a JSON normalization field is tokenized.</para>
                     /// </summary>
                     [NameInMap("NormalizationFieldTokenize")]
                     [Validation(Required=false)]
@@ -215,14 +211,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string NormalizationFieldName { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the field is required.</para>
+                /// <para>Indicates whether the field is required.</para>
                 /// </summary>
                 [NameInMap("NormalizationFieldRequired")]
                 [Validation(Required=false)]
                 public bool? NormalizationFieldRequired { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the normalization field is required.</para>
+                /// <para>Indicates whether the normalization field is required.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -232,7 +228,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public bool? NormalizationFieldRequirement { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the normalization field is reserved.</para>
+                /// <para>Indicates whether the normalization field is reserved.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -242,7 +238,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public bool? NormalizationFieldReserved { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the normalization field is tokenized.</para>
+                /// <para>Indicates whether the normalization field is tokenized.</para>
                 /// </summary>
                 [NameInMap("NormalizationFieldTokenize")]
                 [Validation(Required=false)]
@@ -276,7 +272,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The description of the normalization schema.</para>
+            /// <para>The normalization schema description.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Network 5-Tuple Logs</para>
@@ -286,11 +282,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationSchemaDescription { get; set; }
 
             /// <summary>
-            /// <para>The source of the normalization schema. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>preset: predefined.</description></item>
-            /// <item><description>custom: custom.</description></item>
-            /// </list>
+            /// <para>The source of the normalization schema. Valid values: preset and custom.</para>
             /// 
             /// <b>Example:</b>
             /// <para>preset</para>

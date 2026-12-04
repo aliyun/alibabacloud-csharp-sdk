@@ -11,6 +11,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
     public class GetExportTaskRequest : TeaModel {
         /// <summary>
         /// <para>The ID of the export task.</para>
+        /// <para>This parameter is the unique identifier for querying the export task. If it is not provided, the API returns a 500 error. The value is obtained from the Id returned by CreateExportTask.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200013</para>
@@ -20,12 +21,12 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public long? ExportId { get; set; }
 
         /// <summary>
-        /// <para>The language of the response. Valid values:</para>
+        /// <para>The language of the response message. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>Note: This parameter is required. If you do not specify this parameter, the API returns a 400 error.</para>
+        /// <para>Note: This parameter is actually required. If it is not provided, the API returns a 400 error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -35,10 +36,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The region in which the data management center of the threat analysis feature resides. Specify this parameter based on the region where your assets reside. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Your assets reside in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Your assets reside outside China.</description></item>
+        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -49,7 +50,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user to which the administrator switches the view.</para>
+        /// <para>The ID of the user whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>

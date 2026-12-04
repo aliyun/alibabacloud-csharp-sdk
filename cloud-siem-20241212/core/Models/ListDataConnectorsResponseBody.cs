@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <para>The configuration information of the data connector.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;endpoint\&quot;:\&quot;csrm-sentinel.s3.cn-north-1.amazonaws.com.cn_AKIARGUYUGSX6A6VUXQJ\&quot;,\&quot;bucket\&quot;:\&quot;csrm-sentinel\&quot;,\&quot;prefix\&quot;:\&quot;AliTest/\&quot;,\&quot;format\&quot;:{\&quot;type\&quot;:\&quot;JSON\&quot;},\&quot;encoding\&quot;:\&quot;UTF-8\&quot;}</para>
+            /// <para>{&quot;endpoint&quot;:&quot;csrm-sentinel.s3.cn-north-1.amazonaws.com.cn_AKIARGUYUGSX6A6VUXQJ&quot;,&quot;bucket&quot;:&quot;csrm-sentinel&quot;,&quot;prefix&quot;:&quot;AliTest/&quot;,&quot;format&quot;:{&quot;type&quot;:&quot;JSON&quot;},&quot;encoding&quot;:&quot;UTF-8&quot;}</para>
             /// </summary>
             [NameInMap("DataConnectorConfig")]
             [Validation(Required=false)]

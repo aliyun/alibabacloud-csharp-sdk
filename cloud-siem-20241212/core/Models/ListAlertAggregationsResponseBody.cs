@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The collection of event source codes.</para>
             /// <remarks>
-            /// <para>Example: [\\\&quot;MRM\\\&quot;]</para>
+            /// <para>Example: [\&quot;MRM\&quot;]</para>
             /// </remarks>
             /// </summary>
             [NameInMap("SourceCodes")]

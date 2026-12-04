@@ -49,10 +49,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The status of the incident. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Unprocessed.</description></item>
+        /// <item><description>0: Unhandled.</description></item>
         /// <item><description>1: Processing.</description></item>
         /// <item><description>5: Processing failed.</description></item>
-        /// <item><description>10: Processed.</description></item>
+        /// <item><description>10: Handled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,14 +76,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The tags of the incident.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;data_source\&quot;:[\&quot;sas\&quot;]}]</para>
+        /// <para>[{&quot;data_source&quot;:[&quot;sas&quot;]}]</para>
         /// </summary>
         [NameInMap("IncidentTags")]
         [Validation(Required=false)]
         public string IncidentTags { get; set; }
 
         /// <summary>
-        /// <para>The list of incident UUIDs. Separate multiple UUIDs with commas.</para>
+        /// <para>The UUIDs of the incidents. Separate multiple UUIDs with commas (,).</para>
         /// </summary>
         [NameInMap("IncidentUuids")]
         [Validation(Required=false)]
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error &quot;The specified Lang can not be empty.&quot;. Explicitly pass the language code.</para>
+        /// <para>Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly specify the language code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in this call.</para>
+        /// <para>The maximum number of entries to return in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the value of NextToken returned from the previous API call.</para>
+        /// <para>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****</para>
@@ -139,9 +139,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string OrderDirection { get; set; }
 
         /// <summary>
-        /// <para>The name of the field used to sort the list. Valid values:</para>
+        /// <para>The field used to sort the list. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>GmtModified: The time when the incident was updated. This is the default value.</description></item>
+        /// <item><description>GmtModified: The time when the incident was updated (default).</description></item>
         /// <item><description>ThreatScore: The threat score.</description></item>
         /// </list>
         /// 
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<string> Owners { get; set; }
 
         /// <summary>
-        /// <para>The current page number.</para>
+        /// <para>The page number of the current page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -182,10 +182,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: The assets are located outside China.</description></item>
+        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RelateEntityId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user whose view the administrator switches to.</para>
+        /// <para>The ID of the user whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>5</para>
+        /// <para>[&quot;5&quot;,&quot;4&quot;]</para>
         /// </summary>
         [NameInMap("ThreatLevel")]
         [Validation(Required=false)]

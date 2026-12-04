@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The storage mode for extended fields. Valid values: flat, pack, and reject.</para>
+        /// <para>The storage mode of extended fields. Valid values: flat, pack, and reject.</para>
         /// 
         /// <b>Example:</b>
         /// <para>flat</para>
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly pass the language code.</para>
+        /// <para>Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot;. Explicitly specify the language code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
-        /// <item><description></description></item>
+        /// <item><description>| pack-fields -include=&quot;[\s\S]+&quot; as extend_content</description></item>
         /// </list>
         /// </summary>
         [NameInMap("NormalizationRuleExpression")]
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string NormalizationRuleMode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error.</para>
+        /// <para>The ID of the normalization schema to which the rule belongs. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HTTP_ACTIVITY</para>

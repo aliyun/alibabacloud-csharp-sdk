@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to pack non-standard fields into the extend_content field. Valid values:</para>
+        /// <para>Specifies whether to pack non-standard fields into the extend_content extension field. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>enabled: Enabled.</description></item>
         /// <item><description>disabled: Disabled.</description></item>
@@ -51,14 +51,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The log query conditions.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;alert_level\&quot;:[\&quot;5\&quot;,\&quot;4\&quot;,\&quot;3\&quot;,\&quot;2\&quot;,\&quot;1\&quot;]}</para>
+        /// <para>{&quot;alert_level&quot;:[&quot;5&quot;,&quot;4&quot;,&quot;3&quot;,&quot;2&quot;,&quot;1&quot;]}</para>
         /// </summary>
         [NameInMap("LogCondition")]
         [Validation(Required=false)]
         public string LogCondition { get; set; }
 
         /// <summary>
-        /// <para>The name of the Simple Log Service project. This parameter is required when executing a log query.</para>
+        /// <para>The name of the Simple Log Service project. This parameter is actually required when you execute a log query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>slsaudit-center-173326*******-cn-hangzhou</para>
@@ -71,9 +71,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The Simple Log Service query statement.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>src_ip: 192.0.2.10 and dst_ip: 198.51.100.20 | select count(*) as total</para>
         /// </summary>
         [NameInMap("LogQuery")]
         [Validation(Required=false)]
@@ -90,7 +88,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string LogRegionId { get; set; }
 
         /// <summary>
-        /// <para>The name of the Simple Log Service project. This parameter is required when executing a log query.</para>
+        /// <para>The name of the Simple Log Service project. This parameter is actually required when you execute a log query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>huawei-cn-cfw</para>
@@ -110,7 +108,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public long? LogUserId { get; set; }
 
         /// <summary>
-        /// <para>The normalization schema ID. This parameter is required if packing is enabled.</para>
+        /// <para>The ID of the normalization schema. This parameter is required if packing is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WAF_ALERT_ACTIVITY</para>
@@ -122,8 +120,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
+        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

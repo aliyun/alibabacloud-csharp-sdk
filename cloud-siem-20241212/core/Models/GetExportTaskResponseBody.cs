@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class GetExportTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The task status. Valid values:</para>
+        /// <para>The status of the task. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>success: The export is successful.</description></item>
         /// <item><description>exporting: The export is in progress.</description></item>
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The export type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>incident_list: incident list.</description></item>
+        /// <item><description>incident_list: Event list.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ExportType { get; set; }
 
         /// <summary>
-        /// <para>The file name.</para>
+        /// <para>The name of the file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>event_1193842352994186_17344888****.xlsx</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The export task ID.</para>
+        /// <para>The ID of the export task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>400185</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The download URL of the exported Excel file.</para>
+        /// <para>The download link for the exported Excel file.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://cloud-siem-user-dataset.oss-cn-shanghai.aliyuncs.com/export_file/17661858******5/event_17661858******5_175748****.xlsx">https://cloud-siem-user-dataset.oss-cn-shanghai.aliyuncs.com/export_file/17661858******5/event_17661858******5_175748****.xlsx</a></para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? Progress { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9AAA9ED9-78F4-5021-86DC-D51C7511****</para>

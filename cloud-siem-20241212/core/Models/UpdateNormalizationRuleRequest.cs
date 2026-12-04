@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// 
         /// <b>Example:</b>
         /// <list type="bullet">
-        /// <item><description>| pack-fields -include=\&quot;[\s\S]+\&quot; as extend_content</description></item>
+        /// <item><description>| pack-fields -include=&quot;[\s\S]+&quot; as extend_content</description></item>
         /// </list>
         /// </summary>
         [NameInMap("NormalizationRuleExpression")]

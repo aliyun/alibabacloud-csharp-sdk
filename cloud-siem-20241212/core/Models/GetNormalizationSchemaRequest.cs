@@ -15,7 +15,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>Note: This parameter is required in actual API calls. If you do not specify this parameter, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly specify the language code.</para>
+        /// <para>Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly pass the language code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the normalized rule category.</para>
+        /// <para>The ID of the normalization rule category.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HTTP_ACTIVITY</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The type of the normalized schema. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>log: Log.</description></item>
-        /// <item><description>entity: Entity. This parameter is required in actual API calls. If you do not specify this parameter, the service returns a 400 error.</description></item>
+        /// <item><description>entity: Entity. This parameter is required in actual API calls. If it is not provided, the service returns a 400 error.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string NormalizationSchemaType { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
         /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>

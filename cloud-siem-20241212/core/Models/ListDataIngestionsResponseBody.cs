@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<ListDataIngestionsResponseBodyDataIngestions> DataIngestions { get; set; }
         public class ListDataIngestionsResponseBodyDataIngestions : TeaModel {
             /// <summary>
-            /// <para>The activation time. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The activation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733269771123</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public int? CapacityCount { get; set; }
 
             /// <summary>
-            /// <para>The creation time. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733269771123</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataIngestionMode { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the data ingestion mode is editable.</para>
+            /// <para>Indicates whether the data ingestion mode can be edited.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataIngestionState { get; set; }
 
             /// <summary>
-            /// <para>The error code for the data ingestion exception state.</para>
+            /// <para>The data ingestion exception status code.</para>
             /// 
             /// <b>Example:</b>
             /// <para>UserUnauthorized</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataIngestionStateCode { get; set; }
 
             /// <summary>
-            /// <para>The accessed state of data ingestion. Valid values:</para>
+            /// <para>The data accessed state. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>enabled: Enabled.</description></item>
             /// <item><description>disabled: Disabled.</description></item>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataIngestionType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the data source is editable.</para>
+            /// <para>Indicates whether the data source can be edited.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string DataSourceId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the normalization rule is editable.</para>
+            /// <para>Indicates whether the normalization rule can be edited.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string StreamJobId { get; set; }
 
             /// <summary>
-            /// <para>The update time. This value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733269771123</para>

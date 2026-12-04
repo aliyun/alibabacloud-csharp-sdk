@@ -84,9 +84,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <para>The ID of the alert template for the detection rule. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>ALERT_ACTIVITY: other alerts</description></item>
-            /// <item><description>EDR_ALERT_ACTIVITY: endpoint detection and response alerts</description></item>
+            /// <item><description>EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts</description></item>
             /// <item><description>FIREWALL_ALERT_ACTIVITY: firewall alerts</description></item>
-            /// <item><description>WAF_ALERT_ACTIVITY: web application firewall alerts</description></item>
+            /// <item><description>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -150,14 +150,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <para>The alerting type mapping.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>进程异常行为</para>
+            /// <para>Abnormal process behavior</para>
             /// </summary>
             [NameInMap("AlertTypeMapping")]
             [Validation(Required=false)]
             public string AlertTypeMapping { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1794302020000</para>
@@ -171,17 +171,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// 
             /// <b>Example:</b>
             /// <para>*|set session mode=scan;SELECT * FROM log
-            /// WHERE schema = \&quot;PROCESS_START_ACTIVITY\&quot;
+            /// WHERE schema = &quot;PROCESS_START_ACTIVITY&quot;
             /// AND (
-            ///     proc_path LIKE \&quot;%/groups\&quot;
+            ///     proc_path LIKE &quot;%/groups&quot;
             ///     OR (
             ///         (
-            ///             proc_path LIKE \&quot;%/cat\&quot;
-            ///             OR proc_path LIKE \&quot;%/head\&quot;
-            ///             OR proc_path LIKE \&quot;%/tail\&quot;
-            ///             OR proc_path LIKE \&quot;%/more\&quot;
+            ///             proc_path LIKE &quot;%/cat&quot;
+            ///             OR proc_path LIKE &quot;%/head&quot;
+            ///             OR proc_path LIKE &quot;%/tail&quot;
+            ///             OR proc_path LIKE &quot;%/more&quot;
             ///         )
-            ///         AND cmdline LIKE \&quot;%/etc/group%\&quot;
+            ///         AND cmdline LIKE &quot;%/etc/group%&quot;
             ///     )
             /// )</para>
             /// </summary>
@@ -243,6 +243,32 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             [NameInMap("DetectionRuleStatus")]
             [Validation(Required=false)]
             public string DetectionRuleStatus { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the detection rule template.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>cfw-out-ip_aegis-netstat</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("DetectionRuleTemplateId")]
+            [Validation(Required=false)]
+            public string DetectionRuleTemplateId { get; set; }
+
+            /// <summary>
+            /// <para>The version of the detection rule template.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>v1.0.0</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("DetectionRuleTemplateVersion")]
+            [Validation(Required=false)]
+            public string DetectionRuleTemplateVersion { get; set; }
 
             /// <summary>
             /// <para>The type of the detection rule. Valid values:</para>
@@ -318,7 +344,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The event aggregation period configuration.</para>
+            /// <para>The incident aggregation period configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5m</para>
@@ -328,13 +354,13 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string IncidentAggregationExpression { get; set; }
 
             /// <summary>
-            /// <para>The event aggregation type. Valid values:</para>
+            /// <para>The incident aggregation type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>none: no event generation</description></item>
-            /// <item><description>graph_compute: graph computing (supported by predefined rules)</description></item>
-            /// <item><description>expert: expert rules</description></item>
+            /// <item><description>none: no event generated</description></item>
+            /// <item><description>graph_compute: graph computing (supported by preset rules)</description></item>
+            /// <item><description>expert: expert rule</description></item>
             /// <item><description>passthrough: alerting pass-through (one-to-one)</description></item>
-            /// <item><description>window: similar event aggregation (window)</description></item>
+            /// <item><description>window: homogeneous aggregation (window)</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -423,7 +449,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The custom parameters of the playbook.</para>
+            /// <para>The user-defined parameters of the playbook.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -447,7 +473,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string PlaybookUuid { get; set; }
 
             /// <summary>
-            /// <para>The start time of the schedule. The value is a 13-digit timestamp.</para>
+            /// <para>The start time of the schedule. The value is a 13-digit UNIX timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1733269771123</para>
@@ -467,7 +493,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string ScheduleExpression { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of retries for a timeout. Valid values: 1 to 100.</para>
+            /// <para>The maximum number of retries after a timeout. Valid values: 1 to 100.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -487,7 +513,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public int? ScheduleMaxTimeout { get; set; }
 
             /// <summary>
-            /// <para>The schedule type. Valid values:</para>
+            /// <para>The scheduling type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>fixed_rate: fixed interval</description></item>
             /// <item><description>cron: cron expression</description></item>
@@ -501,7 +527,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string ScheduleType { get; set; }
 
             /// <summary>
-            /// <para>The length of the schedule window.</para>
+            /// <para>The length of the scheduling window.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5m</para>
@@ -511,7 +537,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string ScheduleWindow { get; set; }
 
             /// <summary>
-            /// <para>The update time.</para>
+            /// <para>The update time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1794302022000</para>
@@ -533,7 +559,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token used to start the next query.</para>
+        /// <para>The token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>

@@ -55,6 +55,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 
         /// <summary>
         /// <para>The alert level mapping.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>$alert_level$</para>
         /// </summary>
         [NameInMap("AlertLevelMapping")]
         [Validation(Required=false)]
@@ -101,7 +104,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? AlertThresholdCount { get; set; }
 
         /// <summary>
-        /// <para>The list of fields for the alert threshold. Separate multiple fields with commas (,).</para>
+        /// <para>The list of alert threshold fields, separated by commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alert_type,ip</para>
@@ -132,6 +135,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 
         /// <summary>
         /// <para>The alerting type mapping.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Abnormal process behavior</para>
         /// </summary>
         [NameInMap("AlertTypeMapping")]
         [Validation(Required=false)]
@@ -142,17 +148,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// 
         /// <b>Example:</b>
         /// <para>*|set session mode=scan;SELECT * FROM log
-        /// WHERE schema = \&quot;PROCESS_START_ACTIVITY\&quot;
+        /// WHERE schema = &quot;PROCESS_START_ACTIVITY&quot;
         /// AND (
-        ///     proc_path LIKE \&quot;%/groups\&quot;
+        ///     proc_path LIKE &quot;%/groups&quot;
         ///     OR (
         ///         (
-        ///             proc_path LIKE \&quot;%/cat\&quot;
-        ///             OR proc_path LIKE \&quot;%/head\&quot;
-        ///             OR proc_path LIKE \&quot;%/tail\&quot;
-        ///             OR proc_path LIKE \&quot;%/more\&quot;
+        ///             proc_path LIKE &quot;%/cat&quot;
+        ///             OR proc_path LIKE &quot;%/head&quot;
+        ///             OR proc_path LIKE &quot;%/tail&quot;
+        ///             OR proc_path LIKE &quot;%/more&quot;
         ///         )
-        ///         AND cmdline LIKE \&quot;%/etc/group%\&quot;
+        ///         AND cmdline LIKE &quot;%/etc/group%&quot;
         ///     )
         /// )</para>
         /// </summary>
@@ -212,6 +218,26 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string DetectionRuleStatus { get; set; }
 
         /// <summary>
+        /// <para>The ID of the detection rule template.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>cfw-out-ip_aegis-netstat</para>
+        /// </summary>
+        [NameInMap("DetectionRuleTemplateId")]
+        [Validation(Required=false)]
+        public string DetectionRuleTemplateId { get; set; }
+
+        /// <summary>
+        /// <para>The version of the detection rule template.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>v1.0.0</para>
+        /// </summary>
+        [NameInMap("DetectionRuleTemplateVersion")]
+        [Validation(Required=false)]
+        public string DetectionRuleTemplateVersion { get; set; }
+
+        /// <summary>
         /// <para>The type of the detection rule. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>preset: preset detection rule</description></item>
@@ -231,7 +257,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The entity mapping configuration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;NormalizationSchemaId\&quot;:\&quot;host\&quot;,\&quot;NormalizationFieldMappings\&quot;:[{\&quot;NormalizationFieldName\&quot;:\&quot;uuid\&quot;,\&quot;MappingFieldName\&quot;:\&quot;host\&quot;,\&quot;NormalizationFieldType\&quot;:\&quot;varchar\&quot;}]}]</para>
+        /// <para>[{&quot;NormalizationSchemaId&quot;:&quot;host&quot;,&quot;NormalizationFieldMappings&quot;:[{&quot;NormalizationFieldName&quot;:&quot;uuid&quot;,&quot;MappingFieldName&quot;:&quot;host&quot;,&quot;NormalizationFieldType&quot;:&quot;varchar&quot;}]}]</para>
         /// </summary>
         [NameInMap("EntityMappings")]
         [Validation(Required=false)]
@@ -250,11 +276,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The event summaries type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>none: No event is generated.</description></item>
-        /// <item><description>graph_compute: graph computing (supported by preset rules)</description></item>
+        /// <item><description>none: No events are generated.</description></item>
+        /// <item><description>graph_compute: graph computing (supported by predefined rules)</description></item>
         /// <item><description>expert: expert rule</description></item>
         /// <item><description>passthrough: alerting pass-through (one-to-one)</description></item>
-        /// <item><description>window: homogeneous aggregation (window)</description></item>
+        /// <item><description>window: similar aggregation (window)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -323,10 +349,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string PlaybookUuid { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets reside. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
+        /// <item><description>cn-hangzhou: Assets are deployed in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: Assets are deployed outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -337,7 +363,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the schedule. The value is a 13-digit timestamp.</para>
+        /// <para>The ID of the user whose perspective the administrator switches to.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>113091674488****</para>
+        /// </summary>
+        [NameInMap("RoleFor")]
+        [Validation(Required=false)]
+        public long? RoleFor { get; set; }
+
+        /// <summary>
+        /// <para>The start time of the scheduling. The value is a 13-digit timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1733269771123</para>

@@ -34,8 +34,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The content of the dataset records in JSON array format.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;ip\&quot;:\&quot;1.1.1.1\&quot;,\&quot;userid\&quot;:\&quot;1234\&quot;,\&quot;name\&quot;:\&quot;a12401\&quot;},
-        ///  {\&quot;ip\&quot;:\&quot;2.2.2.2\&quot;,\&quot;userid\&quot;:\&quot;33333\&quot;,\&quot;name\&quot;:\&quot;a12401\&quot;}]</para>
+        /// <para>[{&quot;ip&quot;:&quot;1.1.1.1&quot;,&quot;userid&quot;:&quot;1234&quot;,&quot;name&quot;:&quot;a12401&quot;},
+        ///  {&quot;ip&quot;:&quot;2.2.2.2&quot;,&quot;userid&quot;:&quot;33333&quot;,&quot;name&quot;:&quot;a12401&quot;}]</para>
         /// </summary>
         [NameInMap("DataSetRecords")]
         [Validation(Required=false)]

@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? RegionTag { get; set; }
 
         /// <summary>
-        /// <para>The user ID that the administrator switches to when viewing from another member\&quot;s perspective.</para>
+        /// <para>The user ID that the administrator switches to when viewing from another member&quot;s perspective.</para>
         /// 
         /// <b>Example:</b>
         /// <para>173326*******</para>

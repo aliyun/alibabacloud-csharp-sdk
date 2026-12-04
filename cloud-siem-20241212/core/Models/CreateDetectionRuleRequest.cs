@@ -157,17 +157,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// 
         /// <b>Example:</b>
         /// <para>*|set session mode=scan;SELECT * FROM log
-        /// WHERE schema = \&quot;PROCESS_START_ACTIVITY\&quot;
+        /// WHERE schema = &quot;PROCESS_START_ACTIVITY&quot;
         /// AND (
-        ///     proc_path LIKE \&quot;%/groups\&quot;
+        ///     proc_path LIKE &quot;%/groups&quot;
         ///     OR (
         ///         (
-        ///             proc_path LIKE \&quot;%/cat\&quot;
-        ///             OR proc_path LIKE \&quot;%/head\&quot;
-        ///             OR proc_path LIKE \&quot;%/tail\&quot;
-        ///             OR proc_path LIKE \&quot;%/more\&quot;
+        ///             proc_path LIKE &quot;%/cat&quot;
+        ///             OR proc_path LIKE &quot;%/head&quot;
+        ///             OR proc_path LIKE &quot;%/tail&quot;
+        ///             OR proc_path LIKE &quot;%/more&quot;
         ///         )
-        ///         AND cmdline LIKE \&quot;%/etc/group%\&quot;
+        ///         AND cmdline LIKE &quot;%/etc/group%&quot;
         ///     )
         /// )</para>
         /// </summary>
@@ -265,7 +265,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The entity mapping configuration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;NormalizationSchemaId\&quot;:\&quot;host\&quot;,\&quot;NormalizationFieldMappings\&quot;:[{\&quot;NormalizationFieldName\&quot;:\&quot;uuid\&quot;,\&quot;MappingFieldName\&quot;:\&quot;host\&quot;,\&quot;NormalizationFieldType\&quot;:\&quot;varchar\&quot;}]}]</para>
+        /// <para>[{&quot;NormalizationSchemaId&quot;:&quot;host&quot;,&quot;NormalizationFieldMappings&quot;:[{&quot;NormalizationFieldName&quot;:&quot;uuid&quot;,&quot;MappingFieldName&quot;:&quot;host&quot;,&quot;NormalizationFieldType&quot;:&quot;varchar&quot;}]}]</para>
         /// </summary>
         [NameInMap("EntityMappings")]
         [Validation(Required=false)]
