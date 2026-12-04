@@ -12588,25 +12588,25 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DNAT entry in a DNAT table.</para>
+        /// <para>Adds a DNAT entry to a DNAT table.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Each DNAT entry consists of five components: <b>ExternalIp</b>, <b>ExternalPort</b>, <b>IpProtocol</b>, <b>InternalIp</b>, and <b>InternalPort</b>. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on <b>ExternalIp:ExternalPort</b> to <b>InternalIp:InternalPort</b>, and routes the response packets back to the original sender.
-        /// When you call this operation to add a DNAT entry, take note of the following items: </para>
+        /// <para>Each DNAT entry consists of five parts: <b>ExternalIp</b>, <b>ExternalPort</b>, <b>IpProtocol</b>, <b>InternalIp</b>, and <b>InternalPort</b>. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on <b>ExternalIp:ExternalPort</b> to <b>InternalIp:InternalPort</b>, and routes the response packets back to the original source.
+        /// When you call this operation to add a DNAT entry, note the following items: </para>
         /// <list type="bullet">
-        /// <item><description><para>The <b>CreateForwardEntry</b> operation is asynchronous. The system first returns a DNAT entry ID, but the DNAT entry is not yet added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
+        /// <item><description><para>The <b>CreateForwardEntry</b> operation is asynchronous. The system returns a DNAT entry ID, but the DNAT entry is not yet added. The system is still processing the addition task in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being added. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry is added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>The combination of the <b>ExternalIp</b>, <b>ExternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must be unique. You cannot forward packets from the same source IP address, the same port, and the same protocol to multiple destination ECS instances.</para>
+        /// <item><description><para>The combination of the <b>ExternalIp</b>, <b>ExternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must be unique. You cannot forward messages of the same protocol from the same source IP address and port to multiple destination ECS instances.</para>
         /// </description></item>
         /// <item><description><para>The combination of the <b>InternalIp</b>, <b>InternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must also be unique.</para>
         /// </description></item>
-        /// <item><description><para>The IP addresses specified by the <b>ExternalIp</b> and <b>InternalIp</b> fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.</para>
+        /// <item><description><para>The IP addresses specified in the <b>ExternalIp</b> and <b>InternalIp</b> fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.</para>
         /// </description></item>
         /// <item><description><para>You can add up to 100 DNAT entries to a DNAT table.</para>
         /// </description></item>
@@ -12710,25 +12710,25 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DNAT entry in a DNAT table.</para>
+        /// <para>Adds a DNAT entry to a DNAT table.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Each DNAT entry consists of five components: <b>ExternalIp</b>, <b>ExternalPort</b>, <b>IpProtocol</b>, <b>InternalIp</b>, and <b>InternalPort</b>. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on <b>ExternalIp:ExternalPort</b> to <b>InternalIp:InternalPort</b>, and routes the response packets back to the original sender.
-        /// When you call this operation to add a DNAT entry, take note of the following items: </para>
+        /// <para>Each DNAT entry consists of five parts: <b>ExternalIp</b>, <b>ExternalPort</b>, <b>IpProtocol</b>, <b>InternalIp</b>, and <b>InternalPort</b>. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on <b>ExternalIp:ExternalPort</b> to <b>InternalIp:InternalPort</b>, and routes the response packets back to the original source.
+        /// When you call this operation to add a DNAT entry, note the following items: </para>
         /// <list type="bullet">
-        /// <item><description><para>The <b>CreateForwardEntry</b> operation is asynchronous. The system first returns a DNAT entry ID, but the DNAT entry is not yet added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
+        /// <item><description><para>The <b>CreateForwardEntry</b> operation is asynchronous. The system returns a DNAT entry ID, but the DNAT entry is not yet added. The system is still processing the addition task in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being added. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry is added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>The combination of the <b>ExternalIp</b>, <b>ExternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must be unique. You cannot forward packets from the same source IP address, the same port, and the same protocol to multiple destination ECS instances.</para>
+        /// <item><description><para>The combination of the <b>ExternalIp</b>, <b>ExternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must be unique. You cannot forward messages of the same protocol from the same source IP address and port to multiple destination ECS instances.</para>
         /// </description></item>
         /// <item><description><para>The combination of the <b>InternalIp</b>, <b>InternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must also be unique.</para>
         /// </description></item>
-        /// <item><description><para>The IP addresses specified by the <b>ExternalIp</b> and <b>InternalIp</b> fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.</para>
+        /// <item><description><para>The IP addresses specified in the <b>ExternalIp</b> and <b>InternalIp</b> fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.</para>
         /// </description></item>
         /// <item><description><para>You can add up to 100 DNAT entries to a DNAT table.</para>
         /// </description></item>
@@ -12832,25 +12832,25 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DNAT entry in a DNAT table.</para>
+        /// <para>Adds a DNAT entry to a DNAT table.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Each DNAT entry consists of five components: <b>ExternalIp</b>, <b>ExternalPort</b>, <b>IpProtocol</b>, <b>InternalIp</b>, and <b>InternalPort</b>. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on <b>ExternalIp:ExternalPort</b> to <b>InternalIp:InternalPort</b>, and routes the response packets back to the original sender.
-        /// When you call this operation to add a DNAT entry, take note of the following items: </para>
+        /// <para>Each DNAT entry consists of five parts: <b>ExternalIp</b>, <b>ExternalPort</b>, <b>IpProtocol</b>, <b>InternalIp</b>, and <b>InternalPort</b>. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on <b>ExternalIp:ExternalPort</b> to <b>InternalIp:InternalPort</b>, and routes the response packets back to the original source.
+        /// When you call this operation to add a DNAT entry, note the following items: </para>
         /// <list type="bullet">
-        /// <item><description><para>The <b>CreateForwardEntry</b> operation is asynchronous. The system first returns a DNAT entry ID, but the DNAT entry is not yet added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
+        /// <item><description><para>The <b>CreateForwardEntry</b> operation is asynchronous. The system returns a DNAT entry ID, but the DNAT entry is not yet added. The system is still processing the addition task in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being added. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry is added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>The combination of the <b>ExternalIp</b>, <b>ExternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must be unique. You cannot forward packets from the same source IP address, the same port, and the same protocol to multiple destination ECS instances.</para>
+        /// <item><description><para>The combination of the <b>ExternalIp</b>, <b>ExternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must be unique. You cannot forward messages of the same protocol from the same source IP address and port to multiple destination ECS instances.</para>
         /// </description></item>
         /// <item><description><para>The combination of the <b>InternalIp</b>, <b>InternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must also be unique.</para>
         /// </description></item>
-        /// <item><description><para>The IP addresses specified by the <b>ExternalIp</b> and <b>InternalIp</b> fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.</para>
+        /// <item><description><para>The IP addresses specified in the <b>ExternalIp</b> and <b>InternalIp</b> fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.</para>
         /// </description></item>
         /// <item><description><para>You can add up to 100 DNAT entries to a DNAT table.</para>
         /// </description></item>
@@ -12874,25 +12874,25 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a DNAT entry in a DNAT table.</para>
+        /// <para>Adds a DNAT entry to a DNAT table.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Each DNAT entry consists of five components: <b>ExternalIp</b>, <b>ExternalPort</b>, <b>IpProtocol</b>, <b>InternalIp</b>, and <b>InternalPort</b>. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on <b>ExternalIp:ExternalPort</b> to <b>InternalIp:InternalPort</b>, and routes the response packets back to the original sender.
-        /// When you call this operation to add a DNAT entry, take note of the following items: </para>
+        /// <para>Each DNAT entry consists of five parts: <b>ExternalIp</b>, <b>ExternalPort</b>, <b>IpProtocol</b>, <b>InternalIp</b>, and <b>InternalPort</b>. After you add a DNAT entry, the NAT gateway forwards packets of the specified protocol received on <b>ExternalIp:ExternalPort</b> to <b>InternalIp:InternalPort</b>, and routes the response packets back to the original source.
+        /// When you call this operation to add a DNAT entry, note the following items: </para>
         /// <list type="bullet">
-        /// <item><description><para>The <b>CreateForwardEntry</b> operation is asynchronous. The system first returns a DNAT entry ID, but the DNAT entry is not yet added. The addition task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
+        /// <item><description><para>The <b>CreateForwardEntry</b> operation is asynchronous. The system returns a DNAT entry ID, but the DNAT entry is not yet added. The system is still processing the addition task in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:</para>
         /// <list type="bullet">
         /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being added. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry is added.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>The combination of the <b>ExternalIp</b>, <b>ExternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must be unique. You cannot forward packets from the same source IP address, the same port, and the same protocol to multiple destination ECS instances.</para>
+        /// <item><description><para>The combination of the <b>ExternalIp</b>, <b>ExternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must be unique. You cannot forward messages of the same protocol from the same source IP address and port to multiple destination ECS instances.</para>
         /// </description></item>
         /// <item><description><para>The combination of the <b>InternalIp</b>, <b>InternalPort</b>, and <b>IpProtocol</b> fields of all DNAT entries must also be unique.</para>
         /// </description></item>
-        /// <item><description><para>The IP addresses specified by the <b>ExternalIp</b> and <b>InternalIp</b> fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.</para>
+        /// <item><description><para>The IP addresses specified in the <b>ExternalIp</b> and <b>InternalIp</b> fields of a DNAT entry cannot be the same. If your business requires the two IP addresses to be the same, contact your account manager.</para>
         /// </description></item>
         /// <item><description><para>You can add up to 100 DNAT entries to a DNAT table.</para>
         /// </description></item>
@@ -15731,15 +15731,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
-        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and next hop is the NAT gateway to the route table of the VPC. This route entry is used to route traffic to the NAT gateway.</description></item>
-        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/36054.html">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
+        /// <item><description>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
+        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</description></item>
+        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
         /// <item><description>If the NAT gateway is in the <b>Creating</b> state, the NAT gateway is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the NAT gateway is in the <b>Available</b> state, the NAT gateway is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para> It typically takes 1 to 3 minutes to create a NAT gateway.</para>
+        /// <para> It takes 1 to 3 minutes to create a NAT gateway.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -15906,15 +15906,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
-        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and next hop is the NAT gateway to the route table of the VPC. This route entry is used to route traffic to the NAT gateway.</description></item>
-        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/36054.html">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
+        /// <item><description>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
+        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</description></item>
+        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
         /// <item><description>If the NAT gateway is in the <b>Creating</b> state, the NAT gateway is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the NAT gateway is in the <b>Available</b> state, the NAT gateway is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para> It typically takes 1 to 3 minutes to create a NAT gateway.</para>
+        /// <para> It takes 1 to 3 minutes to create a NAT gateway.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -16081,15 +16081,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
-        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and next hop is the NAT gateway to the route table of the VPC. This route entry is used to route traffic to the NAT gateway.</description></item>
-        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/36054.html">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
+        /// <item><description>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
+        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</description></item>
+        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
         /// <item><description>If the NAT gateway is in the <b>Creating</b> state, the NAT gateway is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the NAT gateway is in the <b>Available</b> state, the NAT gateway is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para> It typically takes 1 to 3 minutes to create a NAT gateway.</para>
+        /// <para> It takes 1 to 3 minutes to create a NAT gateway.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16114,15 +16114,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <description>
         /// <para>When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>When you create a NAT gateway for the first time, the system automatically creates a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
-        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route entry whose destination CIDR block is 0.0.0.0/0 and next hop is the NAT gateway to the route table of the VPC. This route entry is used to route traffic to the NAT gateway.</description></item>
-        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/36054.html">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
+        /// <item><description>When you create a NAT gateway for the first time, the system performs automatic creation of a service-linked role named AliyunServiceRoleForNatgw and associates an access policy named AliyunServiceRolePolicyForNatgw with the role. This grants the NAT gateway the permissions to access other cloud resources. For more information, see <a href="https://help.aliyun.com/document_detail/174251.html">Service-linked roles</a>.</description></item>
+        /// <item><description>After an enhanced Internet NAT gateway is created, the system automatically adds a route whose destination CIDR block is 0.0.0.0/0 and whose next hop is the NAT gateway to the route table of the VPC. This route is used to forward traffic to the NAT gateway.</description></item>
+        /// <item><description>The <b>CreateNatGateway</b> operation is asynchronous. The system first returns the instance ID of the NAT gateway (Internet NAT gateway or VPC NAT gateway), but the NAT gateway instance is not yet created and the creation task is still running in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeNatGateways">DescribeNatGateways</a> operation to query the status of the NAT gateway.<list type="bullet">
         /// <item><description>If the NAT gateway is in the <b>Creating</b> state, the NAT gateway is being created. In this state, you can only perform query operations.</description></item>
         /// <item><description>If the NAT gateway is in the <b>Available</b> state, the NAT gateway is created.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
-        /// <para> It typically takes 1 to 3 minutes to create a NAT gateway.</para>
+        /// <para> It takes 1 to 3 minutes to create a NAT gateway.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21389,15 +21389,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Take note of the following items when you call this operation to create a vSwitch:</para>
+        /// <para>When you call this operation to create a vSwitch, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can create a maximum of 150 vSwitches in each VPC.</description></item>
+        /// <item><description>Each VPC supports a maximum of 150 vSwitches.</description></item>
         /// <item><description>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</description></item>
-        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</description></item>
+        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC. The remaining quota is calculated by subtracting the current number of cloud service instances from 15,000.</description></item>
         /// <item><description>Each cloud service instance can belong to only one vSwitch.</description></item>
         /// <item><description>vSwitches do not support multicast or broadcast.</description></item>
         /// <item><description>After a vSwitch is created, you cannot modify its CIDR block.</description></item>
-        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
+        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> to query the creation status of the vSwitch:<list type="bullet">
         /// <item><description>If the vSwitch is in the <b>Pending</b> state, the vSwitch is being configured.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is active.</description></item>
         /// </list>
@@ -21515,15 +21515,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Take note of the following items when you call this operation to create a vSwitch:</para>
+        /// <para>When you call this operation to create a vSwitch, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can create a maximum of 150 vSwitches in each VPC.</description></item>
+        /// <item><description>Each VPC supports a maximum of 150 vSwitches.</description></item>
         /// <item><description>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</description></item>
-        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</description></item>
+        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC. The remaining quota is calculated by subtracting the current number of cloud service instances from 15,000.</description></item>
         /// <item><description>Each cloud service instance can belong to only one vSwitch.</description></item>
         /// <item><description>vSwitches do not support multicast or broadcast.</description></item>
         /// <item><description>After a vSwitch is created, you cannot modify its CIDR block.</description></item>
-        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
+        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> to query the creation status of the vSwitch:<list type="bullet">
         /// <item><description>If the vSwitch is in the <b>Pending</b> state, the vSwitch is being configured.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is active.</description></item>
         /// </list>
@@ -21641,15 +21641,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Take note of the following items when you call this operation to create a vSwitch:</para>
+        /// <para>When you call this operation to create a vSwitch, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can create a maximum of 150 vSwitches in each VPC.</description></item>
+        /// <item><description>Each VPC supports a maximum of 150 vSwitches.</description></item>
         /// <item><description>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</description></item>
-        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</description></item>
+        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC. The remaining quota is calculated by subtracting the current number of cloud service instances from 15,000.</description></item>
         /// <item><description>Each cloud service instance can belong to only one vSwitch.</description></item>
         /// <item><description>vSwitches do not support multicast or broadcast.</description></item>
         /// <item><description>After a vSwitch is created, you cannot modify its CIDR block.</description></item>
-        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
+        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> to query the creation status of the vSwitch:<list type="bullet">
         /// <item><description>If the vSwitch is in the <b>Pending</b> state, the vSwitch is being configured.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is active.</description></item>
         /// </list>
@@ -21679,15 +21679,15 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Take note of the following items when you call this operation to create a vSwitch:</para>
+        /// <para>When you call this operation to create a vSwitch, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You can create a maximum of 150 vSwitches in each VPC.</description></item>
+        /// <item><description>Each VPC supports a maximum of 150 vSwitches.</description></item>
         /// <item><description>The first and last three IP addresses in each vSwitch CIDR block are system reserved IP addresses. For example, if the CIDR block of a vSwitch is 192.168.1.0/24, the system reserved IP addresses are 192.168.1.0, 192.168.1.253, 192.168.1.254, and 192.168.1.255.</description></item>
-        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the number of available cloud service instances in the VPC. The number of available cloud service instances in a VPC is calculated by subtracting the number of existing cloud service instances from 15,000.</description></item>
+        /// <item><description>The number of cloud service instances in a vSwitch cannot exceed the remaining quota of cloud service instances in the VPC. The remaining quota is calculated by subtracting the current number of cloud service instances from 15,000.</description></item>
         /// <item><description>Each cloud service instance can belong to only one vSwitch.</description></item>
         /// <item><description>vSwitches do not support multicast or broadcast.</description></item>
         /// <item><description>After a vSwitch is created, you cannot modify its CIDR block.</description></item>
-        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still in progress. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the creation status of the vSwitch:<list type="bullet">
+        /// <item><description>The <b>CreateVSwitch</b> operation is asynchronous. The system returns an instance ID, but the vSwitch is not yet created and a background task is still running. You can call <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> to query the creation status of the vSwitch:<list type="bullet">
         /// <item><description>If the vSwitch is in the <b>Pending</b> state, the vSwitch is being configured.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is active.</description></item>
         /// </list>
@@ -49544,7 +49544,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tag list of Express Connect resources by calling the DescribeTagKeysForExpressConnect operation.</para>
+        /// <para>Queries the tag keys for Express Connect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49622,7 +49622,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tag list of Express Connect resources by calling the DescribeTagKeysForExpressConnect operation.</para>
+        /// <para>Queries the tag keys for Express Connect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49700,7 +49700,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tag list of Express Connect resources by calling the DescribeTagKeysForExpressConnect operation.</para>
+        /// <para>Queries the tag keys for Express Connect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49718,7 +49718,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tag list of Express Connect resources by calling the DescribeTagKeysForExpressConnect operation.</para>
+        /// <para>Queries the tag keys for Express Connect.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50596,7 +50596,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a created VBR failover group by calling the DescribeVbrHa operation.</para>
+        /// <para>Queries created VBR failover groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50670,7 +50670,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a created VBR failover group by calling the DescribeVbrHa operation.</para>
+        /// <para>Queries created VBR failover groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50744,7 +50744,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a created VBR failover group by calling the DescribeVbrHa operation.</para>
+        /// <para>Queries created VBR failover groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -50762,7 +50762,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a created VBR failover group by calling the DescribeVbrHa operation.</para>
+        /// <para>Queries created VBR failover groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52920,7 +52920,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified VPN gateway.</para>
+        /// <para>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52986,7 +52986,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified VPN gateway.</para>
+        /// <para>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53052,7 +53052,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified VPN gateway.</para>
+        /// <para>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53070,7 +53070,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a specified VPN gateway.</para>
+        /// <para>Calls the DescribeVpnGateway API to query the details of a specified VPN gateway.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53200,7 +53200,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries VPN gateways created in a specified region by calling the DescribeVpnGateways operation.</para>
+        /// <para>Queries VPN gateways created in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53298,7 +53298,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries VPN gateways created in a specified region by calling the DescribeVpnGateways operation.</para>
+        /// <para>Queries VPN gateways created in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53396,7 +53396,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries VPN gateways created in a specified region by calling the DescribeVpnGateways operation.</para>
+        /// <para>Queries VPN gateways created in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -53414,7 +53414,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries VPN gateways created in a specified region by calling the DescribeVpnGateways operation.</para>
+        /// <para>Queries VPN gateways created in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -55921,13 +55921,13 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, note the following items:</para>
+        /// <para>Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, complete the following steps in sequence: call CreatePhysicalConnection to create a circuit (Initial → Allocating), wait for resource allocation to complete (Allocating → Allocated), and then call ConfirmPhysicalConnection after construction is complete (Allocated → Confirmed).</description></item>
-        /// <item><description>A billing activation step occurs between the Confirmed and Enabled states. By default (if ByPassSp is not specified or ByPassSp is set to false), the system automatically creates a billing order in the sales and billing system when you invoke this operation. The circuit is enabled only after the order is created. To skip the billing order flow and directly enable the circuit, set ByPassSp to true. This capability is available only to whitelist accounts. For more information, see the ByPassSp parameter description.</description></item>
-        /// <item><description>The EnablePhysicalConnection operation is asynchronous. The system returns a success response, but the Express Connect circuit is not yet fully enabled because the backend enablement task is still in progress. You can invoke DescribePhysicalConnections to query the enablement status of the Express Connect circuit.</description></item>
-        /// <item><description>The EnablePhysicalConnection operation does not support concurrent enablement of the same Express Connect circuit that is in the Confirmed state. Concurrent invocations return an error.
-        /// If the Express Connect circuit is already in the Enabled state, invoking this operation again returns a success response (idempotent).</description></item>
+        /// <item><description>You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, you must complete the following steps in sequence: call CreatePhysicalConnection to create the circuit (Initial → Allocating), wait for resource allocation to complete so that the circuit enters the Allocated state, and call ConfirmPhysicalConnection to confirm the circuit after the construction is complete (Allocated → Confirmed).</description></item>
+        /// <item><description>A billing activation step is required between the Confirmed and Enabled states. By default (if ByPassSp is not specified or is set to false), the system automatically creates a billing order in the sales and billing system when you call this operation. The circuit is enabled only after the order is successfully created. To skip the billing order flow and directly enable the circuit, you can set ByPassSp to true. However, this capability is available only to accounts in the whitelist. For more information, see the description of the ByPassSp parameter.</description></item>
+        /// <item><description>The EnablePhysicalConnection operation is asynchronous. After you call this operation, the system returns a success response, but the circuit is not yet enabled and the backend enabling task is still in progress. You can call DescribePhysicalConnections to query the enabling status of the Express Connect circuit.</description></item>
+        /// <item><description>The EnablePhysicalConnection operation does not support concurrent calls to enable the same Express Connect circuit in the Confirmed state. Concurrent calls return an error.
+        /// If the Express Connect circuit is already in the Enabled state, repeated calls to this operation return a success response (idempotent).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -56003,13 +56003,13 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, note the following items:</para>
+        /// <para>Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, complete the following steps in sequence: call CreatePhysicalConnection to create a circuit (Initial → Allocating), wait for resource allocation to complete (Allocating → Allocated), and then call ConfirmPhysicalConnection after construction is complete (Allocated → Confirmed).</description></item>
-        /// <item><description>A billing activation step occurs between the Confirmed and Enabled states. By default (if ByPassSp is not specified or ByPassSp is set to false), the system automatically creates a billing order in the sales and billing system when you invoke this operation. The circuit is enabled only after the order is created. To skip the billing order flow and directly enable the circuit, set ByPassSp to true. This capability is available only to whitelist accounts. For more information, see the ByPassSp parameter description.</description></item>
-        /// <item><description>The EnablePhysicalConnection operation is asynchronous. The system returns a success response, but the Express Connect circuit is not yet fully enabled because the backend enablement task is still in progress. You can invoke DescribePhysicalConnections to query the enablement status of the Express Connect circuit.</description></item>
-        /// <item><description>The EnablePhysicalConnection operation does not support concurrent enablement of the same Express Connect circuit that is in the Confirmed state. Concurrent invocations return an error.
-        /// If the Express Connect circuit is already in the Enabled state, invoking this operation again returns a success response (idempotent).</description></item>
+        /// <item><description>You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, you must complete the following steps in sequence: call CreatePhysicalConnection to create the circuit (Initial → Allocating), wait for resource allocation to complete so that the circuit enters the Allocated state, and call ConfirmPhysicalConnection to confirm the circuit after the construction is complete (Allocated → Confirmed).</description></item>
+        /// <item><description>A billing activation step is required between the Confirmed and Enabled states. By default (if ByPassSp is not specified or is set to false), the system automatically creates a billing order in the sales and billing system when you call this operation. The circuit is enabled only after the order is successfully created. To skip the billing order flow and directly enable the circuit, you can set ByPassSp to true. However, this capability is available only to accounts in the whitelist. For more information, see the description of the ByPassSp parameter.</description></item>
+        /// <item><description>The EnablePhysicalConnection operation is asynchronous. After you call this operation, the system returns a success response, but the circuit is not yet enabled and the backend enabling task is still in progress. You can call DescribePhysicalConnections to query the enabling status of the Express Connect circuit.</description></item>
+        /// <item><description>The EnablePhysicalConnection operation does not support concurrent calls to enable the same Express Connect circuit in the Confirmed state. Concurrent calls return an error.
+        /// If the Express Connect circuit is already in the Enabled state, repeated calls to this operation return a success response (idempotent).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -56085,13 +56085,13 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, note the following items:</para>
+        /// <para>Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, complete the following steps in sequence: call CreatePhysicalConnection to create a circuit (Initial → Allocating), wait for resource allocation to complete (Allocating → Allocated), and then call ConfirmPhysicalConnection after construction is complete (Allocated → Confirmed).</description></item>
-        /// <item><description>A billing activation step occurs between the Confirmed and Enabled states. By default (if ByPassSp is not specified or ByPassSp is set to false), the system automatically creates a billing order in the sales and billing system when you invoke this operation. The circuit is enabled only after the order is created. To skip the billing order flow and directly enable the circuit, set ByPassSp to true. This capability is available only to whitelist accounts. For more information, see the ByPassSp parameter description.</description></item>
-        /// <item><description>The EnablePhysicalConnection operation is asynchronous. The system returns a success response, but the Express Connect circuit is not yet fully enabled because the backend enablement task is still in progress. You can invoke DescribePhysicalConnections to query the enablement status of the Express Connect circuit.</description></item>
-        /// <item><description>The EnablePhysicalConnection operation does not support concurrent enablement of the same Express Connect circuit that is in the Confirmed state. Concurrent invocations return an error.
-        /// If the Express Connect circuit is already in the Enabled state, invoking this operation again returns a success response (idempotent).</description></item>
+        /// <item><description>You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, you must complete the following steps in sequence: call CreatePhysicalConnection to create the circuit (Initial → Allocating), wait for resource allocation to complete so that the circuit enters the Allocated state, and call ConfirmPhysicalConnection to confirm the circuit after the construction is complete (Allocated → Confirmed).</description></item>
+        /// <item><description>A billing activation step is required between the Confirmed and Enabled states. By default (if ByPassSp is not specified or is set to false), the system automatically creates a billing order in the sales and billing system when you call this operation. The circuit is enabled only after the order is successfully created. To skip the billing order flow and directly enable the circuit, you can set ByPassSp to true. However, this capability is available only to accounts in the whitelist. For more information, see the description of the ByPassSp parameter.</description></item>
+        /// <item><description>The EnablePhysicalConnection operation is asynchronous. After you call this operation, the system returns a success response, but the circuit is not yet enabled and the backend enabling task is still in progress. You can call DescribePhysicalConnections to query the enabling status of the Express Connect circuit.</description></item>
+        /// <item><description>The EnablePhysicalConnection operation does not support concurrent calls to enable the same Express Connect circuit in the Confirmed state. Concurrent calls return an error.
+        /// If the Express Connect circuit is already in the Enabled state, repeated calls to this operation return a success response (idempotent).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -56115,13 +56115,13 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, note the following items:</para>
+        /// <para>Take note of the following items when you call this operation:</para>
         /// <list type="bullet">
-        /// <item><description>You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, complete the following steps in sequence: call CreatePhysicalConnection to create a circuit (Initial → Allocating), wait for resource allocation to complete (Allocating → Allocated), and then call ConfirmPhysicalConnection after construction is complete (Allocated → Confirmed).</description></item>
-        /// <item><description>A billing activation step occurs between the Confirmed and Enabled states. By default (if ByPassSp is not specified or ByPassSp is set to false), the system automatically creates a billing order in the sales and billing system when you invoke this operation. The circuit is enabled only after the order is created. To skip the billing order flow and directly enable the circuit, set ByPassSp to true. This capability is available only to whitelist accounts. For more information, see the ByPassSp parameter description.</description></item>
-        /// <item><description>The EnablePhysicalConnection operation is asynchronous. The system returns a success response, but the Express Connect circuit is not yet fully enabled because the backend enablement task is still in progress. You can invoke DescribePhysicalConnections to query the enablement status of the Express Connect circuit.</description></item>
-        /// <item><description>The EnablePhysicalConnection operation does not support concurrent enablement of the same Express Connect circuit that is in the Confirmed state. Concurrent invocations return an error.
-        /// If the Express Connect circuit is already in the Enabled state, invoking this operation again returns a success response (idempotent).</description></item>
+        /// <item><description>You can enable only an Express Connect circuit that is in the Confirmed state. After the circuit is enabled, it enters the Enabled state. To reach the Confirmed state, you must complete the following steps in sequence: call CreatePhysicalConnection to create the circuit (Initial → Allocating), wait for resource allocation to complete so that the circuit enters the Allocated state, and call ConfirmPhysicalConnection to confirm the circuit after the construction is complete (Allocated → Confirmed).</description></item>
+        /// <item><description>A billing activation step is required between the Confirmed and Enabled states. By default (if ByPassSp is not specified or is set to false), the system automatically creates a billing order in the sales and billing system when you call this operation. The circuit is enabled only after the order is successfully created. To skip the billing order flow and directly enable the circuit, you can set ByPassSp to true. However, this capability is available only to accounts in the whitelist. For more information, see the description of the ByPassSp parameter.</description></item>
+        /// <item><description>The EnablePhysicalConnection operation is asynchronous. After you call this operation, the system returns a success response, but the circuit is not yet enabled and the backend enabling task is still in progress. You can call DescribePhysicalConnections to query the enabling status of the Express Connect circuit.</description></item>
+        /// <item><description>The EnablePhysicalConnection operation does not support concurrent calls to enable the same Express Connect circuit in the Confirmed state. Concurrent calls return an error.
+        /// If the Express Connect circuit is already in the Enabled state, repeated calls to this operation return a success response (idempotent).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -56588,6 +56588,190 @@ namespace AlibabaCloud.SDK.Vpc20160428
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await EnableVpcIpv4GatewayWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the available CIDR blocks that can be used to create vSwitches in a specified VPC. Currently, only IPv4 CIDR blocks are supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAvailableVSwitchCidrRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAvailableVSwitchCidrResponse
+        /// </returns>
+        public GetAvailableVSwitchCidrResponse GetAvailableVSwitchCidrWithOptions(GetAvailableVSwitchCidrRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CidrMask))
+            {
+                query["CidrMask"] = request.CidrMask;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
+            {
+                query["OwnerAccount"] = request.OwnerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentCidrBlock))
+            {
+                query["ParentCidrBlock"] = request.ParentCidrBlock;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerAccount))
+            {
+                query["ResourceOwnerAccount"] = request.ResourceOwnerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerId))
+            {
+                query["ResourceOwnerId"] = request.ResourceOwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcId))
+            {
+                query["VpcId"] = request.VpcId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAvailableVSwitchCidr",
+                Version = "2016-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAvailableVSwitchCidrResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the available CIDR blocks that can be used to create vSwitches in a specified VPC. Currently, only IPv4 CIDR blocks are supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAvailableVSwitchCidrRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAvailableVSwitchCidrResponse
+        /// </returns>
+        public async Task<GetAvailableVSwitchCidrResponse> GetAvailableVSwitchCidrWithOptionsAsync(GetAvailableVSwitchCidrRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CidrMask))
+            {
+                query["CidrMask"] = request.CidrMask;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerAccount))
+            {
+                query["OwnerAccount"] = request.OwnerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OwnerId))
+            {
+                query["OwnerId"] = request.OwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentCidrBlock))
+            {
+                query["ParentCidrBlock"] = request.ParentCidrBlock;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerAccount))
+            {
+                query["ResourceOwnerAccount"] = request.ResourceOwnerAccount;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceOwnerId))
+            {
+                query["ResourceOwnerId"] = request.ResourceOwnerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VpcId))
+            {
+                query["VpcId"] = request.VpcId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAvailableVSwitchCidr",
+                Version = "2016-04-28",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAvailableVSwitchCidrResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the available CIDR blocks that can be used to create vSwitches in a specified VPC. Currently, only IPv4 CIDR blocks are supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAvailableVSwitchCidrRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAvailableVSwitchCidrResponse
+        /// </returns>
+        public GetAvailableVSwitchCidrResponse GetAvailableVSwitchCidr(GetAvailableVSwitchCidrRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetAvailableVSwitchCidrWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the available CIDR blocks that can be used to create vSwitches in a specified VPC. Currently, only IPv4 CIDR blocks are supported.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAvailableVSwitchCidrRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAvailableVSwitchCidrResponse
+        /// </returns>
+        public async Task<GetAvailableVSwitchCidrResponse> GetAvailableVSwitchCidrAsync(GetAvailableVSwitchCidrRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetAvailableVSwitchCidrWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -68018,12 +68202,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>ModifyForwardEntry</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the DNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> to query the status of the DNAT entry:<list type="bullet">
-        /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</description></item>
-        /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry has been modified.</description></item>
+        /// <item><description>The <b>ModifyForwardEntry</b> operation is asynchronous. The system returns a request ID, but the DNAT entry is not modified immediately. The modification task runs in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:<list type="bullet">
+        /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry is modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>ModifyForwardEntry</b> does not support concurrent modifications of the same DNAT entry.</description></item>
+        /// <item><description>The <b>ModifyForwardEntry</b> operation does not support concurrent modifications to the same DNAT entry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -68132,12 +68316,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>ModifyForwardEntry</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the DNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> to query the status of the DNAT entry:<list type="bullet">
-        /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</description></item>
-        /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry has been modified.</description></item>
+        /// <item><description>The <b>ModifyForwardEntry</b> operation is asynchronous. The system returns a request ID, but the DNAT entry is not modified immediately. The modification task runs in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:<list type="bullet">
+        /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry is modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>ModifyForwardEntry</b> does not support concurrent modifications of the same DNAT entry.</description></item>
+        /// <item><description>The <b>ModifyForwardEntry</b> operation does not support concurrent modifications to the same DNAT entry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -68246,12 +68430,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>ModifyForwardEntry</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the DNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> to query the status of the DNAT entry:<list type="bullet">
-        /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</description></item>
-        /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry has been modified.</description></item>
+        /// <item><description>The <b>ModifyForwardEntry</b> operation is asynchronous. The system returns a request ID, but the DNAT entry is not modified immediately. The modification task runs in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:<list type="bullet">
+        /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry is modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>ModifyForwardEntry</b> does not support concurrent modifications of the same DNAT entry.</description></item>
+        /// <item><description>The <b>ModifyForwardEntry</b> operation does not support concurrent modifications to the same DNAT entry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -68276,12 +68460,12 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description><b>ModifyForwardEntry</b> is an asynchronous operation. After you send a request, the system returns a request ID, but the DNAT entry has not been modified yet. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/36053.html">DescribeForwardTableEntries</a> to query the status of the DNAT entry:<list type="bullet">
-        /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being modified. In this state, you can only perform query operations and cannot perform other operations.</description></item>
-        /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry has been modified.</description></item>
+        /// <item><description>The <b>ModifyForwardEntry</b> operation is asynchronous. The system returns a request ID, but the DNAT entry is not modified immediately. The modification task runs in the background. You can call the <a href="https://api.aliyun.com/document/Vpc/2016-04-28/DescribeForwardTableEntries">DescribeForwardTableEntries</a> operation to query the status of the DNAT entry:<list type="bullet">
+        /// <item><description>If the DNAT entry is in the <b>Pending</b> state, the DNAT entry is being modified. In this state, you can only perform query operations.</description></item>
+        /// <item><description>If the DNAT entry is in the <b>Available</b> state, the DNAT entry is modified.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>ModifyForwardEntry</b> does not support concurrent modifications of the same DNAT entry.</description></item>
+        /// <item><description>The <b>ModifyForwardEntry</b> operation does not support concurrent modifications to the same DNAT entry.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -73215,6 +73399,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <para>Modifies the configuration of a router interface.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, note the following status and role constraints:</para>
+        /// <list type="bullet">
+        /// <item><description>The router interface must be in the Idle (unconnected), Active (activated), or Inactive (frozen) state before you can modify its attributes. Otherwise, the IncorrectStatus.RouterInterface error is returned.</description></item>
+        /// <item><description>To modify the peer information (OppositeInterfaceId, OppositeRouterId, and OppositeInterfaceOwnerId), the router interface must be in the Idle (unconnected) state. Otherwise, the IncorrectStatus.RouterInterface error is returned.</description></item>
+        /// <item><description>You cannot modify interfaces with the NotLinked role by calling this operation.</description></item>
+        /// <item><description>You cannot modify the peer interface ID for an interface that was created in fast connection mode (FastLinkMode) and already has a peer interface.</description></item>
+        /// <item><description>You cannot modify the peer router type (OppositeRouterType) for an initiator (InitiatingSide).</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ModifyRouterInterfaceAttributeRequest
         /// </param>
@@ -73316,6 +73512,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <summary>
         /// <para>Modifies the configuration of a router interface.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, note the following status and role constraints:</para>
+        /// <list type="bullet">
+        /// <item><description>The router interface must be in the Idle (unconnected), Active (activated), or Inactive (frozen) state before you can modify its attributes. Otherwise, the IncorrectStatus.RouterInterface error is returned.</description></item>
+        /// <item><description>To modify the peer information (OppositeInterfaceId, OppositeRouterId, and OppositeInterfaceOwnerId), the router interface must be in the Idle (unconnected) state. Otherwise, the IncorrectStatus.RouterInterface error is returned.</description></item>
+        /// <item><description>You cannot modify interfaces with the NotLinked role by calling this operation.</description></item>
+        /// <item><description>You cannot modify the peer interface ID for an interface that was created in fast connection mode (FastLinkMode) and already has a peer interface.</description></item>
+        /// <item><description>You cannot modify the peer router type (OppositeRouterType) for an initiator (InitiatingSide).</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// ModifyRouterInterfaceAttributeRequest
@@ -73419,6 +73627,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <para>Modifies the configuration of a router interface.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, note the following status and role constraints:</para>
+        /// <list type="bullet">
+        /// <item><description>The router interface must be in the Idle (unconnected), Active (activated), or Inactive (frozen) state before you can modify its attributes. Otherwise, the IncorrectStatus.RouterInterface error is returned.</description></item>
+        /// <item><description>To modify the peer information (OppositeInterfaceId, OppositeRouterId, and OppositeInterfaceOwnerId), the router interface must be in the Idle (unconnected) state. Otherwise, the IncorrectStatus.RouterInterface error is returned.</description></item>
+        /// <item><description>You cannot modify interfaces with the NotLinked role by calling this operation.</description></item>
+        /// <item><description>You cannot modify the peer interface ID for an interface that was created in fast connection mode (FastLinkMode) and already has a peer interface.</description></item>
+        /// <item><description>You cannot modify the peer router type (OppositeRouterType) for an initiator (InitiatingSide).</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ModifyRouterInterfaceAttributeRequest
         /// </param>
@@ -73437,6 +73657,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <para>Modifies the configuration of a router interface.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, note the following status and role constraints:</para>
+        /// <list type="bullet">
+        /// <item><description>The router interface must be in the Idle (unconnected), Active (activated), or Inactive (frozen) state before you can modify its attributes. Otherwise, the IncorrectStatus.RouterInterface error is returned.</description></item>
+        /// <item><description>To modify the peer information (OppositeInterfaceId, OppositeRouterId, and OppositeInterfaceOwnerId), the router interface must be in the Idle (unconnected) state. Otherwise, the IncorrectStatus.RouterInterface error is returned.</description></item>
+        /// <item><description>You cannot modify interfaces with the NotLinked role by calling this operation.</description></item>
+        /// <item><description>You cannot modify the peer interface ID for an interface that was created in fast connection mode (FastLinkMode) and already has a peer interface.</description></item>
+        /// <item><description>You cannot modify the peer router type (OppositeRouterType) for an initiator (InitiatingSide).</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// ModifyRouterInterfaceAttributeRequest
         /// </param>
@@ -73452,15 +73684,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specification of a router interface.</para>
+        /// <para>Modifies the specifications of a router interface.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you call this operation, the router interface enters the Activating (<b>Activating</b>) state. After the activation succeeds, the router interface enters the Active (<b>Active</b>) state. </para>
-        /// <remarks>
-        /// <para>You cannot modify the specification of a router interface that has an overdue payment.</para>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>Only router interfaces of the requester VPC (InitiatingSide) support routing specification modifications. This API operation is not supported for concurrent modifications on the accepter VPC (AcceptingSide).</description></item>
+        /// <item><description>The router interface must be in the Idle, Active, or Inactive (frozen) state, and its business status must be Normal (no overdue payments and not locked).</description></item>
+        /// <item><description>Router interfaces are created by calling CreateRouterInterface. In VBR-to-VPC connection scenarios, you can set FastLinkMode=true to complete the process in one step: simply create the requester VPC (Role=InitiatingSide, RouterType=VBR) and specify the peer information. The system automatically creates the accepter VPC and initiates the connection. Alternatively, you can create the accepter VPC (Role=AcceptingSide, Spec=Negative) and the requester VPC (Role=InitiatingSide) separately, configure the peer information, and then call ConnectRouterInterface to initiate the connection.
+        /// After you call this API operation, the router interface enters the <b>Activating</b> state. After the activation succeeds, it enters the <b>Active</b> state.<remarks>
+        /// <para>You cannot modify the specifications of a router interface that has an overdue payment.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -73530,15 +73768,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specification of a router interface.</para>
+        /// <para>Modifies the specifications of a router interface.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you call this operation, the router interface enters the Activating (<b>Activating</b>) state. After the activation succeeds, the router interface enters the Active (<b>Active</b>) state. </para>
-        /// <remarks>
-        /// <para>You cannot modify the specification of a router interface that has an overdue payment.</para>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>Only router interfaces of the requester VPC (InitiatingSide) support routing specification modifications. This API operation is not supported for concurrent modifications on the accepter VPC (AcceptingSide).</description></item>
+        /// <item><description>The router interface must be in the Idle, Active, or Inactive (frozen) state, and its business status must be Normal (no overdue payments and not locked).</description></item>
+        /// <item><description>Router interfaces are created by calling CreateRouterInterface. In VBR-to-VPC connection scenarios, you can set FastLinkMode=true to complete the process in one step: simply create the requester VPC (Role=InitiatingSide, RouterType=VBR) and specify the peer information. The system automatically creates the accepter VPC and initiates the connection. Alternatively, you can create the accepter VPC (Role=AcceptingSide, Spec=Negative) and the requester VPC (Role=InitiatingSide) separately, configure the peer information, and then call ConnectRouterInterface to initiate the connection.
+        /// After you call this API operation, the router interface enters the <b>Activating</b> state. After the activation succeeds, it enters the <b>Active</b> state.<remarks>
+        /// <para>You cannot modify the specifications of a router interface that has an overdue payment.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -73608,15 +73852,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specification of a router interface.</para>
+        /// <para>Modifies the specifications of a router interface.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you call this operation, the router interface enters the Activating (<b>Activating</b>) state. After the activation succeeds, the router interface enters the Active (<b>Active</b>) state. </para>
-        /// <remarks>
-        /// <para>You cannot modify the specification of a router interface that has an overdue payment.</para>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>Only router interfaces of the requester VPC (InitiatingSide) support routing specification modifications. This API operation is not supported for concurrent modifications on the accepter VPC (AcceptingSide).</description></item>
+        /// <item><description>The router interface must be in the Idle, Active, or Inactive (frozen) state, and its business status must be Normal (no overdue payments and not locked).</description></item>
+        /// <item><description>Router interfaces are created by calling CreateRouterInterface. In VBR-to-VPC connection scenarios, you can set FastLinkMode=true to complete the process in one step: simply create the requester VPC (Role=InitiatingSide, RouterType=VBR) and specify the peer information. The system automatically creates the accepter VPC and initiates the connection. Alternatively, you can create the accepter VPC (Role=AcceptingSide, Spec=Negative) and the requester VPC (Role=InitiatingSide) separately, configure the peer information, and then call ConnectRouterInterface to initiate the connection.
+        /// After you call this API operation, the router interface enters the <b>Activating</b> state. After the activation succeeds, it enters the <b>Active</b> state.<remarks>
+        /// <para>You cannot modify the specifications of a router interface that has an overdue payment.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -73634,15 +73884,21 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the specification of a router interface.</para>
+        /// <para>Modifies the specifications of a router interface.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you call this operation, the router interface enters the Activating (<b>Activating</b>) state. After the activation succeeds, the router interface enters the Active (<b>Active</b>) state. </para>
-        /// <remarks>
-        /// <para>You cannot modify the specification of a router interface that has an overdue payment.</para>
+        /// <h2>Before you begin</h2>
+        /// <list type="bullet">
+        /// <item><description>Only router interfaces of the requester VPC (InitiatingSide) support routing specification modifications. This API operation is not supported for concurrent modifications on the accepter VPC (AcceptingSide).</description></item>
+        /// <item><description>The router interface must be in the Idle, Active, or Inactive (frozen) state, and its business status must be Normal (no overdue payments and not locked).</description></item>
+        /// <item><description>Router interfaces are created by calling CreateRouterInterface. In VBR-to-VPC connection scenarios, you can set FastLinkMode=true to complete the process in one step: simply create the requester VPC (Role=InitiatingSide, RouterType=VBR) and specify the peer information. The system automatically creates the accepter VPC and initiates the connection. Alternatively, you can create the accepter VPC (Role=AcceptingSide, Spec=Negative) and the requester VPC (Role=InitiatingSide) separately, configure the peer information, and then call ConnectRouterInterface to initiate the connection.
+        /// After you call this API operation, the router interface enters the <b>Activating</b> state. After the activation succeeds, it enters the <b>Active</b> state.<remarks>
+        /// <para>You cannot modify the specifications of a router interface that has an overdue payment.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -74818,8 +75074,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>ModifyVSwitchAttribute</b> operation is asynchronous. The system returns a request ID, but the configurations of the vSwitch are not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the modification status of the vSwitch:<list type="bullet">
-        /// <item><description>If the vSwitch is in the <b>Pending</b> state, the configurations of the vSwitch are being modified.</description></item>
+        /// <item><description>The <b>ModifyVSwitchAttribute</b> operation is asynchronous. The system returns a request ID, but the vSwitch configurations are not immediately modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> to query the modification status of the vSwitch:<list type="bullet">
+        /// <item><description>If the vSwitch is in the <b>Pending</b> state, the configurations are being modified.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is available.</description></item>
         /// </list>
         /// </description></item>
@@ -74920,8 +75176,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>ModifyVSwitchAttribute</b> operation is asynchronous. The system returns a request ID, but the configurations of the vSwitch are not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the modification status of the vSwitch:<list type="bullet">
-        /// <item><description>If the vSwitch is in the <b>Pending</b> state, the configurations of the vSwitch are being modified.</description></item>
+        /// <item><description>The <b>ModifyVSwitchAttribute</b> operation is asynchronous. The system returns a request ID, but the vSwitch configurations are not immediately modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> to query the modification status of the vSwitch:<list type="bullet">
+        /// <item><description>If the vSwitch is in the <b>Pending</b> state, the configurations are being modified.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is available.</description></item>
         /// </list>
         /// </description></item>
@@ -75022,8 +75278,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>ModifyVSwitchAttribute</b> operation is asynchronous. The system returns a request ID, but the configurations of the vSwitch are not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the modification status of the vSwitch:<list type="bullet">
-        /// <item><description>If the vSwitch is in the <b>Pending</b> state, the configurations of the vSwitch are being modified.</description></item>
+        /// <item><description>The <b>ModifyVSwitchAttribute</b> operation is asynchronous. The system returns a request ID, but the vSwitch configurations are not immediately modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> to query the modification status of the vSwitch:<list type="bullet">
+        /// <item><description>If the vSwitch is in the <b>Pending</b> state, the configurations are being modified.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is available.</description></item>
         /// </list>
         /// </description></item>
@@ -75052,8 +75308,8 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The <b>ModifyVSwitchAttribute</b> operation is asynchronous. The system returns a request ID, but the configurations of the vSwitch are not immediately modified. The modification task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> operation to query the modification status of the vSwitch:<list type="bullet">
-        /// <item><description>If the vSwitch is in the <b>Pending</b> state, the configurations of the vSwitch are being modified.</description></item>
+        /// <item><description>The <b>ModifyVSwitchAttribute</b> operation is asynchronous. The system returns a request ID, but the vSwitch configurations are not immediately modified. The modification task is still running in the background. You can call <a href="https://help.aliyun.com/document_detail/94567.html">DescribeVSwitchAttributes</a> to query the modification status of the vSwitch:<list type="bullet">
+        /// <item><description>If the vSwitch is in the <b>Pending</b> state, the configurations are being modified.</description></item>
         /// <item><description>If the vSwitch is in the <b>Available</b> state, the vSwitch is available.</description></item>
         /// </list>
         /// </description></item>
@@ -79240,7 +79496,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the OpenPhysicalConnectionService operation to enable the outbound traffic service.</para>
+        /// <para>Enables the outbound traffic service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -79298,7 +79554,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the OpenPhysicalConnectionService operation to enable the outbound traffic service.</para>
+        /// <para>Enables the outbound traffic service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -79356,7 +79612,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the OpenPhysicalConnectionService operation to enable the outbound traffic service.</para>
+        /// <para>Enables the outbound traffic service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -79374,7 +79630,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the OpenPhysicalConnectionService operation to enable the outbound traffic service.</para>
+        /// <para>Enables the outbound traffic service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82676,7 +82932,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR connection scenario.</para>
+        /// <para>Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR uplink scenario.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -82744,7 +83000,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR connection scenario.</para>
+        /// <para>Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR uplink scenario.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -82812,7 +83068,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR connection scenario.</para>
+        /// <para>Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR uplink scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -82830,7 +83086,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR connection scenario.</para>
+        /// <para>Revokes the authorization granted by a VPC-connected instance to a VBR instance in a cross-account VBR uplink scenario.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -83284,12 +83540,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a failover test job for Express Connect.</para>
+        /// <para>Starts an Express Connect failover test job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Only failover test jobs in the <b>Pending</b> state can be started.</para>
+        /// <h2>Before you begin</h2>
+        /// <ol>
+        /// <item><description>The Express Connect circuit must be in the Enabled state and its service status must be Normal. If the billing settings are not completed, call CreatePhysicalConnectionOccupancyOrder to complete the billing settings first.</description></item>
+        /// <item><description>Call CreateFailoverTestJob to create a failover test job. The initial state is Init, which means Pending. Obtain the JobId from the response.</description></item>
+        /// <item><description>Use the JobId to call this operation to start the test.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -83355,12 +83617,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a failover test job for Express Connect.</para>
+        /// <para>Starts an Express Connect failover test job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Only failover test jobs in the <b>Pending</b> state can be started.</para>
+        /// <h2>Before you begin</h2>
+        /// <ol>
+        /// <item><description>The Express Connect circuit must be in the Enabled state and its service status must be Normal. If the billing settings are not completed, call CreatePhysicalConnectionOccupancyOrder to complete the billing settings first.</description></item>
+        /// <item><description>Call CreateFailoverTestJob to create a failover test job. The initial state is Init, which means Pending. Obtain the JobId from the response.</description></item>
+        /// <item><description>Use the JobId to call this operation to start the test.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -83426,12 +83694,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a failover test job for Express Connect.</para>
+        /// <para>Starts an Express Connect failover test job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Only failover test jobs in the <b>Pending</b> state can be started.</para>
+        /// <h2>Before you begin</h2>
+        /// <ol>
+        /// <item><description>The Express Connect circuit must be in the Enabled state and its service status must be Normal. If the billing settings are not completed, call CreatePhysicalConnectionOccupancyOrder to complete the billing settings first.</description></item>
+        /// <item><description>Call CreateFailoverTestJob to create a failover test job. The initial state is Init, which means Pending. Obtain the JobId from the response.</description></item>
+        /// <item><description>Use the JobId to call this operation to start the test.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -83449,12 +83723,18 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a failover test job for Express Connect.</para>
+        /// <para>Starts an Express Connect failover test job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Only failover test jobs in the <b>Pending</b> state can be started.</para>
+        /// <h2>Before you begin</h2>
+        /// <ol>
+        /// <item><description>The Express Connect circuit must be in the Enabled state and its service status must be Normal. If the billing settings are not completed, call CreatePhysicalConnectionOccupancyOrder to complete the billing settings first.</description></item>
+        /// <item><description>Call CreateFailoverTestJob to create a failover test job. The initial state is Init, which means Pending. Obtain the JobId from the response.</description></item>
+        /// <item><description>Use the JobId to call this operation to start the test.</description></item>
+        /// </ol>
         /// </description>
         /// 
         /// <param name="request">
@@ -85951,6 +86231,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <para>Disassociates a Virtual Border Router (VBR) from an Express Connect circuit.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation applies only to VBR high availability (HA) scenarios where multiple Express Connect circuits are associated with the same VBR. It is used to disassociate a VBR from an Express Connect circuit when the explicit association was created by calling AssociatePhysicalConnectionToVirtualBorderRouter.
+        /// Note:</para>
+        /// <list type="bullet">
+        /// <item><description>Before calling this API operation, you must create an explicit association by calling AssociatePhysicalConnectionToVirtualBorderRouter. Otherwise, the PHYSICAL_NOT_ASSOCIATE_TO_VBR error is returned.</description></item>
+        /// <item><description>This API operation checks the explicit association list (the AssociatedPhysicalConnections field returned by DescribeVirtualBorderRouters) instead of the parent Express Connect circuit specified by the PhysicalConnectionId field when the VBR was created.</description></item>
+        /// <item><description>This API operation does not apply to the relationship between a VBR created by calling CreateVirtualBorderRouter and its parent Express Connect circuit. You cannot use this API operation to disassociate them.</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UnassociatePhysicalConnectionFromVirtualBorderRouterRequest
         /// </param>
@@ -86020,6 +86311,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <summary>
         /// <para>Disassociates a Virtual Border Router (VBR) from an Express Connect circuit.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation applies only to VBR high availability (HA) scenarios where multiple Express Connect circuits are associated with the same VBR. It is used to disassociate a VBR from an Express Connect circuit when the explicit association was created by calling AssociatePhysicalConnectionToVirtualBorderRouter.
+        /// Note:</para>
+        /// <list type="bullet">
+        /// <item><description>Before calling this API operation, you must create an explicit association by calling AssociatePhysicalConnectionToVirtualBorderRouter. Otherwise, the PHYSICAL_NOT_ASSOCIATE_TO_VBR error is returned.</description></item>
+        /// <item><description>This API operation checks the explicit association list (the AssociatedPhysicalConnections field returned by DescribeVirtualBorderRouters) instead of the parent Express Connect circuit specified by the PhysicalConnectionId field when the VBR was created.</description></item>
+        /// <item><description>This API operation does not apply to the relationship between a VBR created by calling CreateVirtualBorderRouter and its parent Express Connect circuit. You cannot use this API operation to disassociate them.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UnassociatePhysicalConnectionFromVirtualBorderRouterRequest
@@ -86091,6 +86393,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <para>Disassociates a Virtual Border Router (VBR) from an Express Connect circuit.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation applies only to VBR high availability (HA) scenarios where multiple Express Connect circuits are associated with the same VBR. It is used to disassociate a VBR from an Express Connect circuit when the explicit association was created by calling AssociatePhysicalConnectionToVirtualBorderRouter.
+        /// Note:</para>
+        /// <list type="bullet">
+        /// <item><description>Before calling this API operation, you must create an explicit association by calling AssociatePhysicalConnectionToVirtualBorderRouter. Otherwise, the PHYSICAL_NOT_ASSOCIATE_TO_VBR error is returned.</description></item>
+        /// <item><description>This API operation checks the explicit association list (the AssociatedPhysicalConnections field returned by DescribeVirtualBorderRouters) instead of the parent Express Connect circuit specified by the PhysicalConnectionId field when the VBR was created.</description></item>
+        /// <item><description>This API operation does not apply to the relationship between a VBR created by calling CreateVirtualBorderRouter and its parent Express Connect circuit. You cannot use this API operation to disassociate them.</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UnassociatePhysicalConnectionFromVirtualBorderRouterRequest
         /// </param>
@@ -86108,6 +86421,17 @@ namespace AlibabaCloud.SDK.Vpc20160428
         /// <summary>
         /// <para>Disassociates a Virtual Border Router (VBR) from an Express Connect circuit.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This API operation applies only to VBR high availability (HA) scenarios where multiple Express Connect circuits are associated with the same VBR. It is used to disassociate a VBR from an Express Connect circuit when the explicit association was created by calling AssociatePhysicalConnectionToVirtualBorderRouter.
+        /// Note:</para>
+        /// <list type="bullet">
+        /// <item><description>Before calling this API operation, you must create an explicit association by calling AssociatePhysicalConnectionToVirtualBorderRouter. Otherwise, the PHYSICAL_NOT_ASSOCIATE_TO_VBR error is returned.</description></item>
+        /// <item><description>This API operation checks the explicit association list (the AssociatedPhysicalConnections field returned by DescribeVirtualBorderRouters) instead of the parent Express Connect circuit specified by the PhysicalConnectionId field when the VBR was created.</description></item>
+        /// <item><description>This API operation does not apply to the relationship between a VBR created by calling CreateVirtualBorderRouter and its parent Express Connect circuit. You cannot use this API operation to disassociate them.</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UnassociatePhysicalConnectionFromVirtualBorderRouterRequest
@@ -89940,7 +90264,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound routing of a border vRouter.</para>
+        /// <para>Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound traffic routing of a border vRouter.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -90010,7 +90334,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound routing of a border vRouter.</para>
+        /// <para>Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound traffic routing of a border vRouter.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -90080,7 +90404,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound routing of a border vRouter.</para>
+        /// <para>Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound traffic routing of a border vRouter.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -90098,7 +90422,7 @@ namespace AlibabaCloud.SDK.Vpc20160428
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound routing of a border vRouter.</para>
+        /// <para>Invokes the UpdateVirtualBorderBandwidth operation to update the bandwidth throttling for inbound and outbound traffic routing of a border vRouter.</para>
         /// </summary>
         /// 
         /// <param name="request">

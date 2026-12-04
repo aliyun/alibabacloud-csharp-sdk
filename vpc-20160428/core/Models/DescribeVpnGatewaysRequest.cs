@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The billing status of the VPN gateway. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Normal</b>: Normal.</para>
+        /// <item><description><para><b>Normal</b>: normal.</para>
         /// </description></item>
         /// <item><description><para><b>FinancialLocked</b>: locked due to overdue payment.</para>
         /// </description></item>

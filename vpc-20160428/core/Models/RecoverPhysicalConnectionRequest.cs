@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class RecoverPhysicalConnectionRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run on the request. Valid values:</para>
+        /// <para>Specifies whether to perform a dry run. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: performs only a dry run and does not restore the connection of the Express Connect circuit. The system checks whether the required parameters are specified, the request format is valid, and the instance status is normal. If the request fails the dry run, an error message is returned. If the request passes the dry run, the request ID is returned.</description></item>
-        /// <item><description><b>false</b> (default): performs a dry run and restores the connection of the Express Connect circuit if the request passes the dry run.</description></item>
+        /// <item><description><b>true</b>: performs a dry run and does not restore the connection of the Express Connect circuit. The system checks whether the required parameters are specified, the request format is valid, and the instance status is normal. If the request fails the dry run, an error message is returned. If the request passes the dry run, the request ID is returned.</description></item>
+        /// <item><description><b>false</b> (default): sends a normal request and restores the connection of the Express Connect circuit after the request passes the check.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,9 +24,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the Express Connect circuit to recover.</para>
+        /// <para>The instance ID of the Express Connect circuit.</para>
         /// <remarks>
-        /// <para>Currently, only the connection of shared Express Connect circuits can be recovered.</para>
+        /// <para>Currently, only the connection of shared Express Connect circuits can be recovered.
+        /// The shared Express Connect circuit instance must be in the Terminated (stopped) state to recover the connection. Otherwise, the IncorrectStatus.PhysicalConnection error is returned. You can call the DescribePhysicalConnections operation to query the current status.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -39,7 +40,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The region ID of the Express Connect circuit.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

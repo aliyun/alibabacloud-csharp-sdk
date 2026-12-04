@@ -21,9 +21,12 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The HTTP status code.</para>
+        /// <remarks>
+        /// <para>This field returns 0 when the call is successful. To determine whether the modification is successful, check whether Success is true and Code is &quot;200&quot;. Do not use a value of 0 for this field to determine failure.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>200</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("HttpStatusCode")]
         [Validation(Required=false)]

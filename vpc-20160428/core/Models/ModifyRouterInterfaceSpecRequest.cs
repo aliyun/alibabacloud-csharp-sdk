@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class ModifyRouterInterfaceSpecRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>Generate a parameter value from your client to ensure uniqueness across different requests. ClientToken supports only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> may vary for each API request.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request may be different.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -32,8 +32,8 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region where the router interface is located.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>The region ID of the router interface.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> API operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,35 +63,35 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RouterInterfaceId { get; set; }
 
         /// <summary>
-        /// <para>The specification of the router interface. The following specifications and their corresponding bandwidths are available:</para>
+        /// <para>The specification of the router interface. Valid specifications and their corresponding bandwidth values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Mini.2</b>: 2 Mbps</para>
+        /// <item><description><para><b>Mini.2</b>: 2 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Mini.5</b>: 5 Mbps</para>
+        /// <item><description><para><b>Mini.5</b>: 5 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Small.1</b>: 10 Mbps</para>
+        /// <item><description><para><b>Small.1</b>: 10 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Small.2</b>: 20 Mbps</para>
+        /// <item><description><para><b>Small.2</b>: 20 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Small.5</b>: 50 Mbps</para>
+        /// <item><description><para><b>Small.5</b>: 50 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Middle.1</b>: 100 Mbps</para>
+        /// <item><description><para><b>Middle.1</b>: 100 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Middle.2</b>: 200 Mbps</para>
+        /// <item><description><para><b>Middle.2</b>: 200 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Middle.5</b>: 500 Mbps</para>
+        /// <item><description><para><b>Middle.5</b>: 500 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Large.1</b>: 1000 Mbps</para>
+        /// <item><description><para><b>Large.1</b>: 1,000 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Large.2</b>: 2000 Mbps</para>
+        /// <item><description><para><b>Large.2</b>: 2,000 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Large.5</b>: 5000 Mbps</para>
+        /// <item><description><para><b>Large.5</b>: 5,000 Mbit/s</para>
         /// </description></item>
-        /// <item><description><para><b>Xlarge.1</b>: 10000 Mbps</para>
+        /// <item><description><para><b>Xlarge.1</b>: 10,000 Mbit/s</para>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>If <b>Role</b> is set to <b>AcceptingSide</b> (accepter VPC), set <b>Spec</b> to <b>Negative</b>.</para>
+        /// <para>If <b>Role</b> is set to <b>AcceptingSide</b> (acceptor), set <b>Spec</b> to <b>Negative</b>.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

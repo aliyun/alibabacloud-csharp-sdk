@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
     public class ModifyForwardEntryRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> may be different for each API request.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is unique.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. Valid values:</para>
+        /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: performs a dry run without modifying the DNAT entry. The system checks the required parameters, request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the <c>DryRunOperation</c> error code is returned.</description></item>
-        /// <item><description><b>false</b> (default): performs a dry run and sends the request. After the check succeeds, an HTTP 2xx status code is returned and the DNAT entry is modified.</description></item>
+        /// <item><description><b>true</b>: prechecks the request without modifying the DNAT entry. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the DNAT entry is modified.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -39,9 +39,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the public IP address used to provide public network access.</para>
+        /// <item><description><para>When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the public IP address that provides public network access.</para>
         /// </description></item>
-        /// <item><description><para>If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the NAT IP address accessed by external networks.</para>
+        /// <item><description><para>When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the NAT IP address that is accessed from external networks.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -54,14 +54,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the external port or port range used for port forwarding in the DNAT entry.</para>
+        /// <item><description><para>When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the external port or port range used for port forwarding in the DNAT entry.</para>
         /// <list type="bullet">
-        /// <item><description>The port range must be within <b>1</b> to <b>65535</b>.</description></item>
-        /// <item><description>To specify a port range, separate the start and end ports with a forward slash (/), such as <c>10/20</c>.</description></item>
-        /// <item><description>If you modify both <b>ExternalPort</b> and <b>InternalPort</b>, and <b>ExternalPort</b> is set to a port range, <b>InternalPort</b> must also be set to a port range with the same number of ports. For example, if <b>ExternalPort</b> is set to <c>10/20</c>, <b>InternalPort</b> must be set to <c>80/90</c>.</description></item>
+        /// <item><description>The port range must be from <b>1</b> to <b>65535</b>.</description></item>
+        /// <item><description>To specify a port range, separate the start port and the end port with a forward slash (/). Example: <c>10/20</c>.</description></item>
+        /// <item><description>If you want to modify both <b>ExternalPort</b> and <b>InternalPort</b>, and <b>ExternalPort</b> is a port range, <b>InternalPort</b> must also be a port range with the same number of ports. For example, if <b>ExternalPort</b> is set to <c>10/20</c>, <b>InternalPort</b> must be set to <c>80/90</c>.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the port accessed by external networks. Valid values: <b>1</b> to <b>65535</b>.</para>
+        /// <item><description><para>When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the port that is accessed from external networks. Valid values: <b>1</b> to <b>65535</b>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The new name of the DNAT entry.</para>
-        /// <para>The name must be 2 to 128 characters in length and must start with a letter or Chinese character. It cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -107,9 +107,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the private IP address of the ECS instance that communicates with the Internet through the DNAT entry.</para>
+        /// <item><description><para>When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the private IP address of the ECS instance that communicates with the public network through the DNAT entry.</para>
         /// </description></item>
-        /// <item><description><para>If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the private IP address that needs to communicate through the DNAT rule.</para>
+        /// <item><description><para>When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the private IP address in the private network that needs to communicate through the DNAT rule.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -122,9 +122,9 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <list type="bullet">
-        /// <item><description><para>If you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the internal port or port range used for port forwarding in the DNAT entry. Valid values: <b>1</b> to <b>65535</b>.</para>
+        /// <item><description><para>When you modify a DNAT entry of an Internet NAT gateway, this parameter specifies the internal port or port range used for port forwarding in the DNAT entry. Valid values: <b>1</b> to <b>65535</b>.</para>
         /// </description></item>
-        /// <item><description><para>If you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the port of the destination ECS instance to be mapped. Valid values: <b>1</b> to <b>65535</b>.</para>
+        /// <item><description><para>When you modify a DNAT entry of a VPC NAT gateway, this parameter specifies the destination port of the ECS instance to be mapped. Valid values: <b>1</b> to <b>65535</b>.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <para>Specifies whether to enable port breaking. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: enables port breaking.</description></item>
-        /// <item><description><b>false</b>: does not enable port breaking. If a DNAT entry and an SNAT entry use the same public IP address and you want to configure a port number greater than <c>1024</c>, set <c>PortBreak</c> to <c>true</c>.</description></item>
+        /// <item><description><b>false</b>: disables port breaking. If a DNAT entry and an SNAT entry use the same public IP address and you want to configure a port number greater than <c>1024</c>, you must set PortBreak to <b>true</b>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The region ID of the NAT gateway.</para>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> to query the region ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

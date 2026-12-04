@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class DescribeVbrHaResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the VBR was created. The time is displayed in the ISO 8601 standard in UTC. The format is YYYY-MM-DDThh:mm:ss.</para>
+        /// <para>The creation time of the VBR. The time is displayed in ISO 8601 standard in the UTC time zone. Format: YYYY-MM-DDThh:mm:ss.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-06-08T12:20:55</para>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The description of the VBR failover group.</para>
-        /// <para>The description must be 2 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>.</para>
+        /// <para>The description must be 2 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with <c>http://</c> or <c>https://</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desc</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         /// <summary>
         /// <para>The status of the VBR failover group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Creating</b>: being created.</para>
+        /// <item><description><para><b>Creating</b>: The failover group is being created.</para>
         /// </description></item>
         /// <item><description><para><b>Active</b>: Normal.</para>
         /// </description></item>

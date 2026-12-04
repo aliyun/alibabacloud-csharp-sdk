@@ -19,7 +19,10 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 
         /// <summary>
         /// <para>The region ID of the Express Connect circuit. </para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query the region ID.  </para>
+        /// <remarks>
+        /// <para>This operation enables the outbound traffic service at the account level. The service takes effect for the entire account after a single call, and you do not need to call it repeatedly for different regions. The RegionId parameter is used only to specify the region where the Express Connect circuit resides and does not affect the activation status of the service. If you call this operation for an account that has already enabled the service, the InvalidOperation.OrderOpened error is returned.</para>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

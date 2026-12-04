@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
 {
     public class RevokeInstanceFromVbrShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The scope of VBR instances from which the authorization of the VPC-connected instance is revoked. Valid values:</para>
+        /// <para>The scope of VBR instances that received the authorization from the VPC-connected instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ALL</b>: revokes the authorization between the VPC-connected instance and all VBR instances in the specified region. In this case, the <b>VbrInstanceIds</b> parameter can be left empty.</para>
+        /// <item><description><para><b>ALL</b>: revokes the authorization relationships between the VPC-connected instance and all VBR instances in the specified region. In this case, the <b>VbrInstanceIds</b> parameter can be left empty.</para>
         /// </description></item>
-        /// <item><description><para><b>Specify</b>: revokes the authorization between the VPC-connected instance and the specified VBR instances. In this case, the <b>VbrInstanceIds</b> parameter is required.</para>
+        /// <item><description><para><b>Specify</b>: revokes the authorization relationships between the VPC-connected instance and the specified VBR instances. In this case, the <b>VbrInstanceIds</b> parameter is required.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the VPC-connected instance for which you want to revoke the authorization. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to query region IDs.</para>
+        /// <para>The region ID of the VPC-connected instance for which you want to revoke the authorization. You can call the <a href="https://help.aliyun.com/document_detail/36063.html">DescribeRegions</a> operation to obtain the region ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,14 +49,14 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The list of VBR instance IDs from which the authorization of the VPC-connected instance is revoked.</para>
+        /// <para>The list of VBR instance IDs that received authorization from the VPC-connected instance.</para>
         /// </summary>
         [NameInMap("VbrInstanceIds")]
         [Validation(Required=false)]
         public string VbrInstanceIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account that owns the VBR instance from which the authorization is revoked.</para>
+        /// <para>The ID of the Alibaba Cloud account to which the VBR instance that received the authorization belongs. This account ID must be different from the Alibaba Cloud account ID of the caller because this operation is used to revoke cross-account authorization. Otherwise, the Parameter.Illegal error is returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Vpc20160428.Models
         public string VbrOwnerUid { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the VBR instance from which the authorization of the VPC-connected instance is revoked.</para>
+        /// <para>The region ID of the VBR instance that received the authorization from the VPC-connected instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
