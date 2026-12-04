@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6DF55258-1448-5386-B263-4771D081****</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string DefaultMode { get; set; }
 
             /// <summary>
-            /// <para>The rule description.</para>
+            /// <para>The description of the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -137,8 +137,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The supported engine mode.</para>
-            /// <para>This value takes effect only when DefaultMode is set to drop (Block). It is not applicable in other modes.</para>
+            /// <para>The supported engine mode. This parameter takes effect only when DefaultMode is set to drop (Block). In other modes, this value is not applicable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -178,7 +177,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string RuleName { get; set; }
 
             /// <summary>
-            /// <para>The rule UUID.</para>
+            /// <para>The UUID of the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>d401b0cb-dc64-4bbe-bba0-3e7c744****</para>
@@ -198,7 +197,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public long? UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the rule is a custom rule.</para>
+            /// <para>Specifies whether the rule is user-defined.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -220,7 +219,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries.</para>
+        /// <para>The total number of rules.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

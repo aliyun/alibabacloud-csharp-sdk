@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 {
     public class DescribeInternetTrafficTopResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of traffic data records.</para>
+        /// <para>The number of traffic data entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public int? DataCount { get; set; }
 
         /// <summary>
-        /// <para>The traffic data list.</para>
+        /// <para>The list of traffic data entries.</para>
         /// </summary>
         [NameInMap("DataList")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string DataValue { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the item is subscribed.</para>
+            /// <para>Indicates whether it is subscribed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public bool? IsSubscribed { get; set; }
 
             /// <summary>
-            /// <para>The label list.</para>
+            /// <para>The list of labels.</para>
             /// </summary>
             [NameInMap("LabelList")]
             [Validation(Required=false)]

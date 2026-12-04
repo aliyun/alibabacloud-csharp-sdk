@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>The end time. The value is a UNIX timestamp in seconds.</para>
+        /// <para>The end time. Specify a UNIX timestamp in seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The language type.</para>
+        /// <para>The language.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string Limit { get; set; }
 
         /// <summary>
-        /// <para>The rule protection result.</para>
+        /// <para>The defense result of the rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string RuleSource { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to display the country name.</para>
+        /// <para>Specifies whether to display country names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>China</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string ShowCountryName { get; set; }
 
         /// <summary>
-        /// <para>The sorting method.</para>
+        /// <para>The sort order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>in_bytes</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The start time. The value is a UNIX timestamp in seconds.</para>
+        /// <para>The start time. Specify a UNIX timestamp in seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

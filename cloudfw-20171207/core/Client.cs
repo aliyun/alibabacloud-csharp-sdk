@@ -8981,7 +8981,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.</para>
+        /// <para>Deletes a specified private DNS endpoint.
+        /// Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9032,7 +9033,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.</para>
+        /// <para>Deletes a specified private DNS endpoint.
+        /// Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9083,7 +9085,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.</para>
+        /// <para>Deletes a specified private DNS endpoint.
+        /// Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9106,7 +9109,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a policy to allow, deny, or monitor traffic that passes through a NAT firewall.</para>
+        /// <para>Deletes a specified private DNS endpoint.
+        /// Specify the private DNS endpoint to delete by using AccessInstanceId and the region where the endpoint resides by using RegionNo.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12097,8 +12101,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Rate limit</h2>
-        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12141,8 +12145,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Rate limit</h2>
-        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12185,8 +12189,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Rate limit</h2>
-        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12209,8 +12213,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Rate limit</h2>
-        /// <para>The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The QPS limit per user for this API operation is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12364,13 +12368,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ACL check records in batches.</para>
+        /// <para>Queries ACL check lists in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</para>
+        /// <para>The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12408,13 +12412,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ACL check records in batches.</para>
+        /// <para>Queries ACL check lists in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</para>
+        /// <para>The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12452,13 +12456,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ACL check records in batches.</para>
+        /// <para>Queries ACL check lists in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</para>
+        /// <para>The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12476,13 +12480,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries ACL check records in batches.</para>
+        /// <para>Queries ACL check lists in batches.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable rate.</para>
+        /// <para>The QPS limit per user for this API operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16029,9 +16033,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// <para>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16138,9 +16142,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// <para>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16247,9 +16251,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// <para>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16272,9 +16276,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by time range, source IP address, destination IP address, URL, action, rule result, and attack type. The logs are returned with paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet Border firewall (InternetFirewall) is queried by default. To query the VPC firewall, set FirewallType to VpcFirewall.</para>
-        /// <h2>QPS limit</h2>
-        /// <para>The QPS limit for a single user is 10 requests per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.</para>
+        /// <para>Queries the event logs of Cloud Firewall. This operation supports five types of logs: application access control (app_ctl), web filtering (web_filter), TLS inspection (tls), intrusion prevention (ips), and threat intelligence (threat_intelligence). You can filter logs by conditions such as time range, source IP address, destination IP address, URL, action, rule result, and attack type. Log details are returned by paging. StartTime and EndTime are UNIX timestamps in seconds. The time span for a single query cannot exceed 8 days. If FirewallType is not specified, the Internet border firewall (InternetFirewall) is queried by default. To query the VPC border firewall, set this parameter to VpcFirewall.</para>
+        /// <h2>QPS limits</h2>
+        /// <para>The queries per second (QPS) limit per user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke the API at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16884,13 +16888,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the vSwitches created by the firewall.</para>
+        /// <para>Retrieves the vSwitches created by the firewall.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16964,13 +16968,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the vSwitches created by the firewall.</para>
+        /// <para>Retrieves the vSwitches created by the firewall.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17044,13 +17048,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the vSwitches created by the firewall.</para>
+        /// <para>Retrieves the vSwitches created by the firewall.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17068,13 +17072,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the vSwitches created by the firewall.</para>
+        /// <para>Retrieves the vSwitches created by the firewall.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>QPS limit</h3>
-        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API at a reasonable rate.</para>
+        /// <h3>Rate limit</h3>
+        /// <para>The rate limit for this operation is 10 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19880,8 +19884,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top Internet traffic trend charts.</para>
+        /// <para>Queries the top trend chart for Internet traffic.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the top trend data for Internet traffic.
+        /// <b>Before you begin</b>: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeInternetTrafficTopRequest
@@ -19970,8 +19980,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top Internet traffic trend charts.</para>
+        /// <para>Queries the top trend chart for Internet traffic.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the top trend data for Internet traffic.
+        /// <b>Before you begin</b>: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeInternetTrafficTopRequest
@@ -20060,8 +20076,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top Internet traffic trend charts.</para>
+        /// <para>Queries the top trend chart for Internet traffic.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the top trend data for Internet traffic.
+        /// <b>Before you begin</b>: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeInternetTrafficTopRequest
@@ -20078,8 +20100,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the top Internet traffic trend charts.</para>
+        /// <para>Queries the top trend chart for Internet traffic.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the top trend data for Internet traffic.
+        /// <b>Before you begin</b>: Ensure that Cloud Firewall is activated for your account before you call this operation. You can call DescribeUserBuyVersion to query the activation status. If the returned UserStatus is true (valid), Cloud Firewall is activated. If UserStatus is false (invalid) or InstanceStatus is free (no valid instance), Cloud Firewall is not activated for the account or the instance has expired. Activate Cloud Firewall before you call this operation.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeInternetTrafficTopRequest
@@ -42832,14 +42860,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.</para>
+        /// <para>Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.</para>
+        /// <para>This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42903,14 +42931,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.</para>
+        /// <para>Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.</para>
+        /// <para>This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -42974,14 +43002,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.</para>
+        /// <para>Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.</para>
+        /// <para>This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -43005,14 +43033,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the priority of an IPv4 access control policy for the Internet firewall. For this type of policy, the source and destination IP addresses are in IPv4 format.</para>
+        /// <para>Modifies the priority of an IPv4 access control policy for the Internet Border firewall. IPv4 indicates that the source and destination IP addresses in the policy use the IPv4 format.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify the priority of an IPv4 access control policy for the Internet firewall. This operation does not support modifying the priority of IPv6 access control policies.</para>
+        /// <para>This operation is typically used to modify the priority of an IPv4 access control policy for the Internet Border firewall. Modifying the priority of an IPv6 access control policy for the Internet Border firewall by invoking this operation is not supported.</para>
         /// <h2>QPS limit</h2>
-        /// <para>The queries per second (QPS) limit for this operation is 10 for each user. If you exceed the limit, API calls are throttled, which can affect your business. We recommend that you call this operation within this limit.</para>
+        /// <para>The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">

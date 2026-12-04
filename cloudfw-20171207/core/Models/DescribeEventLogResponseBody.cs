@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 {
     public class DescribeEventLogResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data list.</para>
+        /// <para>The list of ISPs.</para>
         /// </summary>
         [NameInMap("DataList")]
         [Validation(Required=false)]
         public List<DescribeEventLogResponseBodyDataList> DataList { get; set; }
         public class DescribeEventLogResponseBodyDataList : TeaModel {
             /// <summary>
-            /// <para>The application type supported by the access control policy. Use ApplicationNameList instead. Valid values:</para>
+            /// <para>The application type supported by the access control policy. We recommend that you use ApplicationNameList. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>FTP</b></description></item>
             /// <item><description><b>HTTP</b></description></item>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             /// <item><description><b>8</b>: Overflow attack.</description></item>
             /// <item><description><b>9</b>: Web attack.</description></item>
             /// <item><description><b>10</b>: Trojan backdoor.</description></item>
-            /// <item><description><b>11</b>: Virus or worm.</description></item>
+            /// <item><description><b>11</b>: Virus and worm.</description></item>
             /// <item><description><b>12</b>: Mining behavior.</description></item>
             /// <item><description><b>13</b>: Reverse shell.</description></item>
             /// </list>
@@ -189,8 +189,8 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             /// <summary>
             /// <para>The source of the detection rule for the intrusion prevention event. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Basic defense.</description></item>
-            /// <item><description><b>2</b>: Virtual patches.</description></item>
+            /// <item><description><b>1</b>: Basic protection.</description></item>
+            /// <item><description><b>2</b>: Virtual Patches.</description></item>
             /// <item><description><b>4</b>: Threat intelligence.</description></item>
             /// </list>
             /// 
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public long? RuleSource { get; set; }
 
             /// <summary>
-            /// <para>The SNI used when the TLS connection is established.</para>
+            /// <para>The Server Name Indication (SNI) used when the TLS connection is established.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://www.example.com">www.example.com</a></para>
@@ -282,7 +282,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string SslProtocol { get; set; }
 
             /// <summary>
-            /// <para>The start time of the data. The value is a UNIX timestamp in seconds.</para>
+            /// <para>The start time of the data. The value is a timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1751423362</para>
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The URL path.</para>
+            /// <para>The document path.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example.com/task3%DF%5C">http://example.com/task3%DF\</a>&quot;</para>

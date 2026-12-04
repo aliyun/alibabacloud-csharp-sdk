@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 {
     public class ModifyControlPolicyPositionRequest : TeaModel {
         /// <summary>
-        /// <para>The traffic direction of the IPv4 access control policy for the Internet firewall. Valid values:</para>
+        /// <para>The traffic direction of the IPv4 access control policy for the Internet Border firewall. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>in: inbound traffic.</para>
-        /// </description></item>
-        /// <item><description><para>out: outbound traffic.</para>
-        /// </description></item>
+        /// <item><description>in: inbound traffic.</description></item>
+        /// <item><description>out: outbound traffic.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -27,12 +25,10 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>The language of the response message. Valid values:</para>
+        /// <para>The language of the message to receive. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>zh (default): Chinese.</para>
-        /// </description></item>
-        /// <item><description><para>en: English.</para>
-        /// </description></item>
+        /// <item><description>zh (default): Chinese.</description></item>
+        /// <item><description>en: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -43,9 +39,11 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The new priority for the IPv4 access control policy of the Internet firewall. The priority is a number. A smaller number indicates a higher priority. The value 1 indicates the highest priority.</para>
+        /// <para>The new priority settings for the IPv4 access control policy for the Internet Border firewall.
+        /// Policy priority is represented by a number. A value of 1 indicates the highest priority. A larger value indicates a lower priority.</para>
         /// <remarks>
-        /// <para>The new priority value cannot be outside the range of existing priorities for IPv4 policies. Otherwise, the API call fails. Before you call this operation, call <a href="https://help.aliyun.com/document_detail/138862.html">DescribePolicyPriorUsed</a> to query the priority range of IPv4 policies for a specific traffic direction.</para>
+        /// <para>The new priority value must be within the policy priority range of the existing IPv4 policies for the Internet Border firewall. Otherwise, an error occurs when you invoke this operation.
+        /// Before invoking this operation, invoke the <a href="https://help.aliyun.com/document_detail/138862.html">DescribePolicyPriorUsed</a> operation to query the policy priority range of IPv4 policies for a specified traffic direction of the Internet Border firewall.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -57,7 +55,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string NewOrder { get; set; }
 
         /// <summary>
-        /// <para>The current priority of the IPv4 access control policy that you want to modify.</para>
+        /// <para>The current priority of the IPv4 access control policy for the Internet Border firewall that you want to modify.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -70,7 +68,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The source IP address of the visitor.</para>
+        /// <para>The source IP address of the requester.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.0.XX.XX</para>

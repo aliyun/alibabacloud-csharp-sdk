@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 {
     public class DescribeAclCheckRequest : TeaModel {
         /// <summary>
-        /// <para>The language in which messages are received.</para>
+        /// <para>The language type for receiving messages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         /// <list type="bullet">
         /// <item><description>Pending: Unprocessed.</description></item>
         /// <item><description>Success: Processed successfully.</description></item>
-        /// <item><description>Processing: Processing.</description></item>
+        /// <item><description>Processing: In progress.</description></item>
         /// <item><description>Ignored: Ignored.</description></item>
         /// <item><description>Failed: Processing failed.</description></item>
         /// <item><description>PendingOrFailed: Unprocessed or processing failed.</description></item>

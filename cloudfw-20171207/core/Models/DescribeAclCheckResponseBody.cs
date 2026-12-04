@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                 public DescribeAclCheckResponseBodyCheckRecordAclsAcl Acl { get; set; }
                 public class DescribeAclCheckResponseBodyCheckRecordAclsAcl : TeaModel {
                     /// <summary>
-                    /// <para>The action that Cloud Firewall performs on the traffic that matches the access control policy. Valid values:</para>
+                    /// <para>The action that Cloud Firewall performs on the traffic in the access control policy. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>accept</b>: allows the traffic.</description></item>
                     /// <item><description><b>drop</b>: blocks the traffic.</description></item>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public int? AddressListCount { get; set; }
 
                     /// <summary>
-                    /// <para>The list of addresses and description notes.</para>
+                    /// <para>The list of addresses and notes.</para>
                     /// </summary>
                     [NameInMap("Addresses")]
                     [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string Address { get; set; }
 
                         /// <summary>
-                        /// <para>The description note.</para>
+                        /// <para>The note.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Reviewed</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     }
 
                     /// <summary>
-                    /// <para>The ID of the application for the traffic in the access control policy.</para>
+                    /// <para>The ID of the application in the access control policy.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>plugin_idp4_ciam</para>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public string ApplicationId { get; set; }
 
                     /// <summary>
-                    /// <para>The application types supported by the access control policies for VPC border firewalls. Use ApplicationNameList. Valid values:</para>
+                    /// <para>The application types supported by the access control policies of VPC border firewalls. Use ApplicationNameList. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>HTTP</b></description></item>
                     /// <item><description><b>HTTPS</b></description></item>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public int? AutoAddTagEcs { get; set; }
 
                     /// <summary>
-                    /// <para>The creation time of the policy. The value is a UNIX timestamp in seconds.</para>
+                    /// <para>The time when the policy was created. The value is a UNIX timestamp measured in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1761062400</para>
@@ -212,7 +212,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public string DestPort { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the destination port for traffic access in the access control policy. Valid values:</para>
+                    /// <para>The type of the destination port in the access control policy. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>port</b>: port.</description></item>
                     /// <item><description><b>group</b>: port address book.</description></item>
@@ -233,7 +233,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public List<string> DestPortGroupPorts { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the destination port for traffic access in the access control policy. Valid values:</para>
+                    /// <para>The type of the destination port in the access control policy. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>port</b>: port.</description></item>
                     /// <item><description><b>group</b>: port address book.</description></item>
@@ -249,17 +249,17 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     /// <summary>
                     /// <para>The destination address in the access control policy. Fuzzy match is supported. The value of this parameter varies based on the destination type.</para>
                     /// <list type="bullet">
-                    /// <item><description><para>If the destination type is <c>net</c>, the destination address is a CIDR block. Example: 10.0.3.0/24.</para>
+                    /// <item><description><para>If DestinationType is net, the destination address is an IP address block in CIDR format. Example: 10.0.3.0/24.</para>
                     /// </description></item>
-                    /// <item><description><para>If the destination type is <c>domain</c>, the destination address is a domain name. Example: aliyun.</para>
+                    /// <item><description><para>If DestinationType is domain, the destination address is a domain name. Example: aliyun.</para>
                     /// </description></item>
-                    /// <item><description><para>If the destination type is <c>group</c>, the destination address is the name of an address book. Example: db_group.</para>
+                    /// <item><description><para>If DestinationType is group, the destination address is the name of an address book. Example: db_group.</para>
                     /// </description></item>
-                    /// <item><description><para>If the destination type is <c>location</c>, the destination address is an area name. For more information about the positional encoding of specific areas, see AddControlPolicy. Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</para>
+                    /// <item><description><para>If DestinationType is location, the destination address is the area name (for specific area positional encoding, see AddControlPolicy). Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</para>
                     /// </description></item>
                     /// </list>
                     /// <remarks>
-                    /// <para>If you do not specify this parameter, all types of destination addresses are queried.</para>
+                    /// <para>If you do not specify this parameter, destination addresses of all types are queried.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -281,13 +281,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     /// <list type="bullet">
                     /// <item><description><para><b>ip</b>: IP address book, which contains one or more CIDR blocks.</para>
                     /// </description></item>
-                    /// <item><description><para><b>tag</b>: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.</para>
+                    /// <item><description><para><b>tag</b>: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.</para>
                     /// </description></item>
                     /// <item><description><para><b>domain</b>: domain name address book, which contains one or more domain names.</para>
                     /// </description></item>
                     /// <item><description><para><b>threat</b>: threat intelligence address book, which contains one or more malicious IP addresses or domain names.</para>
                     /// </description></item>
-                    /// <item><description><para><b>backsrc</b>: back-to-origin address book, which contains the back-to-origin addresses of one or more Anti-DDoS or WAF instances.</para>
+                    /// <item><description><para><b>backsrc</b>: back-to-origin address book, which contains the back-to-origin IP addresses of one or more Anti-DDoS or WAF instances.</para>
                     /// </description></item>
                     /// </list>
                     /// 
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public string DnsResult { get; set; }
 
                     /// <summary>
-                    /// <para>The timestamp of DNS resolution. The value is a UNIX timestamp in seconds.</para>
+                    /// <para>The timestamp of the DNS resolution. The value is a UNIX timestamp measured in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1579261141</para>
@@ -364,9 +364,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public int? DomainResolveType { get; set; }
 
                     /// <summary>
-                    /// <para>The end time of the Policy Validity Period for the access control policy. The value is a UNIX timestamp in the seconds format. The time must be on the hour or half-hour, and must be at least 30 minutes later than the start time.</para>
+                    /// <para>The end time of the policy validity period for the access control policy. The value is a UNIX timestamp measured in seconds. The time must be on the hour or half-hour and must be at least 30 minutes later than the start time.</para>
                     /// <remarks>
-                    /// <para>If RepeatType is Permanent, EndTime is empty. If RepeatType is None, Daily, Weekly, or Monthly, EndTime must have a value, and you must specify the end time.</para>
+                    /// <para>If RepeatType is set to Permanent, EndTime is empty. If RepeatType is set to None, Daily, Weekly, or Monthly, EndTime is required.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -422,7 +422,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public string GroupUuid { get; set; }
 
                     /// <summary>
-                    /// <para>The latest time of hits. The value is a UNIX timestamp in the seconds format.</para>
+                    /// <para>The UNIX timestamp of the latest hit. The value is a UNIX timestamp measured in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1579261141</para>
@@ -456,7 +456,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public int? IpVersion { get; set; }
 
                     /// <summary>
-                    /// <para>The last modification time of the policy. The value is a UNIX timestamp in seconds.</para>
+                    /// <para>The time when the policy was last modified. The value is a UNIX timestamp measured in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1761062400</para>
@@ -477,7 +477,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 
                     /// <summary>
                     /// <para>The priority of the access control policy.</para>
-                    /// <para>The priority starts from 1 and increments sequentially. A smaller priority number indicates a higher priority.</para>
+                    /// <para>The priority starts from 1 and increases in ascending order. A smaller value indicates a higher priority.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -532,9 +532,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public string Release { get; set; }
 
                     /// <summary>
-                    /// <para>The recurrence days of the Policy Validity Period for the access control policy.</para>
+                    /// <para>The recurrence days of the policy validity period for the access control policy.</para>
                     /// <remarks>
-                    /// <para>If RepeatType is set to Weekly, valid values are 0 to 6, where 0 indicates Sunday.
+                    /// <para>If RepeatType is set to Weekly, valid values are 0 to 6. A week starts on Sunday.
                     /// If RepeatType is set to Monthly, valid values are 1 to 31.</para>
                     /// </remarks>
                     /// </summary>
@@ -543,9 +543,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public List<long?> RepeatDays { get; set; }
 
                     /// <summary>
-                    /// <para>The recurrence end time of the Policy Validity Period for the access control policy. Example: 23:30. The time must be on the hour or half-hour, and must be at least 30 minutes later than the recurrence start time.</para>
+                    /// <para>The recurrence end time of the policy validity period for the access control policy. Example: 23:30. The time must be on the hour or half-hour and must be at least 30 minutes later than the recurrence start time.</para>
                     /// <remarks>
-                    /// <para>If RepeatType is Permanent or None, RepeatEndTime is empty. If RepeatType is Daily, Weekly, or Monthly, RepeatEndTime must have a value, and you must specify the recurrence end time.
+                    /// <para>If RepeatType is set to Permanent or None, RepeatEndTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatEndTime is required.
                     /// The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.</para>
                     /// </remarks>
                     /// 
@@ -557,9 +557,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public string RepeatEndTime { get; set; }
 
                     /// <summary>
-                    /// <para>The recurrence start time of the Policy Validity Period for the access control policy. Example: 08:00. The time must be on the hour or half-hour, and must be at least 30 minutes earlier than the recurrence end time.</para>
+                    /// <para>The recurrence start time of the policy validity period for the access control policy. Example: 08:00. The time must be on the hour or half-hour and must be at least 30 minutes earlier than the recurrence end time.</para>
                     /// <remarks>
-                    /// <para>If RepeatType is Permanent or None, RepeatStartTime is empty. If RepeatType is Daily, Weekly, or Monthly, RepeatStartTime must have a value, and you must specify the recurrence start time.
+                    /// <para>If RepeatType is set to Permanent or None, RepeatStartTime is empty. If RepeatType is set to Daily, Weekly, or Monthly, RepeatStartTime is required.
                     /// The time is in the HH:mm format (24-hour clock). Examples: 08:00 and 23:30.</para>
                     /// </remarks>
                     /// 
@@ -571,7 +571,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public string RepeatStartTime { get; set; }
 
                     /// <summary>
-                    /// <para>The recurrence type of the Policy Validity Period for the access control policy. Valid values:</para>
+                    /// <para>The recurrence type of the policy validity period for the access control policy. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>Permanent</b> (default): always.</description></item>
                     /// <item><description><b>None</b>: specified single time.</description></item>
@@ -590,9 +590,9 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     /// <summary>
                     /// <para>The source address in the access control policy. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>If <b>SourceType</b> is set to <c>net</c>, the source address is a CIDR block. Example: 192.0.XX.XX/24.</description></item>
-                    /// <item><description>If <b>SourceType</b> is set to <c>group</c>, the source address is the name of a source address book. Example: db_group.</description></item>
-                    /// <item><description>If <b>SourceType</b> is set to <c>location</c>, the source address is an area. For more information about the positional encoding of specific areas, see <a href="https://help.aliyun.com/document_detail/138867.html">AddControlPolicy</a>. Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</description></item>
+                    /// <item><description>If SourceType is net, the source address is an IP address block in CIDR format. Example: 192.0.XX.XX/24.</description></item>
+                    /// <item><description>If SourceType is group, the source address is the name of a source address book. Example: db_group.</description></item>
+                    /// <item><description>If SourceType is location, the source address is an area (for specific area positional encoding, see <a href="https://help.aliyun.com/document_detail/138867.html">AddControlPolicy</a>). Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -614,13 +614,13 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     /// <list type="bullet">
                     /// <item><description><para><b>ip</b>: IP address book, which contains one or more CIDR blocks.</para>
                     /// </description></item>
-                    /// <item><description><para><b>tag</b>: ECS tag-based address book, which contains the IP addresses of one or more ECS tags.</para>
+                    /// <item><description><para><b>tag</b>: ECS tag-based address book, which contains the IP addresses of one or more ECS instances that have specific tags.</para>
                     /// </description></item>
                     /// <item><description><para><b>domain</b>: domain name address book, which contains one or more domain names.</para>
                     /// </description></item>
                     /// <item><description><para><b>threat</b>: threat intelligence address book, which contains one or more malicious IP addresses or domain names.</para>
                     /// </description></item>
-                    /// <item><description><para><b>backsrc</b>: back-to-origin address book, which contains the back-to-origin addresses of one or more Anti-DDoS or WAF instances.</para>
+                    /// <item><description><para><b>backsrc</b>: back-to-origin address book, which contains the back-to-origin IP addresses of one or more Anti-DDoS or WAF instances.</para>
                     /// </description></item>
                     /// </list>
                     /// 
@@ -647,8 +647,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public string SourceType { get; set; }
 
                     /// <summary>
-                    /// <para>The quota consumed by the access control policy, which is the sum of the quota consumed by each policy.
-                    /// Quota consumed by a single policy = Number of source addresses (number of CIDR blocks or locations) × Number of destination addresses (number of CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.</para>
+                    /// <para>The quota consumed by the access control policy, which is the sum of the quota consumed by each policy. Quota consumed by a single policy = Number of source addresses (number of CIDR blocks or locations) × Number of destination addresses (number of CIDR blocks, locations, or domain names) × Number of port ranges × Number of applications.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10</para>
@@ -658,7 +657,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public int? SpreadCnt { get; set; }
 
                     /// <summary>
-                    /// <para>The start time of the query. The value is a UNIX timestamp in seconds.</para>
+                    /// <para>The start time of the query. The value is a UNIX timestamp measured in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1730318400</para>
@@ -697,11 +696,11 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     }
 
                     /// <summary>
-                    /// <para>The relationship between multiple ECS tags. Valid values:</para>
+                    /// <para>The relationship between multiple ECS labels. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>and</b>: The logical AND relation. The public IP addresses of Elastic Compute Service (ECS) instances that match all specified tags are added to the address book.</para>
+                    /// <item><description><para><b>and</b>: The logical AND relation is used. Only the public IP addresses of Elastic Compute Service (ECS) instances that match multiple labels at the same time are added to the address book.</para>
                     /// </description></item>
-                    /// <item><description><para><b>or</b>: The logical OR relation. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the specified tags are added to the address book.</para>
+                    /// <item><description><para><b>or</b>: The logical OR relation is used. The public IP addresses of Elastic Compute Service (ECS) instances that match any of the labels are added to the address book.</para>
                     /// </description></item>
                     /// </list>
                     /// 
@@ -735,7 +734,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                 public string AclAssessmentDetail { get; set; }
 
                 /// <summary>
-                /// <para>The access control policy check status.</para>
+                /// <para>The check status of the access control policy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Pending</para>
@@ -745,15 +744,15 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                 public string AclStatus { get; set; }
 
                 /// <summary>
-                /// <para>The action taken for rules that are being processed or have been processed.</para>
-                /// <ol>
+                /// <para>The action taken for rules that are being processed or have been processed. Valid values:</para>
+                /// <list type="bullet">
                 /// <item><description>CreateRule: Creates a policy.</description></item>
                 /// <item><description>DeleteRule: Deletes a policy.</description></item>
                 /// <item><description>DisableRule: Disables a policy.</description></item>
                 /// <item><description>ModifyRule: Modifies a policy.</description></item>
-                /// <item><description>ModifyAddressGroup: Modifies an IP or domain name address book.</description></item>
+                /// <item><description>ModifyAddressGroup: Modifies an IP address or domain name address book.</description></item>
                 /// <item><description>ModifyPortGroup: Modifies a port address book.</description></item>
-                /// </ol>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>DisableRule</para>
@@ -773,14 +772,24 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
+                /// <para>The time when the processing was completed.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1705248000</para>
+                /// </summary>
+                [NameInMap("ProcessEndTime")]
+                [Validation(Required=false)]
+                public long? ProcessEndTime { get; set; }
+
+                /// <summary>
                 /// <para>The processing status. Valid values:</para>
                 /// <ol>
-                /// <item><description>Pending: unprocessed</description></item>
-                /// <item><description>Success: processed successfully</description></item>
-                /// <item><description>Processing: being processed</description></item>
-                /// <item><description>Ignored: ignored</description></item>
-                /// <item><description>Failed: processing failed</description></item>
-                /// <item><description>PendingOrFailed: unprocessed or processing failed</description></item>
+                /// <item><description>Pending: unprocessed.</description></item>
+                /// <item><description>Success: processed.</description></item>
+                /// <item><description>Processing: being processed.</description></item>
+                /// <item><description>Ignored: ignored.</description></item>
+                /// <item><description>Failed: failed to process.</description></item>
+                /// <item><description>PendingOrFailed: unprocessed or failed to process.</description></item>
                 /// </ol>
                 /// 
                 /// <b>Example:</b>
@@ -804,7 +813,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     /// <item><description>DeleteRule: Deletes a policy.</description></item>
                     /// <item><description>DisableRule: Disables a policy.</description></item>
                     /// <item><description>ModifyRule: Modifies a policy.</description></item>
-                    /// <item><description>ModifyAddressGroup: Modifies an IP or domain name address book.</description></item>
+                    /// <item><description>ModifyAddressGroup: Modifies an IP address or domain name address book.</description></item>
                     /// <item><description>ModifyPortGroup: Modifies a port address book.</description></item>
                     /// </list>
                     /// 
@@ -823,7 +832,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                     public DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContent RecommendContent { get; set; }
                     public class DescribeAclCheckResponseBodyCheckRecordAclsRecommendOptionsRecommendContent : TeaModel {
                         /// <summary>
-                        /// <para>The action that Cloud Firewall performs on traffic in an access control policy. Valid values:</para>
+                        /// <para>The action that Cloud Firewall performs on traffic in the access control policy. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description>accept: Allows the traffic.</description></item>
                         /// <item><description>drop: Denies the traffic.</description></item>
@@ -838,7 +847,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string AclAction { get; set; }
 
                         /// <summary>
-                        /// <para>The address book.</para>
+                        /// <para>The address books.</para>
                         /// </summary>
                         [NameInMap("Addresses")]
                         [Validation(Required=false)]
@@ -884,20 +893,16 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string Description { get; set; }
 
                         /// <summary>
-                        /// <para>The destination port for traffic in the access control policy. Valid values:</para>
+                        /// <para>The destination port of traffic in the access control policy. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>If the protocol type is ICMP, DestPort is left empty.</description></item>
-                        /// </list>
-                        /// <remarks>
-                        /// <para>When the protocol type is ICMP, access control on destination ports is not supported.</para>
+                        /// <item><description>If the protocol type is ICMP, DestPort is left empty.<remarks>
+                        /// <para>Access control on destination ports is not supported when the protocol type is ICMP.</para>
                         /// </remarks>
-                        /// <list type="bullet">
-                        /// <item><description>If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is group, DestPort is left empty.</description></item>
-                        /// </list>
-                        /// <remarks>
-                        /// <para>If you set the destination port type to group (destination port address book), you do not need to specify a destination port number. All ports that you want the access control policy to manage are included in the destination port address book.</para>
+                        /// </description></item>
+                        /// <item><description>If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is group, DestPort is left empty.<remarks>
+                        /// <para>If you set the destination port type to group (destination port address book), you do not need to specify a destination port number. All ports managed by the access control policy are included in the destination port address book.</para>
                         /// </remarks>
-                        /// <list type="bullet">
+                        /// </description></item>
                         /// <item><description>If the protocol type is TCP, UDP, or ANY, and the destination port type (DestPortType) is port, DestPort is the destination port number.</description></item>
                         /// </list>
                         /// 
@@ -922,7 +927,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string DestPortGroup { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the destination port for traffic in the access control policy. Valid values:</para>
+                        /// <para>The destination port type of traffic in the access control policy. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description>port: Port.</description></item>
                         /// <item><description>group: Port address book.</description></item>
@@ -936,15 +941,11 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string DestPortType { get; set; }
 
                         /// <summary>
-                        /// <para>The destination address in the access control policy. Valid values:</para>
-                        /// <para>If DestinationType is set to net, Destination is the destination CIDR block.
-                        /// Example: 1.2.XX.XX/24</para>
-                        /// <para>If DestinationType is set to group, Destination is the name of the destination address book.
-                        /// Example: db_group</para>
-                        /// <para>If DestinationType is set to domain, Destination is the destination domain name.
-                        /// Example: *.aliyuncs.com</para>
-                        /// <para>If DestinationType is set to location, Destination is the destination region.
-                        /// Example: [&quot;BJ11&quot;, &quot;ZB&quot;]</para>
+                        /// <para>The destination address in the access control policy.
+                        /// If DestinationType is set to net, Destination is the destination CIDR block. Example: 1.2.XX.XX/24.
+                        /// If DestinationType is set to group, Destination is the name of the destination address book. Example: db_group.
+                        /// If DestinationType is set to domain, Destination is the destination domain name. Example: *.aliyuncs.com.
+                        /// If DestinationType is set to location, Destination is the destination region. Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1.2.2.2/32</para>
@@ -954,16 +955,12 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string Destination { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the destination address in the access control policy. Valid values:</para>
+                        /// <para>The destination address type in the access control policy. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><para>net: Destination CIDR block.</para>
-                        /// </description></item>
-                        /// <item><description><para>group: Destination address book.</para>
-                        /// </description></item>
-                        /// <item><description><para>domain: Destination domain name.</para>
-                        /// </description></item>
-                        /// <item><description><para>location: Destination region.</para>
-                        /// </description></item>
+                        /// <item><description>net: Destination CIDR block.</description></item>
+                        /// <item><description>group: Destination address book.</description></item>
+                        /// <item><description>domain: Destination domain name.</description></item>
+                        /// <item><description>location: Destination region.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -974,7 +971,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string DestinationType { get; set; }
 
                         /// <summary>
-                        /// <para>The priority of the access control policy. The priority value starts from 1 and increases sequentially. A smaller value indicates a higher priority.</para>
+                        /// <para>The priority of the access control policy. The priority value starts from 1 and increments sequentially. A smaller value indicates a higher priority.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -984,7 +981,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public long? Order { get; set; }
 
                         /// <summary>
-                        /// <para>The protocol type of traffic in an access control policy. Valid values:</para>
+                        /// <para>The protocol type of traffic in the access control policy. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description>ANY (any protocol)</description></item>
                         /// <item><description>TCP</description></item>
@@ -1000,10 +997,10 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string Proto { get; set; }
 
                         /// <summary>
-                        /// <para>The status of the access control policy. By default, a policy is enabled after it is created. Valid values:</para>
+                        /// <para>Specifies whether the access control policy is enabled. By default, a policy is enabled after it is created. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description>true: Enables the access control policy.</description></item>
-                        /// <item><description>false: Disables the access control policy.</description></item>
+                        /// <item><description>true: The access control policy is enabled.</description></item>
+                        /// <item><description>false: The access control policy is not enabled.</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -1014,13 +1011,10 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string Release { get; set; }
 
                         /// <summary>
-                        /// <para>The source address in the access control policy. Valid values:</para>
-                        /// <para>If SourceType is set to net, Source is the source CIDR block.
-                        /// Example: 1.1.XX.XX/24</para>
-                        /// <para>If SourceType is set to group, Source is the name of the source address book.
-                        /// Example: db_group</para>
-                        /// <para>If SourceType is set to location, Source is the source region.
-                        /// Example: [&quot;BJ11&quot;, &quot;ZB&quot;]</para>
+                        /// <para>The source address in the access control policy. 
+                        /// If SourceType is set to net, Source is the source CIDR block. Example: 1.1.XX.XX/24.
+                        /// If SourceType is set to group, Source is the name of the source address book. Example: db_group.
+                        /// If SourceType is set to location, Source is the source region. Example: [&quot;BJ11&quot;, &quot;ZB&quot;].</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1.1.1.1/32</para>
@@ -1030,7 +1024,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                         public string Source { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the source address in the access control policy. Valid values:</para>
+                        /// <para>The source address type in the access control policy. Valid values:</para>
                         /// <list type="bullet">
                         /// <item><description>net: Source CIDR block.</description></item>
                         /// <item><description>group: Source address book.</description></item>

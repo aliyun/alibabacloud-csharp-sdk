@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                 public long? AclTotalCount { get; set; }
 
                 /// <summary>
-                /// <para>The name of the ACL check.</para>
+                /// <para>The ACL check name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AddressBookDomainValid</para>
@@ -84,7 +84,17 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
                 public string CheckType { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp of the latest check. Unit: seconds.</para>
+                /// <para>The error message.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Internal error</para>
+                /// </summary>
+                [NameInMap("ErrorMessage")]
+                [Validation(Required=false)]
+                public string ErrorMessage { get; set; }
+
+                /// <summary>
+                /// <para>The timestamp of the latest check, in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1724982259</para>

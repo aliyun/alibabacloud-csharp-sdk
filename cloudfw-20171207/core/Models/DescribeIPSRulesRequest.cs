@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string Cve { get; set; }
 
         /// <summary>
-        /// <para>The enabling status.</para>
+        /// <para>The enabled status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string Sort { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the visitor.</para>
+        /// <para>The source IP address of the requester.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8.139.222.XXX</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the virtual private cloud (VPC) border firewalls.</para>
+        /// <para>The instance ID of the virtual private cloud (VPC) firewalls.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cen-rnbkqx4a8er21a****</para>

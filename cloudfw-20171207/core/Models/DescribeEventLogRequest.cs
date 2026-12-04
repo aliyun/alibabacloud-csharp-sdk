@@ -22,12 +22,12 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         /// <item><description><b>8</b>: Overflow attack.</description></item>
         /// <item><description><b>9</b>: Web attack.</description></item>
         /// <item><description><b>10</b>: Trojan backdoor.</description></item>
-        /// <item><description><b>11</b>: Virus or worm.</description></item>
+        /// <item><description><b>11</b>: Virus and worm.</description></item>
         /// <item><description><b>12</b>: Mining behavior.</description></item>
         /// <item><description><b>13</b>: Reverse shell.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not specify this parameter, all attack types are queried.</para>
+        /// <para>If you do not specify this parameter, events of all attack types are queried.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -69,10 +69,10 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The type of the Cloud Firewall. Valid values:</para>
+        /// <para>The type of Cloud Firewall. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>VpcFirewall</b>: VPC firewall.</description></item>
-        /// <item><description><b>InternetFirewall</b> (default): Internet Border firewall.</description></item>
+        /// <item><description><b>InternetFirewall</b> (default): Internet border firewall.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public string FirewallType { get; set; }
 
         /// <summary>
-        /// <para>The language of the response message.</para>
+        /// <para>The language in which you want to receive messages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         /// <item><description><b>2</b>: Block.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not specify this parameter, all defense statuses are queried.</para>
+        /// <para>If you do not specify this parameter, events in all defense statuses are queried.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

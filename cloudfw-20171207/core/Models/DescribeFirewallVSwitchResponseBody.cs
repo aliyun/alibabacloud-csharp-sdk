@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
 {
     public class DescribeFirewallVSwitchResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A1562A68-99FA-5D6B-BD5B-2F959F25****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
         public List<DescribeFirewallVSwitchResponseBodyVswitchList> VswitchList { get; set; }
         public class DescribeFirewallVSwitchResponseBodyVswitchList : TeaModel {
             /// <summary>
-            /// <para>The available IP address count.</para>
+            /// <para>The number of available IP addresses.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public List<DescribeFirewallVSwitchResponseBodyVswitchListFirewallList> FirewallList { get; set; }
             public class DescribeFirewallVSwitchResponseBodyVswitchListFirewallList : TeaModel {
                 /// <summary>
-                /// <para>The firewall instance ID.</para>
+                /// <para>The instance ID of the firewall.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vfw-tr-37145c8f5ede45e9****</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string RegionNo { get; set; }
 
             /// <summary>
-            /// <para>The VPC-connected instance ID.</para>
+            /// <para>The instance ID of the VPC-connected instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-2zeez7gymz5r4pi****am</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The vSwitch ID.</para>
+            /// <para>The ID of the vSwitch.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-bp10qla9mgi42eo****</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Cloudfw20171207.Models
             public string VswitchId { get; set; }
 
             /// <summary>
-            /// <para>The vSwitch name.</para>
+            /// <para>The name of the vSwitch.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-test</para>
