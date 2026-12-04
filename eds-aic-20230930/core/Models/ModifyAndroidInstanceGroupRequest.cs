@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <summary>
         /// <para>The new name of the instance group.</para>
         /// <remarks>
-        /// <para>The name can be up to 30 characters in length. It can contain letters, digits, colons (:), underscores (_), periods (.), or hyphens (-). It must start with letters but cannot start with http\:// or https\://.</para>
+        /// <para>The name can be up to 30 characters in length. It can contain letters, digits, colons (:), underscores (_), periods (.), or hyphens (-). It must start with letters but cannot start with http:// or https://.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

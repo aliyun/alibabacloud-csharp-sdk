@@ -32,9 +32,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>my-test</para>
         /// </summary>
         [NameInMap("AppType")]
         [Validation(Required=false)]

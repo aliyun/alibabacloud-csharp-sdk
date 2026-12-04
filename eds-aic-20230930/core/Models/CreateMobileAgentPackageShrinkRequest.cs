@@ -22,11 +22,11 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <summary>
         /// <para>Specifies whether to enable automatic payment. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Automatic payment is enabled. Make sure that your account balance is sufficient.</description></item>
-        /// <item><description><b>false</b> (default): An order is generated but no payment is deducted.</description></item>
+        /// <item><description><b>true</b>: enables automatic payment. Make sure that your account balance is sufficient.</description></item>
+        /// <item><description><b>false</b> (default): generates an order without deducting the fee.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If your payment method has an insufficient balance, you can set this parameter to false. In this case, an unpaid order is generated, and you can log on to the Elastic Cloud Phone console to complete the payment.</para>
+        /// <para>If your payment method has an insufficient balance, you can set this parameter to false. An unpaid order is generated, and you can log on to the WUYING Cloud Phone console to complete the payment.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -39,8 +39,8 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <summary>
         /// <para>Specifies whether to enable auto-renewal for the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Yes.</description></item>
-        /// <item><description><b>false</b> (default): No.</description></item>
+        /// <item><description><b>true</b>: yes.</description></item>
+        /// <item><description><b>false</b> (default): no.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public bool? AutoRenew { get; set; }
 
         /// <summary>
-        /// <para>The ID of the bandwidth plan. This parameter is used to bind an existing bandwidth plan when creating an instance. The format is the np- prefix followed by lowercase letters and digits, and it must be an AI premium bandwidth plan (CBWP_ECD) that belongs to the current account. If this parameter is left empty, the default bandwidth plan allocation logic is used.</para>
+        /// <para>The bandwidth plan ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>np-791ncq8qcuoop9hta</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string BandwidthPackageId { get; set; }
 
         /// <summary>
-        /// <para>The region where the instance resides. Only cn-hangzhou is supported.</para>
+        /// <para>The region where the instance is deployed. Only cn-hangzhou is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -70,9 +70,23 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         [Validation(Required=false)]
         public string BizRegionId { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>JYL02g1WNiOzMFtNd0wapOUP6zbrMSJxjY1qmGvwNI4Z****5M6ApO6PeZBRMsj1JY1QMgv4ni4zmFTndmW6pO%3E%3R</para>
+        /// </summary>
         [NameInMap("ChannelCookie")]
         [Validation(Required=false)]
         public string ChannelCookie { get; set; }
+
+        /// <summary>
+        /// <para>The order channel type, which is used to identify the actual product purchased in this package. The value is case-sensitive. Valid values: MobileAgent (default, uses the original order pipeline for MobileAgent packages) and CloudPhone (uses the traditional cloud phone instance group order pipeline, where aic-manager completes the order and provisioning). If an empty string or any other value is passed, a parameter error is returned instead of silently falling back to the default value.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>CloudPhone</para>
+        /// </summary>
+        [NameInMap("CloudPhoneType")]
+        [Validation(Required=false)]
+        public string CloudPhoneType { get; set; }
 
         /// <summary>
         /// <para>The credit amount.</para>
@@ -95,7 +109,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string CreditConfig { get; set; }
 
         /// <summary>
-        /// <para>The custom display configuration. This parameter is optional. If not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified together. Specifying only one of them returns InvalidDisplayConfig. Dpi is only supported for the matrix (CPS) form factor. The instance group (VM) form factor does not support display density. Specifying Dpi for the VM form factor returns InvalidDpi, and the display density for this form factor is derived from the resolution.</para>
+        /// <para>The custom display configuration. This parameter is optional. If this parameter is not specified, the existing default display configuration is used. ResolutionWidth and ResolutionHeight must be specified in pairs. If only one of them is specified, InvalidDisplayConfig is returned. Dpi is supported only for the matrix (CPS) form. The instance group (VM) form does not support display density. If Dpi is specified for the VM form, InvalidDpi is returned, and the display density for this form is derived from the resolution.</para>
         /// </summary>
         [NameInMap("DisplayConfig")]
         [Validation(Required=false)]
@@ -158,8 +172,8 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <summary>
         /// <para>The unit of the subscription duration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Month</b>: Month.</description></item>
-        /// <item><description><b>Year</b>: Year.</description></item>
+        /// <item><description><b>Month</b>: month.</description></item>
+        /// <item><description><b>Year</b>: year.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -180,7 +194,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string PromotionId { get; set; }
 
         /// <summary>
-        /// <para>The tags.</para>
+        /// <para>The tag.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -209,7 +223,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         }
 
         /// <summary>
-        /// <para>The ID of the target zone. This parameter is optional. If specified, the instance is created in this zone, which must be an available zone for this specification in the region. If not specified, the system automatically selects a zone based on inventory and IP addresses.</para>
+        /// <para>The zone ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-b</para>

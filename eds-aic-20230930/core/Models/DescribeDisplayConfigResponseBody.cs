@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             /// </remarks>
             /// 
             /// <b>Example:</b>
-            /// <para>null</para>
+            /// <para>60</para>
             /// </summary>
             [NameInMap("Fps")]
             [Validation(Required=false)]

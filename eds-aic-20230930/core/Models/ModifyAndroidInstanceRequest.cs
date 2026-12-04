@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <para>The new name for the instance.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>The name can be up to 30 characters long. It must start with a letter or a Chinese character and cannot start with http\:// or https\://. The name can contain only letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</description></item>
+        /// <item><description>The name can be up to 30 characters long. It must start with a letter or a Chinese character and cannot start with http:// or https://. The name can contain only letters, digits, Chinese characters, colons (:), underscores (_), periods (.), and hyphens (-).</description></item>
         /// </list>
         /// </remarks>
         /// 

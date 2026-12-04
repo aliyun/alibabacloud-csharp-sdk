@@ -1,3 +1,6 @@
+2026-12-04 Version: 4.34.4
+- Generated csharp 2023-09-30 for eds-aic.
+
 2026-11-13 Version: 4.34.3
 - Update API CreateMobileAgentPackage: add request parameters DisplayConfig.
 - Update API CreateMobileAgentPackage: add request parameters ZoneId.

@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 {
     public class DescribeJVSInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned result object.</para>
+        /// <para>The response data object.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[]</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -56,7 +59,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The credit limit configuration. Subsequent quota configurations overwrite previous ones.</para>
+            /// <para>The credit limit configuration. If multiple configurations are delivered, subsequent configurations overwrite previous ones.</para>
             /// </summary>
             [NameInMap("CreditConfig")]
             [Validation(Required=false)]
@@ -85,14 +88,17 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             }
 
             /// <summary>
-            /// <para>The complete saved display configuration of the node. If the configuration is modified but the node is not restarted, the latest saved value is returned, which does not reflect the current running value. Historical values are returned as recorded. The DPI for the VM (instance group) form is not persisted to the database and is therefore empty.</para>
+            /// <para>The complete saved display configuration of the node. If the configuration is modified but the node is not restarted, the latest saved value is returned, which may differ from the current running value. Historical values are returned as is. The DPI for VMs (instance groups) is not persisted to the database and is therefore empty.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;Dpi&quot;:480,&quot;ResolutionHeight&quot;:1280,&quot;ResolutionWidth&quot;:720}</para>
             /// </summary>
             [NameInMap("DisplayConfig")]
             [Validation(Required=false)]
             public DescribeJVSInstanceResponseBodyDataDisplayConfig DisplayConfig { get; set; }
             public class DescribeJVSInstanceResponseBodyDataDisplayConfig : TeaModel {
                 /// <summary>
-                /// <para>The saved display density of the node, in DPI. The display density is not saved for the instance group (VM) form and is always null. For the matrix (CPS) form, this value is null if it was never specified.</para>
+                /// <para>The saved display density of the node, in DPI. The display density is not saved for VMs (instance groups) and is always null. For matrix (CPS) deployments, this value is null if it was never specified.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>480</para>
@@ -102,20 +108,20 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public int? Dpi { get; set; }
 
                 /// <summary>
-                /// <para>The saved resolution height of the node, in pixels. For historical nodes where the display configuration was never specified, this value is null.</para>
+                /// <para>The saved resolution height of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1920</para>
+                /// <para>1280</para>
                 /// </summary>
                 [NameInMap("ResolutionHeight")]
                 [Validation(Required=false)]
                 public int? ResolutionHeight { get; set; }
 
                 /// <summary>
-                /// <para>The saved resolution width of the node, in pixels. For historical nodes where the display configuration was never specified, this value is null, indicating no saved value exists and not reflecting the current running value.</para>
+                /// <para>The saved resolution width of the node, in pixels. For historical nodes where no display configuration was ever specified, this value is null, which indicates the absence of a saved value and does not represent the current running value.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>1080</para>
+                /// <para>720</para>
                 /// </summary>
                 [NameInMap("ResolutionWidth")]
                 [Validation(Required=false)]
@@ -253,14 +259,14 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The used credit.</para>
+            /// <para>The used credits.</para>
             /// </summary>
             [NameInMap("UsedCredit")]
             [Validation(Required=false)]
             public List<DescribeJVSInstanceResponseBodyDataUsedCredit> UsedCredit { get; set; }
             public class DescribeJVSInstanceResponseBodyDataUsedCredit : TeaModel {
                 /// <summary>
-                /// <para>The number of credits.</para>
+                /// <para>The credit amount.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -270,7 +276,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public long? Credit { get; set; }
 
                 /// <summary>
-                /// <para>The dimension to which the current credit belongs.</para>
+                /// <para>The period to which the current credit belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>day</para>
@@ -294,7 +300,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that specifies the starting position for the current query. An empty value indicates that the query starts from the beginning.</para>
+        /// <para>The token that indicates the starting position for the current read operation. An empty value indicates that the read starts from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****</para>

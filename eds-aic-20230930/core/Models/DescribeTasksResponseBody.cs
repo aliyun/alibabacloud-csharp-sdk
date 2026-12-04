@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             /// <para>The task execution result.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;Success\&quot;: True}</para>
+            /// <para>{&quot;Success&quot;: True}</para>
             /// </summary>
             [NameInMap("Result")]
             [Validation(Required=false)]

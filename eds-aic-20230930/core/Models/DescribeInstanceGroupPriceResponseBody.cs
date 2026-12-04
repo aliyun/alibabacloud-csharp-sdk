@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public DescribeInstanceGroupPriceResponseBodyPrice Price { get; set; }
         public class DescribeInstanceGroupPriceResponseBodyPrice : TeaModel {
             /// <summary>
-            /// <para>The currency unit.</para>
+            /// <para>The currency.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CNY</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string Currency { get; set; }
 
             /// <summary>
-            /// <para>The discounted price.</para>
+            /// <para>The discount price.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12618.0</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public List<DescribeInstanceGroupPriceResponseBodyPricePromotions> Promotions { get; set; }
             public class DescribeInstanceGroupPriceResponseBodyPricePromotions : TeaModel {
                 /// <summary>
-                /// <para>The coupon code.</para>
+                /// <para>The option code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>code</para>
@@ -64,10 +64,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public string OptionCode { get; set; }
 
                 /// <summary>
-                /// <para>The coupon description.</para>
+                /// <para>The promotion description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Regular promotion</para>
+                /// <para>Daily promotion</para>
                 /// </summary>
                 [NameInMap("PromotionDesc")]
                 [Validation(Required=false)]
@@ -84,17 +84,17 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public string PromotionId { get; set; }
 
                 /// <summary>
-                /// <para>The coupon name.</para>
+                /// <para>The promotion name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Regular promotion</para>
+                /// <para>Daily promotion</para>
                 /// </summary>
                 [NameInMap("PromotionName")]
                 [Validation(Required=false)]
                 public string PromotionName { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the promotion is selected.</para>
+                /// <para>Specifies whether the promotion is selected.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             /// <para>The rule description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Regular promotion</para>
+            /// <para>Daily promotion</para>
             /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]

@@ -1658,7 +1658,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the inventory status of cloud phone resources. Before creating an instance, you can call this operation to check whether the inventory in the target region is sufficient.</para>
+        /// <para>Checks the resource inventory status of Cloud Phone resources. Before creating an instance, you can call this operation to check whether the inventory in the destination region is sufficient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1716,7 +1716,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the inventory status of cloud phone resources. Before creating an instance, you can call this operation to check whether the inventory in the target region is sufficient.</para>
+        /// <para>Checks the resource inventory status of Cloud Phone resources. Before creating an instance, you can call this operation to check whether the inventory in the destination region is sufficient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1774,7 +1774,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the inventory status of cloud phone resources. Before creating an instance, you can call this operation to check whether the inventory in the target region is sufficient.</para>
+        /// <para>Checks the resource inventory status of Cloud Phone resources. Before creating an instance, you can call this operation to check whether the inventory in the destination region is sufficient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1792,7 +1792,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks the inventory status of cloud phone resources. Before creating an instance, you can call this operation to check whether the inventory in the target region is sufficient.</para>
+        /// <para>Checks the resource inventory status of Cloud Phone resources. Before creating an instance, you can call this operation to check whether the inventory in the destination region is sufficient.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3958,12 +3958,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a package.</para>
+        /// <para>Places an order to purchase a package.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of Elastic Cloud Phone.</para>
+        /// <para>This operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4009,6 +4009,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChannelCookie))
             {
                 query["ChannelCookie"] = request.ChannelCookie;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudPhoneType))
+            {
+                query["CloudPhoneType"] = request.CloudPhoneType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreditAmount))
             {
@@ -4083,12 +4087,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a package.</para>
+        /// <para>Places an order to purchase a package.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of Elastic Cloud Phone.</para>
+        /// <para>This operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4134,6 +4138,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChannelCookie))
             {
                 query["ChannelCookie"] = request.ChannelCookie;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudPhoneType))
+            {
+                query["CloudPhoneType"] = request.CloudPhoneType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CreditAmount))
             {
@@ -4208,12 +4216,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a package.</para>
+        /// <para>Places an order to purchase a package.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of Elastic Cloud Phone.</para>
+        /// <para>This operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4231,12 +4239,12 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Purchases a package.</para>
+        /// <para>Places an order to purchase a package.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This API operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of Elastic Cloud Phone.</para>
+        /// <para>This operation involves billing. Before you call this operation, make sure that you fully understand the <a href="https://www.alibabacloud.com/help/en/ecp/jvs-mobile-billing-instructions">billing methods and pricing</a> of WUYING Cloud Phone.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9502,7 +9510,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of an instance group.</para>
+        /// <para>Queries the pricing of an instance group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9588,7 +9596,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of an instance group.</para>
+        /// <para>Queries the pricing of an instance group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9674,7 +9682,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of an instance group.</para>
+        /// <para>Queries the pricing of an instance group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9692,7 +9700,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the price of an instance group.</para>
+        /// <para>Queries the pricing of an instance group.</para>
         /// </summary>
         /// 
         /// <param name="request">

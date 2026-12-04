@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string AcpSpecId { get; set; }
 
         /// <summary>
-        /// <para>The number of cloud phone instances.</para>
+        /// <para>The number of Cloud Phone instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public bool? GpuAcceleration { get; set; }
 
         /// <summary>
-        /// <para>The zone of the resource.</para>
+        /// <para>The zone to which the resource belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-i</para>

@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? Amount { get; set; }
 
         /// <summary>
-        /// <para>The ID of the bandwidth plan.</para>
+        /// <para>The network bandwidth.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>np-shdbbkdubb****</para>
+        /// <para>5</para>
         /// </summary>
         [NameInMap("Bandwidth")]
         [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string ImageId { get; set; }
 
         /// <summary>
-        /// <para>The instance group specifications.</para>
+        /// <para>The instance group specification.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string PeriodUnit { get; set; }
 
         /// <summary>
-        /// <para>The ID of the promotion.</para>
+        /// <para>The promotion ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>88436689****</para>

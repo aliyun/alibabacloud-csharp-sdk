@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         }
 
         /// <summary>
-        /// <para>The custom display configuration. This parameter is optional. If you do not specify this parameter, the display configuration remains unchanged. If specified, it must contain at least one valid sub-field. Empty objects or null values are not accepted. Unspecified sub-fields retain their saved values for the node. ResolutionWidth and ResolutionHeight must be specified together. If only one of them is specified, the InvalidDisplayConfig error is returned. Valid values for Dpi range from 120 to 600. Dpi is supported only by matrix (CPS) nodes. If the target node contains an instance group (VM), specifying Dpi returns the InvalidDpi error for the entire batch. The effective time varies by node type. Modifications to an instance group (VM) take effect immediately. Modifications to a matrix (CPS) take effect after the next container creation, such as a restart or reset. This operation does not automatically restart the instance.</para>
+        /// <para>The custom display configuration. This parameter is optional. If you do not specify this parameter, the display configuration remains unchanged. If you specify this parameter, it must contain at least one valid sub-field. Empty objects or null values are not accepted. Unspecified sub-fields retain their saved values for the node. ResolutionWidth and ResolutionHeight must be specified together. If you specify only one of them, the InvalidDisplayConfig error is returned. Valid values for Dpi range from 120 to 600. Dpi is supported only by matrix (CPS) nodes. If the target node contains an instance group (VM), specifying Dpi returns the InvalidDpi error for the entire batch. The effective time varies by node type. Modifications to an instance group (VM) take effect immediately. Modifications to a matrix (CPS) take effect after the next container creation, such as a restart or reset. This operation does not automatically restart the node.</para>
         /// </summary>
         [NameInMap("DisplayConfig")]
         [Validation(Required=false)]
         public ModifyJVSInstanceRequestDisplayConfig DisplayConfig { get; set; }
         public class ModifyJVSInstanceRequestDisplayConfig : TeaModel {
             /// <summary>
-            /// <para>The display density in dpi. Valid values: 120 to 600. The value must be an integer. This parameter is supported only by the matrix (CPS) form. The instance group (VM) form does not support display density. If you specify this parameter for an instance group, InvalidDpi is returned for the entire batch. The display density for the instance group form is derived from the resolution. If this parameter is not specified, the saved value for the node is retained.</para>
+            /// <para>The display density in DPI. Valid values: 120 to 600. The value must be an integer. This parameter is supported only by the matrix (CPS) form. The instance group (VM) form does not support display density. If you specify this parameter for an instance group, InvalidDpi is returned for the entire batch. The display density for the instance group form is derived from the resolution. If you do not specify this parameter, the saved value of the node is retained.</para>
             /// 
             /// <b>Example:</b>
             /// <para>480</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public int? Dpi { get; set; }
 
             /// <summary>
-            /// <para>The resolution height in pixels. The value must be an even number. The valid range varies by instance form: 300 to 3000 for an instance group (VM), and 480 to 2640 for a matrix (CPS). This parameter must be specified together with ResolutionWidth. If this parameter is not specified, the saved height for the node is retained. The width and height are validated separately, and there are no restrictions on the aspect ratio or the size relationship between width and height.</para>
+            /// <para>The resolution height in pixels. The value must be an even number. The valid values vary by instance form: 300 to 3000 for an instance group (VM), and 480 to 2640 for a matrix (CPS). This parameter must be specified together with ResolutionWidth. If you do not specify this parameter, the saved height of the node is retained. The width and height are validated separately, and there are no restrictions on the aspect ratio or the size relationship between width and height.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1920</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public int? ResolutionHeight { get; set; }
 
             /// <summary>
-            /// <para>The resolution width in pixels. The value must be an even number. The valid range varies by instance form: 300 to 3000 for an instance group (VM), and 480 to 2640 for a matrix (CPS). This parameter must be specified together with ResolutionHeight. If this parameter is not specified, the saved width for the node is retained. If the value exceeds the valid range for the corresponding form, InvalidResolution is returned. The valid range for the matrix form is determined by the server configuration.</para>
+            /// <para>The resolution width in pixels. The value must be an even number. The valid values vary by instance form: 300 to 3000 for an instance group (VM), and 480 to 2640 for a matrix (CPS). This parameter must be specified together with ResolutionHeight. If you do not specify this parameter, the saved width of the node is retained. If the value exceeds the valid range for the corresponding form, InvalidResolution is returned. The valid range for the matrix form is determined by the server configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1080</para>

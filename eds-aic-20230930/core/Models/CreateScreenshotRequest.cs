@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <remarks>
         /// <para>Notice: </para>
         /// </remarks>
-        /// <para>The ScreenshotId must be 2 to 128 characters long, beginning with a letter, but cannot start with http\:// or https\://. Allowed characters include letters, digits, underscores (_), and hyphens (-).</para>
+        /// <para>The ScreenshotId must be 2 to 128 characters long, beginning with a letter, but cannot start with http:// or https://. Allowed characters include letters, digits, underscores (_), and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>image</para>

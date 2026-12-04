@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             /// <para>The name of the package specification.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Flagship Edition (Custom)</para>
+            /// <para>Ultimate Edition (Custom)</para>
             /// </summary>
             [NameInMap("PackageSpecName")]
             [Validation(Required=false)]
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             }
 
             /// <summary>
-            /// <para>The number of credits used.</para>
+            /// <para>The number of used credits.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>

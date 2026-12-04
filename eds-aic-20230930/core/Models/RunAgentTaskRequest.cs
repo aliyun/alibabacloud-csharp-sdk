@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to write the task artifacts to the user\&quot;s OSS.</para>
+        /// <para>Specifies whether to write the task artifacts to the user&quot;s OSS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
