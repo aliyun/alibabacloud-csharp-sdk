@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<ListEvaluationRunsResponseBodyEvaluationRuns> EvaluationRuns { get; set; }
         public class ListEvaluationRunsResponseBodyEvaluationRuns : TeaModel {
             /// <summary>
-            /// <para>The creation time, in seconds-level UNIX timestamp.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1782816000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The end time of the data window for this run, in seconds-level UNIX timestamp.</para>
+            /// <para>The end time of the data window for this run. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1782902400</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? DataEndTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the data window for this run, in seconds-level UNIX timestamp.</para>
+            /// <para>The start time of the data window for this run. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1782816000</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? DataStartTime { get; set; }
 
             /// <summary>
-            /// <para>The number of failed entries.</para>
+            /// <para>The number of failed evaluations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The number of successful entries.</para>
+            /// <para>The number of successful evaluations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>96</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The total number of evaluation entries.</para>
+            /// <para>The total number of evaluations.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public int? TotalCount { get; set; }
 
             /// <summary>
-            /// <para>The update time, in seconds-level UNIX timestamp.</para>
+            /// <para>The update time. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1782816600</para>
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The number of entries per page used in this request.</para>
+        /// <para>The maximum number of results per page used in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of runs that match the filter conditions.</para>
+        /// <para>The total number of runs that meet the conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListEvaluationRunsRequest : TeaModel {
         /// <summary>
-        /// <para>The number of entries per page. Default value: 20. Maximum value: 100.</para>
+        /// <para>The maximum number of results to return per page. Default value: 20. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The run type filter condition.</para>
+        /// <para>The run type filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>backfill</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RunType { get; set; }
 
         /// <summary>
-        /// <para>The run status filter condition.</para>
+        /// <para>The run status filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>

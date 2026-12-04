@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string AgentSpace { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource was created, in RFC 3339 format.</para>
+        /// <para>The time when the resource was created in RFC 3339 format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
         /// 
         /// <b>Example:</b>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D17DE39E-6C62-50E3-9EB7-FDE41BB0D43D</para>
@@ -115,7 +115,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public Dictionary<string, IndexKey> Schema { get; set; }
 
         /// <summary>
-        /// <para>The time when the resource was last updated, in RFC 3339 format.</para>
+        /// <para>The data retention period in days.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>7</para>
+        /// </summary>
+        [NameInMap("ttlDays")]
+        [Validation(Required=false)]
+        public int? TtlDays { get; set; }
+
+        /// <summary>
+        /// <para>The time when the resource was last updated in RFC 3339 format.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
         /// 
         /// <b>Example:</b>

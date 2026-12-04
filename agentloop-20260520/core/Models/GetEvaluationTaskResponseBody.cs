@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Channel { get; set; }
 
         /// <summary>
-        /// <para>The data source and execution configurations. Tasks with <c>dataType=trace</c> typically include the <c>project</c>, <c>storeName</c>, and <c>dataScope</c> fields populated by the backend.</para>
+        /// <para>The data source and execution configurations. Tasks with dataType=trace typically include the project, storeName, and dataScope fields populated by the backend.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;project&quot;:&quot;agentspace-project&quot;,&quot;storeName&quot;:&quot;logstore-tracing&quot;,&quot;dataScope&quot;:&quot;trace&quot;}</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public Dictionary<string, string> Config { get; set; }
 
         /// <summary>
-        /// <para>The creation time, represented as a UNIX timestamp in seconds.</para>
+        /// <para>The creation time. The value is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1782816000</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public long? CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>The filter conditions for evaluation data. The backend returns this value as a JSON string.</para>
+        /// <para>The filter conditions for the evaluation data. The backend returns this value as a JSON string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;query&quot;:&quot;serviceName=&quot;checkout-service&quot;&quot;,&quot;maxRecords&quot;:10,&quot;samplingRate&quot;:100}</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<Evaluator> Evaluators { get; set; }
 
         /// <summary>
-        /// <para>The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is not enabled.</para>
+        /// <para>The quality score and coverage snapshot of the most recent evaluator run. This field is empty when the feature is disabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The key-value pairs of task tags. This field is empty when no tags are set.</para>
+        /// <para>The key-value pairs of the task tags. This field is empty if no tags are set.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;serviceId&quot;:&quot;checkout-service&quot;,&quot;env&quot;:&quot;prod&quot;}</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The last update time, represented as a UNIX timestamp in seconds.</para>
+        /// <para>The last update time. The value is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1782816600</para>

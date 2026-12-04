@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListOptimizeTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of results to return. Default value: 20. Maximum value: 100.</para>
+        /// <para>The maximum number of entries to return. Default value: 20. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

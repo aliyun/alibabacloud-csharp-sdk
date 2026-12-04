@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxAttempts { get; set; }
 
         /// <summary>
-        /// <para>The ID of the execution instance.</para>
+        /// <para>The execution instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>or-20260812-0001</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string OptimizeRunId { get; set; }
 
         /// <summary>
-        /// <para>The name of the optimization task.</para>
+        /// <para>The optimization task name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>efficiency-analysis</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The initial start time.</para>
+        /// <para>The first start time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-12T10:00:01Z</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The number of analysis trajectories.</para>
+        /// <para>The number of analyzed trajectories.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Type { get; set; }
 
         /// <summary>
-        /// <para>The end time of the analysis window, in UNIX seconds.</para>
+        /// <para>The end time of the analysis window in UNIX seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1786432690000</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public long? WindowEndTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of the analysis window, in UNIX seconds.</para>
+        /// <para>The start time of the analysis window in UNIX seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1786432688000</para>

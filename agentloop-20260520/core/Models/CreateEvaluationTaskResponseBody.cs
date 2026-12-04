@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The evaluation task status. After creation, the status is typically <c>Pending</c>. After asynchronous orchestration, the status may change to <c>Running</c> or <c>Scheduling</c>.</para>
+        /// <para>The status of the evaluation task. After creation, the status is usually Pending. After asynchronous orchestration, the status may change to Running or Scheduling.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Pending</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The evaluation task ID.</para>
+        /// <para>The ID of the evaluation task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eval-task-8b36f2e2b1f94f9c91ce7a4b0f6d9c25</para>

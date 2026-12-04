@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class GetContextStoreAPIKeyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the associated AgentSpace.</para>
+        /// <para>The name of the AgentSpace to which the API key belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-agent-space</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ApiKey { get; set; }
 
         /// <summary>
-        /// <para>The name of the associated context store.</para>
+        /// <para>The name of the context store to which the API key belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-context-store</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the API key.</para>
+        /// <para>The ID of the region where the API key resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate the request during troubleshooting.</para>
+        /// <para>The request ID used to locate the request during troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</para>

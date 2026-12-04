@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<string> Annotations { get; set; }
 
         /// <summary>
-        /// <para>The evaluator configuration. For LLM or AGENT evaluators, the configuration typically includes prompt, variables, and outputSchema. For CODE evaluators, it typically includes codeType, faasConfig, variables, and parameters.</para>
+        /// <para>The evaluator configuration. LLM and AGENT evaluators typically include prompt, variables, and outputSchema. CODE evaluators typically include codeType, faasConfig, variables, and parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;prompt&quot;:&quot;Please evaluate the task completion&quot;,&quot;variables&quot;:[{&quot;name&quot;:&quot;input&quot;}]}</para>
+        /// <para>{&quot;prompt&quot;:&quot;Evaluate task completion&quot;,&quot;variables&quot;:[{&quot;name&quot;:&quot;input&quot;}]}</para>
         /// </summary>
         [NameInMap("config")]
         [Validation(Required=false)]
         public Dictionary<string, object> Config { get; set; }
 
         /// <summary>
-        /// <para>The description of the evaluator. The description can be up to 256 characters in length.</para>
+        /// <para>The evaluator description. It can be up to 256 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Determines whether the agent completes the user task</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The display name. The name can be up to 128 characters in length.</para>
+        /// <para>The display name. It can be up to 128 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Trace task completion</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The name of the evaluation metric.</para>
+        /// <para>The evaluation metric name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>The name of the evaluator. The name cannot start with a system-reserved prefix and can be up to 128 characters in length.</para>
+        /// <para>The evaluator name. It cannot start with a system-reserved prefix and can be up to 128 characters in length.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The list of business skills for the initial version of a standard agent evaluator.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;files&quot;:[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: Verify the factual basis in the response\n---\nVerify the facts in the response item by item and list the evidence.&quot;}]}]</para>
+        /// <para>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;files&quot;:[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。&quot;}]}]</para>
         /// </summary>
         [NameInMap("skills")]
         [Validation(Required=false)]
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             /// <para>The complete list of files for the skill. The list must include SKILL.md in the root directory.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: Verify the factual basis in the response\n---\nVerify the facts in the response item by item and list the evidence.&quot;}]</para>
+            /// <para>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。&quot;}]</para>
             /// </summary>
             [NameInMap("files")]
             [Validation(Required=false)]
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 public string Content { get; set; }
 
                 /// <summary>
-                /// <para>The path of the file relative to the root directory of the skill.</para>
+                /// <para>The path of the file relative to the skill root directory.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SKILL.md</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The name of the skill. The name must be unique in the list of skills submitted in this request.</para>
+            /// <para>The skill name. It must be unique in the submitted skill list.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fact-check</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The type of the evaluator. <c>LLM</c> indicates an inner join model evaluation tool for large language models, <c>AGENT</c> indicates a StarOps digital employee evaluator, and <c>CODE</c> indicates a code evaluator.</para>
+        /// <para>The evaluator type. <c>LLM</c> indicates an inner join large model evaluation evaluator, <c>AGENT</c> indicates a StarOps digital employee evaluator, and <c>CODE</c> indicates a code evaluator.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -211,7 +211,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string VersionDescription { get; set; }
 
         /// <summary>
-        /// <para>The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.</para>
+        /// <para>The idempotency token. CloudSpec declares this query parameter, but the backend does not perform idempotency checks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a1b2c3d4-1234-5678-90ab-cdef12345678</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class CreateEvaluatorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the evaluator.</para>
+        /// <para>The evaluator name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>trace_task_completion</para>

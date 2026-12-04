@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class UpdateOptimizeRunRequest : TeaModel {
         /// <summary>
-        /// <para>The extra parameters. To retry a failed artifact application, set application.action to retry and do not specify status. Do not specify this field when canceling a run.</para>
+        /// <para>The extra parameters. To retry a failed artifact application, set application.action to retry and do not specify the status field. Do not specify this field when canceling a run.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;application&quot;:{&quot;action&quot;:&quot;retry&quot;}}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public Dictionary<string, object> Extra { get; set; }
 
         /// <summary>
-        /// <para>The status. Only Cancelled is supported when canceling a run. The execution status is maintained by the server. Do not specify this field when retrying an artifact application.</para>
+        /// <para>The run status. Only Cancelled is supported when canceling a run. The execution status is maintained by the server. Do not specify this field when retrying an artifact application.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Succeeded</para>

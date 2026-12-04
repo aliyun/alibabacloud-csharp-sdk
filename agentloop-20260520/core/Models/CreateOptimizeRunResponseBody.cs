@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class CreateOptimizeRunResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the created run. You can call the GetOptimizeRun operation to query the subsequent status.</para>
+        /// <para>The details of the created run. You can call GetOptimizeRun to query the subsequent status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;optimizeRunId&quot;:&quot;opr-20261014&quot;,&quot;status&quot;:&quot;Pending&quot;}</para>

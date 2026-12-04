@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string ErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The execution summary and finite-state information. Complete result references, frozen outputs, and publish receipts can be obtained by calling GetOptimizeRun.</para>
+            /// <para>The execution summary and finite-state information. Full result references, frozen outputs, and publish receipts are retrieved by calling GetOptimizeRun.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The number of analysis trajectories.</para>
+            /// <para>The number of analyzed trajectories.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string TriggerType { get; set; }
 
             /// <summary>
-            /// <para>The task type snapshot.</para>
+            /// <para>The snapshot of the task type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>EfficiencyAnalysis</para>
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total count.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

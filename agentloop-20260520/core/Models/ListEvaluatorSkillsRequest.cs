@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListEvaluatorSkillsRequest : TeaModel {
         /// <summary>
-        /// <para>The AgentSpace name.</para>
+        /// <para>The name of the AgentSpace.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string AgentSpace { get; set; }
 
         /// <summary>
-        /// <para>The custom evaluator version for which to query the list of skills. If omitted, the latestVersion of the evaluator is used.</para>
+        /// <para>The version number of the custom evaluator for which to query the skill list. If omitted, the latestVersion of the evaluator is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v2</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string EvaluatorVersion { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results per page.</para>
+        /// <para>The maximum number of items per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

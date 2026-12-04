@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class DeleteContextStoreRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to simultaneously delete the memory output dataset (memory type). Default value: false.</para>
+        /// <para>Specifies whether to simultaneously delete the memory output dataset of the memory type. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

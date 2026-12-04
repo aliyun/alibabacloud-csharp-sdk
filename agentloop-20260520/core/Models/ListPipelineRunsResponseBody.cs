@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListPipelineRunsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries per page specified in the request. This is an echoed value.</para>
+        /// <para>The maximum number of entries per page specified in the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate the request during troubleshooting.</para>
+        /// <para>The request ID, which can be used to locate the request when you troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<ListPipelineRunsResponseBodyRuns> Runs { get; set; }
         public class ListPipelineRunsResponseBodyRuns : TeaModel {
             /// <summary>
-            /// <para>The name of the AgentSpace where the run is located.</para>
+            /// <para>The name of the AgentSpace to which the run belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-agent-space</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The error message. When an OSS import fails or partially succeeds, this field may contain a failure summary and up to three examples, including the package root or object path and the cause.</para>
+            /// <para>The error message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Failed to evaluate filter expression in node &quot;node-1&quot;: column &quot;score&quot; does not exist.</para>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the data window in UNIX seconds.</para>
+            /// <para>The start time of the data window. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1735660800</para>
@@ -160,8 +160,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The run statistics, including processedRows (processed rows), processedBytes (processed bytes), outputRows (output rows), outputBytes (output bytes), elapsedMs (elapsed milliseconds), cpuSec (CPU seconds), cpuCores (CPU cores), and tokenCount (consumed tokens).</para>
-            /// <para>For OSS import row-level billing, <c>work_total</c> (billed), <c>work_success</c> (successful), <c>work_failed</c> (failed), and <c>work_skipped</c> (skipped) are used. Package-level failures are billed separately. <c>work_failed</c> can be <c>0</c> only when there are package-level failures.</para>
+            /// <para>The run statistics, including processedRows (number of processed rows), processedBytes (number of processed bytes), outputRows (number of output rows), outputBytes (number of output bytes), elapsedMs (elapsed time in milliseconds), cpuSec (CPU seconds), cpuCores (number of CPU cores), and tokenCount (number of consumed tokens). For OSS import, row-level billing uses <c>work_total</c> (billed), <c>work_success</c> (successful), <c>work_failed</c> (failed), and <c>work_skipped</c> (skipped). Package-level failures are billed separately. The value of <c>work_failed</c> can be <c>0</c> only when package-level failures occur.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;processedRows&quot;:1000,&quot;elapsedMs&quot;:2500}</para>
@@ -191,7 +190,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public int? TaskVersion { get; set; }
 
             /// <summary>
-            /// <para>The end time of the data window in UNIX seconds.</para>
+            /// <para>The end time of the data window. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1735747200</para>

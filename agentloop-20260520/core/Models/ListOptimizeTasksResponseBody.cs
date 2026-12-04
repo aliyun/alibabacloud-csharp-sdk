@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListOptimizeTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of results returned per page.</para>
+        /// <para>The maximum number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<ListOptimizeTasksResponseBodyOptimizeTasks> OptimizeTasks { get; set; }
         public class ListOptimizeTasksResponseBodyOptimizeTasks : TeaModel {
             /// <summary>
-            /// <para>The scheduling checkpoint, which stores states such as the general scheduling watermark.</para>
+            /// <para>The scheduling checkpoint, which stores states such as the general scheduling progress.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public Dictionary<string, object> Checkpoint { get; set; }
 
             /// <summary>
-            /// <para>The type-specific configuration. For ExperienceMining and SkillOptimize, optional prompts support only inline Markdown, and the body is stored in inputs.prompt.content (non-empty UTF-8, up to 16 KiB).</para>
+            /// <para>The type-specific configuration. For ExperienceMining and SkillOptimize, the optional prompt supports only inline Markdown, and the body is saved to inputs.prompt.content (non-empty UTF-8, up to 16 KiB).</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;ioVersion&quot;:2,&quot;inputs&quot;:{&quot;experienceLibrary&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experiences&quot;},&quot;trajectory&quot;:{&quot;type&quot;:&quot;sls&quot;,&quot;project&quot;:&quot;my-project&quot;,&quot;logstore&quot;:&quot;agent-trajectory&quot;,&quot;format&quot;:&quot;atif&quot;},&quot;prompt&quot;:{&quot;type&quot;:&quot;inline&quot;,&quot;format&quot;:&quot;markdown&quot;,&quot;content&quot;:&quot;# Guidance\nExtract evidence-backed tool contracts.&quot;}},&quot;outputs&quot;:{&quot;changePlan&quot;:{&quot;type&quot;:&quot;dataset&quot;,&quot;dataset&quot;:&quot;experience-plans&quot;}},&quot;operators&quot;:[&quot;tool_contract&quot;],&quot;application&quot;:{&quot;mode&quot;:&quot;manual&quot;}}</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public Dictionary<string, object> Config { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was created.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-12T10:00:00Z</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The next scheduled trigger time.</para>
+            /// <para>The next scheduling trigger time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-13T16:00:00Z</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was updated.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-08-12T10:00:00Z</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of tasks.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

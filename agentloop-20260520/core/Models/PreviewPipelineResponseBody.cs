@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class PreviewPipelineResponseBody : TeaModel {
         /// <summary>
-        /// <para>data is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.</para>
+        /// <para>The <c>data</c> field is a collection of sample rows (maps in an array) and contains only the first N rows (up to 5 rows by default). It does not reflect the complete write plan.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;status&quot;:&quot;200&quot;,&quot;method&quot;:&quot;POST&quot;}]</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public PreviewPipelineResponseBodyMeta Meta { get; set; }
         public class PreviewPipelineResponseBodyMeta : TeaModel {
             /// <summary>
-            /// <para>The Search Processing Language (SPL) statement for aggregation analysis.</para>
+            /// <para>The SPL statement for aggregation analysis.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string AggQuery { get; set; }
 
             /// <summary>
-            /// <para>meta.columnTypes provides a mapping from column names to data types, such as string, long, double, and json.</para>
+            /// <para>The <c>meta.columnTypes</c> field provides a mapping from column names to data types, such as string, long, double, and json.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;long&quot;,&quot;string&quot;]</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<string> ColumnTypes { get; set; }
 
             /// <summary>
-            /// <para>The number of matched log entries. For Object Storage Service (OSS) sources, the actual number of sample rows is returned.</para>
+            /// <para>The number of matched log entries. For OSS sources, the actual number of sample rows is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public List<string> Keys { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of returned result rows.</para>
+            /// <para>The maximum number of rows returned in the result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? ProcessedRows { get; set; }
 
             /// <summary>
-            /// <para>The Simple Log Service (SLS) query progress. A value of Complete indicates that the query is completed.</para>
+            /// <para>The SLS query progress. A value of Complete indicates that the query is completed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Complete</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? ScanBytes { get; set; }
 
             /// <summary>
-            /// <para>The dataset schema of the final pipeline output. The key is the field name, and the type in the value supports text, long, double, and json. The field order is subject to keys.</para>
+            /// <para>The final output dataset schema of the pipeline. The keys are field names, and the type in the values supports text, long, double, and json. The field order is subject to keys.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;status&quot;:{&quot;type&quot;:&quot;long&quot;}}</para>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate the request during troubleshooting.</para>
+        /// <para>The request ID used to locate the request during troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</para>

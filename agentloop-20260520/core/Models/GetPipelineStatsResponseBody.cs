@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Granularity { get; set; }
 
         /// <summary>
-        /// <para>The name of the pipeline.</para>
+        /// <para>The pipeline name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-pipeline</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string PipelineName { get; set; }
 
         /// <summary>
-        /// <para>The request ID used to locate the request during troubleshooting.</para>
+        /// <para>The request ID, which is used to locate the request during troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9ACFB10A-1B2C-3D4E-5F6G-7H8I9J0K1L2M</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? AvgElapsedMs { get; set; }
 
             /// <summary>
-            /// <para>The number of cancelled runs.</para>
+            /// <para>The number of canceled runs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? FailedRuns { get; set; }
 
             /// <summary>
-            /// <para>The schedule lag in seconds, calculated as the current time minus the watermark.</para>
+            /// <para>The scheduling lag in seconds, calculated as now minus the watermark.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? ScheduleLagSeconds { get; set; }
 
             /// <summary>
-            /// <para>The number of succeeded runs.</para>
+            /// <para>The number of successful runs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>44</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? TotalProcessedRows { get; set; }
 
             /// <summary>
-            /// <para>The total number of runs in the window.</para>
+            /// <para>The total number of runs within the window.</para>
             /// 
             /// <b>Example:</b>
             /// <para>44</para>
@@ -256,7 +256,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? Runs { get; set; }
 
             /// <summary>
-            /// <para>The number of succeeded runs.</para>
+            /// <para>The number of successful runs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>

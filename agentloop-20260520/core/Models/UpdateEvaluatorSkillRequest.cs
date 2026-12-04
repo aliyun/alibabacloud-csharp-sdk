@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The description of the skill.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Read trace context to assist evaluation</para>
+        /// <para>Reads trace context to assist evaluation</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The display name of the skill.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Read trace context</para>
+        /// <para>Trace Context Reader</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
@@ -61,10 +61,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string EvaluatorVersion { get; set; }
 
         /// <summary>
-        /// <para>The list of skill files. If specified, the content of the skill files is updated.</para>
+        /// <para>The list of skill files. The content of the skill files is updated when this parameter is specified.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;# Trace Context Loader&quot;,&quot;remark&quot;:&quot;Main skill description&quot;}]</para>
+        /// <para>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;# Trace Context Loader&quot;,&quot;remark&quot;:&quot;Primary skill description&quot;}]</para>
         /// </summary>
         [NameInMap("files")]
         [Validation(Required=false)]
@@ -93,10 +93,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The remark for the file.</para>
+            /// <para>The remark of the file.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Main skill description</para>
+            /// <para>Primary skill description</para>
             /// </summary>
             [NameInMap("remark")]
             [Validation(Required=false)]
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The idempotency token. CloudSpec declares this query parameter, but the backend does not currently perform idempotency checks.</para>
+        /// <para>The idempotency token. This query parameter is declared in CloudSpec, but the backend does not currently perform idempotency checks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a1b2c3d4-1234-5678-90ab-cdef12345678</para>

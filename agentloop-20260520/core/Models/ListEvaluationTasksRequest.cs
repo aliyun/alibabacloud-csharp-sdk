@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListEvaluationTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the AgentSpace.</para>
+        /// <para>The AgentSpace name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>prod-agentspace</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DataType { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return per page. The default value is 20, and the maximum value is 100.</para>
+        /// <para>The number of entries to return per page. The backend default is 20, and the maximum is 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The mode of the evaluation task. If not specified, the backend defaults to batch.</para>
+        /// <para>The evaluation task mode. If not specified, the backend defaults to batch.</para>
         /// 
         /// <b>Example:</b>
         /// <para>batch</para>

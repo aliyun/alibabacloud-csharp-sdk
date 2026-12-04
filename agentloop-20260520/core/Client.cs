@@ -966,7 +966,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dataset.</para>
+        /// <para>Creates a dataset and its field structure in a specified AgentSpace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1003,6 +1003,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["schema"] = request.Schema;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TtlDays))
+            {
+                body["ttlDays"] = request.TtlDays;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1026,7 +1030,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dataset.</para>
+        /// <para>Creates a dataset and its field structure in a specified AgentSpace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1063,6 +1067,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["schema"] = request.Schema;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TtlDays))
+            {
+                body["ttlDays"] = request.TtlDays;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -1086,7 +1094,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dataset.</para>
+        /// <para>Creates a dataset and its field structure in a specified AgentSpace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1105,7 +1113,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a dataset.</para>
+        /// <para>Creates a dataset and its field structure in a specified AgentSpace.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1279,8 +1287,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls the CreateEvaluationTask operation to create an evaluation task under a specified AgentSpace. The server validates AgentSpace permissions, initializes evaluation result storage, checks task name uniqueness, and asynchronously creates and executes an EvaluationRun based on <c>taskMode</c> and <c>runStrategies</c>.
-        /// This operation is applicable to running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</para>
+        /// <para>Calls CreateEvaluationTask to create an evaluation task in a specified AgentSpace. The server verifies AgentSpace permissions, initializes evaluation result storage, checks the uniqueness of the task name, and asynchronously creates and executes an EvaluationRun based on taskMode and runStrategies.
+        /// This operation is applicable for running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1373,8 +1381,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls the CreateEvaluationTask operation to create an evaluation task under a specified AgentSpace. The server validates AgentSpace permissions, initializes evaluation result storage, checks task name uniqueness, and asynchronously creates and executes an EvaluationRun based on <c>taskMode</c> and <c>runStrategies</c>.
-        /// This operation is applicable to running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</para>
+        /// <para>Calls CreateEvaluationTask to create an evaluation task in a specified AgentSpace. The server verifies AgentSpace permissions, initializes evaluation result storage, checks the uniqueness of the task name, and asynchronously creates and executes an EvaluationRun based on taskMode and runStrategies.
+        /// This operation is applicable for running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1467,8 +1475,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls the CreateEvaluationTask operation to create an evaluation task under a specified AgentSpace. The server validates AgentSpace permissions, initializes evaluation result storage, checks task name uniqueness, and asynchronously creates and executes an EvaluationRun based on <c>taskMode</c> and <c>runStrategies</c>.
-        /// This operation is applicable to running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</para>
+        /// <para>Calls CreateEvaluationTask to create an evaluation task in a specified AgentSpace. The server verifies AgentSpace permissions, initializes evaluation result storage, checks the uniqueness of the task name, and asynchronously creates and executes an EvaluationRun based on taskMode and runStrategies.
+        /// This operation is applicable for running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1492,8 +1500,8 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls the CreateEvaluationTask operation to create an evaluation task under a specified AgentSpace. The server validates AgentSpace permissions, initializes evaluation result storage, checks task name uniqueness, and asynchronously creates and executes an EvaluationRun based on <c>taskMode</c> and <c>runStrategies</c>.
-        /// This operation is applicable to running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</para>
+        /// <para>Calls CreateEvaluationTask to create an evaluation task in a specified AgentSpace. The server verifies AgentSpace permissions, initializes evaluation result storage, checks the uniqueness of the task name, and asynchronously creates and executes an EvaluationRun based on taskMode and runStrategies.
+        /// This operation is applicable for running built-in or custom evaluators on Trace, Dataset, or SLS Log data. It supports two execution strategies: historical backfill and continuous evaluation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2558,7 +2566,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent pre-run is executed to generate candidate results and evidence. The pre-run does not publish candidate artifacts or advance the formal run history.</para>
+        /// <para>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2614,7 +2622,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent pre-run is executed to generate candidate results and evidence. The pre-run does not publish candidate artifacts or advance the formal run history.</para>
+        /// <para>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2670,7 +2678,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent pre-run is executed to generate candidate results and evidence. The pre-run does not publish candidate artifacts or advance the formal run history.</para>
+        /// <para>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2689,7 +2697,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent pre-run is executed to generate candidate results and evidence. The pre-run does not publish candidate artifacts or advance the formal run history.</para>
+        /// <para>Creates a run for the specified optimization task and returns the run ID. When preview is set to true, an independent preview run is executed to generate candidate results and evidence. The preview run does not publish candidate artifacts or advance the formal run history.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3420,7 +3428,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an API key.</para>
+        /// <para>Delete an API key</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3460,7 +3468,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an API key.</para>
+        /// <para>Delete an API key</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3500,7 +3508,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an API key.</para>
+        /// <para>Delete an API key</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3519,7 +3527,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an API key.</para>
+        /// <para>Delete an API key</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3892,7 +3900,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a model evaluation task.</para>
+        /// <para>Deletes an evaluation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3932,7 +3940,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a model evaluation task.</para>
+        /// <para>Deletes an evaluation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3972,7 +3980,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a model evaluation task.</para>
+        /// <para>Deletes an evaluation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3991,7 +3999,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a model evaluation task.</para>
+        /// <para>Deletes an evaluation task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5691,7 +5699,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is specified, this operation queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
+        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5742,7 +5750,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is specified, this operation queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
+        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5793,7 +5801,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is specified, this operation queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
+        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5817,7 +5825,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is specified, this operation queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
+        /// <para>If the version parameter is not specified, this operation queries the current dataset. If an existing version number is provided, it queries the corresponding historical version. You can retrieve the version list by calling ListDatasetVersions. The returned schema describes the field structure of the dataset. To read the data content, call ExecuteQuery.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6978,15 +6986,15 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <para>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and error message of the fault.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <para>Invoke GetPipelineRun to query the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and error message of the fault.</para>
         /// <list type="bullet">
         /// <item><description>For OSS imports, use <c>status</c> to query the run status, and use <c>work_total</c>, <c>work_success</c>, <c>work_failed</c>, and <c>work_skipped</c> under <c>stats</c> to view the processed row counts and results.</description></item>
-        /// <item><description>If an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <c>work_failed</c> may still be 0.</description></item>
+        /// <item><description>When an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. In the case of package-level failures only, <c>work_failed</c> can still be 0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7027,15 +7035,15 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <para>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and error message of the fault.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <para>Invoke GetPipelineRun to query the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and error message of the fault.</para>
         /// <list type="bullet">
         /// <item><description>For OSS imports, use <c>status</c> to query the run status, and use <c>work_total</c>, <c>work_success</c>, <c>work_failed</c>, and <c>work_skipped</c> under <c>stats</c> to view the processed row counts and results.</description></item>
-        /// <item><description>If an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <c>work_failed</c> may still be 0.</description></item>
+        /// <item><description>When an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. In the case of package-level failures only, <c>work_failed</c> can still be 0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7076,15 +7084,15 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <para>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and error message of the fault.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <para>Invoke GetPipelineRun to query the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and error message of the fault.</para>
         /// <list type="bullet">
         /// <item><description>For OSS imports, use <c>status</c> to query the run status, and use <c>work_total</c>, <c>work_success</c>, <c>work_failed</c>, and <c>work_skipped</c> under <c>stats</c> to view the processed row counts and results.</description></item>
-        /// <item><description>If an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <c>work_failed</c> may still be 0.</description></item>
+        /// <item><description>When an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. In the case of package-level failures only, <c>work_failed</c> can still be 0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7104,15 +7112,15 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a single run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <para>Queries the details of a single run, including the data window, execute status, retry information, run statistics, and error message of the fault.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls GetPipelineRun to query the details of a single pipeline run, including the data window, execution status, retry information, run statistics, and fault information.</para>
+        /// <para>Invoke GetPipelineRun to query the details of a single pipeline run, including the data window, execute status, retry information, run statistics, and error message of the fault.</para>
         /// <list type="bullet">
         /// <item><description>For OSS imports, use <c>status</c> to query the run status, and use <c>work_total</c>, <c>work_success</c>, <c>work_failed</c>, and <c>work_skipped</c> under <c>stats</c> to view the processed row counts and results.</description></item>
-        /// <item><description>If an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. When only package-level failures occur, <c>work_failed</c> may still be 0.</description></item>
+        /// <item><description>When an import fails, check <c>errorCode</c> and <c>errorMessage</c>. The <c>errorMessage</c> can contain the package path or object path, the cause, and up to three failure examples. In the case of package-level failures only, <c>work_failed</c> can still be 0.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7132,7 +7140,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the pipeline run statistics.</para>
+        /// <para>Queries pipeline run statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7186,7 +7194,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the pipeline run statistics.</para>
+        /// <para>Queries pipeline run statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7240,7 +7248,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the pipeline run statistics.</para>
+        /// <para>Queries pipeline run statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7259,7 +7267,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the pipeline run statistics.</para>
+        /// <para>Queries pipeline run statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7910,12 +7918,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for datasets in a specified AgentSpace.</para>
+        /// <para>Performs a paged query for datasets in a specified AgentSpace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can filter datasets by the datasetName substring and labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</para>
+        /// <para>You can filter datasets by a substring of the dataset name and by labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -7979,12 +7987,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for datasets in a specified AgentSpace.</para>
+        /// <para>Performs a paged query for datasets in a specified AgentSpace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can filter datasets by the datasetName substring and labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</para>
+        /// <para>You can filter datasets by a substring of the dataset name and by labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -8048,12 +8056,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for datasets in a specified AgentSpace.</para>
+        /// <para>Performs a paged query for datasets in a specified AgentSpace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can filter datasets by the datasetName substring and labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</para>
+        /// <para>You can filter datasets by a substring of the dataset name and by labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8072,12 +8080,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for datasets in a specified AgentSpace.</para>
+        /// <para>Performs a paged query for datasets in a specified AgentSpace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can filter datasets by the datasetName substring and labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</para>
+        /// <para>You can filter datasets by a substring of the dataset name and by labels. The results prioritize favorited datasets and are sorted in descending order of creation time. Do not pass nextToken in the first request. For subsequent requests, use the nextToken returned in the response and keep the filter conditions and page size consistent. Pagination ends when an empty token is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8250,7 +8258,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of evaluation tasks.</para>
+        /// <para>Queries the evaluation task list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8324,7 +8332,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of evaluation tasks.</para>
+        /// <para>Queries the evaluation task list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8398,7 +8406,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of evaluation tasks.</para>
+        /// <para>Queries the evaluation task list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8417,7 +8425,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of evaluation tasks.</para>
+        /// <para>Queries the evaluation task list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9156,7 +9164,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run records of a specified optimization task by using paging. Complete result references and frozen outputs are queried by calling GetOptimizeRun.</para>
+        /// <para>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9218,7 +9226,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run records of a specified optimization task by using paging. Complete result references and frozen outputs are queried by calling GetOptimizeRun.</para>
+        /// <para>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9280,7 +9288,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run records of a specified optimization task by using paging. Complete result references and frozen outputs are queried by calling GetOptimizeRun.</para>
+        /// <para>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9299,7 +9307,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run records of a specified optimization task by using paging. Complete result references and frozen outputs are queried by calling GetOptimizeRun.</para>
+        /// <para>Queries the run records of a specified optimization task by using paging. Full result references and frozen outputs are retrieved by calling GetOptimizeRun.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9318,7 +9326,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
+        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9376,7 +9384,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
+        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9434,7 +9442,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
+        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9453,7 +9461,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
+        /// <para>Performs a paging query for optimization tasks in a specified AgentSpace and returns the task status, configurations, and scheduling checkpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9472,12 +9480,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</para>
+        /// <para>Queries the pipeline run history. This operation supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
+        /// <para>Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9543,12 +9551,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</para>
+        /// <para>Queries the pipeline run history. This operation supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
+        /// <para>Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9614,12 +9622,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</para>
+        /// <para>Queries the pipeline run history. This operation supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
+        /// <para>Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9638,12 +9646,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the run history and supports filtering by status, trigger type, and time range with cursor-based pagination.</para>
+        /// <para>Queries the pipeline run history. This operation supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls ListPipelineRuns to query the pipeline run history. Supports filtering by status, trigger type, and time range, and uses cursor-based pagination.</para>
+        /// <para>Calls the ListPipelineRuns operation to query the pipeline run history. You can filter the results by status, trigger type, and time range, and use cursor-based pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9662,12 +9670,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</para>
+        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</para>
+        /// <para>Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9737,12 +9745,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</para>
+        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</para>
+        /// <para>Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9812,12 +9820,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</para>
+        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</para>
+        /// <para>Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9836,12 +9844,12 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, with cursor-based pagination.</para>
+        /// <para>Queries a list of pipelines. Supports filtering by name, schedule type, and schedule status, and uses cursor-based pagination.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calls the ListPipelines operation to query a list of pipelines. You can filter pipelines by name, schedule type, and schedule status, and use cursor-based pagination.</para>
+        /// <para>Calls ListPipelines to query a list of pipelines. You can filter the results by name, schedule type, and schedule status, and use cursor-based pagination.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10171,11 +10179,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>agentSpace</c> must be an AgentSpace created under the current account.</description></item>
-        /// <item><description><c>source.type</c> supports <c>logstore</c>, <c>dataset</c>, <c>trace</c>, and <c>oss</c>. If <c>logstore</c> is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
-        /// <item><description>If <c>oss</c> is selected, configure <c>source.oss</c> and omit <c>source.inputFields</c>. The server derives the schema from the source. For LeRobot, you can pass <c>pipeline.nodes: []</c> to preview directly. For MCAP, you must pass an empty array. OSS preview ignores <c>fromTime</c> and <c>toTime</c>.</description></item>
-        /// <item><description>For other sources, you must pass a non-empty <c>pipeline.nodes</c> array and provide Unix timestamps in seconds for <c>fromTime</c> and <c>toTime</c>, where <c>fromTime</c> must be less than <c>toTime</c>.</description></item>
-        /// <item><description>The preview returns up to 5 samples and filters internal fields of the data source. For OSS, up to 5 candidates are tried per batch. Candidates that fail or are filtered by the processing chain also count towards the limit. If the sample is empty but the schema can be derived, <c>meta.schema</c> is still returned.</description></item>
+        /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
+        /// <item><description>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</description></item>
+        /// <item><description>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10241,11 +10249,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>agentSpace</c> must be an AgentSpace created under the current account.</description></item>
-        /// <item><description><c>source.type</c> supports <c>logstore</c>, <c>dataset</c>, <c>trace</c>, and <c>oss</c>. If <c>logstore</c> is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
-        /// <item><description>If <c>oss</c> is selected, configure <c>source.oss</c> and omit <c>source.inputFields</c>. The server derives the schema from the source. For LeRobot, you can pass <c>pipeline.nodes: []</c> to preview directly. For MCAP, you must pass an empty array. OSS preview ignores <c>fromTime</c> and <c>toTime</c>.</description></item>
-        /// <item><description>For other sources, you must pass a non-empty <c>pipeline.nodes</c> array and provide Unix timestamps in seconds for <c>fromTime</c> and <c>toTime</c>, where <c>fromTime</c> must be less than <c>toTime</c>.</description></item>
-        /// <item><description>The preview returns up to 5 samples and filters internal fields of the data source. For OSS, up to 5 candidates are tried per batch. Candidates that fail or are filtered by the processing chain also count towards the limit. If the sample is empty but the schema can be derived, <c>meta.schema</c> is still returned.</description></item>
+        /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
+        /// <item><description>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</description></item>
+        /// <item><description>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10311,11 +10319,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>agentSpace</c> must be an AgentSpace created under the current account.</description></item>
-        /// <item><description><c>source.type</c> supports <c>logstore</c>, <c>dataset</c>, <c>trace</c>, and <c>oss</c>. If <c>logstore</c> is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
-        /// <item><description>If <c>oss</c> is selected, configure <c>source.oss</c> and omit <c>source.inputFields</c>. The server derives the schema from the source. For LeRobot, you can pass <c>pipeline.nodes: []</c> to preview directly. For MCAP, you must pass an empty array. OSS preview ignores <c>fromTime</c> and <c>toTime</c>.</description></item>
-        /// <item><description>For other sources, you must pass a non-empty <c>pipeline.nodes</c> array and provide Unix timestamps in seconds for <c>fromTime</c> and <c>toTime</c>, where <c>fromTime</c> must be less than <c>toTime</c>.</description></item>
-        /// <item><description>The preview returns up to 5 samples and filters internal fields of the data source. For OSS, up to 5 candidates are tried per batch. Candidates that fail or are filtered by the processing chain also count towards the limit. If the sample is empty but the schema can be derived, <c>meta.schema</c> is still returned.</description></item>
+        /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
+        /// <item><description>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</description></item>
+        /// <item><description>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10342,11 +10350,11 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><c>agentSpace</c> must be an AgentSpace created under the current account.</description></item>
-        /// <item><description><c>source.type</c> supports <c>logstore</c>, <c>dataset</c>, <c>trace</c>, and <c>oss</c>. If <c>logstore</c> is selected, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
-        /// <item><description>If <c>oss</c> is selected, configure <c>source.oss</c> and omit <c>source.inputFields</c>. The server derives the schema from the source. For LeRobot, you can pass <c>pipeline.nodes: []</c> to preview directly. For MCAP, you must pass an empty array. OSS preview ignores <c>fromTime</c> and <c>toTime</c>.</description></item>
-        /// <item><description>For other sources, you must pass a non-empty <c>pipeline.nodes</c> array and provide Unix timestamps in seconds for <c>fromTime</c> and <c>toTime</c>, where <c>fromTime</c> must be less than <c>toTime</c>.</description></item>
-        /// <item><description>The preview returns up to 5 samples and filters internal fields of the data source. For OSS, up to 5 candidates are tried per batch. Candidates that fail or are filtered by the processing chain also count towards the limit. If the sample is empty but the schema can be derived, <c>meta.schema</c> is still returned.</description></item>
+        /// <item><description>agentSpace must be an AgentSpace created under the current account.</description></item>
+        /// <item><description>source.type supports logstore, dataset, trace, and oss. If you select logstore, the project and Logstore used must be authorized in the AgentSpace and reside in the same region.</description></item>
+        /// <item><description>If you select oss, configure source.oss and omit source.inputFields. The server derives the schema from the source. For LeRobot, you can pass an empty array for pipeline.nodes to preview directly. For MCAP, you must pass an empty array. OSS previews ignore fromTime and toTime.</description></item>
+        /// <item><description>For other sources, you must pass a non-empty pipeline.nodes array and provide fromTime and toTime in UNIX seconds. The fromTime must be earlier than the toTime.</description></item>
+        /// <item><description>A preview returns up to 5 samples and filters out internal fields of the data source. For OSS, a batch tries up to 5 candidates. Failed candidates or candidates filtered out by the processing chain also count toward the limit. If no samples are returned but the schema can be derived, meta.schema is still returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11784,7 +11792,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a dataset.</para>
+        /// <para>Updates the description of a dataset and adds, renames, or deletes fields based on the target schema.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11821,6 +11829,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["schema"] = request.Schema;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TtlDays))
+            {
+                body["ttlDays"] = request.TtlDays;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -11844,7 +11856,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a dataset.</para>
+        /// <para>Updates the description of a dataset and adds, renames, or deletes fields based on the target schema.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11881,6 +11893,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
             {
                 body["schema"] = request.Schema;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TtlDays))
+            {
+                body["ttlDays"] = request.TtlDays;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
@@ -11904,7 +11920,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a dataset.</para>
+        /// <para>Updates the description of a dataset and adds, renames, or deletes fields based on the target schema.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11923,7 +11939,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a dataset.</para>
+        /// <para>Updates the description of a dataset and adds, renames, or deletes fields based on the target schema.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13272,7 +13288,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a run or retries a failed artifact application. To cancel a run, set status to Cancelled. To retry a failed artifact application, set extra.application.action to retry and do not specify status.</para>
+        /// <para>Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13328,7 +13344,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a run or retries a failed artifact application. To cancel a run, set status to Cancelled. To retry a failed artifact application, set extra.application.action to retry and do not specify status.</para>
+        /// <para>Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13384,7 +13400,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a run or retries a failed artifact application. To cancel a run, set status to Cancelled. To retry a failed artifact application, set extra.application.action to retry and do not specify status.</para>
+        /// <para>Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13403,7 +13419,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels a run or retries a failed artifact application. To cancel a run, set status to Cancelled. To retry a failed artifact application, set extra.application.action to retry and do not specify status.</para>
+        /// <para>Cancels a run by setting status to Cancelled, or retries a failed artifact application by setting extra.application.action to retry without specifying status.</para>
         /// </summary>
         /// 
         /// <param name="request">

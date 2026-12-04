@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<string> Annotations { get; set; }
 
         /// <summary>
-        /// <para>The configuration for the new version. This parameter is typically required when version is specified.</para>
+        /// <para>The configuration for the new version. This parameter is typically required when <c>version</c> is specified.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;prompt&quot;:&quot;Evaluate task completion more strictly&quot;}</para>
+        /// <para>{&quot;prompt&quot;:&quot;Please evaluate the task completion more strictly&quot;}</para>
         /// </summary>
         [NameInMap("config")]
         [Validation(Required=false)]
         public Dictionary<string, object> Config { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to create a new draft. Set to true to create a new draft, or false to update a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.</para>
+        /// <para>Specifies whether to create a new draft. A value of true creates a new draft, and a value of false updates a specified existing draft. When this parameter is specified, the version status defaults to DRAFT.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The description of the evaluator.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Determines whether the agent completes the user task</para>
+        /// <para>Determines whether the agent has completed the user task</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The display name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Pipeline task completion</para>
+        /// <para>Pipeline Task Completion</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The complete list of business skills saved for the standard agent evaluator in this request. Pass an empty array to clear the business skills for this version.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;files&quot;:[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: Verify factual basis in responses\n---\nVerify the facts in the response item by item and list the basis.&quot;}]}]</para>
+        /// <para>[{&quot;skillName&quot;:&quot;fact-check&quot;,&quot;files&quot;:[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。&quot;}]}]</para>
         /// </summary>
         [NameInMap("skills")]
         [Validation(Required=false)]
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             /// <para>The description of the skill purpose.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Verify factual basis in responses</para>
+            /// <para>Verify the factual basis in the response</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -93,7 +93,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             /// <para>The display name of the skill.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Fact-checking</para>
+            /// <para>Fact checking</para>
             /// </summary>
             [NameInMap("displayName")]
             [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             /// <para>The complete list of files for the skill, which must include SKILL.md in the root directory.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: Verify factual basis in responses\n---\nVerify the facts in the response item by item and list the basis.&quot;}]</para>
+            /// <para>[{&quot;name&quot;:&quot;SKILL.md&quot;,&quot;content&quot;:&quot;---\nname: fact-check\ndescription: 核对回答中的事实依据\n---\n逐项核对回答中的事实，并列出依据。&quot;}]</para>
             /// </summary>
             [NameInMap("files")]
             [Validation(Required=false)]
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 /// <b>Example:</b>
                 /// <hr>
                 /// <h2>name: fact-check
-                /// description: Verify factual basis in responses</h2>
+                /// description: Verify the factual basis in the response</h2>
                 /// <para>Verify the facts in the response item by item and list the basis</para>
                 /// </summary>
                 [NameInMap("content")]
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             }
 
             /// <summary>
-            /// <para>The name of the skill, which must be unique in the list of skills submitted in this request.</para>
+            /// <para>The name of the skill, which must be unique within the list of skills submitted in this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fact-check</para>

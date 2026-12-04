@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public Dictionary<string, string> Config { get; set; }
 
             /// <summary>
-            /// <para>The creation time, represented as a UNIX timestamp in seconds.</para>
+            /// <para>The creation time, in seconds as a UNIX timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1782816000</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string TaskName { get; set; }
 
             /// <summary>
-            /// <para>The last update time, represented as a UNIX timestamp in seconds.</para>
+            /// <para>The last update time, in seconds as a UNIX timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1782816600</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page. An empty value indicates that there is no next page.</para>
+        /// <para>The pagination token for the next page. An empty value indicates that there are no more pages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJsYXN0SWQiOjEwMSwib2Zmc2V0IjoyMH0=</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of records. The backend queries the total count only on the first page, so this field may be empty on subsequent pages.</para>
+        /// <para>The total number of records. The backend queries the total count only on the first page, so it may be empty on subsequent pages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>126</para>

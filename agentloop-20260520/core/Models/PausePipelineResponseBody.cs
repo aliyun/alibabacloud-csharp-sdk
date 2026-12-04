@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class PausePipelineResponseBody : TeaModel {
         /// <summary>
-        /// <para>The name of the AgentSpace where the pipeline is located.</para>
+        /// <para>The name of the AgentSpace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-agent-space</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The scheduling status, which is fixed to Paused.</para>
+        /// <para>The scheduling status. The value is fixed to Paused.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Paused</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class CreateEvaluatorSkillRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the AgentSpace.</para>
+        /// <para>The AgentSpace name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string AgentSpace { get; set; }
 
         /// <summary>
-        /// <para>The description of the skill.</para>
+        /// <para>The skill description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Read trace context to assist evaluation</para>
+        /// <para>Reads trace context to assist evaluation</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The display name of the skill.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Read Trace Context</para>
+        /// <para>Trace Context Loader</para>
         /// </summary>
         [NameInMap("displayName")]
         [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>The target evaluator version number for creating the skill. If omitted, the latestVersion of the evaluator is used.</para>
+        /// <para>The target evaluator version for creating the skill. If omitted, the latestVersion of the evaluator is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v2</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<CreateEvaluatorSkillRequestFiles> Files { get; set; }
         public class CreateEvaluatorSkillRequestFiles : TeaModel {
             /// <summary>
-            /// <para>The content of the skill file.</para>
+            /// <para>The skill file content.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The name of the skill file.</para>
+            /// <para>The skill file name.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The remark of the file.</para>
+            /// <para>The file remark.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Main skill description</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         }
 
         /// <summary>
-        /// <para>The name of the skill.</para>
+        /// <para>The skill name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

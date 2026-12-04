@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class DeleteEvaluatorRequest : TeaModel {
         /// <summary>
-        /// <para>The version to delete. If this parameter is not specified, the entire evaluator is deleted.</para>
+        /// <para>Specifies the version to delete. If this parameter is not specified, the entire evaluator is deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.0.0</para>

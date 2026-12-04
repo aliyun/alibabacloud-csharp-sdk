@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string AgentSpace { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource was created. The time follows the RFC 3339 format.</para>
+            /// <para>The time when the resource was created, in RFC 3339 format.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>
@@ -87,7 +87,17 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource was last updated. The time follows the RFC 3339 format.</para>
+            /// <para>The data retention period in days.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>7</para>
+            /// </summary>
+            [NameInMap("ttlDays")]
+            [Validation(Required=false)]
+            public int? TtlDays { get; set; }
+
+            /// <summary>
+            /// <para>The time when the resource was last updated, in RFC 3339 format.</para>
             /// <para>Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ</para>
             /// 
             /// <b>Example:</b>
@@ -110,8 +120,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page of query results.</para>
-        /// <para>If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</para>
+        /// <para>The token for the next page of query results. If the total number of returned entries exceeds the maxResults limit, the data is truncated. You can use nextToken to query the next page of data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>umaQfI7x758Ns4TgWrj8yA3fYlnk7dJgsfhMrSViRY8=</para>

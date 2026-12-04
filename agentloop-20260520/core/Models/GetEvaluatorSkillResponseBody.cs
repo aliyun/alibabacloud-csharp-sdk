@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public GetEvaluatorSkillResponseBodySkill Skill { get; set; }
         public class GetEvaluatorSkillResponseBodySkill : TeaModel {
             /// <summary>
-            /// <para>The creation time. UNIX timestamp in seconds.</para>
+            /// <para>The creation time, as a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1782816000</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             /// <para>The skill description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Read trace context to assist evaluation</para>
+            /// <para>Reads trace context to assist evaluation</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             /// <para>The display name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Read trace context</para>
+            /// <para>Trace context reading</para>
             /// </summary>
             [NameInMap("displayName")]
             [Validation(Required=false)]
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string SkillName { get; set; }
 
             /// <summary>
-            /// <para>The update time. UNIX timestamp in seconds.</para>
+            /// <para>The update time, as a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1782816600</para>
@@ -155,14 +155,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             /// <para>The list of skill versions.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{&quot;version&quot;:&quot;1782816000000&quot;,&quot;versionDescription&quot;:&quot;Initial release&quot;}]</para>
+            /// <para>[{&quot;version&quot;:&quot;1782816000000&quot;,&quot;versionDescription&quot;:&quot;Initial release version&quot;}]</para>
             /// </summary>
             [NameInMap("versions")]
             [Validation(Required=false)]
             public List<GetEvaluatorSkillResponseBodySkillVersions> Versions { get; set; }
             public class GetEvaluatorSkillResponseBodySkillVersions : TeaModel {
                 /// <summary>
-                /// <para>The creation time of the version. UNIX timestamp in seconds.</para>
+                /// <para>The creation time of the version, as a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1782816000</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
                 /// <para>The version description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Initial release</para>
+                /// <para>Initial release version</para>
                 /// </summary>
                 [NameInMap("versionDescription")]
                 [Validation(Required=false)]

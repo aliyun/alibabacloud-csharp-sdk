@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? RecordCount { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the node is routed to the downstream stage.</para>
+            /// <para>Indicates whether the node has been routed to the downstream stage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -288,7 +288,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public int? Attempt { get; set; }
 
             /// <summary>
-            /// <para>The completion event ID.</para>
+            /// <para>The completion event identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>evt-001</para>
@@ -688,7 +688,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The inline run results. This field is returned only when output.inline is set to true during triggering.</para>
+        /// <para>The inline run results. This field is returned only when output.inline is set to true during the trigger.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;outputRows&quot;: 100, &quot;summary&quot;: &quot;processed 100 rows, 92 matched&quot;, &quot;passed&quot;: true}</para>
@@ -739,7 +739,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The frozen task version number.</para>
+        /// <para>The frozen node version number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

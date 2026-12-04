@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ListEvaluatorSkillsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of results per page used in this request.</para>
+        /// <para>The maximum number of items per page used in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The list of skill summaries.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;skillName&quot;:&quot;trace_context_loader&quot;,&quot;displayName&quot;:&quot;Read trace context&quot;,&quot;enable&quot;:true}]</para>
+        /// <para>[{&quot;skillName&quot;:&quot;trace_context_loader&quot;,&quot;displayName&quot;:&quot;Trace context reader&quot;,&quot;enable&quot;:true}]</para>
         /// </summary>
         [NameInMap("skills")]
         [Validation(Required=false)]
@@ -60,10 +60,10 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public long? CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The skill description.</para>
+            /// <para>The description of the skill.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Read trace context to assist evaluation</para>
+            /// <para>Reads the trace context to assist in evaluation</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -73,14 +73,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             /// <para>The display name.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Read trace context</para>
+            /// <para>Trace context reader</para>
             /// </summary>
             [NameInMap("displayName")]
             [Validation(Required=false)]
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the skill is enabled.</para>
+            /// <para>Indicates whether the skill is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
             public string LatestVersion { get; set; }
 
             /// <summary>
-            /// <para>The skill name.</para>
+            /// <para>The name of the skill.</para>
             /// 
             /// <b>Example:</b>
             /// <para>trace_context_loader</para>
