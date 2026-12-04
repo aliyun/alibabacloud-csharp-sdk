@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             /// <para>The event information (a formatted JSON string).</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;versionId\&quot;:1,\&quot;message\&quot;:\&quot;Stage scale complete\&quot;,\&quot;availableInstance\&quot;:1,\&quot;unavailableInstance\&quot;:0}</para>
+            /// <para>{&quot;versionId&quot;:1,&quot;message&quot;:&quot;Stage scale complete&quot;,&quot;availableInstance&quot;:1,&quot;unavailableInstance&quot;:0}</para>
             /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public bool? AutoRenewal { get; set; }
 
         /// <summary>
-        /// <para>The billing method for the instance.</para>
+        /// <para>The billing method of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PrePaid</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The time when the instance was created.</para>
+        /// <para>The creation time of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-07-05T22:51:32Z</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The time when the instance expires.</para>
+        /// <para>The expiration time of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-08-05T22:51:32Z</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public int? InstanceGpuCount { get; set; }
 
         /// <summary>
-        /// <para>The VRAM size of the instance.</para>
+        /// <para>The GPU memory size of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0G</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the instance.</para>
+        /// <para>The instance IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11.227.XX.XX</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The lifecycle phase of the instance.</para>
+        /// <para>The instance phase status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>succeeded</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstancePhase { get; set; }
 
         /// <summary>
-        /// <para>The status of the instance.</para>
+        /// <para>The instance status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Ready</para>
@@ -150,7 +150,17 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceStatus { get; set; }
 
         /// <summary>
-        /// <para>The system disk size of the instance.</para>
+        /// <para>The performance level (PL) of the system cloud disk for the instance.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>PL1</para>
+        /// </summary>
+        [NameInMap("InstanceSystemDiskPerformanceLevel")]
+        [Validation(Required=false)]
+        public string InstanceSystemDiskPerformanceLevel { get; set; }
+
+        /// <summary>
+        /// <para>The system cloud disk size of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -160,10 +170,10 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public int? InstanceSystemDiskSize { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the instance in a dedicated network.</para>
+        /// <para>The tenant network IP address of the instance.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>192.168.xx.xx</para>
+        /// <para>192.168.XX.XX</para>
         /// </summary>
         [NameInMap("InstanceTenantIp")]
         [Validation(Required=false)]
@@ -180,7 +190,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The number of CPUs in use.</para>
+        /// <para>The number of CPUs used by the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.4</para>
@@ -190,7 +200,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public float? InstanceUsedCpu { get; set; }
 
         /// <summary>
-        /// <para>The number of GPUs in use.</para>
+        /// <para>The number of GPUs used by the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -200,7 +210,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public float? InstanceUsedGpu { get; set; }
 
         /// <summary>
-        /// <para>The amount of VRAM in use.</para>
+        /// <para>The size of GPU memory used by the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>470M</para>
@@ -210,7 +220,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceUsedGpuMemory { get; set; }
 
         /// <summary>
-        /// <para>The amount of memory in use.</para>
+        /// <para>The size of memory used by the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000M</para>
@@ -220,14 +230,14 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceUsedMemory { get; set; }
 
         /// <summary>
-        /// <para>The labels of the instance.</para>
+        /// <para>The instance labels.</para>
         /// </summary>
         [NameInMap("Labels")]
         [Validation(Required=false)]
         public List<ResourceInstanceLabels> Labels { get; set; }
         public class ResourceInstanceLabels : TeaModel {
             /// <summary>
-            /// <para>The label key.</para>
+            /// <para>The key of the instance label.</para>
             /// 
             /// <b>Example:</b>
             /// <para>key</para>
@@ -237,7 +247,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string LabelKey { get; set; }
 
             /// <summary>
-            /// <para>The label value.</para>
+            /// <para>The value of the instance label.</para>
             /// 
             /// <b>Example:</b>
             /// <para>value</para>
@@ -249,7 +259,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         }
 
         /// <summary>
-        /// <para>The operator who performed the last cordon.</para>
+        /// <para>The operator who last cordoned the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>24340xxxxxxxx</para>
@@ -259,7 +269,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string LastCordonOperator { get; set; }
 
         /// <summary>
-        /// <para>The reason for the last cordon.</para>
+        /// <para>The reason why the instance was last cordoned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>operating</para>
@@ -269,7 +279,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string LastCordonReason { get; set; }
 
         /// <summary>
-        /// <para>The region of the instance.</para>
+        /// <para>The region to which the instance belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -289,7 +299,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The zone of the instance.</para>
+        /// <para>The zone to which the instance belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou-b</para>

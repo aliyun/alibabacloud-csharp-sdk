@@ -17,22 +17,22 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public List<ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList> FaultInfoList { get; set; }
         public class ListServiceInstanceFaultInjectionInfoResponseBodyFaultInfoList : TeaModel {
             /// <summary>
-            /// <para>Detailed parameters for each fault type:</para>
+            /// <para>The detailed parameters for each fault type:</para>
             /// <ol>
-            /// <item><description>CpuFullloadTask (CPU full load fault)
+            /// <item><description>CpuFullloadTask (CPU full-load fault)
             /// <c>{   &quot;FaultType&quot;: &quot;CpuFullloadTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;fullload&quot;,  &quot;CpuPercent&quot;: 50   } }</c></description></item>
-            /// <item><description>MemLoadTask (memory load fault)
+            /// <item><description>MemLoadTask (Memory load fault)
             /// <c>{   &quot;FaultType&quot;: &quot;MemLoadTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;load&quot;,  &quot;MemPercent&quot;: 80   } }</c></description></item>
-            /// <item><description>NetworkTask (network fault)
-            /// 3.a. NetworkDelayAction (network delay)
+            /// <item><description>NetworkTask (Network fault)
+            /// 3.a. NetworkDelayAction (Network delay)
             /// <c>{   &quot;FaultType&quot;: &quot;NetworkTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;delay&quot;,  &quot;Time&quot;: 3000,  &quot;Offset&quot;: 100   } }</c>
-            /// 3.b. NetworkCorruptAction (network packet corruption)
+            /// 3.b. NetworkCorruptAction (Network packet corruption)
             /// <c>{   &quot;FaultType&quot;: &quot;NetworkTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;corrupt&quot;,  &quot;Percent&quot;: 50   } }</c>
-            /// 3.c. NetworkLossAction (network packet loss)
+            /// 3.c. NetworkLossAction (Network packet loss)
             /// <c>{   &quot;FaultType&quot;: &quot;NetworkTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;loss&quot;,  &quot;Percent&quot;: 30   } }</c></description></item>
-            /// <item><description>DiskBurnTask (disk read/write fault)
+            /// <item><description>DiskBurnTask (Disk read/write fault)
             /// <c>{   &quot;FaultType&quot;: &quot;DiskBurnTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;burn&quot;,  &quot;Read&quot;: true,  &quot;Write&quot;: true,  &quot;Size&quot;: 100   } }</c></description></item>
-            /// <item><description>DiskFillTask (disk fill fault)
+            /// <item><description>DiskFillTask (Disk fill fault)
             /// <c>{   &quot;FaultType&quot;: &quot;DiskFillTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;fill&quot;,  &quot;Percent&quot;: 80   } }</c></description></item>
             /// </ol>
             /// 
@@ -61,9 +61,9 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
                 /// <summary>
                 /// <para>The fault status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>FaultNotInjected: The task is created but the fault is not injected.</description></item>
+                /// <item><description>FaultNotInjected: The task is created but the fault is not successfully injected.</description></item>
                 /// <item><description>FaultInjectedSuccess: The fault is successfully injected.</description></item>
-                /// <item><description>FaultInjectedFailure: The fault injection failed, which may be caused by parameter errors or system issues.</description></item>
+                /// <item><description>FaultInjectedFailure: The fault injection fails, which may be caused by parameter errors or system issues.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -88,11 +88,11 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             /// <summary>
             /// <para>The fault type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>CpuFullloadTask: CPU full load fault.</description></item>
-            /// <item><description>MemLoadTask: memory load fault.</description></item>
-            /// <item><description>NetworkTask: network fault.</description></item>
-            /// <item><description>DiskBurnTask: disk read/write fault.</description></item>
-            /// <item><description>DiskFillTask: disk fill fault.</description></item>
+            /// <item><description>CpuFullloadTask: CPU full-load fault.</description></item>
+            /// <item><description>MemLoadTask: Memory load fault.</description></item>
+            /// <item><description>NetworkTask: Network fault.</description></item>
+            /// <item><description>DiskBurnTask: Disk read/write fault.</description></item>
+            /// <item><description>DiskFillTask: Disk fill fault.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

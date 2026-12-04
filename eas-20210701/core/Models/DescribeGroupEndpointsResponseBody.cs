@@ -20,23 +20,19 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string AccessToken { get; set; }
 
         /// <summary>
-        /// <para>The endpoints of the service group.</para>
+        /// <para>The list of group endpoints.</para>
         /// </summary>
         [NameInMap("Endpoints")]
         [Validation(Required=false)]
         public List<DescribeGroupEndpointsResponseBodyEndpoints> Endpoints { get; set; }
         public class DescribeGroupEndpointsResponseBodyEndpoints : TeaModel {
             /// <summary>
-            /// <para>The backend access ID, which varies based on the value of the EndpointType parameter.</para>
+            /// <para>The backend access ID, which depends on the EndpointType:</para>
             /// <list type="bullet">
-            /// <item><description><para>If you set EndpointType to DefaultGateway, the value of this parameter is default.</para>
-            /// </description></item>
-            /// <item><description><para>If you set EndpointType to PrivateGateway, the value of this parameter is the ID of the dedicated gateway.</para>
-            /// </description></item>
-            /// <item><description><para>If you set EndpointType to Nlb, the value of this parameter is the ID of the NLB instance.</para>
-            /// </description></item>
-            /// <item><description><para>If you set EndpointType to Nacos, the value of this parameter is the ID of the Nacos instance.</para>
-            /// </description></item>
+            /// <item><description>DefaultGateway: default</description></item>
+            /// <item><description>PrivateGateway: the dedicated gateway ID</description></item>
+            /// <item><description>Nlb: the NLB instance ID</description></item>
+            /// <item><description>Nacos: the Nacos instance ID</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -47,16 +43,12 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string BackendId { get; set; }
 
             /// <summary>
-            /// <para>The service endpoint type. Valid values:</para>
+            /// <para>The access method for the service endpoint. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>DefaultGateway: the shared gateway.</para>
-            /// </description></item>
-            /// <item><description><para>PrivateGateway: the dedicated gateway.</para>
-            /// </description></item>
-            /// <item><description><para>Nlb: Associate the service with the Network Load Balancer (NLB) instance.</para>
-            /// </description></item>
-            /// <item><description><para>Nacos: Associate the service with the Nacos instance.</para>
-            /// </description></item>
+            /// <item><description>DefaultGateway: shared gateway</description></item>
+            /// <item><description>PrivateGateway: dedicated gateway</description></item>
+            /// <item><description>Nlb: attached NLB</description></item>
+            /// <item><description>Nacos: attached Nacos</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -67,23 +59,23 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string EndpointType { get; set; }
 
             /// <summary>
-            /// <para>The full endpoint.</para>
+            /// <para>The complete access address.</para>
             /// </summary>
             [NameInMap("InternetEndpoints")]
             [Validation(Required=false)]
             public List<string> InternetEndpoints { get; set; }
 
             /// <summary>
-            /// <para>The full endpoint.</para>
+            /// <para>The complete access address.</para>
             /// </summary>
             [NameInMap("IntranetEndpoints")]
             [Validation(Required=false)]
             public List<string> IntranetEndpoints { get; set; }
 
             /// <summary>
-            /// <para>The path type. Valid values:</para>
+            /// <para>The address type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Group: the path of the service group.</description></item>
+            /// <item><description>Group: service group address</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -94,7 +86,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string PathType { get; set; }
 
             /// <summary>
-            /// <para>The port number. This parameter takes effect only when you associate the service with an NLB or Nacos instance.</para>
+            /// <para>The port. This parameter has a value only when NLB or Nacos is attached.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8080</para>
@@ -106,10 +98,10 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The response description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Execution succeeded.</para>
+        /// <para>Execution succeeded</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

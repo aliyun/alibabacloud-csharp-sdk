@@ -27,10 +27,8 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         /// <para>The billing method. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>PrePaid: subscription.</description></item>
-        /// <item><description>PostPaid: pay-as-you-go.<remarks>
-        /// <para>This parameter is required when ResourceType is set to Dedicated.</para>
-        /// </remarks>
-        /// </description></item>
+        /// <item><description>PostPaid: pay-as-you-go.
+        /// This parameter is required when ResourceType is set to Dedicated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -41,10 +39,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The number of instances.</para>
-        /// <remarks>
-        /// <para>This parameter is required when ResourceType is set to Dedicated.</para>
-        /// </remarks>
+        /// <para>The number of instances. This parameter is required when ResourceType is set to Dedicated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -54,10 +49,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public int? EcsInstanceCount { get; set; }
 
         /// <summary>
-        /// <para>The ECS instance type.</para>
-        /// <remarks>
-        /// <para>This parameter is required when ResourceType is set to Dedicated.</para>
-        /// </remarks>
+        /// <para>The instance type, which corresponds to an ECS instance type. This parameter is required when ResourceType is set to Dedicated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.c6.8xlarge</para>
@@ -67,7 +59,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string EcsInstanceType { get; set; }
 
         /// <summary>
-        /// <para>The user-defined labels.</para>
+        /// <para>The custom labels.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
@@ -90,10 +82,8 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         /// <para>The type of the resource group. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Dedicated: dedicated resource group.</description></item>
-        /// <item><description>SelfManaged: self-managed resource group.<remarks>
-        /// <para>To use a self-managed resource group, you must apply to be added to the whitelist.</para>
-        /// </remarks>
-        /// </description></item>
+        /// <item><description>SelfManaged: self-managed resource group.
+        /// To use a self-managed resource group, you must apply to be added to the whitelist.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -121,10 +111,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string ExternalClusterId { get; set; }
 
             /// <summary>
-            /// <para>The label key-value pairs for nodes.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>&quot;key1&quot;: &quot;value1&quot;</para>
+            /// <para>The collection of label key-value pairs for nodes.</para>
             /// </summary>
             [NameInMap("NodeMatchLabels")]
             [Validation(Required=false)]
@@ -158,7 +145,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The operator that defines the relationship between the key and the value.</para>
+                /// <para>The operator that specifies the relationship between the key and the value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Equal</para>
@@ -180,7 +167,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             }
 
             /// <summary>
-            /// <para>The name of the RAM role to which PAI-EAS-related permissions are granted.</para>
+            /// <para>The name of the RAM role that is granted permissions related to PAI-EAS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>clusterrole</para>
@@ -190,6 +177,16 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string RoleName { get; set; }
 
         }
+
+        /// <summary>
+        /// <para>The performance level (PL) of the system cloud disk for the instance.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>PL1</para>
+        /// </summary>
+        [NameInMap("SystemDiskPerformanceLevel")]
+        [Validation(Required=false)]
+        public string SystemDiskPerformanceLevel { get; set; }
 
         /// <summary>
         /// <para>The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.</para>
@@ -212,7 +209,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string UsageMode { get; set; }
 
         /// <summary>
-        /// <para>The zone to which the instance belongs.</para>
+        /// <para>The zone where the instance resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai-f</para>

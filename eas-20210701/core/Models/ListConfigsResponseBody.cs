@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         /// <para>The list of dynamic parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{&quot;Key&quot;: &quot;rate_limit&quot;, &quot;Value&quot;: &quot;{\&quot;limit\&quot;: 100}&quot;, &quot;CreatedAt&quot;: &quot;2024-01-15T10:30:00Z&quot;, &quot;UpdatedAt&quot;: &quot;2024-01-15T10:30:00Z&quot;}]</para>
+        /// <para>[{&quot;Key&quot;: &quot;rate_limit&quot;, &quot;Value&quot;: &quot;{&quot;limit&quot;: 100}&quot;, &quot;CreatedAt&quot;: &quot;2024-01-15T10:30:00Z&quot;, &quot;UpdatedAt&quot;: &quot;2024-01-15T10:30:00Z&quot;}]</para>
         /// </summary>
         [NameInMap("Configs")]
         [Validation(Required=false)]

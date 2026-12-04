@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class DescribeBenchmarkTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of instances that you can test.</para>
+        /// <para>The number of available stress testing instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public long? AvailableAgent { get; set; }
 
         /// <summary>
-        /// <para>The ID of the operation caller.</para>
+        /// <para>The ID of the current caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1640133467****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string CallerUid { get; set; }
 
         /// <summary>
-        /// <para>The number of instances that you want to test.</para>
+        /// <para>The expected number of stress testing instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string Endpoint { get; set; }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The summary of the execution status of the stress testing task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Benchmar task is Running</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account that is used to call the operation.</para>
+        /// <para>The Alibaba Cloud account of the current caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1029728669****</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string ParentUid { get; set; }
 
         /// <summary>
-        /// <para>The event or reason that causes the current state of the stress testing task.</para>
+        /// <para>The event or reason for the current status of the stress testing task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The name of the service that you want to test.</para>
+        /// <para>The service name for stress testing.</para>
         /// 
         /// <b>Example:</b>
         /// <para>foo</para>
@@ -100,72 +100,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string ServiceName { get; set; }
 
         /// <summary>
-        /// <para>The state of the stress testing task.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para>Creating</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>Starting</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>DeleteFailed</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>Running</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>Stopping</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>Error</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>Updating</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>Deleting</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// </description></item>
-        /// <item><description><para>CreateFailed</para>
-        /// <!-- -->
-        /// 
-        /// <!-- -->
-        /// 
-        /// <!-- --></description></item>
-        /// </list>
+        /// <para>The execution status of the stress testing task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>
@@ -195,7 +130,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string TaskName { get; set; }
 
         /// <summary>
-        /// <para>The token for authentication when a stress testing task is created.</para>
+        /// <para>The authentication credential for creating the stress testing task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6062787a-9301****</para>

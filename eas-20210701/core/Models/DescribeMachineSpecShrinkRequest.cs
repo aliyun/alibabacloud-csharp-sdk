@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class DescribeMachineSpecShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The billing method. The default value is \<c>PostPaid\\</c>.</para>
+        /// <para>The billing method. The default value is `PostPaid`.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PostPaid</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceTypesShrink { get; set; }
 
         /// <summary>
-        /// <para>The resource type. The default value is \<c>Public\\</c>.</para>
+        /// <para>The resource type. The default value is `Public`.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Public</para>

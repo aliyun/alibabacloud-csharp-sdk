@@ -10,11 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class DevelopServiceRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to exit development mode. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: exits development mode.</description></item>
-        /// <item><description>false (default): enters development mode.</description></item>
-        /// </list>
+        /// <para>Specifies whether to exit development mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

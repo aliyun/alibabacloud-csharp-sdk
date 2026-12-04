@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class CloneServiceShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The labels for the copied service.</para>
+        /// <para>The labels of the copied service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key&quot;:&quot;value&quot;}</para>

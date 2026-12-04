@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         /// <summary>
         /// <para>Detailed parameters for each fault type:</para>
         /// <ol>
-        /// <item><description>CpuFullloadTask (CPU full-load fault)
+        /// <item><description>CpuFullloadTask (CPU full load)
         /// <c>{   &quot;FaultType&quot;: &quot;CpuFullloadTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;fullload&quot;,  &quot;CpuPercent&quot;: 50   } }</c></description></item>
-        /// <item><description>MemLoadTask (Memory load fault)
+        /// <item><description>MemLoadTask (Memory load)
         /// <c>{   &quot;FaultType&quot;: &quot;MemLoadTask&quot;,   &quot;FaultArgs&quot;: {  &quot;FaultAction&quot;: &quot;load&quot;,  &quot;MemPercent&quot;: 80   } }</c></description></item>
         /// <item><description>NetworkTask (Network fault)
         /// 3.a. NetworkDelayAction (Network delay)
@@ -43,7 +43,8 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public object FaultArgs { get; set; }
 
         /// <summary>
-        /// <para>The fault type. Device faults include CPU full load, memory load, network fault, disk read/write hang, and disk fill.</para>
+        /// <para>The fault type.
+        /// Device faults: 1. CPU full load; 2. Memory load; 3. Network fault; 4. Disk read/write stress; 5. Disk fill.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CpuFullloadTask</para>

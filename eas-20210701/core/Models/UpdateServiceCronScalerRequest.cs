@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class UpdateServiceCronScalerRequest : TeaModel {
         /// <summary>
-        /// <para>The cron expressions for the dates to be excluded.</para>
+        /// <para>The Cron expressions for the times to be excluded.</para>
         /// </summary>
         [NameInMap("ExcludeDates")]
         [Validation(Required=false)]
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The cron expression for the scaling job. For more information about how to configure a cron expression, see <b>Supplementary description of request parameters</b>.</para>
+            /// <para>The Cron expression for the scaling job. For more information about how to configure a Cron expression, see <b>Supplementary request parameter descriptions</b>.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string Schedule { get; set; }
 
             /// <summary>
-            /// <para>The target number of instances for the scaling job.</para>
+            /// <para>The number of target instances to execute the scaling job.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

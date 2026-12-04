@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class DescribeBenchmarkTaskReportRequest : TeaModel {
         /// <summary>
-        /// <para>The report type of the stress testing task. Valid values: RAW and Report.</para>
+        /// <para>The type of the report. Valid values: RAW and Report.</para>
         /// 
         /// <b>Example:</b>
         /// <para>report</para>

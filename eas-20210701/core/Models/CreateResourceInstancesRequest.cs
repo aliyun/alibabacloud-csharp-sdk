@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The number of instances to create. Valid values: 1 to 100.</para>
+        /// <para>The number of new instances to create. Valid values: 1 to 100.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,17 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public Dictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// <para>The size of the system cloud disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.</para>
+        /// <para>The performance level (PL) of the system disk.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>PL1</para>
+        /// </summary>
+        [NameInMap("SystemDiskPerformanceLevel")]
+        [Validation(Required=false)]
+        public string SystemDiskPerformanceLevel { get; set; }
+
+        /// <summary>
+        /// <para>The size of the system disk. Unit: GiB. Valid values: 200 to 2000. Default value: 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

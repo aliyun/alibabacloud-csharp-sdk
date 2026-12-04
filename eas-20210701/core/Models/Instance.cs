@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public float? CurrentAmount { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the instance is removed from active service rotation.</para>
+        /// <para>Indicates whether the instance is isolated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public bool? Detached { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the instance in your VPC.</para>
+        /// <para>The IP address of the instance in the user VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.1.100</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string ExternalIP { get; set; }
 
         /// <summary>
-        /// <para>The port number of the instance in your VPC.</para>
+        /// <para>The port number of the instance in the user VPC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8080</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public int? ExternalInstancePort { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the instance\&quot;s host.</para>
+        /// <para>The host IP address of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11.0.XX.XX</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string HostIP { get; set; }
 
         /// <summary>
-        /// <para>The name of the instance\&quot;s host.</para>
+        /// <para>The hostname of the host where the instance resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>smart-scene-cls-854dbdc99d-****</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the instance is running the latest version.</para>
+        /// <para>Indicates whether the instance is the latest version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public bool? IsSpot { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the instance accepts traffic.</para>
+        /// <para>Indicates whether the instance receives traffic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public bool? Isolated { get; set; }
 
         /// <summary>
-        /// <para>The status of the instance when it last exited.</para>
+        /// <para>The last exit state of the instance.</para>
         /// </summary>
         [NameInMap("LastState")]
         [Validation(Required=false)]
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The original price of the spot instance before discounts.</para>
+        /// <para>The original price of the spot instance before discount.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2.2</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public float? OriginalAmount { get; set; }
 
         /// <summary>
-        /// <para>The number of processes that have started in the instance.</para>
+        /// <para>The number of processes that have been started in the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public int? ReadyProcesses { get; set; }
 
         /// <summary>
-        /// <para>The identifier for the current status of the instance.</para>
+        /// <para>The reason for the current state of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string ReplicaName { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource group to which the instance belongs. Valid values include PublicResource and PrivateResource.</para>
+        /// <para>The type of the resource group to which the instance belongs, such as PublicResource and PrivateResource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PublicResource</para>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public int? RestartCount { get; set; }
 
         /// <summary>
-        /// <para>The server role of the instance. Valid values include Queue, DataLoader, and Standard.</para>
+        /// <para>The service role to which the instance belongs, such as Queue, DataLoader, and Standard.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Standard</para>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The start time of the instance. (Deprecated. Use StartTime instead.)</para>
+        /// <para>The start time of the instance. <b>[Deprecated]</b> Use StartTime instead.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-05-27T09:46:05Z</para>
@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The status of the instance.</para>
+        /// <para>The instance status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>
@@ -280,7 +280,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the host in the dedicated network.</para>
+        /// <para>The IP address of the VPC where the host resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.xx.xx</para>
@@ -290,7 +290,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string TenantHostIP { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the instance in the dedicated network.</para>
+        /// <para>The IP address of the VPC where the instance resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.xx.xx</para>
@@ -300,7 +300,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string TenantInstanceIP { get; set; }
 
         /// <summary>
-        /// <para>The total number of processes for the instance.</para>
+        /// <para>The total number of processes in the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -310,7 +310,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public int? TotalProcesses { get; set; }
 
         /// <summary>
-        /// <para>The zone where the instance is located.</para>
+        /// <para>The zone to which the instance belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai-a</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class ListResourceInstancesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The billing method of the machines to filter. Valid values:</para>
+        /// <para>Filters machines by billing method. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>PrePaid: Subscription.</description></item>
         /// <item><description>PostPaid: Pay-as-you-go.</description></item>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string ChargeType { get; set; }
 
         /// <summary>
-        /// <para>The search keyword. You can search by machine ID or IP address.</para>
+        /// <para>The keyword used for search. You can search by machine ID or IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10.224.xx.xx</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceIP { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by instance ID. For information about how to obtain the instance ID, see <a href="https://help.aliyun.com/document_detail/412129.html">ListResourceInstances</a>.</para>
+        /// <para>Filters instances by ID. For more information about how to obtain the instance ID, see <a href="https://help.aliyun.com/document_detail/412129.html">ListResourceInstances</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp1jd6x3uots****a</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by instance name.</para>
+        /// <para>Filters instances by name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>e-xxxx***</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string InstanceStatus { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by label.</para>
+        /// <para>Filters by label.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key1&quot;:&quot;value1&quot;,&quot;key2&quot;:null}</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The page number of the machine instance list in the dedicated resource group. Pages start from 1. Default value: 1.</para>
+        /// <para>The page number of the dedicated resource group machine list. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The paging Settings for the number of machines to return on each page in a paged query. Default value: 100.</para>
+        /// <para>The paging settings for the number of machines to display on each page during a paged query. Default value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -122,6 +122,16 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         [NameInMap("Sort")]
         [Validation(Required=false)]
         public string Sort { get; set; }
+
+        /// <summary>
+        /// <para>The performance level (PL) of the system cloud disk.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>PL1</para>
+        /// </summary>
+        [NameInMap("SystemDiskPerformanceLevel")]
+        [Validation(Required=false)]
+        public string SystemDiskPerformanceLevel { get; set; }
 
         /// <summary>
         /// <para>The zone of the machine.</para>

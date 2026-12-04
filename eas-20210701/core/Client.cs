@@ -1152,7 +1152,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</para>
+        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1207,7 +1207,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</para>
+        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1262,7 +1262,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</para>
+        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1286,7 +1286,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</para>
+        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2014,7 +2014,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2066,6 +2066,10 @@ namespace AlibabaCloud.SDK.Eas20210701
             {
                 body["SelfManagedResourceOptions"] = request.SelfManagedResourceOptions;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskPerformanceLevel))
+            {
+                body["SystemDiskPerformanceLevel"] = request.SystemDiskPerformanceLevel;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskSize))
             {
                 body["SystemDiskSize"] = request.SystemDiskSize;
@@ -2105,7 +2109,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2157,6 +2161,10 @@ namespace AlibabaCloud.SDK.Eas20210701
             {
                 body["SelfManagedResourceOptions"] = request.SelfManagedResourceOptions;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskPerformanceLevel))
+            {
+                body["SystemDiskPerformanceLevel"] = request.SystemDiskPerformanceLevel;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskSize))
             {
                 body["SystemDiskSize"] = request.SystemDiskSize;
@@ -2196,7 +2204,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2220,7 +2228,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS before you call this operation.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2244,7 +2252,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2283,6 +2291,10 @@ namespace AlibabaCloud.SDK.Eas20210701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Labels))
             {
                 body["Labels"] = request.Labels;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskPerformanceLevel))
+            {
+                body["SystemDiskPerformanceLevel"] = request.SystemDiskPerformanceLevel;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskSize))
             {
@@ -2323,7 +2335,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2362,6 +2374,10 @@ namespace AlibabaCloud.SDK.Eas20210701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Labels))
             {
                 body["Labels"] = request.Labels;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskPerformanceLevel))
+            {
+                body["SystemDiskPerformanceLevel"] = request.SystemDiskPerformanceLevel;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskSize))
             {
@@ -2402,7 +2418,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2426,7 +2442,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you use this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3354,11 +3370,11 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Mutually exclusive policies</b>: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.</description></item>
-        /// <item><description><b>Request rate limit</b>: A maximum of 100 requests per second.</description></item>
-        /// <item><description><b>Authorization information</b>: You must have the eas:CreateServiceRollout permission to call this operation.</description></item>
+        /// <item><description><b>Mutually exclusive policies</b>: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.</description></item>
+        /// <item><description><b>Rate limit</b>: Up to 100 requests per second.</description></item>
+        /// <item><description><b>Authorization</b>: You must have the eas:CreateServiceRollout permission to call this operation.</description></item>
         /// <item><description><b>Resource ARN</b>: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.</description></item>
-        /// <item><description><b>Pause a rollout</b>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</description></item>
+        /// <item><description><b>Pause rollout</b>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</description></item>
         /// <item><description><b>Monitoring and rollback</b>: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.</description></item>
         /// </list>
         /// </description>
@@ -3421,11 +3437,11 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Mutually exclusive policies</b>: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.</description></item>
-        /// <item><description><b>Request rate limit</b>: A maximum of 100 requests per second.</description></item>
-        /// <item><description><b>Authorization information</b>: You must have the eas:CreateServiceRollout permission to call this operation.</description></item>
+        /// <item><description><b>Mutually exclusive policies</b>: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.</description></item>
+        /// <item><description><b>Rate limit</b>: Up to 100 requests per second.</description></item>
+        /// <item><description><b>Authorization</b>: You must have the eas:CreateServiceRollout permission to call this operation.</description></item>
         /// <item><description><b>Resource ARN</b>: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.</description></item>
-        /// <item><description><b>Pause a rollout</b>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</description></item>
+        /// <item><description><b>Pause rollout</b>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</description></item>
         /// <item><description><b>Monitoring and rollback</b>: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.</description></item>
         /// </list>
         /// </description>
@@ -3488,11 +3504,11 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Mutually exclusive policies</b>: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.</description></item>
-        /// <item><description><b>Request rate limit</b>: A maximum of 100 requests per second.</description></item>
-        /// <item><description><b>Authorization information</b>: You must have the eas:CreateServiceRollout permission to call this operation.</description></item>
+        /// <item><description><b>Mutually exclusive policies</b>: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.</description></item>
+        /// <item><description><b>Rate limit</b>: Up to 100 requests per second.</description></item>
+        /// <item><description><b>Authorization</b>: You must have the eas:CreateServiceRollout permission to call this operation.</description></item>
         /// <item><description><b>Resource ARN</b>: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.</description></item>
-        /// <item><description><b>Pause a rollout</b>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</description></item>
+        /// <item><description><b>Pause rollout</b>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</description></item>
         /// <item><description><b>Monitoring and rollback</b>: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.</description></item>
         /// </list>
         /// </description>
@@ -3520,11 +3536,11 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Mutually exclusive policies</b>: You can select only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. They cannot be used simultaneously.</description></item>
-        /// <item><description><b>Request rate limit</b>: A maximum of 100 requests per second.</description></item>
-        /// <item><description><b>Authorization information</b>: You must have the eas:CreateServiceRollout permission to call this operation.</description></item>
+        /// <item><description><b>Mutually exclusive policies</b>: You can choose only one of the Partition (partition-based rollout) and Batch (batch-based rollout) policies. You cannot use both at the same time.</description></item>
+        /// <item><description><b>Rate limit</b>: Up to 100 requests per second.</description></item>
+        /// <item><description><b>Authorization</b>: You must have the eas:CreateServiceRollout permission to call this operation.</description></item>
         /// <item><description><b>Resource ARN</b>: acs:eas:{#regionId}:{#accountId}:service/{#ServiceName}.</description></item>
-        /// <item><description><b>Pause a rollout</b>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</description></item>
+        /// <item><description><b>Pause rollout</b>: You can pause the rollout process by setting the Paused parameter to true. You can then resume or cancel the rollout by calling the UpdateServiceRollout operation.</description></item>
         /// <item><description><b>Monitoring and rollback</b>: Continuously monitor service metrics during the rollout to promptly identify and resolve issues. To roll back, adjust the Partition value or delete the rollout policy.</description></item>
         /// </list>
         /// </description>
@@ -3965,7 +3981,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.</para>
+        /// <para>This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4011,7 +4027,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.</para>
+        /// <para>This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4057,7 +4073,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.</para>
+        /// <para>This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4082,7 +4098,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This API allows you to delete a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the provided parameter values are accurate to avoid accidental deletion of important configurations.</para>
+        /// <para>This operation deletes a specific configuration item by specifying the cluster ID, configuration type, service name, and configuration item name. Ensure that the parameter values are accurate to prevent the accidental deletion of important configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4106,7 +4122,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4151,7 +4167,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4196,7 +4212,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4220,7 +4236,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4650,7 +4666,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4707,7 +4723,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4764,7 +4780,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4788,7 +4804,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6573,7 +6589,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a virtual resource group that contains no resources or instances.</para>
+        /// <para>Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6613,7 +6629,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a virtual resource group that contains no resources or instances.</para>
+        /// <para>Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6653,7 +6669,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a virtual resource group that contains no resources or instances.</para>
+        /// <para>Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6672,7 +6688,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a virtual resource group that contains no resources or instances.</para>
+        /// <para>Deletes an existing virtual resource group. You can delete a virtual resource group only when it contains no service tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6809,7 +6825,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the configurations of a stress testing task.</para>
+        /// <para>Retrieves the detailed configuration of a specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6849,7 +6865,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the configurations of a stress testing task.</para>
+        /// <para>Retrieves the detailed configuration of a specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6889,7 +6905,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the configurations of a stress testing task.</para>
+        /// <para>Retrieves the detailed configuration of a specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6908,7 +6924,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries details about the configurations of a stress testing task.</para>
+        /// <para>Retrieves the detailed configuration of a specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6927,7 +6943,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the report of a stress testing task.</para>
+        /// <para>Retrieves the report of a specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6973,7 +6989,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the report of a stress testing task.</para>
+        /// <para>Retrieves the report of a specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7019,7 +7035,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the report of a stress testing task.</para>
+        /// <para>Retrieves the report of a specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7038,7 +7054,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the report of a stress testing task.</para>
+        /// <para>Retrieves the report of a specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7293,7 +7309,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a list of endpoints of service groups.</para>
+        /// <para>Retrieves a list of group endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7333,7 +7349,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a list of endpoints of service groups.</para>
+        /// <para>Retrieves a list of group endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7373,7 +7389,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a list of endpoints of service groups.</para>
+        /// <para>Retrieves a list of group endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7392,7 +7408,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains a list of endpoints of service groups.</para>
+        /// <para>Retrieves a list of group endpoints.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9929,7 +9945,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches a container service to development mode or exits development mode.</para>
+        /// <para>Enables or disables development mode for a container service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9975,7 +9991,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches a container service to development mode or exits development mode.</para>
+        /// <para>Enables or disables development mode for a container service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10021,7 +10037,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches a container service to development mode or exits development mode.</para>
+        /// <para>Enables or disables development mode for a container service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10040,7 +10056,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Switches a container service to development mode or exits development mode.</para>
+        /// <para>Enables or disables development mode for a container service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11719,7 +11735,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the machine instances in a specified dedicated resource group.</para>
+        /// <para>Retrieves a list of machine instances in a specified dedicated resource group.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11789,6 +11805,10 @@ namespace AlibabaCloud.SDK.Eas20210701
             {
                 query["Sort"] = request.Sort;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskPerformanceLevel))
+            {
+                query["SystemDiskPerformanceLevel"] = request.SystemDiskPerformanceLevel;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Zone))
             {
                 query["Zone"] = request.Zone;
@@ -11815,7 +11835,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the machine instances in a specified dedicated resource group.</para>
+        /// <para>Retrieves a list of machine instances in a specified dedicated resource group.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11885,6 +11905,10 @@ namespace AlibabaCloud.SDK.Eas20210701
             {
                 query["Sort"] = request.Sort;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SystemDiskPerformanceLevel))
+            {
+                query["SystemDiskPerformanceLevel"] = request.SystemDiskPerformanceLevel;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Zone))
             {
                 query["Zone"] = request.Zone;
@@ -11911,7 +11935,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the machine instances in a specified dedicated resource group.</para>
+        /// <para>Retrieves a list of machine instances in a specified dedicated resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11930,7 +11954,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the machine instances in a specified dedicated resource group.</para>
+        /// <para>Retrieves a list of machine instances in a specified dedicated resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12428,7 +12452,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12473,7 +12497,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12518,7 +12542,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12542,7 +12566,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Before calling this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS).</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14541,7 +14565,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a specified stress testing task.</para>
+        /// <para>Stops the specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14581,7 +14605,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a specified stress testing task.</para>
+        /// <para>Stops the specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14621,7 +14645,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a specified stress testing task.</para>
+        /// <para>Stops the specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14640,7 +14664,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a specified stress testing task.</para>
+        /// <para>Stops the specified stress testing task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16079,7 +16103,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling status of a machine instance in a dedicated resource group.</para>
+        /// <para>Updates the scheduling status of machine instances in a dedicated resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16102,6 +16126,10 @@ namespace AlibabaCloud.SDK.Eas20210701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Action))
             {
                 body["Action"] = request.Action;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewDiskPerformanceLevel))
+            {
+                body["NewDiskPerformanceLevel"] = request.NewDiskPerformanceLevel;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewDiskSize))
             {
@@ -16133,7 +16161,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling status of a machine instance in a dedicated resource group.</para>
+        /// <para>Updates the scheduling status of machine instances in a dedicated resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16156,6 +16184,10 @@ namespace AlibabaCloud.SDK.Eas20210701
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Action))
             {
                 body["Action"] = request.Action;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewDiskPerformanceLevel))
+            {
+                body["NewDiskPerformanceLevel"] = request.NewDiskPerformanceLevel;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NewDiskSize))
             {
@@ -16187,7 +16219,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling status of a machine instance in a dedicated resource group.</para>
+        /// <para>Updates the scheduling status of machine instances in a dedicated resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16206,7 +16238,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the scheduling status of a machine instance in a dedicated resource group.</para>
+        /// <para>Updates the scheduling status of machine instances in a dedicated resource group.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16835,12 +16867,12 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attributes of a service instance. Currently, only service instance isolation is supported.</para>
+        /// <para>Updates the attributes of a service instance. Currently, only isolating service instances is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16900,12 +16932,12 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attributes of a service instance. Currently, only service instance isolation is supported.</para>
+        /// <para>Updates the attributes of a service instance. Currently, only isolating service instances is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16965,12 +16997,12 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attributes of a service instance. Currently, only service instance isolation is supported.</para>
+        /// <para>Updates the attributes of a service instance. Currently, only isolating service instances is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16989,12 +17021,12 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the attributes of a service instance. Currently, only service instance isolation is supported.</para>
+        /// <para>Updates the attributes of a service instance. Currently, only isolating service instances is supported.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para><em>Make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of Elastic Algorithm Service (EAS) before you call this operation.</em>*</para>
+        /// <para><em>Before you call this operation, make sure that you fully understand the billing methods and <a href="https://help.aliyun.com/document_detail/144261.html">pricing</a> of EAS.</em>*</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17301,7 +17333,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a service rollout plan.</para>
+        /// <para>Updates the service rollout plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17311,8 +17343,8 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <item><description><b>Provide at least one parameter</b>: You must specify at least one of the Partition, Batch, or Paused parameters in the request.</description></item>
         /// <item><description><b>Mutually exclusive policies</b>: You cannot provide both Partition and Batch configurations at the same time.</description></item>
         /// <item><description><b>Immediate effect</b>: Updates take effect immediately and affect the ongoing service rollout process.</description></item>
-        /// <item><description><b>Rollback operation</b>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.</description></item>
-        /// <item><description><b>Pause does not affect parameters</b>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</description></item>
+        /// <item><description><b>Rollback operations</b>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.</description></item>
+        /// <item><description><b>Pausing does not affect parameters</b>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17367,7 +17399,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a service rollout plan.</para>
+        /// <para>Updates the service rollout plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17377,8 +17409,8 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <item><description><b>Provide at least one parameter</b>: You must specify at least one of the Partition, Batch, or Paused parameters in the request.</description></item>
         /// <item><description><b>Mutually exclusive policies</b>: You cannot provide both Partition and Batch configurations at the same time.</description></item>
         /// <item><description><b>Immediate effect</b>: Updates take effect immediately and affect the ongoing service rollout process.</description></item>
-        /// <item><description><b>Rollback operation</b>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.</description></item>
-        /// <item><description><b>Pause does not affect parameters</b>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</description></item>
+        /// <item><description><b>Rollback operations</b>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.</description></item>
+        /// <item><description><b>Pausing does not affect parameters</b>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17433,7 +17465,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a service rollout plan.</para>
+        /// <para>Updates the service rollout plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17443,8 +17475,8 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <item><description><b>Provide at least one parameter</b>: You must specify at least one of the Partition, Batch, or Paused parameters in the request.</description></item>
         /// <item><description><b>Mutually exclusive policies</b>: You cannot provide both Partition and Batch configurations at the same time.</description></item>
         /// <item><description><b>Immediate effect</b>: Updates take effect immediately and affect the ongoing service rollout process.</description></item>
-        /// <item><description><b>Rollback operation</b>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.</description></item>
-        /// <item><description><b>Pause does not affect parameters</b>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</description></item>
+        /// <item><description><b>Rollback operations</b>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.</description></item>
+        /// <item><description><b>Pausing does not affect parameters</b>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17464,7 +17496,7 @@ namespace AlibabaCloud.SDK.Eas20210701
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a service rollout plan.</para>
+        /// <para>Updates the service rollout plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17474,8 +17506,8 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// <item><description><b>Provide at least one parameter</b>: You must specify at least one of the Partition, Batch, or Paused parameters in the request.</description></item>
         /// <item><description><b>Mutually exclusive policies</b>: You cannot provide both Partition and Batch configurations at the same time.</description></item>
         /// <item><description><b>Immediate effect</b>: Updates take effect immediately and affect the ongoing service rollout process.</description></item>
-        /// <item><description><b>Rollback operation</b>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires a manual update of the service image.</description></item>
-        /// <item><description><b>Pause does not affect parameters</b>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</description></item>
+        /// <item><description><b>Rollback operations</b>: You can roll back to a previous version by increasing the Partition value. However, this is not triggered automatically and requires you to manually update the service image.</description></item>
+        /// <item><description><b>Pausing does not affect parameters</b>: Pausing the rollout does not change the configured Partition or Batch parameters. It only pauses the execution of the current policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17760,7 +17792,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</para>
+        /// <para>Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17811,7 +17843,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</para>
+        /// <para>Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17862,7 +17894,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</para>
+        /// <para>Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17886,7 +17918,7 @@ namespace AlibabaCloud.SDK.Eas20210701
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the traffic mirroring configuration for a service. Before you call this operation, you must enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</para>
+        /// <para>Updates the traffic mirroring configuration for a service. Before you call this operation, you must first enable traffic mirroring for the target service by calling CreateServiceMirror. If traffic mirroring is not enabled, the InvalidServiceMirror.NotFound error is returned.</para>
         /// </description>
         /// 
         /// <param name="request">

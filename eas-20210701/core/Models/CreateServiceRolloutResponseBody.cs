@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class CreateServiceRolloutResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response message that describes the result of the request.</para>
+        /// <para>The returned message. Describes the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Rollout created successfully</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. It is a unique identifier returned for each request and is used for troubleshooting and tracking.</para>
+        /// <para>The request ID. The unique identifier returned for each request, used for troubleshooting and tracking.</para>
         /// 
         /// <b>Example:</b>
         /// <para>40325405-579C-4D82****</para>

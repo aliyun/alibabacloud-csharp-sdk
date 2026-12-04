@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class CreateResourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster to which the resource group belongs.</para>
+        /// <para>The ID of the cluster where the resource group resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>

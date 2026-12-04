@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class DeleteServiceInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the container in which to restart the process. This parameter is valid only when \<c>SoftRestart\\</c> is set to \<c>true\\</c>.</para>
+        /// <para>The name of the container in which to restart the process. This parameter is valid only when `SoftRestart` is set to `true`.</para>
         /// 
         /// <b>Example:</b>
         /// <para>worker0</para>

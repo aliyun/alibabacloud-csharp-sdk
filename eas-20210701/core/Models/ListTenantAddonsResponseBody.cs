@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public List<ListTenantAddonsResponseBodyAddons> Addons { get; set; }
         public class ListTenantAddonsResponseBodyAddons : TeaModel {
             /// <summary>
-            /// <para>The plugin attributes.</para>
+            /// <para>The plugin properties.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{

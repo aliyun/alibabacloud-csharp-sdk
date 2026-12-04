@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         /// <summary>
         /// <para>Specifies whether to isolate the service instance. After an instance is isolated, it is no longer managed by the controller, and a new instance is created. The isolated instance is used to preserve the state or for debugging. Note: An isolated instance cannot be unisolated. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The instance is isolated.</description></item>
+        /// <item><description>true: Isolates the instance.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,17 +38,17 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>0</para>
+        /// <para>false</para>
         /// </summary>
         [NameInMap("Hibernate")]
         [Validation(Required=false)]
         public bool? Hibernate { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the instance receives traffic. Valid values:</para>
+        /// <para>Specifies whether to receive traffic. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The instance receives traffic.</description></item>
-        /// <item><description>false: The instance does not receive traffic.</description></item>
+        /// <item><description>true: Receives traffic.</description></item>
+        /// <item><description>false: Does not receive traffic.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

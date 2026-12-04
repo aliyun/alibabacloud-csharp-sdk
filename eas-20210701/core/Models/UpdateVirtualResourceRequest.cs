@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         /// <summary>
         /// <para>The list of resources contained in the virtual resource group.</para>
         /// <remarks>
-        /// <para>Notice: If specified, the previous data is overwritten.</para>
+        /// <para>Notice: If specified, the previous data will be overwritten.</notice></para>
         /// </remarks>
         /// </summary>
         [NameInMap("Resources")]
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             /// <summary>
             /// <para>The instance type of the public resource group.</para>
             /// <remarks>
-            /// <para>Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.</para>
+            /// <para>Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The scheduling priority of the resource. A larger value indicates a higher scheduling priority.</para>
+            /// <para>The resource scheduling priority. A larger value indicates a higher scheduling priority.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             /// <summary>
             /// <para>The Lingjun resource quota ID.</para>
             /// <remarks>
-            /// <para>Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.</para>
+            /// <para>Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             /// <summary>
             /// <para>The ID of the dedicated resource group. For more information about how to query the ID of a dedicated resource group, see <a href="https://help.aliyun.com/document_detail/412133.html">ListResources</a>.</para>
             /// <remarks>
-            /// <para>Notice: You must specify exactly one of the following fields: InstanceType, ResourceId, and QuotaId.</para>
+            /// <para>Notice: You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 
             /// <summary>
             /// <para>The maximum price for spot instances in the public resource group.
-            /// <notice>If not specified, spot instances are not used.</para>
+            /// <notice>If this parameter is not specified, spot instances are not used.</notice></para>
             /// 
             /// <b>Example:</b>
             /// <para>10.05</para>

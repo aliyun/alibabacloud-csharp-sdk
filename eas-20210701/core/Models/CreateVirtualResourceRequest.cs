@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class CreateVirtualResourceRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to disable the retention period of preemptible instances.</para>
+        /// <para>Specifies whether to disable the protection period for spot instances.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,17 +20,15 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public bool? DisableSpotProtectionPeriod { get; set; }
 
         /// <summary>
-        /// <para>The resources in the virtual resource group.</para>
+        /// <para>The list of resources included in the virtual resource group.</para>
         /// </summary>
         [NameInMap("Resources")]
         [Validation(Required=false)]
         public List<CreateVirtualResourceRequestResources> Resources { get; set; }
         public class CreateVirtualResourceRequestResources : TeaModel {
             /// <summary>
-            /// <para>The instance type of the public resource group.</para>
-            /// <remarks>
-            /// <para> You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.</para>
-            /// </remarks>
+            /// <para>The instance type of the public resource group.
+            /// <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs.s6-c1m2.xlarge</para>
@@ -40,7 +38,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The priority of resource scheduling. A greater number indicates a higher priority.</para>
+            /// <para>The resource scheduling priority. A larger value indicates a higher scheduling priority.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -50,10 +48,8 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public int? Priority { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Lingjun resource quota.</para>
-            /// <remarks>
-            /// <para> You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.</para>
-            /// </remarks>
+            /// <para>The ID of the Lingjun resource quota.
+            /// <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></para>
             /// 
             /// <b>Example:</b>
             /// <para>quota185lqxxxxxx</para>
@@ -63,7 +59,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string QuotaId { get; set; }
 
             /// <summary>
-            /// <para>The region in which the resource resides.</para>
+            /// <para>The region where the resource resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -73,10 +69,8 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The ID of the dedicated resource group. For information about how to obtain the ID of a dedicated resource group, see <a href="https://help.aliyun.com/document_detail/412133.html">ListResources</a>.</para>
-            /// <remarks>
-            /// <para> You must specify one and only one of the InstanceType, ResourceId, and QuotaId parameters.</para>
-            /// </remarks>
+            /// <para>The ID of the dedicated resource group. For more information about how to query the ID of a dedicated resource group, see <a href="https://help.aliyun.com/document_detail/412133.html">ListResources</a>.
+            /// <notice>You must specify exactly one of the InstanceType, ResourceId, and QuotaId fields.</notice></para>
             /// 
             /// <b>Example:</b>
             /// <para>eas-r-g55ieatgg3buxxxxxx</para>
@@ -86,10 +80,8 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The maximum price of preemptible instances in a public resource group.</para>
-            /// <remarks>
-            /// <para> If you leave this parameter empty, preemptible instances are not used.</para>
-            /// </remarks>
+            /// <para>The maximum price for spot instances in the public resource group.
+            /// <notice>If this parameter is not specified, spot instances are not used.</notice></para>
             /// 
             /// <b>Example:</b>
             /// <para>10.05</para>

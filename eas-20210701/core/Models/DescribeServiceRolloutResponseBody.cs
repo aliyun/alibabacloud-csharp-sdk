@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
                 public DescribeServiceRolloutResponseBodyRolloutStrategyPartition Partition { get; set; }
                 public class DescribeServiceRolloutResponseBodyRolloutStrategyPartition : TeaModel {
                     /// <summary>
-                    /// <para>The partition value. Indicates the number or percentage of old replicas to retain. For example, \&quot;50%\&quot; indicates that 50% of the old replicas are retained.</para>
+                    /// <para>The partition value. Indicates the number or percentage of old replicas to retain. For example, &quot;50%&quot; indicates that 50% of the old replicas are retained.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>50%</para>

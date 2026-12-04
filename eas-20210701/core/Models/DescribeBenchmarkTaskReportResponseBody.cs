@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
 {
     public class DescribeBenchmarkTaskReportResponseBody : TeaModel {
         /// <summary>
-        /// <para>If the value of ReportType is set to RAW, the details about the stress testing report are returned.</para>
+        /// <para>The detailed data of the stress testing report. This parameter is returned when ReportType is set to RAW.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Eas20210701.Models
         public object Data { get; set; }
 
         /// <summary>
-        /// <para>If the value of ReportType is set to Report, the URL of the stress testing report is returned.</para>
+        /// <para>The download URL of the stress testing report. This parameter is returned when ReportType is set to Report.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="http://eas-benchmark.oss-cn-chengdu.aliyuncs.com/summary/benchmark-larec-test-015d-10007.html">http://eas-benchmark.oss-cn-chengdu.aliyuncs.com/summary/benchmark-larec-test-015d-10007.html</a></para>
