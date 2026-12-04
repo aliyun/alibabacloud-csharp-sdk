@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
 {
     public class SetTenantSkillEnabledRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the skill.</para>
+        /// <para>Specifies whether to enable the skills.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

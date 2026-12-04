@@ -10,11 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
 {
     public class SetIdentitySkillAuthRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to automatically install. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: yes</description></item>
-        /// <item><description>false: no</description></item>
-        /// </list>
+        /// <para>Specifies whether to enable automatic installation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -25,7 +21,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public bool? AutoInstall { get; set; }
 
         /// <summary>
-        /// <para>The list of authorized objects.</para>
+        /// <para>The list of authorization objects.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Identities")]
@@ -33,7 +29,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public List<SetIdentitySkillAuthRequestIdentities> Identities { get; set; }
         public class SetIdentitySkillAuthRequestIdentities : TeaModel {
             /// <summary>
-            /// <para>The ID of the authorized object.</para>
+            /// <para>The ID of the authorization object.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -68,11 +64,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string OperationType { get; set; }
 
         /// <summary>
-        /// <para>The skill channel. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>ENTERPRISE: enterprise edition</description></item>
-        /// <item><description>BUSINESS: business edition</description></item>
-        /// </list>
+        /// <para>The skill channel.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

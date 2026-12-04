@@ -20,6 +20,16 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string KeyName { get; set; }
 
         /// <summary>
+        /// <para>The operating system.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>Windows</para>
+        /// </summary>
+        [NameInMap("OsType")]
+        [Validation(Required=false)]
+        public string OsType { get; set; }
+
+        /// <summary>
         /// <para>The page number, starting from 1. If this parameter is not specified or is set to a value less than or equal to 0, the value 1 is used.</para>
         /// 
         /// <b>Example:</b>
@@ -40,12 +50,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The application source. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>MARKET: marketplace applications.</description></item>
-        /// <item><description>TENANT: applications uploaded by the current tenant.</description></item>
-        /// </list>
-        /// <para>If this parameter is not specified, both types of visible applications are queried.</para>
+        /// <para>The application source. MARKET indicates a marketplace application, and TENANT indicates an application uploaded by the current tenant. If this parameter is not specified, both types of visible applications are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>TENANT</para>

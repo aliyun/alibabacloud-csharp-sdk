@@ -10,11 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
 {
     public class SetIdentitySkillSecurityRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable the skill installation permission. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: enabled.</description></item>
-        /// <item><description>false: disabled.</description></item>
-        /// </list>
+        /// <para>Specifies whether to enable skill installation permissions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -57,11 +53,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         }
 
         /// <summary>
-        /// <para>The skill channel. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>ENTERPRISE: enterprise edition.</description></item>
-        /// <item><description>BUSINESS: business edition.</description></item>
-        /// </list>
+        /// <para>The skill channel.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

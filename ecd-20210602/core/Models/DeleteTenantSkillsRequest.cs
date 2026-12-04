@@ -10,11 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
 {
     public class DeleteTenantSkillsRequest : TeaModel {
         /// <summary>
-        /// <para>The skill channel. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>ENTERPRISE: Enterprise edition.</description></item>
-        /// <item><description>BUSINESS: Business edition.</description></item>
-        /// </list>
+        /// <para>The skill channel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ENTERPRISE</para>

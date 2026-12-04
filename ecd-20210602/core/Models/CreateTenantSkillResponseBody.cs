@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the skill.</para>
+        /// <para>The unique identifier of the skill.</para>
         /// 
         /// <b>Example:</b>
         /// <para>s-04rj8mzqj1fu****</para>

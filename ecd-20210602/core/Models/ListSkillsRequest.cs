@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
 {
     public class ListSkillsRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paged query.</para>
+        /// <para>The page number for paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of rows per page in a paged query. Default value: 20.</para>
+        /// <para>The maximum number of rows per page for paging. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public List<string> SkillIds { get; set; }
 
         /// <summary>
-        /// <para>The supply type.</para>
+        /// <para>The supplier type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WUYING</para>

@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string Author { get; set; }
 
             /// <summary>
-            /// <para>The currently effective version number. If no version is effective, an empty value is returned.</para>
+            /// <para>The current effective version number. If no effective version is available, an empty value is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.0.0</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string DefaultVersion { get; set; }
 
             /// <summary>
-            /// <para>The skill description.</para>
+            /// <para>The detailed description of the skill.</para>
             /// 
             /// <b>Example:</b>
             /// <para>This skill is used for****</para>
@@ -133,34 +133,73 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             [Validation(Required=false)]
             public string SkillName { get; set; }
 
+            /// <summary>
+            /// <para>The list of skill versions.</para>
+            /// </summary>
             [NameInMap("SkillVersions")]
             [Validation(Required=false)]
             public List<ListSkillsResponseBodySkillsSkillVersions> SkillVersions { get; set; }
             public class ListSkillsResponseBodySkillsSkillVersions : TeaModel {
+                /// <summary>
+                /// <para>The changelog of the skill version.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>修复已知问题。</para>
+                /// </summary>
                 [NameInMap("ChangeLog")]
                 [Validation(Required=false)]
                 public string ChangeLog { get; set; }
 
+                /// <summary>
+                /// <para>The creation time of the skill version.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0</para>
+                /// </summary>
                 [NameInMap("CreatedAt")]
                 [Validation(Required=false)]
                 public long? CreatedAt { get; set; }
 
+                /// <summary>
+                /// <para>The publish status of the skill version.</para>
+                /// </summary>
                 [NameInMap("PublishStatus")]
                 [Validation(Required=false)]
                 public string PublishStatus { get; set; }
 
+                /// <summary>
+                /// <para>The reason for the security scan failure of the skill version.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>安全扫描未通过。</para>
+                /// </summary>
                 [NameInMap("SecurityScanFailReason")]
                 [Validation(Required=false)]
                 public string SecurityScanFailReason { get; set; }
 
+                /// <summary>
+                /// <para>The security scan score of the skill version.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0</para>
+                /// </summary>
                 [NameInMap("SecurityScanScore")]
                 [Validation(Required=false)]
                 public int? SecurityScanScore { get; set; }
 
+                /// <summary>
+                /// <para>The security scan status of the skill version.</para>
+                /// </summary>
                 [NameInMap("SecurityScanStatus")]
                 [Validation(Required=false)]
                 public string SecurityScanStatus { get; set; }
 
+                /// <summary>
+                /// <para>The skill version number.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1.0.0</para>
+                /// </summary>
                 [NameInMap("Version")]
                 [Validation(Required=false)]
                 public string Version { get; set; }
@@ -168,7 +207,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             }
 
             /// <summary>
-            /// <para>The skill slug identifier, which is user-defined and unique within the tenant dimension.</para>
+            /// <para>The slug identifier of the skill, which is user-defined and unique within a tenant.</para>
             /// 
             /// <b>Example:</b>
             /// <para>find-skills****</para>
@@ -178,7 +217,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string Slug { get; set; }
 
             /// <summary>
-            /// <para>The source marketplace code.</para>
+            /// <para>The code of the source market.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CLAWHUB</para>
@@ -188,7 +227,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string SourceMarket { get; set; }
 
             /// <summary>
-            /// <para>The source marketplace name.</para>
+            /// <para>The name of the source market.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ClawHub</para>
@@ -198,7 +237,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string SourceMarketName { get; set; }
 
             /// <summary>
-            /// <para>The supply type.</para>
+            /// <para>The supplier type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TENANT</para>
@@ -207,14 +246,26 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             [Validation(Required=false)]
             public string SupplierType { get; set; }
 
+            /// <summary>
+            /// <para>The list of agent tags that support this skill.</para>
+            /// </summary>
             [NameInMap("SupportAgentList")]
             [Validation(Required=false)]
             public List<ListSkillsResponseBodySkillsSupportAgentList> SupportAgentList { get; set; }
             public class ListSkillsResponseBodySkillsSupportAgentList : TeaModel {
+                /// <summary>
+                /// <para>The agent tag ID.</para>
+                /// </summary>
                 [NameInMap("TagId")]
                 [Validation(Required=false)]
                 public string TagId { get; set; }
 
+                /// <summary>
+                /// <para>The agent tag value.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>JVSClaw</para>
+                /// </summary>
                 [NameInMap("TagValue")]
                 [Validation(Required=false)]
                 public string TagValue { get; set; }
@@ -224,7 +275,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         }
 
         /// <summary>
-        /// <para>The total number of query results.</para>
+        /// <para>The total number of results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>

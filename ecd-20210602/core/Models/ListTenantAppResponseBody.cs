@@ -110,11 +110,11 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string AutoInstallType { get; set; }
 
             /// <summary>
-            /// <para>The new automatic installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:</para>
+            /// <para>The new auto-installation scope policy. Use this field together with AuthType to determine the authorization dimension. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>0: Automatically install for all visible users or resource groups.</description></item>
             /// <item><description>1: Automatically install for some visible users or resource groups.</description></item>
-            /// <item><description>2: Disable automatic installation.</description></item>
+            /// <item><description>2: Disable auto-installation.</description></item>
             /// <item><description>99: Unknown policy.</description></item>
             /// </list>
             /// <para>This field describes the configuration scope and does not indicate that the installation has been completed on the endpoint.</para>
@@ -329,11 +329,11 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public int? InstallMode { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether elevated privilege installation is configured. This does not indicate the administrator identity of the caller.</para>
+            /// <para>Specifies whether privileged installation is configured. This does not indicate the administrator identity of the caller.</para>
             /// <para>Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Elevated privilege installation is configured.</description></item>
-            /// <item><description>false: Elevated privilege installation is not configured.</description></item>
+            /// <item><description>true: Privileged installation is configured.</description></item>
+            /// <item><description>false: Privileged installation is not configured.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -466,6 +466,13 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public double? OriginalPrice { get; set; }
 
             /// <summary>
+            /// <para>The distribution.</para>
+            /// </summary>
+            [NameInMap("OsDistributions")]
+            [Validation(Required=false)]
+            public List<string> OsDistributions { get; set; }
+
+            /// <summary>
             /// <para>The operating system type of the application.</para>
             /// <para>Valid values:</para>
             /// <list type="bullet">
@@ -533,7 +540,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string PublishDate { get; set; }
 
             /// <summary>
-            /// <para>The customer scope of the application.</para>
+            /// <para>The target customer scope of the application.</para>
             /// <para>Valid values:</para>
             /// <list type="bullet">
             /// <item><description>ENT: Enterprise.</description></item>
@@ -589,12 +596,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string SilenceDeleteParam { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether silent installtion is supported. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>0: Not supported.</description></item>
-            /// <item><description>1: Supported.</description></item>
-            /// </list>
-            /// <para>This field indicates the application capability and does not represent the actual installation execute result.</para>
+            /// <para>Indicates whether silent installtion is supported. A value of 0 indicates that silent installtion is not supported. A value of 1 indicates that silent installtion is supported. This field indicates the application capability and does not represent the actual installation execute result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -604,7 +606,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public int? SilenceFlag { get; set; }
 
             /// <summary>
-            /// <para>The silent installtion parameters, used by the corresponding installation flow.</para>
+            /// <para>The silent installtion parameter, which is used in the corresponding installation flow.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/quiet</para>
@@ -624,11 +626,12 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public long? Size { get; set; }
 
             /// <summary>
-            /// <para>The application source. Valid values:</para>
+            /// <para>The application source.</para>
+            /// <para>Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>MARKET: Alibaba Cloud Marketplace application.</description></item>
-            /// <item><description>TENANT: Tenant-uploaded application.</description></item>
-            /// <item><description>UNKNOWN: Unknown source.</description></item>
+            /// <item><description>MARKET: marketplace application.</description></item>
+            /// <item><description>TENANT: tenant-uploaded application.</description></item>
+            /// <item><description>UNKNOWN: unknown source.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -639,7 +642,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string SourceType { get; set; }
 
             /// <summary>
-            /// <para>The start time of the application authorization. The value is returned as a string with time zone information, in the format of date, the letter T, hours-minutes-seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.</para>
+            /// <para>The start time of the application authorization. The value is returned as a string with a time zone, which contains the date, the letter T, hours, minutes, seconds, 3-digit milliseconds, and a time zone offset without colons. The +0000 in the example indicates UTC. This field may be empty or not returned if no value is available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-07T00:00:00.000+0000</para>
@@ -649,7 +652,8 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The application status. This field does not represent the installation status on the endpoint. Valid values:</para>
+            /// <para>The application status. This field does not represent the installation status on the endpoint.</para>
+            /// <para>Valid values:</para>
             /// <list type="bullet">
             /// <item><description>NORMAL: Normal.</description></item>
             /// <item><description>DELETE: Deleted.</description></item>
@@ -657,7 +661,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             /// <item><description>DISABLE: All versions are unavailable.</description></item>
             /// <item><description>UNKNOWN: Unknown status.</description></item>
             /// </list>
-            /// <para><b>The following historical statuses from the sandbox packaging and publishing process are deprecated. Do not use them: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).</b></para>
+            /// <para><b>The following historical statuses from the sandbox packaging and publishing process are deprecated and must not be used: UNPACKED (not packaged), TESTING (packaged, pending testing), UNPUBLISHED (testing completed, not published), PUBLISHED (published).</b></para>
             /// 
             /// <b>Example:</b>
             /// <para>NORMAL</para>
@@ -677,12 +681,13 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string SubAppType { get; set; }
 
             /// <summary>
-            /// <para>The secondary source of the application. Valid values:</para>
+            /// <para>The secondary source of the application.</para>
+            /// <para>Valid values:</para>
             /// <list type="bullet">
             /// <item><description>ALI_MARKET: Alibaba Cloud Marketplace.</description></item>
-            /// <item><description>ISV: Independent software vendor.</description></item>
-            /// <item><description>OPS: Operations channel.</description></item>
-            /// <item><description>UNKNOWN: Unknown source.</description></item>
+            /// <item><description>ISV: independent software vendor.</description></item>
+            /// <item><description>OPS: operations channel.</description></item>
+            /// <item><description>UNKNOWN: unknown source.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -802,7 +807,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The actual page number of the query.</para>
+        /// <para>The actual query page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -832,12 +837,13 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was processed successfully. Valid values:</para>
+        /// <para>Indicates whether the request was processed successfully. A value of true indicates success. A value of false indicates failure.</para>
+        /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Succeeded.</description></item>
-        /// <item><description>false: Failed.</description></item>
+        /// <item><description>true</description></item>
+        /// <item><description>false</description></item>
         /// </list>
-        /// <para>Refer to the corresponding field descriptions for specific business meanings.</para>
+        /// <para>For specific business meanings, refer to the corresponding field descriptions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

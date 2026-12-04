@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string ApiKey { get; set; }
 
         /// <summary>
-        /// <para>The description of the skill. Maximum length: 500 characters.</para>
+        /// <para>The detailed description of the skill. A maximum of 500 characters are supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>This skill is used for****</para>
@@ -41,6 +41,9 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
 
         /// <summary>
         /// <para>The environment variables.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;key&quot;:&quot;value&quot;}</para>
         /// </summary>
         [NameInMap("EnvVars")]
         [Validation(Required=false)]
@@ -57,11 +60,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string IconETag { get; set; }
 
         /// <summary>
-        /// <para>The skill channel. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>ENTERPRISE: Enterprise Edition.</description></item>
-        /// <item><description>BUSINESS: Business Edition.</description></item>
-        /// </list>
+        /// <para>The skill channel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BUSINESS</para>
@@ -88,7 +87,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string SkillVersion { get; set; }
 
         /// <summary>
-        /// <para>The slug identifier of the skill. This parameter is user-defined and must be unique within the tenant.</para>
+        /// <para>The skill slug identifier, which is user-defined and unique at the tenant level.</para>
         /// 
         /// <b>Example:</b>
         /// <para>find-skills****</para>
@@ -98,7 +97,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string Slug { get; set; }
 
         /// <summary>
-        /// <para>The file parsing task key.</para>
+        /// <para>The key of the file parsing task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E1CF3D69-529D-****</para>

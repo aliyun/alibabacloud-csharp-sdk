@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "ecd";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("ecd", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -243,7 +246,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes skills in batches.</para>
+        /// <para>Deletes multiple skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -289,7 +292,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes skills in batches.</para>
+        /// <para>Deletes multiple skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -335,7 +338,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes skills in batches.</para>
+        /// <para>Deletes multiple skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -353,7 +356,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes skills in batches.</para>
+        /// <para>Deletes multiple skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -371,12 +374,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a temporary OSS token for authentication.</para>
+        /// <para>Retrieves temporary OSS token credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The obtained SecurityToken is valid for 15 minutes.</para>
+        /// <para>The retrieved SecurityToken is valid for 15 minutes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -418,12 +421,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a temporary OSS token for authentication.</para>
+        /// <para>Retrieves temporary OSS token credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The obtained SecurityToken is valid for 15 minutes.</para>
+        /// <para>The retrieved SecurityToken is valid for 15 minutes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -465,12 +468,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a temporary OSS token for authentication.</para>
+        /// <para>Retrieves temporary OSS token credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The obtained SecurityToken is valid for 15 minutes.</para>
+        /// <para>The retrieved SecurityToken is valid for 15 minutes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -488,12 +491,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a temporary OSS token for authentication.</para>
+        /// <para>Retrieves temporary OSS token credentials.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The obtained SecurityToken is valid for 15 minutes.</para>
+        /// <para>The retrieved SecurityToken is valid for 15 minutes.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -651,12 +654,204 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of identities for which security policies are enabled.</para>
+        /// <para>Queries a list of cloud desktops based on application control rules.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListGlobalDesktopRuleRelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListGlobalDesktopRuleRelResponse
+        /// </returns>
+        public ListGlobalDesktopRuleRelResponse ListGlobalDesktopRuleRelWithOptions(ListGlobalDesktopRuleRelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizRegionId))
+            {
+                body["BizRegionId"] = request.BizRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Bound))
+            {
+                body["Bound"] = request.Bound;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessChannel))
+            {
+                body["BusinessChannel"] = request.BusinessChannel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopId))
+            {
+                body["DesktopId"] = request.DesktopId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopName))
+            {
+                body["DesktopName"] = request.DesktopName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopStatus))
+            {
+                body["DesktopStatus"] = request.DesktopStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
+            {
+                body["RuleId"] = request.RuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleType))
+            {
+                body["RuleType"] = request.RuleType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListGlobalDesktopRuleRel",
+                Version = "2021-06-02",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListGlobalDesktopRuleRelResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of cloud desktops based on application control rules.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListGlobalDesktopRuleRelRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListGlobalDesktopRuleRelResponse
+        /// </returns>
+        public async Task<ListGlobalDesktopRuleRelResponse> ListGlobalDesktopRuleRelWithOptionsAsync(ListGlobalDesktopRuleRelRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizRegionId))
+            {
+                body["BizRegionId"] = request.BizRegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Bound))
+            {
+                body["Bound"] = request.Bound;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BusinessChannel))
+            {
+                body["BusinessChannel"] = request.BusinessChannel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopId))
+            {
+                body["DesktopId"] = request.DesktopId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopName))
+            {
+                body["DesktopName"] = request.DesktopName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopStatus))
+            {
+                body["DesktopStatus"] = request.DesktopStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
+            {
+                body["PageNumber"] = request.PageNumber;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                body["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
+            {
+                body["RuleId"] = request.RuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleType))
+            {
+                body["RuleType"] = request.RuleType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListGlobalDesktopRuleRel",
+                Version = "2021-06-02",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListGlobalDesktopRuleRelResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of cloud desktops based on application control rules.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListGlobalDesktopRuleRelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListGlobalDesktopRuleRelResponse
+        /// </returns>
+        public ListGlobalDesktopRuleRelResponse ListGlobalDesktopRuleRel(ListGlobalDesktopRuleRelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListGlobalDesktopRuleRelWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries a list of cloud desktops based on application control rules.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListGlobalDesktopRuleRelRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListGlobalDesktopRuleRelResponse
+        /// </returns>
+        public async Task<ListGlobalDesktopRuleRelResponse> ListGlobalDesktopRuleRelAsync(ListGlobalDesktopRuleRelRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListGlobalDesktopRuleRelWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the identities for which security policies are enabled.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The resource type supports only cloud computers.</para>
+        /// <para>Only cloud desktops are supported as the resource type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -706,12 +901,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of identities for which security policies are enabled.</para>
+        /// <para>Queries the identities for which security policies are enabled.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The resource type supports only cloud computers.</para>
+        /// <para>Only cloud desktops are supported as the resource type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -761,12 +956,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of identities for which security policies are enabled.</para>
+        /// <para>Queries the identities for which security policies are enabled.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The resource type supports only cloud computers.</para>
+        /// <para>Only cloud desktops are supported as the resource type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -784,12 +979,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of identities for which security policies are enabled.</para>
+        /// <para>Queries the identities for which security policies are enabled.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The resource type supports only cloud computers.</para>
+        /// <para>Only cloud desktops are supported as the resource type.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -812,7 +1007,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Authorized objects support only cloud computers.</para>
+        /// <para>Only cloud computers are supported as authorized objects.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -871,7 +1066,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Authorized objects support only cloud computers.</para>
+        /// <para>Only cloud computers are supported as authorized objects.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -930,7 +1125,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Authorized objects support only cloud computers.</para>
+        /// <para>Only cloud computers are supported as authorized objects.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -953,7 +1148,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Authorized objects support only cloud computers.</para>
+        /// <para>Only cloud computers are supported as authorized objects.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -971,7 +1166,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of skills.</para>
+        /// <para>Queries a list of skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1033,7 +1228,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of skills.</para>
+        /// <para>Queries a list of skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1095,7 +1290,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of skills.</para>
+        /// <para>Queries a list of skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1113,7 +1308,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of skills.</para>
+        /// <para>Queries a list of skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1136,13 +1331,13 @@ namespace AlibabaCloud.SDK.Ecd20210602
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.</para>
+        /// <para>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.</para>
         /// <list type="bullet">
-        /// <item><description><b>Application identity</b>: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.</description></item>
+        /// <item><description><b>Application identity</b>: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.</description></item>
         /// <item><description><b>Authorization scope</b>: DistributeType is used together with AuthType. For example, <c>AuthType=auth_type_user</c> and <c>DistributeType=ALL</c> indicate that the application is allocated to all users on a per-user dimension.</description></item>
         /// <item><description><b>Auto-installation</b>: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.</description></item>
         /// <item><description><b>Partial auto-installation</b>: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.</description></item>
-        /// <item><description><b>Capabilities and execution results</b>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.</description></item>
+        /// <item><description><b>Capabilities and execution results</b>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.</description></item>
         /// <item><description><b>Optional information</b>: Information such as timestamps may be empty.</description></item>
         /// <item><description><b>Compatibility handling</b>: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.</description></item>
         /// </list>
@@ -1165,6 +1360,10 @@ namespace AlibabaCloud.SDK.Ecd20210602
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyName))
             {
                 query["KeyName"] = request.KeyName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OsType))
+            {
+                query["OsType"] = request.OsType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
             {
@@ -1204,13 +1403,13 @@ namespace AlibabaCloud.SDK.Ecd20210602
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.</para>
+        /// <para>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.</para>
         /// <list type="bullet">
-        /// <item><description><b>Application identity</b>: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.</description></item>
+        /// <item><description><b>Application identity</b>: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.</description></item>
         /// <item><description><b>Authorization scope</b>: DistributeType is used together with AuthType. For example, <c>AuthType=auth_type_user</c> and <c>DistributeType=ALL</c> indicate that the application is allocated to all users on a per-user dimension.</description></item>
         /// <item><description><b>Auto-installation</b>: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.</description></item>
         /// <item><description><b>Partial auto-installation</b>: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.</description></item>
-        /// <item><description><b>Capabilities and execution results</b>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.</description></item>
+        /// <item><description><b>Capabilities and execution results</b>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.</description></item>
         /// <item><description><b>Optional information</b>: Information such as timestamps may be empty.</description></item>
         /// <item><description><b>Compatibility handling</b>: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.</description></item>
         /// </list>
@@ -1233,6 +1432,10 @@ namespace AlibabaCloud.SDK.Ecd20210602
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.KeyName))
             {
                 query["KeyName"] = request.KeyName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OsType))
+            {
+                query["OsType"] = request.OsType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
             {
@@ -1272,13 +1475,13 @@ namespace AlibabaCloud.SDK.Ecd20210602
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.</para>
+        /// <para>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.</para>
         /// <list type="bullet">
-        /// <item><description><b>Application identity</b>: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.</description></item>
+        /// <item><description><b>Application identity</b>: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.</description></item>
         /// <item><description><b>Authorization scope</b>: DistributeType is used together with AuthType. For example, <c>AuthType=auth_type_user</c> and <c>DistributeType=ALL</c> indicate that the application is allocated to all users on a per-user dimension.</description></item>
         /// <item><description><b>Auto-installation</b>: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.</description></item>
         /// <item><description><b>Partial auto-installation</b>: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.</description></item>
-        /// <item><description><b>Capabilities and execution results</b>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.</description></item>
+        /// <item><description><b>Capabilities and execution results</b>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.</description></item>
         /// <item><description><b>Optional information</b>: Information such as timestamps may be empty.</description></item>
         /// <item><description><b>Compatibility handling</b>: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.</description></item>
         /// </list>
@@ -1304,13 +1507,13 @@ namespace AlibabaCloud.SDK.Ecd20210602
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific device.</para>
+        /// <para>The query scope is determined by the caller identity and includes applications uploaded by the current tenant and marketplace applications that the tenant is authorized to view. The visibility of marketplace applications is subject to authorization and display policy restrictions. The authorization and auto-installation information in the list represents application configurations and does not indicate the actual installation result on a specific terminal.</para>
         /// <list type="bullet">
-        /// <item><description><b>Application identity</b>: Id is a numeric application ID, and AppUid is a character string UID. The two cannot be used interchangeably.</description></item>
+        /// <item><description><b>Application identity</b>: Id is the numeric application ID, and AppUid is the string UID. The two cannot be used interchangeably.</description></item>
         /// <item><description><b>Authorization scope</b>: DistributeType is used together with AuthType. For example, <c>AuthType=auth_type_user</c> and <c>DistributeType=ALL</c> indicate that the application is allocated to all users on a per-user dimension.</description></item>
         /// <item><description><b>Auto-installation</b>: AutoInstallmentType specifies the auto-installation scope policy, which is used to distinguish between full, partial, or disabled auto-installation.</description></item>
         /// <item><description><b>Partial auto-installation</b>: When AutoInstallmentType is set to 1, use SetAutoInstallUser or SetAutoInstallDesktop to configure specific users or cloud desktops. OperationType=1 indicates enabled, and OperationType=2 indicates disabled. ListTenantApp only returns configurations and does not modify auto-installation settings.</description></item>
-        /// <item><description><b>Capabilities and execution results</b>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a device, use the corresponding execution result query capability.</description></item>
+        /// <item><description><b>Capabilities and execution results</b>: The silent installation capability is application metadata returned in the response. To determine the actual installation or execution result on a terminal, use the corresponding execution result query capability.</description></item>
         /// <item><description><b>Optional information</b>: Information such as timestamps may be empty.</description></item>
         /// <item><description><b>Compatibility handling</b>: Extension information and subtype do not use closed enumerations. Clients should ignore unrecognized extension fields and be compatible with new enumeration values.</description></item>
         /// </list>
@@ -1459,12 +1662,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets skill permissions for an identity.</para>
+        /// <para>Configures skill authorization for identities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The authorized object supports only cloud computers.</para>
+        /// <para>Only cloud computers are supported as authorization objects.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1522,12 +1725,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets skill permissions for an identity.</para>
+        /// <para>Configures skill authorization for identities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The authorized object supports only cloud computers.</para>
+        /// <para>Only cloud computers are supported as authorization objects.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1585,12 +1788,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets skill permissions for an identity.</para>
+        /// <para>Configures skill authorization for identities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The authorized object supports only cloud computers.</para>
+        /// <para>Only cloud computers are supported as authorization objects.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1608,12 +1811,12 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets skill permissions for an identity.</para>
+        /// <para>Configures skill authorization for identities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The authorized object supports only cloud computers.</para>
+        /// <para>Only cloud computers are supported as authorization objects.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1631,7 +1834,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the security policy for identity skills.</para>
+        /// <para>Configures the identity skill security policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1686,7 +1889,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the security policy for identity skills.</para>
+        /// <para>Configures the identity skill security policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1741,7 +1944,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the security policy for identity skills.</para>
+        /// <para>Configures the identity skill security policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1764,7 +1967,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the security policy for identity skills.</para>
+        /// <para>Configures the identity skill security policy.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -1787,7 +1990,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the enabling status of skills at the tenant level.</para>
+        /// <para>Sets the enablement status of skills for a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1837,7 +2040,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the enabling status of skills at the tenant level.</para>
+        /// <para>Sets the enablement status of skills for a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1887,7 +2090,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the enabling status of skills at the tenant level.</para>
+        /// <para>Sets the enablement status of skills for a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1905,7 +2108,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the enabling status of skills at the tenant level.</para>
+        /// <para>Sets the enablement status of skills for a tenant.</para>
         /// </summary>
         /// 
         /// <param name="request">

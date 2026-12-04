@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string AccessKeyId { get; set; }
 
         /// <summary>
-        /// <para>The STS temporary AccessKey secret.</para>
+        /// <para>The temporary STS AccessKey Secret.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9EStV7fgkSQsPuBi576EmNQXLxJGddL2EGyX********</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string AccessKeySecret { get; set; }
 
         /// <summary>
-        /// <para>The logical OSS bucket name.</para>
+        /// <para>The name of the logical OSS bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>prod-wy-*****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string ObjectKeyPrefix { get; set; }
 
         /// <summary>
-        /// <para>The region to which the current OSS bucket belongs.</para>
+        /// <para>The region of the current OSS bucket.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss-cn-hangzhou</para>

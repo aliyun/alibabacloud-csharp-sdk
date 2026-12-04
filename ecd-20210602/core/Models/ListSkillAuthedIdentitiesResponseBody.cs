@@ -17,11 +17,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public List<ListSkillAuthedIdentitiesResponseBodyIdentities> Identities { get; set; }
         public class ListSkillAuthedIdentitiesResponseBodyIdentities : TeaModel {
             /// <summary>
-            /// <para>Indicates whether automatic installation is enabled. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>true: Automatic installation is enabled.</description></item>
-            /// <item><description>false: Automatic installation is disabled.</description></item>
-            /// </list>
+            /// <para>Indicates whether automatic installation is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -53,7 +49,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

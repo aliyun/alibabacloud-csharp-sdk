@@ -10,18 +10,24 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
 {
     public class GetParseProgressResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data object for parsing the skill package.</para>
+        /// <para>The response data object of the skill package parsing task.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetParseProgressResponseBodyData Data { get; set; }
         public class GetParseProgressResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The skill description.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>This skill is used for****</para>
+            /// </summary>
             [NameInMap("Description")]
             [Validation(Required=false)]
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The error code returned when an execution exception occurs.</para>
+            /// <para>The error code returned when an exception occurs during execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Package.ReadFailed</para>
@@ -31,7 +37,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The error message returned when an execution exception occurs.</para>
+            /// <para>The error message returned when an exception occurs during execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Failed to read skill package</para>
@@ -40,10 +46,19 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             [Validation(Required=false)]
             public string ErrorMessage { get; set; }
 
+            /// <summary>
+            /// <para>The list of environment variable names required by the skill.</para>
+            /// </summary>
             [NameInMap("RequiredEnvVars")]
             [Validation(Required=false)]
             public List<string> RequiredEnvVars { get; set; }
 
+            /// <summary>
+            /// <para>Specifies whether the skill requires an API key.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
             [NameInMap("RequiresApiKey")]
             [Validation(Required=false)]
             public bool? RequiresApiKey { get; set; }
@@ -59,7 +74,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string SkillName { get; set; }
 
             /// <summary>
-            /// <para>The skill slug identifier. This is user-defined and unique within the tenant dimension.</para>
+            /// <para>The slug identifier of the skill. It is user-defined and unique within a tenant.</para>
             /// 
             /// <b>Example:</b>
             /// <para>admapix******</para>
@@ -69,12 +84,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string Slug { get; set; }
 
             /// <summary>
-            /// <para>The task status. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>PARSING_METADATA: parsing in progress.</description></item>
-            /// <item><description>COMPLETED: completed.</description></item>
-            /// <item><description>FAILED: failed.</description></item>
-            /// </list>
+            /// <para>The task status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETED</para>
@@ -84,7 +94,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The task key for parsing the skill package.</para>
+            /// <para>The task key of the skill package parsing task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2E7D8B71-2677-1B4C-9E25-A88B9C5******</para>
