@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class DescribeAICallDetailsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of AI invocation details on the current page. If no records exist, an empty array is returned.</para>
+        /// <para>The list of AI invocation details on the current page. If no records are found, an empty array is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[]</para>
@@ -33,7 +33,26 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string AgentType { get; set; }
 
             /// <summary>
-            /// <para>The invocation status. Valid values: SUCCESS (successful, HTTP 2xx), RATE_LIMITED (throttled, HTTP 429), TIMEOUT (timed out, HTTP 504), and FAILED (other failure statuses).</para>
+            /// <para>The ID of the batch task to which the invocation belongs. Multiple sub-requests under the same task share the same BatchId.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>batch-wy-7022562562d7497d808cf9e05c607fcd</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("BatchId")]
+            [Validation(Required=false)]
+            public string BatchId { get; set; }
+
+            /// <summary>
+            /// <para>The invocation status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>SUCCESS: The invocation is successful (HTTP 2xx).</description></item>
+            /// <item><description>RATE_LIMITED: The invocation is throttled (429).</description></item>
+            /// <item><description>TIMEOUT: The invocation times out (504).</description></item>
+            /// <item><description>FAILED: The invocation fails due to other reasons.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>SUCCESS</para>
@@ -43,7 +62,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string CallStatus { get; set; }
 
             /// <summary>
-            /// <para>The time of the model invocation log, in ISO 8601 format and UTC+08:00 time zone.</para>
+            /// <para>The time of the model invocation log, in the ISO 8601 standard and UTC+08:00 time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-11-05T12:30:00+08:00</para>
@@ -53,7 +72,21 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string CallTime { get; set; }
 
             /// <summary>
-            /// <para>The latency of the first token, in milliseconds. If the invocation fails or no first token data exists, this parameter is empty.</para>
+            /// <para>The source type of the invocation. This is not the success or failure status.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>REALTIME: real-time invocation;
+            /// BATCH: batch invocation</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("CallType")]
+            [Validation(Required=false)]
+            public string CallType { get; set; }
+
+            /// <summary>
+            /// <para>The latency of the first token, in milliseconds. If the invocation fails or no first token data is available, this parameter is empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>620</para>
@@ -89,7 +122,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public int? HttpStatusCode { get; set; }
 
             /// <summary>
-            /// <para>The number of original input tokens. If no valid data exists, this parameter is empty.</para>
+            /// <para>The number of original input tokens. If no valid data is available, this parameter is empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1200</para>
@@ -128,7 +161,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string Model { get; set; }
 
             /// <summary>
-            /// <para>The actual deducted points matched, returned as a decimal string. A true zero value is returned as 0. If no match is found or the query fails, this parameter is not returned. Do not treat a missing value as zero.</para>
+            /// <para>The actual deducted points that are matched, returned as a decimal string. A true zero value is returned as 0. If no match is found or the query fails, this parameter is not returned. Do not treat a missing value as zero.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.28896</para>
@@ -141,7 +174,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string Points { get; set; }
 
             /// <summary>
-            /// <para>The point breakdown of the matched deduction record for this invocation, which comes from the same record as Points. If valid details are missing, this object is not returned. If the object exists, all five point types are returned. The sum of the five point types equals Points, and a true zero value is returned as the string 0.</para>
+            /// <para>The point composition of the matched deduction record for this invocation, which comes from the same record as Points. If valid details are missing, this object is not returned. If the object exists, all five point items are returned. The sum of the five items equals Points, and a true zero value is returned as the string 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;NormalInput&quot;:&quot;0.02&quot;,&quot;Output&quot;:&quot;0.1&quot;,&quot;ImplicitCacheHit&quot;:&quot;0&quot;,&quot;ExplicitCacheCreation&quot;:&quot;0.15&quot;,&quot;ExplicitCacheHit&quot;:&quot;0.01896&quot;}</para>
@@ -206,7 +239,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             }
 
             /// <summary>
-            /// <para>The request ID of the AI gateway invocation, which is different from the request ID of the outer API operation.</para>
+            /// <para>The request ID of the AI gateway invocation. This ID is different from the request ID of the outer API operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>model-call-example-001</para>
@@ -216,7 +249,20 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string RequestId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who initiated the model invocation. If no valid data exists, this parameter is empty.</para>
+            /// <para>The upstream request ID of a single sub-request, which corresponds to response.request_id in the batch result file. This ID is used to associate results and troubleshoot upstream issues.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>6f159282-52b7-4abf-b37b-b4ccbc96d43a</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("UpstreamRequestId")]
+            [Validation(Required=false)]
+            public string UpstreamRequestId { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the user who initiated the model invocation. If no valid data is available, this parameter is empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>wy-example-001</para>
@@ -251,7 +297,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The actual end time of the query, in ISO 8601 format and UTC+08:00 time zone. Reuse this value when you turn pages.</para>
+        /// <para>The actual end time of the query, in the ISO 8601 standard and UTC+08:00 time zone. Reuse this value when you turn pages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-11-06T00:00:00+08:00</para>
@@ -261,7 +307,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string QueryEndTime { get; set; }
 
         /// <summary>
-        /// <para>The actual start time of the query, in ISO 8601 format and UTC+08:00 time zone. Reuse this value when you turn pages.</para>
+        /// <para>The actual start time of the query, in the ISO 8601 standard and UTC+08:00 time zone. Reuse this value when you turn pages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-11-05T00:00:00+08:00</para>

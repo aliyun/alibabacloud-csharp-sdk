@@ -101,9 +101,9 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 /// </description></item>
                 /// <item><description>RootDiskSize (GiB): 80</description></item>
                 /// <item><description>RootDiskCategory: [Enum] <list type="bullet">
-                /// <item><description>cloud_efficiency (ultra cloud disk)</description></item>
-                /// <item><description>cloud_auto (ESSD AutoPL cloud disk)</description></item>
-                /// <item><description>cloud_essd (enhanced standard SSD, supported only by specific instance types)</description></item>
+                /// <item><description>cloud_efficiency (Ultra cloud disk)</description></item>
+                /// <item><description>cloud_auto (Auto cloud disk)</description></item>
+                /// <item><description>cloud_essd (Enhanced standard SSD, supported only by specific instance types)</description></item>
                 /// </list>
                 /// </description></item>
                 /// <item><description>RootPerformanceLevel: [Enum] <list type="bullet">
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             }
 
             /// <summary>
-            /// <para>The list of instance IDs.</para>
+            /// <para>The instance IDs.</para>
             /// </summary>
             [NameInMap("InstanceIds")]
             [Validation(Required=false)]
@@ -147,9 +147,9 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             /// <summary>
             /// <para>The subscription period. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>If <c>PeriodUnit</c> is set to <c>Year</c>, valid values are 1, 2, 3, and 5.</para>
+            /// <item><description><para>When PeriodUnit is set to Year, valid values are 1, 2, 3, and 5.</para>
             /// </description></item>
-            /// <item><description><para>If <c>PeriodUnit</c> is set to <c>Month</c>, valid values are 1, 2, 3, and 6.</para>
+            /// <item><description><para>When PeriodUnit is set to Month, valid values are 1, 2, 3, and 6.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public int? Period { get; set; }
 
             /// <summary>
-            /// <para>The unit of the subscription period for the subscription instance.</para>
+            /// <para>The unit of the subscription period for subscription instances.</para>
             /// <remarks>
             /// <para>This parameter is required only when the billing method of the instance is subscription. This parameter is case-sensitive. Make sure that the spelling is correct.</para>
             /// </remarks>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string PeriodUnit { get; set; }
 
             /// <summary>
-            /// <para>The ID of the promotion.</para>
+            /// <para>The promotion ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>youhuiquan_promotion_option_id_for_blank</para>
@@ -184,9 +184,9 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string PromotionId { get; set; }
 
             /// <summary>
-            /// <para>The list of resource IDs.</para>
+            /// <para>The resource IDs.</para>
             /// <remarks>
-            /// <para>For the monthly duration package, this parameter corresponds to the cloud desktop ID. This parameter is required when OrderType is not set to <c>create</c>.</para>
+            /// <para>For the monthly duration package, this parameter corresponds to the cloud computer ID. This parameter is required when OrderType is not set to create.</para>
             /// </remarks>
             /// </summary>
             [NameInMap("ResourceIds")]
@@ -231,6 +231,9 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 
         /// <summary>
         /// <para>The extended properties.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;PackageUsedUpStrategyKey&quot;:&quot;Postpaid&quot;}</para>
         /// </summary>
         [NameInMap("Properties")]
         [Validation(Required=false)]

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class DescribeInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of sold instances that meet the query conditions.</para>
+        /// <para>The list of sold instances that match the query conditions.</para>
         /// </summary>
         [NameInMap("Instances")]
         [Validation(Required=false)]
         public List<DescribeInstancesResponseBodyInstances> Instances { get; set; }
         public class DescribeInstancesResponseBodyInstances : TeaModel {
             /// <summary>
-            /// <para>The Alibaba Cloud account ID to which the resource belongs.</para>
+            /// <para>The ID of the Alibaba Cloud account to which the resource belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456789012****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The expiration time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// <para>The expiration time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-01T00:00:00Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string ExpiredTime { get; set; }
 
             /// <summary>
-            /// <para>The sold instance ID, which is used to identify the purchased instance.</para>
+            /// <para>The sold instance ID. This parameter is used to identify the purchased instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cp-0bw2ew49****</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The instance type identifier.</para>
+            /// <para>The instance specification identifier.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecd.graphics.xlarge</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The instance property value, which corresponds to the Key in the same entry.</para>
+                /// <para>The instance property value. This value corresponds to the Key in the same item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             }
 
             /// <summary>
-            /// <para>The associated business resource ID, which is used to distinguish from the sold instance ID.</para>
+            /// <para>The associated business resource ID. This parameter is used to distinguish from the sold instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecd-7w78ozhj****</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The resource type. For example, CorePackage indicates a core-hour package. It must be consistent with the resource type of the target instance.</para>
+            /// <para>The resource type. For example, CorePackage indicates a core-hour package. The value must be the same as the resource type of the target instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CorePackage</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string ResourceType { get; set; }
 
             /// <summary>
-            /// <para>The effective time in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// <para>The effective time. The time is displayed in UTC. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-01T00:00:00Z</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The total metering quota included in the instance, using the same unit as UsedTime. A CorePackage core-hour package is metered in core-seconds. For example, 360000 indicates 100 core-hours.</para>
+            /// <para>The total metering quota of the instance. The unit is the same as that of UsedTime. CorePackage (core-hour package) is metered in core-seconds. For example, 360000 indicates 100 core-hours.</para>
             /// 
             /// <b>Example:</b>
             /// <para>360000</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public int? TotalTime { get; set; }
 
             /// <summary>
-            /// <para>The consumed metering quota of the instance. For a CorePackage core-hour package, the unit is core-seconds. Divide by 3600 to convert to core-hours. For other resource types, read according to the corresponding metering criteria.</para>
+            /// <para>The consumed metering quota of the instance. For CorePackage (core-hour package), the unit is core-seconds. Divide the value by 3600 to convert it to core-hours. For other resource types, read the value based on the corresponding metering standard.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records to return per query.</para>
+        /// <para>The maximum number of entries to return per query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Leave it empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode it yourself.</para>
+        /// <para>The pagination token for the paged query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6k=</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to troubleshoot call issues.</para>
+        /// <para>The unique identifier of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>72481C12-69AB-5CE1-8A35-A8EFA921****</para>

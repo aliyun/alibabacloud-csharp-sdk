@@ -42,14 +42,14 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an order, renews, or modifies the configuration of specific products such as the monthly duration package for Wuying Workspace Enterprise Edition.</para>
+        /// <para>Places, renews, or modifies orders for specific products such as the monthly duration package of Wuying Workspace Enterprise Edition.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace before you call this operation.
-        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace before you call this operation.
-        /// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment redirect URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.
+        /// &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace.
+        /// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -113,14 +113,14 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an order, renews, or modifies the configuration of specific products such as the monthly duration package for Wuying Workspace Enterprise Edition.</para>
+        /// <para>Places, renews, or modifies orders for specific products such as the monthly duration package of Wuying Workspace Enterprise Edition.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace before you call this operation.
-        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace before you call this operation.
-        /// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment redirect URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.
+        /// &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace.
+        /// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -184,14 +184,14 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an order, renews, or modifies the configuration of specific products such as the monthly duration package for Wuying Workspace Enterprise Edition.</para>
+        /// <para>Places, renews, or modifies orders for specific products such as the monthly duration package of Wuying Workspace Enterprise Edition.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace before you call this operation.
-        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace before you call this operation.
-        /// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment redirect URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.
+        /// &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace.
+        /// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -209,14 +209,14 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an order, renews, or modifies the configuration of specific products such as the monthly duration package for Wuying Workspace Enterprise Edition.</para>
+        /// <para>Places, renews, or modifies orders for specific products such as the monthly duration package of Wuying Workspace Enterprise Edition.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace before you call this operation.
-        /// &lt;props=&quot;intl&quot;&gt;Make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace before you call this operation.
-        /// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment redirect URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.
+        /// &lt;props=&quot;intl&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.alibabacloud.com/zh/product/cloud-desktop?#J_8623712560">pricing</a> of Wuying Workspace.
+        /// If automatic payment is not specified, this operation does not process the payment. You must use the order ID returned by this operation to construct a payment URL and complete the payment. The order takes effect and resources are provisioned only after the payment is completed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -234,21 +234,21 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for AI model invocation records based on specified conditions.</para>
+        /// <para>Performs a paging query for AI model invocation records that meet specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation performs a paging query for AI model invocation details of the current Alibaba Cloud account within a specified business edition, region, and time range.</description></item>
-        /// <item><description>You can filter results by model invocation request ID, requested model, and user ID.</description></item>
-        /// <item><description>Query results are returned in descending order of invocation time.</description></item>
-        /// <item><description>By default, this operation queries data from 00:00:00 (UTC+8) of the current day to the current time. The query time range cannot exceed 30 days and cannot start earlier than three calendar months before the current time.</description></item>
-        /// <item><description>You can only query data for the primary account to which the current caller identity belongs. You cannot specify other accounts.</description></item>
-        /// <item><description>The product of PageNumber and PageSize cannot exceed 1,000,000.</description></item>
-        /// <item><description>If BizType is not specified, the default value is Enterprise Edition.</description></item>
-        /// <item><description>If GatewayRegion is not specified, the default value is Shanghai for the China site and Singapore for the international site.</description></item>
+        /// <item><description>This operation performs a paging query for AI model invocation details of a specified business edition, region, and time range under the current Alibaba Cloud account.</description></item>
+        /// <item><description>You can filter the results by model invocation request ID, requested model, and user ID.</description></item>
+        /// <item><description>Paging query results are returned in descending order of invocation time.</description></item>
+        /// <item><description>By default, the operation queries data from 00:00:00 of the current day in UTC+8 to the current time. The query time range cannot exceed 30 days and cannot be earlier than three calendar months before the current time.</description></item>
+        /// <item><description>The caller can only query data of the primary account to which the current caller identity belongs. You cannot specify other accounts.</description></item>
+        /// <item><description>The product of <c>PageNumber</c> and <c>PageSize</c> cannot exceed 1,000,000.</description></item>
+        /// <item><description>If <c>BizType</c> is not specified, the default value is Enterprise Edition.</description></item>
+        /// <item><description>If <c>GatewayRegion</c> is not specified, the default value is Shanghai for the China site and Singapore for the international site.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -323,21 +323,21 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for AI model invocation records based on specified conditions.</para>
+        /// <para>Performs a paging query for AI model invocation records that meet specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation performs a paging query for AI model invocation details of the current Alibaba Cloud account within a specified business edition, region, and time range.</description></item>
-        /// <item><description>You can filter results by model invocation request ID, requested model, and user ID.</description></item>
-        /// <item><description>Query results are returned in descending order of invocation time.</description></item>
-        /// <item><description>By default, this operation queries data from 00:00:00 (UTC+8) of the current day to the current time. The query time range cannot exceed 30 days and cannot start earlier than three calendar months before the current time.</description></item>
-        /// <item><description>You can only query data for the primary account to which the current caller identity belongs. You cannot specify other accounts.</description></item>
-        /// <item><description>The product of PageNumber and PageSize cannot exceed 1,000,000.</description></item>
-        /// <item><description>If BizType is not specified, the default value is Enterprise Edition.</description></item>
-        /// <item><description>If GatewayRegion is not specified, the default value is Shanghai for the China site and Singapore for the international site.</description></item>
+        /// <item><description>This operation performs a paging query for AI model invocation details of a specified business edition, region, and time range under the current Alibaba Cloud account.</description></item>
+        /// <item><description>You can filter the results by model invocation request ID, requested model, and user ID.</description></item>
+        /// <item><description>Paging query results are returned in descending order of invocation time.</description></item>
+        /// <item><description>By default, the operation queries data from 00:00:00 of the current day in UTC+8 to the current time. The query time range cannot exceed 30 days and cannot be earlier than three calendar months before the current time.</description></item>
+        /// <item><description>The caller can only query data of the primary account to which the current caller identity belongs. You cannot specify other accounts.</description></item>
+        /// <item><description>The product of <c>PageNumber</c> and <c>PageSize</c> cannot exceed 1,000,000.</description></item>
+        /// <item><description>If <c>BizType</c> is not specified, the default value is Enterprise Edition.</description></item>
+        /// <item><description>If <c>GatewayRegion</c> is not specified, the default value is Shanghai for the China site and Singapore for the international site.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -412,21 +412,21 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for AI model invocation records based on specified conditions.</para>
+        /// <para>Performs a paging query for AI model invocation records that meet specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation performs a paging query for AI model invocation details of the current Alibaba Cloud account within a specified business edition, region, and time range.</description></item>
-        /// <item><description>You can filter results by model invocation request ID, requested model, and user ID.</description></item>
-        /// <item><description>Query results are returned in descending order of invocation time.</description></item>
-        /// <item><description>By default, this operation queries data from 00:00:00 (UTC+8) of the current day to the current time. The query time range cannot exceed 30 days and cannot start earlier than three calendar months before the current time.</description></item>
-        /// <item><description>You can only query data for the primary account to which the current caller identity belongs. You cannot specify other accounts.</description></item>
-        /// <item><description>The product of PageNumber and PageSize cannot exceed 1,000,000.</description></item>
-        /// <item><description>If BizType is not specified, the default value is Enterprise Edition.</description></item>
-        /// <item><description>If GatewayRegion is not specified, the default value is Shanghai for the China site and Singapore for the international site.</description></item>
+        /// <item><description>This operation performs a paging query for AI model invocation details of a specified business edition, region, and time range under the current Alibaba Cloud account.</description></item>
+        /// <item><description>You can filter the results by model invocation request ID, requested model, and user ID.</description></item>
+        /// <item><description>Paging query results are returned in descending order of invocation time.</description></item>
+        /// <item><description>By default, the operation queries data from 00:00:00 of the current day in UTC+8 to the current time. The query time range cannot exceed 30 days and cannot be earlier than three calendar months before the current time.</description></item>
+        /// <item><description>The caller can only query data of the primary account to which the current caller identity belongs. You cannot specify other accounts.</description></item>
+        /// <item><description>The product of <c>PageNumber</c> and <c>PageSize</c> cannot exceed 1,000,000.</description></item>
+        /// <item><description>If <c>BizType</c> is not specified, the default value is Enterprise Edition.</description></item>
+        /// <item><description>If <c>GatewayRegion</c> is not specified, the default value is Shanghai for the China site and Singapore for the international site.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -445,21 +445,21 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for AI model invocation records based on specified conditions.</para>
+        /// <para>Performs a paging query for AI model invocation records that meet specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation performs a paging query for AI model invocation details of the current Alibaba Cloud account within a specified business edition, region, and time range.</description></item>
-        /// <item><description>You can filter results by model invocation request ID, requested model, and user ID.</description></item>
-        /// <item><description>Query results are returned in descending order of invocation time.</description></item>
-        /// <item><description>By default, this operation queries data from 00:00:00 (UTC+8) of the current day to the current time. The query time range cannot exceed 30 days and cannot start earlier than three calendar months before the current time.</description></item>
-        /// <item><description>You can only query data for the primary account to which the current caller identity belongs. You cannot specify other accounts.</description></item>
-        /// <item><description>The product of PageNumber and PageSize cannot exceed 1,000,000.</description></item>
-        /// <item><description>If BizType is not specified, the default value is Enterprise Edition.</description></item>
-        /// <item><description>If GatewayRegion is not specified, the default value is Shanghai for the China site and Singapore for the international site.</description></item>
+        /// <item><description>This operation performs a paging query for AI model invocation details of a specified business edition, region, and time range under the current Alibaba Cloud account.</description></item>
+        /// <item><description>You can filter the results by model invocation request ID, requested model, and user ID.</description></item>
+        /// <item><description>Paging query results are returned in descending order of invocation time.</description></item>
+        /// <item><description>By default, the operation queries data from 00:00:00 of the current day in UTC+8 to the current time. The query time range cannot exceed 30 days and cannot be earlier than three calendar months before the current time.</description></item>
+        /// <item><description>The caller can only query data of the primary account to which the current caller identity belongs. You cannot specify other accounts.</description></item>
+        /// <item><description>The product of <c>PageNumber</c> and <c>PageSize</c> cannot exceed 1,000,000.</description></item>
+        /// <item><description>If <c>BizType</c> is not specified, the default value is Enterprise Edition.</description></item>
+        /// <item><description>If <c>GatewayRegion</c> is not specified, the default value is Shanghai for the China site and Singapore for the international site.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -478,18 +478,18 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of agents and usage summary information under the current username.</para>
+        /// <para>Queries the list of agents and usage summary information for the current user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Paging</b>: Use the <c>NextToken</c> and <c>MaxResults</c> parameters for paging. Set <c>NextToken</c> to an empty character string for the first request.</description></item>
-        /// <item><description><b>Filtering</b>: Use the <c>AgentType</c> and <c>AgentIds</c> parameters to filter the returned agent list.</description></item>
-        /// <item><description><b>Status filtering</b>: Use the <c>Status</c> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</description></item>
-        /// <item><description><b>Sorting</b>: Results are sorted by <c>id</c> in ascending order by default.</description></item>
-        /// <item><description><b>Additional parameter for anonymous edition</b>: The <c>FillInstance</c> parameter automatically populates the bound JVS_COPILOT AgentId of the currently logged-on user.</description></item>
+        /// <item><description><b>Paging support</b>: Paging is implemented by using the <c>NextToken</c> and <c>MaxResults</c> parameters. For the first request, set <c>NextToken</c> to an empty string.</description></item>
+        /// <item><description><b>Filter conditions</b>: You can use the <c>AgentType</c> and <c>AgentIds</c> parameters to filter the returned list of agents.</description></item>
+        /// <item><description><b>Status filtering</b>: You can use the <c>Status</c> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</description></item>
+        /// <item><description><b>Sorting</b>: By default, the results are sorted in ascending order by <c>id</c>.</description></item>
+        /// <item><description><b>Additional parameters for the anonymous version</b>: The <c>FillInstance</c> parameter is used to automatically populate the bound JVS_COPILOT AgentId for the current logged-on user.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -548,18 +548,18 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of agents and usage summary information under the current username.</para>
+        /// <para>Queries the list of agents and usage summary information for the current user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Paging</b>: Use the <c>NextToken</c> and <c>MaxResults</c> parameters for paging. Set <c>NextToken</c> to an empty character string for the first request.</description></item>
-        /// <item><description><b>Filtering</b>: Use the <c>AgentType</c> and <c>AgentIds</c> parameters to filter the returned agent list.</description></item>
-        /// <item><description><b>Status filtering</b>: Use the <c>Status</c> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</description></item>
-        /// <item><description><b>Sorting</b>: Results are sorted by <c>id</c> in ascending order by default.</description></item>
-        /// <item><description><b>Additional parameter for anonymous edition</b>: The <c>FillInstance</c> parameter automatically populates the bound JVS_COPILOT AgentId of the currently logged-on user.</description></item>
+        /// <item><description><b>Paging support</b>: Paging is implemented by using the <c>NextToken</c> and <c>MaxResults</c> parameters. For the first request, set <c>NextToken</c> to an empty string.</description></item>
+        /// <item><description><b>Filter conditions</b>: You can use the <c>AgentType</c> and <c>AgentIds</c> parameters to filter the returned list of agents.</description></item>
+        /// <item><description><b>Status filtering</b>: You can use the <c>Status</c> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</description></item>
+        /// <item><description><b>Sorting</b>: By default, the results are sorted in ascending order by <c>id</c>.</description></item>
+        /// <item><description><b>Additional parameters for the anonymous version</b>: The <c>FillInstance</c> parameter is used to automatically populate the bound JVS_COPILOT AgentId for the current logged-on user.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -618,18 +618,18 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of agents and usage summary information under the current username.</para>
+        /// <para>Queries the list of agents and usage summary information for the current user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Paging</b>: Use the <c>NextToken</c> and <c>MaxResults</c> parameters for paging. Set <c>NextToken</c> to an empty character string for the first request.</description></item>
-        /// <item><description><b>Filtering</b>: Use the <c>AgentType</c> and <c>AgentIds</c> parameters to filter the returned agent list.</description></item>
-        /// <item><description><b>Status filtering</b>: Use the <c>Status</c> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</description></item>
-        /// <item><description><b>Sorting</b>: Results are sorted by <c>id</c> in ascending order by default.</description></item>
-        /// <item><description><b>Additional parameter for anonymous edition</b>: The <c>FillInstance</c> parameter automatically populates the bound JVS_COPILOT AgentId of the currently logged-on user.</description></item>
+        /// <item><description><b>Paging support</b>: Paging is implemented by using the <c>NextToken</c> and <c>MaxResults</c> parameters. For the first request, set <c>NextToken</c> to an empty string.</description></item>
+        /// <item><description><b>Filter conditions</b>: You can use the <c>AgentType</c> and <c>AgentIds</c> parameters to filter the returned list of agents.</description></item>
+        /// <item><description><b>Status filtering</b>: You can use the <c>Status</c> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</description></item>
+        /// <item><description><b>Sorting</b>: By default, the results are sorted in ascending order by <c>id</c>.</description></item>
+        /// <item><description><b>Additional parameters for the anonymous version</b>: The <c>FillInstance</c> parameter is used to automatically populate the bound JVS_COPILOT AgentId for the current logged-on user.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -648,18 +648,18 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of agents and usage summary information under the current username.</para>
+        /// <para>Queries the list of agents and usage summary information for the current user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description><b>Paging</b>: Use the <c>NextToken</c> and <c>MaxResults</c> parameters for paging. Set <c>NextToken</c> to an empty character string for the first request.</description></item>
-        /// <item><description><b>Filtering</b>: Use the <c>AgentType</c> and <c>AgentIds</c> parameters to filter the returned agent list.</description></item>
-        /// <item><description><b>Status filtering</b>: Use the <c>Status</c> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</description></item>
-        /// <item><description><b>Sorting</b>: Results are sorted by <c>id</c> in ascending order by default.</description></item>
-        /// <item><description><b>Additional parameter for anonymous edition</b>: The <c>FillInstance</c> parameter automatically populates the bound JVS_COPILOT AgentId of the currently logged-on user.</description></item>
+        /// <item><description><b>Paging support</b>: Paging is implemented by using the <c>NextToken</c> and <c>MaxResults</c> parameters. For the first request, set <c>NextToken</c> to an empty string.</description></item>
+        /// <item><description><b>Filter conditions</b>: You can use the <c>AgentType</c> and <c>AgentIds</c> parameters to filter the returned list of agents.</description></item>
+        /// <item><description><b>Status filtering</b>: You can use the <c>Status</c> parameter to filter agents by status. Valid values: 0 (deleted) and 1 (active).</description></item>
+        /// <item><description><b>Sorting</b>: By default, the results are sorted in ascending order by <c>id</c>.</description></item>
+        /// <item><description><b>Additional parameters for the anonymous version</b>: The <c>FillInstance</c> parameter is used to automatically populate the bound JVS_COPILOT AgentId for the current logged-on user.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -678,7 +678,7 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the credit usage of users, credit packages, or agents based on a specified dimension.</para>
+        /// <para>Queries the credit usage of users, credit packages, or agents by specified dimension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -687,12 +687,12 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// <para>This API queries credit usage details based on the dimension specified by <c>UsageType</c> (User, CreditPackage, Agent, or EndUser). The response includes the total amount, remaining amount, and used amount of the current credit package, hourly consumption samples, alert thresholds, and periodic quotas.</para>
         /// <list type="bullet">
         /// <item><description><b>User</b>: The user dimension. Returns the total used amount and remaining amount of all active credit packages for the current user.</description></item>
-        /// <item><description><b>CreditPackage</b>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of a specified credit package instance.</description></item>
-        /// <item><description><b>Agent</b>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for a specified agent.</description></item>
-        /// <item><description><b>EndUser</b>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of a Wuying user.
+        /// <item><description><b>CreditPackage</b>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of the specified credit package instance.</description></item>
+        /// <item><description><b>Agent</b>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for the specified agent.</description></item>
+        /// <item><description><b>EndUser</b>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.
         /// <b>Note</b>:</description></item>
-        /// <item><description>The <c>InstanceIds</c> parameter can be omitted when <c>UsageType</c> is set to <c>User</c>. Set it to the credit package instance ID when <c>UsageType</c> is <c>CreditPackage</c>, the agent ID when <c>UsageType</c> is <c>Agent</c>, and the Wuying ID when <c>UsageType</c> is <c>EndUser</c>.</description></item>
-        /// <item><description>Anonymous requests support the <c>FillInstance</c> parameter. If <c>InstanceIds</c> is not explicitly provided and <c>FillInstance</c> is set to <c>true</c>, the server automatically populates the bound <c>JVS_COPILOT</c> agent ID based on the currently logged-in <c>wyId</c>.</description></item>
+        /// <item><description>The <c>InstanceIds</c> parameter can be omitted when <c>UsageType=User</c>. Pass the credit package instance ID when <c>UsageType=CreditPackage</c>, the <c>AgentId</c> when <c>UsageType=Agent</c>, and the <c>WyId</c> when <c>UsageType=EndUser</c>.</description></item>
+        /// <item><description>Anonymous requests support the <c>FillInstance</c> parameter. If <c>InstanceIds</c> is not explicitly passed and <c>FillInstance=true</c>, the server automatically fills in the bound <c>JVS_COPILOT</c> AgentId based on the currently logged-in <c>wyId</c>.</description></item>
         /// <item><description>Time window constants: The statistical window for <c>dayUsedCredit</c> is <c>now - ONE_DAY_MILLIS</c>, and the statistical window for <c>weekUsedCredit</c> is <c>now - ONE_WEEK_MILLIS</c>.</description></item>
         /// <item><description>The consumption samples in <c>currentCreditConsumeList</c> are aggregated by hour and may have an asynchronous synchronization delay of up to 5 minutes.</description></item>
         /// </list>
@@ -749,7 +749,7 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the credit usage of users, credit packages, or agents based on a specified dimension.</para>
+        /// <para>Queries the credit usage of users, credit packages, or agents by specified dimension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -758,12 +758,12 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// <para>This API queries credit usage details based on the dimension specified by <c>UsageType</c> (User, CreditPackage, Agent, or EndUser). The response includes the total amount, remaining amount, and used amount of the current credit package, hourly consumption samples, alert thresholds, and periodic quotas.</para>
         /// <list type="bullet">
         /// <item><description><b>User</b>: The user dimension. Returns the total used amount and remaining amount of all active credit packages for the current user.</description></item>
-        /// <item><description><b>CreditPackage</b>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of a specified credit package instance.</description></item>
-        /// <item><description><b>Agent</b>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for a specified agent.</description></item>
-        /// <item><description><b>EndUser</b>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of a Wuying user.
+        /// <item><description><b>CreditPackage</b>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of the specified credit package instance.</description></item>
+        /// <item><description><b>Agent</b>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for the specified agent.</description></item>
+        /// <item><description><b>EndUser</b>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.
         /// <b>Note</b>:</description></item>
-        /// <item><description>The <c>InstanceIds</c> parameter can be omitted when <c>UsageType</c> is set to <c>User</c>. Set it to the credit package instance ID when <c>UsageType</c> is <c>CreditPackage</c>, the agent ID when <c>UsageType</c> is <c>Agent</c>, and the Wuying ID when <c>UsageType</c> is <c>EndUser</c>.</description></item>
-        /// <item><description>Anonymous requests support the <c>FillInstance</c> parameter. If <c>InstanceIds</c> is not explicitly provided and <c>FillInstance</c> is set to <c>true</c>, the server automatically populates the bound <c>JVS_COPILOT</c> agent ID based on the currently logged-in <c>wyId</c>.</description></item>
+        /// <item><description>The <c>InstanceIds</c> parameter can be omitted when <c>UsageType=User</c>. Pass the credit package instance ID when <c>UsageType=CreditPackage</c>, the <c>AgentId</c> when <c>UsageType=Agent</c>, and the <c>WyId</c> when <c>UsageType=EndUser</c>.</description></item>
+        /// <item><description>Anonymous requests support the <c>FillInstance</c> parameter. If <c>InstanceIds</c> is not explicitly passed and <c>FillInstance=true</c>, the server automatically fills in the bound <c>JVS_COPILOT</c> AgentId based on the currently logged-in <c>wyId</c>.</description></item>
         /// <item><description>Time window constants: The statistical window for <c>dayUsedCredit</c> is <c>now - ONE_DAY_MILLIS</c>, and the statistical window for <c>weekUsedCredit</c> is <c>now - ONE_WEEK_MILLIS</c>.</description></item>
         /// <item><description>The consumption samples in <c>currentCreditConsumeList</c> are aggregated by hour and may have an asynchronous synchronization delay of up to 5 minutes.</description></item>
         /// </list>
@@ -820,7 +820,7 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the credit usage of users, credit packages, or agents based on a specified dimension.</para>
+        /// <para>Queries the credit usage of users, credit packages, or agents by specified dimension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -829,12 +829,12 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// <para>This API queries credit usage details based on the dimension specified by <c>UsageType</c> (User, CreditPackage, Agent, or EndUser). The response includes the total amount, remaining amount, and used amount of the current credit package, hourly consumption samples, alert thresholds, and periodic quotas.</para>
         /// <list type="bullet">
         /// <item><description><b>User</b>: The user dimension. Returns the total used amount and remaining amount of all active credit packages for the current user.</description></item>
-        /// <item><description><b>CreditPackage</b>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of a specified credit package instance.</description></item>
-        /// <item><description><b>Agent</b>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for a specified agent.</description></item>
-        /// <item><description><b>EndUser</b>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of a Wuying user.
+        /// <item><description><b>CreditPackage</b>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of the specified credit package instance.</description></item>
+        /// <item><description><b>Agent</b>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for the specified agent.</description></item>
+        /// <item><description><b>EndUser</b>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.
         /// <b>Note</b>:</description></item>
-        /// <item><description>The <c>InstanceIds</c> parameter can be omitted when <c>UsageType</c> is set to <c>User</c>. Set it to the credit package instance ID when <c>UsageType</c> is <c>CreditPackage</c>, the agent ID when <c>UsageType</c> is <c>Agent</c>, and the Wuying ID when <c>UsageType</c> is <c>EndUser</c>.</description></item>
-        /// <item><description>Anonymous requests support the <c>FillInstance</c> parameter. If <c>InstanceIds</c> is not explicitly provided and <c>FillInstance</c> is set to <c>true</c>, the server automatically populates the bound <c>JVS_COPILOT</c> agent ID based on the currently logged-in <c>wyId</c>.</description></item>
+        /// <item><description>The <c>InstanceIds</c> parameter can be omitted when <c>UsageType=User</c>. Pass the credit package instance ID when <c>UsageType=CreditPackage</c>, the <c>AgentId</c> when <c>UsageType=Agent</c>, and the <c>WyId</c> when <c>UsageType=EndUser</c>.</description></item>
+        /// <item><description>Anonymous requests support the <c>FillInstance</c> parameter. If <c>InstanceIds</c> is not explicitly passed and <c>FillInstance=true</c>, the server automatically fills in the bound <c>JVS_COPILOT</c> AgentId based on the currently logged-in <c>wyId</c>.</description></item>
         /// <item><description>Time window constants: The statistical window for <c>dayUsedCredit</c> is <c>now - ONE_DAY_MILLIS</c>, and the statistical window for <c>weekUsedCredit</c> is <c>now - ONE_WEEK_MILLIS</c>.</description></item>
         /// <item><description>The consumption samples in <c>currentCreditConsumeList</c> are aggregated by hour and may have an asynchronous synchronization delay of up to 5 minutes.</description></item>
         /// </list>
@@ -855,7 +855,7 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the credit usage of users, credit packages, or agents based on a specified dimension.</para>
+        /// <para>Queries the credit usage of users, credit packages, or agents by specified dimension.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -864,12 +864,12 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// <para>This API queries credit usage details based on the dimension specified by <c>UsageType</c> (User, CreditPackage, Agent, or EndUser). The response includes the total amount, remaining amount, and used amount of the current credit package, hourly consumption samples, alert thresholds, and periodic quotas.</para>
         /// <list type="bullet">
         /// <item><description><b>User</b>: The user dimension. Returns the total used amount and remaining amount of all active credit packages for the current user.</description></item>
-        /// <item><description><b>CreditPackage</b>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of a specified credit package instance.</description></item>
-        /// <item><description><b>Agent</b>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for a specified agent.</description></item>
-        /// <item><description><b>EndUser</b>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of a Wuying user.
+        /// <item><description><b>CreditPackage</b>: The credit package dimension. Returns the total amount, remaining amount, and consumption samples of the specified credit package instance.</description></item>
+        /// <item><description><b>Agent</b>: The agent dimension. Returns the cumulative used amount, current period used amount, quota, and alerts for the specified agent.</description></item>
+        /// <item><description><b>EndUser</b>: The Wuying user dimension. Returns the shared credit usage, pay-as-you-go credit usage, and total credit usage for the current period of the Wuying user.
         /// <b>Note</b>:</description></item>
-        /// <item><description>The <c>InstanceIds</c> parameter can be omitted when <c>UsageType</c> is set to <c>User</c>. Set it to the credit package instance ID when <c>UsageType</c> is <c>CreditPackage</c>, the agent ID when <c>UsageType</c> is <c>Agent</c>, and the Wuying ID when <c>UsageType</c> is <c>EndUser</c>.</description></item>
-        /// <item><description>Anonymous requests support the <c>FillInstance</c> parameter. If <c>InstanceIds</c> is not explicitly provided and <c>FillInstance</c> is set to <c>true</c>, the server automatically populates the bound <c>JVS_COPILOT</c> agent ID based on the currently logged-in <c>wyId</c>.</description></item>
+        /// <item><description>The <c>InstanceIds</c> parameter can be omitted when <c>UsageType=User</c>. Pass the credit package instance ID when <c>UsageType=CreditPackage</c>, the <c>AgentId</c> when <c>UsageType=Agent</c>, and the <c>WyId</c> when <c>UsageType=EndUser</c>.</description></item>
+        /// <item><description>Anonymous requests support the <c>FillInstance</c> parameter. If <c>InstanceIds</c> is not explicitly passed and <c>FillInstance=true</c>, the server automatically fills in the bound <c>JVS_COPILOT</c> AgentId based on the currently logged-in <c>wyId</c>.</description></item>
         /// <item><description>Time window constants: The statistical window for <c>dayUsedCredit</c> is <c>now - ONE_DAY_MILLIS</c>, and the statistical window for <c>weekUsedCredit</c> is <c>now - ONE_WEEK_MILLIS</c>.</description></item>
         /// <item><description>The consumption samples in <c>currentCreditConsumeList</c> are aggregated by hour and may have an asynchronous synchronization delay of up to 5 minutes.</description></item>
         /// </list>
@@ -890,19 +890,19 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves resource deduction and usage statistics based on specified conditions.</para>
+        /// <para>Retrieves statistics on resource deductions and usage under specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports GET and POST methods.</description></item>
-        /// <item><description>The <c>periods</c> parameter is in JSON array format. Each element is a <c>PeriodParam</c> object that contains the <c>periodUnit</c> and <c>baseTime</c> fields.</description></item>
-        /// <item><description>The <c>resourceTypes</c> parameter is in JSON array format and contains multiple resource type strings.</description></item>
-        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are in timestamp format and specify the time range for the query.</description></item>
-        /// <item><description>Pagination parameters include <c>nextToken</c>, <c>maxResults</c>, <c>pageNo</c>, and <c>pageSize</c>, which control the number and pagination of returned results.</description></item>
-        /// <item><description>If the <c>resourceTypes</c> parameter contains invalid values or the <c>periods</c> parameter fails JSON parsing, a <c>SalesClientException</c> exception is thrown.</description></item>
+        /// <item><description>This operation supports the GET and POST methods.</description></item>
+        /// <item><description>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</description></item>
+        /// <item><description>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</description></item>
+        /// <item><description>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</description></item>
+        /// <item><description>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</description></item>
+        /// <item><description>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -961,19 +961,19 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves resource deduction and usage statistics based on specified conditions.</para>
+        /// <para>Retrieves statistics on resource deductions and usage under specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports GET and POST methods.</description></item>
-        /// <item><description>The <c>periods</c> parameter is in JSON array format. Each element is a <c>PeriodParam</c> object that contains the <c>periodUnit</c> and <c>baseTime</c> fields.</description></item>
-        /// <item><description>The <c>resourceTypes</c> parameter is in JSON array format and contains multiple resource type strings.</description></item>
-        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are in timestamp format and specify the time range for the query.</description></item>
-        /// <item><description>Pagination parameters include <c>nextToken</c>, <c>maxResults</c>, <c>pageNo</c>, and <c>pageSize</c>, which control the number and pagination of returned results.</description></item>
-        /// <item><description>If the <c>resourceTypes</c> parameter contains invalid values or the <c>periods</c> parameter fails JSON parsing, a <c>SalesClientException</c> exception is thrown.</description></item>
+        /// <item><description>This operation supports the GET and POST methods.</description></item>
+        /// <item><description>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</description></item>
+        /// <item><description>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</description></item>
+        /// <item><description>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</description></item>
+        /// <item><description>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</description></item>
+        /// <item><description>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1032,19 +1032,19 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves resource deduction and usage statistics based on specified conditions.</para>
+        /// <para>Retrieves statistics on resource deductions and usage under specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports GET and POST methods.</description></item>
-        /// <item><description>The <c>periods</c> parameter is in JSON array format. Each element is a <c>PeriodParam</c> object that contains the <c>periodUnit</c> and <c>baseTime</c> fields.</description></item>
-        /// <item><description>The <c>resourceTypes</c> parameter is in JSON array format and contains multiple resource type strings.</description></item>
-        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are in timestamp format and specify the time range for the query.</description></item>
-        /// <item><description>Pagination parameters include <c>nextToken</c>, <c>maxResults</c>, <c>pageNo</c>, and <c>pageSize</c>, which control the number and pagination of returned results.</description></item>
-        /// <item><description>If the <c>resourceTypes</c> parameter contains invalid values or the <c>periods</c> parameter fails JSON parsing, a <c>SalesClientException</c> exception is thrown.</description></item>
+        /// <item><description>This operation supports the GET and POST methods.</description></item>
+        /// <item><description>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</description></item>
+        /// <item><description>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</description></item>
+        /// <item><description>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</description></item>
+        /// <item><description>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</description></item>
+        /// <item><description>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1063,19 +1063,19 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves resource deduction and usage statistics based on specified conditions.</para>
+        /// <para>Retrieves statistics on resource deductions and usage under specified conditions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation supports GET and POST methods.</description></item>
-        /// <item><description>The <c>periods</c> parameter is in JSON array format. Each element is a <c>PeriodParam</c> object that contains the <c>periodUnit</c> and <c>baseTime</c> fields.</description></item>
-        /// <item><description>The <c>resourceTypes</c> parameter is in JSON array format and contains multiple resource type strings.</description></item>
-        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are in timestamp format and specify the time range for the query.</description></item>
-        /// <item><description>Pagination parameters include <c>nextToken</c>, <c>maxResults</c>, <c>pageNo</c>, and <c>pageSize</c>, which control the number and pagination of returned results.</description></item>
-        /// <item><description>If the <c>resourceTypes</c> parameter contains invalid values or the <c>periods</c> parameter fails JSON parsing, a <c>SalesClientException</c> exception is thrown.</description></item>
+        /// <item><description>This operation supports the GET and POST methods.</description></item>
+        /// <item><description>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</description></item>
+        /// <item><description>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</description></item>
+        /// <item><description>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</description></item>
+        /// <item><description>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</description></item>
+        /// <item><description>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1182,12 +1182,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries deduction group information.</para>
+        /// <para>Queries the information about deduction groups.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1265,12 +1265,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries deduction group information.</para>
+        /// <para>Queries the information about deduction groups.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1348,12 +1348,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries deduction group information.</para>
+        /// <para>Queries the information about deduction groups.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1371,12 +1371,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries deduction group information.</para>
+        /// <para>Queries the information about deduction groups.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1399,7 +1399,7 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Filters instances by resource type, instance, and region, and uses paging to query the auto-renewal status.</para>
+        /// <para>Filters instances by resource type, instance, and region, and performs a paging query for the auto-renewal status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1478,7 +1478,7 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Filters instances by resource type, instance, and region, and uses paging to query the auto-renewal status.</para>
+        /// <para>Filters instances by resource type, instance, and region, and performs a paging query for the auto-renewal status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1557,7 +1557,7 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Filters instances by resource type, instance, and region, and uses paging to query the auto-renewal status.</para>
+        /// <para>Filters instances by resource type, instance, and region, and performs a paging query for the auto-renewal status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1580,7 +1580,7 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Filters instances by resource type, instance, and region, and uses paging to query the auto-renewal status.</para>
+        /// <para>Filters instances by resource type, instance, and region, and performs a paging query for the auto-renewal status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1598,12 +1598,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.</para>
+        /// <para>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.</para>
+        /// <para>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1673,12 +1673,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.</para>
+        /// <para>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.</para>
+        /// <para>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1748,12 +1748,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.</para>
+        /// <para>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.</para>
+        /// <para>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1771,12 +1771,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.</para>
+        /// <para>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries sold instances and their quotas and properties by paging based on resource type, instance ID, business resource ID, and status.</para>
+        /// <para>Queries sold instances and their quotas and property by page based on the resource type, instance ID, business resource ID, and status.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1794,12 +1794,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the prices of Elastic Desktop Service products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</para>
+        /// <para>Queries the prices of Wuying Workspace products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1853,12 +1853,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the prices of Elastic Desktop Service products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</para>
+        /// <para>Queries the prices of Wuying Workspace products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1912,12 +1912,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the prices of Elastic Desktop Service products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</para>
+        /// <para>Queries the prices of Wuying Workspace products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1935,12 +1935,12 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the prices of Elastic Desktop Service products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</para>
+        /// <para>Queries the prices of Wuying Workspace products for order types such as new purchases, renewals, configuration changes, and unsubscriptions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Elastic Desktop Service.</para>
+        /// <para>&lt;props=&quot;china&quot;&gt;Before you call this operation, make sure that you fully understand the billing methods and <a href="https://www.aliyun.com/price/product?#/gws/detail/gws">pricing</a> of Wuying Workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2254,11 +2254,11 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation supports the GET and POST methods.</description></item>
-        /// <item><description>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</description></item>
-        /// <item><description>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</description></item>
-        /// <item><description>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</description></item>
-        /// <item><description>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</description></item>
-        /// <item><description>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</description></item>
+        /// <item><description>The <c>periods</c> parameter is in JSON array format. Each element is a <c>PeriodParam</c> object that contains the <c>periodUnit</c> and <c>baseTime</c> fields.</description></item>
+        /// <item><description>The <c>resourceTypes</c> parameter is in JSON array format and contains multiple resource type strings.</description></item>
+        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are in timestamp format and specify the time range for the query.</description></item>
+        /// <item><description>The pagination parameters include <c>nextToken</c>, <c>maxResults</c>, <c>pageNo</c>, and <c>pageSize</c>, which are used to control the number of returned results and pagination.</description></item>
+        /// <item><description>If the <c>resourceTypes</c> parameter contains invalid values or the JSON parsing of the <c>periods</c> parameter fails, a <c>SalesClientException</c> is thrown.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2413,11 +2413,11 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation supports the GET and POST methods.</description></item>
-        /// <item><description>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</description></item>
-        /// <item><description>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</description></item>
-        /// <item><description>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</description></item>
-        /// <item><description>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</description></item>
-        /// <item><description>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</description></item>
+        /// <item><description>The <c>periods</c> parameter is in JSON array format. Each element is a <c>PeriodParam</c> object that contains the <c>periodUnit</c> and <c>baseTime</c> fields.</description></item>
+        /// <item><description>The <c>resourceTypes</c> parameter is in JSON array format and contains multiple resource type strings.</description></item>
+        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are in timestamp format and specify the time range for the query.</description></item>
+        /// <item><description>The pagination parameters include <c>nextToken</c>, <c>maxResults</c>, <c>pageNo</c>, and <c>pageSize</c>, which are used to control the number of returned results and pagination.</description></item>
+        /// <item><description>If the <c>resourceTypes</c> parameter contains invalid values or the JSON parsing of the <c>periods</c> parameter fails, a <c>SalesClientException</c> is thrown.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2572,11 +2572,11 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation supports the GET and POST methods.</description></item>
-        /// <item><description>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</description></item>
-        /// <item><description>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</description></item>
-        /// <item><description>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</description></item>
-        /// <item><description>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</description></item>
-        /// <item><description>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</description></item>
+        /// <item><description>The <c>periods</c> parameter is in JSON array format. Each element is a <c>PeriodParam</c> object that contains the <c>periodUnit</c> and <c>baseTime</c> fields.</description></item>
+        /// <item><description>The <c>resourceTypes</c> parameter is in JSON array format and contains multiple resource type strings.</description></item>
+        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are in timestamp format and specify the time range for the query.</description></item>
+        /// <item><description>The pagination parameters include <c>nextToken</c>, <c>maxResults</c>, <c>pageNo</c>, and <c>pageSize</c>, which are used to control the number of returned results and pagination.</description></item>
+        /// <item><description>If the <c>resourceTypes</c> parameter contains invalid values or the JSON parsing of the <c>periods</c> parameter fails, a <c>SalesClientException</c> is thrown.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2603,11 +2603,11 @@ namespace AlibabaCloud.SDK.Wss20211221
         /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>This operation supports the GET and POST methods.</description></item>
-        /// <item><description>The periods parameter is in JSON array format. Each element is a PeriodParam object that contains the periodUnit and baseTime fields.</description></item>
-        /// <item><description>The resourceTypes parameter is in JSON array format and contains multiple resource type strings.</description></item>
-        /// <item><description>The startTime and endTime parameters are in timestamp format and specify the time range for the query.</description></item>
-        /// <item><description>The pagination parameters include nextToken, maxResults, pageNo, and pageSize, which are used to control the number of returned results and pagination.</description></item>
-        /// <item><description>If the resourceTypes parameter contains invalid values or the JSON parsing of the periods parameter fails, a SalesClientException is thrown.</description></item>
+        /// <item><description>The <c>periods</c> parameter is in JSON array format. Each element is a <c>PeriodParam</c> object that contains the <c>periodUnit</c> and <c>baseTime</c> fields.</description></item>
+        /// <item><description>The <c>resourceTypes</c> parameter is in JSON array format and contains multiple resource type strings.</description></item>
+        /// <item><description>The <c>startTime</c> and <c>endTime</c> parameters are in timestamp format and specify the time range for the query.</description></item>
+        /// <item><description>The pagination parameters include <c>nextToken</c>, <c>maxResults</c>, <c>pageNo</c>, and <c>pageSize</c>, which are used to control the number of returned results and pagination.</description></item>
+        /// <item><description>If the <c>resourceTypes</c> parameter contains invalid values or the JSON parsing of the <c>periods</c> parameter fails, a <c>SalesClientException</c> is thrown.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2786,18 +2786,18 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the credit usage quota for a specified Agent.</para>
+        /// <para>Sets the credit quota for specified agents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>You can use this API operation to set the credit usage quota for a specific type of Agent. Batch setting of quotas for multiple Agents is supported.</para>
-        /// <h3>Before you begin</h3>
+        /// <h2>Request description</h2>
+        /// <para>You can use this API to set the credit quota for agents of a specific type. Batch configuration for multiple agents is supported.</para>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>The <c>AgentType</c> parameter specifies the type of Agent for which you want to set the quota, such as <c>JVSClaw</c> or <c>OpenClaw</c>.</description></item>
-        /// <item><description>The <c>AgentIds</c> parameter is an array that can contain up to 100 Agent IDs.</description></item>
-        /// <item><description>The <c>CreditQuota</c> parameter specifies the credit usage quota for each Agent.</description></item>
+        /// <item><description>The AgentType parameter specifies the type of agent for which you want to set the quota, such as JVSClaw or OpenClaw.</description></item>
+        /// <item><description>The AgentIds parameter is an array that can contain up to 100 agent IDs.</description></item>
+        /// <item><description>The CreditQuota parameter specifies the credit quota for each agent.</description></item>
         /// </list>
         /// <h3>Examples</h3>
         /// </description>
@@ -2857,18 +2857,18 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the credit usage quota for a specified Agent.</para>
+        /// <para>Sets the credit quota for specified agents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>You can use this API operation to set the credit usage quota for a specific type of Agent. Batch setting of quotas for multiple Agents is supported.</para>
-        /// <h3>Before you begin</h3>
+        /// <h2>Request description</h2>
+        /// <para>You can use this API to set the credit quota for agents of a specific type. Batch configuration for multiple agents is supported.</para>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>The <c>AgentType</c> parameter specifies the type of Agent for which you want to set the quota, such as <c>JVSClaw</c> or <c>OpenClaw</c>.</description></item>
-        /// <item><description>The <c>AgentIds</c> parameter is an array that can contain up to 100 Agent IDs.</description></item>
-        /// <item><description>The <c>CreditQuota</c> parameter specifies the credit usage quota for each Agent.</description></item>
+        /// <item><description>The AgentType parameter specifies the type of agent for which you want to set the quota, such as JVSClaw or OpenClaw.</description></item>
+        /// <item><description>The AgentIds parameter is an array that can contain up to 100 agent IDs.</description></item>
+        /// <item><description>The CreditQuota parameter specifies the credit quota for each agent.</description></item>
         /// </list>
         /// <h3>Examples</h3>
         /// </description>
@@ -2928,18 +2928,18 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the credit usage quota for a specified Agent.</para>
+        /// <para>Sets the credit quota for specified agents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>You can use this API operation to set the credit usage quota for a specific type of Agent. Batch setting of quotas for multiple Agents is supported.</para>
-        /// <h3>Before you begin</h3>
+        /// <h2>Request description</h2>
+        /// <para>You can use this API to set the credit quota for agents of a specific type. Batch configuration for multiple agents is supported.</para>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>The <c>AgentType</c> parameter specifies the type of Agent for which you want to set the quota, such as <c>JVSClaw</c> or <c>OpenClaw</c>.</description></item>
-        /// <item><description>The <c>AgentIds</c> parameter is an array that can contain up to 100 Agent IDs.</description></item>
-        /// <item><description>The <c>CreditQuota</c> parameter specifies the credit usage quota for each Agent.</description></item>
+        /// <item><description>The AgentType parameter specifies the type of agent for which you want to set the quota, such as JVSClaw or OpenClaw.</description></item>
+        /// <item><description>The AgentIds parameter is an array that can contain up to 100 agent IDs.</description></item>
+        /// <item><description>The CreditQuota parameter specifies the credit quota for each agent.</description></item>
         /// </list>
         /// <h3>Examples</h3>
         /// </description>
@@ -2959,18 +2959,18 @@ namespace AlibabaCloud.SDK.Wss20211221
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the credit usage quota for a specified Agent.</para>
+        /// <para>Sets the credit quota for specified agents.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>You can use this API operation to set the credit usage quota for a specific type of Agent. Batch setting of quotas for multiple Agents is supported.</para>
-        /// <h3>Before you begin</h3>
+        /// <h2>Request description</h2>
+        /// <para>You can use this API to set the credit quota for agents of a specific type. Batch configuration for multiple agents is supported.</para>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>The <c>AgentType</c> parameter specifies the type of Agent for which you want to set the quota, such as <c>JVSClaw</c> or <c>OpenClaw</c>.</description></item>
-        /// <item><description>The <c>AgentIds</c> parameter is an array that can contain up to 100 Agent IDs.</description></item>
-        /// <item><description>The <c>CreditQuota</c> parameter specifies the credit usage quota for each Agent.</description></item>
+        /// <item><description>The AgentType parameter specifies the type of agent for which you want to set the quota, such as JVSClaw or OpenClaw.</description></item>
+        /// <item><description>The AgentIds parameter is an array that can contain up to 100 agent IDs.</description></item>
+        /// <item><description>The CreditQuota parameter specifies the credit quota for each agent.</description></item>
         /// </list>
         /// <h3>Examples</h3>
         /// </description>

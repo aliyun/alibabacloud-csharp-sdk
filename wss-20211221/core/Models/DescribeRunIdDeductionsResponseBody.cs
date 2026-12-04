@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public List<DescribeRunIdDeductionsResponseBodyDeductions> Deductions { get; set; }
         public class DescribeRunIdDeductionsResponseBodyDeductions : TeaModel {
             /// <summary>
-            /// <para>The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.</para>
+            /// <para>The agent type. Valid values: <c>CREDIT_PACKAGE</c>, <c>JVS_CLAW</c>, <c>OPEN_CLAW</c>, and <c>JVS_COPILOT</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OpenClaw</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string AgentType { get; set; }
 
             /// <summary>
-            /// <para>The end time of the period. The time is in ISO 8601 format and displayed in UTC.</para>
+            /// <para>The end time of the period. The time is in ISO 8601 format and UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-07-31T03:00Z</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string Model { get; set; }
 
             /// <summary>
-            /// <para>The ID of the credit or package.</para>
+            /// <para>The credit or package ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>crp-xxx</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string RunId { get; set; }
 
             /// <summary>
-            /// <para>The start time. The time is in ISO 8601 format and displayed in UTC.</para>
+            /// <para>The start time. The time is in ISO 8601 format and UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-12-16T02:10:00Z</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string Summary { get; set; }
 
             /// <summary>
-            /// <para>The usage duration. Unit: seconds. Do not use this field in AI scenarios.</para>
+            /// <para>The usage duration. Unit: seconds. Do not use this field for AI scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>360000000</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.</para>
+        /// <para>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the <c>nextToken</c> value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwfQ==</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The Settings for the number of entries per page during paging in a paged query.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public long? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The total usage duration. Unit: seconds. Do not use this field in AI scenarios.</para>
+        /// <para>The total usage duration. Unit: seconds. Do not use this field for AI scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100000</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public long? TotalUsedTime { get; set; }
 
         /// <summary>
-        /// <para>The total used credits that meet the conditions.</para>
+        /// <para>The total credits used that meet the specified conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.23</para>

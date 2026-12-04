@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public DescribeDeductionStatisticResponseBodyData Data { get; set; }
         public class DescribeDeductionStatisticResponseBodyData : TeaModel {
             /// <summary>
-            /// <para><b>The list of available core-hour package resources.</b></para>
+            /// <para><b>The active core-hour package resources.</b></para>
             /// </summary>
             [NameInMap("AvailableCorePackages")]
             [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public long? AliUid { get; set; }
 
                 /// <summary>
-                /// <para>The creation time in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-01-01 00:00:00</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The end time in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The end time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-12-31 23:59:59</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string EndTime { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The expiration time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-12-31 23:59:59</para>
@@ -84,17 +84,17 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string GroupResourceType { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether LingXiao is excluded.</para>
+                /// <para>Specifies whether Lingxiao is not used.</para>
                 /// </summary>
                 [NameInMap("NoLx")]
                 [Validation(Required=false)]
                 public bool? NoLx { get; set; }
 
                 /// <summary>
-                /// <para>The source when LingXiao is excluded.</para>
+                /// <para>The source when Lingxiao is not used.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>无凌霄来源示例值</para>
+                /// <para>Sample value for the source when Lingxiao is not used</para>
                 /// </summary>
                 [NameInMap("NoLxSource")]
                 [Validation(Required=false)]
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The start time in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The start time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-01-01 00:00:00</para>
@@ -163,14 +163,14 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             }
 
             /// <summary>
-            /// <para>The deduction details.</para>
+            /// <para>The details of the deduction data.</para>
             /// </summary>
             [NameInMap("Deductions")]
             [Validation(Required=false)]
             public List<DescribeDeductionStatisticResponseBodyDataDeductions> Deductions { get; set; }
             public class DescribeDeductionStatisticResponseBodyDataDeductions : TeaModel {
                 /// <summary>
-                /// <para>The consumption duration, in seconds.</para>
+                /// <para>The consumption duration in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>7000</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public long? ConsumeSecond { get; set; }
 
                 /// <summary>
-                /// <para>The deduction date in the YYYY-MM-DD format.</para>
+                /// <para>The deduction date. The format is YYYY-MM-DD.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-01-01</para>
@@ -202,14 +202,14 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             }
 
             /// <summary>
-            /// <para><b>The list of usage records.</b></para>
+            /// <para><b>The usage list.</b></para>
             /// </summary>
             [NameInMap("Usages")]
             [Validation(Required=false)]
             public List<DescribeDeductionStatisticResponseBodyDataUsages> Usages { get; set; }
             public class DescribeDeductionStatisticResponseBodyDataUsages : TeaModel {
                 /// <summary>
-                /// <para><b>The consumption duration, in seconds.</b></para>
+                /// <para><b>The consumption duration in seconds.</b></para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>6000</para>

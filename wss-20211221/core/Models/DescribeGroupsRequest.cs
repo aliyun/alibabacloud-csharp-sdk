@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class DescribeGroupsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the period.</para>
+        /// <para>The end time of the cycle. Use a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2026-03-28T02:06:00Z</para>
+        /// <para>1785205179000</para>
         /// </summary>
         [NameInMap("EndTime")]
         [Validation(Required=false)]
@@ -72,10 +72,10 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public List<string> ResourceIds { get; set; }
 
         /// <summary>
-        /// <para>The start time of the period.</para>
+        /// <para>The start time of the cycle. Use a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2026-03-25 10:26:44</para>
+        /// <para>1785205179000</para>
         /// </summary>
         [NameInMap("StartTime")]
         [Validation(Required=false)]
@@ -89,10 +89,14 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public List<string> States { get; set; }
 
         /// <summary>
-        /// <para>The effective period used for the query.</para>
+        /// <para>Specifies whether to query by the effective cycle of the resource. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Uses StartTime and EndTime to filter the start time of the cycle.</description></item>
+        /// <item><description>false: Filters the creation time.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>true/false</para>
+        /// <para>true</para>
         /// </summary>
         [NameInMap("TimeUsingPeriod")]
         [Validation(Required=false)]

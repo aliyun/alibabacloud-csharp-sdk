@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class CreateMultiOrderResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of order IDs.</para>
+        /// <para>The order IDs.</para>
         /// </summary>
         [NameInMap("OrderIds")]
         [Validation(Required=false)]

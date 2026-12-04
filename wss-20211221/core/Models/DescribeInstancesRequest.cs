@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class DescribeInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The list of sold instance IDs, which is used to specify the instances for this operation.</para>
+        /// <para>The list of sold instance IDs. This parameter is used to specify the instances for the current operation.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
         public List<string> InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records to return per query.</para>
+        /// <para>The maximum number of entries to return per query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Leave it empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode it yourself.</para>
+        /// <para>The pagination token for the paged query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6k=</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         /// <para>Specifies whether to query only instances that are not associated with a business resource ID. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Queries only unassociated instances.</description></item>
-        /// <item><description>false or empty: Does not filter by this condition.</description></item>
+        /// <item><description>false or not specified: Does not filter by this condition.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("NoResourceId")]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public bool? NoResourceId { get; set; }
 
         /// <summary>
-        /// <para>The list of instance property names to be filtered.</para>
+        /// <para>The list of instance property names for filtering.</para>
         /// </summary>
         [NameInMap("PropertyKeyList")]
         [Validation(Required=false)]
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public List<string> ResourceIds { get; set; }
 
         /// <summary>
-        /// <para>The resource type. For example, CorePackage indicates a core-hour package. It must be consistent with the resource type of the target instance.</para>
+        /// <para>The resource type. For example, CorePackage indicates a core-hour package. The value must be the same as the resource type of the target instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The list of instance statuses used for filtering. You can use NORMAL, DELETED, PENDING, and EXPIRED. ARCHIVED indicates the historical archived status.</para>
+        /// <para>The list of instance statuses for filtering. Valid values: NORMAL, DELETED, PENDING, EXPIRED, and ARCHIVED. ARCHIVED indicates the historical archived status.</para>
         /// </summary>
         [NameInMap("StateList")]
         [Validation(Required=false)]

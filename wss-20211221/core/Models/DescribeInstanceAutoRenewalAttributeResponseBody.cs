@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class DescribeInstanceAutoRenewalAttributeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The total number of entries that meet the query conditions.</para>
+        /// <para>The total number of records that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The list of instances and their auto-renewal status.</para>
+        /// <para>The list of instances and their auto-renewal statuses.</para>
         /// </summary>
         [NameInMap("InstanceAttribute")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public long? AliUid { get; set; }
 
             /// <summary>
-            /// <para>The auto-renewal status. Valid values: true (auto-renewal enabled) and false (auto-renewal disabled).</para>
+            /// <para>The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.</para>
             /// </summary>
             [NameInMap("AutoRenewal")]
             [Validation(Required=false)]
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per query.</para>
+        /// <para>The maximum number of records to return for a single query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</para>
+        /// <para>The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6k=</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number for paging, starting from 1.</para>
+        /// <para>The page number of the paging query, starting from 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries returned per page.</para>
+        /// <para>The maximum number of records returned per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request, which can be used to troubleshoot issues.</para>
+        /// <para>The unique ID of the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>72481C12-69AB-5CE1-8A35-A8EFA921****</para>

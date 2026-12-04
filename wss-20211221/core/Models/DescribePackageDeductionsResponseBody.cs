@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string DeductionType { get; set; }
 
             /// <summary>
-            /// <para>The Cloud Desktop ID.</para>
+            /// <para>The cloud desktop ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecd-6wye9optu0kag****</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>A specific instance ID</para>
+            /// <para>Specific instance ID</para>
             /// </summary>
             [NameInMap("InstanceId")]
             [Validation(Required=false)]
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string InstanceState { get; set; }
 
             /// <summary>
-            /// <para>The instance specifications for the deduction.</para>
+            /// <para>The instance specifications of the deduction.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ec.agentbay-pc</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The memory. Unit: MB.</para>
+            /// <para>The memory size. Unit: MB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8192</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string OsType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the credit package.</para>
+            /// <para>The credit package ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>crp-xxx</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public long? UsedTime { get; set; }
 
             /// <summary>
-            /// <para>The usage calculated from UsedTime by using a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read based on the metering criteria of the corresponding resource.</para>
+            /// <para>The usage calculated by converting UsedTime with a precision factor, rounded to four decimal places. This field is returned only for applicable resource types and must be read according to the metering criteria of the corresponding resource.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.0000</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string UsedTimeDecimal { get; set; }
 
             /// <summary>
-            /// <para>The usage that includes the deduction coefficient. In scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.</para>
+            /// <para>The usage that includes the deduction coefficient. For scenarios where deduction is based on duration, the value is measured in seconds and returned as an integer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3600</para>
@@ -289,7 +289,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in the Settings for paging during a paged query.</para>
+        /// <para>The number of entries per page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -309,7 +309,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of core-hour package deduction details queried.</para>
+        /// <para>The total number of deduction details of the core-hour package.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -319,7 +319,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public long? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The total deducted core-hours.</para>
+        /// <para>The total number of deducted core-hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10.1</para>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public long? TotalUsedTime { get; set; }
 
         /// <summary>
-        /// <para>The total usage calculated by using a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.</para>
+        /// <para>The total usage calculated by converting with a precision factor, rounded to four decimal places. This field uses the same metering criteria as UsedTimeDecimal in the details.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10.0000</para>

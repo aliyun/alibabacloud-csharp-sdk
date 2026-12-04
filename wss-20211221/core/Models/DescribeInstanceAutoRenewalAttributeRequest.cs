@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class DescribeInstanceAutoRenewalAttributeRequest : TeaModel {
         /// <summary>
-        /// <para>The auto-renewal status. Valid values: true (auto-renewal enabled) and false (auto-renewal disabled).</para>
+        /// <para>The auto-renewal status. Valid values: true: Auto-renewal is enabled. false: Auto-renewal is disabled.</para>
         /// </summary>
         [NameInMap("AutoRenewal")]
         [Validation(Required=false)]
         public bool? AutoRenewal { get; set; }
 
         /// <summary>
-        /// <para>The list of instance IDs for which to query the auto-renewal status.</para>
+        /// <para>The list of instance IDs for which you want to query the auto-renewal status.</para>
         /// </summary>
         [NameInMap("InstanceIdList")]
         [Validation(Required=false)]
         public List<string> InstanceIdList { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per query.</para>
+        /// <para>The maximum number of records to return for a single query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The mark for paging. Leave this parameter empty for the first query. For subsequent paging, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</para>
+        /// <para>The token for the paging query. Leave this parameter empty for the first query. For subsequent queries, pass the NextToken value returned in the previous response as is. Do not construct or decode the value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6k=</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Valid value: CorePackage (core-hour package).</para>
+        /// <para>The resource type. Valid value: CorePackage for core-hour packages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CorePackage</para>

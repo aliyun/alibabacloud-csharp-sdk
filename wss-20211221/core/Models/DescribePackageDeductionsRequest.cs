@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.</para>
+        /// <para>The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>fb4dc579c48ffbea</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string ConsumeWyId { get; set; }
 
         /// <summary>
-        /// <para>The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.</para>
+        /// <para>The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.</para>
         /// </summary>
         [NameInMap("ConsumeWyIds")]
         [Validation(Required=false)]
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The list of resource group types.</para>
+        /// <para>The list of group resource types.</para>
         /// </summary>
         [NameInMap("GroupResourceTypes")]
         [Validation(Required=false)]
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string InstanceIdType { get; set; }
 
         /// <summary>
-        /// <para>The list of Cloud Desktop IDs. If this field is specified, the PackageIds field is required.</para>
+        /// <para>The list of cloud desktop IDs. If this parameter is specified, the PackageIds parameter is required.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The paging Settings for the number of entries to return on each page in a paged query. Maximum value: 100.</para>
+        /// <para>The number of entries per page in the paging settings for a paged query. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The WUYING user ID. You can obtain it by calling the GetLoginToken operation. The response parameter is WyId.</para>
+        /// <para>The WUYING user ID. You can obtain this ID by calling the GetLoginToken operation. The response parameter is WyId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>fb4dc579c48ffbea</para>

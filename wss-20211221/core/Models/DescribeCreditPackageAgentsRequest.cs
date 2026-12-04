@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class DescribeCreditPackageAgentsRequest : TeaModel {
         /// <summary>
-        /// <para>A JSON string of the AgentId list. Example: <c>[&quot;agent-1&quot;,&quot;agent-2&quot;]</c>.</para>
+        /// <para>The JSON string of the agent ID list. Example: <c>[&quot;agent-1&quot;,&quot;agent-2&quot;]</c>.</para>
         /// </summary>
         [NameInMap("AgentIds")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The maximum number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Set this parameter to an empty string for the first request. For subsequent requests, use the <c>nextToken</c> value from the previous response.</para>
+        /// <para>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the <c>nextToken</c> value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwfQ==</para>

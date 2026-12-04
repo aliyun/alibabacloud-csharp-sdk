@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public long? AliUid { get; set; }
 
                 /// <summary>
-                /// <para>The expiration time. The time is in ISO 8601 format and the UTC time zone.</para>
+                /// <para>The expiration time in ISO 8601 format in the UTC time zone.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-09-05T15:59Z</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The purchase period.</para>
+                /// <para>The purchase cycle.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public int? Period { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The end time of the current cycle in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-10-01 00:00:00</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string PeriodEndTime { get; set; }
 
                 /// <summary>
-                /// <para>The start time of the current period. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The start time of the current cycle in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-09-01 00:00:00</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string PeriodStartTime { get; set; }
 
                 /// <summary>
-                /// <para>The period unit.</para>
+                /// <para>The cycle unit.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Year</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The start time. The time is in ISO 8601 format and the UTC time zone.</para>
+                /// <para>The start time in ISO 8601 format in the UTC time zone.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-08-05T02:31Z</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                     public List<string> ContactGroupNames { get; set; }
 
                     /// <summary>
-                    /// <para>The last trigger time.</para>
+                    /// <para>The last time the alert was triggered.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-07-23 10:20:30</para>

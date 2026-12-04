@@ -1,3 +1,9 @@
+2026-12-04 Version: 1.8.1
+- Update API DescribeAICallDetails: add response parameters Body.CallDetails.$.BatchId.
+- Update API DescribeAICallDetails: add response parameters Body.CallDetails.$.CallType.
+- Update API DescribeAICallDetails: add response parameters Body.CallDetails.$.UpstreamRequestId.
+
+
 2026-11-11 Version: 1.8.0
 - Support API DescribeInstances.
 

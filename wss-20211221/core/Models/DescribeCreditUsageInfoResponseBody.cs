@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo UsageInfo { get; set; }
             public class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfo : TeaModel {
                 /// <summary>
-                /// <para>The number of currently available instances for the reported resources.</para>
+                /// <para>The number of currently available instances for the registered resources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>9976.00</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 }
 
                 /// <summary>
-                /// <para>The time when the current instance expires, in the <c>YYYY-MM-DD HH:mm:ss</c> format.</para>
+                /// <para>The time when the current instance expires, in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-02 00:00:00</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 /// <para>The remaining amount of the currently active credit package.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Remaining credits for the current period</para>
+                /// <para>180</para>
                 /// </summary>
                 [NameInMap("CurrentRemainCredit")]
                 [Validation(Required=false)]
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 /// <para>The total amount of the currently active credit package.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Credit quota for the current period</para>
+                /// <para>300</para>
                 /// </summary>
                 [NameInMap("CurrentTotalCredit")]
                 [Validation(Required=false)]
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 /// <para>The used amount of the currently active credit package.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Credits consumed in the current period</para>
+                /// <para>120</para>
                 /// </summary>
                 [NameInMap("CurrentUsedCredit")]
                 [Validation(Required=false)]
@@ -133,14 +133,14 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 /// <para>The credit usage in the last day.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Credits consumed in the last day</para>
+                /// <para>12</para>
                 /// </summary>
                 [NameInMap("DayUsedCredit")]
                 [Validation(Required=false)]
                 public long? DayUsedCredit { get; set; }
 
                 /// <summary>
-                /// <para>The last trigger time.</para>
+                /// <para>The last triggered time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-05-02 10:10:10</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string LastTriggeredAt { get; set; }
 
                 /// <summary>
-                /// <para>The credit quota for the current period.</para>
+                /// <para>The credit quota in the current period.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2000</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public long? PeriodCreditQuota { get; set; }
 
                 /// <summary>
-                /// <para>The pay-as-you-go credits consumed in the current period.</para>
+                /// <para>The pay-as-you-go credit consumption in the current period.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>240</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public long? PeriodPayGoUsedCredit { get; set; }
 
                 /// <summary>
-                /// <para>The shared credits consumed in the current period.</para>
+                /// <para>The shared credit consumption in the current period.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>120</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public long? PeriodTotalCredit { get; set; }
 
                 /// <summary>
-                /// <para>The total credits consumed in the current period.</para>
+                /// <para>The total credit consumption in the current period.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>360</para>
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 /// <para>The cumulative remaining billable credits.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Remaining credits</para>
+                /// <para>640</para>
                 /// </summary>
                 [NameInMap("RemainCredit")]
                 [Validation(Required=false)]
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoRemainCreditInfo RemainCreditInfo { get; set; }
                 public class DescribeCreditUsageInfoResponseBodyUsageInfoListUsageInfoRemainCreditInfo : TeaModel {
                     /// <summary>
-                    /// <para>The number of instances being deducted.</para>
+                    /// <para>The number of instances currently being deducted.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>23</para>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 }
 
                 /// <summary>
-                /// <para>The used quota for today.</para>
+                /// <para>The used quota today.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>200</para>
@@ -259,10 +259,10 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string TodayUsed { get; set; }
 
                 /// <summary>
-                /// <para>The cumulative total credits.</para>
+                /// <para>The total cumulative credits.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Credit quota</para>
+                /// <para>1000</para>
                 /// </summary>
                 [NameInMap("TotalCredit")]
                 [Validation(Required=false)]
@@ -282,7 +282,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 /// <para>The cumulative credit usage.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Total credits consumed</para>
+                /// <para>360</para>
                 /// </summary>
                 [NameInMap("TotalUsedCredit")]
                 [Validation(Required=false)]
@@ -302,7 +302,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 /// <para>The credit usage in the last week.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Credits consumed in the last week</para>
+                /// <para>84</para>
                 /// </summary>
                 [NameInMap("WeekUsedCredit")]
                 [Validation(Required=false)]
@@ -311,7 +311,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             }
 
             /// <summary>
-            /// <para>The primary key for usage. The value is <c>aliUid</c> when <c>UsageType</c> is <c>User</c>, the credit package instance ID when <c>UsageType</c> is <c>CreditPackage</c>, and the agent ID when <c>UsageType</c> is <c>Agent</c>.</para>
+            /// <para>The primary key for usage. The value is <c>aliUid</c> when <c>UsageType=User</c>, the credit package instance ID when <c>UsageType=CreditPackage</c>, and <c>AgentId</c> when <c>UsageType=Agent</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent-abc</para>

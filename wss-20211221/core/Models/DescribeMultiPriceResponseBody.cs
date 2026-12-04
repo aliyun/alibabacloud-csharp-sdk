@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public DescribeMultiPriceResponseBodyPriceInfoPrice Price { get; set; }
             public class DescribeMultiPriceResponseBodyPriceInfoPrice : TeaModel {
                 /// <summary>
-                /// <para>The currency unit. CNY for the China site. USD for the international site.</para>
+                /// <para>The currency unit. CNY for the Chinese site and USD for the international site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>CNY</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                         public float? DiscountPrice { get; set; }
 
                         /// <summary>
-                        /// <para>The module code.</para>
+                        /// <para>The code of the module.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>DesktopType</para>
@@ -88,17 +88,17 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                         public string ModuleCode { get; set; }
 
                         /// <summary>
-                        /// <para>The module name.</para>
+                        /// <para>The name of the module.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>Enterprise Office - 8C32G</para>
+                        /// <para>Enterprise Office-8C32G</para>
                         /// </summary>
                         [NameInMap("ModuleName")]
                         [Validation(Required=false)]
                         public string ModuleName { get; set; }
 
                         /// <summary>
-                        /// <para>The module value.</para>
+                        /// <para>The value of the module.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>eds.enterprise_office.8c32g</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                         public float? OriginalPrice { get; set; }
 
                         /// <summary>
-                        /// <para>The savings plan discount price.</para>
+                        /// <para>The discount price of the savings plan.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                         public string ResourceType { get; set; }
 
                         /// <summary>
-                        /// <para>The savings plan recommended price.</para>
+                        /// <para>The recommended price of the savings plan.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public List<DescribeMultiPriceResponseBodyPriceInfoPricePromotions> Promotions { get; set; }
                 public class DescribeMultiPriceResponseBodyPriceInfoPricePromotions : TeaModel {
                     /// <summary>
-                    /// <para>The promotion activity ID.</para>
+                    /// <para>The ID of the promotion activity.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>123456****</para>
@@ -255,7 +255,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                     public string OptionCode { get; set; }
 
                     /// <summary>
-                    /// <para>The discount amount after the spend-and-save promotion threshold is reached. Unit: CNY. Two decimal places are retained.</para>
+                    /// <para>The discounted amount after the threshold for the spend-and-save promotion is reached. The unit is CNY, and the value is accurate to two decimal places.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>10.00</para>
@@ -265,7 +265,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                     public string PriceBreakReduceValue { get; set; }
 
                     /// <summary>
-                    /// <para>The threshold amount for the spend-and-save promotion. Unit: CNY. Two decimal places are retained.</para>
+                    /// <para>The threshold amount for the spend-and-save promotion. The unit is CNY, and the value is accurate to two decimal places.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100.00</para>
@@ -275,7 +275,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                     public string PriceBreakThreshold { get; set; }
 
                     /// <summary>
-                    /// <para>The description of the promotion.</para>
+                    /// <para>The description of the promotion information.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Promotion</para>
@@ -285,7 +285,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                     public string PromotionDesc { get; set; }
 
                     /// <summary>
-                    /// <para>The promotion ID.</para>
+                    /// <para>The ID of the promotion activity.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>youhuiquan_promotion_option_id_for_blank</para>
@@ -295,17 +295,17 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                     public string PromotionId { get; set; }
 
                     /// <summary>
-                    /// <para>The promotion name.</para>
+                    /// <para>The name of the promotion activity.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Promotion name</para>
+                    /// <para>Promotion activity name</para>
                     /// </summary>
                     [NameInMap("PromotionName")]
                     [Validation(Required=false)]
                     public string PromotionName { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the promotion is selected.</para>
+                    /// <para>Indicates whether the promotion activity is selected.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -328,6 +328,9 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 
                 /// <summary>
                 /// <para>The unsubscribed instances and pricing details.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;ecd-1234567890abcdefg&quot;:100}</para>
                 /// </summary>
                 [NameInMap("RefundInstanceIdPriceMap")]
                 [Validation(Required=false)]
@@ -373,7 +376,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The pricing rule ID. The value is an integer.</para>
+                /// <para>The ID of the pricing rule. The value is an integer.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1001</para>

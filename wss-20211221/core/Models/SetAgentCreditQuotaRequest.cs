@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class SetAgentCreditQuotaRequest : TeaModel {
         /// <summary>
-        /// <para>The list of Agent IDs.</para>
+        /// <para>The list of agent IDs.</para>
         /// </summary>
         [NameInMap("AgentIds")]
         [Validation(Required=false)]
         public List<string> AgentIds { get; set; }
 
         /// <summary>
-        /// <para>The Agent type.</para>
+        /// <para>The agent type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>JVSClaw</para>
@@ -47,11 +47,11 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? CreditQuota { get; set; }
 
         /// <summary>
-        /// <para>The operator scenarios type. Valid values:</para>
+        /// <para>The type of operator scenarios. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If this parameter is not specified or is set to NaturalMonthlyOwn: calendar month exclusive.</description></item>
-        /// <item><description>JzYearlyShare: Jiaozi yearly shared.</description></item>
-        /// <item><description>JzYearlyOwn: Jiaozi yearly exclusive.</description></item>
+        /// <item><description>NaturalMonthlyOwn or not specified: natural monthly exclusive</description></item>
+        /// <item><description>JzYearlyShare: Jz yearly shared</description></item>
+        /// <item><description>JzYearlyOwn: Jz yearly exclusive</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

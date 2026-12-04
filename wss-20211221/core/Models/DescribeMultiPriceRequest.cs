@@ -45,37 +45,37 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 
                 /// <summary>
                 /// <para>The value of the module.</para>
-                /// <para>The following section describes the sample values and valid values of each key for the Enterprise Edition monthly package:</para>
+                /// <para>The following list provides the sample values and valid values for each key of the Enterprise Edition monthly package:</para>
                 /// <list type="bullet">
                 /// <item><description>RegionId: cn-shanghai</description></item>
                 /// <item><description>InstanceType: eds.enterprise_office.4c8g</description></item>
-                /// <item><description>DurationType (hours): Valid values: <list type="bullet">
+                /// <item><description>DurationType (hours): [Enum] <list type="bullet">
                 /// <item><description>120</description></item>
                 /// <item><description>250</description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description>OsType: Valid values: <list type="bullet">
+                /// <item><description>OsType: [Enum] <list type="bullet">
                 /// <item><description>Windows</description></item>
                 /// <item><description>Linux</description></item>
                 /// </list>
                 /// </description></item>
                 /// <item><description>RootDiskSize (GiB): 80</description></item>
-                /// <item><description>RootDiskCategory: Valid values: <list type="bullet">
+                /// <item><description>RootDiskCategory: [Enum] <list type="bullet">
                 /// <item><description>cloud_efficiency (ultra cloud disk)</description></item>
-                /// <item><description>cloud_auto (ESSD AutoPL cloud disk)</description></item>
+                /// <item><description>cloud_auto (extreme cloud disk)</description></item>
                 /// <item><description>cloud_essd (enhanced standard SSD, supported only by specific instance types)</description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description>RootPerformanceLevel: Valid values: <list type="bullet">
+                /// <item><description>RootPerformanceLevel: [Enum] <list type="bullet">
                 /// <item><description>PL0</description></item>
                 /// <item><description>PL1</description></item>
                 /// <item><description>PL2</description></item>
                 /// <item><description>PL3</description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description>DataDiskSize (GiB): Same as RootDiskSize.</description></item>
-                /// <item><description>DataDiskCategory: Same as RootDiskCategory.</description></item>
-                /// <item><description>DataPerformanceLevel: Same as RootPerformanceLevel.</description></item>
+                /// <item><description>DataDiskSize (GiB): Same as RootDiskSize</description></item>
+                /// <item><description>DataDiskCategory: Same as RootDiskCategory</description></item>
+                /// <item><description>DataPerformanceLevel: Same as RootPerformanceLevel</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             }
 
             /// <summary>
-            /// <para>The extended data of the order item, which is passed as a JSON string. The structure varies based on the order scenario. For the billing method change scenario, you can pass the instance and the list of target billing methods. If no extended data is required, you can leave this parameter empty.</para>
+            /// <para>The extended data of the order entry, passed as a JSON string. The structure varies depending on the order scenario. For the billing method conversion scenario, you can pass the instance and the list of target billing methods. If there is no extended data, you can leave this parameter empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[{&quot;regionId&quot;:&quot;cn-hangzhou&quot;,&quot;resourceType&quot;:&quot;Desktop&quot;,&quot;chargeType&quot;:&quot;POSTPAY&quot;,&quot;instanceId&quot;:&quot;ecd-6wye9optu0kag****&quot;}]</para>
@@ -107,9 +107,9 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             /// <summary>
             /// <para>The subscription period. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>When <c>PeriodUnit</c> is set to <c>Year</c>: 1, 2, and 3.</para>
+            /// <item><description><para>If <c>PeriodUnit</c> is set to <c>Year</c>, valid values are 1, 2, and 3.</para>
             /// </description></item>
-            /// <item><description><para>When <c>PeriodUnit</c> is set to <c>Month</c>: 1, 2, 3, and 6.</para>
+            /// <item><description><para>If <c>PeriodUnit</c> is set to <c>Month</c>, valid values are 1, 2, 3, and 6.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string SavingPlanPeriod { get; set; }
 
             /// <summary>
-            /// <para>The unified expiration date, which can be a day from the 1st to the 28th of a month. If you do not specify this parameter, the instance is renewed in the standard way.</para>
+            /// <para>The unified expiration date, which can be a day from the 1st to the 28th of each month. If this parameter is not specified, the renewal is processed as a regular renewal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>15</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string OrderType { get; set; }
 
         /// <summary>
-        /// <para>The package code. You do not need to specify this parameter for non-package types.</para>
+        /// <para>The package code. This parameter is not required for non-package types.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pacakge</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string PackageCode { get; set; }
 
         /// <summary>
-        /// <para>The user ID for resource ownership in the reseller pattern. You do not need to specify this parameter for non-reseller patterns.</para>
+        /// <para>The user ID for resource ownership in the reseller pattern. This parameter is not required for non-reseller patterns.</para>
         /// 
         /// <b>Example:</b>
         /// <para>182864463481****</para>

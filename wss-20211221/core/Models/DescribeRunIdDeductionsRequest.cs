@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class DescribeRunIdDeductionsRequest : TeaModel {
         /// <summary>
-        /// <para>The agent type. Valid values: CREDIT_PACKAGE, JVS_CLAW, OPEN_CLAW, and JVS_COPILOT.</para>
+        /// <para>The agent type. Valid values: <c>CREDIT_PACKAGE</c>, <c>JVS_CLAW</c>, <c>OPEN_CLAW</c>, and <c>JVS_COPILOT</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>JVSCopilot、JVSClaw、OpenClaw</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string ConsumeWyId { get; set; }
 
         /// <summary>
-        /// <para>The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon operation. The returned parameter is WyId.</para>
+        /// <para>The Wuying user IDs. You can obtain the IDs by calling the GetLoginToken logon API operation. The returned parameter is WyId.</para>
         /// </summary>
         [NameInMap("ConsumeWyIds")]
         [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The list of additional grouping fields when aggregating by runId, such as model to distinguish between different models.</para>
+        /// <para>The list of additional grouping fields appended when aggregating by runId, such as model to distinguish different models.</para>
         /// </summary>
         [NameInMap("GroupByFields")]
         [Validation(Required=false)]
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string InstanceIdType { get; set; }
 
         /// <summary>
-        /// <para>The list of cloud computer IDs. If this field is specified, the PackageIds field is required.</para>
+        /// <para>The list of cloud computer IDs. If this field is specified, the <c>PackageIds</c> field is required.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public string Model { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the nextToken value returned in the previous response.</para>
+        /// <para>The pagination token. Leave this parameter empty for the first request. For subsequent requests, use the <c>nextToken</c> value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjIwfQ==</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public int? PageNum { get; set; }
 
         /// <summary>
-        /// <para>The Settings for the number of entries per page during paging in a paged query.</para>
+        /// <para>The paging Settings for the number of entries per page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

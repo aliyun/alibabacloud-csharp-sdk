@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
 {
     public class DescribeDeductionStatisticRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query. UNIX timestamp, in milliseconds.</para>
+        /// <para>The end time of the query. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1749176040000</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The list of instance IDs in JSON array format.</para>
+        /// <para>The list of instance IDs. The value is a JSON array.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
         public List<string> InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The list of time periods in JSON array format. Each element is a <c>PeriodParam</c> object.</para>
+        /// <para>The list of time periods. The value is a JSON array, and each element is a PeriodParam object.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         public List<DescribeDeductionStatisticRequestPeriods> Periods { get; set; }
         public class DescribeDeductionStatisticRequestPeriods : TeaModel {
             /// <summary>
-            /// <para>The base time in the YYYY-MM-DD format.</para>
+            /// <para>The base time. The format is YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2024-01-01</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
             public string BaseTime { get; set; }
 
             /// <summary>
-            /// <para>The time period unit. For more information, see the <c>PeriodUnit</c> enumeration.</para>
+            /// <para>The unit of the time period. For more information, see the PeriodUnit enum.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Year</para>
@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.Wss20211221.Models
         }
 
         /// <summary>
-        /// <para>The list of resource types in JSON array format.</para>
+        /// <para>The list of resource types. The value is a JSON array.</para>
         /// </summary>
         [NameInMap("ResourceTypes")]
         [Validation(Required=false)]
         public List<string> ResourceTypes { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. UNIX timestamp, in milliseconds.</para>
+        /// <para>The start time of the query. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1774022400000</para>
