@@ -47,7 +47,821 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>医疗 Agent 对话接入说明\n\n医疗 Agent 对话通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。\n\n## 1. 调用与鉴权\n\n| 项目 | 写法 |\n| --- | --- |\n| 产品与版本 | <c>QwenB2BMed / 2026-12-01</c> |\n| Action | <c>MedicalAgentChat</c> |\n| 方法和路径 | <c>POST /v1/api/medicalQa</c> |\n| 域名 | 使用服务方提供的目标环境 POP Endpoint |\n| RAM Action | <c>qwenb2bmed:MedicalAgentChat</c> |\n| 编码 | <c>Content-Type: application/octet-stream</c>，正文与签名使用同一份 UTF-8 字节 |\n| 字段协议 | 小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c> |\n\n阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。\n\n| 请求头 | 类型 | 必填 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>X-Request-Id</c> | string | 是 | — | 与正文 <c>communication.requestId</c> 一致。 |\n| <c>X-GW-Protocol</c> | string | 使用本文格式时填写 | 兼容旧协议 | 固定 <c>aliyun-roa</c>。 |\n| <c>X-GW-Access</c> | string | 是 | — | 业务 AK。 |\n| <c>X-GW-Timestamp</c> | string | 是 | — | Unix 毫秒时间戳。 |\n| <c>X-GW-Nonce</c> | string | 是 | — | 每次请求新生成的随机串。 |\n| <c>X-GW-Signature</c> | string | 是 | — | 业务 HMAC-SHA256 的 64 位小写十六进制值。 |\n| <c>Accept</c>（标准 HTTP 请求头） | string | 否 | — | 可填 application/json 或 text/event-stream。正文中仍须填写 params.responseStreaming。 |\n| <c>X-DashScope-SSE</c> | string | 否 | 无 | 请求 SSE 时可填 enable，正文中仍须填写 params.responseStreaming。 |\n\n每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。\n\nPOP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。\n\n业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。可参考<a href="https://api.aliyun.com/document/QwenB2BChat/2026-11-05/Chat">联网 Agent Chat 的 POP 与业务签名脚本</a>，按上表替换产品、Action、版本、路径和业务正文。\n\n## 2. 请求字段与会话\n\n将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/octet-stream</c> 将同一份字节直接写入 POST 正文。使用阿里云通用 OpenAPI SDK 时，将这些字节的可读流设置到 <c>OpenApiRequest.stream</c>，填写第 1 节的业务请求头，并指定第 1 节的 Action、Version、ROA 路径和方法。\n\n<c>ts\\ninterface MedicalRequest {\\n  // 会话关联和已授权的业务身份。\\n  communication: {\\n    requestId: string;\\n    sessionId: string;\\n    historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;\\n    appId?: string;\\n    appScene?: string;\\n    userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };\\n  };\\n  // 非空消息数组。最后一条是本轮 user。\\n  data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };\\n  // 选择器和本次响应格式见下表。\\n  params: { directAgent?: \\&quot;med_qa\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };\\n}\\n</c>\n\n| 字段 | 类型 | 必填 | 默认值 | 说明 | 示例 |\n| --- | --- | --- | --- | --- | --- |\n| <c>communication</c> | object | 是 | — | 本轮请求、会话及客户身份。 | — |\n| <c>communication.requestId</c> | string | 是 | — | 1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。 | <c>&quot;med-req-001&quot;</c> |\n| <c>communication.sessionId</c> | string | 是 | — | 1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。 | <c>&quot;med-session-001&quot;</c> |\n| <c>communication.historyOwner</c> | string | 是 | — | <c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。 | <c>&quot;CLIENT&quot;</c> |\n| <c>communication.appId</c> | string | 条件填写 | 凭据的固定应用 | 填写已授权的值。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;your-app-id&quot;</c> |\n| <c>communication.appScene</c> | string | 否 | — | 客户场景标记。 | — |\n| <c>communication.userInfo</c> | object | 否 | — | 客户提供的业务用户信息。 | — |\n| <c>communication.userInfo.userId</c> | string | 否 | 按用户身份规则判断 | 按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;user-001&quot;</c> |\n| <c>communication.userInfo.userIp</c> | string | 否 | — | 客户声明的用户 IP。 | — |\n| <c>communication.userInfo.userName</c> | string | 否 | — | 客户侧用户名。 | — |\n| <c>communication.userInfo.deviceId</c> | string | 否 | — | 客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。 | — |\n| <c>data</c> | object | 是 | — | 本轮对话数据。 | — |\n| <c>data.messages</c> | array | 是 | — | 非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。 | — |\n| <c>data.messages[].role</c> | string | 是 | — | <c>user</c> 或 <c>assistant</c>。 | <c>&quot;user&quot;</c> |\n| <c>data.messages[].content</c> | string 或 array | 是 | — | 文本或第 3 节所列内容块。 | <c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c> |\n| <c>params</c> | object | 是 | 无 | 含必填字段 responseStreaming，其他 Agent 参数按需填写。 | — |\n| <c>params.directAgent</c> | string | 否 | <c>med_qa</c> | 显式填写时只接受 <c>med_qa</c>。 | <c>&quot;med_qa&quot;</c> |\n| <c>params.deepthink</c> | string | 否 | 不主动开启 | 显式使用字符串 <c>&quot;true&quot;</c> 开启，使用字符串 <c>&quot;false&quot;</c> 关闭。 | <c>&quot;false&quot;</c> |\n| <c>params.outputAudio</c> | boolean | 否 | 不主动请求 | 可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。 | — |\n| <c>params.responseStreaming</c> | boolean | 是 | 无 | 必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。 | <c>false</c> |\n\n省略 directAgent 时使用 med_qa，显式传入时也只能填 med_qa。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。\n\n正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。\n\n## 3. 文本和图片\n\n<c>ts\\ntype ContentBlock =\\n  | { type: \\&quot;text\\&quot;; text: string }\\n  | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };\\n</c>\n\n| 字段 | 类型 | 填写条件 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>content[].type</c> | string | 使用内容块时 | — | 文字填 <c>text</c>，图片填 <c>image_url</c>。 |\n| <c>content[].text</c> | string | 文本块 | — | 要发送的文字。 |\n| <c>content[].imageUrl</c> | string 或 object | 图片块 | — | 可访问的 HTTPS 图片地址或 Base64 Data URL。 |\n| <c>content[].imageUrl.url</c> | string | 图片引用为对象时 | — | 对象只包含这个字段。 |\n\n图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。\n\n\n本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。\n\n图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。\n\n## 4. 完整请求正文示例\n\n示例使用已固定业务应用的凭据。需要显式应用身份时补充获准的 <c>communication.appId</c>，发送时将 <c>X-Request-Id</c> 设置为正文请求号。\n\n### 4.1 纯文本\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-text-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n### 4.2 HTTPS 图片\n\n将示例地址替换为服务可访问的真实图片地址。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-url-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-url-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n### 4.3 Base64 图片\n\n下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-base64-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-base64-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。\n\n#### 完整签名和调用示例\n\n示例从环境变量读取 POP_HOST、两套凭据和可选的 APP_ID、BUSINESS_USER_ID、SESSION_ID。POP_HOST 只填服务方提供的域名，不填协议和路径。脚本发送一条文本请求。设置 STREAM=true 可读取 SSE。\n\n<c>python\\nimport datetime, hashlib, hmac, http.client, json, os, secrets, time\\n\\ndef sha(data):\\n    return hashlib.sha256(data).hexdigest()\\n\\ndef mac(secret, value):\\n    return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()\\n\\nhost = os.environ[&quot;POP_HOST&quot;]\\npath = &quot;/v1/api/medicalQa&quot;\\nrequest_id = &quot;chat-&quot; + secrets.token_hex(12)\\nstream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;\\ncommunication = {\\n    &quot;requestId&quot;: request_id,\\n    &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;,\\n}\\nif os.environ.get(&quot;APP_ID&quot;):\\n    communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]\\nif os.environ.get(&quot;BUSINESS_USER_ID&quot;):\\n    communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}\\nbody = {\\n    &quot;communication&quot;: communication,\\n    &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},\\n    &quot;params&quot;: {&quot;responseStreaming&quot;: stream},\\n}\\npayload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)\\npayload_hash = sha(payload)\\ntimestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)\\ngateway_string = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))\\nheaders = {\\n    &quot;host&quot;: host,\\n    &quot;content-type&quot;: &quot;application/octet-stream&quot;,\\n    &quot;accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,\\n    &quot;x-acs-action&quot;: &quot;MedicalAgentChat&quot;,\\n    &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,\\n    &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),\\n    &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),\\n    &quot;x-acs-content-sha256&quot;: payload_hash,\\n    &quot;x-gw-protocol&quot;: &quot;aliyun-roa&quot;,\\n    &quot;x-request-id&quot;: request_id,\\n    &quot;x-gw-access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],\\n    &quot;x-gw-timestamp&quot;: timestamp,\\n    &quot;x-gw-nonce&quot;: nonce,\\n    &quot;x-gw-signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),\\n}\\nif os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):\\n    headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]\\nsigned_names = sorted(k for k in headers if k in (&quot;host&quot;, &quot;content-type&quot;) or k.startswith(&quot;x-acs-&quot;))\\ncanonical_headers = &quot;&quot;.join(k + &quot;:&quot; + headers[k].strip() + &quot;\\\\n&quot; for k in signed_names)\\nsigned_headers = &quot;;&quot;.join(signed_names)\\ncanonical_request = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))\\npop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))\\nheaders[&quot;authorization&quot;] = (\\n    &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]\\n    + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature\\n)\\nconnection = http.client.HTTPSConnection(host, timeout=120)\\ntry:\\n    connection.request(&quot;POST&quot;, path, body=payload, headers=headers)\\n    response = connection.getresponse()\\n    print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,\\n          &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))\\n    if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():\\n        # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。\\n        while True:\\n            line = response.readline()\\n            if not line:\\n                break\\n            print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)\\n    else:\\n        print(response.read().decode(&quot;utf-8&quot;))\\nfinally:\\n    connection.close()\\n</c>\n\n## 5. 响应\n\n<c>ts\\ninterface MedicalResponse {\\n  requestId?: string;\\n  communication?: { requestId?: string; sessionId?: string; responseId?: number };\\n  data?: {\\n    messages?: Array&lt;{\\n      mimeType?: string;\\n      status?: string;\\n      content?: unknown;\\n      metaData?: {\\n        sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;\\n        multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;\\n      };\\n    }&gt;;\\n    // 可选业务调试信息，可为 null；内容以实际返回为准。\\n    debug?: unknown;\\n    extraInfo?: { inputResources?: Array&lt;{\\n      contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;\\n    }&gt; };\\n  };\\n  audioFrames?: Array&lt;{\\n    type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;\\n  }&gt;;\\n  errorCode?: string | number;\\n  errorMsg?: string;\\n  error?: { code?: string | number; message?: string; requestId?: string };\\n}\\n</c>\n\n| 字段 | 类型 | 是否总有 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>requestId</c> | string | 否 | — | 业务关联号。POP 请求号见 x-acs-request-id。 |\n| <c>communication</c> | object | 否 | — | 客户请求、会话与业务响应帧的关联信息。 |\n| <c>communication.requestId/sessionId</c> | string | 否 | — | 与该业务请求及会话关联。 |\n| <c>communication.responseId</c> | integer | 否 | — | 业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。 |\n| <c>data.messages</c> | array | 否 | — | 正文、过程或卡片消息，依据 mimeType 解析。 |\n| <c>data.messages[].mimeType</c> | string | 否 | — | 消息内容或过程类型。 |\n| <c>data.messages[].status</c> | string | 否 | — | 该条消息状态。 |\n| <c>data.messages[].content</c> | JSON | 否 | — | 当前消息正文或结构化内容。 |\n| <c>data.messages[].metaData</c> | object | 否 | — | 可选的医疗检索进度或正文卡片信息，依据所在消息的 mimeType 解析。 |\n| <c>metaData.sourceSeq/type/barTitle/content</c> | string 或 JSON | 否 | — | sourceSeq 关联同一进度模块；type 区分模块，barTitle 为可选标题，content 为该类型的可选业务内容。 |\n| <c>metaData.multiLoad</c> | array | 否 | — | 正文卡片列表，各项可含 type、sourceSeq 和任意 JSON 的 content；可为空或省略，不保证每轮生成。 |\n| <c>data.debug</c> | 任意 JSON（含 null） | 否 | — | 可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。 |\n| <c>data.extraInfo.inputResources</c> | array | 否 | — | 有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。 |\n| <c>audioFrames</c> | array | 否 | — | 已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。 |\n| <c>errorCode</c> | string 或 number | 否 | — | 0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。 |\n| <c>errorMsg</c> | string | 否 | — | 服务返回的状态描述。 |\n| <c>error</c> | object | 否 | — | 结构化业务错误，按 code 判断。 |\n\n医疗 Agent 的过程消息与正文分开处理：SSE 中可能返回 <c>mimeType=bar/progress</c> 的消息，<c>metaData.sourceSeq</c> 关联同一模块的更新。资料检索模块的 <c>metaData.type</c> 可为 <c>bar_ref_source_inline</c>，其 <c>metaData.content</c> 可含 <c>query_list</c>（检索词数组）、<c>docs</c>（当前资料对象数组）和 <c>status</c>。这两个数组键按实际报文保留拼写。<c>docs</c> 中的字段随资料来源变化，可能为空，不要求每个对象都具备同一组字段。过程消息只按实际收到的内容展示，不保证每轮都有。\n\n正文可能包含 <c>[(sourceSeq)]</c> 卡片占位，与 <c>metaData.multiLoad</c> 中同一 <c>sourceSeq</c> 的卡片关联；卡片的 <c>type</c> 和 <c>content</c> 按实际返回解析，不能把普通资料列表自行当成正文卡片。遇到未支持的卡片类型，可跳过卡片并继续读取正文。一次完整 JSON 仍按 <c>data.messages</c> 读取应答，不能要求它复现 SSE 中的全部中间过程。\n\n一次完整 JSON 的成功示例\n\n<c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;,\\n    &quot;responseId&quot;: 0\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,\\n        &quot;status&quot;: &quot;complete&quot;,\\n        &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,\\n        &quot;metaData&quot;: {\\n          &quot;multiLoad&quot;: []\\n        }\\n      }\\n    ],\\n    &quot;debug&quot;: null\\n  },\\n  &quot;errorCode&quot;: 0,\\n  &quot;errorMsg&quot;: &quot;success&quot;\\n}\\n</c>\n\nSSE 示例\n\n<c>text\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\nevent:complete\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\n</c>\n\nSSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，卡片按 sourceSeq 等业务标识处理。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。\n\n## 6. 错误与重试\n\n先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。\n\n| 状况 | 处理 |\n| --- | --- |\n| <c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400 | 核对字段类型、会话、图片编码和媒体授权，修正请求。 |\n| POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401 | 按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。 |\n| <c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403 | 核对应用身份、接口权限及已开通的模型或 Agent。 |\n| <c>SESSION_ACCESS_DENIED</c>，HTTP 403 | 核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。 |\n| <c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403 | 当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。 |\n| <c>PAYLOAD_TOO_LARGE</c>，HTTP 413 | 缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。 |\n| <c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409 | 等待在途请求结束，核对同一会话的身份和历史托管方后再调用。 |\n| 限流、配额或下游短时不可用，HTTP 429 | 区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。 |\n| <c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线 | 记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。 |\n\n失败 JSON 示例\n\n<c>json\\n{\\n  &quot;error&quot;: {\\n    &quot;code&quot;: &quot;INVALID_REQUEST&quot;,\\n    &quot;message&quot;: &quot;请检查请求参数。&quot;,\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;\\n  }\\n}\\n</c>\n\n流开始后的错误示例\n\n<c>text\\nevent:error\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}\\n\\n</c>\n\n新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。\n</h1>
+        /// <h1>医疗 Agent 对话接入说明</h1>
+        /// <para>医疗 Agent 对话通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。</para>
+        /// <h2>1. 调用与鉴权</h2>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>项目</th>
+        /// <th>写法</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>产品与版本</td>
+        /// <td><c>QwenB2BMed / 2026-12-01</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>Action</td>
+        /// <td><c>MedicalAgentChat</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>方法和路径</td>
+        /// <td><c>POST /v1/api/medicalQa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>域名</td>
+        /// <td>使用服务方提供的目标环境 POP Endpoint</td>
+        /// </tr>
+        /// <tr>
+        /// <td>RAM Action</td>
+        /// <td><c>qwenb2bmed:MedicalAgentChat</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>编码</td>
+        /// <td><c>Content-Type: application/json</c>，支持大报文数据上传；正文与签名使用同一份 UTF-8 字节</td>
+        /// </tr>
+        /// <tr>
+        /// <td>字段协议</td>
+        /// <td>小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>请求头</td>
+        /// <td>类型</td>
+        /// </tr>
+        /// <tr>
+        /// <td>---</td>
+        /// <td>---</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-Request-Id</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Protocol</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Access</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Timestamp</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Nonce</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Signature</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Accept</c>（标准 HTTP 请求头）</td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-DashScope-SSE</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td>每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。完整的阿里云 OpenAPI ACS3 与业务双签名调用脚本见第 4 节。</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>2. 请求字段与会话</h2>
+        /// <para>将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/json</c> 将同一份字节直接写入 POST 正文（接口开启了数据上传，支持包含 Base64 图片的大报文）。使用阿里云 OpenAPI SDK 调用时，可按结构化入参或原始字节流方式传入正文，并保持业务签名与实际发送的 UTF-8 字节完全一致。</para>
+        /// <pre><code class="language-ts">interface MedicalRequest {
+        ///   // 会话关联和已授权的业务身份。
+        ///   communication: {
+        ///     requestId: string;
+        ///     sessionId: string;
+        ///     historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;
+        ///     appId?: string;
+        ///     appScene?: string;
+        ///     userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };
+        ///   };
+        ///   // 非空消息数组。最后一条是本轮 user。
+        ///   data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };
+        ///   // 选择器和本次响应格式见下表。
+        ///   params: { directAgent: \\&quot;med_qa\\&quot; | \\&quot;medical_report\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>必填</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// <th>示例</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮请求、会话及客户身份。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。</td>
+        /// <td><c>&quot;med-req-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.sessionId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。</td>
+        /// <td><c>&quot;med-session-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.historyOwner</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。</td>
+        /// <td><c>&quot;CLIENT&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appId</c></td>
+        /// <td>string</td>
+        /// <td>条件填写</td>
+        /// <td>固定绑定时使用绑定值</td>
+        /// <td>未绑定固定应用的凭据必填，传入您自定义的非空应用标识（如 <c>&quot;my-app&quot;</c>）；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致。最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;my-app&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appScene</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户场景标记。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户提供的业务用户信息。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>按用户身份规则判断</td>
+        /// <td>按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;user-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userIp</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户声明的用户 IP。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userName</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧用户名。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.deviceId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮对话数据。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].role</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>user</c> 或 <c>assistant</c>。</td>
+        /// <td><c>&quot;user&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>string 或 array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>文本或第 3 节所列内容块。</td>
+        /// <td><c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>含必填字段 <c>directAgent</c> 与 <c>responseStreaming</c>，其他 Agent 参数按需填写。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.directAgent</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必填，选择目标医疗 Agent（区分大小写且首尾无空白）。支持 <c>med_qa</c>（医疗问答）或已授权的 <c>medical_report</c>（体检报告解读）。</td>
+        /// <td><c>&quot;med_qa&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.deepthink</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>不主动开启</td>
+        /// <td>显式使用字符串 <c>&quot;true&quot;</c> 开启，使用字符串 <c>&quot;false&quot;</c> 关闭。</td>
+        /// <td><c>&quot;false&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.outputAudio</c></td>
+        /// <td>boolean</td>
+        /// <td>否</td>
+        /// <td>不主动请求</td>
+        /// <td>可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.responseStreaming</c></td>
+        /// <td>boolean</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。</td>
+        /// <td><c>false</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.directAgent</c> 为必填字段，不可省略，须显式传入已授权的目标医疗 Agent：<c>med_qa</c> 用于医疗问答（支持文本与图片），<c>medical_report</c> 用于体检报告解读（需单轮 <c>user</c> 消息携带非空文本问题与 PDF 的 <c>file_url</c> 引用）。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>3. 文本和图片</h2>
+        /// <pre><code class="language-ts">type ContentBlock =
+        ///   | { type: \\&quot;text\\&quot;; text: string }
+        ///   | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>填写条件</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>content[].type</c></td>
+        /// <td>string</td>
+        /// <td>使用内容块时</td>
+        /// <td>—</td>
+        /// <td>文字填 <c>text</c>，图片填 <c>image_url</c>。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].text</c></td>
+        /// <td>string</td>
+        /// <td>文本块</td>
+        /// <td>—</td>
+        /// <td>要发送的文字。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl</c></td>
+        /// <td>string 或 object</td>
+        /// <td>图片块</td>
+        /// <td>—</td>
+        /// <td>可访问的 HTTPS 图片地址或 Base64 Data URL。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl.url</c></td>
+        /// <td>string</td>
+        /// <td>图片引用为对象时</td>
+        /// <td>—</td>
+        /// <td>对象只包含这个字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>4. 完整请求正文示例</h2>
+        /// <para>以下示例包含 <c>communication.appId</c>（未绑定固定应用的凭据必填，可传入自定义非空应用标识；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致）。发送时须将请求头 <c>X-Request-Id</c> 设置为与正文 <c>communication.requestId</c> 完全相同的值。</para>
+        /// <h3>4.1 纯文本</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-text-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.2 HTTPS 图片</h3>
+        /// <para>将示例地址替换为服务可访问的真实图片地址。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-url-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-url-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.3 Base64 图片</h3>
+        /// <para>下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-base64-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-base64-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。</para>
+        /// <h4>完整签名和调用示例</h4>
+        /// <para>示例从环境变量读取 <c>POP_HOST</c>、两套凭据，以及按需填写的 <c>APP_ID</c>、<c>BUSINESS_USER_ID</c>、<c>SESSION_ID</c>（未绑定固定应用的凭据必须设置 <c>APP_ID</c>，如 <c>export APP_ID=my-app</c>）。<c>POP_HOST</c> 只填服务方提供的域名，不填协议和路径。HTTP/1.1 请求头保留声明的大小写（如 <c>X-Request-Id</c>、<c>X-GW-*</c>），设置 <c>STREAM=true</c> 可读取 SSE。</para>
+        /// <pre><code class="language-python">import datetime, hashlib, hmac, http.client, json, os, secrets, time
+        /// def sha(data):
+        ///     return hashlib.sha256(data).hexdigest()
+        /// def mac(secret, value):
+        ///     return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()
+        /// host = os.environ[&quot;POP_HOST&quot;]
+        /// path = &quot;/v1/api/medicalQa&quot;
+        /// request_id = &quot;med-agent-&quot; + secrets.token_hex(12)
+        /// stream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;
+        /// communication = {
+        ///     &quot;requestId&quot;: request_id,
+        ///     &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        /// }
+        /// # 未绑定固定应用的凭据必填（如 export APP_ID=my-app）；已固定绑定应用的凭据可省略。
+        /// if os.environ.get(&quot;APP_ID&quot;):
+        ///     communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]
+        /// if os.environ.get(&quot;BUSINESS_USER_ID&quot;):
+        ///     communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}
+        /// body = {
+        ///     &quot;communication&quot;: communication,
+        ///     &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},
+        ///     &quot;params&quot;: {&quot;directAgent&quot;: &quot;med_qa&quot;, &quot;responseStreaming&quot;: stream},
+        /// }
+        /// payload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+        /// payload_hash = sha(payload)
+        /// timestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)
+        /// gateway_string = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))
+        /// headers = {
+        ///     &quot;Host&quot;: host,
+        ///     &quot;Content-Type&quot;: &quot;application/json&quot;,
+        ///     &quot;Accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,
+        ///     &quot;x-acs-action&quot;: &quot;MedicalAgentChat&quot;,
+        ///     &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,
+        ///     &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),
+        ///     &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),
+        ///     &quot;x-acs-content-sha256&quot;: payload_hash,
+        ///     &quot;X-GW-Protocol&quot;: &quot;aliyun-roa&quot;,
+        ///     &quot;X-Request-Id&quot;: request_id,
+        ///     &quot;X-GW-Access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],
+        ///     &quot;X-GW-Timestamp&quot;: timestamp,
+        ///     &quot;X-GW-Nonce&quot;: nonce,
+        ///     &quot;X-GW-Signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),
+        /// }
+        /// if os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):
+        ///     headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]
+        /// signed_items = sorted(
+        ///     (k.lower(), v.strip())
+        ///     for k, v in headers.items()
+        ///     if k.lower() in (&quot;host&quot;, &quot;content-type&quot;) or k.lower().startswith(&quot;x-acs-&quot;)
+        /// )
+        /// canonical_headers = &quot;&quot;.join(k + &quot;:&quot; + v + &quot;\\n&quot; for k, v in signed_items)
+        /// signed_headers = &quot;;&quot;.join(k for k, _ in signed_items)
+        /// canonical_request = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))
+        /// pop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))
+        /// headers[&quot;Authorization&quot;] = (
+        ///     &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]
+        ///     + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature
+        /// )
+        /// connection = http.client.HTTPSConnection(host, timeout=120)
+        /// try:
+        ///     connection.request(&quot;POST&quot;, path, body=payload, headers=headers)
+        ///     response = connection.getresponse()
+        ///     print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,
+        ///           &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))
+        ///     if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():
+        ///         # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。
+        ///         while True:
+        ///             line = response.readline()
+        ///             if not line:
+        ///                 break
+        ///             print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)
+        ///     else:
+        ///         print(response.read().decode(&quot;utf-8&quot;))
+        /// finally:
+        ///     connection.close()
+        /// </c></pre>
+        /// <h2>5. 响应</h2>
+        /// <pre><code class="language-ts">interface MedicalResponse {
+        ///   requestId?: string;
+        ///   communication?: { requestId?: string; sessionId?: string; responseId?: number };
+        ///   data?: {
+        ///     messages?: Array&lt;{
+        ///       mimeType?: string;
+        ///       status?: string;
+        ///       content?: unknown;
+        ///       metaData?: {
+        ///         sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;
+        ///         multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;
+        ///       };
+        ///     }&gt;;
+        ///     // 可选业务调试信息，可为 null；内容以实际返回为准。
+        ///     debug?: unknown;
+        ///     extraInfo?: { inputResources?: Array&lt;{
+        ///       contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;
+        ///     }&gt; };
+        ///   };
+        ///   audioFrames?: Array&lt;{
+        ///     type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;
+        ///   }&gt;;
+        ///   errorCode?: string | number;
+        ///   errorMsg?: string;
+        ///   error?: { code?: string | number; message?: string; requestId?: string };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>是否总有</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>requestId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务关联号。POP 请求号见 x-acs-request-id。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户请求、会话与业务响应帧的关联信息。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId/sessionId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>与该业务请求及会话关联。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.responseId</c></td>
+        /// <td>integer</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文、过程或卡片消息，依据 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].mimeType</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>消息内容或过程类型。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].status</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>该条消息状态。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>当前消息正文或结构化内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].metaData</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选的医疗检索进度或正文卡片信息，依据所在消息的 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.sourceSeq/type/barTitle/content</c></td>
+        /// <td>string 或 JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>sourceSeq 关联同一进度模块；type 区分模块，barTitle 为可选标题，content 为该类型的可选业务内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.multiLoad</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文卡片列表，各项可含 type、sourceSeq 和任意 JSON 的 content；可为空或省略，不保证每轮生成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.debug</c></td>
+        /// <td>任意 JSON（含 null）</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.extraInfo.inputResources</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>audioFrames</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorCode</c></td>
+        /// <td>string 或 number</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorMsg</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>服务返回的状态描述。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>error</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>结构化业务错误，按 code 判断。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>医疗 Agent 的过程消息与正文分开处理：SSE 中可能返回 <c>mimeType=bar/progress</c> 的消息，<c>metaData.sourceSeq</c> 关联同一模块的更新。资料检索模块的 <c>metaData.type</c> 可为 <c>bar_ref_source_inline</c>，其 <c>metaData.content</c> 可含 <c>query_list</c>（检索词数组）、<c>docs</c>（当前资料对象数组）和 <c>status</c>。这两个数组键按实际报文保留拼写。<c>docs</c> 中的字段随资料来源变化，可能为空，不要求每个对象都具备同一组字段。过程消息只按实际收到的内容展示，不保证每轮都有。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文可能包含 <c>[(sourceSeq)]</c> 卡片占位，与 <c>metaData.multiLoad</c> 中同一 <c>sourceSeq</c> 的卡片关联；卡片的 <c>type</c> 和 <c>content</c> 按实际返回解析，不能把普通资料列表自行当成正文卡片。遇到未支持的卡片类型，可跳过卡片并继续读取正文。一次完整 JSON 仍按 <c>data.messages</c> 读取应答，不能要求它复现 SSE 中的全部中间过程。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>一次完整 JSON 的成功示例</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;,
+        ///     &quot;responseId&quot;: 0
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,
+        ///         &quot;status&quot;: &quot;complete&quot;,
+        ///         &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,
+        ///         &quot;metaData&quot;: {
+        ///           &quot;multiLoad&quot;: []
+        ///         }
+        ///       }
+        ///     ],
+        ///     &quot;debug&quot;: null
+        ///   },
+        ///   &quot;errorCode&quot;: 0,
+        ///   &quot;errorMsg&quot;: &quot;success&quot;
+        /// }
+        /// </c></pre>
+        /// <para>SSE 示例</para>
+        /// <pre><code class="language-text">data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// event:complete
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// </c></pre>
+        /// <para>SSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，卡片按 sourceSeq 等业务标识处理。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。</para>
+        /// <h2>6. 错误与重试</h2>
+        /// <para>先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>状况</th>
+        /// <th>处理</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400</td>
+        /// <td>核对字段类型、会话、图片编码和媒体授权，修正请求。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401</td>
+        /// <td>按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403</td>
+        /// <td>核对应用身份、接口权限及已开通的模型或 Agent。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_ACCESS_DENIED</c>，HTTP 403</td>
+        /// <td>核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403</td>
+        /// <td>当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>PAYLOAD_TOO_LARGE</c>，HTTP 413</td>
+        /// <td>缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409</td>
+        /// <td>等待在途请求结束，核对同一会话的身份和历史托管方后再调用。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>限流、配额或下游短时不可用，HTTP 429</td>
+        /// <td>区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线</td>
+        /// <td>记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>失败 JSON 示例</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;error&quot;: {
+        ///     &quot;code&quot;: &quot;INVALID_REQUEST&quot;,
+        ///     &quot;message&quot;: &quot;请检查请求参数。&quot;,
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>流开始后的错误示例</para>
+        /// <pre><code class="language-text">event:error
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}
+        /// </c></pre>
+        /// <para>新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -66,6 +880,19 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         public MedicalAgentChatResponse MedicalAgentChatWithOptions(MedicalAgentChatRequest request, MedicalAgentChatHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Communication))
+            {
+                body["communication"] = request.Communication;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Data))
+            {
+                body["data"] = request.Data;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Params))
+            {
+                body["params"] = request.Params;
+            }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -102,6 +929,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -125,7 +953,821 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>医疗 Agent 对话接入说明\n\n医疗 Agent 对话通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。\n\n## 1. 调用与鉴权\n\n| 项目 | 写法 |\n| --- | --- |\n| 产品与版本 | <c>QwenB2BMed / 2026-12-01</c> |\n| Action | <c>MedicalAgentChat</c> |\n| 方法和路径 | <c>POST /v1/api/medicalQa</c> |\n| 域名 | 使用服务方提供的目标环境 POP Endpoint |\n| RAM Action | <c>qwenb2bmed:MedicalAgentChat</c> |\n| 编码 | <c>Content-Type: application/octet-stream</c>，正文与签名使用同一份 UTF-8 字节 |\n| 字段协议 | 小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c> |\n\n阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。\n\n| 请求头 | 类型 | 必填 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>X-Request-Id</c> | string | 是 | — | 与正文 <c>communication.requestId</c> 一致。 |\n| <c>X-GW-Protocol</c> | string | 使用本文格式时填写 | 兼容旧协议 | 固定 <c>aliyun-roa</c>。 |\n| <c>X-GW-Access</c> | string | 是 | — | 业务 AK。 |\n| <c>X-GW-Timestamp</c> | string | 是 | — | Unix 毫秒时间戳。 |\n| <c>X-GW-Nonce</c> | string | 是 | — | 每次请求新生成的随机串。 |\n| <c>X-GW-Signature</c> | string | 是 | — | 业务 HMAC-SHA256 的 64 位小写十六进制值。 |\n| <c>Accept</c>（标准 HTTP 请求头） | string | 否 | — | 可填 application/json 或 text/event-stream。正文中仍须填写 params.responseStreaming。 |\n| <c>X-DashScope-SSE</c> | string | 否 | 无 | 请求 SSE 时可填 enable，正文中仍须填写 params.responseStreaming。 |\n\n每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。\n\nPOP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。\n\n业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。可参考<a href="https://api.aliyun.com/document/QwenB2BChat/2026-11-05/Chat">联网 Agent Chat 的 POP 与业务签名脚本</a>，按上表替换产品、Action、版本、路径和业务正文。\n\n## 2. 请求字段与会话\n\n将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/octet-stream</c> 将同一份字节直接写入 POST 正文。使用阿里云通用 OpenAPI SDK 时，将这些字节的可读流设置到 <c>OpenApiRequest.stream</c>，填写第 1 节的业务请求头，并指定第 1 节的 Action、Version、ROA 路径和方法。\n\n<c>ts\\ninterface MedicalRequest {\\n  // 会话关联和已授权的业务身份。\\n  communication: {\\n    requestId: string;\\n    sessionId: string;\\n    historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;\\n    appId?: string;\\n    appScene?: string;\\n    userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };\\n  };\\n  // 非空消息数组。最后一条是本轮 user。\\n  data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };\\n  // 选择器和本次响应格式见下表。\\n  params: { directAgent?: \\&quot;med_qa\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };\\n}\\n</c>\n\n| 字段 | 类型 | 必填 | 默认值 | 说明 | 示例 |\n| --- | --- | --- | --- | --- | --- |\n| <c>communication</c> | object | 是 | — | 本轮请求、会话及客户身份。 | — |\n| <c>communication.requestId</c> | string | 是 | — | 1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。 | <c>&quot;med-req-001&quot;</c> |\n| <c>communication.sessionId</c> | string | 是 | — | 1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。 | <c>&quot;med-session-001&quot;</c> |\n| <c>communication.historyOwner</c> | string | 是 | — | <c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。 | <c>&quot;CLIENT&quot;</c> |\n| <c>communication.appId</c> | string | 条件填写 | 凭据的固定应用 | 填写已授权的值。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;your-app-id&quot;</c> |\n| <c>communication.appScene</c> | string | 否 | — | 客户场景标记。 | — |\n| <c>communication.userInfo</c> | object | 否 | — | 客户提供的业务用户信息。 | — |\n| <c>communication.userInfo.userId</c> | string | 否 | 按用户身份规则判断 | 按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;user-001&quot;</c> |\n| <c>communication.userInfo.userIp</c> | string | 否 | — | 客户声明的用户 IP。 | — |\n| <c>communication.userInfo.userName</c> | string | 否 | — | 客户侧用户名。 | — |\n| <c>communication.userInfo.deviceId</c> | string | 否 | — | 客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。 | — |\n| <c>data</c> | object | 是 | — | 本轮对话数据。 | — |\n| <c>data.messages</c> | array | 是 | — | 非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。 | — |\n| <c>data.messages[].role</c> | string | 是 | — | <c>user</c> 或 <c>assistant</c>。 | <c>&quot;user&quot;</c> |\n| <c>data.messages[].content</c> | string 或 array | 是 | — | 文本或第 3 节所列内容块。 | <c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c> |\n| <c>params</c> | object | 是 | 无 | 含必填字段 responseStreaming，其他 Agent 参数按需填写。 | — |\n| <c>params.directAgent</c> | string | 否 | <c>med_qa</c> | 显式填写时只接受 <c>med_qa</c>。 | <c>&quot;med_qa&quot;</c> |\n| <c>params.deepthink</c> | string | 否 | 不主动开启 | 显式使用字符串 <c>&quot;true&quot;</c> 开启，使用字符串 <c>&quot;false&quot;</c> 关闭。 | <c>&quot;false&quot;</c> |\n| <c>params.outputAudio</c> | boolean | 否 | 不主动请求 | 可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。 | — |\n| <c>params.responseStreaming</c> | boolean | 是 | 无 | 必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。 | <c>false</c> |\n\n省略 directAgent 时使用 med_qa，显式传入时也只能填 med_qa。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。\n\n正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。\n\n## 3. 文本和图片\n\n<c>ts\\ntype ContentBlock =\\n  | { type: \\&quot;text\\&quot;; text: string }\\n  | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };\\n</c>\n\n| 字段 | 类型 | 填写条件 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>content[].type</c> | string | 使用内容块时 | — | 文字填 <c>text</c>，图片填 <c>image_url</c>。 |\n| <c>content[].text</c> | string | 文本块 | — | 要发送的文字。 |\n| <c>content[].imageUrl</c> | string 或 object | 图片块 | — | 可访问的 HTTPS 图片地址或 Base64 Data URL。 |\n| <c>content[].imageUrl.url</c> | string | 图片引用为对象时 | — | 对象只包含这个字段。 |\n\n图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。\n\n\n本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。\n\n图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。\n\n## 4. 完整请求正文示例\n\n示例使用已固定业务应用的凭据。需要显式应用身份时补充获准的 <c>communication.appId</c>，发送时将 <c>X-Request-Id</c> 设置为正文请求号。\n\n### 4.1 纯文本\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-text-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n### 4.2 HTTPS 图片\n\n将示例地址替换为服务可访问的真实图片地址。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-url-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-url-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n### 4.3 Base64 图片\n\n下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-base64-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-base64-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。\n\n#### 完整签名和调用示例\n\n示例从环境变量读取 POP_HOST、两套凭据和可选的 APP_ID、BUSINESS_USER_ID、SESSION_ID。POP_HOST 只填服务方提供的域名，不填协议和路径。脚本发送一条文本请求。设置 STREAM=true 可读取 SSE。\n\n<c>python\\nimport datetime, hashlib, hmac, http.client, json, os, secrets, time\\n\\ndef sha(data):\\n    return hashlib.sha256(data).hexdigest()\\n\\ndef mac(secret, value):\\n    return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()\\n\\nhost = os.environ[&quot;POP_HOST&quot;]\\npath = &quot;/v1/api/medicalQa&quot;\\nrequest_id = &quot;chat-&quot; + secrets.token_hex(12)\\nstream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;\\ncommunication = {\\n    &quot;requestId&quot;: request_id,\\n    &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;,\\n}\\nif os.environ.get(&quot;APP_ID&quot;):\\n    communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]\\nif os.environ.get(&quot;BUSINESS_USER_ID&quot;):\\n    communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}\\nbody = {\\n    &quot;communication&quot;: communication,\\n    &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},\\n    &quot;params&quot;: {&quot;responseStreaming&quot;: stream},\\n}\\npayload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)\\npayload_hash = sha(payload)\\ntimestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)\\ngateway_string = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))\\nheaders = {\\n    &quot;host&quot;: host,\\n    &quot;content-type&quot;: &quot;application/octet-stream&quot;,\\n    &quot;accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,\\n    &quot;x-acs-action&quot;: &quot;MedicalAgentChat&quot;,\\n    &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,\\n    &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),\\n    &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),\\n    &quot;x-acs-content-sha256&quot;: payload_hash,\\n    &quot;x-gw-protocol&quot;: &quot;aliyun-roa&quot;,\\n    &quot;x-request-id&quot;: request_id,\\n    &quot;x-gw-access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],\\n    &quot;x-gw-timestamp&quot;: timestamp,\\n    &quot;x-gw-nonce&quot;: nonce,\\n    &quot;x-gw-signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),\\n}\\nif os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):\\n    headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]\\nsigned_names = sorted(k for k in headers if k in (&quot;host&quot;, &quot;content-type&quot;) or k.startswith(&quot;x-acs-&quot;))\\ncanonical_headers = &quot;&quot;.join(k + &quot;:&quot; + headers[k].strip() + &quot;\\\\n&quot; for k in signed_names)\\nsigned_headers = &quot;;&quot;.join(signed_names)\\ncanonical_request = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))\\npop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))\\nheaders[&quot;authorization&quot;] = (\\n    &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]\\n    + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature\\n)\\nconnection = http.client.HTTPSConnection(host, timeout=120)\\ntry:\\n    connection.request(&quot;POST&quot;, path, body=payload, headers=headers)\\n    response = connection.getresponse()\\n    print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,\\n          &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))\\n    if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():\\n        # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。\\n        while True:\\n            line = response.readline()\\n            if not line:\\n                break\\n            print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)\\n    else:\\n        print(response.read().decode(&quot;utf-8&quot;))\\nfinally:\\n    connection.close()\\n</c>\n\n## 5. 响应\n\n<c>ts\\ninterface MedicalResponse {\\n  requestId?: string;\\n  communication?: { requestId?: string; sessionId?: string; responseId?: number };\\n  data?: {\\n    messages?: Array&lt;{\\n      mimeType?: string;\\n      status?: string;\\n      content?: unknown;\\n      metaData?: {\\n        sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;\\n        multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;\\n      };\\n    }&gt;;\\n    // 可选业务调试信息，可为 null；内容以实际返回为准。\\n    debug?: unknown;\\n    extraInfo?: { inputResources?: Array&lt;{\\n      contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;\\n    }&gt; };\\n  };\\n  audioFrames?: Array&lt;{\\n    type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;\\n  }&gt;;\\n  errorCode?: string | number;\\n  errorMsg?: string;\\n  error?: { code?: string | number; message?: string; requestId?: string };\\n}\\n</c>\n\n| 字段 | 类型 | 是否总有 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>requestId</c> | string | 否 | — | 业务关联号。POP 请求号见 x-acs-request-id。 |\n| <c>communication</c> | object | 否 | — | 客户请求、会话与业务响应帧的关联信息。 |\n| <c>communication.requestId/sessionId</c> | string | 否 | — | 与该业务请求及会话关联。 |\n| <c>communication.responseId</c> | integer | 否 | — | 业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。 |\n| <c>data.messages</c> | array | 否 | — | 正文、过程或卡片消息，依据 mimeType 解析。 |\n| <c>data.messages[].mimeType</c> | string | 否 | — | 消息内容或过程类型。 |\n| <c>data.messages[].status</c> | string | 否 | — | 该条消息状态。 |\n| <c>data.messages[].content</c> | JSON | 否 | — | 当前消息正文或结构化内容。 |\n| <c>data.messages[].metaData</c> | object | 否 | — | 可选的医疗检索进度或正文卡片信息，依据所在消息的 mimeType 解析。 |\n| <c>metaData.sourceSeq/type/barTitle/content</c> | string 或 JSON | 否 | — | sourceSeq 关联同一进度模块；type 区分模块，barTitle 为可选标题，content 为该类型的可选业务内容。 |\n| <c>metaData.multiLoad</c> | array | 否 | — | 正文卡片列表，各项可含 type、sourceSeq 和任意 JSON 的 content；可为空或省略，不保证每轮生成。 |\n| <c>data.debug</c> | 任意 JSON（含 null） | 否 | — | 可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。 |\n| <c>data.extraInfo.inputResources</c> | array | 否 | — | 有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。 |\n| <c>audioFrames</c> | array | 否 | — | 已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。 |\n| <c>errorCode</c> | string 或 number | 否 | — | 0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。 |\n| <c>errorMsg</c> | string | 否 | — | 服务返回的状态描述。 |\n| <c>error</c> | object | 否 | — | 结构化业务错误，按 code 判断。 |\n\n医疗 Agent 的过程消息与正文分开处理：SSE 中可能返回 <c>mimeType=bar/progress</c> 的消息，<c>metaData.sourceSeq</c> 关联同一模块的更新。资料检索模块的 <c>metaData.type</c> 可为 <c>bar_ref_source_inline</c>，其 <c>metaData.content</c> 可含 <c>query_list</c>（检索词数组）、<c>docs</c>（当前资料对象数组）和 <c>status</c>。这两个数组键按实际报文保留拼写。<c>docs</c> 中的字段随资料来源变化，可能为空，不要求每个对象都具备同一组字段。过程消息只按实际收到的内容展示，不保证每轮都有。\n\n正文可能包含 <c>[(sourceSeq)]</c> 卡片占位，与 <c>metaData.multiLoad</c> 中同一 <c>sourceSeq</c> 的卡片关联；卡片的 <c>type</c> 和 <c>content</c> 按实际返回解析，不能把普通资料列表自行当成正文卡片。遇到未支持的卡片类型，可跳过卡片并继续读取正文。一次完整 JSON 仍按 <c>data.messages</c> 读取应答，不能要求它复现 SSE 中的全部中间过程。\n\n一次完整 JSON 的成功示例\n\n<c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;,\\n    &quot;responseId&quot;: 0\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,\\n        &quot;status&quot;: &quot;complete&quot;,\\n        &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,\\n        &quot;metaData&quot;: {\\n          &quot;multiLoad&quot;: []\\n        }\\n      }\\n    ],\\n    &quot;debug&quot;: null\\n  },\\n  &quot;errorCode&quot;: 0,\\n  &quot;errorMsg&quot;: &quot;success&quot;\\n}\\n</c>\n\nSSE 示例\n\n<c>text\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\nevent:complete\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\n</c>\n\nSSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，卡片按 sourceSeq 等业务标识处理。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。\n\n## 6. 错误与重试\n\n先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。\n\n| 状况 | 处理 |\n| --- | --- |\n| <c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400 | 核对字段类型、会话、图片编码和媒体授权，修正请求。 |\n| POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401 | 按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。 |\n| <c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403 | 核对应用身份、接口权限及已开通的模型或 Agent。 |\n| <c>SESSION_ACCESS_DENIED</c>，HTTP 403 | 核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。 |\n| <c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403 | 当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。 |\n| <c>PAYLOAD_TOO_LARGE</c>，HTTP 413 | 缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。 |\n| <c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409 | 等待在途请求结束，核对同一会话的身份和历史托管方后再调用。 |\n| 限流、配额或下游短时不可用，HTTP 429 | 区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。 |\n| <c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线 | 记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。 |\n\n失败 JSON 示例\n\n<c>json\\n{\\n  &quot;error&quot;: {\\n    &quot;code&quot;: &quot;INVALID_REQUEST&quot;,\\n    &quot;message&quot;: &quot;请检查请求参数。&quot;,\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;\\n  }\\n}\\n</c>\n\n流开始后的错误示例\n\n<c>text\\nevent:error\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}\\n\\n</c>\n\n新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。\n</h1>
+        /// <h1>医疗 Agent 对话接入说明</h1>
+        /// <para>医疗 Agent 对话通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。</para>
+        /// <h2>1. 调用与鉴权</h2>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>项目</th>
+        /// <th>写法</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>产品与版本</td>
+        /// <td><c>QwenB2BMed / 2026-12-01</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>Action</td>
+        /// <td><c>MedicalAgentChat</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>方法和路径</td>
+        /// <td><c>POST /v1/api/medicalQa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>域名</td>
+        /// <td>使用服务方提供的目标环境 POP Endpoint</td>
+        /// </tr>
+        /// <tr>
+        /// <td>RAM Action</td>
+        /// <td><c>qwenb2bmed:MedicalAgentChat</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>编码</td>
+        /// <td><c>Content-Type: application/json</c>，支持大报文数据上传；正文与签名使用同一份 UTF-8 字节</td>
+        /// </tr>
+        /// <tr>
+        /// <td>字段协议</td>
+        /// <td>小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>请求头</td>
+        /// <td>类型</td>
+        /// </tr>
+        /// <tr>
+        /// <td>---</td>
+        /// <td>---</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-Request-Id</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Protocol</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Access</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Timestamp</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Nonce</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Signature</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Accept</c>（标准 HTTP 请求头）</td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-DashScope-SSE</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td>每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。完整的阿里云 OpenAPI ACS3 与业务双签名调用脚本见第 4 节。</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>2. 请求字段与会话</h2>
+        /// <para>将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/json</c> 将同一份字节直接写入 POST 正文（接口开启了数据上传，支持包含 Base64 图片的大报文）。使用阿里云 OpenAPI SDK 调用时，可按结构化入参或原始字节流方式传入正文，并保持业务签名与实际发送的 UTF-8 字节完全一致。</para>
+        /// <pre><code class="language-ts">interface MedicalRequest {
+        ///   // 会话关联和已授权的业务身份。
+        ///   communication: {
+        ///     requestId: string;
+        ///     sessionId: string;
+        ///     historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;
+        ///     appId?: string;
+        ///     appScene?: string;
+        ///     userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };
+        ///   };
+        ///   // 非空消息数组。最后一条是本轮 user。
+        ///   data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };
+        ///   // 选择器和本次响应格式见下表。
+        ///   params: { directAgent: \\&quot;med_qa\\&quot; | \\&quot;medical_report\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>必填</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// <th>示例</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮请求、会话及客户身份。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。</td>
+        /// <td><c>&quot;med-req-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.sessionId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。</td>
+        /// <td><c>&quot;med-session-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.historyOwner</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。</td>
+        /// <td><c>&quot;CLIENT&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appId</c></td>
+        /// <td>string</td>
+        /// <td>条件填写</td>
+        /// <td>固定绑定时使用绑定值</td>
+        /// <td>未绑定固定应用的凭据必填，传入您自定义的非空应用标识（如 <c>&quot;my-app&quot;</c>）；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致。最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;my-app&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appScene</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户场景标记。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户提供的业务用户信息。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>按用户身份规则判断</td>
+        /// <td>按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;user-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userIp</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户声明的用户 IP。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userName</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧用户名。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.deviceId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮对话数据。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].role</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>user</c> 或 <c>assistant</c>。</td>
+        /// <td><c>&quot;user&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>string 或 array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>文本或第 3 节所列内容块。</td>
+        /// <td><c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>含必填字段 <c>directAgent</c> 与 <c>responseStreaming</c>，其他 Agent 参数按需填写。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.directAgent</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必填，选择目标医疗 Agent（区分大小写且首尾无空白）。支持 <c>med_qa</c>（医疗问答）或已授权的 <c>medical_report</c>（体检报告解读）。</td>
+        /// <td><c>&quot;med_qa&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.deepthink</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>不主动开启</td>
+        /// <td>显式使用字符串 <c>&quot;true&quot;</c> 开启，使用字符串 <c>&quot;false&quot;</c> 关闭。</td>
+        /// <td><c>&quot;false&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.outputAudio</c></td>
+        /// <td>boolean</td>
+        /// <td>否</td>
+        /// <td>不主动请求</td>
+        /// <td>可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.responseStreaming</c></td>
+        /// <td>boolean</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。</td>
+        /// <td><c>false</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.directAgent</c> 为必填字段，不可省略，须显式传入已授权的目标医疗 Agent：<c>med_qa</c> 用于医疗问答（支持文本与图片），<c>medical_report</c> 用于体检报告解读（需单轮 <c>user</c> 消息携带非空文本问题与 PDF 的 <c>file_url</c> 引用）。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>3. 文本和图片</h2>
+        /// <pre><code class="language-ts">type ContentBlock =
+        ///   | { type: \\&quot;text\\&quot;; text: string }
+        ///   | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>填写条件</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>content[].type</c></td>
+        /// <td>string</td>
+        /// <td>使用内容块时</td>
+        /// <td>—</td>
+        /// <td>文字填 <c>text</c>，图片填 <c>image_url</c>。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].text</c></td>
+        /// <td>string</td>
+        /// <td>文本块</td>
+        /// <td>—</td>
+        /// <td>要发送的文字。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl</c></td>
+        /// <td>string 或 object</td>
+        /// <td>图片块</td>
+        /// <td>—</td>
+        /// <td>可访问的 HTTPS 图片地址或 Base64 Data URL。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl.url</c></td>
+        /// <td>string</td>
+        /// <td>图片引用为对象时</td>
+        /// <td>—</td>
+        /// <td>对象只包含这个字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>4. 完整请求正文示例</h2>
+        /// <para>以下示例包含 <c>communication.appId</c>（未绑定固定应用的凭据必填，可传入自定义非空应用标识；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致）。发送时须将请求头 <c>X-Request-Id</c> 设置为与正文 <c>communication.requestId</c> 完全相同的值。</para>
+        /// <h3>4.1 纯文本</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-text-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.2 HTTPS 图片</h3>
+        /// <para>将示例地址替换为服务可访问的真实图片地址。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-url-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-url-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.3 Base64 图片</h3>
+        /// <para>下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-base64-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-base64-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。</para>
+        /// <h4>完整签名和调用示例</h4>
+        /// <para>示例从环境变量读取 <c>POP_HOST</c>、两套凭据，以及按需填写的 <c>APP_ID</c>、<c>BUSINESS_USER_ID</c>、<c>SESSION_ID</c>（未绑定固定应用的凭据必须设置 <c>APP_ID</c>，如 <c>export APP_ID=my-app</c>）。<c>POP_HOST</c> 只填服务方提供的域名，不填协议和路径。HTTP/1.1 请求头保留声明的大小写（如 <c>X-Request-Id</c>、<c>X-GW-*</c>），设置 <c>STREAM=true</c> 可读取 SSE。</para>
+        /// <pre><code class="language-python">import datetime, hashlib, hmac, http.client, json, os, secrets, time
+        /// def sha(data):
+        ///     return hashlib.sha256(data).hexdigest()
+        /// def mac(secret, value):
+        ///     return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()
+        /// host = os.environ[&quot;POP_HOST&quot;]
+        /// path = &quot;/v1/api/medicalQa&quot;
+        /// request_id = &quot;med-agent-&quot; + secrets.token_hex(12)
+        /// stream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;
+        /// communication = {
+        ///     &quot;requestId&quot;: request_id,
+        ///     &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        /// }
+        /// # 未绑定固定应用的凭据必填（如 export APP_ID=my-app）；已固定绑定应用的凭据可省略。
+        /// if os.environ.get(&quot;APP_ID&quot;):
+        ///     communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]
+        /// if os.environ.get(&quot;BUSINESS_USER_ID&quot;):
+        ///     communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}
+        /// body = {
+        ///     &quot;communication&quot;: communication,
+        ///     &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},
+        ///     &quot;params&quot;: {&quot;directAgent&quot;: &quot;med_qa&quot;, &quot;responseStreaming&quot;: stream},
+        /// }
+        /// payload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+        /// payload_hash = sha(payload)
+        /// timestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)
+        /// gateway_string = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))
+        /// headers = {
+        ///     &quot;Host&quot;: host,
+        ///     &quot;Content-Type&quot;: &quot;application/json&quot;,
+        ///     &quot;Accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,
+        ///     &quot;x-acs-action&quot;: &quot;MedicalAgentChat&quot;,
+        ///     &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,
+        ///     &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),
+        ///     &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),
+        ///     &quot;x-acs-content-sha256&quot;: payload_hash,
+        ///     &quot;X-GW-Protocol&quot;: &quot;aliyun-roa&quot;,
+        ///     &quot;X-Request-Id&quot;: request_id,
+        ///     &quot;X-GW-Access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],
+        ///     &quot;X-GW-Timestamp&quot;: timestamp,
+        ///     &quot;X-GW-Nonce&quot;: nonce,
+        ///     &quot;X-GW-Signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),
+        /// }
+        /// if os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):
+        ///     headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]
+        /// signed_items = sorted(
+        ///     (k.lower(), v.strip())
+        ///     for k, v in headers.items()
+        ///     if k.lower() in (&quot;host&quot;, &quot;content-type&quot;) or k.lower().startswith(&quot;x-acs-&quot;)
+        /// )
+        /// canonical_headers = &quot;&quot;.join(k + &quot;:&quot; + v + &quot;\\n&quot; for k, v in signed_items)
+        /// signed_headers = &quot;;&quot;.join(k for k, _ in signed_items)
+        /// canonical_request = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))
+        /// pop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))
+        /// headers[&quot;Authorization&quot;] = (
+        ///     &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]
+        ///     + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature
+        /// )
+        /// connection = http.client.HTTPSConnection(host, timeout=120)
+        /// try:
+        ///     connection.request(&quot;POST&quot;, path, body=payload, headers=headers)
+        ///     response = connection.getresponse()
+        ///     print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,
+        ///           &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))
+        ///     if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():
+        ///         # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。
+        ///         while True:
+        ///             line = response.readline()
+        ///             if not line:
+        ///                 break
+        ///             print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)
+        ///     else:
+        ///         print(response.read().decode(&quot;utf-8&quot;))
+        /// finally:
+        ///     connection.close()
+        /// </c></pre>
+        /// <h2>5. 响应</h2>
+        /// <pre><code class="language-ts">interface MedicalResponse {
+        ///   requestId?: string;
+        ///   communication?: { requestId?: string; sessionId?: string; responseId?: number };
+        ///   data?: {
+        ///     messages?: Array&lt;{
+        ///       mimeType?: string;
+        ///       status?: string;
+        ///       content?: unknown;
+        ///       metaData?: {
+        ///         sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;
+        ///         multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;
+        ///       };
+        ///     }&gt;;
+        ///     // 可选业务调试信息，可为 null；内容以实际返回为准。
+        ///     debug?: unknown;
+        ///     extraInfo?: { inputResources?: Array&lt;{
+        ///       contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;
+        ///     }&gt; };
+        ///   };
+        ///   audioFrames?: Array&lt;{
+        ///     type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;
+        ///   }&gt;;
+        ///   errorCode?: string | number;
+        ///   errorMsg?: string;
+        ///   error?: { code?: string | number; message?: string; requestId?: string };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>是否总有</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>requestId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务关联号。POP 请求号见 x-acs-request-id。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户请求、会话与业务响应帧的关联信息。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId/sessionId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>与该业务请求及会话关联。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.responseId</c></td>
+        /// <td>integer</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文、过程或卡片消息，依据 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].mimeType</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>消息内容或过程类型。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].status</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>该条消息状态。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>当前消息正文或结构化内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].metaData</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选的医疗检索进度或正文卡片信息，依据所在消息的 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.sourceSeq/type/barTitle/content</c></td>
+        /// <td>string 或 JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>sourceSeq 关联同一进度模块；type 区分模块，barTitle 为可选标题，content 为该类型的可选业务内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.multiLoad</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文卡片列表，各项可含 type、sourceSeq 和任意 JSON 的 content；可为空或省略，不保证每轮生成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.debug</c></td>
+        /// <td>任意 JSON（含 null）</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.extraInfo.inputResources</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>audioFrames</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorCode</c></td>
+        /// <td>string 或 number</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorMsg</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>服务返回的状态描述。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>error</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>结构化业务错误，按 code 判断。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>医疗 Agent 的过程消息与正文分开处理：SSE 中可能返回 <c>mimeType=bar/progress</c> 的消息，<c>metaData.sourceSeq</c> 关联同一模块的更新。资料检索模块的 <c>metaData.type</c> 可为 <c>bar_ref_source_inline</c>，其 <c>metaData.content</c> 可含 <c>query_list</c>（检索词数组）、<c>docs</c>（当前资料对象数组）和 <c>status</c>。这两个数组键按实际报文保留拼写。<c>docs</c> 中的字段随资料来源变化，可能为空，不要求每个对象都具备同一组字段。过程消息只按实际收到的内容展示，不保证每轮都有。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文可能包含 <c>[(sourceSeq)]</c> 卡片占位，与 <c>metaData.multiLoad</c> 中同一 <c>sourceSeq</c> 的卡片关联；卡片的 <c>type</c> 和 <c>content</c> 按实际返回解析，不能把普通资料列表自行当成正文卡片。遇到未支持的卡片类型，可跳过卡片并继续读取正文。一次完整 JSON 仍按 <c>data.messages</c> 读取应答，不能要求它复现 SSE 中的全部中间过程。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>一次完整 JSON 的成功示例</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;,
+        ///     &quot;responseId&quot;: 0
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,
+        ///         &quot;status&quot;: &quot;complete&quot;,
+        ///         &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,
+        ///         &quot;metaData&quot;: {
+        ///           &quot;multiLoad&quot;: []
+        ///         }
+        ///       }
+        ///     ],
+        ///     &quot;debug&quot;: null
+        ///   },
+        ///   &quot;errorCode&quot;: 0,
+        ///   &quot;errorMsg&quot;: &quot;success&quot;
+        /// }
+        /// </c></pre>
+        /// <para>SSE 示例</para>
+        /// <pre><code class="language-text">data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// event:complete
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// </c></pre>
+        /// <para>SSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，卡片按 sourceSeq 等业务标识处理。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。</para>
+        /// <h2>6. 错误与重试</h2>
+        /// <para>先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>状况</th>
+        /// <th>处理</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400</td>
+        /// <td>核对字段类型、会话、图片编码和媒体授权，修正请求。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401</td>
+        /// <td>按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403</td>
+        /// <td>核对应用身份、接口权限及已开通的模型或 Agent。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_ACCESS_DENIED</c>，HTTP 403</td>
+        /// <td>核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403</td>
+        /// <td>当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>PAYLOAD_TOO_LARGE</c>，HTTP 413</td>
+        /// <td>缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409</td>
+        /// <td>等待在途请求结束，核对同一会话的身份和历史托管方后再调用。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>限流、配额或下游短时不可用，HTTP 429</td>
+        /// <td>区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线</td>
+        /// <td>记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>失败 JSON 示例</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;error&quot;: {
+        ///     &quot;code&quot;: &quot;INVALID_REQUEST&quot;,
+        ///     &quot;message&quot;: &quot;请检查请求参数。&quot;,
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>流开始后的错误示例</para>
+        /// <pre><code class="language-text">event:error
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}
+        /// </c></pre>
+        /// <para>新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -144,6 +1786,19 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         public async Task<MedicalAgentChatResponse> MedicalAgentChatWithOptionsAsync(MedicalAgentChatRequest request, MedicalAgentChatHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Communication))
+            {
+                body["communication"] = request.Communication;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Data))
+            {
+                body["data"] = request.Data;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Params))
+            {
+                body["params"] = request.Params;
+            }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -180,6 +1835,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -203,7 +1859,821 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>医疗 Agent 对话接入说明\n\n医疗 Agent 对话通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。\n\n## 1. 调用与鉴权\n\n| 项目 | 写法 |\n| --- | --- |\n| 产品与版本 | <c>QwenB2BMed / 2026-12-01</c> |\n| Action | <c>MedicalAgentChat</c> |\n| 方法和路径 | <c>POST /v1/api/medicalQa</c> |\n| 域名 | 使用服务方提供的目标环境 POP Endpoint |\n| RAM Action | <c>qwenb2bmed:MedicalAgentChat</c> |\n| 编码 | <c>Content-Type: application/octet-stream</c>，正文与签名使用同一份 UTF-8 字节 |\n| 字段协议 | 小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c> |\n\n阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。\n\n| 请求头 | 类型 | 必填 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>X-Request-Id</c> | string | 是 | — | 与正文 <c>communication.requestId</c> 一致。 |\n| <c>X-GW-Protocol</c> | string | 使用本文格式时填写 | 兼容旧协议 | 固定 <c>aliyun-roa</c>。 |\n| <c>X-GW-Access</c> | string | 是 | — | 业务 AK。 |\n| <c>X-GW-Timestamp</c> | string | 是 | — | Unix 毫秒时间戳。 |\n| <c>X-GW-Nonce</c> | string | 是 | — | 每次请求新生成的随机串。 |\n| <c>X-GW-Signature</c> | string | 是 | — | 业务 HMAC-SHA256 的 64 位小写十六进制值。 |\n| <c>Accept</c>（标准 HTTP 请求头） | string | 否 | — | 可填 application/json 或 text/event-stream。正文中仍须填写 params.responseStreaming。 |\n| <c>X-DashScope-SSE</c> | string | 否 | 无 | 请求 SSE 时可填 enable，正文中仍须填写 params.responseStreaming。 |\n\n每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。\n\nPOP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。\n\n业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。可参考<a href="https://api.aliyun.com/document/QwenB2BChat/2026-11-05/Chat">联网 Agent Chat 的 POP 与业务签名脚本</a>，按上表替换产品、Action、版本、路径和业务正文。\n\n## 2. 请求字段与会话\n\n将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/octet-stream</c> 将同一份字节直接写入 POST 正文。使用阿里云通用 OpenAPI SDK 时，将这些字节的可读流设置到 <c>OpenApiRequest.stream</c>，填写第 1 节的业务请求头，并指定第 1 节的 Action、Version、ROA 路径和方法。\n\n<c>ts\\ninterface MedicalRequest {\\n  // 会话关联和已授权的业务身份。\\n  communication: {\\n    requestId: string;\\n    sessionId: string;\\n    historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;\\n    appId?: string;\\n    appScene?: string;\\n    userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };\\n  };\\n  // 非空消息数组。最后一条是本轮 user。\\n  data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };\\n  // 选择器和本次响应格式见下表。\\n  params: { directAgent?: \\&quot;med_qa\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };\\n}\\n</c>\n\n| 字段 | 类型 | 必填 | 默认值 | 说明 | 示例 |\n| --- | --- | --- | --- | --- | --- |\n| <c>communication</c> | object | 是 | — | 本轮请求、会话及客户身份。 | — |\n| <c>communication.requestId</c> | string | 是 | — | 1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。 | <c>&quot;med-req-001&quot;</c> |\n| <c>communication.sessionId</c> | string | 是 | — | 1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。 | <c>&quot;med-session-001&quot;</c> |\n| <c>communication.historyOwner</c> | string | 是 | — | <c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。 | <c>&quot;CLIENT&quot;</c> |\n| <c>communication.appId</c> | string | 条件填写 | 凭据的固定应用 | 填写已授权的值。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;your-app-id&quot;</c> |\n| <c>communication.appScene</c> | string | 否 | — | 客户场景标记。 | — |\n| <c>communication.userInfo</c> | object | 否 | — | 客户提供的业务用户信息。 | — |\n| <c>communication.userInfo.userId</c> | string | 否 | 按用户身份规则判断 | 按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;user-001&quot;</c> |\n| <c>communication.userInfo.userIp</c> | string | 否 | — | 客户声明的用户 IP。 | — |\n| <c>communication.userInfo.userName</c> | string | 否 | — | 客户侧用户名。 | — |\n| <c>communication.userInfo.deviceId</c> | string | 否 | — | 客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。 | — |\n| <c>data</c> | object | 是 | — | 本轮对话数据。 | — |\n| <c>data.messages</c> | array | 是 | — | 非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。 | — |\n| <c>data.messages[].role</c> | string | 是 | — | <c>user</c> 或 <c>assistant</c>。 | <c>&quot;user&quot;</c> |\n| <c>data.messages[].content</c> | string 或 array | 是 | — | 文本或第 3 节所列内容块。 | <c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c> |\n| <c>params</c> | object | 是 | 无 | 含必填字段 responseStreaming，其他 Agent 参数按需填写。 | — |\n| <c>params.directAgent</c> | string | 否 | <c>med_qa</c> | 显式填写时只接受 <c>med_qa</c>。 | <c>&quot;med_qa&quot;</c> |\n| <c>params.deepthink</c> | string | 否 | 不主动开启 | 显式使用字符串 <c>&quot;true&quot;</c> 开启，使用字符串 <c>&quot;false&quot;</c> 关闭。 | <c>&quot;false&quot;</c> |\n| <c>params.outputAudio</c> | boolean | 否 | 不主动请求 | 可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。 | — |\n| <c>params.responseStreaming</c> | boolean | 是 | 无 | 必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。 | <c>false</c> |\n\n省略 directAgent 时使用 med_qa，显式传入时也只能填 med_qa。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。\n\n正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。\n\n## 3. 文本和图片\n\n<c>ts\\ntype ContentBlock =\\n  | { type: \\&quot;text\\&quot;; text: string }\\n  | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };\\n</c>\n\n| 字段 | 类型 | 填写条件 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>content[].type</c> | string | 使用内容块时 | — | 文字填 <c>text</c>，图片填 <c>image_url</c>。 |\n| <c>content[].text</c> | string | 文本块 | — | 要发送的文字。 |\n| <c>content[].imageUrl</c> | string 或 object | 图片块 | — | 可访问的 HTTPS 图片地址或 Base64 Data URL。 |\n| <c>content[].imageUrl.url</c> | string | 图片引用为对象时 | — | 对象只包含这个字段。 |\n\n图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。\n\n\n本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。\n\n图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。\n\n## 4. 完整请求正文示例\n\n示例使用已固定业务应用的凭据。需要显式应用身份时补充获准的 <c>communication.appId</c>，发送时将 <c>X-Request-Id</c> 设置为正文请求号。\n\n### 4.1 纯文本\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-text-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n### 4.2 HTTPS 图片\n\n将示例地址替换为服务可访问的真实图片地址。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-url-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-url-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n### 4.3 Base64 图片\n\n下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-base64-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-base64-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。\n\n#### 完整签名和调用示例\n\n示例从环境变量读取 POP_HOST、两套凭据和可选的 APP_ID、BUSINESS_USER_ID、SESSION_ID。POP_HOST 只填服务方提供的域名，不填协议和路径。脚本发送一条文本请求。设置 STREAM=true 可读取 SSE。\n\n<c>python\\nimport datetime, hashlib, hmac, http.client, json, os, secrets, time\\n\\ndef sha(data):\\n    return hashlib.sha256(data).hexdigest()\\n\\ndef mac(secret, value):\\n    return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()\\n\\nhost = os.environ[&quot;POP_HOST&quot;]\\npath = &quot;/v1/api/medicalQa&quot;\\nrequest_id = &quot;chat-&quot; + secrets.token_hex(12)\\nstream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;\\ncommunication = {\\n    &quot;requestId&quot;: request_id,\\n    &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;,\\n}\\nif os.environ.get(&quot;APP_ID&quot;):\\n    communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]\\nif os.environ.get(&quot;BUSINESS_USER_ID&quot;):\\n    communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}\\nbody = {\\n    &quot;communication&quot;: communication,\\n    &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},\\n    &quot;params&quot;: {&quot;responseStreaming&quot;: stream},\\n}\\npayload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)\\npayload_hash = sha(payload)\\ntimestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)\\ngateway_string = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))\\nheaders = {\\n    &quot;host&quot;: host,\\n    &quot;content-type&quot;: &quot;application/octet-stream&quot;,\\n    &quot;accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,\\n    &quot;x-acs-action&quot;: &quot;MedicalAgentChat&quot;,\\n    &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,\\n    &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),\\n    &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),\\n    &quot;x-acs-content-sha256&quot;: payload_hash,\\n    &quot;x-gw-protocol&quot;: &quot;aliyun-roa&quot;,\\n    &quot;x-request-id&quot;: request_id,\\n    &quot;x-gw-access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],\\n    &quot;x-gw-timestamp&quot;: timestamp,\\n    &quot;x-gw-nonce&quot;: nonce,\\n    &quot;x-gw-signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),\\n}\\nif os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):\\n    headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]\\nsigned_names = sorted(k for k in headers if k in (&quot;host&quot;, &quot;content-type&quot;) or k.startswith(&quot;x-acs-&quot;))\\ncanonical_headers = &quot;&quot;.join(k + &quot;:&quot; + headers[k].strip() + &quot;\\\\n&quot; for k in signed_names)\\nsigned_headers = &quot;;&quot;.join(signed_names)\\ncanonical_request = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))\\npop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))\\nheaders[&quot;authorization&quot;] = (\\n    &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]\\n    + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature\\n)\\nconnection = http.client.HTTPSConnection(host, timeout=120)\\ntry:\\n    connection.request(&quot;POST&quot;, path, body=payload, headers=headers)\\n    response = connection.getresponse()\\n    print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,\\n          &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))\\n    if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():\\n        # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。\\n        while True:\\n            line = response.readline()\\n            if not line:\\n                break\\n            print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)\\n    else:\\n        print(response.read().decode(&quot;utf-8&quot;))\\nfinally:\\n    connection.close()\\n</c>\n\n## 5. 响应\n\n<c>ts\\ninterface MedicalResponse {\\n  requestId?: string;\\n  communication?: { requestId?: string; sessionId?: string; responseId?: number };\\n  data?: {\\n    messages?: Array&lt;{\\n      mimeType?: string;\\n      status?: string;\\n      content?: unknown;\\n      metaData?: {\\n        sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;\\n        multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;\\n      };\\n    }&gt;;\\n    // 可选业务调试信息，可为 null；内容以实际返回为准。\\n    debug?: unknown;\\n    extraInfo?: { inputResources?: Array&lt;{\\n      contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;\\n    }&gt; };\\n  };\\n  audioFrames?: Array&lt;{\\n    type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;\\n  }&gt;;\\n  errorCode?: string | number;\\n  errorMsg?: string;\\n  error?: { code?: string | number; message?: string; requestId?: string };\\n}\\n</c>\n\n| 字段 | 类型 | 是否总有 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>requestId</c> | string | 否 | — | 业务关联号。POP 请求号见 x-acs-request-id。 |\n| <c>communication</c> | object | 否 | — | 客户请求、会话与业务响应帧的关联信息。 |\n| <c>communication.requestId/sessionId</c> | string | 否 | — | 与该业务请求及会话关联。 |\n| <c>communication.responseId</c> | integer | 否 | — | 业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。 |\n| <c>data.messages</c> | array | 否 | — | 正文、过程或卡片消息，依据 mimeType 解析。 |\n| <c>data.messages[].mimeType</c> | string | 否 | — | 消息内容或过程类型。 |\n| <c>data.messages[].status</c> | string | 否 | — | 该条消息状态。 |\n| <c>data.messages[].content</c> | JSON | 否 | — | 当前消息正文或结构化内容。 |\n| <c>data.messages[].metaData</c> | object | 否 | — | 可选的医疗检索进度或正文卡片信息，依据所在消息的 mimeType 解析。 |\n| <c>metaData.sourceSeq/type/barTitle/content</c> | string 或 JSON | 否 | — | sourceSeq 关联同一进度模块；type 区分模块，barTitle 为可选标题，content 为该类型的可选业务内容。 |\n| <c>metaData.multiLoad</c> | array | 否 | — | 正文卡片列表，各项可含 type、sourceSeq 和任意 JSON 的 content；可为空或省略，不保证每轮生成。 |\n| <c>data.debug</c> | 任意 JSON（含 null） | 否 | — | 可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。 |\n| <c>data.extraInfo.inputResources</c> | array | 否 | — | 有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。 |\n| <c>audioFrames</c> | array | 否 | — | 已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。 |\n| <c>errorCode</c> | string 或 number | 否 | — | 0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。 |\n| <c>errorMsg</c> | string | 否 | — | 服务返回的状态描述。 |\n| <c>error</c> | object | 否 | — | 结构化业务错误，按 code 判断。 |\n\n医疗 Agent 的过程消息与正文分开处理：SSE 中可能返回 <c>mimeType=bar/progress</c> 的消息，<c>metaData.sourceSeq</c> 关联同一模块的更新。资料检索模块的 <c>metaData.type</c> 可为 <c>bar_ref_source_inline</c>，其 <c>metaData.content</c> 可含 <c>query_list</c>（检索词数组）、<c>docs</c>（当前资料对象数组）和 <c>status</c>。这两个数组键按实际报文保留拼写。<c>docs</c> 中的字段随资料来源变化，可能为空，不要求每个对象都具备同一组字段。过程消息只按实际收到的内容展示，不保证每轮都有。\n\n正文可能包含 <c>[(sourceSeq)]</c> 卡片占位，与 <c>metaData.multiLoad</c> 中同一 <c>sourceSeq</c> 的卡片关联；卡片的 <c>type</c> 和 <c>content</c> 按实际返回解析，不能把普通资料列表自行当成正文卡片。遇到未支持的卡片类型，可跳过卡片并继续读取正文。一次完整 JSON 仍按 <c>data.messages</c> 读取应答，不能要求它复现 SSE 中的全部中间过程。\n\n一次完整 JSON 的成功示例\n\n<c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;,\\n    &quot;responseId&quot;: 0\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,\\n        &quot;status&quot;: &quot;complete&quot;,\\n        &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,\\n        &quot;metaData&quot;: {\\n          &quot;multiLoad&quot;: []\\n        }\\n      }\\n    ],\\n    &quot;debug&quot;: null\\n  },\\n  &quot;errorCode&quot;: 0,\\n  &quot;errorMsg&quot;: &quot;success&quot;\\n}\\n</c>\n\nSSE 示例\n\n<c>text\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\nevent:complete\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\n</c>\n\nSSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，卡片按 sourceSeq 等业务标识处理。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。\n\n## 6. 错误与重试\n\n先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。\n\n| 状况 | 处理 |\n| --- | --- |\n| <c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400 | 核对字段类型、会话、图片编码和媒体授权，修正请求。 |\n| POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401 | 按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。 |\n| <c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403 | 核对应用身份、接口权限及已开通的模型或 Agent。 |\n| <c>SESSION_ACCESS_DENIED</c>，HTTP 403 | 核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。 |\n| <c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403 | 当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。 |\n| <c>PAYLOAD_TOO_LARGE</c>，HTTP 413 | 缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。 |\n| <c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409 | 等待在途请求结束，核对同一会话的身份和历史托管方后再调用。 |\n| 限流、配额或下游短时不可用，HTTP 429 | 区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。 |\n| <c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线 | 记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。 |\n\n失败 JSON 示例\n\n<c>json\\n{\\n  &quot;error&quot;: {\\n    &quot;code&quot;: &quot;INVALID_REQUEST&quot;,\\n    &quot;message&quot;: &quot;请检查请求参数。&quot;,\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;\\n  }\\n}\\n</c>\n\n流开始后的错误示例\n\n<c>text\\nevent:error\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}\\n\\n</c>\n\n新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。\n</h1>
+        /// <h1>医疗 Agent 对话接入说明</h1>
+        /// <para>医疗 Agent 对话通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。</para>
+        /// <h2>1. 调用与鉴权</h2>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>项目</th>
+        /// <th>写法</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>产品与版本</td>
+        /// <td><c>QwenB2BMed / 2026-12-01</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>Action</td>
+        /// <td><c>MedicalAgentChat</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>方法和路径</td>
+        /// <td><c>POST /v1/api/medicalQa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>域名</td>
+        /// <td>使用服务方提供的目标环境 POP Endpoint</td>
+        /// </tr>
+        /// <tr>
+        /// <td>RAM Action</td>
+        /// <td><c>qwenb2bmed:MedicalAgentChat</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>编码</td>
+        /// <td><c>Content-Type: application/json</c>，支持大报文数据上传；正文与签名使用同一份 UTF-8 字节</td>
+        /// </tr>
+        /// <tr>
+        /// <td>字段协议</td>
+        /// <td>小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>请求头</td>
+        /// <td>类型</td>
+        /// </tr>
+        /// <tr>
+        /// <td>---</td>
+        /// <td>---</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-Request-Id</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Protocol</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Access</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Timestamp</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Nonce</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Signature</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Accept</c>（标准 HTTP 请求头）</td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-DashScope-SSE</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td>每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。完整的阿里云 OpenAPI ACS3 与业务双签名调用脚本见第 4 节。</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>2. 请求字段与会话</h2>
+        /// <para>将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/json</c> 将同一份字节直接写入 POST 正文（接口开启了数据上传，支持包含 Base64 图片的大报文）。使用阿里云 OpenAPI SDK 调用时，可按结构化入参或原始字节流方式传入正文，并保持业务签名与实际发送的 UTF-8 字节完全一致。</para>
+        /// <pre><code class="language-ts">interface MedicalRequest {
+        ///   // 会话关联和已授权的业务身份。
+        ///   communication: {
+        ///     requestId: string;
+        ///     sessionId: string;
+        ///     historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;
+        ///     appId?: string;
+        ///     appScene?: string;
+        ///     userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };
+        ///   };
+        ///   // 非空消息数组。最后一条是本轮 user。
+        ///   data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };
+        ///   // 选择器和本次响应格式见下表。
+        ///   params: { directAgent: \\&quot;med_qa\\&quot; | \\&quot;medical_report\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>必填</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// <th>示例</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮请求、会话及客户身份。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。</td>
+        /// <td><c>&quot;med-req-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.sessionId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。</td>
+        /// <td><c>&quot;med-session-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.historyOwner</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。</td>
+        /// <td><c>&quot;CLIENT&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appId</c></td>
+        /// <td>string</td>
+        /// <td>条件填写</td>
+        /// <td>固定绑定时使用绑定值</td>
+        /// <td>未绑定固定应用的凭据必填，传入您自定义的非空应用标识（如 <c>&quot;my-app&quot;</c>）；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致。最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;my-app&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appScene</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户场景标记。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户提供的业务用户信息。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>按用户身份规则判断</td>
+        /// <td>按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;user-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userIp</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户声明的用户 IP。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userName</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧用户名。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.deviceId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮对话数据。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].role</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>user</c> 或 <c>assistant</c>。</td>
+        /// <td><c>&quot;user&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>string 或 array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>文本或第 3 节所列内容块。</td>
+        /// <td><c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>含必填字段 <c>directAgent</c> 与 <c>responseStreaming</c>，其他 Agent 参数按需填写。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.directAgent</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必填，选择目标医疗 Agent（区分大小写且首尾无空白）。支持 <c>med_qa</c>（医疗问答）或已授权的 <c>medical_report</c>（体检报告解读）。</td>
+        /// <td><c>&quot;med_qa&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.deepthink</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>不主动开启</td>
+        /// <td>显式使用字符串 <c>&quot;true&quot;</c> 开启，使用字符串 <c>&quot;false&quot;</c> 关闭。</td>
+        /// <td><c>&quot;false&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.outputAudio</c></td>
+        /// <td>boolean</td>
+        /// <td>否</td>
+        /// <td>不主动请求</td>
+        /// <td>可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.responseStreaming</c></td>
+        /// <td>boolean</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。</td>
+        /// <td><c>false</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.directAgent</c> 为必填字段，不可省略，须显式传入已授权的目标医疗 Agent：<c>med_qa</c> 用于医疗问答（支持文本与图片），<c>medical_report</c> 用于体检报告解读（需单轮 <c>user</c> 消息携带非空文本问题与 PDF 的 <c>file_url</c> 引用）。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>3. 文本和图片</h2>
+        /// <pre><code class="language-ts">type ContentBlock =
+        ///   | { type: \\&quot;text\\&quot;; text: string }
+        ///   | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>填写条件</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>content[].type</c></td>
+        /// <td>string</td>
+        /// <td>使用内容块时</td>
+        /// <td>—</td>
+        /// <td>文字填 <c>text</c>，图片填 <c>image_url</c>。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].text</c></td>
+        /// <td>string</td>
+        /// <td>文本块</td>
+        /// <td>—</td>
+        /// <td>要发送的文字。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl</c></td>
+        /// <td>string 或 object</td>
+        /// <td>图片块</td>
+        /// <td>—</td>
+        /// <td>可访问的 HTTPS 图片地址或 Base64 Data URL。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl.url</c></td>
+        /// <td>string</td>
+        /// <td>图片引用为对象时</td>
+        /// <td>—</td>
+        /// <td>对象只包含这个字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>4. 完整请求正文示例</h2>
+        /// <para>以下示例包含 <c>communication.appId</c>（未绑定固定应用的凭据必填，可传入自定义非空应用标识；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致）。发送时须将请求头 <c>X-Request-Id</c> 设置为与正文 <c>communication.requestId</c> 完全相同的值。</para>
+        /// <h3>4.1 纯文本</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-text-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.2 HTTPS 图片</h3>
+        /// <para>将示例地址替换为服务可访问的真实图片地址。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-url-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-url-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.3 Base64 图片</h3>
+        /// <para>下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-base64-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-base64-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。</para>
+        /// <h4>完整签名和调用示例</h4>
+        /// <para>示例从环境变量读取 <c>POP_HOST</c>、两套凭据，以及按需填写的 <c>APP_ID</c>、<c>BUSINESS_USER_ID</c>、<c>SESSION_ID</c>（未绑定固定应用的凭据必须设置 <c>APP_ID</c>，如 <c>export APP_ID=my-app</c>）。<c>POP_HOST</c> 只填服务方提供的域名，不填协议和路径。HTTP/1.1 请求头保留声明的大小写（如 <c>X-Request-Id</c>、<c>X-GW-*</c>），设置 <c>STREAM=true</c> 可读取 SSE。</para>
+        /// <pre><code class="language-python">import datetime, hashlib, hmac, http.client, json, os, secrets, time
+        /// def sha(data):
+        ///     return hashlib.sha256(data).hexdigest()
+        /// def mac(secret, value):
+        ///     return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()
+        /// host = os.environ[&quot;POP_HOST&quot;]
+        /// path = &quot;/v1/api/medicalQa&quot;
+        /// request_id = &quot;med-agent-&quot; + secrets.token_hex(12)
+        /// stream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;
+        /// communication = {
+        ///     &quot;requestId&quot;: request_id,
+        ///     &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        /// }
+        /// # 未绑定固定应用的凭据必填（如 export APP_ID=my-app）；已固定绑定应用的凭据可省略。
+        /// if os.environ.get(&quot;APP_ID&quot;):
+        ///     communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]
+        /// if os.environ.get(&quot;BUSINESS_USER_ID&quot;):
+        ///     communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}
+        /// body = {
+        ///     &quot;communication&quot;: communication,
+        ///     &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},
+        ///     &quot;params&quot;: {&quot;directAgent&quot;: &quot;med_qa&quot;, &quot;responseStreaming&quot;: stream},
+        /// }
+        /// payload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+        /// payload_hash = sha(payload)
+        /// timestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)
+        /// gateway_string = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))
+        /// headers = {
+        ///     &quot;Host&quot;: host,
+        ///     &quot;Content-Type&quot;: &quot;application/json&quot;,
+        ///     &quot;Accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,
+        ///     &quot;x-acs-action&quot;: &quot;MedicalAgentChat&quot;,
+        ///     &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,
+        ///     &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),
+        ///     &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),
+        ///     &quot;x-acs-content-sha256&quot;: payload_hash,
+        ///     &quot;X-GW-Protocol&quot;: &quot;aliyun-roa&quot;,
+        ///     &quot;X-Request-Id&quot;: request_id,
+        ///     &quot;X-GW-Access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],
+        ///     &quot;X-GW-Timestamp&quot;: timestamp,
+        ///     &quot;X-GW-Nonce&quot;: nonce,
+        ///     &quot;X-GW-Signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),
+        /// }
+        /// if os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):
+        ///     headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]
+        /// signed_items = sorted(
+        ///     (k.lower(), v.strip())
+        ///     for k, v in headers.items()
+        ///     if k.lower() in (&quot;host&quot;, &quot;content-type&quot;) or k.lower().startswith(&quot;x-acs-&quot;)
+        /// )
+        /// canonical_headers = &quot;&quot;.join(k + &quot;:&quot; + v + &quot;\\n&quot; for k, v in signed_items)
+        /// signed_headers = &quot;;&quot;.join(k for k, _ in signed_items)
+        /// canonical_request = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))
+        /// pop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))
+        /// headers[&quot;Authorization&quot;] = (
+        ///     &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]
+        ///     + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature
+        /// )
+        /// connection = http.client.HTTPSConnection(host, timeout=120)
+        /// try:
+        ///     connection.request(&quot;POST&quot;, path, body=payload, headers=headers)
+        ///     response = connection.getresponse()
+        ///     print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,
+        ///           &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))
+        ///     if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():
+        ///         # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。
+        ///         while True:
+        ///             line = response.readline()
+        ///             if not line:
+        ///                 break
+        ///             print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)
+        ///     else:
+        ///         print(response.read().decode(&quot;utf-8&quot;))
+        /// finally:
+        ///     connection.close()
+        /// </c></pre>
+        /// <h2>5. 响应</h2>
+        /// <pre><code class="language-ts">interface MedicalResponse {
+        ///   requestId?: string;
+        ///   communication?: { requestId?: string; sessionId?: string; responseId?: number };
+        ///   data?: {
+        ///     messages?: Array&lt;{
+        ///       mimeType?: string;
+        ///       status?: string;
+        ///       content?: unknown;
+        ///       metaData?: {
+        ///         sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;
+        ///         multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;
+        ///       };
+        ///     }&gt;;
+        ///     // 可选业务调试信息，可为 null；内容以实际返回为准。
+        ///     debug?: unknown;
+        ///     extraInfo?: { inputResources?: Array&lt;{
+        ///       contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;
+        ///     }&gt; };
+        ///   };
+        ///   audioFrames?: Array&lt;{
+        ///     type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;
+        ///   }&gt;;
+        ///   errorCode?: string | number;
+        ///   errorMsg?: string;
+        ///   error?: { code?: string | number; message?: string; requestId?: string };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>是否总有</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>requestId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务关联号。POP 请求号见 x-acs-request-id。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户请求、会话与业务响应帧的关联信息。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId/sessionId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>与该业务请求及会话关联。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.responseId</c></td>
+        /// <td>integer</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文、过程或卡片消息，依据 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].mimeType</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>消息内容或过程类型。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].status</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>该条消息状态。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>当前消息正文或结构化内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].metaData</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选的医疗检索进度或正文卡片信息，依据所在消息的 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.sourceSeq/type/barTitle/content</c></td>
+        /// <td>string 或 JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>sourceSeq 关联同一进度模块；type 区分模块，barTitle 为可选标题，content 为该类型的可选业务内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.multiLoad</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文卡片列表，各项可含 type、sourceSeq 和任意 JSON 的 content；可为空或省略，不保证每轮生成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.debug</c></td>
+        /// <td>任意 JSON（含 null）</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.extraInfo.inputResources</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>audioFrames</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorCode</c></td>
+        /// <td>string 或 number</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorMsg</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>服务返回的状态描述。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>error</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>结构化业务错误，按 code 判断。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>医疗 Agent 的过程消息与正文分开处理：SSE 中可能返回 <c>mimeType=bar/progress</c> 的消息，<c>metaData.sourceSeq</c> 关联同一模块的更新。资料检索模块的 <c>metaData.type</c> 可为 <c>bar_ref_source_inline</c>，其 <c>metaData.content</c> 可含 <c>query_list</c>（检索词数组）、<c>docs</c>（当前资料对象数组）和 <c>status</c>。这两个数组键按实际报文保留拼写。<c>docs</c> 中的字段随资料来源变化，可能为空，不要求每个对象都具备同一组字段。过程消息只按实际收到的内容展示，不保证每轮都有。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文可能包含 <c>[(sourceSeq)]</c> 卡片占位，与 <c>metaData.multiLoad</c> 中同一 <c>sourceSeq</c> 的卡片关联；卡片的 <c>type</c> 和 <c>content</c> 按实际返回解析，不能把普通资料列表自行当成正文卡片。遇到未支持的卡片类型，可跳过卡片并继续读取正文。一次完整 JSON 仍按 <c>data.messages</c> 读取应答，不能要求它复现 SSE 中的全部中间过程。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>一次完整 JSON 的成功示例</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;,
+        ///     &quot;responseId&quot;: 0
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,
+        ///         &quot;status&quot;: &quot;complete&quot;,
+        ///         &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,
+        ///         &quot;metaData&quot;: {
+        ///           &quot;multiLoad&quot;: []
+        ///         }
+        ///       }
+        ///     ],
+        ///     &quot;debug&quot;: null
+        ///   },
+        ///   &quot;errorCode&quot;: 0,
+        ///   &quot;errorMsg&quot;: &quot;success&quot;
+        /// }
+        /// </c></pre>
+        /// <para>SSE 示例</para>
+        /// <pre><code class="language-text">data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// event:complete
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// </c></pre>
+        /// <para>SSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，卡片按 sourceSeq 等业务标识处理。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。</para>
+        /// <h2>6. 错误与重试</h2>
+        /// <para>先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>状况</th>
+        /// <th>处理</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400</td>
+        /// <td>核对字段类型、会话、图片编码和媒体授权，修正请求。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401</td>
+        /// <td>按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403</td>
+        /// <td>核对应用身份、接口权限及已开通的模型或 Agent。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_ACCESS_DENIED</c>，HTTP 403</td>
+        /// <td>核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403</td>
+        /// <td>当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>PAYLOAD_TOO_LARGE</c>，HTTP 413</td>
+        /// <td>缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409</td>
+        /// <td>等待在途请求结束，核对同一会话的身份和历史托管方后再调用。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>限流、配额或下游短时不可用，HTTP 429</td>
+        /// <td>区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线</td>
+        /// <td>记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>失败 JSON 示例</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;error&quot;: {
+        ///     &quot;code&quot;: &quot;INVALID_REQUEST&quot;,
+        ///     &quot;message&quot;: &quot;请检查请求参数。&quot;,
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>流开始后的错误示例</para>
+        /// <pre><code class="language-text">event:error
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}
+        /// </c></pre>
+        /// <para>新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -227,7 +2697,821 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>医疗 Agent 对话接入说明\n\n医疗 Agent 对话通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。\n\n## 1. 调用与鉴权\n\n| 项目 | 写法 |\n| --- | --- |\n| 产品与版本 | <c>QwenB2BMed / 2026-12-01</c> |\n| Action | <c>MedicalAgentChat</c> |\n| 方法和路径 | <c>POST /v1/api/medicalQa</c> |\n| 域名 | 使用服务方提供的目标环境 POP Endpoint |\n| RAM Action | <c>qwenb2bmed:MedicalAgentChat</c> |\n| 编码 | <c>Content-Type: application/octet-stream</c>，正文与签名使用同一份 UTF-8 字节 |\n| 字段协议 | 小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c> |\n\n阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。\n\n| 请求头 | 类型 | 必填 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>X-Request-Id</c> | string | 是 | — | 与正文 <c>communication.requestId</c> 一致。 |\n| <c>X-GW-Protocol</c> | string | 使用本文格式时填写 | 兼容旧协议 | 固定 <c>aliyun-roa</c>。 |\n| <c>X-GW-Access</c> | string | 是 | — | 业务 AK。 |\n| <c>X-GW-Timestamp</c> | string | 是 | — | Unix 毫秒时间戳。 |\n| <c>X-GW-Nonce</c> | string | 是 | — | 每次请求新生成的随机串。 |\n| <c>X-GW-Signature</c> | string | 是 | — | 业务 HMAC-SHA256 的 64 位小写十六进制值。 |\n| <c>Accept</c>（标准 HTTP 请求头） | string | 否 | — | 可填 application/json 或 text/event-stream。正文中仍须填写 params.responseStreaming。 |\n| <c>X-DashScope-SSE</c> | string | 否 | 无 | 请求 SSE 时可填 enable，正文中仍须填写 params.responseStreaming。 |\n\n每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。\n\nPOP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。\n\n业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。可参考<a href="https://api.aliyun.com/document/QwenB2BChat/2026-11-05/Chat">联网 Agent Chat 的 POP 与业务签名脚本</a>，按上表替换产品、Action、版本、路径和业务正文。\n\n## 2. 请求字段与会话\n\n将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/octet-stream</c> 将同一份字节直接写入 POST 正文。使用阿里云通用 OpenAPI SDK 时，将这些字节的可读流设置到 <c>OpenApiRequest.stream</c>，填写第 1 节的业务请求头，并指定第 1 节的 Action、Version、ROA 路径和方法。\n\n<c>ts\\ninterface MedicalRequest {\\n  // 会话关联和已授权的业务身份。\\n  communication: {\\n    requestId: string;\\n    sessionId: string;\\n    historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;\\n    appId?: string;\\n    appScene?: string;\\n    userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };\\n  };\\n  // 非空消息数组。最后一条是本轮 user。\\n  data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };\\n  // 选择器和本次响应格式见下表。\\n  params: { directAgent?: \\&quot;med_qa\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };\\n}\\n</c>\n\n| 字段 | 类型 | 必填 | 默认值 | 说明 | 示例 |\n| --- | --- | --- | --- | --- | --- |\n| <c>communication</c> | object | 是 | — | 本轮请求、会话及客户身份。 | — |\n| <c>communication.requestId</c> | string | 是 | — | 1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。 | <c>&quot;med-req-001&quot;</c> |\n| <c>communication.sessionId</c> | string | 是 | — | 1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。 | <c>&quot;med-session-001&quot;</c> |\n| <c>communication.historyOwner</c> | string | 是 | — | <c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。 | <c>&quot;CLIENT&quot;</c> |\n| <c>communication.appId</c> | string | 条件填写 | 凭据的固定应用 | 填写已授权的值。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;your-app-id&quot;</c> |\n| <c>communication.appScene</c> | string | 否 | — | 客户场景标记。 | — |\n| <c>communication.userInfo</c> | object | 否 | — | 客户提供的业务用户信息。 | — |\n| <c>communication.userInfo.userId</c> | string | 否 | 按用户身份规则判断 | 按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;user-001&quot;</c> |\n| <c>communication.userInfo.userIp</c> | string | 否 | — | 客户声明的用户 IP。 | — |\n| <c>communication.userInfo.userName</c> | string | 否 | — | 客户侧用户名。 | — |\n| <c>communication.userInfo.deviceId</c> | string | 否 | — | 客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。 | — |\n| <c>data</c> | object | 是 | — | 本轮对话数据。 | — |\n| <c>data.messages</c> | array | 是 | — | 非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。 | — |\n| <c>data.messages[].role</c> | string | 是 | — | <c>user</c> 或 <c>assistant</c>。 | <c>&quot;user&quot;</c> |\n| <c>data.messages[].content</c> | string 或 array | 是 | — | 文本或第 3 节所列内容块。 | <c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c> |\n| <c>params</c> | object | 是 | 无 | 含必填字段 responseStreaming，其他 Agent 参数按需填写。 | — |\n| <c>params.directAgent</c> | string | 否 | <c>med_qa</c> | 显式填写时只接受 <c>med_qa</c>。 | <c>&quot;med_qa&quot;</c> |\n| <c>params.deepthink</c> | string | 否 | 不主动开启 | 显式使用字符串 <c>&quot;true&quot;</c> 开启，使用字符串 <c>&quot;false&quot;</c> 关闭。 | <c>&quot;false&quot;</c> |\n| <c>params.outputAudio</c> | boolean | 否 | 不主动请求 | 可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。 | — |\n| <c>params.responseStreaming</c> | boolean | 是 | 无 | 必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。 | <c>false</c> |\n\n省略 directAgent 时使用 med_qa，显式传入时也只能填 med_qa。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。\n\n正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。\n\n## 3. 文本和图片\n\n<c>ts\\ntype ContentBlock =\\n  | { type: \\&quot;text\\&quot;; text: string }\\n  | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };\\n</c>\n\n| 字段 | 类型 | 填写条件 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>content[].type</c> | string | 使用内容块时 | — | 文字填 <c>text</c>，图片填 <c>image_url</c>。 |\n| <c>content[].text</c> | string | 文本块 | — | 要发送的文字。 |\n| <c>content[].imageUrl</c> | string 或 object | 图片块 | — | 可访问的 HTTPS 图片地址或 Base64 Data URL。 |\n| <c>content[].imageUrl.url</c> | string | 图片引用为对象时 | — | 对象只包含这个字段。 |\n\n图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。\n\n\n本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。\n\n图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。\n\n## 4. 完整请求正文示例\n\n示例使用已固定业务应用的凭据。需要显式应用身份时补充获准的 <c>communication.appId</c>，发送时将 <c>X-Request-Id</c> 设置为正文请求号。\n\n### 4.1 纯文本\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-text-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n### 4.2 HTTPS 图片\n\n将示例地址替换为服务可访问的真实图片地址。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-url-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-url-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n### 4.3 Base64 图片\n\n下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-base64-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-agent-base64-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false\\n  }\\n}\\n</c>\n\n需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。\n\n#### 完整签名和调用示例\n\n示例从环境变量读取 POP_HOST、两套凭据和可选的 APP_ID、BUSINESS_USER_ID、SESSION_ID。POP_HOST 只填服务方提供的域名，不填协议和路径。脚本发送一条文本请求。设置 STREAM=true 可读取 SSE。\n\n<c>python\\nimport datetime, hashlib, hmac, http.client, json, os, secrets, time\\n\\ndef sha(data):\\n    return hashlib.sha256(data).hexdigest()\\n\\ndef mac(secret, value):\\n    return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()\\n\\nhost = os.environ[&quot;POP_HOST&quot;]\\npath = &quot;/v1/api/medicalQa&quot;\\nrequest_id = &quot;chat-&quot; + secrets.token_hex(12)\\nstream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;\\ncommunication = {\\n    &quot;requestId&quot;: request_id,\\n    &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;,\\n}\\nif os.environ.get(&quot;APP_ID&quot;):\\n    communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]\\nif os.environ.get(&quot;BUSINESS_USER_ID&quot;):\\n    communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}\\nbody = {\\n    &quot;communication&quot;: communication,\\n    &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},\\n    &quot;params&quot;: {&quot;responseStreaming&quot;: stream},\\n}\\npayload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)\\npayload_hash = sha(payload)\\ntimestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)\\ngateway_string = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))\\nheaders = {\\n    &quot;host&quot;: host,\\n    &quot;content-type&quot;: &quot;application/octet-stream&quot;,\\n    &quot;accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,\\n    &quot;x-acs-action&quot;: &quot;MedicalAgentChat&quot;,\\n    &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,\\n    &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),\\n    &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),\\n    &quot;x-acs-content-sha256&quot;: payload_hash,\\n    &quot;x-gw-protocol&quot;: &quot;aliyun-roa&quot;,\\n    &quot;x-request-id&quot;: request_id,\\n    &quot;x-gw-access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],\\n    &quot;x-gw-timestamp&quot;: timestamp,\\n    &quot;x-gw-nonce&quot;: nonce,\\n    &quot;x-gw-signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),\\n}\\nif os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):\\n    headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]\\nsigned_names = sorted(k for k in headers if k in (&quot;host&quot;, &quot;content-type&quot;) or k.startswith(&quot;x-acs-&quot;))\\ncanonical_headers = &quot;&quot;.join(k + &quot;:&quot; + headers[k].strip() + &quot;\\\\n&quot; for k in signed_names)\\nsigned_headers = &quot;;&quot;.join(signed_names)\\ncanonical_request = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))\\npop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))\\nheaders[&quot;authorization&quot;] = (\\n    &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]\\n    + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature\\n)\\nconnection = http.client.HTTPSConnection(host, timeout=120)\\ntry:\\n    connection.request(&quot;POST&quot;, path, body=payload, headers=headers)\\n    response = connection.getresponse()\\n    print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,\\n          &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))\\n    if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():\\n        # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。\\n        while True:\\n            line = response.readline()\\n            if not line:\\n                break\\n            print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)\\n    else:\\n        print(response.read().decode(&quot;utf-8&quot;))\\nfinally:\\n    connection.close()\\n</c>\n\n## 5. 响应\n\n<c>ts\\ninterface MedicalResponse {\\n  requestId?: string;\\n  communication?: { requestId?: string; sessionId?: string; responseId?: number };\\n  data?: {\\n    messages?: Array&lt;{\\n      mimeType?: string;\\n      status?: string;\\n      content?: unknown;\\n      metaData?: {\\n        sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;\\n        multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;\\n      };\\n    }&gt;;\\n    // 可选业务调试信息，可为 null；内容以实际返回为准。\\n    debug?: unknown;\\n    extraInfo?: { inputResources?: Array&lt;{\\n      contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;\\n    }&gt; };\\n  };\\n  audioFrames?: Array&lt;{\\n    type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;\\n  }&gt;;\\n  errorCode?: string | number;\\n  errorMsg?: string;\\n  error?: { code?: string | number; message?: string; requestId?: string };\\n}\\n</c>\n\n| 字段 | 类型 | 是否总有 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>requestId</c> | string | 否 | — | 业务关联号。POP 请求号见 x-acs-request-id。 |\n| <c>communication</c> | object | 否 | — | 客户请求、会话与业务响应帧的关联信息。 |\n| <c>communication.requestId/sessionId</c> | string | 否 | — | 与该业务请求及会话关联。 |\n| <c>communication.responseId</c> | integer | 否 | — | 业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。 |\n| <c>data.messages</c> | array | 否 | — | 正文、过程或卡片消息，依据 mimeType 解析。 |\n| <c>data.messages[].mimeType</c> | string | 否 | — | 消息内容或过程类型。 |\n| <c>data.messages[].status</c> | string | 否 | — | 该条消息状态。 |\n| <c>data.messages[].content</c> | JSON | 否 | — | 当前消息正文或结构化内容。 |\n| <c>data.messages[].metaData</c> | object | 否 | — | 可选的医疗检索进度或正文卡片信息，依据所在消息的 mimeType 解析。 |\n| <c>metaData.sourceSeq/type/barTitle/content</c> | string 或 JSON | 否 | — | sourceSeq 关联同一进度模块；type 区分模块，barTitle 为可选标题，content 为该类型的可选业务内容。 |\n| <c>metaData.multiLoad</c> | array | 否 | — | 正文卡片列表，各项可含 type、sourceSeq 和任意 JSON 的 content；可为空或省略，不保证每轮生成。 |\n| <c>data.debug</c> | 任意 JSON（含 null） | 否 | — | 可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。 |\n| <c>data.extraInfo.inputResources</c> | array | 否 | — | 有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。 |\n| <c>audioFrames</c> | array | 否 | — | 已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。 |\n| <c>errorCode</c> | string 或 number | 否 | — | 0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。 |\n| <c>errorMsg</c> | string | 否 | — | 服务返回的状态描述。 |\n| <c>error</c> | object | 否 | — | 结构化业务错误，按 code 判断。 |\n\n医疗 Agent 的过程消息与正文分开处理：SSE 中可能返回 <c>mimeType=bar/progress</c> 的消息，<c>metaData.sourceSeq</c> 关联同一模块的更新。资料检索模块的 <c>metaData.type</c> 可为 <c>bar_ref_source_inline</c>，其 <c>metaData.content</c> 可含 <c>query_list</c>（检索词数组）、<c>docs</c>（当前资料对象数组）和 <c>status</c>。这两个数组键按实际报文保留拼写。<c>docs</c> 中的字段随资料来源变化，可能为空，不要求每个对象都具备同一组字段。过程消息只按实际收到的内容展示，不保证每轮都有。\n\n正文可能包含 <c>[(sourceSeq)]</c> 卡片占位，与 <c>metaData.multiLoad</c> 中同一 <c>sourceSeq</c> 的卡片关联；卡片的 <c>type</c> 和 <c>content</c> 按实际返回解析，不能把普通资料列表自行当成正文卡片。遇到未支持的卡片类型，可跳过卡片并继续读取正文。一次完整 JSON 仍按 <c>data.messages</c> 读取应答，不能要求它复现 SSE 中的全部中间过程。\n\n一次完整 JSON 的成功示例\n\n<c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;,\\n    &quot;responseId&quot;: 0\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,\\n        &quot;status&quot;: &quot;complete&quot;,\\n        &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,\\n        &quot;metaData&quot;: {\\n          &quot;multiLoad&quot;: []\\n        }\\n      }\\n    ],\\n    &quot;debug&quot;: null\\n  },\\n  &quot;errorCode&quot;: 0,\\n  &quot;errorMsg&quot;: &quot;success&quot;\\n}\\n</c>\n\nSSE 示例\n\n<c>text\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\nevent:complete\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\n</c>\n\nSSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，卡片按 sourceSeq 等业务标识处理。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。\n\n## 6. 错误与重试\n\n先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。\n\n| 状况 | 处理 |\n| --- | --- |\n| <c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400 | 核对字段类型、会话、图片编码和媒体授权，修正请求。 |\n| POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401 | 按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。 |\n| <c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403 | 核对应用身份、接口权限及已开通的模型或 Agent。 |\n| <c>SESSION_ACCESS_DENIED</c>，HTTP 403 | 核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。 |\n| <c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403 | 当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。 |\n| <c>PAYLOAD_TOO_LARGE</c>，HTTP 413 | 缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。 |\n| <c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409 | 等待在途请求结束，核对同一会话的身份和历史托管方后再调用。 |\n| 限流、配额或下游短时不可用，HTTP 429 | 区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。 |\n| <c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线 | 记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。 |\n\n失败 JSON 示例\n\n<c>json\\n{\\n  &quot;error&quot;: {\\n    &quot;code&quot;: &quot;INVALID_REQUEST&quot;,\\n    &quot;message&quot;: &quot;请检查请求参数。&quot;,\\n    &quot;requestId&quot;: &quot;med-agent-text-001&quot;\\n  }\\n}\\n</c>\n\n流开始后的错误示例\n\n<c>text\\nevent:error\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}\\n\\n</c>\n\n新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。\n</h1>
+        /// <h1>医疗 Agent 对话接入说明</h1>
+        /// <para>医疗 Agent 对话通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。</para>
+        /// <h2>1. 调用与鉴权</h2>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>项目</th>
+        /// <th>写法</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>产品与版本</td>
+        /// <td><c>QwenB2BMed / 2026-12-01</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>Action</td>
+        /// <td><c>MedicalAgentChat</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>方法和路径</td>
+        /// <td><c>POST /v1/api/medicalQa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>域名</td>
+        /// <td>使用服务方提供的目标环境 POP Endpoint</td>
+        /// </tr>
+        /// <tr>
+        /// <td>RAM Action</td>
+        /// <td><c>qwenb2bmed:MedicalAgentChat</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>编码</td>
+        /// <td><c>Content-Type: application/json</c>，支持大报文数据上传；正文与签名使用同一份 UTF-8 字节</td>
+        /// </tr>
+        /// <tr>
+        /// <td>字段协议</td>
+        /// <td>小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>请求头</td>
+        /// <td>类型</td>
+        /// </tr>
+        /// <tr>
+        /// <td>---</td>
+        /// <td>---</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-Request-Id</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Protocol</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Access</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Timestamp</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Nonce</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Signature</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Accept</c>（标准 HTTP 请求头）</td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-DashScope-SSE</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td>每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。完整的阿里云 OpenAPI ACS3 与业务双签名调用脚本见第 4 节。</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>2. 请求字段与会话</h2>
+        /// <para>将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/json</c> 将同一份字节直接写入 POST 正文（接口开启了数据上传，支持包含 Base64 图片的大报文）。使用阿里云 OpenAPI SDK 调用时，可按结构化入参或原始字节流方式传入正文，并保持业务签名与实际发送的 UTF-8 字节完全一致。</para>
+        /// <pre><code class="language-ts">interface MedicalRequest {
+        ///   // 会话关联和已授权的业务身份。
+        ///   communication: {
+        ///     requestId: string;
+        ///     sessionId: string;
+        ///     historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;
+        ///     appId?: string;
+        ///     appScene?: string;
+        ///     userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };
+        ///   };
+        ///   // 非空消息数组。最后一条是本轮 user。
+        ///   data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };
+        ///   // 选择器和本次响应格式见下表。
+        ///   params: { directAgent: \\&quot;med_qa\\&quot; | \\&quot;medical_report\\&quot;; deepthink?: \\&quot;true\\&quot; | \\&quot;false\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>必填</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// <th>示例</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮请求、会话及客户身份。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。</td>
+        /// <td><c>&quot;med-req-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.sessionId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。</td>
+        /// <td><c>&quot;med-session-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.historyOwner</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。</td>
+        /// <td><c>&quot;CLIENT&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appId</c></td>
+        /// <td>string</td>
+        /// <td>条件填写</td>
+        /// <td>固定绑定时使用绑定值</td>
+        /// <td>未绑定固定应用的凭据必填，传入您自定义的非空应用标识（如 <c>&quot;my-app&quot;</c>）；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致。最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;my-app&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appScene</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户场景标记。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户提供的业务用户信息。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>按用户身份规则判断</td>
+        /// <td>按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;user-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userIp</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户声明的用户 IP。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userName</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧用户名。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.deviceId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮对话数据。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].role</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>user</c> 或 <c>assistant</c>。</td>
+        /// <td><c>&quot;user&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>string 或 array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>文本或第 3 节所列内容块。</td>
+        /// <td><c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>含必填字段 <c>directAgent</c> 与 <c>responseStreaming</c>，其他 Agent 参数按需填写。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.directAgent</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必填，选择目标医疗 Agent（区分大小写且首尾无空白）。支持 <c>med_qa</c>（医疗问答）或已授权的 <c>medical_report</c>（体检报告解读）。</td>
+        /// <td><c>&quot;med_qa&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.deepthink</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>不主动开启</td>
+        /// <td>显式使用字符串 <c>&quot;true&quot;</c> 开启，使用字符串 <c>&quot;false&quot;</c> 关闭。</td>
+        /// <td><c>&quot;false&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.outputAudio</c></td>
+        /// <td>boolean</td>
+        /// <td>否</td>
+        /// <td>不主动请求</td>
+        /// <td>可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.responseStreaming</c></td>
+        /// <td>boolean</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。</td>
+        /// <td><c>false</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.directAgent</c> 为必填字段，不可省略，须显式传入已授权的目标医疗 Agent：<c>med_qa</c> 用于医疗问答（支持文本与图片），<c>medical_report</c> 用于体检报告解读（需单轮 <c>user</c> 消息携带非空文本问题与 PDF 的 <c>file_url</c> 引用）。支持深思的授权场景传字符串 &quot;true&quot; 开启，传 &quot;false&quot; 或省略时不主动开启。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>3. 文本和图片</h2>
+        /// <pre><code class="language-ts">type ContentBlock =
+        ///   | { type: \\&quot;text\\&quot;; text: string }
+        ///   | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>填写条件</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>content[].type</c></td>
+        /// <td>string</td>
+        /// <td>使用内容块时</td>
+        /// <td>—</td>
+        /// <td>文字填 <c>text</c>，图片填 <c>image_url</c>。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].text</c></td>
+        /// <td>string</td>
+        /// <td>文本块</td>
+        /// <td>—</td>
+        /// <td>要发送的文字。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl</c></td>
+        /// <td>string 或 object</td>
+        /// <td>图片块</td>
+        /// <td>—</td>
+        /// <td>可访问的 HTTPS 图片地址或 Base64 Data URL。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl.url</c></td>
+        /// <td>string</td>
+        /// <td>图片引用为对象时</td>
+        /// <td>—</td>
+        /// <td>对象只包含这个字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>4. 完整请求正文示例</h2>
+        /// <para>以下示例包含 <c>communication.appId</c>（未绑定固定应用的凭据必填，可传入自定义非空应用标识；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致）。发送时须将请求头 <c>X-Request-Id</c> 设置为与正文 <c>communication.requestId</c> 完全相同的值。</para>
+        /// <h3>4.1 纯文本</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-text-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.2 HTTPS 图片</h3>
+        /// <para>将示例地址替换为服务可访问的真实图片地址。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-url-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-url-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.3 Base64 图片</h3>
+        /// <para>下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-base64-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-agent-base64-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;directAgent&quot;: &quot;med_qa&quot;,
+        ///     &quot;responseStreaming&quot;: false
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。</para>
+        /// <h4>完整签名和调用示例</h4>
+        /// <para>示例从环境变量读取 <c>POP_HOST</c>、两套凭据，以及按需填写的 <c>APP_ID</c>、<c>BUSINESS_USER_ID</c>、<c>SESSION_ID</c>（未绑定固定应用的凭据必须设置 <c>APP_ID</c>，如 <c>export APP_ID=my-app</c>）。<c>POP_HOST</c> 只填服务方提供的域名，不填协议和路径。HTTP/1.1 请求头保留声明的大小写（如 <c>X-Request-Id</c>、<c>X-GW-*</c>），设置 <c>STREAM=true</c> 可读取 SSE。</para>
+        /// <pre><code class="language-python">import datetime, hashlib, hmac, http.client, json, os, secrets, time
+        /// def sha(data):
+        ///     return hashlib.sha256(data).hexdigest()
+        /// def mac(secret, value):
+        ///     return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()
+        /// host = os.environ[&quot;POP_HOST&quot;]
+        /// path = &quot;/v1/api/medicalQa&quot;
+        /// request_id = &quot;med-agent-&quot; + secrets.token_hex(12)
+        /// stream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;
+        /// communication = {
+        ///     &quot;requestId&quot;: request_id,
+        ///     &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        /// }
+        /// # 未绑定固定应用的凭据必填（如 export APP_ID=my-app）；已固定绑定应用的凭据可省略。
+        /// if os.environ.get(&quot;APP_ID&quot;):
+        ///     communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]
+        /// if os.environ.get(&quot;BUSINESS_USER_ID&quot;):
+        ///     communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}
+        /// body = {
+        ///     &quot;communication&quot;: communication,
+        ///     &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},
+        ///     &quot;params&quot;: {&quot;directAgent&quot;: &quot;med_qa&quot;, &quot;responseStreaming&quot;: stream},
+        /// }
+        /// payload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+        /// payload_hash = sha(payload)
+        /// timestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)
+        /// gateway_string = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))
+        /// headers = {
+        ///     &quot;Host&quot;: host,
+        ///     &quot;Content-Type&quot;: &quot;application/json&quot;,
+        ///     &quot;Accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,
+        ///     &quot;x-acs-action&quot;: &quot;MedicalAgentChat&quot;,
+        ///     &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,
+        ///     &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),
+        ///     &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),
+        ///     &quot;x-acs-content-sha256&quot;: payload_hash,
+        ///     &quot;X-GW-Protocol&quot;: &quot;aliyun-roa&quot;,
+        ///     &quot;X-Request-Id&quot;: request_id,
+        ///     &quot;X-GW-Access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],
+        ///     &quot;X-GW-Timestamp&quot;: timestamp,
+        ///     &quot;X-GW-Nonce&quot;: nonce,
+        ///     &quot;X-GW-Signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),
+        /// }
+        /// if os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):
+        ///     headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]
+        /// signed_items = sorted(
+        ///     (k.lower(), v.strip())
+        ///     for k, v in headers.items()
+        ///     if k.lower() in (&quot;host&quot;, &quot;content-type&quot;) or k.lower().startswith(&quot;x-acs-&quot;)
+        /// )
+        /// canonical_headers = &quot;&quot;.join(k + &quot;:&quot; + v + &quot;\\n&quot; for k, v in signed_items)
+        /// signed_headers = &quot;;&quot;.join(k for k, _ in signed_items)
+        /// canonical_request = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))
+        /// pop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))
+        /// headers[&quot;Authorization&quot;] = (
+        ///     &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]
+        ///     + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature
+        /// )
+        /// connection = http.client.HTTPSConnection(host, timeout=120)
+        /// try:
+        ///     connection.request(&quot;POST&quot;, path, body=payload, headers=headers)
+        ///     response = connection.getresponse()
+        ///     print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,
+        ///           &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))
+        ///     if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():
+        ///         # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。
+        ///         while True:
+        ///             line = response.readline()
+        ///             if not line:
+        ///                 break
+        ///             print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)
+        ///     else:
+        ///         print(response.read().decode(&quot;utf-8&quot;))
+        /// finally:
+        ///     connection.close()
+        /// </c></pre>
+        /// <h2>5. 响应</h2>
+        /// <pre><code class="language-ts">interface MedicalResponse {
+        ///   requestId?: string;
+        ///   communication?: { requestId?: string; sessionId?: string; responseId?: number };
+        ///   data?: {
+        ///     messages?: Array&lt;{
+        ///       mimeType?: string;
+        ///       status?: string;
+        ///       content?: unknown;
+        ///       metaData?: {
+        ///         sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;
+        ///         multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;
+        ///       };
+        ///     }&gt;;
+        ///     // 可选业务调试信息，可为 null；内容以实际返回为准。
+        ///     debug?: unknown;
+        ///     extraInfo?: { inputResources?: Array&lt;{
+        ///       contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;
+        ///     }&gt; };
+        ///   };
+        ///   audioFrames?: Array&lt;{
+        ///     type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;
+        ///   }&gt;;
+        ///   errorCode?: string | number;
+        ///   errorMsg?: string;
+        ///   error?: { code?: string | number; message?: string; requestId?: string };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>是否总有</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>requestId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务关联号。POP 请求号见 x-acs-request-id。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户请求、会话与业务响应帧的关联信息。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId/sessionId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>与该业务请求及会话关联。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.responseId</c></td>
+        /// <td>integer</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文、过程或卡片消息，依据 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].mimeType</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>消息内容或过程类型。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].status</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>该条消息状态。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>当前消息正文或结构化内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].metaData</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选的医疗检索进度或正文卡片信息，依据所在消息的 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.sourceSeq/type/barTitle/content</c></td>
+        /// <td>string 或 JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>sourceSeq 关联同一进度模块；type 区分模块，barTitle 为可选标题，content 为该类型的可选业务内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.multiLoad</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文卡片列表，各项可含 type、sourceSeq 和任意 JSON 的 content；可为空或省略，不保证每轮生成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.debug</c></td>
+        /// <td>任意 JSON（含 null）</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.extraInfo.inputResources</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>audioFrames</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorCode</c></td>
+        /// <td>string 或 number</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorMsg</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>服务返回的状态描述。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>error</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>结构化业务错误，按 code 判断。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>医疗 Agent 的过程消息与正文分开处理：SSE 中可能返回 <c>mimeType=bar/progress</c> 的消息，<c>metaData.sourceSeq</c> 关联同一模块的更新。资料检索模块的 <c>metaData.type</c> 可为 <c>bar_ref_source_inline</c>，其 <c>metaData.content</c> 可含 <c>query_list</c>（检索词数组）、<c>docs</c>（当前资料对象数组）和 <c>status</c>。这两个数组键按实际报文保留拼写。<c>docs</c> 中的字段随资料来源变化，可能为空，不要求每个对象都具备同一组字段。过程消息只按实际收到的内容展示，不保证每轮都有。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文可能包含 <c>[(sourceSeq)]</c> 卡片占位，与 <c>metaData.multiLoad</c> 中同一 <c>sourceSeq</c> 的卡片关联；卡片的 <c>type</c> 和 <c>content</c> 按实际返回解析，不能把普通资料列表自行当成正文卡片。遇到未支持的卡片类型，可跳过卡片并继续读取正文。一次完整 JSON 仍按 <c>data.messages</c> 读取应答，不能要求它复现 SSE 中的全部中间过程。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>一次完整 JSON 的成功示例</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;,
+        ///     &quot;responseId&quot;: 0
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,
+        ///         &quot;status&quot;: &quot;complete&quot;,
+        ///         &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,
+        ///         &quot;metaData&quot;: {
+        ///           &quot;multiLoad&quot;: []
+        ///         }
+        ///       }
+        ///     ],
+        ///     &quot;debug&quot;: null
+        ///   },
+        ///   &quot;errorCode&quot;: 0,
+        ///   &quot;errorMsg&quot;: &quot;success&quot;
+        /// }
+        /// </c></pre>
+        /// <para>SSE 示例</para>
+        /// <pre><code class="language-text">data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// event:complete
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// </c></pre>
+        /// <para>SSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，卡片按 sourceSeq 等业务标识处理。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。</para>
+        /// <h2>6. 错误与重试</h2>
+        /// <para>先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>状况</th>
+        /// <th>处理</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400</td>
+        /// <td>核对字段类型、会话、图片编码和媒体授权，修正请求。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401</td>
+        /// <td>按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403</td>
+        /// <td>核对应用身份、接口权限及已开通的模型或 Agent。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_ACCESS_DENIED</c>，HTTP 403</td>
+        /// <td>核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403</td>
+        /// <td>当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>PAYLOAD_TOO_LARGE</c>，HTTP 413</td>
+        /// <td>缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409</td>
+        /// <td>等待在途请求结束，核对同一会话的身份和历史托管方后再调用。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>限流、配额或下游短时不可用，HTTP 429</td>
+        /// <td>区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线</td>
+        /// <td>记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>失败 JSON 示例</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;error&quot;: {
+        ///     &quot;code&quot;: &quot;INVALID_REQUEST&quot;,
+        ///     &quot;message&quot;: &quot;请检查请求参数。&quot;,
+        ///     &quot;requestId&quot;: &quot;med-agent-text-001&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>流开始后的错误示例</para>
+        /// <pre><code class="language-text">event:error
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-agent-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}
+        /// </c></pre>
+        /// <para>新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -251,7 +3535,806 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>医疗模型推理接入说明\n\n医疗模型推理通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。\n\n## 1. 调用与鉴权\n\n| 项目 | 写法 |\n| --- | --- |\n| 产品与版本 | <c>QwenB2BMed / 2026-12-01</c> |\n| Action | <c>MedicalModelInference</c> |\n| 方法和路径 | <c>POST /v1/api/directModel</c> |\n| 域名 | 使用服务方提供的目标环境 POP Endpoint |\n| RAM Action | <c>qwenb2bmed:MedicalModelInference</c> |\n| 编码 | <c>Content-Type: application/octet-stream</c>，正文与签名使用同一份 UTF-8 字节 |\n| 字段协议 | 小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c> |\n\n阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。\n\n| 请求头 | 类型 | 必填 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>X-Request-Id</c> | string | 是 | — | 与正文 <c>communication.requestId</c> 一致。 |\n| <c>X-GW-Protocol</c> | string | 使用本文格式时填写 | 兼容旧协议 | 固定 <c>aliyun-roa</c>。 |\n| <c>X-GW-Access</c> | string | 是 | — | 业务 AK。 |\n| <c>X-GW-Timestamp</c> | string | 是 | — | Unix 毫秒时间戳。 |\n| <c>X-GW-Nonce</c> | string | 是 | — | 每次请求新生成的随机串。 |\n| <c>X-GW-Signature</c> | string | 是 | — | 业务 HMAC-SHA256 的 64 位小写十六进制值。 |\n| <c>Accept</c>（标准 HTTP 请求头） | string | 否 | — | 可填 application/json 或 text/event-stream。正文中仍须填写 params.responseStreaming。 |\n| <c>X-DashScope-SSE</c> | string | 否 | 无 | 请求 SSE 时可填 enable，正文中仍须填写 params.responseStreaming。 |\n\n每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。\n\nPOP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。\n\n业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。可参考<a href="https://api.aliyun.com/document/QwenB2BChat/2026-11-05/Chat">联网 Agent Chat 的 POP 与业务签名脚本</a>，按上表替换产品、Action、版本、路径和业务正文。\n\n## 2. 请求字段与会话\n\n将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/octet-stream</c> 将同一份字节直接写入 POST 正文。使用阿里云通用 OpenAPI SDK 时，将这些字节的可读流设置到 <c>OpenApiRequest.stream</c>，填写第 1 节的业务请求头，并指定第 1 节的 Action、Version、ROA 路径和方法。\n\n<c>ts\\ninterface MedicalRequest {\\n  // 会话关联和已授权的业务身份。\\n  communication: {\\n    requestId: string;\\n    sessionId: string;\\n    historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;\\n    appId?: string;\\n    appScene?: string;\\n    userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };\\n  };\\n  // 非空消息数组。最后一条是本轮 user。\\n  data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };\\n  // 选择器和本次响应格式见下表。\\n  params: { modelName: \\&quot;med_qwen4-vl-125\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };\\n}\\n</c>\n\n| 字段 | 类型 | 必填 | 默认值 | 说明 | 示例 |\n| --- | --- | --- | --- | --- | --- |\n| <c>communication</c> | object | 是 | — | 本轮请求、会话及客户身份。 | — |\n| <c>communication.requestId</c> | string | 是 | — | 1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。 | <c>&quot;med-req-001&quot;</c> |\n| <c>communication.sessionId</c> | string | 是 | — | 1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。 | <c>&quot;med-session-001&quot;</c> |\n| <c>communication.historyOwner</c> | string | 是 | — | <c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。 | <c>&quot;CLIENT&quot;</c> |\n| <c>communication.appId</c> | string | 条件填写 | 凭据的固定应用 | 填写已授权的值。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;your-app-id&quot;</c> |\n| <c>communication.appScene</c> | string | 否 | — | 客户场景标记。 | — |\n| <c>communication.userInfo</c> | object | 否 | — | 客户提供的业务用户信息。 | — |\n| <c>communication.userInfo.userId</c> | string | 否 | 按用户身份规则判断 | 按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;user-001&quot;</c> |\n| <c>communication.userInfo.userIp</c> | string | 否 | — | 客户声明的用户 IP。 | — |\n| <c>communication.userInfo.userName</c> | string | 否 | — | 客户侧用户名。 | — |\n| <c>communication.userInfo.deviceId</c> | string | 否 | — | 客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。 | — |\n| <c>data</c> | object | 是 | — | 本轮对话数据。 | — |\n| <c>data.messages</c> | array | 是 | — | 非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。 | — |\n| <c>data.messages[].role</c> | string | 是 | — | <c>user</c> 或 <c>assistant</c>。 | <c>&quot;user&quot;</c> |\n| <c>data.messages[].content</c> | string 或 array | 是 | — | 文本或第 3 节所列内容块。 | <c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c> |\n| <c>params</c> | object | 是 | — | 模型选择和推理参数。 | — |\n| <c>params.modelName</c> | string | 是 | — | 选择已开通的模型。值区分大小写，首尾无空白。当前版本为 <c>med_qwen4-vl-125</c>。 | <c>&quot;med_qwen4-vl-125&quot;</c> |\n| <c>params.outputAudio</c> | boolean | 否 | 不主动请求 | 可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。 | — |\n| <c>params.responseStreaming</c> | boolean | 是 | 无 | 必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。 | <c>false</c> |\n\nmodelName 填服务方为客户开通的模型选择器，当前版本为 med_qwen4-vl-125。本入口使用 modelName 选择模型，<c>params.directAgent</c> 会导致请求失败。当前公开的 med_qwen4-vl-125 模型服务执行非思考推理，按该模型已开通的文本和图像能力调用。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。\n\n正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。\n\n## 3. 文本和图片\n\n<c>ts\\ntype ContentBlock =\\n  | { type: \\&quot;text\\&quot;; text: string }\\n  | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };\\n</c>\n\n| 字段 | 类型 | 填写条件 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>content[].type</c> | string | 使用内容块时 | — | 文字填 <c>text</c>，图片填 <c>image_url</c>。 |\n| <c>content[].text</c> | string | 文本块 | — | 要发送的文字。 |\n| <c>content[].imageUrl</c> | string 或 object | 图片块 | — | 可访问的 HTTPS 图片地址或 Base64 Data URL。 |\n| <c>content[].imageUrl.url</c> | string | 图片引用为对象时 | — | 对象只包含这个字段。 |\n\n图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。\n\n\n本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。\n\n图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。\n\n## 4. 完整请求正文示例\n\n示例使用已固定业务应用的凭据。需要显式应用身份时补充获准的 <c>communication.appId</c>，发送时将 <c>X-Request-Id</c> 设置为正文请求号。\n\n### 4.1 纯文本\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-text-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n### 4.2 HTTPS 图片\n\n将示例地址替换为服务可访问的真实图片地址。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-url-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-url-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n### 4.3 Base64 图片\n\n下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-base64-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-base64-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。\n\n#### 完整签名和调用示例\n\n示例从环境变量读取 POP_HOST、两套凭据和可选的 APP_ID、BUSINESS_USER_ID、SESSION_ID。POP_HOST 只填服务方提供的域名，不填协议和路径。脚本发送一条文本请求。设置 STREAM=true 可读取 SSE。\n\n<c>python\\nimport datetime, hashlib, hmac, http.client, json, os, secrets, time\\n\\ndef sha(data):\\n    return hashlib.sha256(data).hexdigest()\\n\\ndef mac(secret, value):\\n    return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()\\n\\nhost = os.environ[&quot;POP_HOST&quot;]\\npath = &quot;/v1/api/directModel&quot;\\nrequest_id = &quot;chat-&quot; + secrets.token_hex(12)\\nstream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;\\ncommunication = {\\n    &quot;requestId&quot;: request_id,\\n    &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;,\\n}\\nif os.environ.get(&quot;APP_ID&quot;):\\n    communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]\\nif os.environ.get(&quot;BUSINESS_USER_ID&quot;):\\n    communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}\\nbody = {\\n    &quot;communication&quot;: communication,\\n    &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},\\n    &quot;params&quot;: {&quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;, &quot;responseStreaming&quot;: stream},\\n}\\npayload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)\\npayload_hash = sha(payload)\\ntimestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)\\ngateway_string = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))\\nheaders = {\\n    &quot;host&quot;: host,\\n    &quot;content-type&quot;: &quot;application/octet-stream&quot;,\\n    &quot;accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,\\n    &quot;x-acs-action&quot;: &quot;MedicalModelInference&quot;,\\n    &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,\\n    &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),\\n    &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),\\n    &quot;x-acs-content-sha256&quot;: payload_hash,\\n    &quot;x-gw-protocol&quot;: &quot;aliyun-roa&quot;,\\n    &quot;x-request-id&quot;: request_id,\\n    &quot;x-gw-access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],\\n    &quot;x-gw-timestamp&quot;: timestamp,\\n    &quot;x-gw-nonce&quot;: nonce,\\n    &quot;x-gw-signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),\\n}\\nif os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):\\n    headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]\\nsigned_names = sorted(k for k in headers if k in (&quot;host&quot;, &quot;content-type&quot;) or k.startswith(&quot;x-acs-&quot;))\\ncanonical_headers = &quot;&quot;.join(k + &quot;:&quot; + headers[k].strip() + &quot;\\\\n&quot; for k in signed_names)\\nsigned_headers = &quot;;&quot;.join(signed_names)\\ncanonical_request = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))\\npop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))\\nheaders[&quot;authorization&quot;] = (\\n    &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]\\n    + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature\\n)\\nconnection = http.client.HTTPSConnection(host, timeout=120)\\ntry:\\n    connection.request(&quot;POST&quot;, path, body=payload, headers=headers)\\n    response = connection.getresponse()\\n    print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,\\n          &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))\\n    if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():\\n        # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。\\n        while True:\\n            line = response.readline()\\n            if not line:\\n                break\\n            print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)\\n    else:\\n        print(response.read().decode(&quot;utf-8&quot;))\\nfinally:\\n    connection.close()\\n</c>\n\n## 5. 响应\n\n<c>ts\\ninterface MedicalResponse {\\n  requestId?: string;\\n  communication?: { requestId?: string; sessionId?: string; responseId?: number };\\n  data?: {\\n    messages?: Array&lt;{\\n      mimeType?: string;\\n      status?: string;\\n      content?: unknown;\\n      metaData?: {\\n        sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;\\n        multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;\\n      };\\n    }&gt;;\\n    // 可选业务调试信息，可为 null；内容以实际返回为准。\\n    debug?: unknown;\\n    extraInfo?: { inputResources?: Array&lt;{\\n      contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;\\n    }&gt; };\\n  };\\n  audioFrames?: Array&lt;{\\n    type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;\\n  }&gt;;\\n  errorCode?: string | number;\\n  errorMsg?: string;\\n  error?: { code?: string | number; message?: string; requestId?: string };\\n}\\n</c>\n\n| 字段 | 类型 | 是否总有 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>requestId</c> | string | 否 | — | 业务关联号。POP 请求号见 x-acs-request-id。 |\n| <c>communication</c> | object | 否 | — | 客户请求、会话与业务响应帧的关联信息。 |\n| <c>communication.requestId/sessionId</c> | string | 否 | — | 与该业务请求及会话关联。 |\n| <c>communication.responseId</c> | integer | 否 | — | 业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。 |\n| <c>data.messages</c> | array | 否 | — | 正文、过程或卡片消息，依据 mimeType 解析。 |\n| <c>data.messages[].mimeType</c> | string | 否 | — | 消息内容或过程类型。 |\n| <c>data.messages[].status</c> | string | 否 | — | 该条消息状态。 |\n| <c>data.messages[].content</c> | JSON | 否 | — | 当前消息正文或结构化内容。 |\n| <c>data.messages[].metaData</c> | object | 否 | — | 可选的消息附加信息；当前模型不承诺返回医疗 Agent 的检索进度、来源列表或业务卡片。 |\n| <c>metaData.sourceSeq/type/barTitle/content</c> | string 或 JSON | 否 | — | 存在时按实际返回的标识、类型、标题和内容解释；不是本模型接口的固定必返字段。 |\n| <c>metaData.multiLoad</c> | array | 否 | — | 为兼容已有响应形状保留的可选列表，可为空或省略；当前模型不保证生成 Agent 业务卡片。 |\n| <c>data.debug</c> | 任意 JSON（含 null） | 否 | — | 可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。 |\n| <c>data.extraInfo.inputResources</c> | array | 否 | — | 有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。 |\n| <c>audioFrames</c> | array | 否 | — | 已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。 |\n| <c>errorCode</c> | string 或 number | 否 | — | 0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。 |\n| <c>errorMsg</c> | string | 否 | — | 服务返回的状态描述。 |\n| <c>error</c> | object | 否 | — | 结构化业务错误，按 code 判断。 |\n\n当前医疗模型推理主要返回模型回答正文，按 <c>mimeType=multi_load/iframe</c> 读取 <c>content</c>；SSE 中正文可以累计快照更新，完整 JSON 返回聚合后的正文。不要由可选 <c>metaData</c> 字段推断本接口提供医疗 Agent 的检索过程、资料来源或业务卡片。\n\n一次完整 JSON 的成功示例\n\n<c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;,\\n    &quot;responseId&quot;: 0\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,\\n        &quot;status&quot;: &quot;complete&quot;,\\n        &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,\\n        &quot;metaData&quot;: {\\n          &quot;multiLoad&quot;: []\\n        }\\n      }\\n    ],\\n    &quot;debug&quot;: null\\n  },\\n  &quot;errorCode&quot;: 0,\\n  &quot;errorMsg&quot;: &quot;success&quot;\\n}\\n</c>\n\nSSE 示例\n\n<c>text\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\nevent:complete\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\n</c>\n\nSSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，不把快照重复拼接。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。\n\n## 6. 错误与重试\n\n先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。\n\n| 状况 | 处理 |\n| --- | --- |\n| <c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400 | 核对字段类型、会话、图片编码和媒体授权，修正请求。 |\n| POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401 | 按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。 |\n| <c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403 | 核对应用身份、接口权限及已开通的模型或 Agent。 |\n| <c>SESSION_ACCESS_DENIED</c>，HTTP 403 | 核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。 |\n| <c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403 | 当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。 |\n| <c>PAYLOAD_TOO_LARGE</c>，HTTP 413 | 缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。 |\n| <c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409 | 等待在途请求结束，核对同一会话的身份和历史托管方后再调用。 |\n| 限流、配额或下游短时不可用，HTTP 429 | 区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。 |\n| <c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线 | 记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。 |\n\n失败 JSON 示例\n\n<c>json\\n{\\n  &quot;error&quot;: {\\n    &quot;code&quot;: &quot;INVALID_REQUEST&quot;,\\n    &quot;message&quot;: &quot;请检查请求参数。&quot;,\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;\\n  }\\n}\\n</c>\n\n流开始后的错误示例\n\n<c>text\\nevent:error\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}\\n\\n</c>\n\n新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。\n</h1>
+        /// <h1>医疗模型推理接入说明</h1>
+        /// <para>医疗模型推理通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。</para>
+        /// <h2>1. 调用与鉴权</h2>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>项目</th>
+        /// <th>写法</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>产品与版本</td>
+        /// <td><c>QwenB2BMed / 2026-12-01</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>Action</td>
+        /// <td><c>MedicalModelInference</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>方法和路径</td>
+        /// <td><c>POST /v1/api/directModel</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>域名</td>
+        /// <td>使用服务方提供的目标环境 POP Endpoint</td>
+        /// </tr>
+        /// <tr>
+        /// <td>RAM Action</td>
+        /// <td><c>qwenb2bmed:MedicalModelInference</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>编码</td>
+        /// <td><c>Content-Type: application/json</c>，支持大报文数据上传；正文与签名使用同一份 UTF-8 字节</td>
+        /// </tr>
+        /// <tr>
+        /// <td>字段协议</td>
+        /// <td>小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>请求头</td>
+        /// <td>类型</td>
+        /// </tr>
+        /// <tr>
+        /// <td>---</td>
+        /// <td>---</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-Request-Id</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Protocol</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Access</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Timestamp</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Nonce</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Signature</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Accept</c>（标准 HTTP 请求头）</td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-DashScope-SSE</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td>每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。完整的阿里云 OpenAPI ACS3 与业务双签名调用脚本见第 4 节。</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>2. 请求字段与会话</h2>
+        /// <para>将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/json</c> 将同一份字节直接写入 POST 正文（接口开启了数据上传，支持包含 Base64 图片的大报文）。使用阿里云 OpenAPI SDK 调用时，可按结构化入参或原始字节流方式传入正文，并保持业务签名与实际发送的 UTF-8 字节完全一致。</para>
+        /// <pre><code class="language-ts">interface MedicalRequest {
+        ///   // 会话关联和已授权的业务身份。
+        ///   communication: {
+        ///     requestId: string;
+        ///     sessionId: string;
+        ///     historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;
+        ///     appId?: string;
+        ///     appScene?: string;
+        ///     userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };
+        ///   };
+        ///   // 非空消息数组。最后一条是本轮 user。
+        ///   data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };
+        ///   // 选择器和本次响应格式见下表。
+        ///   params: { modelName: \\&quot;med_qwen4-vl-125\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>必填</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// <th>示例</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮请求、会话及客户身份。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。</td>
+        /// <td><c>&quot;med-req-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.sessionId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。</td>
+        /// <td><c>&quot;med-session-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.historyOwner</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。</td>
+        /// <td><c>&quot;CLIENT&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appId</c></td>
+        /// <td>string</td>
+        /// <td>条件填写</td>
+        /// <td>固定绑定时使用绑定值</td>
+        /// <td>未绑定固定应用的凭据必填，传入您自定义的非空应用标识（如 <c>&quot;my-app&quot;</c>）；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致。最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;my-app&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appScene</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户场景标记。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户提供的业务用户信息。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>按用户身份规则判断</td>
+        /// <td>按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;user-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userIp</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户声明的用户 IP。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userName</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧用户名。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.deviceId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮对话数据。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].role</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>user</c> 或 <c>assistant</c>。</td>
+        /// <td><c>&quot;user&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>string 或 array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>文本或第 3 节所列内容块。</td>
+        /// <td><c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>模型选择和推理参数。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.modelName</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>选择已开通的模型，值区分大小写且首尾无空白；例如 <c>med_qwen4-vl-125</c>，具体可用模型名称以已开通授权为准。</td>
+        /// <td><c>&quot;med_qwen4-vl-125&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.outputAudio</c></td>
+        /// <td>boolean</td>
+        /// <td>否</td>
+        /// <td>不主动请求</td>
+        /// <td>可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.responseStreaming</c></td>
+        /// <td>boolean</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。</td>
+        /// <td><c>false</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>modelName 填服务方为客户开通的模型选择器，当前版本为 med_qwen4-vl-125。本入口使用 modelName 选择模型，<c>params.directAgent</c> 会导致请求失败。当前公开的 med_qwen4-vl-125 模型服务执行非思考推理，按该模型已开通的文本和图像能力调用。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>3. 文本和图片</h2>
+        /// <pre><code class="language-ts">type ContentBlock =
+        ///   | { type: \\&quot;text\\&quot;; text: string }
+        ///   | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>填写条件</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>content[].type</c></td>
+        /// <td>string</td>
+        /// <td>使用内容块时</td>
+        /// <td>—</td>
+        /// <td>文字填 <c>text</c>，图片填 <c>image_url</c>。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].text</c></td>
+        /// <td>string</td>
+        /// <td>文本块</td>
+        /// <td>—</td>
+        /// <td>要发送的文字。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl</c></td>
+        /// <td>string 或 object</td>
+        /// <td>图片块</td>
+        /// <td>—</td>
+        /// <td>可访问的 HTTPS 图片地址或 Base64 Data URL。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl.url</c></td>
+        /// <td>string</td>
+        /// <td>图片引用为对象时</td>
+        /// <td>—</td>
+        /// <td>对象只包含这个字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>4. 完整请求正文示例</h2>
+        /// <para>以下示例包含 <c>communication.appId</c>（未绑定固定应用的凭据必填，可传入自定义非空应用标识；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致）。发送时须将请求头 <c>X-Request-Id</c> 设置为与正文 <c>communication.requestId</c> 完全相同的值。</para>
+        /// <h3>4.1 纯文本</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-text-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.2 HTTPS 图片</h3>
+        /// <para>将示例地址替换为服务可访问的真实图片地址。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-url-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-url-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.3 Base64 图片</h3>
+        /// <para>下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-base64-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-base64-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。</para>
+        /// <h4>完整签名和调用示例</h4>
+        /// <para>示例从环境变量读取 <c>POP_HOST</c>、两套凭据，以及按需填写的 <c>APP_ID</c>、<c>BUSINESS_USER_ID</c>、<c>SESSION_ID</c>（未绑定固定应用的凭据必须设置 <c>APP_ID</c>，如 <c>export APP_ID=my-app</c>）。<c>POP_HOST</c> 只填服务方提供的域名，不填协议和路径。HTTP/1.1 请求头保留声明的大小写（如 <c>X-Request-Id</c>、<c>X-GW-*</c>），设置 <c>STREAM=true</c> 可读取 SSE。</para>
+        /// <pre><code class="language-python">import datetime, hashlib, hmac, http.client, json, os, secrets, time
+        /// def sha(data):
+        ///     return hashlib.sha256(data).hexdigest()
+        /// def mac(secret, value):
+        ///     return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()
+        /// host = os.environ[&quot;POP_HOST&quot;]
+        /// path = &quot;/v1/api/directModel&quot;
+        /// request_id = &quot;med-model-&quot; + secrets.token_hex(12)
+        /// stream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;
+        /// communication = {
+        ///     &quot;requestId&quot;: request_id,
+        ///     &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        /// }
+        /// # 未绑定固定应用的凭据必填（如 export APP_ID=my-app）；已固定绑定应用的凭据可省略。
+        /// if os.environ.get(&quot;APP_ID&quot;):
+        ///     communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]
+        /// if os.environ.get(&quot;BUSINESS_USER_ID&quot;):
+        ///     communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}
+        /// body = {
+        ///     &quot;communication&quot;: communication,
+        ///     &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},
+        ///     &quot;params&quot;: {&quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;, &quot;responseStreaming&quot;: stream},
+        /// }
+        /// payload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+        /// payload_hash = sha(payload)
+        /// timestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)
+        /// gateway_string = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))
+        /// headers = {
+        ///     &quot;Host&quot;: host,
+        ///     &quot;Content-Type&quot;: &quot;application/json&quot;,
+        ///     &quot;Accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,
+        ///     &quot;x-acs-action&quot;: &quot;MedicalModelInference&quot;,
+        ///     &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,
+        ///     &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),
+        ///     &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),
+        ///     &quot;x-acs-content-sha256&quot;: payload_hash,
+        ///     &quot;X-GW-Protocol&quot;: &quot;aliyun-roa&quot;,
+        ///     &quot;X-Request-Id&quot;: request_id,
+        ///     &quot;X-GW-Access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],
+        ///     &quot;X-GW-Timestamp&quot;: timestamp,
+        ///     &quot;X-GW-Nonce&quot;: nonce,
+        ///     &quot;X-GW-Signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),
+        /// }
+        /// if os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):
+        ///     headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]
+        /// signed_items = sorted(
+        ///     (k.lower(), v.strip())
+        ///     for k, v in headers.items()
+        ///     if k.lower() in (&quot;host&quot;, &quot;content-type&quot;) or k.lower().startswith(&quot;x-acs-&quot;)
+        /// )
+        /// canonical_headers = &quot;&quot;.join(k + &quot;:&quot; + v + &quot;\\n&quot; for k, v in signed_items)
+        /// signed_headers = &quot;;&quot;.join(k for k, _ in signed_items)
+        /// canonical_request = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))
+        /// pop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))
+        /// headers[&quot;Authorization&quot;] = (
+        ///     &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]
+        ///     + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature
+        /// )
+        /// connection = http.client.HTTPSConnection(host, timeout=120)
+        /// try:
+        ///     connection.request(&quot;POST&quot;, path, body=payload, headers=headers)
+        ///     response = connection.getresponse()
+        ///     print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,
+        ///           &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))
+        ///     if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():
+        ///         # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。
+        ///         while True:
+        ///             line = response.readline()
+        ///             if not line:
+        ///                 break
+        ///             print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)
+        ///     else:
+        ///         print(response.read().decode(&quot;utf-8&quot;))
+        /// finally:
+        ///     connection.close()
+        /// </c></pre>
+        /// <h2>5. 响应</h2>
+        /// <pre><code class="language-ts">interface MedicalResponse {
+        ///   requestId?: string;
+        ///   communication?: { requestId?: string; sessionId?: string; responseId?: number };
+        ///   data?: {
+        ///     messages?: Array&lt;{
+        ///       mimeType?: string;
+        ///       status?: string;
+        ///       content?: unknown;
+        ///       metaData?: {
+        ///         sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;
+        ///         multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;
+        ///       };
+        ///     }&gt;;
+        ///     // 可选业务调试信息，可为 null；内容以实际返回为准。
+        ///     debug?: unknown;
+        ///     extraInfo?: { inputResources?: Array&lt;{
+        ///       contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;
+        ///     }&gt; };
+        ///   };
+        ///   audioFrames?: Array&lt;{
+        ///     type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;
+        ///   }&gt;;
+        ///   errorCode?: string | number;
+        ///   errorMsg?: string;
+        ///   error?: { code?: string | number; message?: string; requestId?: string };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>是否总有</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>requestId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务关联号。POP 请求号见 x-acs-request-id。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户请求、会话与业务响应帧的关联信息。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId/sessionId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>与该业务请求及会话关联。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.responseId</c></td>
+        /// <td>integer</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文、过程或卡片消息，依据 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].mimeType</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>消息内容或过程类型。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].status</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>该条消息状态。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>当前消息正文或结构化内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].metaData</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选的消息附加信息；当前模型不承诺返回医疗 Agent 的检索进度、来源列表或业务卡片。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.sourceSeq/type/barTitle/content</c></td>
+        /// <td>string 或 JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>存在时按实际返回的标识、类型、标题和内容解释；不是本模型接口的固定必返字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.multiLoad</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>为兼容已有响应形状保留的可选列表，可为空或省略；当前模型不保证生成 Agent 业务卡片。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.debug</c></td>
+        /// <td>任意 JSON（含 null）</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.extraInfo.inputResources</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>audioFrames</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorCode</c></td>
+        /// <td>string 或 number</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorMsg</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>服务返回的状态描述。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>error</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>结构化业务错误，按 code 判断。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>当前医疗模型推理主要返回模型回答正文，按 <c>mimeType=multi_load/iframe</c> 读取 <c>content</c>；SSE 中正文可以累计快照更新，完整 JSON 返回聚合后的正文。不要由可选 <c>metaData</c> 字段推断本接口提供医疗 Agent 的检索过程、资料来源或业务卡片。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>一次完整 JSON 的成功示例</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;,
+        ///     &quot;responseId&quot;: 0
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,
+        ///         &quot;status&quot;: &quot;complete&quot;,
+        ///         &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,
+        ///         &quot;metaData&quot;: {
+        ///           &quot;multiLoad&quot;: []
+        ///         }
+        ///       }
+        ///     ],
+        ///     &quot;debug&quot;: null
+        ///   },
+        ///   &quot;errorCode&quot;: 0,
+        ///   &quot;errorMsg&quot;: &quot;success&quot;
+        /// }
+        /// </c></pre>
+        /// <para>SSE 示例</para>
+        /// <pre><code class="language-text">data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// event:complete
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// </c></pre>
+        /// <para>SSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，不把快照重复拼接。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。</para>
+        /// <h2>6. 错误与重试</h2>
+        /// <para>先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>状况</th>
+        /// <th>处理</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400</td>
+        /// <td>核对字段类型、会话、图片编码和媒体授权，修正请求。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401</td>
+        /// <td>按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403</td>
+        /// <td>核对应用身份、接口权限及已开通的模型或 Agent。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_ACCESS_DENIED</c>，HTTP 403</td>
+        /// <td>核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403</td>
+        /// <td>当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>PAYLOAD_TOO_LARGE</c>，HTTP 413</td>
+        /// <td>缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409</td>
+        /// <td>等待在途请求结束，核对同一会话的身份和历史托管方后再调用。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>限流、配额或下游短时不可用，HTTP 429</td>
+        /// <td>区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线</td>
+        /// <td>记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>失败 JSON 示例</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;error&quot;: {
+        ///     &quot;code&quot;: &quot;INVALID_REQUEST&quot;,
+        ///     &quot;message&quot;: &quot;请检查请求参数。&quot;,
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>流开始后的错误示例</para>
+        /// <pre><code class="language-text">event:error
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}
+        /// </c></pre>
+        /// <para>新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -270,6 +4353,19 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         public MedicalModelInferenceResponse MedicalModelInferenceWithOptions(MedicalModelInferenceRequest request, MedicalModelInferenceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Communication))
+            {
+                body["communication"] = request.Communication;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Data))
+            {
+                body["data"] = request.Data;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Params))
+            {
+                body["params"] = request.Params;
+            }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -306,6 +4402,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -329,7 +4426,806 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>医疗模型推理接入说明\n\n医疗模型推理通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。\n\n## 1. 调用与鉴权\n\n| 项目 | 写法 |\n| --- | --- |\n| 产品与版本 | <c>QwenB2BMed / 2026-12-01</c> |\n| Action | <c>MedicalModelInference</c> |\n| 方法和路径 | <c>POST /v1/api/directModel</c> |\n| 域名 | 使用服务方提供的目标环境 POP Endpoint |\n| RAM Action | <c>qwenb2bmed:MedicalModelInference</c> |\n| 编码 | <c>Content-Type: application/octet-stream</c>，正文与签名使用同一份 UTF-8 字节 |\n| 字段协议 | 小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c> |\n\n阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。\n\n| 请求头 | 类型 | 必填 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>X-Request-Id</c> | string | 是 | — | 与正文 <c>communication.requestId</c> 一致。 |\n| <c>X-GW-Protocol</c> | string | 使用本文格式时填写 | 兼容旧协议 | 固定 <c>aliyun-roa</c>。 |\n| <c>X-GW-Access</c> | string | 是 | — | 业务 AK。 |\n| <c>X-GW-Timestamp</c> | string | 是 | — | Unix 毫秒时间戳。 |\n| <c>X-GW-Nonce</c> | string | 是 | — | 每次请求新生成的随机串。 |\n| <c>X-GW-Signature</c> | string | 是 | — | 业务 HMAC-SHA256 的 64 位小写十六进制值。 |\n| <c>Accept</c>（标准 HTTP 请求头） | string | 否 | — | 可填 application/json 或 text/event-stream。正文中仍须填写 params.responseStreaming。 |\n| <c>X-DashScope-SSE</c> | string | 否 | 无 | 请求 SSE 时可填 enable，正文中仍须填写 params.responseStreaming。 |\n\n每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。\n\nPOP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。\n\n业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。可参考<a href="https://api.aliyun.com/document/QwenB2BChat/2026-11-05/Chat">联网 Agent Chat 的 POP 与业务签名脚本</a>，按上表替换产品、Action、版本、路径和业务正文。\n\n## 2. 请求字段与会话\n\n将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/octet-stream</c> 将同一份字节直接写入 POST 正文。使用阿里云通用 OpenAPI SDK 时，将这些字节的可读流设置到 <c>OpenApiRequest.stream</c>，填写第 1 节的业务请求头，并指定第 1 节的 Action、Version、ROA 路径和方法。\n\n<c>ts\\ninterface MedicalRequest {\\n  // 会话关联和已授权的业务身份。\\n  communication: {\\n    requestId: string;\\n    sessionId: string;\\n    historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;\\n    appId?: string;\\n    appScene?: string;\\n    userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };\\n  };\\n  // 非空消息数组。最后一条是本轮 user。\\n  data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };\\n  // 选择器和本次响应格式见下表。\\n  params: { modelName: \\&quot;med_qwen4-vl-125\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };\\n}\\n</c>\n\n| 字段 | 类型 | 必填 | 默认值 | 说明 | 示例 |\n| --- | --- | --- | --- | --- | --- |\n| <c>communication</c> | object | 是 | — | 本轮请求、会话及客户身份。 | — |\n| <c>communication.requestId</c> | string | 是 | — | 1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。 | <c>&quot;med-req-001&quot;</c> |\n| <c>communication.sessionId</c> | string | 是 | — | 1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。 | <c>&quot;med-session-001&quot;</c> |\n| <c>communication.historyOwner</c> | string | 是 | — | <c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。 | <c>&quot;CLIENT&quot;</c> |\n| <c>communication.appId</c> | string | 条件填写 | 凭据的固定应用 | 填写已授权的值。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;your-app-id&quot;</c> |\n| <c>communication.appScene</c> | string | 否 | — | 客户场景标记。 | — |\n| <c>communication.userInfo</c> | object | 否 | — | 客户提供的业务用户信息。 | — |\n| <c>communication.userInfo.userId</c> | string | 否 | 按用户身份规则判断 | 按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;user-001&quot;</c> |\n| <c>communication.userInfo.userIp</c> | string | 否 | — | 客户声明的用户 IP。 | — |\n| <c>communication.userInfo.userName</c> | string | 否 | — | 客户侧用户名。 | — |\n| <c>communication.userInfo.deviceId</c> | string | 否 | — | 客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。 | — |\n| <c>data</c> | object | 是 | — | 本轮对话数据。 | — |\n| <c>data.messages</c> | array | 是 | — | 非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。 | — |\n| <c>data.messages[].role</c> | string | 是 | — | <c>user</c> 或 <c>assistant</c>。 | <c>&quot;user&quot;</c> |\n| <c>data.messages[].content</c> | string 或 array | 是 | — | 文本或第 3 节所列内容块。 | <c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c> |\n| <c>params</c> | object | 是 | — | 模型选择和推理参数。 | — |\n| <c>params.modelName</c> | string | 是 | — | 选择已开通的模型。值区分大小写，首尾无空白。当前版本为 <c>med_qwen4-vl-125</c>。 | <c>&quot;med_qwen4-vl-125&quot;</c> |\n| <c>params.outputAudio</c> | boolean | 否 | 不主动请求 | 可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。 | — |\n| <c>params.responseStreaming</c> | boolean | 是 | 无 | 必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。 | <c>false</c> |\n\nmodelName 填服务方为客户开通的模型选择器，当前版本为 med_qwen4-vl-125。本入口使用 modelName 选择模型，<c>params.directAgent</c> 会导致请求失败。当前公开的 med_qwen4-vl-125 模型服务执行非思考推理，按该模型已开通的文本和图像能力调用。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。\n\n正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。\n\n## 3. 文本和图片\n\n<c>ts\\ntype ContentBlock =\\n  | { type: \\&quot;text\\&quot;; text: string }\\n  | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };\\n</c>\n\n| 字段 | 类型 | 填写条件 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>content[].type</c> | string | 使用内容块时 | — | 文字填 <c>text</c>，图片填 <c>image_url</c>。 |\n| <c>content[].text</c> | string | 文本块 | — | 要发送的文字。 |\n| <c>content[].imageUrl</c> | string 或 object | 图片块 | — | 可访问的 HTTPS 图片地址或 Base64 Data URL。 |\n| <c>content[].imageUrl.url</c> | string | 图片引用为对象时 | — | 对象只包含这个字段。 |\n\n图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。\n\n\n本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。\n\n图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。\n\n## 4. 完整请求正文示例\n\n示例使用已固定业务应用的凭据。需要显式应用身份时补充获准的 <c>communication.appId</c>，发送时将 <c>X-Request-Id</c> 设置为正文请求号。\n\n### 4.1 纯文本\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-text-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n### 4.2 HTTPS 图片\n\n将示例地址替换为服务可访问的真实图片地址。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-url-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-url-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n### 4.3 Base64 图片\n\n下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-base64-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-base64-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。\n\n#### 完整签名和调用示例\n\n示例从环境变量读取 POP_HOST、两套凭据和可选的 APP_ID、BUSINESS_USER_ID、SESSION_ID。POP_HOST 只填服务方提供的域名，不填协议和路径。脚本发送一条文本请求。设置 STREAM=true 可读取 SSE。\n\n<c>python\\nimport datetime, hashlib, hmac, http.client, json, os, secrets, time\\n\\ndef sha(data):\\n    return hashlib.sha256(data).hexdigest()\\n\\ndef mac(secret, value):\\n    return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()\\n\\nhost = os.environ[&quot;POP_HOST&quot;]\\npath = &quot;/v1/api/directModel&quot;\\nrequest_id = &quot;chat-&quot; + secrets.token_hex(12)\\nstream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;\\ncommunication = {\\n    &quot;requestId&quot;: request_id,\\n    &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;,\\n}\\nif os.environ.get(&quot;APP_ID&quot;):\\n    communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]\\nif os.environ.get(&quot;BUSINESS_USER_ID&quot;):\\n    communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}\\nbody = {\\n    &quot;communication&quot;: communication,\\n    &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},\\n    &quot;params&quot;: {&quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;, &quot;responseStreaming&quot;: stream},\\n}\\npayload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)\\npayload_hash = sha(payload)\\ntimestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)\\ngateway_string = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))\\nheaders = {\\n    &quot;host&quot;: host,\\n    &quot;content-type&quot;: &quot;application/octet-stream&quot;,\\n    &quot;accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,\\n    &quot;x-acs-action&quot;: &quot;MedicalModelInference&quot;,\\n    &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,\\n    &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),\\n    &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),\\n    &quot;x-acs-content-sha256&quot;: payload_hash,\\n    &quot;x-gw-protocol&quot;: &quot;aliyun-roa&quot;,\\n    &quot;x-request-id&quot;: request_id,\\n    &quot;x-gw-access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],\\n    &quot;x-gw-timestamp&quot;: timestamp,\\n    &quot;x-gw-nonce&quot;: nonce,\\n    &quot;x-gw-signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),\\n}\\nif os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):\\n    headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]\\nsigned_names = sorted(k for k in headers if k in (&quot;host&quot;, &quot;content-type&quot;) or k.startswith(&quot;x-acs-&quot;))\\ncanonical_headers = &quot;&quot;.join(k + &quot;:&quot; + headers[k].strip() + &quot;\\\\n&quot; for k in signed_names)\\nsigned_headers = &quot;;&quot;.join(signed_names)\\ncanonical_request = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))\\npop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))\\nheaders[&quot;authorization&quot;] = (\\n    &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]\\n    + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature\\n)\\nconnection = http.client.HTTPSConnection(host, timeout=120)\\ntry:\\n    connection.request(&quot;POST&quot;, path, body=payload, headers=headers)\\n    response = connection.getresponse()\\n    print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,\\n          &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))\\n    if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():\\n        # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。\\n        while True:\\n            line = response.readline()\\n            if not line:\\n                break\\n            print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)\\n    else:\\n        print(response.read().decode(&quot;utf-8&quot;))\\nfinally:\\n    connection.close()\\n</c>\n\n## 5. 响应\n\n<c>ts\\ninterface MedicalResponse {\\n  requestId?: string;\\n  communication?: { requestId?: string; sessionId?: string; responseId?: number };\\n  data?: {\\n    messages?: Array&lt;{\\n      mimeType?: string;\\n      status?: string;\\n      content?: unknown;\\n      metaData?: {\\n        sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;\\n        multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;\\n      };\\n    }&gt;;\\n    // 可选业务调试信息，可为 null；内容以实际返回为准。\\n    debug?: unknown;\\n    extraInfo?: { inputResources?: Array&lt;{\\n      contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;\\n    }&gt; };\\n  };\\n  audioFrames?: Array&lt;{\\n    type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;\\n  }&gt;;\\n  errorCode?: string | number;\\n  errorMsg?: string;\\n  error?: { code?: string | number; message?: string; requestId?: string };\\n}\\n</c>\n\n| 字段 | 类型 | 是否总有 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>requestId</c> | string | 否 | — | 业务关联号。POP 请求号见 x-acs-request-id。 |\n| <c>communication</c> | object | 否 | — | 客户请求、会话与业务响应帧的关联信息。 |\n| <c>communication.requestId/sessionId</c> | string | 否 | — | 与该业务请求及会话关联。 |\n| <c>communication.responseId</c> | integer | 否 | — | 业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。 |\n| <c>data.messages</c> | array | 否 | — | 正文、过程或卡片消息，依据 mimeType 解析。 |\n| <c>data.messages[].mimeType</c> | string | 否 | — | 消息内容或过程类型。 |\n| <c>data.messages[].status</c> | string | 否 | — | 该条消息状态。 |\n| <c>data.messages[].content</c> | JSON | 否 | — | 当前消息正文或结构化内容。 |\n| <c>data.messages[].metaData</c> | object | 否 | — | 可选的消息附加信息；当前模型不承诺返回医疗 Agent 的检索进度、来源列表或业务卡片。 |\n| <c>metaData.sourceSeq/type/barTitle/content</c> | string 或 JSON | 否 | — | 存在时按实际返回的标识、类型、标题和内容解释；不是本模型接口的固定必返字段。 |\n| <c>metaData.multiLoad</c> | array | 否 | — | 为兼容已有响应形状保留的可选列表，可为空或省略；当前模型不保证生成 Agent 业务卡片。 |\n| <c>data.debug</c> | 任意 JSON（含 null） | 否 | — | 可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。 |\n| <c>data.extraInfo.inputResources</c> | array | 否 | — | 有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。 |\n| <c>audioFrames</c> | array | 否 | — | 已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。 |\n| <c>errorCode</c> | string 或 number | 否 | — | 0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。 |\n| <c>errorMsg</c> | string | 否 | — | 服务返回的状态描述。 |\n| <c>error</c> | object | 否 | — | 结构化业务错误，按 code 判断。 |\n\n当前医疗模型推理主要返回模型回答正文，按 <c>mimeType=multi_load/iframe</c> 读取 <c>content</c>；SSE 中正文可以累计快照更新，完整 JSON 返回聚合后的正文。不要由可选 <c>metaData</c> 字段推断本接口提供医疗 Agent 的检索过程、资料来源或业务卡片。\n\n一次完整 JSON 的成功示例\n\n<c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;,\\n    &quot;responseId&quot;: 0\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,\\n        &quot;status&quot;: &quot;complete&quot;,\\n        &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,\\n        &quot;metaData&quot;: {\\n          &quot;multiLoad&quot;: []\\n        }\\n      }\\n    ],\\n    &quot;debug&quot;: null\\n  },\\n  &quot;errorCode&quot;: 0,\\n  &quot;errorMsg&quot;: &quot;success&quot;\\n}\\n</c>\n\nSSE 示例\n\n<c>text\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\nevent:complete\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\n</c>\n\nSSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，不把快照重复拼接。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。\n\n## 6. 错误与重试\n\n先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。\n\n| 状况 | 处理 |\n| --- | --- |\n| <c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400 | 核对字段类型、会话、图片编码和媒体授权，修正请求。 |\n| POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401 | 按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。 |\n| <c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403 | 核对应用身份、接口权限及已开通的模型或 Agent。 |\n| <c>SESSION_ACCESS_DENIED</c>，HTTP 403 | 核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。 |\n| <c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403 | 当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。 |\n| <c>PAYLOAD_TOO_LARGE</c>，HTTP 413 | 缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。 |\n| <c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409 | 等待在途请求结束，核对同一会话的身份和历史托管方后再调用。 |\n| 限流、配额或下游短时不可用，HTTP 429 | 区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。 |\n| <c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线 | 记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。 |\n\n失败 JSON 示例\n\n<c>json\\n{\\n  &quot;error&quot;: {\\n    &quot;code&quot;: &quot;INVALID_REQUEST&quot;,\\n    &quot;message&quot;: &quot;请检查请求参数。&quot;,\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;\\n  }\\n}\\n</c>\n\n流开始后的错误示例\n\n<c>text\\nevent:error\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}\\n\\n</c>\n\n新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。\n</h1>
+        /// <h1>医疗模型推理接入说明</h1>
+        /// <para>医疗模型推理通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。</para>
+        /// <h2>1. 调用与鉴权</h2>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>项目</th>
+        /// <th>写法</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>产品与版本</td>
+        /// <td><c>QwenB2BMed / 2026-12-01</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>Action</td>
+        /// <td><c>MedicalModelInference</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>方法和路径</td>
+        /// <td><c>POST /v1/api/directModel</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>域名</td>
+        /// <td>使用服务方提供的目标环境 POP Endpoint</td>
+        /// </tr>
+        /// <tr>
+        /// <td>RAM Action</td>
+        /// <td><c>qwenb2bmed:MedicalModelInference</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>编码</td>
+        /// <td><c>Content-Type: application/json</c>，支持大报文数据上传；正文与签名使用同一份 UTF-8 字节</td>
+        /// </tr>
+        /// <tr>
+        /// <td>字段协议</td>
+        /// <td>小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>请求头</td>
+        /// <td>类型</td>
+        /// </tr>
+        /// <tr>
+        /// <td>---</td>
+        /// <td>---</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-Request-Id</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Protocol</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Access</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Timestamp</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Nonce</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Signature</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Accept</c>（标准 HTTP 请求头）</td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-DashScope-SSE</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td>每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。完整的阿里云 OpenAPI ACS3 与业务双签名调用脚本见第 4 节。</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>2. 请求字段与会话</h2>
+        /// <para>将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/json</c> 将同一份字节直接写入 POST 正文（接口开启了数据上传，支持包含 Base64 图片的大报文）。使用阿里云 OpenAPI SDK 调用时，可按结构化入参或原始字节流方式传入正文，并保持业务签名与实际发送的 UTF-8 字节完全一致。</para>
+        /// <pre><code class="language-ts">interface MedicalRequest {
+        ///   // 会话关联和已授权的业务身份。
+        ///   communication: {
+        ///     requestId: string;
+        ///     sessionId: string;
+        ///     historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;
+        ///     appId?: string;
+        ///     appScene?: string;
+        ///     userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };
+        ///   };
+        ///   // 非空消息数组。最后一条是本轮 user。
+        ///   data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };
+        ///   // 选择器和本次响应格式见下表。
+        ///   params: { modelName: \\&quot;med_qwen4-vl-125\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>必填</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// <th>示例</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮请求、会话及客户身份。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。</td>
+        /// <td><c>&quot;med-req-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.sessionId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。</td>
+        /// <td><c>&quot;med-session-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.historyOwner</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。</td>
+        /// <td><c>&quot;CLIENT&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appId</c></td>
+        /// <td>string</td>
+        /// <td>条件填写</td>
+        /// <td>固定绑定时使用绑定值</td>
+        /// <td>未绑定固定应用的凭据必填，传入您自定义的非空应用标识（如 <c>&quot;my-app&quot;</c>）；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致。最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;my-app&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appScene</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户场景标记。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户提供的业务用户信息。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>按用户身份规则判断</td>
+        /// <td>按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;user-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userIp</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户声明的用户 IP。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userName</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧用户名。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.deviceId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮对话数据。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].role</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>user</c> 或 <c>assistant</c>。</td>
+        /// <td><c>&quot;user&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>string 或 array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>文本或第 3 节所列内容块。</td>
+        /// <td><c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>模型选择和推理参数。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.modelName</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>选择已开通的模型，值区分大小写且首尾无空白；例如 <c>med_qwen4-vl-125</c>，具体可用模型名称以已开通授权为准。</td>
+        /// <td><c>&quot;med_qwen4-vl-125&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.outputAudio</c></td>
+        /// <td>boolean</td>
+        /// <td>否</td>
+        /// <td>不主动请求</td>
+        /// <td>可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.responseStreaming</c></td>
+        /// <td>boolean</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。</td>
+        /// <td><c>false</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>modelName 填服务方为客户开通的模型选择器，当前版本为 med_qwen4-vl-125。本入口使用 modelName 选择模型，<c>params.directAgent</c> 会导致请求失败。当前公开的 med_qwen4-vl-125 模型服务执行非思考推理，按该模型已开通的文本和图像能力调用。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>3. 文本和图片</h2>
+        /// <pre><code class="language-ts">type ContentBlock =
+        ///   | { type: \\&quot;text\\&quot;; text: string }
+        ///   | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>填写条件</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>content[].type</c></td>
+        /// <td>string</td>
+        /// <td>使用内容块时</td>
+        /// <td>—</td>
+        /// <td>文字填 <c>text</c>，图片填 <c>image_url</c>。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].text</c></td>
+        /// <td>string</td>
+        /// <td>文本块</td>
+        /// <td>—</td>
+        /// <td>要发送的文字。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl</c></td>
+        /// <td>string 或 object</td>
+        /// <td>图片块</td>
+        /// <td>—</td>
+        /// <td>可访问的 HTTPS 图片地址或 Base64 Data URL。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl.url</c></td>
+        /// <td>string</td>
+        /// <td>图片引用为对象时</td>
+        /// <td>—</td>
+        /// <td>对象只包含这个字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>4. 完整请求正文示例</h2>
+        /// <para>以下示例包含 <c>communication.appId</c>（未绑定固定应用的凭据必填，可传入自定义非空应用标识；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致）。发送时须将请求头 <c>X-Request-Id</c> 设置为与正文 <c>communication.requestId</c> 完全相同的值。</para>
+        /// <h3>4.1 纯文本</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-text-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.2 HTTPS 图片</h3>
+        /// <para>将示例地址替换为服务可访问的真实图片地址。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-url-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-url-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.3 Base64 图片</h3>
+        /// <para>下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-base64-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-base64-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。</para>
+        /// <h4>完整签名和调用示例</h4>
+        /// <para>示例从环境变量读取 <c>POP_HOST</c>、两套凭据，以及按需填写的 <c>APP_ID</c>、<c>BUSINESS_USER_ID</c>、<c>SESSION_ID</c>（未绑定固定应用的凭据必须设置 <c>APP_ID</c>，如 <c>export APP_ID=my-app</c>）。<c>POP_HOST</c> 只填服务方提供的域名，不填协议和路径。HTTP/1.1 请求头保留声明的大小写（如 <c>X-Request-Id</c>、<c>X-GW-*</c>），设置 <c>STREAM=true</c> 可读取 SSE。</para>
+        /// <pre><code class="language-python">import datetime, hashlib, hmac, http.client, json, os, secrets, time
+        /// def sha(data):
+        ///     return hashlib.sha256(data).hexdigest()
+        /// def mac(secret, value):
+        ///     return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()
+        /// host = os.environ[&quot;POP_HOST&quot;]
+        /// path = &quot;/v1/api/directModel&quot;
+        /// request_id = &quot;med-model-&quot; + secrets.token_hex(12)
+        /// stream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;
+        /// communication = {
+        ///     &quot;requestId&quot;: request_id,
+        ///     &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        /// }
+        /// # 未绑定固定应用的凭据必填（如 export APP_ID=my-app）；已固定绑定应用的凭据可省略。
+        /// if os.environ.get(&quot;APP_ID&quot;):
+        ///     communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]
+        /// if os.environ.get(&quot;BUSINESS_USER_ID&quot;):
+        ///     communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}
+        /// body = {
+        ///     &quot;communication&quot;: communication,
+        ///     &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},
+        ///     &quot;params&quot;: {&quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;, &quot;responseStreaming&quot;: stream},
+        /// }
+        /// payload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+        /// payload_hash = sha(payload)
+        /// timestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)
+        /// gateway_string = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))
+        /// headers = {
+        ///     &quot;Host&quot;: host,
+        ///     &quot;Content-Type&quot;: &quot;application/json&quot;,
+        ///     &quot;Accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,
+        ///     &quot;x-acs-action&quot;: &quot;MedicalModelInference&quot;,
+        ///     &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,
+        ///     &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),
+        ///     &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),
+        ///     &quot;x-acs-content-sha256&quot;: payload_hash,
+        ///     &quot;X-GW-Protocol&quot;: &quot;aliyun-roa&quot;,
+        ///     &quot;X-Request-Id&quot;: request_id,
+        ///     &quot;X-GW-Access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],
+        ///     &quot;X-GW-Timestamp&quot;: timestamp,
+        ///     &quot;X-GW-Nonce&quot;: nonce,
+        ///     &quot;X-GW-Signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),
+        /// }
+        /// if os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):
+        ///     headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]
+        /// signed_items = sorted(
+        ///     (k.lower(), v.strip())
+        ///     for k, v in headers.items()
+        ///     if k.lower() in (&quot;host&quot;, &quot;content-type&quot;) or k.lower().startswith(&quot;x-acs-&quot;)
+        /// )
+        /// canonical_headers = &quot;&quot;.join(k + &quot;:&quot; + v + &quot;\\n&quot; for k, v in signed_items)
+        /// signed_headers = &quot;;&quot;.join(k for k, _ in signed_items)
+        /// canonical_request = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))
+        /// pop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))
+        /// headers[&quot;Authorization&quot;] = (
+        ///     &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]
+        ///     + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature
+        /// )
+        /// connection = http.client.HTTPSConnection(host, timeout=120)
+        /// try:
+        ///     connection.request(&quot;POST&quot;, path, body=payload, headers=headers)
+        ///     response = connection.getresponse()
+        ///     print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,
+        ///           &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))
+        ///     if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():
+        ///         # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。
+        ///         while True:
+        ///             line = response.readline()
+        ///             if not line:
+        ///                 break
+        ///             print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)
+        ///     else:
+        ///         print(response.read().decode(&quot;utf-8&quot;))
+        /// finally:
+        ///     connection.close()
+        /// </c></pre>
+        /// <h2>5. 响应</h2>
+        /// <pre><code class="language-ts">interface MedicalResponse {
+        ///   requestId?: string;
+        ///   communication?: { requestId?: string; sessionId?: string; responseId?: number };
+        ///   data?: {
+        ///     messages?: Array&lt;{
+        ///       mimeType?: string;
+        ///       status?: string;
+        ///       content?: unknown;
+        ///       metaData?: {
+        ///         sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;
+        ///         multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;
+        ///       };
+        ///     }&gt;;
+        ///     // 可选业务调试信息，可为 null；内容以实际返回为准。
+        ///     debug?: unknown;
+        ///     extraInfo?: { inputResources?: Array&lt;{
+        ///       contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;
+        ///     }&gt; };
+        ///   };
+        ///   audioFrames?: Array&lt;{
+        ///     type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;
+        ///   }&gt;;
+        ///   errorCode?: string | number;
+        ///   errorMsg?: string;
+        ///   error?: { code?: string | number; message?: string; requestId?: string };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>是否总有</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>requestId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务关联号。POP 请求号见 x-acs-request-id。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户请求、会话与业务响应帧的关联信息。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId/sessionId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>与该业务请求及会话关联。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.responseId</c></td>
+        /// <td>integer</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文、过程或卡片消息，依据 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].mimeType</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>消息内容或过程类型。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].status</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>该条消息状态。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>当前消息正文或结构化内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].metaData</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选的消息附加信息；当前模型不承诺返回医疗 Agent 的检索进度、来源列表或业务卡片。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.sourceSeq/type/barTitle/content</c></td>
+        /// <td>string 或 JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>存在时按实际返回的标识、类型、标题和内容解释；不是本模型接口的固定必返字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.multiLoad</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>为兼容已有响应形状保留的可选列表，可为空或省略；当前模型不保证生成 Agent 业务卡片。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.debug</c></td>
+        /// <td>任意 JSON（含 null）</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.extraInfo.inputResources</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>audioFrames</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorCode</c></td>
+        /// <td>string 或 number</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorMsg</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>服务返回的状态描述。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>error</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>结构化业务错误，按 code 判断。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>当前医疗模型推理主要返回模型回答正文，按 <c>mimeType=multi_load/iframe</c> 读取 <c>content</c>；SSE 中正文可以累计快照更新，完整 JSON 返回聚合后的正文。不要由可选 <c>metaData</c> 字段推断本接口提供医疗 Agent 的检索过程、资料来源或业务卡片。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>一次完整 JSON 的成功示例</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;,
+        ///     &quot;responseId&quot;: 0
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,
+        ///         &quot;status&quot;: &quot;complete&quot;,
+        ///         &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,
+        ///         &quot;metaData&quot;: {
+        ///           &quot;multiLoad&quot;: []
+        ///         }
+        ///       }
+        ///     ],
+        ///     &quot;debug&quot;: null
+        ///   },
+        ///   &quot;errorCode&quot;: 0,
+        ///   &quot;errorMsg&quot;: &quot;success&quot;
+        /// }
+        /// </c></pre>
+        /// <para>SSE 示例</para>
+        /// <pre><code class="language-text">data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// event:complete
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// </c></pre>
+        /// <para>SSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，不把快照重复拼接。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。</para>
+        /// <h2>6. 错误与重试</h2>
+        /// <para>先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>状况</th>
+        /// <th>处理</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400</td>
+        /// <td>核对字段类型、会话、图片编码和媒体授权，修正请求。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401</td>
+        /// <td>按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403</td>
+        /// <td>核对应用身份、接口权限及已开通的模型或 Agent。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_ACCESS_DENIED</c>，HTTP 403</td>
+        /// <td>核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403</td>
+        /// <td>当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>PAYLOAD_TOO_LARGE</c>，HTTP 413</td>
+        /// <td>缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409</td>
+        /// <td>等待在途请求结束，核对同一会话的身份和历史托管方后再调用。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>限流、配额或下游短时不可用，HTTP 429</td>
+        /// <td>区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线</td>
+        /// <td>记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>失败 JSON 示例</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;error&quot;: {
+        ///     &quot;code&quot;: &quot;INVALID_REQUEST&quot;,
+        ///     &quot;message&quot;: &quot;请检查请求参数。&quot;,
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>流开始后的错误示例</para>
+        /// <pre><code class="language-text">event:error
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}
+        /// </c></pre>
+        /// <para>新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -348,6 +5244,19 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         public async Task<MedicalModelInferenceResponse> MedicalModelInferenceWithOptionsAsync(MedicalModelInferenceRequest request, MedicalModelInferenceHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Communication))
+            {
+                body["communication"] = request.Communication;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Data))
+            {
+                body["data"] = request.Data;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Params))
+            {
+                body["params"] = request.Params;
+            }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
             {
@@ -384,6 +5293,7 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = realHeaders,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -407,7 +5317,806 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>医疗模型推理接入说明\n\n医疗模型推理通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。\n\n## 1. 调用与鉴权\n\n| 项目 | 写法 |\n| --- | --- |\n| 产品与版本 | <c>QwenB2BMed / 2026-12-01</c> |\n| Action | <c>MedicalModelInference</c> |\n| 方法和路径 | <c>POST /v1/api/directModel</c> |\n| 域名 | 使用服务方提供的目标环境 POP Endpoint |\n| RAM Action | <c>qwenb2bmed:MedicalModelInference</c> |\n| 编码 | <c>Content-Type: application/octet-stream</c>，正文与签名使用同一份 UTF-8 字节 |\n| 字段协议 | 小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c> |\n\n阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。\n\n| 请求头 | 类型 | 必填 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>X-Request-Id</c> | string | 是 | — | 与正文 <c>communication.requestId</c> 一致。 |\n| <c>X-GW-Protocol</c> | string | 使用本文格式时填写 | 兼容旧协议 | 固定 <c>aliyun-roa</c>。 |\n| <c>X-GW-Access</c> | string | 是 | — | 业务 AK。 |\n| <c>X-GW-Timestamp</c> | string | 是 | — | Unix 毫秒时间戳。 |\n| <c>X-GW-Nonce</c> | string | 是 | — | 每次请求新生成的随机串。 |\n| <c>X-GW-Signature</c> | string | 是 | — | 业务 HMAC-SHA256 的 64 位小写十六进制值。 |\n| <c>Accept</c>（标准 HTTP 请求头） | string | 否 | — | 可填 application/json 或 text/event-stream。正文中仍须填写 params.responseStreaming。 |\n| <c>X-DashScope-SSE</c> | string | 否 | 无 | 请求 SSE 时可填 enable，正文中仍须填写 params.responseStreaming。 |\n\n每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。\n\nPOP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。\n\n业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。可参考<a href="https://api.aliyun.com/document/QwenB2BChat/2026-11-05/Chat">联网 Agent Chat 的 POP 与业务签名脚本</a>，按上表替换产品、Action、版本、路径和业务正文。\n\n## 2. 请求字段与会话\n\n将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/octet-stream</c> 将同一份字节直接写入 POST 正文。使用阿里云通用 OpenAPI SDK 时，将这些字节的可读流设置到 <c>OpenApiRequest.stream</c>，填写第 1 节的业务请求头，并指定第 1 节的 Action、Version、ROA 路径和方法。\n\n<c>ts\\ninterface MedicalRequest {\\n  // 会话关联和已授权的业务身份。\\n  communication: {\\n    requestId: string;\\n    sessionId: string;\\n    historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;\\n    appId?: string;\\n    appScene?: string;\\n    userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };\\n  };\\n  // 非空消息数组。最后一条是本轮 user。\\n  data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };\\n  // 选择器和本次响应格式见下表。\\n  params: { modelName: \\&quot;med_qwen4-vl-125\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };\\n}\\n</c>\n\n| 字段 | 类型 | 必填 | 默认值 | 说明 | 示例 |\n| --- | --- | --- | --- | --- | --- |\n| <c>communication</c> | object | 是 | — | 本轮请求、会话及客户身份。 | — |\n| <c>communication.requestId</c> | string | 是 | — | 1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。 | <c>&quot;med-req-001&quot;</c> |\n| <c>communication.sessionId</c> | string | 是 | — | 1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。 | <c>&quot;med-session-001&quot;</c> |\n| <c>communication.historyOwner</c> | string | 是 | — | <c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。 | <c>&quot;CLIENT&quot;</c> |\n| <c>communication.appId</c> | string | 条件填写 | 凭据的固定应用 | 填写已授权的值。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;your-app-id&quot;</c> |\n| <c>communication.appScene</c> | string | 否 | — | 客户场景标记。 | — |\n| <c>communication.userInfo</c> | object | 否 | — | 客户提供的业务用户信息。 | — |\n| <c>communication.userInfo.userId</c> | string | 否 | 按用户身份规则判断 | 按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;user-001&quot;</c> |\n| <c>communication.userInfo.userIp</c> | string | 否 | — | 客户声明的用户 IP。 | — |\n| <c>communication.userInfo.userName</c> | string | 否 | — | 客户侧用户名。 | — |\n| <c>communication.userInfo.deviceId</c> | string | 否 | — | 客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。 | — |\n| <c>data</c> | object | 是 | — | 本轮对话数据。 | — |\n| <c>data.messages</c> | array | 是 | — | 非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。 | — |\n| <c>data.messages[].role</c> | string | 是 | — | <c>user</c> 或 <c>assistant</c>。 | <c>&quot;user&quot;</c> |\n| <c>data.messages[].content</c> | string 或 array | 是 | — | 文本或第 3 节所列内容块。 | <c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c> |\n| <c>params</c> | object | 是 | — | 模型选择和推理参数。 | — |\n| <c>params.modelName</c> | string | 是 | — | 选择已开通的模型。值区分大小写，首尾无空白。当前版本为 <c>med_qwen4-vl-125</c>。 | <c>&quot;med_qwen4-vl-125&quot;</c> |\n| <c>params.outputAudio</c> | boolean | 否 | 不主动请求 | 可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。 | — |\n| <c>params.responseStreaming</c> | boolean | 是 | 无 | 必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。 | <c>false</c> |\n\nmodelName 填服务方为客户开通的模型选择器，当前版本为 med_qwen4-vl-125。本入口使用 modelName 选择模型，<c>params.directAgent</c> 会导致请求失败。当前公开的 med_qwen4-vl-125 模型服务执行非思考推理，按该模型已开通的文本和图像能力调用。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。\n\n正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。\n\n## 3. 文本和图片\n\n<c>ts\\ntype ContentBlock =\\n  | { type: \\&quot;text\\&quot;; text: string }\\n  | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };\\n</c>\n\n| 字段 | 类型 | 填写条件 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>content[].type</c> | string | 使用内容块时 | — | 文字填 <c>text</c>，图片填 <c>image_url</c>。 |\n| <c>content[].text</c> | string | 文本块 | — | 要发送的文字。 |\n| <c>content[].imageUrl</c> | string 或 object | 图片块 | — | 可访问的 HTTPS 图片地址或 Base64 Data URL。 |\n| <c>content[].imageUrl.url</c> | string | 图片引用为对象时 | — | 对象只包含这个字段。 |\n\n图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。\n\n\n本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。\n\n图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。\n\n## 4. 完整请求正文示例\n\n示例使用已固定业务应用的凭据。需要显式应用身份时补充获准的 <c>communication.appId</c>，发送时将 <c>X-Request-Id</c> 设置为正文请求号。\n\n### 4.1 纯文本\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-text-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n### 4.2 HTTPS 图片\n\n将示例地址替换为服务可访问的真实图片地址。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-url-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-url-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n### 4.3 Base64 图片\n\n下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-base64-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-base64-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。\n\n#### 完整签名和调用示例\n\n示例从环境变量读取 POP_HOST、两套凭据和可选的 APP_ID、BUSINESS_USER_ID、SESSION_ID。POP_HOST 只填服务方提供的域名，不填协议和路径。脚本发送一条文本请求。设置 STREAM=true 可读取 SSE。\n\n<c>python\\nimport datetime, hashlib, hmac, http.client, json, os, secrets, time\\n\\ndef sha(data):\\n    return hashlib.sha256(data).hexdigest()\\n\\ndef mac(secret, value):\\n    return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()\\n\\nhost = os.environ[&quot;POP_HOST&quot;]\\npath = &quot;/v1/api/directModel&quot;\\nrequest_id = &quot;chat-&quot; + secrets.token_hex(12)\\nstream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;\\ncommunication = {\\n    &quot;requestId&quot;: request_id,\\n    &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;,\\n}\\nif os.environ.get(&quot;APP_ID&quot;):\\n    communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]\\nif os.environ.get(&quot;BUSINESS_USER_ID&quot;):\\n    communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}\\nbody = {\\n    &quot;communication&quot;: communication,\\n    &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},\\n    &quot;params&quot;: {&quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;, &quot;responseStreaming&quot;: stream},\\n}\\npayload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)\\npayload_hash = sha(payload)\\ntimestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)\\ngateway_string = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))\\nheaders = {\\n    &quot;host&quot;: host,\\n    &quot;content-type&quot;: &quot;application/octet-stream&quot;,\\n    &quot;accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,\\n    &quot;x-acs-action&quot;: &quot;MedicalModelInference&quot;,\\n    &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,\\n    &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),\\n    &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),\\n    &quot;x-acs-content-sha256&quot;: payload_hash,\\n    &quot;x-gw-protocol&quot;: &quot;aliyun-roa&quot;,\\n    &quot;x-request-id&quot;: request_id,\\n    &quot;x-gw-access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],\\n    &quot;x-gw-timestamp&quot;: timestamp,\\n    &quot;x-gw-nonce&quot;: nonce,\\n    &quot;x-gw-signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),\\n}\\nif os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):\\n    headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]\\nsigned_names = sorted(k for k in headers if k in (&quot;host&quot;, &quot;content-type&quot;) or k.startswith(&quot;x-acs-&quot;))\\ncanonical_headers = &quot;&quot;.join(k + &quot;:&quot; + headers[k].strip() + &quot;\\\\n&quot; for k in signed_names)\\nsigned_headers = &quot;;&quot;.join(signed_names)\\ncanonical_request = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))\\npop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))\\nheaders[&quot;authorization&quot;] = (\\n    &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]\\n    + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature\\n)\\nconnection = http.client.HTTPSConnection(host, timeout=120)\\ntry:\\n    connection.request(&quot;POST&quot;, path, body=payload, headers=headers)\\n    response = connection.getresponse()\\n    print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,\\n          &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))\\n    if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():\\n        # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。\\n        while True:\\n            line = response.readline()\\n            if not line:\\n                break\\n            print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)\\n    else:\\n        print(response.read().decode(&quot;utf-8&quot;))\\nfinally:\\n    connection.close()\\n</c>\n\n## 5. 响应\n\n<c>ts\\ninterface MedicalResponse {\\n  requestId?: string;\\n  communication?: { requestId?: string; sessionId?: string; responseId?: number };\\n  data?: {\\n    messages?: Array&lt;{\\n      mimeType?: string;\\n      status?: string;\\n      content?: unknown;\\n      metaData?: {\\n        sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;\\n        multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;\\n      };\\n    }&gt;;\\n    // 可选业务调试信息，可为 null；内容以实际返回为准。\\n    debug?: unknown;\\n    extraInfo?: { inputResources?: Array&lt;{\\n      contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;\\n    }&gt; };\\n  };\\n  audioFrames?: Array&lt;{\\n    type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;\\n  }&gt;;\\n  errorCode?: string | number;\\n  errorMsg?: string;\\n  error?: { code?: string | number; message?: string; requestId?: string };\\n}\\n</c>\n\n| 字段 | 类型 | 是否总有 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>requestId</c> | string | 否 | — | 业务关联号。POP 请求号见 x-acs-request-id。 |\n| <c>communication</c> | object | 否 | — | 客户请求、会话与业务响应帧的关联信息。 |\n| <c>communication.requestId/sessionId</c> | string | 否 | — | 与该业务请求及会话关联。 |\n| <c>communication.responseId</c> | integer | 否 | — | 业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。 |\n| <c>data.messages</c> | array | 否 | — | 正文、过程或卡片消息，依据 mimeType 解析。 |\n| <c>data.messages[].mimeType</c> | string | 否 | — | 消息内容或过程类型。 |\n| <c>data.messages[].status</c> | string | 否 | — | 该条消息状态。 |\n| <c>data.messages[].content</c> | JSON | 否 | — | 当前消息正文或结构化内容。 |\n| <c>data.messages[].metaData</c> | object | 否 | — | 可选的消息附加信息；当前模型不承诺返回医疗 Agent 的检索进度、来源列表或业务卡片。 |\n| <c>metaData.sourceSeq/type/barTitle/content</c> | string 或 JSON | 否 | — | 存在时按实际返回的标识、类型、标题和内容解释；不是本模型接口的固定必返字段。 |\n| <c>metaData.multiLoad</c> | array | 否 | — | 为兼容已有响应形状保留的可选列表，可为空或省略；当前模型不保证生成 Agent 业务卡片。 |\n| <c>data.debug</c> | 任意 JSON（含 null） | 否 | — | 可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。 |\n| <c>data.extraInfo.inputResources</c> | array | 否 | — | 有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。 |\n| <c>audioFrames</c> | array | 否 | — | 已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。 |\n| <c>errorCode</c> | string 或 number | 否 | — | 0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。 |\n| <c>errorMsg</c> | string | 否 | — | 服务返回的状态描述。 |\n| <c>error</c> | object | 否 | — | 结构化业务错误，按 code 判断。 |\n\n当前医疗模型推理主要返回模型回答正文，按 <c>mimeType=multi_load/iframe</c> 读取 <c>content</c>；SSE 中正文可以累计快照更新，完整 JSON 返回聚合后的正文。不要由可选 <c>metaData</c> 字段推断本接口提供医疗 Agent 的检索过程、资料来源或业务卡片。\n\n一次完整 JSON 的成功示例\n\n<c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;,\\n    &quot;responseId&quot;: 0\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,\\n        &quot;status&quot;: &quot;complete&quot;,\\n        &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,\\n        &quot;metaData&quot;: {\\n          &quot;multiLoad&quot;: []\\n        }\\n      }\\n    ],\\n    &quot;debug&quot;: null\\n  },\\n  &quot;errorCode&quot;: 0,\\n  &quot;errorMsg&quot;: &quot;success&quot;\\n}\\n</c>\n\nSSE 示例\n\n<c>text\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\nevent:complete\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\n</c>\n\nSSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，不把快照重复拼接。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。\n\n## 6. 错误与重试\n\n先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。\n\n| 状况 | 处理 |\n| --- | --- |\n| <c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400 | 核对字段类型、会话、图片编码和媒体授权，修正请求。 |\n| POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401 | 按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。 |\n| <c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403 | 核对应用身份、接口权限及已开通的模型或 Agent。 |\n| <c>SESSION_ACCESS_DENIED</c>，HTTP 403 | 核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。 |\n| <c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403 | 当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。 |\n| <c>PAYLOAD_TOO_LARGE</c>，HTTP 413 | 缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。 |\n| <c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409 | 等待在途请求结束，核对同一会话的身份和历史托管方后再调用。 |\n| 限流、配额或下游短时不可用，HTTP 429 | 区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。 |\n| <c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线 | 记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。 |\n\n失败 JSON 示例\n\n<c>json\\n{\\n  &quot;error&quot;: {\\n    &quot;code&quot;: &quot;INVALID_REQUEST&quot;,\\n    &quot;message&quot;: &quot;请检查请求参数。&quot;,\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;\\n  }\\n}\\n</c>\n\n流开始后的错误示例\n\n<c>text\\nevent:error\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}\\n\\n</c>\n\n新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。\n</h1>
+        /// <h1>医疗模型推理接入说明</h1>
+        /// <para>医疗模型推理通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。</para>
+        /// <h2>1. 调用与鉴权</h2>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>项目</th>
+        /// <th>写法</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>产品与版本</td>
+        /// <td><c>QwenB2BMed / 2026-12-01</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>Action</td>
+        /// <td><c>MedicalModelInference</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>方法和路径</td>
+        /// <td><c>POST /v1/api/directModel</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>域名</td>
+        /// <td>使用服务方提供的目标环境 POP Endpoint</td>
+        /// </tr>
+        /// <tr>
+        /// <td>RAM Action</td>
+        /// <td><c>qwenb2bmed:MedicalModelInference</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>编码</td>
+        /// <td><c>Content-Type: application/json</c>，支持大报文数据上传；正文与签名使用同一份 UTF-8 字节</td>
+        /// </tr>
+        /// <tr>
+        /// <td>字段协议</td>
+        /// <td>小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>请求头</td>
+        /// <td>类型</td>
+        /// </tr>
+        /// <tr>
+        /// <td>---</td>
+        /// <td>---</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-Request-Id</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Protocol</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Access</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Timestamp</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Nonce</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Signature</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Accept</c>（标准 HTTP 请求头）</td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-DashScope-SSE</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td>每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。完整的阿里云 OpenAPI ACS3 与业务双签名调用脚本见第 4 节。</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>2. 请求字段与会话</h2>
+        /// <para>将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/json</c> 将同一份字节直接写入 POST 正文（接口开启了数据上传，支持包含 Base64 图片的大报文）。使用阿里云 OpenAPI SDK 调用时，可按结构化入参或原始字节流方式传入正文，并保持业务签名与实际发送的 UTF-8 字节完全一致。</para>
+        /// <pre><code class="language-ts">interface MedicalRequest {
+        ///   // 会话关联和已授权的业务身份。
+        ///   communication: {
+        ///     requestId: string;
+        ///     sessionId: string;
+        ///     historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;
+        ///     appId?: string;
+        ///     appScene?: string;
+        ///     userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };
+        ///   };
+        ///   // 非空消息数组。最后一条是本轮 user。
+        ///   data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };
+        ///   // 选择器和本次响应格式见下表。
+        ///   params: { modelName: \\&quot;med_qwen4-vl-125\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>必填</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// <th>示例</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮请求、会话及客户身份。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。</td>
+        /// <td><c>&quot;med-req-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.sessionId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。</td>
+        /// <td><c>&quot;med-session-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.historyOwner</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。</td>
+        /// <td><c>&quot;CLIENT&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appId</c></td>
+        /// <td>string</td>
+        /// <td>条件填写</td>
+        /// <td>固定绑定时使用绑定值</td>
+        /// <td>未绑定固定应用的凭据必填，传入您自定义的非空应用标识（如 <c>&quot;my-app&quot;</c>）；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致。最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;my-app&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appScene</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户场景标记。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户提供的业务用户信息。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>按用户身份规则判断</td>
+        /// <td>按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;user-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userIp</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户声明的用户 IP。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userName</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧用户名。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.deviceId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮对话数据。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].role</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>user</c> 或 <c>assistant</c>。</td>
+        /// <td><c>&quot;user&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>string 或 array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>文本或第 3 节所列内容块。</td>
+        /// <td><c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>模型选择和推理参数。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.modelName</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>选择已开通的模型，值区分大小写且首尾无空白；例如 <c>med_qwen4-vl-125</c>，具体可用模型名称以已开通授权为准。</td>
+        /// <td><c>&quot;med_qwen4-vl-125&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.outputAudio</c></td>
+        /// <td>boolean</td>
+        /// <td>否</td>
+        /// <td>不主动请求</td>
+        /// <td>可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.responseStreaming</c></td>
+        /// <td>boolean</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。</td>
+        /// <td><c>false</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>modelName 填服务方为客户开通的模型选择器，当前版本为 med_qwen4-vl-125。本入口使用 modelName 选择模型，<c>params.directAgent</c> 会导致请求失败。当前公开的 med_qwen4-vl-125 模型服务执行非思考推理，按该模型已开通的文本和图像能力调用。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>3. 文本和图片</h2>
+        /// <pre><code class="language-ts">type ContentBlock =
+        ///   | { type: \\&quot;text\\&quot;; text: string }
+        ///   | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>填写条件</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>content[].type</c></td>
+        /// <td>string</td>
+        /// <td>使用内容块时</td>
+        /// <td>—</td>
+        /// <td>文字填 <c>text</c>，图片填 <c>image_url</c>。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].text</c></td>
+        /// <td>string</td>
+        /// <td>文本块</td>
+        /// <td>—</td>
+        /// <td>要发送的文字。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl</c></td>
+        /// <td>string 或 object</td>
+        /// <td>图片块</td>
+        /// <td>—</td>
+        /// <td>可访问的 HTTPS 图片地址或 Base64 Data URL。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl.url</c></td>
+        /// <td>string</td>
+        /// <td>图片引用为对象时</td>
+        /// <td>—</td>
+        /// <td>对象只包含这个字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>4. 完整请求正文示例</h2>
+        /// <para>以下示例包含 <c>communication.appId</c>（未绑定固定应用的凭据必填，可传入自定义非空应用标识；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致）。发送时须将请求头 <c>X-Request-Id</c> 设置为与正文 <c>communication.requestId</c> 完全相同的值。</para>
+        /// <h3>4.1 纯文本</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-text-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.2 HTTPS 图片</h3>
+        /// <para>将示例地址替换为服务可访问的真实图片地址。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-url-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-url-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.3 Base64 图片</h3>
+        /// <para>下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-base64-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-base64-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。</para>
+        /// <h4>完整签名和调用示例</h4>
+        /// <para>示例从环境变量读取 <c>POP_HOST</c>、两套凭据，以及按需填写的 <c>APP_ID</c>、<c>BUSINESS_USER_ID</c>、<c>SESSION_ID</c>（未绑定固定应用的凭据必须设置 <c>APP_ID</c>，如 <c>export APP_ID=my-app</c>）。<c>POP_HOST</c> 只填服务方提供的域名，不填协议和路径。HTTP/1.1 请求头保留声明的大小写（如 <c>X-Request-Id</c>、<c>X-GW-*</c>），设置 <c>STREAM=true</c> 可读取 SSE。</para>
+        /// <pre><code class="language-python">import datetime, hashlib, hmac, http.client, json, os, secrets, time
+        /// def sha(data):
+        ///     return hashlib.sha256(data).hexdigest()
+        /// def mac(secret, value):
+        ///     return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()
+        /// host = os.environ[&quot;POP_HOST&quot;]
+        /// path = &quot;/v1/api/directModel&quot;
+        /// request_id = &quot;med-model-&quot; + secrets.token_hex(12)
+        /// stream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;
+        /// communication = {
+        ///     &quot;requestId&quot;: request_id,
+        ///     &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        /// }
+        /// # 未绑定固定应用的凭据必填（如 export APP_ID=my-app）；已固定绑定应用的凭据可省略。
+        /// if os.environ.get(&quot;APP_ID&quot;):
+        ///     communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]
+        /// if os.environ.get(&quot;BUSINESS_USER_ID&quot;):
+        ///     communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}
+        /// body = {
+        ///     &quot;communication&quot;: communication,
+        ///     &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},
+        ///     &quot;params&quot;: {&quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;, &quot;responseStreaming&quot;: stream},
+        /// }
+        /// payload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+        /// payload_hash = sha(payload)
+        /// timestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)
+        /// gateway_string = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))
+        /// headers = {
+        ///     &quot;Host&quot;: host,
+        ///     &quot;Content-Type&quot;: &quot;application/json&quot;,
+        ///     &quot;Accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,
+        ///     &quot;x-acs-action&quot;: &quot;MedicalModelInference&quot;,
+        ///     &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,
+        ///     &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),
+        ///     &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),
+        ///     &quot;x-acs-content-sha256&quot;: payload_hash,
+        ///     &quot;X-GW-Protocol&quot;: &quot;aliyun-roa&quot;,
+        ///     &quot;X-Request-Id&quot;: request_id,
+        ///     &quot;X-GW-Access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],
+        ///     &quot;X-GW-Timestamp&quot;: timestamp,
+        ///     &quot;X-GW-Nonce&quot;: nonce,
+        ///     &quot;X-GW-Signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),
+        /// }
+        /// if os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):
+        ///     headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]
+        /// signed_items = sorted(
+        ///     (k.lower(), v.strip())
+        ///     for k, v in headers.items()
+        ///     if k.lower() in (&quot;host&quot;, &quot;content-type&quot;) or k.lower().startswith(&quot;x-acs-&quot;)
+        /// )
+        /// canonical_headers = &quot;&quot;.join(k + &quot;:&quot; + v + &quot;\\n&quot; for k, v in signed_items)
+        /// signed_headers = &quot;;&quot;.join(k for k, _ in signed_items)
+        /// canonical_request = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))
+        /// pop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))
+        /// headers[&quot;Authorization&quot;] = (
+        ///     &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]
+        ///     + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature
+        /// )
+        /// connection = http.client.HTTPSConnection(host, timeout=120)
+        /// try:
+        ///     connection.request(&quot;POST&quot;, path, body=payload, headers=headers)
+        ///     response = connection.getresponse()
+        ///     print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,
+        ///           &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))
+        ///     if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():
+        ///         # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。
+        ///         while True:
+        ///             line = response.readline()
+        ///             if not line:
+        ///                 break
+        ///             print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)
+        ///     else:
+        ///         print(response.read().decode(&quot;utf-8&quot;))
+        /// finally:
+        ///     connection.close()
+        /// </c></pre>
+        /// <h2>5. 响应</h2>
+        /// <pre><code class="language-ts">interface MedicalResponse {
+        ///   requestId?: string;
+        ///   communication?: { requestId?: string; sessionId?: string; responseId?: number };
+        ///   data?: {
+        ///     messages?: Array&lt;{
+        ///       mimeType?: string;
+        ///       status?: string;
+        ///       content?: unknown;
+        ///       metaData?: {
+        ///         sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;
+        ///         multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;
+        ///       };
+        ///     }&gt;;
+        ///     // 可选业务调试信息，可为 null；内容以实际返回为准。
+        ///     debug?: unknown;
+        ///     extraInfo?: { inputResources?: Array&lt;{
+        ///       contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;
+        ///     }&gt; };
+        ///   };
+        ///   audioFrames?: Array&lt;{
+        ///     type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;
+        ///   }&gt;;
+        ///   errorCode?: string | number;
+        ///   errorMsg?: string;
+        ///   error?: { code?: string | number; message?: string; requestId?: string };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>是否总有</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>requestId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务关联号。POP 请求号见 x-acs-request-id。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户请求、会话与业务响应帧的关联信息。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId/sessionId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>与该业务请求及会话关联。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.responseId</c></td>
+        /// <td>integer</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文、过程或卡片消息，依据 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].mimeType</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>消息内容或过程类型。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].status</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>该条消息状态。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>当前消息正文或结构化内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].metaData</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选的消息附加信息；当前模型不承诺返回医疗 Agent 的检索进度、来源列表或业务卡片。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.sourceSeq/type/barTitle/content</c></td>
+        /// <td>string 或 JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>存在时按实际返回的标识、类型、标题和内容解释；不是本模型接口的固定必返字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.multiLoad</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>为兼容已有响应形状保留的可选列表，可为空或省略；当前模型不保证生成 Agent 业务卡片。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.debug</c></td>
+        /// <td>任意 JSON（含 null）</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.extraInfo.inputResources</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>audioFrames</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorCode</c></td>
+        /// <td>string 或 number</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorMsg</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>服务返回的状态描述。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>error</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>结构化业务错误，按 code 判断。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>当前医疗模型推理主要返回模型回答正文，按 <c>mimeType=multi_load/iframe</c> 读取 <c>content</c>；SSE 中正文可以累计快照更新，完整 JSON 返回聚合后的正文。不要由可选 <c>metaData</c> 字段推断本接口提供医疗 Agent 的检索过程、资料来源或业务卡片。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>一次完整 JSON 的成功示例</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;,
+        ///     &quot;responseId&quot;: 0
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,
+        ///         &quot;status&quot;: &quot;complete&quot;,
+        ///         &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,
+        ///         &quot;metaData&quot;: {
+        ///           &quot;multiLoad&quot;: []
+        ///         }
+        ///       }
+        ///     ],
+        ///     &quot;debug&quot;: null
+        ///   },
+        ///   &quot;errorCode&quot;: 0,
+        ///   &quot;errorMsg&quot;: &quot;success&quot;
+        /// }
+        /// </c></pre>
+        /// <para>SSE 示例</para>
+        /// <pre><code class="language-text">data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// event:complete
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// </c></pre>
+        /// <para>SSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，不把快照重复拼接。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。</para>
+        /// <h2>6. 错误与重试</h2>
+        /// <para>先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>状况</th>
+        /// <th>处理</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400</td>
+        /// <td>核对字段类型、会话、图片编码和媒体授权，修正请求。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401</td>
+        /// <td>按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403</td>
+        /// <td>核对应用身份、接口权限及已开通的模型或 Agent。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_ACCESS_DENIED</c>，HTTP 403</td>
+        /// <td>核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403</td>
+        /// <td>当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>PAYLOAD_TOO_LARGE</c>，HTTP 413</td>
+        /// <td>缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409</td>
+        /// <td>等待在途请求结束，核对同一会话的身份和历史托管方后再调用。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>限流、配额或下游短时不可用，HTTP 429</td>
+        /// <td>区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线</td>
+        /// <td>记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>失败 JSON 示例</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;error&quot;: {
+        ///     &quot;code&quot;: &quot;INVALID_REQUEST&quot;,
+        ///     &quot;message&quot;: &quot;请检查请求参数。&quot;,
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>流开始后的错误示例</para>
+        /// <pre><code class="language-text">event:error
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}
+        /// </c></pre>
+        /// <para>新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -431,7 +6140,806 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h1>医疗模型推理接入说明\n\n医疗模型推理通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。\n\n## 1. 调用与鉴权\n\n| 项目 | 写法 |\n| --- | --- |\n| 产品与版本 | <c>QwenB2BMed / 2026-12-01</c> |\n| Action | <c>MedicalModelInference</c> |\n| 方法和路径 | <c>POST /v1/api/directModel</c> |\n| 域名 | 使用服务方提供的目标环境 POP Endpoint |\n| RAM Action | <c>qwenb2bmed:MedicalModelInference</c> |\n| 编码 | <c>Content-Type: application/octet-stream</c>，正文与签名使用同一份 UTF-8 字节 |\n| 字段协议 | 小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c> |\n\n阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。\n\n| 请求头 | 类型 | 必填 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>X-Request-Id</c> | string | 是 | — | 与正文 <c>communication.requestId</c> 一致。 |\n| <c>X-GW-Protocol</c> | string | 使用本文格式时填写 | 兼容旧协议 | 固定 <c>aliyun-roa</c>。 |\n| <c>X-GW-Access</c> | string | 是 | — | 业务 AK。 |\n| <c>X-GW-Timestamp</c> | string | 是 | — | Unix 毫秒时间戳。 |\n| <c>X-GW-Nonce</c> | string | 是 | — | 每次请求新生成的随机串。 |\n| <c>X-GW-Signature</c> | string | 是 | — | 业务 HMAC-SHA256 的 64 位小写十六进制值。 |\n| <c>Accept</c>（标准 HTTP 请求头） | string | 否 | — | 可填 application/json 或 text/event-stream。正文中仍须填写 params.responseStreaming。 |\n| <c>X-DashScope-SSE</c> | string | 否 | 无 | 请求 SSE 时可填 enable，正文中仍须填写 params.responseStreaming。 |\n\n每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。\n\nPOP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。\n\n业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。可参考<a href="https://api.aliyun.com/document/QwenB2BChat/2026-11-05/Chat">联网 Agent Chat 的 POP 与业务签名脚本</a>，按上表替换产品、Action、版本、路径和业务正文。\n\n## 2. 请求字段与会话\n\n将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/octet-stream</c> 将同一份字节直接写入 POST 正文。使用阿里云通用 OpenAPI SDK 时，将这些字节的可读流设置到 <c>OpenApiRequest.stream</c>，填写第 1 节的业务请求头，并指定第 1 节的 Action、Version、ROA 路径和方法。\n\n<c>ts\\ninterface MedicalRequest {\\n  // 会话关联和已授权的业务身份。\\n  communication: {\\n    requestId: string;\\n    sessionId: string;\\n    historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;\\n    appId?: string;\\n    appScene?: string;\\n    userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };\\n  };\\n  // 非空消息数组。最后一条是本轮 user。\\n  data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };\\n  // 选择器和本次响应格式见下表。\\n  params: { modelName: \\&quot;med_qwen4-vl-125\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };\\n}\\n</c>\n\n| 字段 | 类型 | 必填 | 默认值 | 说明 | 示例 |\n| --- | --- | --- | --- | --- | --- |\n| <c>communication</c> | object | 是 | — | 本轮请求、会话及客户身份。 | — |\n| <c>communication.requestId</c> | string | 是 | — | 1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。 | <c>&quot;med-req-001&quot;</c> |\n| <c>communication.sessionId</c> | string | 是 | — | 1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。 | <c>&quot;med-session-001&quot;</c> |\n| <c>communication.historyOwner</c> | string | 是 | — | <c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。 | <c>&quot;CLIENT&quot;</c> |\n| <c>communication.appId</c> | string | 条件填写 | 凭据的固定应用 | 填写已授权的值。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;your-app-id&quot;</c> |\n| <c>communication.appScene</c> | string | 否 | — | 客户场景标记。 | — |\n| <c>communication.userInfo</c> | object | 否 | — | 客户提供的业务用户信息。 | — |\n| <c>communication.userInfo.userId</c> | string | 否 | 按用户身份规则判断 | 按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。 | <c>&quot;user-001&quot;</c> |\n| <c>communication.userInfo.userIp</c> | string | 否 | — | 客户声明的用户 IP。 | — |\n| <c>communication.userInfo.userName</c> | string | 否 | — | 客户侧用户名。 | — |\n| <c>communication.userInfo.deviceId</c> | string | 否 | — | 客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。 | — |\n| <c>data</c> | object | 是 | — | 本轮对话数据。 | — |\n| <c>data.messages</c> | array | 是 | — | 非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。 | — |\n| <c>data.messages[].role</c> | string | 是 | — | <c>user</c> 或 <c>assistant</c>。 | <c>&quot;user&quot;</c> |\n| <c>data.messages[].content</c> | string 或 array | 是 | — | 文本或第 3 节所列内容块。 | <c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c> |\n| <c>params</c> | object | 是 | — | 模型选择和推理参数。 | — |\n| <c>params.modelName</c> | string | 是 | — | 选择已开通的模型。值区分大小写，首尾无空白。当前版本为 <c>med_qwen4-vl-125</c>。 | <c>&quot;med_qwen4-vl-125&quot;</c> |\n| <c>params.outputAudio</c> | boolean | 否 | 不主动请求 | 可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。 | — |\n| <c>params.responseStreaming</c> | boolean | 是 | 无 | 必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。 | <c>false</c> |\n\nmodelName 填服务方为客户开通的模型选择器，当前版本为 med_qwen4-vl-125。本入口使用 modelName 选择模型，<c>params.directAgent</c> 会导致请求失败。当前公开的 med_qwen4-vl-125 模型服务执行非思考推理，按该模型已开通的文本和图像能力调用。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。\n\n正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。\n\n## 3. 文本和图片\n\n<c>ts\\ntype ContentBlock =\\n  | { type: \\&quot;text\\&quot;; text: string }\\n  | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };\\n</c>\n\n| 字段 | 类型 | 填写条件 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>content[].type</c> | string | 使用内容块时 | — | 文字填 <c>text</c>，图片填 <c>image_url</c>。 |\n| <c>content[].text</c> | string | 文本块 | — | 要发送的文字。 |\n| <c>content[].imageUrl</c> | string 或 object | 图片块 | — | 可访问的 HTTPS 图片地址或 Base64 Data URL。 |\n| <c>content[].imageUrl.url</c> | string | 图片引用为对象时 | — | 对象只包含这个字段。 |\n\n图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。\n\n\n本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。\n\n图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。\n\n## 4. 完整请求正文示例\n\n示例使用已固定业务应用的凭据。需要显式应用身份时补充获准的 <c>communication.appId</c>，发送时将 <c>X-Request-Id</c> 设置为正文请求号。\n\n### 4.1 纯文本\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-text-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n### 4.2 HTTPS 图片\n\n将示例地址替换为服务可访问的真实图片地址。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-url-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-url-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n### 4.3 Base64 图片\n\n下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-base64-001&quot;,\\n    &quot;sessionId&quot;: &quot;med-model-base64-001-session&quot;,\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;role&quot;: &quot;user&quot;,\\n        &quot;content&quot;: [\\n          {\\n            &quot;type&quot;: &quot;text&quot;,\\n            &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;\\n          },\\n          {\\n            &quot;type&quot;: &quot;image_url&quot;,\\n            &quot;imageUrl&quot;: {\\n              &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;\\n            }\\n          }\\n        ]\\n      }\\n    ]\\n  },\\n  &quot;params&quot;: {\\n    &quot;responseStreaming&quot;: false,\\n    &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;\\n  }\\n}\\n</c>\n\n需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。\n\n#### 完整签名和调用示例\n\n示例从环境变量读取 POP_HOST、两套凭据和可选的 APP_ID、BUSINESS_USER_ID、SESSION_ID。POP_HOST 只填服务方提供的域名，不填协议和路径。脚本发送一条文本请求。设置 STREAM=true 可读取 SSE。\n\n<c>python\\nimport datetime, hashlib, hmac, http.client, json, os, secrets, time\\n\\ndef sha(data):\\n    return hashlib.sha256(data).hexdigest()\\n\\ndef mac(secret, value):\\n    return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()\\n\\nhost = os.environ[&quot;POP_HOST&quot;]\\npath = &quot;/v1/api/directModel&quot;\\nrequest_id = &quot;chat-&quot; + secrets.token_hex(12)\\nstream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;\\ncommunication = {\\n    &quot;requestId&quot;: request_id,\\n    &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),\\n    &quot;historyOwner&quot;: &quot;GATEWAY&quot;,\\n}\\nif os.environ.get(&quot;APP_ID&quot;):\\n    communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]\\nif os.environ.get(&quot;BUSINESS_USER_ID&quot;):\\n    communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}\\nbody = {\\n    &quot;communication&quot;: communication,\\n    &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},\\n    &quot;params&quot;: {&quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;, &quot;responseStreaming&quot;: stream},\\n}\\npayload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)\\npayload_hash = sha(payload)\\ntimestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)\\ngateway_string = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))\\nheaders = {\\n    &quot;host&quot;: host,\\n    &quot;content-type&quot;: &quot;application/octet-stream&quot;,\\n    &quot;accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,\\n    &quot;x-acs-action&quot;: &quot;MedicalModelInference&quot;,\\n    &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,\\n    &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),\\n    &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),\\n    &quot;x-acs-content-sha256&quot;: payload_hash,\\n    &quot;x-gw-protocol&quot;: &quot;aliyun-roa&quot;,\\n    &quot;x-request-id&quot;: request_id,\\n    &quot;x-gw-access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],\\n    &quot;x-gw-timestamp&quot;: timestamp,\\n    &quot;x-gw-nonce&quot;: nonce,\\n    &quot;x-gw-signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),\\n}\\nif os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):\\n    headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]\\nsigned_names = sorted(k for k in headers if k in (&quot;host&quot;, &quot;content-type&quot;) or k.startswith(&quot;x-acs-&quot;))\\ncanonical_headers = &quot;&quot;.join(k + &quot;:&quot; + headers[k].strip() + &quot;\\\\n&quot; for k in signed_names)\\nsigned_headers = &quot;;&quot;.join(signed_names)\\ncanonical_request = &quot;\\\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))\\npop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))\\nheaders[&quot;authorization&quot;] = (\\n    &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]\\n    + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature\\n)\\nconnection = http.client.HTTPSConnection(host, timeout=120)\\ntry:\\n    connection.request(&quot;POST&quot;, path, body=payload, headers=headers)\\n    response = connection.getresponse()\\n    print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,\\n          &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))\\n    if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():\\n        # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。\\n        while True:\\n            line = response.readline()\\n            if not line:\\n                break\\n            print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)\\n    else:\\n        print(response.read().decode(&quot;utf-8&quot;))\\nfinally:\\n    connection.close()\\n</c>\n\n## 5. 响应\n\n<c>ts\\ninterface MedicalResponse {\\n  requestId?: string;\\n  communication?: { requestId?: string; sessionId?: string; responseId?: number };\\n  data?: {\\n    messages?: Array&lt;{\\n      mimeType?: string;\\n      status?: string;\\n      content?: unknown;\\n      metaData?: {\\n        sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;\\n        multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;\\n      };\\n    }&gt;;\\n    // 可选业务调试信息，可为 null；内容以实际返回为准。\\n    debug?: unknown;\\n    extraInfo?: { inputResources?: Array&lt;{\\n      contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;\\n    }&gt; };\\n  };\\n  audioFrames?: Array&lt;{\\n    type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;\\n  }&gt;;\\n  errorCode?: string | number;\\n  errorMsg?: string;\\n  error?: { code?: string | number; message?: string; requestId?: string };\\n}\\n</c>\n\n| 字段 | 类型 | 是否总有 | 默认值 | 说明 |\n| --- | --- | --- | --- | --- |\n| <c>requestId</c> | string | 否 | — | 业务关联号。POP 请求号见 x-acs-request-id。 |\n| <c>communication</c> | object | 否 | — | 客户请求、会话与业务响应帧的关联信息。 |\n| <c>communication.requestId/sessionId</c> | string | 否 | — | 与该业务请求及会话关联。 |\n| <c>communication.responseId</c> | integer | 否 | — | 业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。 |\n| <c>data.messages</c> | array | 否 | — | 正文、过程或卡片消息，依据 mimeType 解析。 |\n| <c>data.messages[].mimeType</c> | string | 否 | — | 消息内容或过程类型。 |\n| <c>data.messages[].status</c> | string | 否 | — | 该条消息状态。 |\n| <c>data.messages[].content</c> | JSON | 否 | — | 当前消息正文或结构化内容。 |\n| <c>data.messages[].metaData</c> | object | 否 | — | 可选的消息附加信息；当前模型不承诺返回医疗 Agent 的检索进度、来源列表或业务卡片。 |\n| <c>metaData.sourceSeq/type/barTitle/content</c> | string 或 JSON | 否 | — | 存在时按实际返回的标识、类型、标题和内容解释；不是本模型接口的固定必返字段。 |\n| <c>metaData.multiLoad</c> | array | 否 | — | 为兼容已有响应形状保留的可选列表，可为空或省略；当前模型不保证生成 Agent 业务卡片。 |\n| <c>data.debug</c> | 任意 JSON（含 null） | 否 | — | 可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。 |\n| <c>data.extraInfo.inputResources</c> | array | 否 | — | 有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。 |\n| <c>audioFrames</c> | array | 否 | — | 已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。 |\n| <c>errorCode</c> | string 或 number | 否 | — | 0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。 |\n| <c>errorMsg</c> | string | 否 | — | 服务返回的状态描述。 |\n| <c>error</c> | object | 否 | — | 结构化业务错误，按 code 判断。 |\n\n当前医疗模型推理主要返回模型回答正文，按 <c>mimeType=multi_load/iframe</c> 读取 <c>content</c>；SSE 中正文可以累计快照更新，完整 JSON 返回聚合后的正文。不要由可选 <c>metaData</c> 字段推断本接口提供医疗 Agent 的检索过程、资料来源或业务卡片。\n\n一次完整 JSON 的成功示例\n\n<c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。\n\n<c>json\\n{\\n  &quot;communication&quot;: {\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;,\\n    &quot;responseId&quot;: 0\\n  },\\n  &quot;data&quot;: {\\n    &quot;messages&quot;: [\\n      {\\n        &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,\\n        &quot;status&quot;: &quot;complete&quot;,\\n        &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,\\n        &quot;metaData&quot;: {\\n          &quot;multiLoad&quot;: []\\n        }\\n      }\\n    ],\\n    &quot;debug&quot;: null\\n  },\\n  &quot;errorCode&quot;: 0,\\n  &quot;errorMsg&quot;: &quot;success&quot;\\n}\\n</c>\n\nSSE 示例\n\n<c>text\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\nevent:complete\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}\\n\\n</c>\n\nSSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，不把快照重复拼接。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。\n\n## 6. 错误与重试\n\n先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。\n\n| 状况 | 处理 |\n| --- | --- |\n| <c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400 | 核对字段类型、会话、图片编码和媒体授权，修正请求。 |\n| POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401 | 按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。 |\n| <c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403 | 核对应用身份、接口权限及已开通的模型或 Agent。 |\n| <c>SESSION_ACCESS_DENIED</c>，HTTP 403 | 核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。 |\n| <c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403 | 当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。 |\n| <c>PAYLOAD_TOO_LARGE</c>，HTTP 413 | 缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。 |\n| <c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409 | 等待在途请求结束，核对同一会话的身份和历史托管方后再调用。 |\n| 限流、配额或下游短时不可用，HTTP 429 | 区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。 |\n| <c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线 | 记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。 |\n\n失败 JSON 示例\n\n<c>json\\n{\\n  &quot;error&quot;: {\\n    &quot;code&quot;: &quot;INVALID_REQUEST&quot;,\\n    &quot;message&quot;: &quot;请检查请求参数。&quot;,\\n    &quot;requestId&quot;: &quot;med-model-text-001&quot;\\n  }\\n}\\n</c>\n\n流开始后的错误示例\n\n<c>text\\nevent:error\\ndata:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}\\n\\n</c>\n\n新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。\n</h1>
+        /// <h1>医疗模型推理接入说明</h1>
+        /// <para>医疗模型推理通过 UTF-8 JSON 接收文本和已开通的图片内容，提供一次完整 JSON 或 SSE 流式响应。</para>
+        /// <h2>1. 调用与鉴权</h2>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>项目</th>
+        /// <th>写法</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td>产品与版本</td>
+        /// <td><c>QwenB2BMed / 2026-12-01</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>Action</td>
+        /// <td><c>MedicalModelInference</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>方法和路径</td>
+        /// <td><c>POST /v1/api/directModel</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>域名</td>
+        /// <td>使用服务方提供的目标环境 POP Endpoint</td>
+        /// </tr>
+        /// <tr>
+        /// <td>RAM Action</td>
+        /// <td><c>qwenb2bmed:MedicalModelInference</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>编码</td>
+        /// <td><c>Content-Type: application/json</c>，支持大报文数据上传；正文与签名使用同一份 UTF-8 字节</td>
+        /// </tr>
+        /// <tr>
+        /// <td>字段协议</td>
+        /// <td>小驼峰正文发送 <c>X-GW-Protocol: aliyun-roa</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>阿里云 POP ACS3 使用阿里云 AK/SK 或 STS 凭据。业务 HMAC 使用服务方发放的业务 AK/SK。选择器和媒体能力须获得相应授权。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>请求头</td>
+        /// <td>类型</td>
+        /// </tr>
+        /// <tr>
+        /// <td>---</td>
+        /// <td>---</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-Request-Id</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Protocol</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Access</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Timestamp</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Nonce</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-GW-Signature</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>Accept</c>（标准 HTTP 请求头）</td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>X-DashScope-SSE</c></td>
+        /// <td>string</td>
+        /// </tr>
+        /// <tr>
+        /// <td>每个请求都必须在正文中传入 JSON 布尔值 <c>params.responseStreaming</c>。传 <c>false</c> 返回完整 JSON，传 <c>true</c> 返回 SSE。即使设置了 <c>Accept</c> 或 <c>X-DashScope-SSE</c>，也须填写此字段。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 签名器生成 <c>Authorization</c>、<c>x-acs-action</c>、<c>x-acs-version</c>、<c>x-acs-date</c>、<c>x-acs-signature-nonce</c> 和 <c>x-acs-content-sha256</c>。使用 STS 时按签名器要求传安全令牌。业务 SK 与 POP SK 各自在本地用于签名。</td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>业务签名的规范串依次为 METHOD、PATH、CANONICAL_QUERY、BODY_SHA256_HEX、TIMESTAMP、NONCE。各段用单个 LF 连接，末尾无额外 LF。无 query 时第三段留空。有 query 时使用实际请求的编码结果，按 <c>&amp;</c> 拆分、去空项、对整项排序并重新用 <c>&amp;</c> 连接。SHA-256 按实际发送的 UTF-8 正文字节计算。对规范串做 HMAC-SHA256，输出小写十六进制。完整的阿里云 OpenAPI ACS3 与业务双签名调用脚本见第 4 节。</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>2. 请求字段与会话</h2>
+        /// <para>将下表中的业务对象序列化为 UTF-8 JSON 字节，并用这份字节计算业务签名。使用 HTTP 客户端时，以 <c>Content-Type: application/json</c> 将同一份字节直接写入 POST 正文（接口开启了数据上传，支持包含 Base64 图片的大报文）。使用阿里云 OpenAPI SDK 调用时，可按结构化入参或原始字节流方式传入正文，并保持业务签名与实际发送的 UTF-8 字节完全一致。</para>
+        /// <pre><code class="language-ts">interface MedicalRequest {
+        ///   // 会话关联和已授权的业务身份。
+        ///   communication: {
+        ///     requestId: string;
+        ///     sessionId: string;
+        ///     historyOwner: \\&quot;CLIENT\\&quot; | \\&quot;GATEWAY\\&quot;;
+        ///     appId?: string;
+        ///     appScene?: string;
+        ///     userInfo?: { userId?: string; userIp?: string; userName?: string; deviceId?: string };
+        ///   };
+        ///   // 非空消息数组。最后一条是本轮 user。
+        ///   data: { messages: Array&lt;{ role: \\&quot;user\\&quot; | \\&quot;assistant\\&quot;; content: string | ContentBlock[] }&gt; };
+        ///   // 选择器和本次响应格式见下表。
+        ///   params: { modelName: \\&quot;med_qwen4-vl-125\\&quot;; responseStreaming: boolean; outputAudio?: boolean; [name: string]: unknown };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>必填</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// <th>示例</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮请求、会话及客户身份。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–128 位字母、数字、点、下划线、冒号或连字符。与请求头 <c>X-Request-Id</c> 完全一致，<c>gw-ingress-</c> 前缀为保留值。</td>
+        /// <td><c>&quot;med-req-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.sessionId</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>1–512 位字母、数字、点、下划线、冒号或连字符。续聊复用。</td>
+        /// <td><c>&quot;med-session-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.historyOwner</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>GATEWAY</c> 或 <c>CLIENT</c>。区分大小写，同一会话保持一致。</td>
+        /// <td><c>&quot;CLIENT&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appId</c></td>
+        /// <td>string</td>
+        /// <td>条件填写</td>
+        /// <td>固定绑定时使用绑定值</td>
+        /// <td>未绑定固定应用的凭据必填，传入您自定义的非空应用标识（如 <c>&quot;my-app&quot;</c>）；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致。最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;my-app&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.appScene</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户场景标记。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户提供的业务用户信息。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>按用户身份规则判断</td>
+        /// <td>按已开通的用户绑定填写。显式值为非空字符串，最多 256 个 UTF-16 代码单元，首尾无空白且不含控制字符。</td>
+        /// <td><c>&quot;user-001&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userIp</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户声明的用户 IP。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.userName</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧用户名。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.userInfo.deviceId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户侧设备标识，最多 256 个 UTF-16 代码单元。可省略；媒体请求实际填写时须非空白且不含控制字符。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>本轮对话数据。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>非空。<c>GATEWAY</c> 仅传本轮一条 user。<c>CLIENT</c> 按 user、assistant 成对提供历史，最后追加本轮 user。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].role</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td><c>user</c> 或 <c>assistant</c>。</td>
+        /// <td><c>&quot;user&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>string 或 array</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>文本或第 3 节所列内容块。</td>
+        /// <td><c>&quot;体检报告中的血红蛋白这一项是什么意思？&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params</c></td>
+        /// <td>object</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>模型选择和推理参数。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.modelName</c></td>
+        /// <td>string</td>
+        /// <td>是</td>
+        /// <td>—</td>
+        /// <td>选择已开通的模型，值区分大小写且首尾无空白；例如 <c>med_qwen4-vl-125</c>，具体可用模型名称以已开通授权为准。</td>
+        /// <td><c>&quot;med_qwen4-vl-125&quot;</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.outputAudio</c></td>
+        /// <td>boolean</td>
+        /// <td>否</td>
+        /// <td>不主动请求</td>
+        /// <td>可选 JSON 布尔值。业务已开通 HTTP 音频输出时，true 请求合成音频，false 或省略时不主动请求。按当前响应格式读取 audioFrames 或 SSE 音频帧。</td>
+        /// <td>—</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>params.responseStreaming</c></td>
+        /// <td>boolean</td>
+        /// <td>是</td>
+        /// <td>无</td>
+        /// <td>必须显式填写 JSON 布尔值。<c>false</c> 返回完整 JSON，<c>true</c> 返回 SSE。</td>
+        /// <td><c>false</c></td>
+        /// </tr>
+        /// <tr>
+        /// <td>modelName 填服务方为客户开通的模型选择器，当前版本为 med_qwen4-vl-125。本入口使用 modelName 选择模型，<c>params.directAgent</c> 会导致请求失败。当前公开的 med_qwen4-vl-125 模型服务执行非思考推理，按该模型已开通的文本和图像能力调用。 扩展字段以已开通服务公布的参数为准。 <c>GATEWAY</c> 每轮提供一条本轮 user。 <c>CLIENT</c> 可携带按 user/assistant 配对的历史，最后附本轮 user。历史 assistant 只传文本。续聊保持 sessionId、historyOwner 和同一业务身份，新一轮可使用新的 requestId。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>正文顶层使用 <c>communication</c>、<c>data</c> 和 <c>params</c>，<c>data</c> 中使用 <c>messages</c>。消息对象包含 <c>role</c> 与 <c>content</c>，扩展业务参数放在 <c>params</c> 中。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>3. 文本和图片</h2>
+        /// <pre><code class="language-ts">type ContentBlock =
+        ///   | { type: \\&quot;text\\&quot;; text: string }
+        ///   | { type: \\&quot;image_url\\&quot;; imageUrl: string | { url: string } };
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>填写条件</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>content[].type</c></td>
+        /// <td>string</td>
+        /// <td>使用内容块时</td>
+        /// <td>—</td>
+        /// <td>文字填 <c>text</c>，图片填 <c>image_url</c>。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].text</c></td>
+        /// <td>string</td>
+        /// <td>文本块</td>
+        /// <td>—</td>
+        /// <td>要发送的文字。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl</c></td>
+        /// <td>string 或 object</td>
+        /// <td>图片块</td>
+        /// <td>—</td>
+        /// <td>可访问的 HTTPS 图片地址或 Base64 Data URL。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>content[].imageUrl.url</c></td>
+        /// <td>string</td>
+        /// <td>图片引用为对象时</td>
+        /// <td>—</td>
+        /// <td>对象只包含这个字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片块填写 type=image_url；imageUrl 可直接传字符串，也可传仅含 url 的对象。imageUrl.url 支持服务可访问的 HTTPS 图片 URL 或完整 Base64 Data URL，例如 data:image/png;base64, 后接 PNG 文件的标准 Base64，JPEG 使用 data:image/jpeg;base64, 前缀。前缀所声明的 MIME 应与图片内容一致。 申请开通的媒体格式、图片数量和大小以实际服务约定为准。媒体块内保留 <c>image_url</c> 枚举，字段名使用 <c>imageUrl</c>。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>本医疗 API 当前公开的输入范围是文本和图片，内容块使用 <c>text</c> 或 <c>image_url</c>。这里的 HTTP 音频输出能力不代表支持音频输入；不要据此发送文件、音频或视频内容块。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>图片引用可填非空字符串或仅含 <c>url</c> 的对象；图片块不传额外的 fileName，文本块只用 type 和 text。<c>userInfo.deviceId</c> 可省略，媒体请求实际填写时须非空白且不含控制字符。图片来源、数量、尺寸和大小仍须满足客户已开通的服务范围。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <h2>4. 完整请求正文示例</h2>
+        /// <para>以下示例包含 <c>communication.appId</c>（未绑定固定应用的凭据必填，可传入自定义非空应用标识；已配置固定应用绑定的凭据可省略，显式传入时须与绑定值一致）。发送时须将请求头 <c>X-Request-Id</c> 设置为与正文 <c>communication.requestId</c> 完全相同的值。</para>
+        /// <h3>4.1 纯文本</h3>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-text-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.2 HTTPS 图片</h3>
+        /// <para>将示例地址替换为服务可访问的真实图片地址。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-url-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-url-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;https://example.com/medical-image.png&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <h3>4.3 Base64 图片</h3>
+        /// <para>下方使用一张合成 PNG 演示字段位置。实际请求使用自己的完整编码。</para>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-base64-001&quot;,
+        ///     &quot;sessionId&quot;: &quot;med-model-base64-001-session&quot;,
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        ///     &quot;appId&quot;: &quot;my-app&quot;
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;role&quot;: &quot;user&quot;,
+        ///         &quot;content&quot;: [
+        ///           {
+        ///             &quot;type&quot;: &quot;text&quot;,
+        ///             &quot;text&quot;: &quot;请描述图片中可见的内容。&quot;
+        ///           },
+        ///           {
+        ///             &quot;type&quot;: &quot;image_url&quot;,
+        ///             &quot;imageUrl&quot;: {
+        ///               &quot;url&quot;: &quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAAAb0lEQVR4nO3PAQkAAAyEwO9feoshgnABdLep8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3I8QUNyPEFDcjxBQ3IPanc8OLDQitxAAAAAElFTkSuQmCC&quot;
+        ///             }
+        ///           }
+        ///         ]
+        ///       }
+        ///     ]
+        ///   },
+        ///   &quot;params&quot;: {
+        ///     &quot;responseStreaming&quot;: false,
+        ///     &quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>需要 SSE 时，在以上请求中使用 <c>&quot;responseStreaming&quot;: true</c>，并可使用 <c>Accept: text/event-stream</c>。获取完整 JSON 时，显式传入 <c>false</c>。</para>
+        /// <h4>完整签名和调用示例</h4>
+        /// <para>示例从环境变量读取 <c>POP_HOST</c>、两套凭据，以及按需填写的 <c>APP_ID</c>、<c>BUSINESS_USER_ID</c>、<c>SESSION_ID</c>（未绑定固定应用的凭据必须设置 <c>APP_ID</c>，如 <c>export APP_ID=my-app</c>）。<c>POP_HOST</c> 只填服务方提供的域名，不填协议和路径。HTTP/1.1 请求头保留声明的大小写（如 <c>X-Request-Id</c>、<c>X-GW-*</c>），设置 <c>STREAM=true</c> 可读取 SSE。</para>
+        /// <pre><code class="language-python">import datetime, hashlib, hmac, http.client, json, os, secrets, time
+        /// def sha(data):
+        ///     return hashlib.sha256(data).hexdigest()
+        /// def mac(secret, value):
+        ///     return hmac.new(secret.encode(&quot;utf-8&quot;), value.encode(&quot;utf-8&quot;), hashlib.sha256).hexdigest()
+        /// host = os.environ[&quot;POP_HOST&quot;]
+        /// path = &quot;/v1/api/directModel&quot;
+        /// request_id = &quot;med-model-&quot; + secrets.token_hex(12)
+        /// stream = os.environ.get(&quot;STREAM&quot;, &quot;false&quot;).lower() == &quot;true&quot;
+        /// communication = {
+        ///     &quot;requestId&quot;: request_id,
+        ///     &quot;sessionId&quot;: os.environ.get(&quot;SESSION_ID&quot;, &quot;session-&quot; + secrets.token_hex(12)),
+        ///     &quot;historyOwner&quot;: &quot;GATEWAY&quot;,
+        /// }
+        /// # 未绑定固定应用的凭据必填（如 export APP_ID=my-app）；已固定绑定应用的凭据可省略。
+        /// if os.environ.get(&quot;APP_ID&quot;):
+        ///     communication[&quot;appId&quot;] = os.environ[&quot;APP_ID&quot;]
+        /// if os.environ.get(&quot;BUSINESS_USER_ID&quot;):
+        ///     communication[&quot;userInfo&quot;] = {&quot;userId&quot;: os.environ[&quot;BUSINESS_USER_ID&quot;]}
+        /// body = {
+        ///     &quot;communication&quot;: communication,
+        ///     &quot;data&quot;: {&quot;messages&quot;: [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;请解释报告中参考区间的含义。&quot;}]},
+        ///     &quot;params&quot;: {&quot;modelName&quot;: &quot;med_qwen4-vl-125&quot;, &quot;responseStreaming&quot;: stream},
+        /// }
+        /// payload = json.dumps(body, ensure_ascii=False, separators=(&quot;,&quot;, &quot;:&quot;)).encode(&quot;utf-8&quot;)
+        /// payload_hash = sha(payload)
+        /// timestamp, nonce = str(time.time_ns() // 1_000_000), secrets.token_hex(16)
+        /// gateway_string = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, payload_hash, timestamp, nonce))
+        /// headers = {
+        ///     &quot;Host&quot;: host,
+        ///     &quot;Content-Type&quot;: &quot;application/json&quot;,
+        ///     &quot;Accept&quot;: &quot;text/event-stream&quot; if stream else &quot;application/json&quot;,
+        ///     &quot;x-acs-action&quot;: &quot;MedicalModelInference&quot;,
+        ///     &quot;x-acs-version&quot;: &quot;2026-12-01&quot;,
+        ///     &quot;x-acs-date&quot;: datetime.datetime.now(datetime.timezone.utc).strftime(&quot;%Y-%m-%dT%H:%M:%SZ&quot;),
+        ///     &quot;x-acs-signature-nonce&quot;: secrets.token_hex(16),
+        ///     &quot;x-acs-content-sha256&quot;: payload_hash,
+        ///     &quot;X-GW-Protocol&quot;: &quot;aliyun-roa&quot;,
+        ///     &quot;X-Request-Id&quot;: request_id,
+        ///     &quot;X-GW-Access&quot;: os.environ[&quot;GW_ACCESS_KEY_ID&quot;],
+        ///     &quot;X-GW-Timestamp&quot;: timestamp,
+        ///     &quot;X-GW-Nonce&quot;: nonce,
+        ///     &quot;X-GW-Signature&quot;: mac(os.environ[&quot;GW_ACCESS_KEY_SECRET&quot;], gateway_string),
+        /// }
+        /// if os.environ.get(&quot;POP_SECURITY_TOKEN&quot;):
+        ///     headers[&quot;x-acs-security-token&quot;] = os.environ[&quot;POP_SECURITY_TOKEN&quot;]
+        /// signed_items = sorted(
+        ///     (k.lower(), v.strip())
+        ///     for k, v in headers.items()
+        ///     if k.lower() in (&quot;host&quot;, &quot;content-type&quot;) or k.lower().startswith(&quot;x-acs-&quot;)
+        /// )
+        /// canonical_headers = &quot;&quot;.join(k + &quot;:&quot; + v + &quot;\\n&quot; for k, v in signed_items)
+        /// signed_headers = &quot;;&quot;.join(k for k, _ in signed_items)
+        /// canonical_request = &quot;\\n&quot;.join((&quot;POST&quot;, path, &quot;&quot;, canonical_headers, signed_headers, payload_hash))
+        /// pop_signature = mac(os.environ[&quot;POP_ACCESS_KEY_SECRET&quot;], &quot;ACS3-HMAC-SHA256\\n&quot; + sha(canonical_request.encode(&quot;utf-8&quot;)))
+        /// headers[&quot;Authorization&quot;] = (
+        ///     &quot;ACS3-HMAC-SHA256 Credential=&quot; + os.environ[&quot;POP_ACCESS_KEY_ID&quot;]
+        ///     + &quot;,SignedHeaders=&quot; + signed_headers + &quot;,Signature=&quot; + pop_signature
+        /// )
+        /// connection = http.client.HTTPSConnection(host, timeout=120)
+        /// try:
+        ///     connection.request(&quot;POST&quot;, path, body=payload, headers=headers)
+        ///     response = connection.getresponse()
+        ///     print(&quot;HTTP&quot;, response.status, &quot;业务 RequestId:&quot;, request_id,
+        ///           &quot;POP RequestId:&quot;, response.getheader(&quot;x-acs-request-id&quot;))
+        ///     if &quot;text/event-stream&quot; in (response.getheader(&quot;content-type&quot;) or &quot;&quot;).lower():
+        ///         # 打印保留 SSE 空行；业务集成应按空行组装事件并检查 complete/error。
+        ///         while True:
+        ///             line = response.readline()
+        ///             if not line:
+        ///                 break
+        ///             print(line.decode(&quot;utf-8&quot;), end=&quot;&quot;)
+        ///     else:
+        ///         print(response.read().decode(&quot;utf-8&quot;))
+        /// finally:
+        ///     connection.close()
+        /// </c></pre>
+        /// <h2>5. 响应</h2>
+        /// <pre><code class="language-ts">interface MedicalResponse {
+        ///   requestId?: string;
+        ///   communication?: { requestId?: string; sessionId?: string; responseId?: number };
+        ///   data?: {
+        ///     messages?: Array&lt;{
+        ///       mimeType?: string;
+        ///       status?: string;
+        ///       content?: unknown;
+        ///       metaData?: {
+        ///         sourceSeq?: string; type?: string; barTitle?: string; content?: unknown;
+        ///         multiLoad?: Array&lt;{ type?: string; sourceSeq?: string; content?: unknown }&gt;;
+        ///       };
+        ///     }&gt;;
+        ///     // 可选业务调试信息，可为 null；内容以实际返回为准。
+        ///     debug?: unknown;
+        ///     extraInfo?: { inputResources?: Array&lt;{
+        ///       contentIndex?: number; type?: string; resourceId?: string; url?: string; fileName?: string;
+        ///     }&gt; };
+        ///   };
+        ///   audioFrames?: Array&lt;{
+        ///     type?: string; data?: string; last?: boolean; code?: string; message?: string; requestId?: string;
+        ///   }&gt;;
+        ///   errorCode?: string | number;
+        ///   errorMsg?: string;
+        ///   error?: { code?: string | number; message?: string; requestId?: string };
+        /// }
+        /// </c></pre>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>字段</th>
+        /// <th>类型</th>
+        /// <th>是否总有</th>
+        /// <th>默认值</th>
+        /// <th>说明</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>requestId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务关联号。POP 请求号见 x-acs-request-id。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>客户请求、会话与业务响应帧的关联信息。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.requestId/sessionId</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>与该业务请求及会话关联。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>communication.responseId</c></td>
+        /// <td>integer</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>业务响应帧标识。完整 JSON 聚合时可为 0，SSE 按接收顺序处理，编号无需连续。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>正文、过程或卡片消息，依据 mimeType 解析。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].mimeType</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>消息内容或过程类型。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].status</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>该条消息状态。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].content</c></td>
+        /// <td>JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>当前消息正文或结构化内容。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.messages[].metaData</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选的消息附加信息；当前模型不承诺返回医疗 Agent 的检索进度、来源列表或业务卡片。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.sourceSeq/type/barTitle/content</c></td>
+        /// <td>string 或 JSON</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>存在时按实际返回的标识、类型、标题和内容解释；不是本模型接口的固定必返字段。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>metaData.multiLoad</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>为兼容已有响应形状保留的可选列表，可为空或省略；当前模型不保证生成 Agent 业务卡片。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.debug</c></td>
+        /// <td>任意 JSON（含 null）</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>可选业务调试信息。是否返回、出现时机和内容按实际执行结果；不保证每轮或结束事件必有，也不用于判断业务完成。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>data.extraInfo.inputResources</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>有结果时提供输入资源处理信息。各项可含 contentIndex、type、resourceId、url 和 fileName。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>audioFrames</c></td>
+        /// <td>array</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>已开通对应输出时可能返回音频帧。各项可含 type、Base64 数据 data、末帧 last 或错误 code、message、requestId。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorCode</c></td>
+        /// <td>string 或 number</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>0 表示业务成功。非 0 时读取 errorMsg 或 error，SSE 同时处理 error 事件。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>errorMsg</c></td>
+        /// <td>string</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>服务返回的状态描述。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>error</c></td>
+        /// <td>object</td>
+        /// <td>否</td>
+        /// <td>—</td>
+        /// <td>结构化业务错误，按 code 判断。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>当前医疗模型推理主要返回模型回答正文，按 <c>mimeType=multi_load/iframe</c> 读取 <c>content</c>；SSE 中正文可以累计快照更新，完整 JSON 返回聚合后的正文。不要由可选 <c>metaData</c> 字段推断本接口提供医疗 Agent 的检索过程、资料来源或业务卡片。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td>一次完整 JSON 的成功示例</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>debug: null</c> 仅演示此可选字段的空值形状，不表示每次都会返回。客户端不应据此推定固定的调试子字段。</td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;communication&quot;: {
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;,
+        ///     &quot;responseId&quot;: 0
+        ///   },
+        ///   &quot;data&quot;: {
+        ///     &quot;messages&quot;: [
+        ///       {
+        ///         &quot;mimeType&quot;: &quot;multi_load/iframe&quot;,
+        ///         &quot;status&quot;: &quot;complete&quot;,
+        ///         &quot;content&quot;: &quot;请结合报告上的参考区间理解各项指标。&quot;,
+        ///         &quot;metaData&quot;: {
+        ///           &quot;multiLoad&quot;: []
+        ///         }
+        ///       }
+        ///     ],
+        ///     &quot;debug&quot;: null
+        ///   },
+        ///   &quot;errorCode&quot;: 0,
+        ///   &quot;errorMsg&quot;: &quot;success&quot;
+        /// }
+        /// </c></pre>
+        /// <para>SSE 示例</para>
+        /// <pre><code class="language-text">data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:0},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;processing&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// event:complete
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;,&quot;responseId&quot;:1},&quot;data&quot;:{&quot;messages&quot;:[{&quot;mimeType&quot;:&quot;multi_load/iframe&quot;,&quot;status&quot;:&quot;complete&quot;,&quot;content&quot;:&quot;请结合报告上的参考区间理解各项指标。&quot;,&quot;metaData&quot;:{&quot;multiLoad&quot;:[]}}]},&quot;errorCode&quot;:0,&quot;errorMsg&quot;:&quot;success&quot;}
+        /// </c></pre>
+        /// <para>SSE 按空行分隔事件。complete 可能携带最终正文，也可能携带空对象，先处理其中已有的业务数据再结束。正文累计快照按更新替换，不把快照重复拼接。流内收到 error、断开且缺少正常终帧、或收到业务错误时按失败处理。HTTP 请求号与业务请求号分别记录，便于联调排查。</para>
+        /// <h2>6. 错误与重试</h2>
+        /// <para>先检查 HTTP 状态。HTTP 200 时继续检查业务 errorCode 或结构化 error，SSE 还要读取流内事件至 complete 或 error。流开始后的错误可在 HTTP 200 的连接中通过 event:error 返回。</para>
+        /// <table>
+        /// <thead>
+        /// <tr>
+        /// <th>状况</th>
+        /// <th>处理</th>
+        /// </tr>
+        /// </thead>
+        /// <tbody><tr>
+        /// <td><c>INVALID_REQUEST</c>、<c>IMAGE_PROCESSING_ERROR</c>，HTTP 400</td>
+        /// <td>核对字段类型、会话、图片编码和媒体授权，修正请求。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>POP 鉴权错误，或 <c>AUTH_INVALID_KEY</c>、<c>AUTH_INVALID_SIGNATURE</c>、<c>AUTH_TIMESTAMP_EXPIRED</c>、<c>AUTH_NONCE_REPLAY</c>，业务网关 HTTP 401</td>
+        /// <td>按对应认证层核对凭据、正文哈希、时间戳与 nonce。签名已过期或 nonce 已使用时，为新尝试重新签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DIRECT_AGENT_FORBIDDEN</c>、<c>AUTH_APP_FORBIDDEN</c>、<c>AUTH_URI_FORBIDDEN</c>，HTTP 403</td>
+        /// <td>核对应用身份、接口权限及已开通的模型或 Agent。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_ACCESS_DENIED</c>，HTTP 403</td>
+        /// <td>核对会话与当前业务身份的归属，保持续聊身份一致，不使用其他用户的会话。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>ADMISSION_SERVICE_SUSPENDED</c>、<c>PLATFORM_ACCESS_DISABLED</c>、<c>AUTH_DISABLED</c>，HTTP 403</td>
+        /// <td>当前服务、接口或凭据不可用，联系服务方确认恢复或授权，勿持续重试。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>PAYLOAD_TOO_LARGE</c>，HTTP 413</td>
+        /// <td>缩小正文或图片，按服务约定的大小、像素和资源限制重新提交。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>SESSION_BUSY</c>、<c>SESSION_CONFLICT</c>，HTTP 409</td>
+        /// <td>等待在途请求结束，核对同一会话的身份和历史托管方后再调用。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>限流、配额或下游短时不可用，HTTP 429</td>
+        /// <td>区分可恢复的限流与需要处理授权或配额的情况。适用重试时采用退避，有可用 Retry-After 时采用其秒数。</td>
+        /// </tr>
+        /// <tr>
+        /// <td><c>DOWNSTREAM_TIMEOUT</c>，HTTP 504，或流内错误、超时、断线</td>
+        /// <td>记录业务请求号和 POP 请求号。重试前核对原请求的执行情况，新尝试使用新的时间戳、nonce 和签名。</td>
+        /// </tr>
+        /// <tr>
+        /// <td>失败 JSON 示例</td>
+        /// <td></td>
+        /// </tr>
+        /// </tbody></table>
+        /// <pre><code class="language-json">{
+        ///   &quot;error&quot;: {
+        ///     &quot;code&quot;: &quot;INVALID_REQUEST&quot;,
+        ///     &quot;message&quot;: &quot;请检查请求参数。&quot;,
+        ///     &quot;requestId&quot;: &quot;med-model-text-001&quot;
+        ///   }
+        /// }
+        /// </c></pre>
+        /// <para>流开始后的错误示例</para>
+        /// <pre><code class="language-text">event:error
+        /// data:{&quot;communication&quot;:{&quot;requestId&quot;:&quot;med-model-text-001&quot;},&quot;errorCode&quot;:&quot;DOWNSTREAM_TIMEOUT&quot;,&quot;errorMsg&quot;:&quot;downstream timeout&quot;}
+        /// </c></pre>
+        /// <para>新请求生成新的时间戳、nonce 和签名。请求号用于关联，重复使用同一个值可能再次执行请求。</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -473,6 +6981,10 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpenBenefits))
             {
                 body["openBenefits"] = request.OpenBenefits;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TenantName))
+            {
+                body["tenantName"] = request.TenantName;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
@@ -544,6 +7056,10 @@ namespace AlibabaCloud.SDK.QwenB2BMed20261201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OpenBenefits))
             {
                 body["openBenefits"] = request.OpenBenefits;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TenantName))
+            {
+                body["tenantName"] = request.TenantName;
             }
             Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
