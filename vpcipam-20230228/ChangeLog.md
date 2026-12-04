@@ -1,3 +1,7 @@
+2026-12-04 Version: 2.5.0
+- Support API UpdateIpamResourceCidr.
+
+
 2026-12-01 Version: 2.4.2
 - Update API CreateIpamScope: add request parameters VSwitchConflictDetection.
 - Update API ListIpamScopes: add response parameters Body.IpamScopes.$.VSwitchConflictDetection.
