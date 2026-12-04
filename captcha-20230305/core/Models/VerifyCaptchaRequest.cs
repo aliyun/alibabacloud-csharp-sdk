@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Captcha20230305.Models
 {
     public class VerifyCaptchaRequest : TeaModel {
         /// <summary>
+        /// <para>The verification parameter passed from the client.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>dsjidsjidsjkds*djsjdiskds</para>
         /// </summary>

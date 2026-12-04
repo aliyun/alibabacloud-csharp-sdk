@@ -18,7 +18,10 @@ namespace AlibabaCloud.SDK.Captcha20230305
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
-            this._endpointRule = "";
+            this._productId = "captcha";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
+            this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("captcha", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.Captcha20230305
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验证码验证</para>
+        /// <para>Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -81,7 +84,7 @@ namespace AlibabaCloud.SDK.Captcha20230305
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验证码验证</para>
+        /// <para>Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -123,7 +126,7 @@ namespace AlibabaCloud.SDK.Captcha20230305
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验证码验证</para>
+        /// <para>Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -141,7 +144,7 @@ namespace AlibabaCloud.SDK.Captcha20230305
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验证码验证</para>
+        /// <para>Verifies a CAPTCHA. This operation is deprecated. Use VerifyIntelligentCaptcha instead.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -159,7 +162,7 @@ namespace AlibabaCloud.SDK.Captcha20230305
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验证码验证</para>
+        /// <para>Intelligently verifies a CAPTCHA.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -205,7 +208,7 @@ namespace AlibabaCloud.SDK.Captcha20230305
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验证码验证</para>
+        /// <para>Intelligently verifies a CAPTCHA.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -251,7 +254,7 @@ namespace AlibabaCloud.SDK.Captcha20230305
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验证码验证</para>
+        /// <para>Intelligently verifies a CAPTCHA.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -269,7 +272,7 @@ namespace AlibabaCloud.SDK.Captcha20230305
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验证码验证</para>
+        /// <para>Intelligently verifies a CAPTCHA.</para>
         /// </summary>
         /// 
         /// <param name="request">

@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Captcha20230305.Models
 {
     public class VerifyIntelligentCaptchaRequest : TeaModel {
         /// <summary>
+        /// <para>The verification parameter passed from the client.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>dsjidsjidsjkds*djsjdiskds</para>
         /// </summary>
@@ -17,6 +19,12 @@ namespace AlibabaCloud.SDK.Captcha20230305.Models
         [Validation(Required=false)]
         public string CaptchaVerifyParam { get; set; }
 
+        /// <summary>
+        /// <para>The scene ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>abcdefgh</para>
+        /// </summary>
         [NameInMap("SceneId")]
         [Validation(Required=false)]
         public string SceneId { get; set; }

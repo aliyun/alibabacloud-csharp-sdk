@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Captcha20230305.Models
 {
     public class VerifyCaptchaResponseBody : TeaModel {
         /// <summary>
+        /// <para>The response code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>Success</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Captcha20230305.Models
         public string Code { get; set; }
 
         /// <summary>
+        /// <para>The response message. The value is success for a successful request.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>success</para>
         /// </summary>
@@ -35,11 +39,22 @@ namespace AlibabaCloud.SDK.Captcha20230305.Models
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
+        /// <summary>
+        /// <para>The returned result.</para>
+        /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
         public VerifyCaptchaResponseBodyResult Result { get; set; }
         public class VerifyCaptchaResponseBodyResult : TeaModel {
             /// <summary>
+            /// <para>The verification result. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><para>true: The verification is successful.</para>
+            /// </description></item>
+            /// <item><description><para>false: The verification failed.</para>
+            /// </description></item>
+            /// </list>
+            /// 
             /// <b>Example:</b>
             /// <para>true</para>
             /// </summary>
@@ -50,6 +65,8 @@ namespace AlibabaCloud.SDK.Captcha20230305.Models
         }
 
         /// <summary>
+        /// <para>Indicates whether the request is successful.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
