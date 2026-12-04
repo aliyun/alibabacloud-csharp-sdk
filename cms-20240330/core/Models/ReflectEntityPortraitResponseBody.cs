@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The inference answer.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The node pool uses pay-as-you-go elastic nodes</para>
+        /// <para>The node pool uses pay-as-you-go auto scaling nodes</para>
         /// </summary>
         [NameInMap("answer")]
         [Validation(Required=false)]
         public string Answer { get; set; }
 
         /// <summary>
-        /// <para>The evidence cited in the response.</para>
+        /// <para>The evidence cited in the answer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;memoryIds&quot;:[&quot;mem_01&quot;],&quot;mentalModelIds&quot;:[&quot;infrastructure&quot;],&quot;directiveNames&quot;:[]}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public ReflectEntityPortraitResponseBodyCitations Citations { get; set; }
         public class ReflectEntityPortraitResponseBodyCitations : TeaModel {
             /// <summary>
-            /// <para>The instructions cited in the response.</para>
+            /// <para>The names of the cited directives.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;prefer-spot&quot;]</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<string> MemoryIds { get; set; }
 
             /// <summary>
-            /// <para>The IDs of the cited portraits.</para>
+            /// <para>The IDs of the cited mental models.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;infrastructure&quot;]</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The structured output parsed according to the JSON Schema. This value is null if no structured output is available.</para>
+        /// <para>The structured answer parsed according to the JSON Schema. This value is null if no structured answer is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;summary&quot;:&quot;节点池使用按量付费弹性节点。&quot;}</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public Dictionary<string, object> StructuredOutput { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the response lacks supporting evidence.</para>
+        /// <para>Indicates whether the answer lacks supporting evidence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetRumSymbolicStackResponseBody : TeaModel {
         /// <summary>
-        /// <para>The column number restored by the JS SourceMap.</para>
+        /// <para>The column number restored by the JavaScript SourceMap.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? Column { get; set; }
 
         /// <summary>
-        /// <para>The line number restored by the JS SourceMap.</para>
+        /// <para>The line number restored by the JavaScript SourceMap.</para>
         /// 
         /// <b>Example:</b>
         /// <para>42</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? Line { get; set; }
 
         /// <summary>
-        /// <para>The list of symbolicated stack lines.</para>
+        /// <para>The list of stack trace lines after symbolication.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;\tat com.example.UserService.getUser(UserService.java:25)&quot;]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> Lines { get; set; }
 
         /// <summary>
-        /// <para>The symbol name restored by the JS SourceMap.</para>
+        /// <para>The symbol name restored by the JavaScript SourceMap.</para>
         /// 
         /// <b>Example:</b>
         /// <para>handleClick</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>request-1</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The source file path restored by the JS SourceMap.</para>
+        /// <para>The source file path restored by the JavaScript SourceMap.</para>
         /// 
         /// <b>Example:</b>
         /// <para>src/app.js</para>

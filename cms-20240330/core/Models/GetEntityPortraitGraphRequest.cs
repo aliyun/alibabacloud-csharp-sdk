@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetEntityPortraitGraphRequest : TeaModel {
         /// <summary>
-        /// <para>Returns only facts within a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</para>
+        /// <para>Filters facts by a specific cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>infrastructure</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string FactType { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of fact nodes to return. Default value: 1000. Maximum value: 1000. Edges exist only between the returned nodes. Pagination by using offset is not supported.</para>
+        /// <para>The maximum number of fact nodes to return. Default value: 1000. Maximum value: 1000. Edges exist only between the returned nodes. You cannot use offset for pagination.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by fact text.</para>
+        /// <para>The text used to filter facts.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Node pool</para>

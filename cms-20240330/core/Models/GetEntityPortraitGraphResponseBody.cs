@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetEntityPortraitGraphResponseBody : TeaModel {
         /// <summary>
-        /// <para>The edges between facts. The edges connect only the nodes returned in the current request.</para>
+        /// <para>The edges between facts. These edges connect only the nodes returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;id&quot;:&quot;edge_01&quot;,&quot;source&quot;:&quot;mem_01&quot;,&quot;target&quot;:&quot;mem_02&quot;,&quot;linkType&quot;:&quot;semantic&quot;,&quot;weight&quot;:0.8,&quot;entityName&quot;:&quot;nodepool&quot;}]</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<GetEntityPortraitGraphResponseBodyEdges> Edges { get; set; }
         public class GetEntityPortraitGraphResponseBodyEdges : TeaModel {
             /// <summary>
-            /// <para>The entity name on the relationship.</para>
+            /// <para>The name of the entity on the relationship.</para>
             /// 
             /// <b>Example:</b>
             /// <para>nodepool</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The actual maximum number of nodes returned in the current request.</para>
+        /// <para>The maximum number of nodes actually returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -112,6 +112,19 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Context { get; set; }
 
             /// <summary>
+            /// <para>The time when the fact was written. This value is null if the write time is not available.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-12-01T06:00:00Z</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("createdAt")]
+            [Validation(Required=false)]
+            public string CreatedAt { get; set; }
+
+            /// <summary>
             /// <para>The entities.</para>
             /// 
             /// <b>Example:</b>
@@ -122,7 +135,20 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Entities { get; set; }
 
             /// <summary>
-            /// <para>The fact type. The value is null if the node does not have a type.</para>
+            /// <para>The event date of the fact. This value is null if the event date is not available.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-12-01 06:00</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("eventDate")]
+            [Validation(Required=false)]
+            public string EventDate { get; set; }
+
+            /// <summary>
+            /// <para>The fact type. This value is null if the node does not have a type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>world</para>
@@ -155,7 +181,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Label { get; set; }
 
             /// <summary>
-            /// <para>The time when the fact was mentioned. The value is null if the mention time is not available.</para>
+            /// <para>The time when the fact was mentioned. This value is null if the mentioned time is not available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T06:00:00Z</para>
@@ -168,7 +194,20 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string MentionedAt { get; set; }
 
             /// <summary>
-            /// <para>The time when the fact occurred. The value is null if the occurrence time is not available.</para>
+            /// <para>The time when the fact occurrence ended. This value is null if the end time is not available.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-12-01T08:00:00Z</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("occurredEnd")]
+            [Validation(Required=false)]
+            public string OccurredEnd { get; set; }
+
+            /// <summary>
+            /// <para>The time when the fact occurred. This value is null if the occurrence time is not available.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T06:00:00Z</para>
@@ -203,7 +242,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The total number of facts that meet the filter conditions.</para>
+        /// <para>The total number of facts that match the filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>

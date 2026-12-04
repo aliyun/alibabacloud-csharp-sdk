@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class ReflectEntityPortraitRequest : TeaModel {
         /// <summary>
-        /// <para>Performs inference based on only one cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</para>
+        /// <para>Performs inference based on a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, observability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>infrastructure</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Dimension { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of tokens for the response. Default value: 3000.</para>
+        /// <para>The maximum number of tokens for the answer. Default value: 3000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3000</para>
@@ -30,18 +30,18 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public int? MaxTokens { get; set; }
 
         /// <summary>
-        /// <para>The question to infer.</para>
+        /// <para>The question for inference.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>What is the auto scaling policy for the node pool of this cluster?</para>
+        /// <para>What is the auto scaling policy for the node pool in this cluster?</para>
         /// </summary>
         [NameInMap("question")]
         [Validation(Required=false)]
         public string Question { get; set; }
 
         /// <summary>
-        /// <para>The JSON Schema that the response must conform to.</para>
+        /// <para>The required JSON Schema for the answer.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;summary&quot;:{&quot;type&quot;:&quot;string&quot;}}}</para>

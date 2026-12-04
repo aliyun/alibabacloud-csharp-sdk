@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public GetPrometheusViewResponseBodyPrometheusView PrometheusView { get; set; }
         public class GetPrometheusViewResponseBodyPrometheusView : TeaModel {
             /// <summary>
-            /// <para>The authentication-free read policy. IP CIDR blocks and VPC IDs are supported.</para>
+            /// <para>The password-free read policy, which supports CIDR blocks and VPC IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string AuthFreeReadPolicy { get; set; }
 
             /// <summary>
-            /// <para>The authentication token string.</para>
+            /// <para>The auth token string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eJxxxxxx</para>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string AuthToken { get; set; }
 
             /// <summary>
-            /// <para>The time when the instance was created. The time is in UTC+0 and in the yyyy-MM-ddTHH:mmZ format.</para>
+            /// <para>The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-08-10T02:07:53Z</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether authentication-free read is enabled.</para>
+            /// <para>Specifies whether password-free read is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? EnableAuthFreeRead { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the authentication token is enabled.</para>
+            /// <para>Specifies whether the auth token is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public bool? EnableAuthToken { get; set; }
 
             /// <summary>
-            /// <para>The dashboard URL.</para>
+            /// <para>The URL of the observability dashboard.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://xxxx">https://xxxx</a></para>
@@ -95,14 +95,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             [Validation(Required=false)]
             public string GrafanaInstanceId { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
-            /// <para>The name of the associated managed Grafana instance.</para>
+            /// <para>The name of the associated Managed Service for Grafana instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>gxxx</para>
             /// </summary>
             [NameInMap("grafanaInstanceName")]
             [Validation(Required=false)]
+            [Obsolete]
             public string GrafanaInstanceName { get; set; }
 
             /// <summary>
@@ -136,7 +139,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string HttpApiIntraUrl { get; set; }
 
             /// <summary>
-            /// <para>The instance type. The value is fixed as prom-view.</para>
+            /// <para>The instance type. Fixed value: prom-view.</para>
             /// 
             /// <b>Example:</b>
             /// <para>prom-view</para>
@@ -146,7 +149,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The billing type. The value is currently fixed as FREE.</para>
+            /// <para>The billing method. Fixed value: FREE.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FREE</para>
@@ -235,7 +238,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The public URL for remote read.</para>
+            /// <para>The public URL for Remote Read.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read">http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read</a></para>
@@ -245,7 +248,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string RemoteReadInterUrl { get; set; }
 
             /// <summary>
-            /// <para>The internal endpoint for remote read.</para>
+            /// <para>The internal URL for Remote Read.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-internal.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read">http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-internal.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read</a></para>
@@ -255,7 +258,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string RemoteReadInternalUrl { get; set; }
 
             /// <summary>
-            /// <para>The internal URL for remote read.</para>
+            /// <para>The internal URL for Remote Read.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-intranet.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read">http://workspace-default-cms-xxx-cn-hangzhou.cn-hangzhou-intranet.log.aliyuncs.com/prometheus/workspace-default-cms-xxx-cn-hangzhou/xxx/api/v1/read</a></para>
@@ -275,7 +278,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The resource type. The value is fixed as PrometheusView.</para>
+            /// <para>The resource type. Fixed value: PrometheusView.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RegistryModule</para>
@@ -285,7 +288,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string ResourceType { get; set; }
 
             /// <summary>
-            /// <para>The status of the backend data storage.</para>
+            /// <para>The backend data storage status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Pending2Running</para>
@@ -309,7 +312,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<GetPrometheusViewResponseBodyPrometheusViewTags> Tags { get; set; }
             public class GetPrometheusViewResponseBodyPrometheusViewTags : TeaModel {
                 /// <summary>
-                /// <para>The integration key of PagerDuty.</para>
+                /// <para>The integration key for PagerDuty.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>global_score_series</para>

@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Kind { get; set; }
 
         /// <summary>
-        /// <para>The time when the inspection occurred, in UTC. This parameter is used only for inspection. If you do not specify this parameter, the current server time is used. This parameter is ignored when arch is passed.</para>
+        /// <para>The inspection time in UTC. This parameter is used only for inspection. If not specified, the current server time is used. This parameter is ignored when arch is passed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-12-01T06:00:00Z</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>Reserved for compatibility. Architecture fact extraction is always completed before this call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet complete.</para>
+        /// <para>Retained for compatibility. Architecture fact extraction is always completed before the call returns, and summary refresh starts immediately. This field no longer delays these two steps. Default value: false. When a 200 status code is returned, the summary is usually not yet completed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? SyncIngest { get; set; }
 
         /// <summary>
-        /// <para>The title of the architecture document. This parameter is used only for arch and is ignored when inspection is passed.</para>
+        /// <para>The architecture document title. This parameter is used only for arch and is ignored when inspection is passed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Production cluster VPC planning</para>

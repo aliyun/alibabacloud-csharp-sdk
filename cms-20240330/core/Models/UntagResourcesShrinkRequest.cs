@@ -10,11 +10,10 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class UntagResourcesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to unbind all tags from the specified resource. Valid values:</para>
+        /// <para>Specifies whether to remove all tags from the specified resource. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Unbinds all tags.</description></item>
-        /// <item><description>false: Does not unbind all tags.
-        /// Default value: false.</description></item>
+        /// <item><description>false: No. This is the default value.</description></item>
+        /// <item><description>true: Yes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +43,8 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tag keys. You can unbind up to 20 tag keys.</para>
+        /// <para>The tag keys.</para>
+        /// <para>You can remove up to 20 tag keys.</para>
         /// </summary>
         [NameInMap("tagKey")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class GetRumSymbolFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The filter for the symbol file type. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and has a different value dimension from the fileKind parameter in the upload API GetRumSymbolFileParams. For example, uploading a dsym file (.dSYM.zip) corresponds to artifactType=dsym. Filtering by artifactType is not supported for standard symbol-zip files (.zip).</para>
+        /// <para>The symbol file type filter. Valid values: map, dsym, txt, so, sym, pdb, and json. This parameter is used for query filtering and has a different value dimension from the fileKind parameter in the upload API GetRumSymbolFileParams. For example, uploading a dsym file (.dSYM.zip) corresponds to artifactType=dsym. Filtering by artifactType is not supported for standard symbol-zip files (.zip).</para>
         /// 
         /// <b>Example:</b>
         /// <para>txt</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> Keywords { get; set; }
 
         /// <summary>
-        /// <para>The paged query token. When paging to the next page, specify the nextToken value returned in the previous response. The example value is for illustration only and cannot be used for actual queries.</para>
+        /// <para>The pagination token for a paged query. To query the next page, specify the nextToken value returned in the previous response. The example value is for illustration only and cannot be used for actual queries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>next</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The filter for the platform type. Valid values: web, miniapp, minigame, uniapp, android, ios, harmonyos, windows, macos, and linux.</para>
+        /// <para>The platform type filter. Valid values: web, miniapp, minigame, uniapp, android, ios, harmonyos, windows, macos, and linux.</para>
         /// 
         /// <b>Example:</b>
         /// <para>android</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ServiceId { get; set; }
 
         /// <summary>
-        /// <para>The filter for the application version number.</para>
+        /// <para>The application version filter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.0.0</para>

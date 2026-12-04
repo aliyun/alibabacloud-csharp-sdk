@@ -8558,7 +8558,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8603,7 +8603,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8648,7 +8648,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8672,7 +8672,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Deletes an architecture document based on the cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
+        /// <para>Deletes an architecture document by cognitive dimension and document name, and refreshes the portrait summary for the dimension.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15199,12 +15199,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the cognitive profile of an entity.</para>
+        /// <para>Retrieves the profile of an entity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</para>
+        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15250,12 +15250,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the cognitive profile of an entity.</para>
+        /// <para>Retrieves the profile of an entity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</para>
+        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15301,12 +15301,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the cognitive profile of an entity.</para>
+        /// <para>Retrieves the profile of an entity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</para>
+        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15325,12 +15325,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the cognitive profile of an entity.</para>
+        /// <para>Retrieves the profile of an entity.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary by dimension. Inspection texts are not included in the profile sections.</para>
+        /// <para>Reads the cognitive profile of an entity. The results provide the original architecture text, extraction progress, and summary for each dimension. The original inspection text is not included in the profile sections.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15349,12 +15349,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the fact graph of an entity portrait.</para>
+        /// <para>Retrieves the fact graph of an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// <para>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15412,12 +15412,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the fact graph of an entity portrait.</para>
+        /// <para>Retrieves the fact graph of an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// <para>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15475,12 +15475,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the fact graph of an entity portrait.</para>
+        /// <para>Retrieves the fact graph of an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// <para>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15499,12 +15499,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the fact graph of an entity portrait.</para>
+        /// <para>Retrieves the fact graph of an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Returns the fact nodes in an entity portrait and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
+        /// <para>Returns the fact nodes in an entity profile and the relationships between these nodes. You can filter the results by dimension, fact type, and text.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15528,7 +15528,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
+        /// <para>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15573,7 +15573,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
+        /// <para>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15618,7 +15618,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
+        /// <para>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15642,7 +15642,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Checks whether an entity portrait has been initialized and tracks the refresh progress of facts, documents, and dimensions.</para>
+        /// <para>Checks whether an entity portrait is initialized and the refresh progress of facts, documents, and dimensions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17959,7 +17959,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</para>
+        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18033,7 +18033,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</para>
+        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18107,7 +18107,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</para>
+        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18126,7 +18126,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users and supports filtering by platform, file type, version, and keywords.</para>
+        /// <para>Queries the symbol files uploaded by Real User Monitoring (RUM) users, and supports filtering by platform, file type, version, and keywords.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18145,7 +18145,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RUM symbolicated stack.</para>
+        /// <para>Retrieves the symbolicated stack trace for Real User Monitoring (RUM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18219,7 +18219,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RUM symbolicated stack.</para>
+        /// <para>Retrieves the symbolicated stack trace for Real User Monitoring (RUM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18293,7 +18293,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RUM symbolicated stack.</para>
+        /// <para>Retrieves the symbolicated stack trace for Real User Monitoring (RUM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18312,7 +18312,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the RUM symbolicated stack.</para>
+        /// <para>Retrieves the symbolicated stack trace for Real User Monitoring (RUM).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28413,12 +28413,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs inference based on an entity portrait.</para>
+        /// <para>Performs inference based on an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</para>
+        /// <para>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28476,12 +28476,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs inference based on an entity portrait.</para>
+        /// <para>Performs inference based on an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</para>
+        /// <para>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28539,12 +28539,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs inference based on an entity portrait.</para>
+        /// <para>Performs inference based on an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</para>
+        /// <para>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28563,12 +28563,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs inference based on an entity portrait.</para>
+        /// <para>Performs inference based on an entity profile.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Answers a question based on an entity portrait and returns the facts, portraits, and instructions cited in the response.</para>
+        /// <para>Answers questions based on an entity profile and returns the facts, mental models, and directives cited in the answer.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29275,7 +29275,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds tags from resources.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -29343,7 +29343,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds tags from resources.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -29411,7 +29411,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds tags from resources.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29430,7 +29430,7 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unbinds tags from resources.</para>
+        /// <para>Removes tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34848,7 +34848,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</para>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -34927,7 +34927,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</para>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35006,7 +35006,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</para>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -35030,7 +35030,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Writes inspection raw text or architecture documents to an entity profile. Fact extraction for architecture documents is completed before this call returns, and summary refresh starts immediately.</para>
+        /// <para>Writes inspection raw text or architecture documents to an entity profile. For architecture documents, fact extraction is completed before the call returns, and summary refresh starts immediately.</para>
         /// </description>
         /// 
         /// <param name="request">

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<string> Entities { get; set; }
 
             /// <summary>
-            /// <para>The fact type. This parameter is null if the evidence has no type.</para>
+            /// <para>The fact type. This value is null if the evidence has no type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>world</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Text { get; set; }
 
             /// <summary>
-            /// <para>The fact time. This parameter is null if the evidence has no time.</para>
+            /// <para>The fact timestamp. This value is null if the evidence has no timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-01T06:00:00Z</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The raw evidence chunks. This parameter is empty if need_raw_evidence is set to false.</para>
+        /// <para>The raw evidence chunks. This field is empty if need_raw_evidence is set to false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>

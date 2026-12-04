@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class DeleteEntityPortraitResponseBody : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the document is deleted.</para>
+        /// <para>Indicates whether the document is deleted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? Deleted { get; set; }
 
         /// <summary>
-        /// <para>The cognitive dimension ID.</para>
+        /// <para>The cognitive dimension identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>infrastructure</para>

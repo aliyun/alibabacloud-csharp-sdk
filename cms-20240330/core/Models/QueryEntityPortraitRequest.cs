@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
 {
     public class QueryEntityPortraitRequest : TeaModel {
         /// <summary>
-        /// <para>Restricts the search to a single cognitive dimension. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</para>
+        /// <para>Specifies the cognitive dimension to restrict the search. Valid values: user_input, infrastructure, compute, workload, delivery, dependency, security, resilience, and observability.</para>
         /// 
         /// <b>Example:</b>
         /// <para>infrastructure</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? NeedRawEvidence { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to truncate data by time. If set to true, data is truncated by time. By default, time is only used for sorting and weighting.</para>
+        /// <para>Specifies whether to truncate results by time. If set to true, results are truncated by time. By default, only time-based sorting and weighting are applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Pods remain in the Pending state after the node pool elastically scales out</para>
+        /// <para>Pods remain in the Pending state after the node pool scales out</para>
         /// </summary>
         [NameInMap("symptom")]
         [Validation(Required=false)]

@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public long? Size { get; set; }
 
             /// <summary>
-            /// <para>The source of the symbol file. The current query API only returns symbol files uploaded by users, which is fixed to user. The value system is reserved for platform internal system symbol sources.</para>
+            /// <para>The source of the symbol file. The current query API returns only symbol files uploaded by users, which is fixed to user. The value system is reserved for platform internal system symbol sources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public bool? HasMore { get; set; }
 
         /// <summary>
-        /// <para>The token for querying the next page. The example value is for illustration only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.</para>
+        /// <para>The pagination token for the next page. The example value is for illustration only and cannot be used for actual queries. To query the next page, use the actual value returned in the response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>next</para>

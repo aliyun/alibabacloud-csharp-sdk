@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The form upload URL for directly uploading symbol files to OSS.</para>
+        /// <para>The form upload URL for directly uploading the symbol file to OSS.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://bucket.oss-cn-hangzhou.aliyuncs.com">https://bucket.oss-cn-hangzhou.aliyuncs.com</a></para>
