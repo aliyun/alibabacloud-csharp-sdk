@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 {
     public class DescribeScheduledTaskExecutionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code of the operation.</para>
+        /// <para>The status code of the API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -26,6 +26,16 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         [Validation(Required=false)]
         public List<DescribeScheduledTaskExecutionsResponseBodyExecutions> Executions { get; set; }
         public class DescribeScheduledTaskExecutionsResponseBodyExecutions : TeaModel {
+            /// <summary>
+            /// <para>The ID of the agent pinned for the current execution. This value is an empty string for historical records.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>ag-260612-001</para>
+            /// </summary>
+            [NameInMap("AgentId")]
+            [Validation(Required=false)]
+            public string AgentId { get; set; }
+
             /// <summary>
             /// <para>The number of task artifacts.</para>
             /// 
@@ -54,7 +64,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public string ContentType { get; set; }
 
                 /// <summary>
-                /// <para>The OSS pre-signed download URL.</para>
+                /// <para>The presigned OSS download URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://bucket.oss-cn-hangzhou.aliyuncs.com/">https://bucket.oss-cn-hangzhou.aliyuncs.com/</a>...</para>
@@ -64,7 +74,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public string DownloadUrl { get; set; }
 
                 /// <summary>
-                /// <para>The file name.</para>
+                /// <para>The name of the file.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>screenshot.png</para>
@@ -74,7 +84,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The file size in bytes.</para>
+                /// <para>The size of the file in bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1024</para>
@@ -84,7 +94,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public long? Size { get; set; }
 
                 /// <summary>
-                /// <para>The upload time in ISO 8601 format.</para>
+                /// <para>The upload time in ISO-8601 format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-08-05T10:00:00+08:00</para>
@@ -176,6 +186,16 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string ScheduledId { get; set; }
 
             /// <summary>
+            /// <para>The ID of the session. Multiple executions within the same session share the context.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>ses-260612-001</para>
+            /// </summary>
+            [NameInMap("SessionId")]
+            [Validation(Required=false)]
+            public string SessionId { get; set; }
+
+            /// <summary>
             /// <para>The start time.</para>
             /// 
             /// <b>Example:</b>
@@ -196,6 +216,16 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string Status { get; set; }
 
             /// <summary>
+            /// <para>The task digest.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Open the album and delete two screenshots</para>
+            /// </summary>
+            [NameInMap("TaskDigest")]
+            [Validation(Required=false)]
+            public string TaskDigest { get; set; }
+
+            /// <summary>
             /// <para>The ID of the scheduled task execution record.</para>
             /// 
             /// <b>Example:</b>
@@ -208,7 +238,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of results returned in this request.</para>
+        /// <para>The maximum number of entries read in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -218,7 +248,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The message returned by the API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success.</para>
@@ -228,7 +258,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page.</para>
+        /// <para>The token for the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6kU****</para>
@@ -238,7 +268,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9A51B1DF-96FF-3BCC-B08C-783161D3****</para>
@@ -248,7 +278,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of results returned.</para>
+        /// <para>The number of entries returned in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 {
     public class CreateScheduledTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code of the API operation.</para>
+        /// <para>The API status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The message returned by the API operation.</para>
+        /// <para>The message returned by the API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success.</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public List<CreateScheduledTaskResponseBodyTasks> Tasks { get; set; }
         public class CreateScheduledTaskResponseBodyTasks : TeaModel {
             /// <summary>
-            /// <para>The list of batch delivery results for the scheduled tasks of instances.</para>
+            /// <para>The list of batch delivery results for the scheduled task across instances.</para>
             /// </summary>
             [NameInMap("InstanceResults")]
             [Validation(Required=false)]

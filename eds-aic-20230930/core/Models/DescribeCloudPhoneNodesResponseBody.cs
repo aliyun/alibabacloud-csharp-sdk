@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 {
     public class DescribeCloudPhoneNodesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries per page in a paging query.</para>
+        /// <para>The maximum number of entries per page for a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -53,9 +53,9 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             /// <summary>
             /// <para>The status of the bandwidth plan. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: Initialized.</description></item>
-            /// <item><description>1: Normal.</description></item>
-            /// <item><description>2: Deleted.</description></item>
+            /// <item><description>0: initializing</description></item>
+            /// <item><description>1: normal</description></item>
+            /// <item><description>2: deleted</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             }
 
             /// <summary>
-            /// <para>The order source. A value of CLOUDPHONE indicates an AI cloud phone.</para>
+            /// <para>The source of the order. A value of CLOUDPHONE indicates an AI cloud phone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CLOUDPHONE</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string NodeName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the package.</para>
+            /// <para>The ID of the plan.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cmag-bp19i1yxu60r7twy****</para>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string PackageId { get; set; }
 
             /// <summary>
-            /// <para>The number of instances provisioned under the cloud phone matrix.</para>
+            /// <para>The number of instances in the cloud phone matrix.</para>
             /// 
             /// <b>Example:</b>
             /// <para>25</para>
@@ -304,14 +304,14 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public int? PhoneCount { get; set; }
 
             /// <summary>
-            /// <para>The dedicated internal storage information.</para>
+            /// <para>The independent device storage information.</para>
             /// </summary>
             [NameInMap("PhoneDataInfo")]
             [Validation(Required=false)]
             public DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo PhoneDataInfo { get; set; }
             public class DescribeCloudPhoneNodesResponseBodyNodeModelPhoneDataInfo : TeaModel {
                 /// <summary>
-                /// <para>The ID of the dedicated internal storage.</para>
+                /// <para>The ID of the independent device storage.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pd-dhusabisshj****</para>
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
                 public string PhoneDataId { get; set; }
 
                 /// <summary>
-                /// <para>The storage capacity of the dedicated internal storage. Unit: GiB.</para>
+                /// <para>The storage capacity of the independent device storage. Unit: GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -373,7 +373,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string ServerType { get; set; }
 
             /// <summary>
-            /// <para>The size of the shared internal storage. Unit: GiB.</para>
+            /// <para>The size of the shared device storage. Unit: GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -454,7 +454,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries.</para>
+        /// <para>The total count.</para>
         /// 
         /// <b>Example:</b>
         /// <para>31</para>

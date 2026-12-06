@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The message returned by the API operation.</para>
+        /// <para>The message returned by the API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Success.</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             /// <item><description>COMPLETED: The task is completed.</description></item>
             /// <item><description>FAILED: The task failed.</description></item>
             /// <item><description>TIMEOUT: The task execution timed out.</description></item>
-            /// <item><description>CALL_FOR_USER: The task is waiting for user action.</description></item>
+            /// <item><description>CALL_FOR_USER: Waiting for user operations.</description></item>
             /// <item><description>PAUSING: The task is being paused.</description></item>
             /// <item><description>PAUSED: The task is paused.</description></item>
             /// <item><description>CANCELLING: The task is being canceled.</description></item>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string CurrentStatus { get; set; }
 
             /// <summary>
-            /// <para>The Mobile node ID.</para>
+            /// <para>The mobile node ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acp-ek65k51zoxia3x8xz</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The user prompt in natural language based on which the agent performs operations.</para>
+            /// <para>The user prompt in natural language. The agent performs operations based on this prompt.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Download DingTalk from the app store</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 {
     public class DescribeCloudPhoneNodesRequest : TeaModel {
         /// <summary>
-        /// <para>The instance ID of the bandwidth plan.</para>
+        /// <para>The bandwidth plan instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cbwp-bp17psa7fhxqmm*****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string BizRegionId { get; set; }
 
         /// <summary>
-        /// <para>The billing method. Only the subscription billing method is supported.</para>
+        /// <para>The billing method. Currently, only subscription is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PrePaid</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to obtain more results.</para>
+        /// <para>The pagination token for the next query. If a query does not return all results, the returned NextToken is not empty. You can use the returned NextToken in a subsequent query to retrieve more results.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6l5V9uONHqPtDLM2U8s****</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string ServerType { get; set; }
 
         /// <summary>
-        /// <para>The field used for sorting. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.</para>
+        /// <para>The sort field. A value of CreationTime indicates the creation time, and a value of ExpiredTime indicates the expiration time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CreationTime</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The tags of the node.</para>
+        /// <para>The node tags.</para>
         /// </summary>
         [NameInMap("Tags")]
         [Validation(Required=false)]

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in this request.</para>
+        /// <para>The maximum number of results to return.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The token that specifies the starting position for the current read operation. An empty value indicates that the read operation starts from the beginning.</para>
+        /// <para>The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6kU+SQXzm0H9mu/FiSc****</para>
@@ -66,6 +66,16 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         [Validation(Required=false)]
         public List<DescribeScheduledTasksResponseBodyTasks> Tasks { get; set; }
         public class DescribeScheduledTasksResponseBodyTasks : TeaModel {
+            /// <summary>
+            /// <para>The agent ID configured for the scheduled task. An empty string is returned if no agent ID is configured for existing tasks.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>agt-custom-001</para>
+            /// </summary>
+            [NameInMap("AgentId")]
+            [Validation(Required=false)]
+            public string AgentId { get; set; }
+
             /// <summary>
             /// <para>The cron expression.</para>
             /// 
@@ -97,7 +107,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The list of bound instance IDs.</para>
+            /// <para>The list of associated instance IDs.</para>
             /// </summary>
             [NameInMap("InstanceIds")]
             [Validation(Required=false)]

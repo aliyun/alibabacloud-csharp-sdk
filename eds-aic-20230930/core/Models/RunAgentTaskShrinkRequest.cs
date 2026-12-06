@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 {
     public class RunAgentTaskShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The region ID of the Mobile node.</para>
+        /// <para>The region ID of the mobile node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string BizRegionId { get; set; }
 
         /// <summary>
-        /// <para>The list of Mobile node IDs. A single request supports up to 100 nodes.</para>
+        /// <para>The list of mobile node IDs. A single request supports up to 100 nodes.</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? MaxSteps { get; set; }
 
         /// <summary>
-        /// <para>The runtime configuration that carries the runtime parameters such as skills for the current task.</para>
+        /// <para>The runtime configuration that contains the runtime parameters for the current task, such as skills.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;Skills&quot;:[&quot;sk-abc&quot;,&quot;sk-def&quot;]}</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string RunConfigShrink { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to write the task artifacts to the user&quot;s OSS.</para>
+        /// <para>Specifies whether to write the task artifacts to your OSS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public bool? SaveArtifacts { get; set; }
 
         /// <summary>
-        /// <para>The scheduling plan ID. If specified, the execute record is associated with the corresponding scheduled node to facilitate aggregate query by scheduling dimension aggregation.</para>
+        /// <para>The scheduling plan ID. If specified, the execution record is associated with the corresponding scheduled task to facilitate aggregation by scheduling dimension.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sch-260625-pbj2****</para>
@@ -67,14 +67,14 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string ScheduleId { get; set; }
 
         /// <summary>
-        /// <para>The Targets array. Each element is an object that contains InstanceId and SessionId.</para>
+        /// <para>The target array. Each element is an object that contains InstanceId and SessionId.</para>
         /// </summary>
         [NameInMap("Targets")]
         [Validation(Required=false)]
         public List<RunAgentTaskShrinkRequestTargets> Targets { get; set; }
         public class RunAgentTaskShrinkRequestTargets : TeaModel {
             /// <summary>
-            /// <para>The Mobile node ID, such as acp-xxx.</para>
+            /// <para>The mobile node ID, such as acp-xxx.</para>
             /// 
             /// <b>Example:</b>
             /// <para>acp-5hh4a31emkt6u****</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         }
 
         /// <summary>
-        /// <para>The task configuration ID used to trigger a task with the specified configuration.</para>
+        /// <para>The task configuration ID. This ID is used to trigger a task with the specified configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tsk-260625-49be****</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string TaskConfigId { get; set; }
 
         /// <summary>
-        /// <para>The timeout period for the task in seconds. Valid values: 300 to 3600. Default value: 3600.</para>
+        /// <para>The task timeout period in seconds. Valid values: 300 to 3600. Default value: 3600.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3600</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? TimeoutSeconds { get; set; }
 
         /// <summary>
-        /// <para>The user prompt in natural language based on which the agent performs operations.</para>
+        /// <para>The user prompt in natural language. The agent performs operations based on this prompt.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Download DingTalk from the app store</para>

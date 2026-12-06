@@ -40,6 +40,16 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public ModifyScheduledTaskRequestRunConfig RunConfig { get; set; }
         public class ModifyScheduledTaskRequestRunConfig : TeaModel {
             /// <summary>
+            /// <para>The custom agent ID. After modification, the value overwrites run_config and changes the agent that executes the scheduled task.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>agt-0hbe4n5gm9uc*****</para>
+            /// </summary>
+            [NameInMap("AgentId")]
+            [Validation(Required=false)]
+            public string AgentId { get; set; }
+
+            /// <summary>
             /// <para>The JSON string of extended parameters.</para>
             /// 
             /// <b>Example:</b>
@@ -60,7 +70,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
             public int? MaxSteps { get; set; }
 
             /// <summary>
-            /// <para>The list of skill IDs. You can specify up to one skill ID. The value overwrites aim_task_config.run_config after the modification.</para>
+            /// <para>The list of skill IDs. A maximum of one skill ID is supported. After modification, the value overwrites aim_task_config.run_config.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;sk-abc&quot;]</para>
@@ -96,7 +106,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string ScheduledId { get; set; }
 
         /// <summary>
-        /// <para>The status toggle. Valid values: ACTIVE and DISABLED.</para>
+        /// <para>The status switch. Valid values: ACTIVE, DISABLED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ACTIVE</para>
@@ -130,7 +140,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <para>The user prompt.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Execute daily data synchronization task</para>
+        /// <para>Execute the daily data synchronization task</para>
         /// </summary>
         [NameInMap("UserPrompt")]
         [Validation(Required=false)]

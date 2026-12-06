@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Automatically reply to DingTalk messages</para>
+        /// <para>Auto-reply to DingTalk messages</para>
         /// </summary>
         [NameInMap("TaskName")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
 {
     public class DescribeScheduledTaskExecutionsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the time range in ISO 8601 format.</para>
+        /// <para>The end time of the time range in ISO-8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-06-12T23:59:59</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return per request. Default value: 20. Maximum value: 100.</para>
+        /// <para>The maximum number of entries to return per request. Default value: 20. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Leave this parameter empty for the first request.</para>
+        /// <para>The pagination token. Do not specify this parameter for the first request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6kU****</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string ScheduledId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the time range in ISO 8601 format.</para>
+        /// <para>The start time of the time range in ISO-8601 format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-06-01T00:00:00</para>

@@ -52,6 +52,16 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public CreateScheduledTaskRequestRunConfig RunConfig { get; set; }
         public class CreateScheduledTaskRequestRunConfig : TeaModel {
             /// <summary>
+            /// <para>The custom agent ID. This parameter specifies the agent to use for each trigger. If you do not specify this parameter, the official mobile_use_agent is used by default.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>agt-0muk99r30hc7*****</para>
+            /// </summary>
+            [NameInMap("AgentId")]
+            [Validation(Required=false)]
+            public string AgentId { get; set; }
+
+            /// <summary>
             /// <para>The JSON string of extended parameters.</para>
             /// 
             /// <b>Example:</b>
@@ -98,7 +108,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Automatically reply to DingTalk messages</para>
+        /// <para>Auto-reply to DingTalk messages</para>
         /// </summary>
         [NameInMap("TaskName")]
         [Validation(Required=false)]

@@ -8338,7 +8338,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</para>
+        /// <para>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8428,7 +8428,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</para>
+        /// <para>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8518,7 +8518,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</para>
+        /// <para>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8536,7 +8536,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (cloud phone server) is a logical resource management unit that represents a physical server instance. The physical server can be divided into multiple independently running cloud phone instances, which share the underlying compute, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that you can create varies based on the configuration.</para>
+        /// <para>Queries the details of cloud phone matrices. In the Wuying Cloud Phone system, a matrix (Cloud Phone Server) is a logical resource management unit that represents a physical server instance. This physical server can be divided into multiple independently running cloud phone instances, which share the underlying computing, storage, and network resources of the matrix. Creating a matrix is equivalent to obtaining a physical server, on which you can create the corresponding cloud phone instances. The number of cloud phone instances that can be created varies based on the configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11430,7 +11430,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution records of an agent scheduled task.</para>
+        /// <para>Queries the execution records of scheduled tasks for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11496,7 +11496,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution records of an agent scheduled task.</para>
+        /// <para>Queries the execution records of scheduled tasks for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11562,7 +11562,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution records of an agent scheduled task.</para>
+        /// <para>Queries the execution records of scheduled tasks for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11580,7 +11580,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution records of an agent scheduled task.</para>
+        /// <para>Queries the execution records of scheduled tasks for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11598,7 +11598,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of scheduled tasks for an agent.</para>
+        /// <para>Queries the list of scheduled tasks for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11668,7 +11668,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of scheduled tasks for an agent.</para>
+        /// <para>Queries the list of scheduled tasks for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11738,7 +11738,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of scheduled tasks for an agent.</para>
+        /// <para>Queries the list of scheduled tasks for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11756,7 +11756,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of scheduled tasks for an agent.</para>
+        /// <para>Queries the list of scheduled tasks for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17318,7 +17318,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a scheduled task for an agent.</para>
+        /// <para>Modifies a scheduled task for an agent.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -17394,7 +17394,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a scheduled task for an agent.</para>
+        /// <para>Modifies a scheduled task for an agent.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -17470,7 +17470,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a scheduled task for an agent.</para>
+        /// <para>Modifies a scheduled task for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17488,7 +17488,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a scheduled task for an agent.</para>
+        /// <para>Modifies a scheduled task for an agent.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19810,7 +19810,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an agent on a Mobile node to execute an AI automation task.</para>
+        /// <para>Triggers an agent on a mobile node to execute AI automation tasks.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -19894,7 +19894,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an agent on a Mobile node to execute an AI automation task.</para>
+        /// <para>Triggers an agent on a mobile node to execute AI automation tasks.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -19978,7 +19978,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an agent on a Mobile node to execute an AI automation task.</para>
+        /// <para>Triggers an agent on a mobile node to execute AI automation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19996,7 +19996,7 @@ namespace AlibabaCloud.SDK.Eds_aic20230930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers an agent on a Mobile node to execute an AI automation task.</para>
+        /// <para>Triggers an agent on a mobile node to execute AI automation tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">

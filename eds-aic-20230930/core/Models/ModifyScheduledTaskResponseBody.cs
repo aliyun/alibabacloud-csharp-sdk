@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Eds_aic20230930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of update results.</para>
+        /// <para>The list of modification results.</para>
         /// </summary>
         [NameInMap("Tasks")]
         [Validation(Required=false)]
         public List<ModifyScheduledTaskResponseBodyTasks> Tasks { get; set; }
         public class ModifyScheduledTaskResponseBodyTasks : TeaModel {
             /// <summary>
-            /// <para>The list of results for batch delivery of scheduled tasks to instances.</para>
+            /// <para>The list of batch delivery results for instance scheduled tasks.</para>
             /// </summary>
             [NameInMap("InstanceResults")]
             [Validation(Required=false)]
