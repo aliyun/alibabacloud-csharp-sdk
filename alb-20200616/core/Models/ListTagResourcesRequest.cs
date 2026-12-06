@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 {
     public class ListTagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The number of entries per page. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
+        /// <para>The number of entries to return per page in a paginated query. Valid values: <b>1</b> to <b>100</b>. Default value: <b>20</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token that is used in the next request to retrieve a new page of results. Valid values:</para>
+        /// <para>The pagination token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>You do not need to specify this parameter for the first request.</description></item>
-        /// <item><description>You must specify the token that is obtained from the previous query as the value of <b>NextToken</b>.</description></item>
+        /// <item><description>Leave this parameter empty for the first query or when no subsequent query is available.</description></item>
+        /// <item><description>If a subsequent query is available, set this parameter to the <b>NextToken</b> value returned by the previous API call.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The resource IDs.</para>
+        /// <para>The ID of the resource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acl-123</para>
@@ -44,12 +44,16 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Valid values:</para>
+        /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>acl</b>: an access control list (ACL)</description></item>
-        /// <item><description><b>loadbalancer</b>: an Application Load Balancer (ALB) instance</description></item>
-        /// <item><description><b>securitypolicy</b>: a security policy</description></item>
-        /// <item><description><b>servergroup</b>: a server group</description></item>
+        /// <item><description><para><b>acl</b>: Access control.</para>
+        /// </description></item>
+        /// <item><description><para><b>loadbalancer</b>: Application load balancing instance.</para>
+        /// </description></item>
+        /// <item><description><para><b>securitypolicy</b>: Security policy.</para>
+        /// </description></item>
+        /// <item><description><para><b>servergroup</b>: Server group.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -62,6 +66,9 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 
         /// <summary>
         /// <para>The tags.</para>
+        /// <remarks>
+        /// <para>You must specify at least one of the <b>ResourceId</b> and <b>Tag</b> parameters.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -71,7 +78,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public List<ListTagResourcesRequestTag> Tag { get; set; }
         public class ListTagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. The tag key can be up to 128 characters in length and cannot start with <c>acs:</c> or <c>aliyun</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key. The key can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>env</para>
@@ -81,7 +88,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. The tag value can be up to 128 characters in length and cannot start with <c>acs:</c> or <c>aliyun</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value. The value can be up to 128 characters in length. It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>product</para>

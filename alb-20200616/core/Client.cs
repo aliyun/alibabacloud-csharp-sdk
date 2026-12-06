@@ -3850,7 +3850,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes health check templates.</para>
+        /// <para>Deletes the specified health check templates in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3900,7 +3900,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes health check templates.</para>
+        /// <para>Deletes the specified health check templates in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3950,7 +3950,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes health check templates.</para>
+        /// <para>Deletes the specified health check templates in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3968,7 +3968,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes health check templates.</para>
+        /// <para>Deletes the specified health check templates in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9874,7 +9874,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags of resources.</para>
+        /// <para>Queries the tags of specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9932,7 +9932,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags of resources.</para>
+        /// <para>Queries the tags of specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9990,7 +9990,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags of resources.</para>
+        /// <para>Queries the tags of specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10008,7 +10008,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags of resources.</para>
+        /// <para>Queries the tags of specified resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12038,7 +12038,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Adds tags to a specified resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12088,7 +12088,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Adds tags to a specified resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12138,7 +12138,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Adds tags to a specified resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12156,7 +12156,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to resources.</para>
+        /// <para>Adds tags to a specified resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12174,7 +12174,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from resources.</para>
+        /// <para>Deletes the tags configured on a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12232,7 +12232,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from resources.</para>
+        /// <para>Deletes the tags configured on a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12290,7 +12290,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from resources.</para>
+        /// <para>Deletes the tags configured on a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12308,7 +12308,7 @@ namespace AlibabaCloud.SDK.Alb20200616
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes tags from resources.</para>
+        /// <para>Deletes the tags configured on a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12638,6 +12638,190 @@ namespace AlibabaCloud.SDK.Alb20200616
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UpdateAclAttributeWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
+        /// <item><description>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
+        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
+        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateAddressIpVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAddressIpVersionResponse
+        /// </returns>
+        public UpdateAddressIpVersionResponse UpdateAddressIpVersionWithOptions(UpdateAddressIpVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AddressIpVersion))
+            {
+                query["AddressIpVersion"] = request.AddressIpVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoadBalancerId))
+            {
+                query["LoadBalancerId"] = request.LoadBalancerId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAddressIpVersion",
+                Version = "2020-06-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAddressIpVersionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
+        /// <item><description>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
+        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
+        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateAddressIpVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAddressIpVersionResponse
+        /// </returns>
+        public async Task<UpdateAddressIpVersionResponse> UpdateAddressIpVersionWithOptionsAsync(UpdateAddressIpVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AddressIpVersion))
+            {
+                query["AddressIpVersion"] = request.AddressIpVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoadBalancerId))
+            {
+                query["LoadBalancerId"] = request.LoadBalancerId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAddressIpVersion",
+                Version = "2020-06-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAddressIpVersionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
+        /// <item><description>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
+        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
+        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateAddressIpVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAddressIpVersionResponse
+        /// </returns>
+        public UpdateAddressIpVersionResponse UpdateAddressIpVersion(UpdateAddressIpVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateAddressIpVersionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Changes the IP address version of an Application Load Balancing (ALB) instance from IPv4 single-stack to IPv4/IPv6 dual-stack, or from dual-stack to IPv4 single-stack.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <list type="bullet">
+        /// <item><description>Only Standard Edition and WAF-enhanced instances that use the new architecture (ALB on NLB) are supported. The instance must be in the <c>Active</c> state and have a normal business status (<c>Normal</c>).</description></item>
+        /// <item><description>When you change the IP address version to dual-stack, the vSwitches associated with the instance in each zone must be configured with an IPv6 CIDR block and have sufficient available IPv6 addresses.</description></item>
+        /// <item><description>When you change the IP address version to IPv4 single-stack, the instance must not be associated with a server group that has IPv6 enabled. If IPv6 public network access is enabled for the instance, the instance must use the pay-as-you-go billing method, and the IPv6 gateway of the VPC to which the instance belongs must be available and have a normal business status. The change releases the IPv6 address and the enabled IPv6 Internet bandwidth of the instance, and removes the AAAA record of the domain name. IPv6 clients can no longer access the instance over IPv6.</description></item>
+        /// <item><description>When the IP address version is actually changed, the system executes the change asynchronously and returns a <c>JobId</c>. Call the <a href="https://api.aliyun.com/document/Alb/2020-06-16/ListAsynJobs">ListAsynJobs</a> operation to query the task status. If the target version is the same as the current version after the verification passes, the operation directly returns a success response without creating an asynchronous task.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// UpdateAddressIpVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAddressIpVersionResponse
+        /// </returns>
+        public async Task<UpdateAddressIpVersionResponse> UpdateAddressIpVersionAsync(UpdateAddressIpVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateAddressIpVersionWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -14779,7 +14963,7 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateServerGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the server group configurations are not immediately updated. The update task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</para>
+        /// <para>The <b>UpdateServerGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</para>
         /// <list type="bullet">
         /// <item><description>If the server group configurations are in the <b>Configuring</b> state, the configurations are being updated.</description></item>
         /// <item><description>If the server group configurations are in the <b>Available</b> state, the configurations are updated.</description></item>
@@ -14823,6 +15007,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpVersionAffinityMode))
             {
                 query["IpVersionAffinityMode"] = request.IpVersionAffinityMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Ipv6Enabled))
+            {
+                query["Ipv6Enabled"] = request.Ipv6Enabled;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scheduler))
             {
@@ -14882,7 +15070,7 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateServerGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the server group configurations are not immediately updated. The update task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</para>
+        /// <para>The <b>UpdateServerGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</para>
         /// <list type="bullet">
         /// <item><description>If the server group configurations are in the <b>Configuring</b> state, the configurations are being updated.</description></item>
         /// <item><description>If the server group configurations are in the <b>Available</b> state, the configurations are updated.</description></item>
@@ -14926,6 +15114,10 @@ namespace AlibabaCloud.SDK.Alb20200616
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IpVersionAffinityMode))
             {
                 query["IpVersionAffinityMode"] = request.IpVersionAffinityMode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Ipv6Enabled))
+            {
+                query["Ipv6Enabled"] = request.Ipv6Enabled;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Scheduler))
             {
@@ -14985,7 +15177,7 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateServerGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the server group configurations are not immediately updated. The update task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</para>
+        /// <para>The <b>UpdateServerGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</para>
         /// <list type="bullet">
         /// <item><description>If the server group configurations are in the <b>Configuring</b> state, the configurations are being updated.</description></item>
         /// <item><description>If the server group configurations are in the <b>Available</b> state, the configurations are updated.</description></item>
@@ -15012,7 +15204,7 @@ namespace AlibabaCloud.SDK.Alb20200616
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The <b>UpdateServerGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the server group configurations are not immediately updated. The update task runs in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</para>
+        /// <para>The <b>UpdateServerGroupAttribute</b> operation is asynchronous. After you send the request, the system returns a request ID, but the configurations of the server group are not immediately updated. The update task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/213627.html">ListServerGroups</a> operation to query the update status of the server group configurations:</para>
         /// <list type="bullet">
         /// <item><description>If the server group configurations are in the <b>Configuring</b> state, the configurations are being updated.</description></item>
         /// <item><description>If the server group configurations are in the <b>Available</b> state, the configurations are updated.</description></item>

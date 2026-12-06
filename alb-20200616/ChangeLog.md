@@ -1,3 +1,8 @@
+2026-12-06 Version: 1.4.0
+- Support API UpdateAddressIpVersion.
+- Update API UpdateServerGroupAttribute: add request parameters Ipv6Enabled.
+
+
 2026-11-27 Version: 1.3.4
 - Generated csharp 2020-06-16 for Alb.
 

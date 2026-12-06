@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
     public class UpdateServerGroupAttributeRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.</para>
         /// <remarks>
         /// <para>If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</para>
         /// </remarks>
@@ -24,12 +24,12 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The graceful connection break configuration.</para>
-        /// <para>After the graceful connection break is enabled, load balancing allows existing connections to be normally transmitted within a specified period after a backend server is removed or a health check is failed.</para>
+        /// <para>The connection draining configuration.</para>
+        /// <para>After you enable connection draining, load balancing enables normal transmission of existing connections within a specified period of time after a backend server is removed or a health check fails.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Basic Edition instances do not support connection draining. Only Standard Edition and WAF-enhanced Edition instances support this feature.</description></item>
-        /// <item><description>Server group types that support connection draining include server type and IP type. Function Compute type is not supported.</description></item>
+        /// <item><description>Basic Edition instances do not support connection draining. Only Standard Edition and WAF-enhanced Edition instances support it.</description></item>
+        /// <item><description>Server groups of the server type and IP type support connection draining. Function Compute types do not support it.</description></item>
         /// </list>
         /// </remarks>
         /// </summary>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public UpdateServerGroupAttributeRequestConnectionDrainConfig ConnectionDrainConfig { get; set; }
         public class UpdateServerGroupAttributeRequestConnectionDrainConfig : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to enable connection draining. Valid values:</para>
+            /// <para>Specifies whether to enable connection draining.</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: enables connection draining.</description></item>
             /// <item><description><b>false</b>: disables connection draining.</description></item>
@@ -65,18 +65,18 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to enable cross-zone load balancing for the server group. Valid values:</para>
+        /// <para>Specifies whether to enable cross-AZ load balancing for the server group. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: enables cross-zone load balancing (default).</para>
+        /// <item><description><para><b>true</b>: enables cross-AZ load balancing (default).</para>
         /// </description></item>
-        /// <item><description><para><b>false</b>: disables cross-zone load balancing.</para>
+        /// <item><description><para><b>false</b>: disables cross-AZ load balancing.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Basic Edition instances do not support server groups with cross-zone load balancing disabled. Only Standard Edition and WAF-enhanced Edition instances support this feature.</description></item>
-        /// <item><description>Server group types that support disabling cross-zone load balancing include server type and IP type. Function Compute type is not supported.</description></item>
-        /// <item><description>Session persistence cannot be enabled when cross-zone load balancing is disabled.</description></item>
+        /// <item><description>Basic Edition instances do not support attaching server groups with cross-AZ load balancing disabled. Only Standard Edition and WAF-enhanced Edition instances support it.</description></item>
+        /// <item><description>Server groups of the server type and IP type support disabling cross-AZ load balancing. Function Compute types do not support it.</description></item>
+        /// <item><description>When cross-AZ load balancing is disabled, session persistence cannot be enabled.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -88,10 +88,10 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public bool? CrossZoneEnabled { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform only a dry run. Valid values:</para>
+        /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: performs only a dry run and does not modify resources. The system checks the required parameters, request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</description></item>
-        /// <item><description><b>false</b> (default): performs a dry run and sends the actual request. If the request passes the dry run, an HTTP <c>2xx</c> status code is returned and the operation is performed.</description></item>
+        /// <item><description><b>true</b>: prechecks the request without modifying the resources. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the <c>DryRunOperation</c> error code is returned.</description></item>
+        /// <item><description><b>false</b> (default): sends the request. If the request passes the precheck, the HTTP <c>2xx</c> status code is returned and the operation is performed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -103,27 +103,24 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 
         /// <summary>
         /// <para>The health check configuration struct.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>true</para>
         /// </summary>
         [NameInMap("HealthCheckConfig")]
         [Validation(Required=false)]
         public UpdateServerGroupAttributeRequestHealthCheckConfig HealthCheckConfig { get; set; }
         public class UpdateServerGroupAttributeRequestHealthCheckConfig : TeaModel {
             /// <summary>
-            /// <para>The list of status codes that indicate a successful health check.</para>
+            /// <para>The list of normal status codes for health checks.</para>
             /// </summary>
             [NameInMap("HealthCheckCodes")]
             [Validation(Required=false)]
             public List<string> HealthCheckCodes { get; set; }
 
             /// <summary>
-            /// <para>The port of the backend server that is used for health checks.</para>
+            /// <para>The port of the backend server for the health check.</para>
             /// <para>Valid values: <b>0</b> to <b>65535</b>.</para>
-            /// <para>A value of <b>0</b> indicates that the port of the backend server is used for health checks.</para>
+            /// <para>A value of <b>0</b> indicates that the port of the backend server is used for the health check.</para>
             /// <remarks>
-            /// <para>The parameter settings take effect only when <b>HealthCheckEnabled</b> is set to <b>true</b> for the server group.</para>
+            /// <para>The parameter settings take effect only when <b>HealthCheckEnabled</b> is <b>true</b> for the current server group.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -150,19 +147,19 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             /// <summary>
             /// <para>The domain name that is used for health checks.</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Internal IP address of the backend server</b> (default): The internal IP address of the backend server is used as the domain name for health checks.</para>
+            /// <item><description><para><b>Use the internal IP address of the backend server</b> (default): The internal IP address of the backend server is used as the domain name for health checks.</para>
             /// </description></item>
-            /// <item><description><para><b>Custom domain name</b>: Enter a domain name.</para>
+            /// <item><description><para><b>Specify a domain name</b>: Enter a domain name.</para>
             /// <list type="bullet">
             /// <item><description><para>The domain name must be 1 to 80 characters in length.</para>
             /// </description></item>
             /// <item><description><para>It can contain lowercase letters, digits, hyphens (-), and periods (.).</para>
             /// </description></item>
-            /// <item><description><para>It must contain at least one period (.), and the period (.) cannot be at the beginning or end.</para>
+            /// <item><description><para>It must contain at least one period (.), and cannot start or end with a period (.).</para>
             /// </description></item>
             /// <item><description><para>The rightmost domain label can contain only letters, and cannot contain digits or hyphens (-).</para>
             /// </description></item>
-            /// <item><description><para>The domain name cannot start or end with a hyphen (-).</para>
+            /// <item><description><para>It cannot start or end with a hyphen (-).</para>
             /// </description></item>
             /// </list>
             /// </description></item>
@@ -179,7 +176,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string HealthCheckHost { get; set; }
 
             /// <summary>
-            /// <para>The HTTP version that is used for health checks. Valid values:</para>
+            /// <para>The HTTP version for health checks. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>HTTP1.0</b></description></item>
             /// <item><description><b>HTTP1.1</b></description></item>
@@ -196,10 +193,10 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string HealthCheckHttpVersion { get; set; }
 
             /// <summary>
-            /// <para>The interval between two consecutive health checks. Unit: seconds. </para>
+            /// <para>The time interval for the health check. Unit: seconds. </para>
             /// <para>Valid values: <b>1</b> to <b>50</b>.</para>
             /// <remarks>
-            /// <para>The parameter settings take effect only when <b>HealthCheckEnabled</b> is set to <b>true</b> for the server group.</para>
+            /// <para>The parameter settings take effect only when <b>HealthCheckEnabled</b> is <b>true</b> for the current server group.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -212,11 +209,11 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             /// <summary>
             /// <para>The HTTP method that is used for health checks. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>GET</b>: If the length of the response message exceeds 8 KB, the message is truncated. However, the health check result is not affected.</para>
+            /// <item><description><para><b>GET</b>: If the length of the response packet exceeds 8 KB, the packet is truncated. However, the truncation does not affect the health check result.</para>
             /// </description></item>
-            /// <item><description><para><b>POST</b>: The POST method is used by default for gRPC listener health checks.</para>
+            /// <item><description><para><b>POST</b>: By default, gRPC listeners use the POST method for health checks.</para>
             /// </description></item>
-            /// <item><description><para><b>HEAD</b>: The HEAD method is used by default for HTTP and HTTPS listener health checks.</para>
+            /// <item><description><para><b>HEAD</b>: By default, HTTP and HTTPS listeners use the HEAD method for health checks.</para>
             /// </description></item>
             /// </list>
             /// <remarks>
@@ -231,10 +228,10 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string HealthCheckMethod { get; set; }
 
             /// <summary>
-            /// <para>The path that is used for health checks.</para>
-            /// <para>The path must be 1 to 80 characters in length, and can contain only letters, digits, the characters <c>-/.%?#&amp;=</c>, and the extension characters <c>_;~!()*[]@$^:\&quot;,+</c>. The path must start with a forward slash.</para>
+            /// <para>The path of the forwarding rule for the health check.</para>
+            /// <para>The value must be 1 to 80 characters in length and can contain only letters, digits, and the following special characters: <c>-/.%?#&amp;=</c> and <c>_;~!()*[]@$^:\&quot;,+</c>. The URL must start with <c>/</c>.</para>
             /// <remarks>
-            /// <para>This parameter takes effect only when <b>HealthCheckEnabled</b> is set to <b>true</b> and the <b>HealthCheckProtocol</b> settings are <b>HTTP</b> or <b>HTTPS</b> for the server group.</para>
+            /// <para>This parameter takes effect only when <b>HealthCheckEnabled</b> is <b>true</b> and <b>HealthCheckProtocol</b> is set to <b>HTTP</b> or <b>HTTPS</b> for the current server group.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -245,11 +242,11 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string HealthCheckPath { get; set; }
 
             /// <summary>
-            /// <para>The protocol that is used for health checks. Valid values:</para>
+            /// <para>The health check protocol. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>HTTP</b>: sends HEAD or GET requests for browser impersonation to check whether the server application is healthy.</para>
+            /// <item><description><para><b>HTTP</b>: sends HEAD or GET requests for impersonation of browser access behavior to check whether the server application is healthy.</para>
             /// </description></item>
-            /// <item><description><para><b>HTTPS</b>: sends HEAD or GET requests for browser impersonation to check whether the server application is healthy. (Data encryption makes it more secure than HTTP.)</para>
+            /// <item><description><para><b>HTTPS</b>: sends HEAD or GET requests for impersonation of browser access behavior to check whether the server application is healthy. (Data is encrypted, making it more secure than HTTP.)</para>
             /// </description></item>
             /// <item><description><para><b>TCP</b>: sends SYN handshake packets to check whether the server port is alive.</para>
             /// </description></item>
@@ -265,10 +262,10 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string HealthCheckProtocol { get; set; }
 
             /// <summary>
-            /// <para>The timeout period to accept a response from a health check. If the backend ECS instance does not respond correctly within the specified time, the health check is failed. Unit: seconds.</para>
+            /// <para>The timeout period to accept a response from a health check. If the backend ECS instance does not respond correctly within the specified time, the health check is determined as failed. Unit: seconds.</para>
             /// <para>Valid values: <b>1</b> to <b>300</b>.</para>
             /// <remarks>
-            /// <para>The parameter settings take effect only when <b>HealthCheckEnabled</b> is set to <b>true</b> for the server group.</para>
+            /// <para>The parameter settings take effect only when <b>HealthCheckEnabled</b> is <b>true</b> for the current server group.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -305,7 +302,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         /// <summary>
         /// <para>The IP version affinity mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>NonAffinity (default): no affinity mode.</description></item>
+        /// <item><description>NonAffinity (default): non-affinity mode.</description></item>
         /// <item><description>Affinity: affinity mode.</description></item>
         /// </list>
         /// <para>This parameter takes effect only when Ipv6Enabled is set to true.</para>
@@ -318,10 +315,17 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public string IpVersionAffinityMode { get; set; }
 
         /// <summary>
+        /// <para>Specifies whether to enable IPv6.</para>
+        /// </summary>
+        [NameInMap("Ipv6Enabled")]
+        [Validation(Required=false)]
+        public bool? Ipv6Enabled { get; set; }
+
+        /// <summary>
         /// <para>The scheduling algorithm. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Wrr</b>: weighted round-robin. Backend servers with higher weights receive more requests.</description></item>
-        /// <item><description><b>Wlc</b>: weighted least connections. Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If backend servers have the same weight, the server with the fewest connections receives more requests.</description></item>
+        /// <item><description><b>Wlc</b>: weighted least connections. Requests are distributed based on the weights and actual loads (number of connections) of backend servers. If the weights are the same, backend servers with fewer connections receive more requests.</description></item>
         /// <item><description><b>Sch</b>: consistent hashing. Requests with the same hash factor are scheduled to the same backend server. If the UchConfig parameter is not configured, the default hash factor is the source IP address, and requests from the same source IP address are distributed to the same backend server. If the UchConfig parameter is configured, the hash factor is the URL parameter, and requests with the same URL parameter are distributed to the same backend server.</description></item>
         /// </list>
         /// 
@@ -344,8 +348,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public string ServerGroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the server group.</para>
-        /// <para>The name must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and spaces. It must start with a letter or a digit.</para>
+        /// <para>The name of the server group. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), underscores (_), hyphens (-), and spaces. It must start with a letter, a Chinese character, or a digit.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -355,7 +358,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public string ServerGroupName { get; set; }
 
         /// <summary>
-        /// <para>This parameter is applicable only to ALB Ingress scenarios and specifies the name of the <c>K8s Service</c> that corresponds to the server group.</para>
+        /// <para>The name of the <c>K8s Service</c> that corresponds to the server group. This parameter applies only to ALB Ingress scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test2</para>
@@ -366,12 +369,12 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 
         /// <summary>
         /// <para>The slow start configuration.</para>
-        /// <para>After slow start is enabled, newly added backend servers in the backend server group are warmed up within the specified time period, and the number of requests forwarded to the servers increases linearly.</para>
+        /// <para>After you enable slow start, the number of requests forwarded to newly added backend servers in the backend server group linearly increases within the specified warm-up period.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Basic Edition instances do not support slow start. Only Standard Edition and WAF-enhanced Edition instances support this feature.</description></item>
-        /// <item><description>Server group types that support slow start include server type and IP type. Function Compute type is not supported.</description></item>
-        /// <item><description>Slow start can be enabled only when the backend scheduling algorithm is weighted round-robin polling.</description></item>
+        /// <item><description>Basic Edition instances do not support slow start. Only Standard Edition and WAF-enhanced Edition instances support it.</description></item>
+        /// <item><description>Server groups of the server type and IP type support slow start. Function Compute types do not support it.</description></item>
+        /// <item><description>Slow start can only be enabled when the backend scheduling algorithm is the weighted round-robin algorithm.</description></item>
         /// </list>
         /// </remarks>
         /// </summary>
@@ -391,7 +394,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public int? SlowStartDuration { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable slow start. Valid values:</para>
+            /// <para>Specifies whether to enable slow start.</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: enables slow start.</description></item>
             /// <item><description><b>false</b>: disables slow start.</description></item>
@@ -414,7 +417,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public UpdateServerGroupAttributeRequestStickySessionConfig StickySessionConfig { get; set; }
         public class UpdateServerGroupAttributeRequestStickySessionConfig : TeaModel {
             /// <summary>
-            /// <para>The cookie configured on the server.</para>
+            /// <para>The cookie that is configured on the server.</para>
             /// <para>The cookie must be 1 to 200 characters in length, and can contain only ASCII letters and digits. It cannot contain commas (,), semicolons (;), or spaces, and cannot start with a dollar sign ($).</para>
             /// <remarks>
             /// <para>This parameter takes effect only when <b>StickySessionEnabled</b> is set to <b>true</b> and <b>StickySessionType</b> is set to <b>Server</b> for the server group.</para>
@@ -444,8 +447,8 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             /// <summary>
             /// <para>Specifies whether to enable session persistence. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: enables session persistence.</description></item>
-            /// <item><description><b>false</b>: disables session persistence.</description></item>
+            /// <item><description><b>true</b>: yes.</description></item>
+            /// <item><description><b>false</b>: no.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -456,15 +459,15 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public bool? StickySessionEnabled { get; set; }
 
             /// <summary>
-            /// <para>The method that is used to handle cookies. Valid values:</para>
+            /// <para>The processing method for the Cookie. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Insert</b>: inserts a cookie.
-            /// When a client accesses the server for the first time, load balancing inserts a cookie (SERVERID) into the HTTP or HTTPS response. The next time the client accesses the server with this cookie, the load balancing service forwards the request to the recorded backend server.</description></item>
-            /// <item><description><b>Server</b>: rewrites a cookie.
-            /// When ALB detects a user-defined cookie, it rewrites the original cookie. The next time the client accesses the server with the new cookie, ALB forwards the request to the recorded backend server.</description></item>
+            /// <item><description><b>Insert</b>: inserts a Cookie.
+            /// When a client accesses for the first time, load balancing inserts a Cookie into the returned request (that is, inserts SERVERID into the HTTP or HTTPS response packet). The next time the client accesses with this Cookie, load balancing forwards the request to the previously recorded backend server.</description></item>
+            /// <item><description><b>Server</b>: rewrites a Cookie.
+            /// When load balancing detects a user-defined Cookie, it rewrites the original Cookie. The next time the client accesses with the new Cookie, load balancing forwards the request to the previously recorded backend server.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>This parameter takes effect only when <b>StickySessionEnabled</b> is set to <b>true</b> for the server group.</para>
+            /// <para>This parameter takes effect only when <b>StickySessionEnabled</b> is <b>true</b> for the current server group.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -508,7 +511,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to enable backend keep-alive. Valid values:</para>
+        /// <para>Specifies whether to enable backend keep-alive.</para>
         /// <list type="bullet">
         /// <item><description><para><b>true</b>: enables backend keep-alive.</para>
         /// </description></item>

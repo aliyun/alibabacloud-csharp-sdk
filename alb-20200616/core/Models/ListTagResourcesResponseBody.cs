@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 {
     public class ListTagResourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries returned per page in a paginated query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token. It can be used in the next request to retrieve a new page of results. Valid values:</para>
+        /// <para>The pagination token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next page exists.</description></item>
-        /// <item><description>If a value is returned for <b>NextToken</b>, the value is the token that determines the start point of the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is available.</description></item>
+        /// <item><description>If <b>NextToken</b> is returned, the value indicates the token for the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,36 +37,40 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>593B0448-D13E-4C56-AC0D-FDF0FDE0E9A3</para>
+        /// <para>593B0448-D13E-4C56-AC0D-FDF0FD******</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The tags that match the specified keys and values.</para>
+        /// <para>The tags that match the specified tag keys and tag values.</para>
         /// </summary>
         [NameInMap("TagResources")]
         [Validation(Required=false)]
         public List<ListTagResourcesResponseBodyTagResources> TagResources { get; set; }
         public class ListTagResourcesResponseBodyTagResources : TeaModel {
             /// <summary>
-            /// <para>The resource ID.</para>
+            /// <para>The ID of the resource.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>d-2ze1ot4ah7xjyv0d****</para>
+            /// <para>alb-gws76zijb0******</para>
             /// </summary>
             [NameInMap("ResourceId")]
             [Validation(Required=false)]
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The type of the resource. Valid values:</para>
+            /// <para>The resource type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>acl</b>: an ACL</description></item>
-            /// <item><description><b>loadbalancer</b>: an ALB instance</description></item>
-            /// <item><description><b>securitypolicy</b>: a security policy</description></item>
-            /// <item><description><b>servergroup</b>: a server group</description></item>
+            /// <item><description><para><b>acl</b>: Access control.</para>
+            /// </description></item>
+            /// <item><description><para><b>loadbalancer</b>: Application load balancing instance.</para>
+            /// </description></item>
+            /// <item><description><para><b>securitypolicy</b>: Security policy.</para>
+            /// </description></item>
+            /// <item><description><para><b>servergroup</b>: Server group.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

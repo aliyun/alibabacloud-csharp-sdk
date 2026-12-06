@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 {
     public class UnTagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to remove all tags from the specified resource. Valid values:</para>
+        /// <para>Specifies whether to unbind all tags from the resource. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b></description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><b>true</b>: Unbinds all tags from the resource.</description></item>
+        /// <item><description><b>false</b> (default): Does not unbind all tags from the resource.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,23 +24,27 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public bool? All { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the resources from which you want to remove tags.</para>
+        /// <para>The IDs of the resources from which to delete tags.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>acl-123</para>
+        /// <para>[&quot;acl-eo60p****7qf4a79nn&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Valid values:</para>
+        /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>acl</b>: an access control list (ACL)</description></item>
-        /// <item><description><b>loadbalancer</b>: an Application Load Balancer (ALB) instance</description></item>
-        /// <item><description><b>securitypolicy</b>: a security policy</description></item>
-        /// <item><description><b>servergroup</b>: a server group</description></item>
+        /// <item><description><para><b>acl</b>: access control</para>
+        /// </description></item>
+        /// <item><description><para><b>loadbalancer</b>: application load balancing instance</para>
+        /// </description></item>
+        /// <item><description><para><b>securitypolicy</b>: security policy</para>
+        /// </description></item>
+        /// <item><description><para><b>servergroup</b>: server group</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,17 +56,17 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags that you want to remove.</para>
+        /// <para>The list of tags to delete.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test</para>
+        /// <para>[{&quot;Key&quot;:&quot;purpose&quot;,&quot;Value&quot;:&quot;codexcheck&quot;}]</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<UnTagResourcesRequestTag> Tag { get; set; }
         public class UnTagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag that you want to remove. The tag key can be up to 128 characters in length, and cannot contain <c>http://</c> or <c>https://</c>. The tag key cannot start with <c>acs:</c> or <c>aliyun</c>.</para>
+            /// <para>The key of the tag to delete. The key can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>env</para>
@@ -72,7 +76,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag that you want to remove. The tag value can be up to 128 characters in length, and cannot contain <c>http://</c> or <c>https://</c>. The tag value cannot start with <c>acs:</c> or <c>aliyun</c>.</para>
+            /// <para>The value of the tag to delete. The value can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>product</para>
@@ -84,7 +88,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         }
 
         /// <summary>
-        /// <para>The keys of the tags that you want to remove.</para>
+        /// <para>The list of tag keys to delete.</para>
         /// </summary>
         [NameInMap("TagKey")]
         [Validation(Required=false)]

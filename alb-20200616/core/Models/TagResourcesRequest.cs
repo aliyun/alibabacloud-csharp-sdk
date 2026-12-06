@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
 {
     public class TagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The resource IDs.</para>
+        /// <para>The resource ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,15 +21,15 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public List<string> ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The type of the resource. Valid values:</para>
+        /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>acl</b>: an access control list (ACL)</para>
+        /// <item><description><para><b>acl</b>: Access control.</para>
         /// </description></item>
-        /// <item><description><para><b>loadbalancer</b>: an Application Load Balancer (ALB) instance</para>
+        /// <item><description><para><b>loadbalancer</b>: Application Load Balancing instance.</para>
         /// </description></item>
-        /// <item><description><para><b>securitypolicy</b>: a security policy</para>
+        /// <item><description><para><b>securitypolicy</b>: Security policy.</para>
         /// </description></item>
-        /// <item><description><para><b>servergroup</b>: a server group</para>
+        /// <item><description><para><b>servergroup</b>: Server group.</para>
         /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key. The tag key can be up to 128 characters in length and cannot start with <c>acs:</c> or <c>aliyun</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag key. It can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>env</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Alb20200616.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. The tag value can be up to 128 characters in length and cannot start with <c>acs:</c> or <c>aliyun</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value. It can be up to 128 characters in length and cannot start with <c>aliyun</c> or <c>acs:</c>. It cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>product</para>
