@@ -3777,8 +3777,13 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the POC feature trial.</para>
+        /// <para>Enables the trial of the POC feature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (<c>default_version</c>) is not supported. Before you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation and check the <c>Edition</c> response parameter to determine whether the current instance meets the requirements.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreatePocFunctionRequest
@@ -3831,8 +3836,13 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the POC feature trial.</para>
+        /// <para>Enables the trial of the POC feature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (<c>default_version</c>) is not supported. Before you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation and check the <c>Edition</c> response parameter to determine whether the current instance meets the requirements.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreatePocFunctionRequest
@@ -3885,8 +3895,13 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the POC feature trial.</para>
+        /// <para>Enables the trial of the POC feature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (<c>default_version</c>) is not supported. Before you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation and check the <c>Edition</c> response parameter to determine whether the current instance meets the requirements.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreatePocFunctionRequest
@@ -3903,8 +3918,13 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the POC feature trial.</para>
+        /// <para>Enables the trial of the POC feature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only WAF editions that support the POC feature can call this operation, such as the Pro, Business, and Enterprise editions of the subscription billing method. The pay-as-you-go edition (<c>default_version</c>) is not supported. Before you call this operation, you can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation and check the <c>Edition</c> response parameter to determine whether the current instance meets the requirements.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreatePocFunctionRequest
@@ -3921,15 +3941,15 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.</para>
+        /// <para>Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <b>RegionId</b>. If a pay-as-you-go instance already exists, call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.</para>
+        /// <para>Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <b>RegionId</b>. If a pay-as-you-go instance exists, you can call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.</para>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreatePostpaidInstanceRequest
         /// </param>
         /// <param name="runtime">
@@ -3939,9 +3959,15 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
         /// <returns>
         /// CreatePostpaidInstanceResponse
         /// </returns>
-        public CreatePostpaidInstanceResponse CreatePostpaidInstanceWithOptions(CreatePostpaidInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public CreatePostpaidInstanceResponse CreatePostpaidInstanceWithOptions(CreatePostpaidInstanceRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreatePostpaidInstanceShrinkRequest request = new CreatePostpaidInstanceShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SaleSpec))
+            {
+                request.SaleSpecShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SaleSpec, "SaleSpec", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
@@ -3950,6 +3976,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceManagerResourceGroupId))
             {
                 query["ResourceManagerResourceGroupId"] = request.ResourceManagerResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaleSpecShrink))
+            {
+                query["SaleSpec"] = request.SaleSpecShrink;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -3972,15 +4002,15 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.</para>
+        /// <para>Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <b>RegionId</b>. If a pay-as-you-go instance already exists, call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.</para>
+        /// <para>Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <b>RegionId</b>. If a pay-as-you-go instance exists, you can call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.</para>
         /// </description>
         /// 
-        /// <param name="request">
+        /// <param name="tmpReq">
         /// CreatePostpaidInstanceRequest
         /// </param>
         /// <param name="runtime">
@@ -3990,9 +4020,15 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
         /// <returns>
         /// CreatePostpaidInstanceResponse
         /// </returns>
-        public async Task<CreatePostpaidInstanceResponse> CreatePostpaidInstanceWithOptionsAsync(CreatePostpaidInstanceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        public async Task<CreatePostpaidInstanceResponse> CreatePostpaidInstanceWithOptionsAsync(CreatePostpaidInstanceRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
-            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreatePostpaidInstanceShrinkRequest request = new CreatePostpaidInstanceShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.SaleSpec))
+            {
+                request.SaleSpecShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.SaleSpec, "SaleSpec", "json");
+            }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
@@ -4001,6 +4037,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceManagerResourceGroupId))
             {
                 query["ResourceManagerResourceGroupId"] = request.ResourceManagerResourceGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SaleSpecShrink))
+            {
+                query["SaleSpec"] = request.SaleSpecShrink;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -4023,12 +4063,12 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.</para>
+        /// <para>Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <b>RegionId</b>. If a pay-as-you-go instance already exists, call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.</para>
+        /// <para>Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <b>RegionId</b>. If a pay-as-you-go instance exists, you can call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4046,12 +4086,12 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Web Application Firewall (WAF) 3.0 pay-as-you-go instance.</para>
+        /// <para>Creates a Web Application Firewall (WAF) 3.0 (pay-as-you-go) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Each Alibaba Cloud account can have only one WAF instance in the same region (the Chinese mainland or outside the Chinese mainland). Before calling this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <b>RegionId</b>. If a pay-as-you-go instance already exists, call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance already exists, unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after the existing instance is released or unsubscribed.</para>
+        /// <para>Each Alibaba Cloud account can have only one WAF instance in a single region (the Chinese mainland or outside the Chinese mainland). Before you call this operation, call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to check whether a WAF instance already exists in the region specified by <b>RegionId</b>. If a pay-as-you-go instance exists, you can call the <a href="https://help.aliyun.com/document_detail/2834183.html">ReleaseInstance</a> operation to release it. If a subscription instance exists, you must unsubscribe from it in the WAF console. You can create a new pay-as-you-go instance only after you release or unsubscribe from the existing instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4701,7 +4741,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).</para>
+        /// <para>Cancels cloud native mode. Only ECS and CLB are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4767,7 +4807,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).</para>
+        /// <para>Cancels cloud native mode. Only ECS and CLB are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4833,7 +4873,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).</para>
+        /// <para>Cancels cloud native mode. Only ECS and CLB are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4851,7 +4891,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes a cloud service from Web Application Firewall (WAF). This operation currently supports only Elastic Compute Service (ECS) and Classic Load Balancer (CLB).</para>
+        /// <para>Cancels cloud native mode. Only ECS and CLB are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15141,7 +15181,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).</para>
+        /// <para>Queries all log fields supported by Simple Log Service for WAF.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15209,7 +15249,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).</para>
+        /// <para>Queries all log fields supported by Simple Log Service for WAF.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15277,7 +15317,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).</para>
+        /// <para>Queries all log fields supported by Simple Log Service for WAF.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15295,7 +15335,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all log fields supported by Simple Log Service for Web Application Firewall (WAF).</para>
+        /// <para>Queries all log fields supported by Simple Log Service for WAF.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -35981,7 +36021,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a cloud service that is connected to WAF.</para>
+        /// <para>Modifies the configuration of a cloud service that is added to WAF.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -36053,7 +36093,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a cloud service that is connected to WAF.</para>
+        /// <para>Modifies the configuration of a cloud service that is added to WAF.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -36125,7 +36165,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a cloud service that is connected to WAF.</para>
+        /// <para>Modifies the configuration of a cloud service that is added to WAF.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36143,7 +36183,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the configuration of a cloud service that is connected to WAF.</para>
+        /// <para>Modifies the configuration of a cloud service that is added to WAF.</para>
         /// </summary>
         /// 
         /// <param name="request">

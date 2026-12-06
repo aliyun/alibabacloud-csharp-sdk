@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;product\&quot;:\&quot;waf\&quot;}</para>
+        /// <para>{&quot;product&quot;:&quot;waf&quot;}</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]

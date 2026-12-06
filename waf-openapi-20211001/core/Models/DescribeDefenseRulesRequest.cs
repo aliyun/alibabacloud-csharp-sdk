@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;name\&quot;:\&quot;IPblock_20220822_10\&quot;,\&quot;scene\&quot;:\&quot;custom_acl\&quot;,\&quot;templateId\&quot;:5327}</para>
+        /// <para>{&quot;name&quot;:&quot;IPblock_20220822_10&quot;,&quot;scene&quot;:&quot;custom_acl&quot;,&quot;templateId&quot;:5327}</para>
         /// </summary>
         [NameInMap("Query")]
         [Validation(Required=false)]

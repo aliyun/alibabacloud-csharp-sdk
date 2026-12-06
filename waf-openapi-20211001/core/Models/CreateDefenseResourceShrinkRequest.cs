@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;domain\&quot;: \&quot;zhhclb4test096-05111.test.com\&quot;}</para>
+        /// <para>{&quot;domain&quot;: &quot;zhhclb4test096-05111.test.com&quot;}</para>
         /// </summary>
         [NameInMap("Detail")]
         [Validation(Required=false)]

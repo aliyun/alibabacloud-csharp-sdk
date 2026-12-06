@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;request_header\&quot;:\&quot;App-Id,channelCode\&quot;}</para>
+        /// <para>{&quot;request_header&quot;:&quot;App-Id,channelCode&quot;}</para>
         /// </summary>
         [NameInMap("ExtendConfig")]
         [Validation(Required=false)]
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;logType\&quot;:\&quot;blockLog\&quot;,\&quot;rate\&quot;:100},{\&quot;logType\&quot;:\&quot;normalRequestLog\&quot;,\&quot;rate\&quot;:100},{\&quot;logType\&quot;:\&quot;checkLog\&quot;,\&quot;rate\&quot;:100}]</para>
+        /// <para>[{&quot;logType&quot;:&quot;blockLog&quot;,&quot;rate&quot;:100},{&quot;logType&quot;:&quot;normalRequestLog&quot;,&quot;rate&quot;:100},{&quot;logType&quot;:&quot;checkLog&quot;,&quot;rate&quot;:100}]</para>
         /// </summary>
         [NameInMap("LogDeliveryStrategy")]
         [Validation(Required=false)]

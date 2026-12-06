@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <para>The details of the security event, which are converted into a string in JSON format constructed from a series of parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;location\&quot;:[\&quot;FR\&quot;,\&quot;CN\&quot;],\&quot;location_type\&quot;:\&quot;country\&quot;}</para>
+        /// <para>{&quot;location&quot;:[&quot;FR&quot;,&quot;CN&quot;],&quot;location_type&quot;:&quot;country&quot;}</para>
         /// </summary>
         [NameInMap("DetailValue")]
         [Validation(Required=false)]

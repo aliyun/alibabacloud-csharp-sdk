@@ -483,7 +483,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>[{\&quot;backupRs\&quot;:[],\&quot;location\&quot;:\&quot;v3-test\&quot;,\&quot;locationId\&quot;:1148,\&quot;rs\&quot;:[\&quot;39.98.217.197\&quot;,\&quot;2.2.2.2\&quot;]}]</para>
+                /// <para>[{&quot;backupRs&quot;:[],&quot;location&quot;:&quot;v3-test&quot;,&quot;locationId&quot;:1148,&quot;rs&quot;:[&quot;39.98.217.197&quot;,&quot;2.2.2.2&quot;]}]</para>
                 /// </summary>
                 [NameInMap("RoutingRules")]
                 [Validation(Required=false)]

@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;check_mode\&quot;:\&quot;all\&quot;,\&quot;exclude\&quot;:{\&quot;exact\&quot;:[],\&quot;regex\&quot;:[]}}</para>
+            /// <para>{&quot;check_mode&quot;:&quot;all&quot;,&quot;exclude&quot;:{&quot;exact&quot;:[],&quot;regex&quot;:[]}}</para>
             /// </summary>
             [NameInMap("RuleConfig")]
             [Validation(Required=false)]

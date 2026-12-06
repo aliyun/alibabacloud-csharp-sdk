@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
 {
     public class DescribeCommonLogFieldsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of log fields returned.</para>
+        /// <para>The list of log fields.</para>
         /// </summary>
         [NameInMap("LogFieldList")]
         [Validation(Required=false)]
@@ -19,10 +19,8 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>Indicates whether the log field is a default field.</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: The log field is a default field.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: The log field is not a default field.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: The log field is a default field.</description></item>
+            /// <item><description><b>false</b>: The log field is not a default field.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -33,12 +31,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? IsDefault { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the log field is required.</para>
+            /// <para>Specifies whether the log field is required.</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: The log field is required.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: The log field is not required.</para>
-            /// </description></item>
+            /// <item><description><b>true</b>: The log field is required.</description></item>
+            /// <item><description><b>false</b>: The log field is not required.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -49,9 +45,9 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             public bool? IsRequired { get; set; }
 
             /// <summary>
-            /// <para>The name of the log field.</para>
+            /// <para>The log field.</para>
             /// <remarks>
-            /// <para>For more information about the log fields, see <a href="https://help.aliyun.com/zh/waf/web-application-firewall-3-0/user-guide/fields-in-logs?spm=openapi-amp.newDocPublishment.0.0.ccef281fNAb0XR"><b>Log field descriptions</b></a>.</para>
+            /// <para>For more information about the meanings of specific log fields, see the <b>WAF official documentation</b> (<a href="https://www.alibabacloud.com/help/en/waf/web-application-firewall-3-0/user-guide/fields-in-logs"><b>Log field descriptions</b></a>).</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -64,27 +60,42 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <summary>
             /// <para>The status of the log field. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>0</b>: offline.</para>
-            /// </description></item>
-            /// <item><description><para><b>1</b>: online or in use.</para>
-            /// </description></item>
-            /// <item><description><para><b>2</b>: about to be unpublished.</para>
-            /// </description></item>
-            /// <item><description><para><b>3</b>: about to be published.</para>
-            /// </description></item>
+            /// <item><description><b>0</b>: offline.</description></item>
+            /// <item><description><b>1</b>: online or in use.</description></item>
+            /// <item><description><b>2</b>: pending offline.</description></item>
+            /// <item><description><b>3</b>: pending online.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
             /// </summary>
+            [NameInMap("LogKeyStatus")]
+            [Validation(Required=false)]
+            public int? LogKeyStatus { get; set; }
+
+            /// <term><b>Obsolete</b></term>
+            /// 
+            /// <summary>
+            /// <para>The status of the log field. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>0</b>: offline.</description></item>
+            /// <item><description><b>1</b>: online or in use.</description></item>
+            /// <item><description><b>2</b>: pending offline.</description></item>
+            /// <item><description><b>3</b>: pending online.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>false</para>
+            /// </summary>
             [NameInMap("Status")]
             [Validation(Required=false)]
+            [Obsolete]
             public bool? Status { get; set; }
 
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AB0775EB-2594-598A-97E1-51B1*******</para>
@@ -94,7 +105,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of log fields returned.</para>
+        /// <para>The total number of log fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>

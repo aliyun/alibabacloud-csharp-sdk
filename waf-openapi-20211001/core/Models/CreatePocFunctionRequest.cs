@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The ID of the WAF instance.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the WAF instance.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> operation to query the ID of the current WAF instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -26,8 +26,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The region where the WAF instance resides. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>cn-hangzhou</b>: the Chinese mainland</description></item>
-        /// <item><description><b>ap-southeast-1</b>: outside the Chinese mainland</description></item>
+        /// <item><description><para><b>cn-hangzhou</b>: the Chinese mainland</para>
+        /// </description></item>
+        /// <item><description><para><b>ap-southeast-1</b>: outside the Chinese mainland</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,8 +53,8 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <para>The type of the POC feature trial. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>apisec</b>: API security</description></item>
-        /// <item><description><b>botWeb</b>: bot management for web</description></item>
-        /// <item><description><b>botApp</b>: bot management for apps</description></item>
+        /// <item><description><b>botWeb</b>: web protection in Bot Management</description></item>
+        /// <item><description><b>botApp</b>: app protection in Bot Management</description></item>
         /// <item><description><b>largeLanguageModel</b>: AI application protection</description></item>
         /// </list>
         /// <para>This parameter is required.</para>

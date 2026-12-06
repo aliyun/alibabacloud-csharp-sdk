@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <para>The details of the protection rule. The value is a JSON string. For more information, see the <b>description of the Rule parameter</b> in <a href="https://help.aliyun.com/document_detail/461421.html">CreateDefenseRule</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;policyId\&quot;:1012,\&quot;action\&quot;:\&quot;block\&quot;}</para>
+            /// <para>{&quot;policyId&quot;:1012,&quot;action&quot;:&quot;block&quot;}</para>
             /// </summary>
             [NameInMap("Config")]
             [Validation(Required=false)]
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <para>This parameter is deprecated.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;DetectType\&quot;:\&quot;sqli\&quot;}</para>
+            /// <para>{&quot;DetectType&quot;:&quot;sqli&quot;}</para>
             /// </summary>
             [NameInMap("ExternalInfo")]
             [Validation(Required=false)]

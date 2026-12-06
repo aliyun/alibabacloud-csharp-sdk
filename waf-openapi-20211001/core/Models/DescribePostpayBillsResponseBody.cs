@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <para>The bill usage details. The value is a JSON string constructed from a series of parameters. For more information, refer to <b>Supplementary description of response parameters</b>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;aiWhiteListTemplateCount\&quot;:4,\&quot;apisecResourceCount\&quot;:2,\&quot;botAppTemplateCount\&quot;:1,\&quot;botWebTemplateCount\&quot;:4,\&quot;ccRuleCount\&quot;:1,\&quot;customAclAdvanceRuleCount\&quot;:4,\&quot;customResponseRuleCount\&quot;:5,\&quot;dlpRuleCount\&quot;:1,\&quot;gslb\&quot;:1,\&quot;instanceFee\&quot;:1,\&quot;ipv6\&quot;:1,\&quot;nonPort\&quot;:1,\&quot;qps\&quot;:0,\&quot;regionBlockRuleCount\&quot;:1,\&quot;threatIntelligenceTemplateCount\&quot;:1,\&quot;wafBaseTemplateCount\&quot;:4}</para>
+            /// <para>{&quot;aiWhiteListTemplateCount&quot;:4,&quot;apisecResourceCount&quot;:2,&quot;botAppTemplateCount&quot;:1,&quot;botWebTemplateCount&quot;:4,&quot;ccRuleCount&quot;:1,&quot;customAclAdvanceRuleCount&quot;:4,&quot;customResponseRuleCount&quot;:5,&quot;dlpRuleCount&quot;:1,&quot;gslb&quot;:1,&quot;instanceFee&quot;:1,&quot;ipv6&quot;:1,&quot;nonPort&quot;:1,&quot;qps&quot;:0,&quot;regionBlockRuleCount&quot;:1,&quot;threatIntelligenceTemplateCount&quot;:1,&quot;wafBaseTemplateCount&quot;:4}</para>
             /// </summary>
             [NameInMap("ChargeData")]
             [Validation(Required=false)]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <para>The Credit bill usage details. The value is a JSON string constructed from a series of parameters. For more information, refer to <b>Supplementary description of response parameters</b>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;apisecTraffic\&quot;:\&quot;8000\&quot;,\&quot;apisecResourceCount\&quot;:\&quot;3\&quot;}</para>
+            /// <para>{&quot;apisecTraffic&quot;:&quot;8000&quot;,&quot;apisecResourceCount&quot;:&quot;3&quot;}</para>
             /// </summary>
             [NameInMap("CreditChargeData")]
             [Validation(Required=false)]

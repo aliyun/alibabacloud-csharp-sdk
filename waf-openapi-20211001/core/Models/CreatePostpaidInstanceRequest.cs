@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud resource group ID.</para>
+        /// <para>The ID of the Alibaba Cloud resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-acfm4gh****wela</para>
@@ -34,6 +34,35 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         [NameInMap("ResourceManagerResourceGroupId")]
         [Validation(Required=false)]
         public string ResourceManagerResourceGroupId { get; set; }
+
+        /// <summary>
+        /// <para>The sale features of the instance.</para>
+        /// </summary>
+        [NameInMap("SaleSpec")]
+        [Validation(Required=false)]
+        public CreatePostpaidInstanceRequestSaleSpec SaleSpec { get; set; }
+        public class CreatePostpaidInstanceRequestSaleSpec : TeaModel {
+            /// <summary>
+            /// <para>Specifies whether to enable Log Service.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("LogService")]
+            [Validation(Required=false)]
+            public bool? LogService { get; set; }
+
+            /// <summary>
+            /// <para>The storage capacity of Log Service.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0.5</para>
+            /// </summary>
+            [NameInMap("LogStorage")]
+            [Validation(Required=false)]
+            public double? LogStorage { get; set; }
+
+        }
 
     }
 

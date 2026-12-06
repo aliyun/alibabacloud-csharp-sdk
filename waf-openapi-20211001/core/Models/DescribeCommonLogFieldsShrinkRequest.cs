@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// <summary>
         /// <para>The ID of the WAF instance.</para>
         /// <remarks>
-        /// <para>Call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of the WAF instance.</para>
+        /// <para>You can call <a href="https://help.aliyun.com/document_detail/433756.html">DescribeInstance</a> to query the ID of the WAF instance.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,12 +24,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query for default log fields.</para>
+        /// <para>Specifies whether the log field is a default field.</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Queries for default log fields.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Queries for non-default log fields.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The log field is a default field.</description></item>
+        /// <item><description><b>false</b>: The log field is not a default field.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,12 +38,10 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         public bool? IsDefault { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query for required log fields.</para>
+        /// <para>Specifies whether the log field is required.</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Queries for required log fields.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Queries for non-required log fields.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The log field is required.</description></item>
+        /// <item><description><b>false</b>: The log field is not required.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

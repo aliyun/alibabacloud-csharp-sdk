@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
             /// <para>The details of the protection rule, which is a string converted from a JSON object constructed with a series of parameters. For more information, refer to the <b>protection rule parameter description</b> in <a href="https://help.aliyun.com/document_detail/461421.html">CreateDefenseRule</a>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;status\&quot;:1,\&quot;policyId\&quot;:1012,\&quot;action\&quot;:\&quot;block\&quot;}</para>
+            /// <para>{&quot;status&quot;:1,&quot;policyId&quot;:1012,&quot;action&quot;:&quot;block&quot;}</para>
             /// </summary>
             [NameInMap("Config")]
             [Validation(Required=false)]

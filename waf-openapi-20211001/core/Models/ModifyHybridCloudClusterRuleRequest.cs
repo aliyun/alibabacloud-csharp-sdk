@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Waf_openapi20211001.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;check_mode\&quot;: \&quot;all\&quot;, \&quot;type\&quot;: \&quot;exact\&quot;, \&quot;substance\&quot;: \&quot;122\&quot;}</para>
+        /// <para>{&quot;check_mode&quot;: &quot;all&quot;, &quot;type&quot;: &quot;exact&quot;, &quot;substance&quot;: &quot;122&quot;}</para>
         /// </summary>
         [NameInMap("RuleConfig")]
         [Validation(Required=false)]
