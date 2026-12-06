@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeQuestion : TeaModel {
         /// <summary>
-        /// <para>The full prompt used for monitoring.</para>
+        /// <para>The full question used for monitoring.</para>
         /// 
         /// <b>Example:</b>
         /// <para>How to select enterprise software?</para>
@@ -28,6 +28,16 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         [NameInMap("Purpose")]
         [Validation(Required=false)]
         public string Purpose { get; set; }
+
+        /// <summary>
+        /// <para>The optional GEO question type. This field is empty if it is not recorded in history.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>product_comparison</para>
+        /// </summary>
+        [NameInMap("QuestionType")]
+        [Validation(Required=false)]
+        public string QuestionType { get; set; }
 
         /// <summary>
         /// <para>The topic of the monitoring issue.</para>

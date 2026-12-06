@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public List<TreeNode> Children { get; set; }
 
         /// <summary>
-        /// <para>The final step number.</para>
+        /// <para>The final step ordinal number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ParentNodeId { get; set; }
 
         /// <summary>
-        /// <para>The step number.</para>
+        /// <para>The step ordinal number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeProfile : TeaModel {
         /// <summary>
-        /// <para>The differentiated brand advantages.</para>
+        /// <para>The differentiating advantages of the brand.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Implementation support based on business processes</para>
@@ -20,11 +20,25 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Advantages { get; set; }
 
         /// <summary>
+        /// <para>The confirmed competitors.</para>
+        /// </summary>
+        [NameInMap("Competitors")]
+        [Validation(Required=false)]
+        public List<BrandKnowledgeCompetitor> Competitors { get; set; }
+
+        /// <summary>
         /// <para>The list of brand FAQs with answers.</para>
         /// </summary>
         [NameInMap("Faqs")]
         [Validation(Required=false)]
         public List<BrandKnowledgeFaq> Faqs { get; set; }
+
+        /// <summary>
+        /// <para>The confirmed brand aliases.</para>
+        /// </summary>
+        [NameInMap("IdentifierList")]
+        [Validation(Required=false)]
+        public List<string> IdentifierList { get; set; }
 
         /// <summary>
         /// <para>The list of core brand keywords.</para>
@@ -44,7 +58,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Positioning { get; set; }
 
         /// <summary>
-        /// <para>The core brand products and services.</para>
+        /// <para>The core products and services of the brand.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Enterprise collaboration software and implementation services</para>
@@ -54,7 +68,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Products { get; set; }
 
         /// <summary>
-        /// <para>The target customer base.</para>
+        /// <para>The target audience of the brand.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Operations teams of small and medium-sized enterprises</para>

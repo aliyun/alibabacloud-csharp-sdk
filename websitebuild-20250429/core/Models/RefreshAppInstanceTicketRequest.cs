@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         /// <para>The updated token information.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS****EyMzQ1Njc4OTo7PD0-P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5f</para>
         /// </summary>
         [NameInMap("Token")]
         [Validation(Required=false)]

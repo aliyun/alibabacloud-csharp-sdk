@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class GetAklessTmpIdentityForPartnerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business response data. If the call is successful, this field contains the temporary credentials for the selected zero-trust role.</para>
+        /// <para>The business response data. If the call is successful, it contains the temporary credentials for the selected zero-trust role.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public GetAklessTmpIdentityForPartnerResponseBodyDataCredentials Credentials { get; set; }
             public class GetAklessTmpIdentityForPartnerResponseBodyDataCredentials : TeaModel {
                 /// <summary>
-                /// <para>The ciphertext of the temporary AccessKey ID. Decode the string by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</para>
+                /// <para>The ciphertext of the temporary AccessKey ID. Decode it by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AQEBAQEBAQEBAQEBAQEBATGaJNzEdbS0zT+Sgseto+jKej8wWgHwzjOczWVj8AGR</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string EncryptedAccessKeyId { get; set; }
 
                 /// <summary>
-                /// <para>The ciphertext of the temporary AccessKey secret. Decode the string by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</para>
+                /// <para>The ciphertext of the temporary AccessKey secret. Decode it by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AgICAgICAgICAgICAgICAs+sp9yHakZDA+poFujaJexJbkzXm6PqZwKvcU02cIpA</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string EncryptedAccessKeySecret { get; set; }
 
                 /// <summary>
-                /// <para>The ciphertext of the temporary security token. Decode the string by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</para>
+                /// <para>The ciphertext of the temporary security token. Decode it by using standard Base64, take the first 16 bytes as the initialization vector, and decrypt the remaining bytes by using AES/CBC/PKCS5Padding.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>AwMDAwMDAwMDAwMDAwMDAzRAieKgJULKm3/u+5GoCPQvvekE5/6+8sjz+1FNHYzA</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         }
 
         /// <summary>
-        /// <para>The business error code. If the call fails, you can identify the cause of the failure by using this code in combination with the Code in the gateway response.</para>
+        /// <para>The business error code. If the call fails, you can use this code along with the Code in the gateway response to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Param.Validation.Error</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The business error message. If the call fails, you can troubleshoot the issue by using this message in combination with the Message and request ID in the gateway response.</para>
+        /// <para>The business error message. If the call fails, you can troubleshoot the issue by using this message along with the Message and request ID in the gateway response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Parameter %s%s</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The request ID of the current call. Provide this value for troubleshooting.</para>
+        /// <para>The ID of the request. Provide this value for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01234567-89AB-CDEF-0123-456789ABCDEF</para>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the business call is successful. A value of true indicates that you can read Data.Credentials. A value of false indicates that the credential retrieval failed.</para>
+        /// <para>Indicates whether the business call is successful. A value of true indicates that you can read Data.Credentials. A value of false indicates that credential retrieval failed.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

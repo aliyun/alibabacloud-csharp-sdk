@@ -135,9 +135,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 
                 /// <summary>
                 /// <para>The extension fields.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>{}</para>
                 /// </summary>
                 [NameInMap("Extra")]
                 [Validation(Required=false)]
@@ -174,9 +171,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public class ListAppAssistantAgentsResponseBodyModuleEmbedConfig : TeaModel {
                 /// <summary>
                 /// <para>The extension fields.</para>
-                /// 
-                /// <b>Example:</b>
-                /// <para>{}</para>
                 /// </summary>
                 [NameInMap("Extra")]
                 [Validation(Required=false)]
@@ -193,9 +187,6 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 
             /// <summary>
             /// <para>The extra parameters.</para>
-            /// 
-            /// <b>Example:</b>
-            /// <para>{}</para>
             /// </summary>
             [NameInMap("ExtraParams")]
             [Validation(Required=false)]

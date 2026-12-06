@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return for a single query. Valid values: 10 to 100. Default value: 20.</para>
+        /// <para>The number of results to return per query. Valid values: 10 to 100. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to start the next query. If no next query exists, this parameter is empty.</para>
+        /// <para>The token used to start the next query. This parameter is empty if no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0l45bkwM022Dt+rOvPi/oQ==</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The release environment.</para>
+        /// <para>The publish environment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PROD</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Sort { get; set; }
 
         /// <summary>
-        /// <para>The release status.</para>
+        /// <para>The publish status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>NORMAL</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The release sub-channel.</para>
+        /// <para>The publish subchannel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>current</para>

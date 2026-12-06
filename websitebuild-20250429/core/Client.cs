@@ -47,6 +47,182 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// AddAppLoginMethodRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddAppLoginMethodResponse
+        /// </returns>
+        public AddAppLoginMethodResponse AddAppLoginMethodWithOptions(AddAppLoginMethodRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            AddAppLoginMethodShrinkRequest request = new AddAppLoginMethodShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Config))
+            {
+                request.ConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Config, "Config", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConfigShrink))
+            {
+                query["Config"] = request.ConfigShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddAppLoginMethod",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddAppLoginMethodResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// AddAppLoginMethodRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddAppLoginMethodResponse
+        /// </returns>
+        public async Task<AddAppLoginMethodResponse> AddAppLoginMethodWithOptionsAsync(AddAppLoginMethodRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            AddAppLoginMethodShrinkRequest request = new AddAppLoginMethodShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Config))
+            {
+                request.ConfigShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Config, "Config", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConfigShrink))
+            {
+                query["Config"] = request.ConfigShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddAppLoginMethod",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddAppLoginMethodResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddAppLoginMethodRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddAppLoginMethodResponse
+        /// </returns>
+        public AddAppLoginMethodResponse AddAppLoginMethod(AddAppLoginMethodRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AddAppLoginMethodWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Registers a mobile phone number login method for a specified application instance and returns the login method ID, masked phone number, and registration time.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native instances that support mobile phone number login. Only the instance owner or a valid channel partner associated with the instance can call this operation. Currently, only PHONE_OTP is supported. Calling this operation only registers the phone number. The verification code is sent during the actual login process. If the same phone number is already registered, the original record is returned. Use the same ClientToken when retrying the same request.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddAppLoginMethodRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddAppLoginMethodResponse
+        /// </returns>
+        public async Task<AddAppLoginMethodResponse> AddAppLoginMethodAsync(AddAppLoginMethodRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AddAppLoginMethodWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Performs resource allocation of a Supabase instance.</para>
         /// </summary>
         /// 
@@ -7487,13 +7663,13 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, AccessKey secret, and security token.</para>
+        /// <para>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
-        /// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the pre-shared key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</para>
+        /// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7539,13 +7715,13 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, AccessKey secret, and security token.</para>
+        /// <para>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
-        /// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the pre-shared key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</para>
+        /// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7591,13 +7767,13 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, AccessKey secret, and security token.</para>
+        /// <para>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
-        /// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the pre-shared key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</para>
+        /// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7615,13 +7791,13 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, AccessKey secret, and security token.</para>
+        /// <para>Retrieves encrypted zero-trust temporary credentials by role for authorized partners. Each call returns a temporary AccessKey ID, an AccessKey secret, and a security token.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Sign the request with an identity that is added to the partner whitelist and granted the websitebuild:GetAklessTmpIdentityForPartner permission. Pass a role code in the query parameters and make a separate call for each role.
-        /// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the pre-shared key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</para>
+        /// After a successful call, read the three ciphertext strings from Data.Credentials and decrypt them by using the mutually agreed key. After decryption, configure the AccessKey ID, AccessKey secret, and security token from the same response into the SDK of the target cloud service. The validity period of the temporary credentials is managed by Akless.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8389,6 +8565,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             {
                 query["BizId"] = request.BizId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeInstanceLoginUrl))
+            {
+                query["IncludeInstanceLoginUrl"] = request.IncludeInstanceLoginUrl;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -8435,6 +8615,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
             {
                 query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludeInstanceLoginUrl))
+            {
+                query["IncludeInstanceLoginUrl"] = request.IncludeInstanceLoginUrl;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -8796,7 +8980,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8843,7 +9027,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8890,7 +9074,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8913,7 +9097,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9211,12 +9395,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the plugin configuration information.</para>
+        /// <para>Retrieves the plug-in configuration information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9262,12 +9446,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the plugin configuration information.</para>
+        /// <para>Retrieves the plug-in configuration information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9313,12 +9497,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the plugin configuration information.</para>
+        /// <para>Retrieves the plug-in configuration information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9336,12 +9520,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the plugin configuration information.</para>
+        /// <para>Retrieves the plug-in configuration information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9543,12 +9727,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the publish status.</para>
+        /// <para>Queries the publishing status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information for the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plugin.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9602,12 +9786,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the publish status.</para>
+        /// <para>Queries the publishing status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information for the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plugin.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9661,12 +9845,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the publish status.</para>
+        /// <para>Queries the publishing status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information for the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plugin.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9684,12 +9868,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the publish status.</para>
+        /// <para>Queries the publishing status.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information for the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plugin.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12140,7 +12324,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -12201,7 +12385,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -12262,7 +12446,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12285,7 +12469,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Retrieves the configuration information of the code generation plugin.</para>
+        /// <para>Retrieves the configuration information of the code generation plug-in.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15367,6 +15551,162 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAppLoginMethodsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAppLoginMethodsResponse
+        /// </returns>
+        public ListAppLoginMethodsResponse ListAppLoginMethodsWithOptions(ListAppLoginMethodsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAppLoginMethods",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAppLoginMethodsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAppLoginMethodsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAppLoginMethodsResponse
+        /// </returns>
+        public async Task<ListAppLoginMethodsResponse> ListAppLoginMethodsWithOptionsAsync(ListAppLoginMethodsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAppLoginMethods",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAppLoginMethodsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAppLoginMethodsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAppLoginMethodsResponse
+        /// </returns>
+        public ListAppLoginMethodsResponse ListAppLoginMethods(ListAppLoginMethodsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListAppLoginMethodsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the valid logon methods and supported registration types for a specified instance. Phone numbers are returned in a masked format.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native instances that support phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. If the result is empty, LoginMethods returns an empty array. This operation returns all valid records for the instance at once. Omit the reserved pagination parameters when you call this operation.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAppLoginMethodsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAppLoginMethodsResponse
+        /// </returns>
+        public async Task<ListAppLoginMethodsResponse> ListAppLoginMethodsAsync(ListAppLoginMethodsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListAppLoginMethodsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the list of code generation plug-in configurations.</para>
         /// </summary>
         /// 
@@ -15999,12 +16339,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release history.</para>
+        /// <para>Queries the publish history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information about application instances.</para>
+        /// <para>Queries the application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16090,12 +16430,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release history.</para>
+        /// <para>Queries the publish history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information about application instances.</para>
+        /// <para>Queries the application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16181,12 +16521,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release history.</para>
+        /// <para>Queries the publish history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information about application instances.</para>
+        /// <para>Queries the application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16204,12 +16544,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the release history.</para>
+        /// <para>Queries the publish history.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information about application instances.</para>
+        /// <para>Queries the application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20344,7 +20684,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20451,7 +20791,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20558,7 +20898,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -20581,7 +20921,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the application instance information.</para>
+        /// <para>Queries application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24003,6 +24343,162 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveAppLoginMethodRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveAppLoginMethodResponse
+        /// </returns>
+        public RemoveAppLoginMethodResponse RemoveAppLoginMethodWithOptions(RemoveAppLoginMethodRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginMethodId))
+            {
+                query["LoginMethodId"] = request.LoginMethodId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveAppLoginMethod",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveAppLoginMethodResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveAppLoginMethodRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveAppLoginMethodResponse
+        /// </returns>
+        public async Task<RemoveAppLoginMethodResponse> RemoveAppLoginMethodWithOptionsAsync(RemoveAppLoginMethodRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginMethodId))
+            {
+                query["LoginMethodId"] = request.LoginMethodId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveAppLoginMethod",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveAppLoginMethodResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveAppLoginMethodRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveAppLoginMethodResponse
+        /// </returns>
+        public RemoveAppLoginMethodResponse RemoveAppLoginMethod(RemoveAppLoginMethodRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RemoveAppLoginMethodWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes the logon method of a specified instance by logon method ID and returns whether the removal is successful.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Applies to cloud-native enterprise instances that support mobile phone number logon. Only the instance owner or a valid channel partner associated with the instance can call this operation. You can obtain the LoginMethodId from AddAppLoginMethod or ListAppLoginMethods. If the record no longer exists, Removed is false. When you retry the same request, use the same ClientToken to return the original processing result.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RemoveAppLoginMethodRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveAppLoginMethodResponse
+        /// </returns>
+        public async Task<RemoveAppLoginMethodResponse> RemoveAppLoginMethodAsync(RemoveAppLoginMethodRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RemoveAppLoginMethodWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Removes the RBAC role hierarchy.</para>
         /// </summary>
         /// 
@@ -24635,6 +25131,178 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ReportChannelPublishResultWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReportGenerationTargetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReportGenerationTargetResponse
+        /// </returns>
+        public ReportGenerationTargetResponse ReportGenerationTargetWithOptions(ReportGenerationTargetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventId))
+            {
+                query["EventId"] = request.EventId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GenerationTarget))
+            {
+                query["GenerationTarget"] = request.GenerationTarget;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderAppId))
+            {
+                query["ProviderAppId"] = request.ProviderAppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTaskId))
+            {
+                query["ProviderTaskId"] = request.ProviderTaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ReportGenerationTarget",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ReportGenerationTargetResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReportGenerationTargetRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReportGenerationTargetResponse
+        /// </returns>
+        public async Task<ReportGenerationTargetResponse> ReportGenerationTargetWithOptionsAsync(ReportGenerationTargetRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EventId))
+            {
+                query["EventId"] = request.EventId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GenerationTarget))
+            {
+                query["GenerationTarget"] = request.GenerationTarget;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderAppId))
+            {
+                query["ProviderAppId"] = request.ProviderAppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProviderTaskId))
+            {
+                query["ProviderTaskId"] = request.ProviderTaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ReportGenerationTarget",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ReportGenerationTargetResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReportGenerationTargetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReportGenerationTargetResponse
+        /// </returns>
+        public ReportGenerationTargetResponse ReportGenerationTarget(ReportGenerationTargetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ReportGenerationTargetWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Reports generation targets based on application and task identifiers and returns registration, conflict, or rejection results.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this operation. ProviderAppId must be bound to the BizId in the current environment. If the same instance and target are reported again for the same application and task, RECEIVED is returned. If the target or instance conflicts, CONFLICT is returned. EventId is used to track reporting events.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ReportGenerationTargetRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ReportGenerationTargetResponse
+        /// </returns>
+        public async Task<ReportGenerationTargetResponse> ReportGenerationTargetAsync(ReportGenerationTargetRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ReportGenerationTargetWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -26587,6 +27255,214 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// StartAppInstanceLoginForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// StartAppInstanceLoginForPartnerResponse
+        /// </returns>
+        public StartAppInstanceLoginForPartnerResponse StartAppInstanceLoginForPartnerWithOptions(StartAppInstanceLoginForPartnerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            StartAppInstanceLoginForPartnerShrinkRequest request = new StartAppInstanceLoginForPartnerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Identifier))
+            {
+                request.IdentifierShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Identifier, "Identifier", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BrowserBinding))
+            {
+                query["BrowserBinding"] = request.BrowserBinding;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContractVersion))
+            {
+                query["ContractVersion"] = request.ContractVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdentifierShrink))
+            {
+                query["Identifier"] = request.IdentifierShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginAttemptId))
+            {
+                query["LoginAttemptId"] = request.LoginAttemptId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "StartAppInstanceLoginForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<StartAppInstanceLoginForPartnerResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// StartAppInstanceLoginForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// StartAppInstanceLoginForPartnerResponse
+        /// </returns>
+        public async Task<StartAppInstanceLoginForPartnerResponse> StartAppInstanceLoginForPartnerWithOptionsAsync(StartAppInstanceLoginForPartnerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            StartAppInstanceLoginForPartnerShrinkRequest request = new StartAppInstanceLoginForPartnerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Identifier))
+            {
+                request.IdentifierShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Identifier, "Identifier", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BrowserBinding))
+            {
+                query["BrowserBinding"] = request.BrowserBinding;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContractVersion))
+            {
+                query["ContractVersion"] = request.ContractVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdentifierShrink))
+            {
+                query["Identifier"] = request.IdentifierShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginAttemptId))
+            {
+                query["LoginAttemptId"] = request.LoginAttemptId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "StartAppInstanceLoginForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<StartAppInstanceLoginForPartnerResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// StartAppInstanceLoginForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// StartAppInstanceLoginForPartnerResponse
+        /// </returns>
+        public StartAppInstanceLoginForPartnerResponse StartAppInstanceLoginForPartner(StartAppInstanceLoginForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return StartAppInstanceLoginForPartnerWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initiates the logon process for a specified instance on behalf of a partner. The flow mode returns a flow, and the compatibility mode returns an SMS verification code challenge.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. If ContractVersion=2 is passed, a flow is returned, and you can subsequently call VerifyAppInstanceLoginForPartner to send and verify codes step by step. If ContractVersion is omitted, the compatibility mode is used. In this mode, a phone number is submitted upon initiation, and a challenge is returned upon success. When retrying the same request, reuse the ClientToken.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// StartAppInstanceLoginForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// StartAppInstanceLoginForPartnerResponse
+        /// </returns>
+        public async Task<StartAppInstanceLoginForPartnerResponse> StartAppInstanceLoginForPartnerAsync(StartAppInstanceLoginForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await StartAppInstanceLoginForPartnerWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Submits an SEO index.</para>
         /// </summary>
         /// 
@@ -28108,7 +28984,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information of an application instance.</para>
+        /// <para>Queries the application instance information.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -28211,7 +29087,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information of an application instance.</para>
+        /// <para>Queries the application instance information.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -28314,7 +29190,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information of an application instance.</para>
+        /// <para>Queries the application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28337,7 +29213,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the information of an application instance.</para>
+        /// <para>Queries the application instance information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29075,7 +29951,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the binding information for a mini program.</para>
+        /// <para>Updates the binding information of a mini program.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29129,7 +30005,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the binding information for a mini program.</para>
+        /// <para>Updates the binding information of a mini program.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29183,7 +30059,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the binding information for a mini program.</para>
+        /// <para>Updates the binding information of a mini program.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29201,7 +30077,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the binding information for a mini program.</para>
+        /// <para>Updates the binding information of a mini program.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30231,6 +31107,270 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UploadMaterialFileForAdminWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// VerifyAppInstanceLoginForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// VerifyAppInstanceLoginForPartnerResponse
+        /// </returns>
+        public VerifyAppInstanceLoginForPartnerResponse VerifyAppInstanceLoginForPartnerWithOptions(VerifyAppInstanceLoginForPartnerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            VerifyAppInstanceLoginForPartnerShrinkRequest request = new VerifyAppInstanceLoginForPartnerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Input))
+            {
+                request.InputShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Input, "Input", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Proof))
+            {
+                request.ProofShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Proof, "Proof", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BrowserBinding))
+            {
+                query["BrowserBinding"] = request.BrowserBinding;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChallengeId))
+            {
+                query["ChallengeId"] = request.ChallengeId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContractVersion))
+            {
+                query["ContractVersion"] = request.ContractVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedGeneration))
+            {
+                query["ExpectedGeneration"] = request.ExpectedGeneration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FlowId))
+            {
+                query["FlowId"] = request.FlowId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputShrink))
+            {
+                query["Input"] = request.InputShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginAttemptId))
+            {
+                query["LoginAttemptId"] = request.LoginAttemptId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Method))
+            {
+                query["Method"] = request.Method;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProofShrink))
+            {
+                query["Proof"] = request.ProofShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remember))
+            {
+                query["Remember"] = request.Remember;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Step))
+            {
+                query["Step"] = request.Step;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "VerifyAppInstanceLoginForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<VerifyAppInstanceLoginForPartnerResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// VerifyAppInstanceLoginForPartnerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// VerifyAppInstanceLoginForPartnerResponse
+        /// </returns>
+        public async Task<VerifyAppInstanceLoginForPartnerResponse> VerifyAppInstanceLoginForPartnerWithOptionsAsync(VerifyAppInstanceLoginForPartnerRequest tmpReq, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            VerifyAppInstanceLoginForPartnerShrinkRequest request = new VerifyAppInstanceLoginForPartnerShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Input))
+            {
+                request.InputShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Input, "Input", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Proof))
+            {
+                request.ProofShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Proof, "Proof", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AppId))
+            {
+                query["AppId"] = request.AppId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BizId))
+            {
+                query["BizId"] = request.BizId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BrowserBinding))
+            {
+                query["BrowserBinding"] = request.BrowserBinding;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ChallengeId))
+            {
+                query["ChallengeId"] = request.ChallengeId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContractVersion))
+            {
+                query["ContractVersion"] = request.ContractVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ExpectedGeneration))
+            {
+                query["ExpectedGeneration"] = request.ExpectedGeneration;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FlowId))
+            {
+                query["FlowId"] = request.FlowId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InputShrink))
+            {
+                query["Input"] = request.InputShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoginAttemptId))
+            {
+                query["LoginAttemptId"] = request.LoginAttemptId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Method))
+            {
+                query["Method"] = request.Method;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProofShrink))
+            {
+                query["Proof"] = request.ProofShrink;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Remember))
+            {
+                query["Remember"] = request.Remember;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Step))
+            {
+                query["Step"] = request.Step;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "VerifyAppInstanceLoginForPartner",
+                Version = "2025-04-29",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<VerifyAppInstanceLoginForPartnerResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// VerifyAppInstanceLoginForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// VerifyAppInstanceLoginForPartnerResponse
+        /// </returns>
+        public VerifyAppInstanceLoginForPartnerResponse VerifyAppInstanceLoginForPartner(VerifyAppInstanceLoginForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return VerifyAppInstanceLoginForPartnerWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Executes the login step to send, resend, or verify an SMS verification code. Issues a workbench session for the current site upon successful verification.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Only authorized partner services can call this API. BizId and AppId must be bound in the current environment. In flow mode, submit the Step and ExpectedGeneration parameters based on Flow.Next, and reuse the BrowserBinding value from the initiation. In compatibility mode, use ChallengeId and Proof to complete the verification. Reuse the ClientToken for retries of the same operation. Keep the returned SessionRef secure.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// VerifyAppInstanceLoginForPartnerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// VerifyAppInstanceLoginForPartnerResponse
+        /// </returns>
+        public async Task<VerifyAppInstanceLoginForPartnerResponse> VerifyAppInstanceLoginForPartnerAsync(VerifyAppInstanceLoginForPartnerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await VerifyAppInstanceLoginForPartnerWithOptionsAsync(request, runtime);
         }
 
     }

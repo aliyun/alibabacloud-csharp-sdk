@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string CommodityCode { get; set; }
 
         /// <summary>
-        /// <para>The contact information or instructions for customer service.</para>
+        /// <para>The customer service contact information or instructions.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="mailto:support@example.com">support@example.com</a></para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string CustomerService { get; set; }
 
         /// <summary>
-        /// <para>The code of the application deployment area.</para>
+        /// <para>The deployment area code of the application.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HongKong</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DeployArea { get; set; }
 
         /// <summary>
-        /// <para>The ICP filing number of the bound custom domain name. Separate multiple ICP filing numbers with commas (,).</para>
+        /// <para>The ICP filing number of the bound custom domain name. Multiple ICP filing numbers are separated by commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>京ICP备12345678号-1</para>
@@ -120,21 +120,21 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string IcpbaNo { get; set; }
 
         /// <summary>
-        /// <para>The independent server information. This information is computed in real time by DescribeAppInstance and is not populated in list operations.</para>
+        /// <para>The independent server information. This information is calculated in real time by DescribeAppInstance and ListAppInstances in default mode, and is not populated in the lightweight list for content creation.</para>
         /// </summary>
         [NameInMap("IndependentDeployment")]
         [Validation(Required=false)]
         public AppInstanceProfileIndependentDeployment IndependentDeployment { get; set; }
         public class AppInstanceProfileIndependentDeployment : TeaModel {
             /// <summary>
-            /// <para>Specifies whether retries are allowed after the independent server fails to start.</para>
+            /// <para>Specifies whether a retry is allowed after the independent server fails to be enabled.</para>
             /// </summary>
             [NameInMap("CanRetry")]
             [Validation(Required=false)]
             public bool? CanRetry { get; set; }
 
             /// <summary>
-            /// <para>The code of the deployment area for the independent server.</para>
+            /// <para>The deployment area code of the independent server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HongKong</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string DeployArea { get; set; }
 
             /// <summary>
-            /// <para>The DNS record type used when binding a domain name to an independent IP address.</para>
+            /// <para>The DNS record type used when binding a domain name to the independent IP address.</para>
             /// 
             /// <b>Example:</b>
             /// <para>A</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string DnsRecordType { get; set; }
 
             /// <summary>
-            /// <para>The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED (an upgrade is required), AVAILABLE (the feature can be enabled), and UNAVAILABLE (the feature is currently unavailable).</para>
+            /// <para>The eligibility status of the independent server. Valid values: UPGRADE_REQUIRED: A version upgrade is required. AVAILABLE: The feature can be enabled. UNAVAILABLE: The feature is currently unavailable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AVAILABLE</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string Eligibility { get; set; }
 
             /// <summary>
-            /// <para>The status of the independent server. Valid values: NOT_ENABLED (not enabled), ENABLING (enabling), ACTIVE (enabled), and FAILED (failed to enable).</para>
+            /// <para>The status of the independent server. Valid values: NOT_ENABLED: Not enabled. ENABLING: Enabling. ACTIVE: Enabled. FAILED: Enabling failed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACTIVE</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             /// <para>The unified display specification of the independent server, which does not represent the real-time resource usage of the container.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2 vCPUs and 2 GB</para>
+            /// <para>2 vCPUs and 2 GB memory</para>
             /// </summary>
             [NameInMap("ServerSpec")]
             [Validation(Required=false)]
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         }
 
         /// <summary>
-        /// <para>The associated Lingxiao instance ID.</para>
+        /// <para>The ID of the associated Lingxiao instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>lx-1</para>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public bool? OpenChatBi { get; set; }
 
         /// <summary>
-        /// <para>The time when the order was placed. The format is yyyy-MM-dd HH:mm:ss.</para>
+        /// <para>The order time in the yyyy-MM-dd HH:mm:ss format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-17 10:30:00</para>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string OrderId { get; set; }
 
         /// <summary>
-        /// <para>The time when the payment was made. The format is yyyy-MM-dd HH:mm:ss.</para>
+        /// <para>The payment time in the yyyy-MM-dd HH:mm:ss format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-17 10:35:00</para>
@@ -263,7 +263,27 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string PreviewUrl { get; set; }
 
         /// <summary>
-        /// <para>The configuration identifier of the SEO site.</para>
+        /// <para>The current product edition of the instance. This field is optional. Valid values: YUNQI_NATIVE and WXZ_1_0. This field is different from the SiteVersion field of the subscription plan.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>YUNQI_NATIVE</para>
+        /// </summary>
+        [NameInMap("ProductEdition")]
+        [Validation(Required=false)]
+        public string ProductEdition { get; set; }
+
+        /// <summary>
+        /// <para>The revision number used for concurrent updates of the product edition. This field is optional. The partner details return 0 for null values.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>3</para>
+        /// </summary>
+        [NameInMap("ProductEditionRevision")]
+        [Validation(Required=false)]
+        public long? ProductEditionRevision { get; set; }
+
+        /// <summary>
+        /// <para>The SEO site configuration identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>seo-site-1</para>
@@ -273,7 +293,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string SeoSite { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the share rendering watermark. Valid values: 1 (enabled) and 0 (disabled). If not configured, this parameter is empty.</para>
+        /// <para>The switch for the share rendering watermark. Valid values: 1: Enabled. 0: Disabled. This field is empty if not configured.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -281,6 +301,65 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         [NameInMap("ShareRenderWatermark")]
         [Validation(Required=false)]
         public string ShareRenderWatermark { get; set; }
+
+        /// <summary>
+        /// <para>The direct logon URL of the native site. This field is optional when the site is not deployed, not bound, or unavailable for external queries.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="https://site.example.com/login">https://site.example.com/login</a></para>
+        /// </summary>
+        [NameInMap("SiteAccessUrl")]
+        [Validation(Required=false)]
+        public string SiteAccessUrl { get; set; }
+
+        /// <summary>
+        /// <para>The brand configuration of the bound native site. This field is optional when the site is not deployed or unavailable for external queries.</para>
+        /// </summary>
+        [NameInMap("SiteBrand")]
+        [Validation(Required=false)]
+        public AppInstanceProfileSiteBrand SiteBrand { get; set; }
+        public class AppInstanceProfileSiteBrand : TeaModel {
+            /// <summary>
+            /// <para>The object key of the logo saved for the current site. This field is optional.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png</para>
+            /// </summary>
+            [NameInMap("LogoRef")]
+            [Validation(Required=false)]
+            public string LogoRef { get; set; }
+
+            /// <summary>
+            /// <para>The short-lived logo preview URL for console display. Use LogoRef for persistent configuration. This field is optional.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://assets.example.com/native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png?Expires=1796546700&Signature=example-signature">https://assets.example.com/native-brand/prod/WS20261206090000000001/0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef.png?Expires=1796546700&amp;Signature=example-signature</a></para>
+            /// </summary>
+            [NameInMap("LogoUrl")]
+            [Validation(Required=false)]
+            public string LogoUrl { get; set; }
+
+            /// <summary>
+            /// <para>The brand name.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>Sample brand</para>
+            /// </summary>
+            [NameInMap("Name")]
+            [Validation(Required=false)]
+            public string Name { get; set; }
+
+            /// <summary>
+            /// <para>The revision number of the brand configuration.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
+            [NameInMap("Revision")]
+            [Validation(Required=false)]
+            public long? Revision { get; set; }
+
+        }
 
         /// <summary>
         /// <para>The site version code.</para>
@@ -293,17 +372,17 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string SiteVersion { get; set; }
 
         /// <summary>
-        /// <para>The display name of the site version, which includes the deployment area.</para>
+        /// <para>The display name of the site version, including the deployment area.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Ultimate Edition [Hong Kong]</para>
+        /// <para>Flagship Edition [Hong Kong]</para>
         /// </summary>
         [NameInMap("SiteVersionText")]
         [Validation(Required=false)]
         public string SiteVersionText { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the creation or synchronization source.</para>
+        /// <para>The creation or synchronization source identifier.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MARKET_CLOUD_DREAM</para>
@@ -333,7 +412,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The upgrade status of the instance. Valid values: DOING (upgrading), SUCC (upgraded successfully), and FAIL (upgrade failed).</para>
+        /// <para>The upgrade status of the instance. Valid values: DOING: Upgrading. SUCC: Upgrade succeeded. FAIL: Upgrade failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCC</para>

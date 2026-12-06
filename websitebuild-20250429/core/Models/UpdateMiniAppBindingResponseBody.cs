@@ -16,22 +16,52 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         [Validation(Required=false)]
         public UpdateMiniAppBindingResponseBodyData Data { get; set; }
         public class UpdateMiniAppBindingResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The ID of the privacy statement draft associated with the current candidate.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>draft-123e4567-e89b-42d3-a456-426614174000</para>
+            /// </summary>
             [NameInMap("PrivacyDraftId")]
             [Validation(Required=false)]
             public string PrivacyDraftId { get; set; }
 
+            /// <summary>
+            /// <para>The version check value of the current privacy statement, which is used to check whether the corresponding privacy statement has changed upon confirmation.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb</para>
+            /// </summary>
             [NameInMap("PrivacyRevision")]
             [Validation(Required=false)]
             public string PrivacyRevision { get; set; }
 
+            /// <summary>
+            /// <para>The readback status of the WeChat privacy statement. A value of READY indicates that the readback is ready.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>READY</para>
+            /// </summary>
             [NameInMap("ReadbackStatus")]
             [Validation(Required=false)]
             public string ReadbackStatus { get; set; }
 
+            /// <summary>
+            /// <para>The incrementing revision number of the privacy statement draft.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2</para>
+            /// </summary>
             [NameInMap("Revision")]
             [Validation(Required=false)]
             public long? Revision { get; set; }
 
+            /// <summary>
+            /// <para>The processing status of the privacy statement draft. A value of CONFIRMED indicates that the draft is confirmed.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CONFIRMED</para>
+            /// </summary>
             [NameInMap("Status")]
             [Validation(Required=false)]
             public string Status { get; set; }

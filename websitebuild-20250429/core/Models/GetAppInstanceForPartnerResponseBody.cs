@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class GetAppInstanceForPartnerResponseBody : TeaModel {
         /// <summary>
-        /// <para>The detailed reasons for access denial.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether retries are allowed.</para>
+        /// <para>Specifies whether retries are allowed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>False</para>
@@ -50,9 +50,9 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message used to replace the <c>%s</c> placeholder in the error message of the <b>ErrMessage</b> response parameter.</para>
+        /// <para>The dynamic error message, which is used to replace <c>%s</c> in the <b>ErrMessage</b> response parameter.</para>
         /// <remarks>
-        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, it indicates that the <b>DtsJobId</b> request parameter is invalid.</para>
+        /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicMessage { get; set; }
 
         /// <summary>
-        /// <para>The returned error arguments.</para>
+        /// <para>The returned error parameters.</para>
         /// </summary>
         [NameInMap("ErrorArgs")]
         [Validation(Required=false)]
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string StaffType { get; set; }
 
                 /// <summary>
-                /// <para>The status of the staff.</para>
+                /// <para>The staff status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>200</para>
@@ -126,14 +126,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             }
 
             /// <summary>
-            /// <para>The design order associated with the application.</para>
+            /// <para>The design specification associated with the application.</para>
             /// </summary>
             [NameInMap("AppDesignSpec")]
             [Validation(Required=false)]
             public GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec AppDesignSpec { get; set; }
             public class GetAppInstanceForPartnerResponseBodyModuleAppDesignSpec : TeaModel {
                 /// <summary>
-                /// <para>bill</para>
+                /// <para>Specifies whether bilingual support is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string BizId { get; set; }
 
                 /// <summary>
-                /// <para>busincessScope</para>
+                /// <para>The business scope of the enterprise to which the website belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>scopre</para>
@@ -163,13 +163,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string BusinessScope { get; set; }
 
                 /// <summary>
-                /// <para>The specified color. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description><b>black</b>: Black.</description></item>
-                /// <item><description><b>white</b>: White.</description></item>
-                /// <item><description><b>red</b>: Red.</description></item>
-                /// <item><description><b>blue</b>: Blue.</description></item>
-                /// </list>
+                /// <para>The specified color. Valid values: - <b>black</b>: black - <b>white</b>: white - <b>red</b>: red - <b>blue</b>: blue.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>style</para>
@@ -179,7 +173,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string ColorStyle { get; set; }
 
                 /// <summary>
-                /// <para>The company name.</para>
+                /// <para>The enterprise name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>bvt_test</para>
@@ -229,7 +223,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>business</para>
+                /// <para>The main business corresponding to the website.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>business</para>
@@ -239,7 +233,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string MainBusiness { get; set; }
 
                 /// <summary>
-                /// <para>website</para>
+                /// <para>The reference website for the design.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>website</para>
@@ -249,7 +243,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string ReferenceWebsite { get; set; }
 
                 /// <summary>
-                /// <para>sitegolas</para>
+                /// <para>The website building goals.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>goals</para>
@@ -259,7 +253,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string SiteGoals { get; set; }
 
                 /// <summary>
-                /// <para>language</para>
+                /// <para>The website language.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>sitelanguage</para>
@@ -269,7 +263,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string SiteLanguage { get; set; }
 
                 /// <summary>
-                /// <para>sitelogo</para>
+                /// <para>The website logo.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>logo</para>
@@ -279,7 +273,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string SiteLogo { get; set; }
 
                 /// <summary>
-                /// <para>siteslogan</para>
+                /// <para>The website slogan.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>slogan</para>
@@ -289,7 +283,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string SiteSlogan { get; set; }
 
                 /// <summary>
-                /// <para>sitestyle</para>
+                /// <para>The website design style.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>style</para>
@@ -299,7 +293,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string SiteStyle { get; set; }
 
                 /// <summary>
-                /// <para>sitetitle</para>
+                /// <para>The website title.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>title</para>
@@ -309,7 +303,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string SiteTitle { get; set; }
 
                 /// <summary>
-                /// <para>The application type. Valid values: web (Web and H5), miniapp (mini program), ios (iOS), and android (Android).</para>
+                /// <para>The application type. Valid values: <b>web</b> (Web and H5), <b>miniapp</b> (mini program), <b>ios</b> (iOS), and <b>android</b> (Android).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>web</para>
@@ -319,7 +313,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string SiteType { get; set; }
 
                 /// <summary>
-                /// <para>userid</para>
+                /// <para>The ID of the user to whom the design specification belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>userid</para>
@@ -355,7 +349,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string ActionKey { get; set; }
 
                     /// <summary>
-                    /// <para>The display text for the action, which is used to show the action name in the interface.</para>
+                    /// <para>The action display text used to show the action name in the user interface.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>placeHolder</para>
@@ -375,7 +369,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public bool? Enable { get; set; }
 
                     /// <summary>
-                    /// <para>The link URL to which you are redirected when you click the action.</para>
+                    /// <para>The URL to which the user is redirected when the action is clicked.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>placeHolder</para>
@@ -417,7 +411,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string AppPublishUrl { get; set; }
 
                 /// <summary>
-                /// <para>The list of action buttons on the overview page.</para>
+                /// <para>The list of action buttons on the dashboard.</para>
                 /// </summary>
                 [NameInMap("DashboardActions")]
                 [Validation(Required=false)]
@@ -434,7 +428,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string ActionKey { get; set; }
 
                     /// <summary>
-                    /// <para>The display text for the action, which is used to show the action name in the interface.</para>
+                    /// <para>The action display text used to show the action name in the user interface.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>placeHolder</para>
@@ -454,7 +448,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public bool? Enable { get; set; }
 
                     /// <summary>
-                    /// <para>The link URL to which you are redirected when you click the action.</para>
+                    /// <para>The URL to which the user is redirected when the action is clicked.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>placeHolder</para>
@@ -476,7 +470,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string DesignUrl { get; set; }
 
                 /// <summary>
-                /// <para>The logon URL for the application instance.</para>
+                /// <para>The application instance logon URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>placeHolder</para>
@@ -486,7 +480,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string InstanceLoginUrl { get; set; }
 
                 /// <summary>
-                /// <para>The renewal URL.</para>
+                /// <para>The renewal purchase URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>placeHolder</para>
@@ -506,7 +500,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string ServerDeliveryUrl { get; set; }
 
                 /// <summary>
-                /// <para>The upgrade URL.</para>
+                /// <para>The upgrade purchase URL.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>placeHolder</para>
@@ -545,7 +539,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public int? Deleted { get; set; }
 
                 /// <summary>
-                /// <para>The end time. The value is in ISO 8601 format and the time zone is UTC (Z).</para>
+                /// <para>The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-07-18T02:23:00Z</para>
@@ -555,7 +549,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string EndTime { get; set; }
 
                 /// <summary>
-                /// <para>esp bizId</para>
+                /// <para>The business ID of the associated delivery order.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>EspBizId</para>
@@ -612,7 +606,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>QrCode</para>
+                    /// <para>The QR code of the delivery service group.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>qrcode</para>
@@ -622,7 +616,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string QrCode { get; set; }
 
                     /// <summary>
-                    /// <para>dingtalk wx...</para>
+                    /// <para>The delivery service group type, such as DingTalk <c>dingtalk</c> or WeChat <c>wx</c>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>hive</para>
@@ -688,17 +682,17 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public int? FinalStepNo { get; set; }
 
                     /// <summary>
-                    /// <para>The completion timestamp of the baseline instance. This value is returned when FinishStatus (the completion status of the baseline instance) is FINISH (completed).</para>
+                    /// <para>The completion time of the delivery node. The value is a UNIX timestamp in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>2023-01-13T07:58:12Z</para>
+                    /// <para>1767323045000</para>
                     /// </summary>
                     [NameInMap("FinishTime")]
                     [Validation(Required=false)]
                     public long? FinishTime { get; set; }
 
                     /// <summary>
-                    /// <para>IsContainerNode</para>
+                    /// <para>Indicates whether the node is a container node.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -708,7 +702,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public bool? IsContainerNode { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the OBServer node where the resource node resides.</para>
+                    /// <para>The ID of the OBServer node where the resource node is located.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2927b500-c4e2-4241-bacf-0a2991c4be12</para>
@@ -719,7 +713,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 
                     /// <summary>
                     /// <para>&lt;props=&quot;china&quot;&gt;The name of the matrix.
-                    /// &lt;props=&quot;intl&quot;&gt;This parameter is not available for public use.</para>
+                    /// &lt;props=&quot;intl&quot;&gt;This parameter is not publicly available.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Single-channel output</para>
@@ -743,7 +737,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string NodeStatus { get; set; }
 
                     /// <summary>
-                    /// <para>The role of the operator.</para>
+                    /// <para>The operator role.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>OperatorRole</para>
@@ -775,7 +769,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 }
 
                 /// <summary>
-                /// <para>The unique identifier for an operation.</para>
+                /// <para>Uniquely identifies an operation.</para>
                 /// </summary>
                 [NameInMap("OperationAddress")]
                 [Validation(Required=false)]
@@ -799,7 +793,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                         public string ActionKey { get; set; }
 
                         /// <summary>
-                        /// <para>The display text for the action, which is used to show the action name in the interface.</para>
+                        /// <para>The action display text used to show the action name in the user interface.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>ActionText</para>
@@ -819,7 +813,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                         public bool? Enable { get; set; }
 
                         /// <summary>
-                        /// <para>The link URL to which you are redirected when you click the action.</para>
+                        /// <para>The URL to which the user is redirected when the action is clicked.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Href</para>
@@ -861,7 +855,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string AppPublishUrl { get; set; }
 
                     /// <summary>
-                    /// <para>The list of action buttons on the overview page.</para>
+                    /// <para>The list of action buttons on the dashboard.</para>
                     /// </summary>
                     [NameInMap("DashboardActions")]
                     [Validation(Required=false)]
@@ -878,7 +872,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                         public string ActionKey { get; set; }
 
                         /// <summary>
-                        /// <para>The display text for the action, which is used to show the action name in the interface.</para>
+                        /// <para>The action display text used to show the action name in the user interface.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>ActionText</para>
@@ -898,7 +892,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                         public bool? Enable { get; set; }
 
                         /// <summary>
-                        /// <para>The link URL to which you are redirected when you click the action.</para>
+                        /// <para>The URL to which the user is redirected when the action is clicked.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>Href</para>
@@ -920,7 +914,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string DesignUrl { get; set; }
 
                     /// <summary>
-                    /// <para>The logon URL for the application instance.</para>
+                    /// <para>The application instance logon URL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>InstanceLoginUrl</para>
@@ -930,7 +924,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string InstanceLoginUrl { get; set; }
 
                     /// <summary>
-                    /// <para>The renewal URL.</para>
+                    /// <para>The renewal purchase URL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>renewBuyUrl</para>
@@ -950,7 +944,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string ServerDeliveryUrl { get; set; }
 
                     /// <summary>
-                    /// <para>The upgrade URL.</para>
+                    /// <para>The upgrade purchase URL.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>UpgradeBuyUrl</para>
@@ -1193,7 +1187,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string BuildType { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the application is deleted.</para>
+            /// <para>Indicates whether the instance is deleted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -1213,7 +1207,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>placeHolder</para>
+            /// <para>The design specification business ID of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>placeHolder</para>
@@ -1243,7 +1237,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The end time. The value is in ISO 8601 format and the time zone is UTC (Z).</para>
+            /// <para>The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-05T15:59:00Z</para>
@@ -1263,7 +1257,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string Env { get; set; }
 
             /// <summary>
-            /// <para>The associated delivery order ID.</para>
+            /// <para>The ID of the associated delivery order.</para>
             /// 
             /// <b>Example:</b>
             /// <para>placeHolder</para>
@@ -1316,7 +1310,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             /// <para>The application icon.</para>
             /// 
             /// <b>Example:</b>
-            /// <para><a href="https://yzm.zshud.com:34901/cloud-phone/%E5%85%BB%E7%94%9F_1763631730804.png">https://yzm.zshud.com:34901/cloud-phone/%E5%85%BB%E7%94%9F_1763631730804.png</a></para>
+            /// <para><a href="https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png">https://yzm.zshud.com:34901/cloud-phone/wellness_1763631730804.png</a></para>
             /// </summary>
             [NameInMap("IconUrl")]
             [Validation(Required=false)]
@@ -1350,14 +1344,14 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public GetAppInstanceForPartnerResponseBodyModulePartnerDetail PartnerDetail { get; set; }
             public class GetAppInstanceForPartnerResponseBodyModulePartnerDetail : TeaModel {
                 /// <summary>
-                /// <para>data</para>
+                /// <para>The binding information between the channel partner and the customer.</para>
                 /// </summary>
                 [NameInMap("BindData")]
                 [Validation(Required=false)]
                 public GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData BindData { get; set; }
                 public class GetAppInstanceForPartnerResponseBodyModulePartnerDetailBindData : TeaModel {
                     /// <summary>
-                    /// <para>aliyun_pk</para>
+                    /// <para>The Alibaba Cloud account ID of the bound customer.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8642****975310</para>
@@ -1367,7 +1361,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string AliyunPk { get; set; }
 
                     /// <summary>
-                    /// <para>The external business ID.</para>
+                    /// <para>The external bizId.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>WS20250801153127000002</para>
@@ -1397,7 +1391,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string GmtModified { get; set; }
 
                     /// <summary>
-                    /// <para>The owner of the ICP filing service code.</para>
+                    /// <para>The user to whom the ICP filing service code belongs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>grantAliyunPk</para>
@@ -1417,7 +1411,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string Mobile { get; set; }
 
                     /// <summary>
-                    /// <para>parent_pk</para>
+                    /// <para>The parent account ID in the binding record.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1123213</para>
@@ -1449,7 +1443,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 }
 
                 /// <summary>
-                /// <para>The partner ID. This is an extended parameter.</para>
+                /// <para>The partner ID, which is an extended parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>10001</para>
@@ -1459,7 +1453,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string PartnerId { get; set; }
 
                 /// <summary>
-                /// <para>The status. Valid values: unknown, init, testing, and online.</para>
+                /// <para>Valid values: unknown, init, testing, and online.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>200</para>
@@ -1618,7 +1612,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string ImageList { get; set; }
 
                 /// <summary>
-                /// <para>The linked instance ID.</para>
+                /// <para>The Lx instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>placeHolder</para>
@@ -1628,7 +1622,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string LxInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The order placement time. The format is yyyy-MM-dd HH:mm:ss.</para>
+                /// <para>The order placement time in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-09-17 10:30:00</para>
@@ -1686,6 +1680,26 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 [NameInMap("PreviewUrl")]
                 [Validation(Required=false)]
                 public string PreviewUrl { get; set; }
+
+                /// <summary>
+                /// <para>The current product edition. Valid values: YUNQI_NATIVE, WXZ_1_0.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>YUNQI_NATIVE</para>
+                /// </summary>
+                [NameInMap("ProductEdition")]
+                [Validation(Required=false)]
+                public string ProductEdition { get; set; }
+
+                /// <summary>
+                /// <para>The concurrent revision number of the current product edition. The default value for existing instances is 0, which is used for edition switching.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>0</para>
+                /// </summary>
+                [NameInMap("ProductEditionRevision")]
+                [Validation(Required=false)]
+                public long? ProductEditionRevision { get; set; }
 
                 /// <summary>
                 /// <para>The SEO site information.</para>
@@ -1837,7 +1851,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string BuildType { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the application is deleted.</para>
+                /// <para>Indicates whether the instance is deleted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -1857,7 +1871,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>placeHolder</para>
+                /// <para>The business ID of the design specification for the associated instance.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>placeHolder</para>
@@ -1887,7 +1901,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string Domain { get; set; }
 
                 /// <summary>
-                /// <para>The end time. The value is in ISO 8601 format and the time zone is UTC (Z).</para>
+                /// <para>The end time. The value is in ISO 8601 format and uses the UTC time zone (Z).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-05-23T15:01:25.891Z</para>
@@ -1907,7 +1921,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string Env { get; set; }
 
                 /// <summary>
-                /// <para>The associated delivery order ID.</para>
+                /// <para>The ID of the associated delivery order.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>placeHolder</para>
@@ -2134,7 +2148,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string ImageList { get; set; }
 
                     /// <summary>
-                    /// <para>The linked instance ID.</para>
+                    /// <para>The Lx instance ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>placeHolder</para>
@@ -2144,7 +2158,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                     public string LxInstanceId { get; set; }
 
                     /// <summary>
-                    /// <para>The order placement time. The format is yyyy-MM-dd HH:mm:ss.</para>
+                    /// <para>The order placement time in the yyyy-MM-dd HH:mm:ss format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2026-09-17 10:30:00</para>
@@ -2326,7 +2340,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string Slug { get; set; }
 
                 /// <summary>
-                /// <para>The source. Valid value: MARKET_CLOUD_DREAM.</para>
+                /// <para>The source type. Valid value: MARKET_CLOUD_DREAM.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MARKET_CLOUD_DREAM</para>
@@ -2336,7 +2350,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string SourceType { get; set; }
 
                 /// <summary>
-                /// <para>The start time in ISO 8601 format in the UTC (Z) time zone.</para>
+                /// <para>The start time in ISO 8601 format in the UTC time zone (Z).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-07-22T02:23:00Z</para>
@@ -2356,7 +2370,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The task status text.</para>
+                /// <para>The text of the task status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SUCCESS</para>
@@ -2418,7 +2432,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string Slug { get; set; }
 
             /// <summary>
-            /// <para>The source. Valid value: MARKET_CLOUD_DREAM.</para>
+            /// <para>The source type. Valid value: MARKET_CLOUD_DREAM.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MARKET_CLOUD_DREAM</para>
@@ -2428,7 +2442,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string SourceType { get; set; }
 
             /// <summary>
-            /// <para>The start time in ISO 8601 format in the UTC (Z) time zone.</para>
+            /// <para>The start time in ISO 8601 format in the UTC time zone (Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-03-24T10:10Z</para>
@@ -2448,7 +2462,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The task status text.</para>
+            /// <para>The text of the task status.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FILE_DOWNLOAD_FAILED</para>
@@ -2490,7 +2504,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6C6B99AC-39EC-5350-874C-204128C905E6</para>

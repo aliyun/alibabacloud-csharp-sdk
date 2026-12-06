@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class RefreshAppInstanceTicketResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial.</para>
+        /// <para>The detailed cause of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether retries are allowed.</para>
+        /// <para>Indicates whether retries are allowed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>False</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DynamicCode { get; set; }
 
         /// <summary>
-        /// <para>The dynamic error message, which is used to replace the <c>%s</c> placeholder in the <b>ErrMessage</b> response parameter.</para>
+        /// <para>The dynamic error message, which is used to replace the <c>%s</c> placeholder in the error message of the <b>ErrMessage</b> response parameter.</para>
         /// <remarks>
         /// <para>If <b>ErrMessage</b> returns <b>The Value of Input Parameter %s is not valid</b> and <b>DynamicMessage</b> returns <b>DtsJobId</b>, the specified <b>DtsJobId</b> request parameter is invalid.</para>
         /// </remarks>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string AccessTokenIssuedAt { get; set; }
 
             /// <summary>
-            /// <para>The value of the access token.</para>
+            /// <para>The access token value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2108341e17661121129745384e79f9</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string RefreshTokenIssuedAt { get; set; }
 
             /// <summary>
-            /// <para>The value of the refresh token.</para>
+            /// <para>The refresh token value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2108341e17661121129745384e79f9</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
             public string RefreshTokenValue { get; set; }
 
             /// <summary>
-            /// <para>The externally unique identifier.</para>
+            /// <para>The external unique ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>357504C7F21FCAE502756332ECE8B533</para>

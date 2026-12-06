@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class AppOperationAddress : TeaModel {
         /// <summary>
-        /// <para>The action button list.</para>
+        /// <para>The list of action buttons.</para>
         /// </summary>
         [NameInMap("Actions")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AppPublishUrl { get; set; }
 
         /// <summary>
-        /// <para>The overview page action button list.</para>
+        /// <para>The list of action buttons on the overview page.</para>
         /// </summary>
         [NameInMap("DashboardActions")]
         [Validation(Required=false)]

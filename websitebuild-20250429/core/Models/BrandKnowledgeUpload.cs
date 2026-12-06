@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DocumentId { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the temporary URL, specified as a UNIX timestamp in milliseconds.</para>
+        /// <para>The expiration time of the temporary URL, in UNIX milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1795659000000</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public long? ExpiresAt { get; set; }
 
         /// <summary>
-        /// <para>The fields that must be submitted as-is during form upload.</para>
+        /// <para>The fields to be submitted as-is during form upload.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;key&quot;:&quot;example/document.pdf&quot;}</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public Dictionary<string, string> Headers { get; set; }
 
         /// <summary>
-        /// <para>The HTTP method used for uploading the original document.</para>
+        /// <para>The HTTP method used for uploading original documents.</para>
         /// 
         /// <b>Example:</b>
         /// <para>POST</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>The temporary destination URL for uploading the original document.</para>
+        /// <para>The temporary destination URL for uploading original documents.</para>
         /// 
         /// <b>Example:</b>
         /// <para><a href="https://example.com/upload">https://example.com/upload</a></para>

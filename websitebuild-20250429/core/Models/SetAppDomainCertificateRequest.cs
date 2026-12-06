@@ -53,7 +53,9 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         /// <para>The private key.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>-----BEGIN PRIVATE KEY-----
+        /// MIIE...
+        /// -----END PRIVATE KEY-----</para>
         /// </summary>
         [NameInMap("PrivateKey")]
         [Validation(Required=false)]

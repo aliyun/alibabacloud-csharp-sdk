@@ -19,6 +19,13 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         [Validation(Required=false)]
         public string BizId { get; set; }
 
+        /// <summary>
+        /// <para>Optional. Default value: false. If you explicitly set this parameter to true, you must specify BizId. Only the owner of the native instance can apply for a passwordless logon entry to the console.</para>
+        /// </summary>
+        [NameInMap("IncludeInstanceLoginUrl")]
+        [Validation(Required=false)]
+        public bool? IncludeInstanceLoginUrl { get; set; }
+
     }
 
 }

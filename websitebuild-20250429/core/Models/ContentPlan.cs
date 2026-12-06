@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class ContentPlan : TeaModel {
         /// <summary>
-        /// <para>The additional user comments.</para>
+        /// <para>The additional requirements provided by the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Highlight the differentiated capabilities of the product and avoid exaggerated claims</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string AnalysisTaskId { get; set; }
 
         /// <summary>
-        /// <para>The current configuration version of the workspace when the analysis is initiated.</para>
+        /// <para>The current configuration version of the business workspace when the analysis is initiated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -40,6 +40,8 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public long? ConfigRevision { get; set; }
 
         /// <summary>
+        /// <para>The delivery mode. Valid values: SOCIAL, WEBSITE, and BOTH. Historical plans use SOCIAL.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>BOTH</para>
         /// </summary>
@@ -58,7 +60,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public long? DiagnosisCompletedAt { get; set; }
 
         /// <summary>
-        /// <para>The ID of the GEO diagnostic node.</para>
+        /// <para>The GEO diagnosis node ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1f2e3d4c-5b6a-4798-8a9b-c0d1e2f3a4b5</para>
@@ -68,7 +70,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DiagnosisTaskId { get; set; }
 
         /// <summary>
-        /// <para>The type of the GEO diagnosis.</para>
+        /// <para>The GEO diagnosis type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GEO_BRAND</para>
@@ -78,7 +80,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string DiagnosisType { get; set; }
 
         /// <summary>
-        /// <para>The end date of the plan in the yyyy-MM-dd format.</para>
+        /// <para>The end date of the plan in yyyy-MM-dd format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-18</para>
@@ -88,7 +90,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The ID of the generation task.</para>
+        /// <para>The generation task ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cpt_9b7d4a5f8c0e1d2b3a4c5d6e3f7a1c2e</para>
@@ -98,7 +100,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string GenerationTaskId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the content plan.</para>
+        /// <para>The content plan ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>plan_3f7a1c2e9b7d4a5f8c0e1d2b3a4c5d6e</para>
@@ -108,7 +110,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string PlanId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the workspace, which is the GEO workspace for brand marketing and corresponds to the appWorkspaceId.</para>
+        /// <para>The business workspace ID, which is the appWorkspaceId for GEO business workspaces of the brand marketing type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d4e5f60718293a4b5c6d7e8f90a1b2c3</para>
@@ -118,7 +120,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ProjectId { get; set; }
 
         /// <summary>
-        /// <para>The number of scheduled articles, which equals the number of matched generation days.</para>
+        /// <para>The number of scheduled articles, which corresponds to the number of matched generation days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -128,7 +130,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public int? PublishFrequency { get; set; }
 
         /// <summary>
-        /// <para>The workspace configuration version used for the diagnostic report, which is strictly read during article generation.</para>
+        /// <para>The business workspace configuration version used for the diagnostic report. Article generation always reads this version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12</para>
@@ -138,7 +140,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public long? ReportConfigRevision { get; set; }
 
         /// <summary>
-        /// <para>The start date of the plan in the yyyy-MM-dd format.</para>
+        /// <para>The start date of the plan in yyyy-MM-dd format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-10-12</para>
@@ -158,10 +160,10 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The summary of the overall strategy for the plan.</para>
+        /// <para>The overall strategy summary of the plan.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>This week focuses on two themes: brand awareness and product capabilities, with a total of three articles</para>
+        /// <para>This week focuses on two themes: brand awareness and product capabilities, with a total of 3 articles</para>
         /// </summary>
         [NameInMap("Summary")]
         [Validation(Required=false)]
@@ -188,6 +190,8 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string Timezone { get; set; }
 
         /// <summary>
+        /// <para>The ID of the website where the entire plan is published.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>WS20261126000000000001</para>
         /// </summary>

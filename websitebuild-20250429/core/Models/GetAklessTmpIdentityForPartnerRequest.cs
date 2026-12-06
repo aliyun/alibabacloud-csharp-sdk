@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class GetAklessTmpIdentityForPartnerRequest : TeaModel {
         /// <summary>
-        /// <para>The source system code for the call. This parameter is optional. This field is reserved for future extensions. Currently, the credential retrieval role is selected based on RoleCode.</para>
+        /// <para>The source system code, which can be omitted. This field is reserved for future extensions. Currently, the credential retrieval role is selected based on RoleCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>clouddream</para>

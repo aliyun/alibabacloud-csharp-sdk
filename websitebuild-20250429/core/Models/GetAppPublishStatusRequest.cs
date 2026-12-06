@@ -29,6 +29,12 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         [Validation(Required=false)]
         public long? DeployOrderId { get; set; }
 
+        /// <summary>
+        /// <para>The publishing order ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10000001</para>
+        /// </summary>
         [NameInMap("PublishOrderId")]
         [Validation(Required=false)]
         public long? PublishOrderId { get; set; }

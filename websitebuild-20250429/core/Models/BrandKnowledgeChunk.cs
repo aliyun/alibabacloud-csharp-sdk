@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
 {
     public class BrandKnowledgeChunk : TeaModel {
         /// <summary>
+        /// <para>The knowledge base chunk ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>chunk_example001</para>
         /// </summary>
@@ -18,22 +20,28 @@ namespace AlibabaCloud.SDK.WebsiteBuild20250429.Models
         public string ChunkId { get; set; }
 
         /// <summary>
+        /// <para>The extracted or parsed content.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>示例科技提供企业软件服务。</para>
+        /// <para>Sample Technology provides enterprise software services</para>
         /// </summary>
         [NameInMap("Content")]
         [Validation(Required=false)]
         public string Content { get; set; }
 
         /// <summary>
+        /// <para>The hierarchical title of the chunk in the original document.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>产品与服务</para>
+        /// <para>Products and services</para>
         /// </summary>
         [NameInMap("HierarchicalTitle")]
         [Validation(Required=false)]
         public string HierarchicalTitle { get; set; }
 
         /// <summary>
+        /// <para>The page number of the chunk in the source document.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>
