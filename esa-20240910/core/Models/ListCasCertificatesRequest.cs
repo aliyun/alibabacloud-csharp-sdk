@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
 {
     public class ListCasCertificatesRequest : TeaModel {
         /// <summary>
-        /// <para>The current page number. Default value: <b>1</b>.</para>
+        /// <para>The domain name.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="http://www.example.com">www.example.com</a></para>
+        /// </summary>
+        [NameInMap("DomainName")]
+        [Validation(Required=false)]
+        public string DomainName { get; set; }
+
+        /// <summary>
+        /// <para>The page number. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +30,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: an integer from 1 to 1000.</para>
+        /// <para>The number of entries per page. Valid values: any integer from 1 to 1000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +40,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The keyword used to perform a fuzzy match on certificate names.</para>
+        /// <para>The keyword used for a fuzzy match on certificate names.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aliyun</para>

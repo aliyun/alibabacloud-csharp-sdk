@@ -42301,7 +42301,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of SSL certificates.</para>
+        /// <para>Queries the list of certificates in SSL Certificates Service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42318,6 +42318,10 @@ namespace AlibabaCloud.SDK.ESA20240910
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DomainName))
+            {
+                query["DomainName"] = request.DomainName;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
             {
                 query["PageNumber"] = request.PageNumber;
@@ -42355,7 +42359,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of SSL certificates.</para>
+        /// <para>Queries the list of certificates in SSL Certificates Service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42372,6 +42376,10 @@ namespace AlibabaCloud.SDK.ESA20240910
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DomainName))
+            {
+                query["DomainName"] = request.DomainName;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNumber))
             {
                 query["PageNumber"] = request.PageNumber;
@@ -42409,7 +42417,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of SSL certificates.</para>
+        /// <para>Queries the list of certificates in SSL Certificates Service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -42427,7 +42435,7 @@ namespace AlibabaCloud.SDK.ESA20240910
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of SSL certificates.</para>
+        /// <para>Queries the list of certificates in SSL Certificates Service.</para>
         /// </summary>
         /// 
         /// <param name="request">

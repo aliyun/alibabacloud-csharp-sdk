@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ESA20240910.Models
             public string NotAfter { get; set; }
 
             /// <summary>
-            /// <para>The region where the certificate is located. Valid values: <b>cn-hangzhou</b> and <b>ap-southeast-1</b>.</para>
+            /// <para>The region where the certificate resides. Valid values: <b>cn-hangzhou</b> and <b>ap-southeast-1</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ap-southeast-1</para>

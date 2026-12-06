@@ -1,3 +1,7 @@
+2026-12-06 Version: 3.16.1
+- Update API ListCasCertificates: add request parameters DomainName.
+
+
 2026-12-03 Version: 3.16.0
 - Generated csharp 2024-09-10 for ESA.
 
