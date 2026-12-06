@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneypotProbeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success, and any other value indicates failure. You can identify the cause of the failure based on this field.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public GetHoneypotProbeResponseBodyDataControlNode ControlNode { get; set; }
             public class GetHoneypotProbeResponseBodyDataControlNode : TeaModel {
                 /// <summary>
-                /// <para>The ECS instance ID of the management node.</para>
+                /// <para>The instance ID of the management node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-bp19ijepxytwtzrk****</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The list of honeypot listening port scan services.</para>
+            /// <para>The list of honeypot listening port detection services.</para>
             /// </summary>
             [NameInMap("HoneyPotProbeScanPort")]
             [Validation(Required=false)]
@@ -169,8 +169,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The status of the listening service. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: service exception</description></item>
-                /// <item><description><b>3</b>: normal</description></item>
+                /// <item><description><b>1</b>: Service exception.</description></item>
+                /// <item><description><b>3</b>: Normal.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -217,7 +217,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public bool? BindPort { get; set; }
 
                     /// <summary>
-                    /// <para>The end listening port of the probe.</para>
+                    /// <para>The end port for probe listening.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>80</para>
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public int? EndPort { get; set; }
 
                     /// <summary>
-                    /// <para>The service port binding error.</para>
+                    /// <para>The error in binding the service port.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>portmap failed</para>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public long? Id { get; set; }
 
                     /// <summary>
-                    /// <para>The details of the service port binding error.</para>
+                    /// <para>The error details for binding the service port.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>listen 22 tcp4 failed</para>
@@ -277,7 +277,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Proto { get; set; }
 
                     /// <summary>
-                    /// <para>The start listening port of the probe.</para>
+                    /// <para>The start port for probe listening.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>22</para>
@@ -289,8 +289,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     /// <summary>
                     /// <para>The status of the bound service port. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>1</b>: service exception</description></item>
-                    /// <item><description><b>3</b>: normal</description></item>
+                    /// <item><description><b>1</b>: Service exception.</description></item>
+                    /// <item><description><b>3</b>: Normal.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -332,8 +332,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The status of the bound honeypot service. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: service exception</description></item>
-                /// <item><description><b>3</b>: normal</description></item>
+                /// <item><description><b>1</b>: Service exception.</description></item>
+                /// <item><description><b>3</b>: Normal.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -375,8 +375,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The operating system type of the probe instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>windows: Windows</description></item>
-            /// <item><description>linux: Linux</description></item>
+            /// <item><description>windows: Windows.</description></item>
+            /// <item><description>linux: Linux.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -409,8 +409,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The probe type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>host_probe</b>: host probe</description></item>
-            /// <item><description><b>vpc_black_hole_probe</b>: VPC blackhole probe</description></item>
+            /// <item><description><b>host_probe</b>: Host probe.</description></item>
+            /// <item><description><b>vpc_black_hole_probe</b>: VPC black hole probe.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -443,16 +443,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The probe status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>installed</b>: installed successfully</description></item>
-            /// <item><description><b>install_failed</b>: installation failed</description></item>
-            /// <item><description><b>online</b>: online</description></item>
-            /// <item><description><b>offline</b>: offline</description></item>
-            /// <item><description><b>unnormal</b>: service exception</description></item>
-            /// <item><description><b>unprobe</b>: unauthorized</description></item>
-            /// <item><description><b>uninstalling</b>: uninstalling</description></item>
-            /// <item><description><b>uninstalled</b>: uninstalled successfully</description></item>
-            /// <item><description><b>uninstall_failed</b>: uninstallation failed</description></item>
-            /// <item><description><b>not_exist</b>: not installed</description></item>
+            /// <item><description><b>installed</b>: Installed.</description></item>
+            /// <item><description><b>install_failed</b>: Installation failed.</description></item>
+            /// <item><description><b>online</b>: Normal.</description></item>
+            /// <item><description><b>offline</b>: Offline.</description></item>
+            /// <item><description><b>unnormal</b>: Service exception.</description></item>
+            /// <item><description><b>unprobe</b>: Unauthorized.</description></item>
+            /// <item><description><b>uninstalling</b>: Uninstalling.</description></item>
+            /// <item><description><b>uninstalled</b>: Uninstalled.</description></item>
+            /// <item><description><b>uninstall_failed</b>: Uninstallation failed.</description></item>
+            /// <item><description><b>not_exist</b>: Not installed.
+            /// <notice>The actual data type of this field is String.</notice></description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -463,7 +464,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the asset instance where the host probe is located.</para>
+            /// <para>The UUID of the asset instance where the host probe resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6690a46c-0edb-4663-a641-3629d1a9****</para>
@@ -473,7 +474,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Uuid { get; set; }
 
             /// <summary>
-            /// <para>The ID of the VPC-connected instance where the VPC probe is located.</para>
+            /// <para>The ID of the VPC-connected instance where the VPC probe resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-2vchkxmf2j9yjt3x2****</para>
@@ -485,7 +486,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code returned for the request.</para>
+        /// <para>The HTTP status code of the request result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -495,7 +496,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message returned in the response.</para>
+        /// <para>The message returned by the API request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -505,7 +506,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6550E0E6-FD6C-5F39-AB5E-35B30DCA97B5</para>
@@ -518,7 +519,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>Indicates whether the API call is successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: The API call is successful.</description></item>
-        /// <item><description><b>false</b>: The API call failed.</description></item>
+        /// <item><description><b>false</b>: The API call fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

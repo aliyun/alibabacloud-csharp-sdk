@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeImageRequest : TeaModel {
         /// <summary>
-        /// <para>The image instance ID.</para>
+        /// <para>The ID of the Container Registry Enterprise Edition instance. The ID is in the cri-xxx format.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</para>
+        /// <para>You can obtain the instance ID by calling the ListInstance operation of Container Registry. The SAS asset ID returned by DescribeImageInstances is not applicable to this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the image.</para>
+        /// <para>The region ID of the Container Registry Enterprise Enterprise instance.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</para>
+        /// <para>The region ID must be the same as the region where the Enterprise Enterprise instance specified by ImageInstanceId is deployed, such as cn-hangzhou.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -38,9 +38,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageRegionId { get; set; }
 
         /// <summary>
-        /// <para>The image repository ID.</para>
+        /// <para>The ID of the Container Registry Enterprise Edition repository. The ID is in the crr-xxx format.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</para>
+        /// <para>You can obtain the repository ID by calling the ListRepository operation of Container Registry. The repository ID returned by DescribeImageInstances is not applicable to this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -52,9 +52,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ImageRepoId { get; set; }
 
         /// <summary>
-        /// <para>The image tag.</para>
+        /// <para>The tag of the image in the Container Registry Enterprise Edition repository.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeImageInstances~~">DescribeImageInstances</a> operation to obtain this parameter.</para>
+        /// <para>You can obtain the image tag by calling the ListRepoTag operation of Container Registry. The server verifies that the tag exists in the specified repository.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

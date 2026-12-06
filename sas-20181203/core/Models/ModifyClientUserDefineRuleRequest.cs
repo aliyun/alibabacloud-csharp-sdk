@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The operation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: whitelist</description></item>
-        /// <item><description><b>1</b>: blacklist</description></item>
+        /// <item><description><b>0</b>: Add to the allowlist.</description></item>
+        /// <item><description><b>1</b>: Add to the blocklist.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Cmdline { get; set; }
 
         /// <summary>
-        /// <para>The traffic direction for common IP rules (Type is 9). A value of in indicates inbound, and a value of out indicates outbound.</para>
+        /// <para>The traffic direction for common IP rules (Type 9). in indicates inbound traffic, and out indicates outbound traffic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>out</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the custom rule.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to query this parameter.</para>
+        /// <para>You can call the <a href="~~ListClientUserDefineRules~~">ListClientUserDefineRules</a> operation to retrieve this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -144,9 +144,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The operating system type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>windows</b>: Windows</description></item>
-        /// <item><description><b>linux</b>: Linux</description></item>
-        /// <item><description><b>all</b>: all</description></item>
+        /// <item><description><b>windows</b>: Windows.</description></item>
+        /// <item><description><b>linux</b>: Linux.</description></item>
+        /// <item><description><b>all</b>: All.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -212,15 +212,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The rule type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: process hash</description></item>
-        /// <item><description><b>2</b>: command line</description></item>
-        /// <item><description><b>3</b>: process network</description></item>
-        /// <item><description><b>4</b>: file read and write</description></item>
-        /// <item><description><b>5</b>: registry operation</description></item>
-        /// <item><description><b>6</b>: dynamic-link library loading</description></item>
-        /// <item><description><b>7</b>: file renaming</description></item>
+        /// <item><description><b>1</b>: Process hash.</description></item>
+        /// <item><description><b>2</b>: Command line.</description></item>
+        /// <item><description><b>3</b>: Process network.</description></item>
+        /// <item><description><b>4</b>: File read and write.</description></item>
+        /// <item><description><b>5</b>: Registry operation.</description></item>
+        /// <item><description><b>6</b>: Dynamic-link library loading.</description></item>
+        /// <item><description><b>7</b>: File rename.</description></item>
         /// </list>
-        /// <para>This parameter is required. If this parameter is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message &quot;Invalid Type value&quot;.</para>
+        /// <para>This parameter is required. If it is not provided, the service returns InvalidUserDefineRuleType (HTTP 400) with the error message &quot;Invalid Type value.&quot;</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The ID of the backup client.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</para>
+            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query the value of this parameter.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -65,9 +65,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the snapshot to be deleted.</para>
+            /// <para>The ID of the snapshot to delete.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</para>
+            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query the value of this parameter.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 
@@ -81,10 +81,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the data source. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ECS_FILE</b>: backup snapshots of ECS files</description></item>
-            /// <item><description><b>OSS</b>: backup snapshots of Alibaba Cloud OSS</description></item>
-            /// <item><description><b>NAS</b>: backup snapshots of Alibaba Cloud NAS</description></item>
-            /// <item><description><b>OTS_TABLE</b>: backup snapshots of Alibaba Cloud Tablestore</description></item>
+            /// <item><description><b>ECS_FILE</b>: backup snapshots of ECS files.</description></item>
+            /// <item><description><b>OSS</b>: backup snapshots of Alibaba Cloud OSS.</description></item>
+            /// <item><description><b>NAS</b>: backup snapshots of Alibaba Cloud NAS.</description></item>
+            /// <item><description><b>OTS_TABLE</b>: backup snapshots of Alibaba Cloud Tablestore.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The ID of the backup vault for the restoration task.</para>
             /// <remarks>
-            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to obtain this parameter.</para>
+            /// <para>You can call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query the value of this parameter.</para>
             /// </remarks>
             /// <para>This parameter is required.</para>
             /// 

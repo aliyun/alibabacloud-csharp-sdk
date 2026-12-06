@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAntiBruteForceRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the page to return. Default value: <b>1</b>, which indicates the first page.</para>
+        /// <para>Specifies the number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the brute-force attacks prevention rule.</para>
+        /// <para>The ID of the rule against brute-force attacks.</para>
         /// <remarks>
         /// <para>You can invoke the <a href="~~DescribeAntiBruteForceRules~~">DescribeAntiBruteForceRules</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Id { get; set; }
 
         /// <summary>
-        /// <para>The name of the brute-force attacks prevention rule.</para>
+        /// <para>The name of the rule against brute-force attacks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testName</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page in a paged query. This parameter is used for paging.</para>
+        /// <para>The maximum number of entries to display per page during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

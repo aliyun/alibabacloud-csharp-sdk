@@ -14,8 +14,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <list type="bullet">
         /// <item><description><b>restart_study</b>: Restarts learning.</description></item>
         /// <item><description><b>increment_study</b>: Performs incremental learning.</description></item>
-        /// <item><description><b>change_status</b>: Modifies the status.</description></item>
+        /// <item><description><b>change_status</b>: Changes the status.</description></item>
         /// </list>
+        /// <para>This parameter is required. If it is not provided, the service returns InvalidOperateType (HTTP 400) with the error message &quot;operateType must not be null!&quot;.</para>
         /// 
         /// <b>Example:</b>
         /// <para>restart_study</para>
@@ -40,6 +41,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         /// <summary>
         /// <para>The list of server UUIDs.</para>
+        /// <para>This parameter is required. If it is not provided, the service returns InvalidUuid (HTTP 400) with the error message &quot;uuid must not be null!&quot;.</para>
+        /// <para>The UUIDs must belong to registered server assets under the current account. You can obtain the UUIDs by calling the DescribeCloudCenterInstances operation. The assets must be connected to intelligent behavior analytics (unknown threat detection). The server verifies that each UUID has a corresponding server record under the current account. You cannot perform operations on assets that are not connected.</para>
         /// </summary>
         [NameInMap("UuidList")]
         [Validation(Required=false)]

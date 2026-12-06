@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetCheckCountStatisticRequest : TeaModel {
         /// <summary>
-        /// <para>The language parameter.</para>
+        /// <para>The language.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the member accounts of the resource folder (Alibaba Cloud account).</para>
+        /// <para>The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.</para>
         /// <remarks>
-        /// <para>Invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,17 +49,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string StatisticType { get; set; }
 
         /// <summary>
-        /// <para>The task sources.</para>
+        /// <para>The task source.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>zh</para>
+        /// <para>[&quot;YAO_CHI&quot;]</para>
         /// </summary>
         [NameInMap("TaskSources")]
         [Validation(Required=false)]
         public List<string> TaskSources { get; set; }
 
         /// <summary>
-        /// <para>The list of cloud providers.</para>
+        /// <para>The list of cloud service providers.</para>
         /// </summary>
         [NameInMap("Vendors")]
         [Validation(Required=false)]

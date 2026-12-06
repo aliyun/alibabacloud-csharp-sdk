@@ -77,6 +77,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The file path.</para>
+            /// <remarks>
+            /// <para>Notice: The actual data type of this field is String.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>/root/etc/g****</para>
@@ -96,7 +99,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FirstScanTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The highlighted text, in JSON string format.</para>
+            /// <para>The highlighted text in JSON string format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;highlight&quot;:{&quot;ruleVersion&quot;:&quot;20230223&quot;,&quot;ruleId&quot;:600139,&quot;events&quot;:[[207,284]]}}</para>
@@ -156,11 +159,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LatestScanTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The severity level. Valid values:</para>
+            /// <para>The urgency level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>serious: urgent</description></item>
-            /// <item><description>suspicious: suspicious</description></item>
-            /// <item><description>remind: reminder</description></item>
+            /// <item><description>serious: Urgent.</description></item>
+            /// <item><description>suspicious: Suspicious.</description></item>
+            /// <item><description>remind: Reminder.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -201,14 +204,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string MaliciousType { get; set; }
 
             /// <summary>
-            /// <para>The remarks.</para>
+            /// <para>The note information.</para>
             /// </summary>
             [NameInMap("Notes")]
             [Validation(Required=false)]
             public List<ListAgentlessMaliciousFilesResponseBodyListNotes> Notes { get; set; }
             public class ListAgentlessMaliciousFilesResponseBodyListNotes : TeaModel {
                 /// <summary>
-                /// <para>The remarks.</para>
+                /// <para>The note information.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Serious***</para>
@@ -218,7 +221,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Note { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the remark record.</para>
+                /// <para>The ID of the note record.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>50****</para>
@@ -228,7 +231,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NoteId { get; set; }
 
                 /// <summary>
-                /// <para>The time of the remark record. Format: YYYY-MM-DD HH:mm:ss.</para>
+                /// <para>The time when the note was recorded. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-04-27 14:49:21</para>
@@ -292,7 +295,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The object type of the scan target. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>2: image</description></item>
+            /// <item><description>2: Image.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -322,7 +325,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public ListAgentlessMaliciousFilesResponseBodyPageInfo PageInfo { get; set; }
         public class ListAgentlessMaliciousFilesResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of malicious files displayed on the current page in a paged query.</para>
+            /// <para>The number of malicious files returned on the current page in a paged query. This parameter is used for paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -332,7 +335,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The current page number in the returned results.</para>
+            /// <para>The page number of the current page returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -342,7 +345,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries to return per page in a paged query.</para>
+            /// <para>The maximum number of entries to return on each page in a paged query. This parameter is used for paging.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -352,7 +355,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of malicious files found.</para>
+            /// <para>The total number of malicious files queried.</para>
             /// 
             /// <b>Example:</b>
             /// <para>23</para>
@@ -364,7 +367,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CE343162-35BF-565E-B85E-8E3B7A2B****</para>

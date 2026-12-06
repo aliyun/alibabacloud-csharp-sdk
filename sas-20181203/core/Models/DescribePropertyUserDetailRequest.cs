@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribePropertyUserDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>Specifies the page number from which to display the query results. Default value: <b>1</b>, which indicates that the results are displayed starting from the first page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether fuzzy match is supported for the account name. To enable fuzzy match, set this parameter to <b>1</b>. Other values or an empty value indicate that fuzzy match is not supported.</para>
+        /// <para>Specifies whether fuzzy match is supported for the account name. To enable fuzzy match, set this parameter to <b>1</b>. Any other value or an empty value indicates that fuzzy match is not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -32,8 +32,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether the account to query has root permissions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: No.</description></item>
-        /// <item><description><b>1</b>: Yes.</description></item>
+        /// <item><description><b>0</b>: no</description></item>
+        /// <item><description><b>1</b>: yes</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,9 +64,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? LastLoginTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The token that specifies the position from which to start reading. If this parameter is left empty, the reading starts from the beginning.</para>
+        /// <para>The token that marks the position from which to start reading. An empty value indicates that the reading starts from the beginning.</para>
         /// <remarks>
-        /// <para>You do not need to specify this parameter for the first call. The response will contain the NextToken for the second call, and each subsequent response will contain the NextToken for the next call.</para>
+        /// <para>You do not need to specify this parameter for the first call. The response to the first call includes the NextToken for the second call. The response to each subsequent call includes the NextToken for the next call.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The Settings for the number of account Asset fingerprint entries to return on each page during paging for a paged query. Default value: <b>10</b>, which indicates that 10 account Asset fingerprint entries are returned on each page.</para>
+        /// <para>The number of account Asset Fingerprints returned on each page in a paged query. Default value: <b>10</b>, which indicates that 10 account Asset Fingerprints are returned on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -97,9 +97,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The ID of the management account for the member accounts in the resource folder.</para>
+        /// <para>The ID of the Alibaba Cloud account of the member account in the resource directory.</para>
         /// <remarks>
-        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -110,10 +110,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the NextToken method to retrieve vulnerability list data. If this parameter is used, TotalCount is no longer returned. Valid values:</para>
+        /// <para>Specifies whether to use the NextToken method to retrieve the vulnerability list. If this parameter is used, TotalCount is not returned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Use the NextToken method.</description></item>
-        /// <item><description><b>false</b>: Do not use the NextToken method.</description></item>
+        /// <item><description><b>true</b>: uses the NextToken method.</description></item>
+        /// <item><description><b>false</b>: does not use the NextToken method.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetInstanceAuthRangeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The instance authorization ranges.</para>
+        /// <para>The instance authorization range.</para>
         /// </summary>
         [NameInMap("InstanceAuthRange")]
         [Validation(Required=false)]
@@ -19,8 +19,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The number of servers for Advanced Edition. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-2000000000</b>: The value range.</description></item>
-            /// <item><description><b>1</b>: The step size.</description></item>
+            /// <item><description><b>1-2000000000</b>: Range.</description></item>
+            /// <item><description><b>1</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -33,8 +33,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The anti-ransomware capacity. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-9000000000</b>: The value range.</description></item>
-            /// <item><description><b>10</b>: The step size.</description></item>
+            /// <item><description><b>1-9000000000</b>: Range.</description></item>
+            /// <item><description><b>10</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AntiRansomwareCapacity { get; set; }
 
             /// <summary>
-            /// <para>The Anti-ransomware service. Valid values:</para>
+            /// <para>The anti-ransomware service. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>0</b>: Not activated.</description></item>
             /// <item><description><b>1</b>: Activated.</description></item>
@@ -61,8 +61,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The number of cores for Anti-virus Edition. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-2000000000</b>: The value range.</description></item>
-            /// <item><description><b>1</b>: The step size.</description></item>
+            /// <item><description><b>1-2000000000</b>: Range.</description></item>
+            /// <item><description><b>1</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -75,8 +75,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The number of cores for Ultimate Edition. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-2000000000</b>: The value range.</description></item>
-            /// <item><description><b>1</b>: The step size.</description></item>
+            /// <item><description><b>1-2000000000</b>: Range.</description></item>
+            /// <item><description><b>1</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -89,8 +89,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The number of servers for Ultimate Edition. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-2000000000</b>: The value range.</description></item>
-            /// <item><description><b>1</b>: The step size.</description></item>
+            /// <item><description><b>1-2000000000</b>: Range.</description></item>
+            /// <item><description><b>1</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -101,10 +101,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ContainerCount { get; set; }
 
             /// <summary>
-            /// <para>The Cloud Security Posture Management (CSPM) scan quota. Valid values:</para>
+            /// <para>The number of cloud platform configuration checks. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>15000-9999999999</b>: The value range.</description></item>
-            /// <item><description><b>55000</b>: The step size.</description></item>
+            /// <item><description><b>15000-9999999999</b>: Range.</description></item>
+            /// <item><description><b>55000</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CspmCapacity { get; set; }
 
             /// <summary>
-            /// <para>The Cloud Security Posture Management (CSPM) instance authorization capacity.</para>
+            /// <para>The instance authorization capacity for cloud platform configuration checks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -125,10 +125,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CspmInstanceCapacity { get; set; }
 
             /// <summary>
-            /// <para>The value range for the number of servers for Enterprise Edition. Valid values:</para>
+            /// <para>The valid value range for the number of servers for Enterprise Edition. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Value</b>: 1-2000000000</description></item>
-            /// <item><description><b>Step size</b>: 1</description></item>
+            /// <item><description><b>Value</b>: 1-2000000000.</description></item>
+            /// <item><description><b>Step size</b>: 1.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -139,10 +139,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string EnterpriseCount { get; set; }
 
             /// <summary>
-            /// <para>The cloud honeypot quota. Valid values:</para>
+            /// <para>The number of cloud honeypot licenses. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>20-500</b>: The value range.</description></item>
-            /// <item><description><b>1</b>: The step size.</description></item>
+            /// <item><description><b>20-500</b>: Range.</description></item>
+            /// <item><description><b>1</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -153,10 +153,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string HoneypotCapacity { get; set; }
 
             /// <summary>
-            /// <para>The image scan quota. Valid values:</para>
+            /// <para>The number of image scan licenses. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-200000</b>: The value range.</description></item>
-            /// <item><description><b>20</b>: The step size.</description></item>
+            /// <item><description><b>1-200000</b>: Range.</description></item>
+            /// <item><description><b>20</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -167,10 +167,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ImageScanCapacity { get; set; }
 
             /// <summary>
-            /// <para>The Application Protection quota. Valid values:</para>
+            /// <para>The application protection quota. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-100000000</b>: The value range.</description></item>
-            /// <item><description><b>1</b>: The step size.</description></item>
+            /// <item><description><b>1-100000000</b>: Range.</description></item>
+            /// <item><description><b>1</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -181,10 +181,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RaspCapacity { get; set; }
 
             /// <summary>
-            /// <para>The malicious file detection SDK quota. Valid values:</para>
+            /// <para>The number of malicious file detection SDK licenses. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>10-9999999999</b>: The value range.</description></item>
-            /// <item><description><b>10</b>: The step size.</description></item>
+            /// <item><description><b>10-9999999999</b>: Range.</description></item>
+            /// <item><description><b>10</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -197,8 +197,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The log storage capacity. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-600000000</b>: The value range.</description></item>
-            /// <item><description><b>10</b>: The step size.</description></item>
+            /// <item><description><b>1-600000000</b>: Range.</description></item>
+            /// <item><description><b>10</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -211,8 +211,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The threat analysis capacity. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-9999999999</b>: The value range.</description></item>
-            /// <item><description><b>1000</b>: The step size.</description></item>
+            /// <item><description><b>1-9999999999</b>: Range.</description></item>
+            /// <item><description><b>1000</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -223,10 +223,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ThreatAnalysisCapacity { get; set; }
 
             /// <summary>
-            /// <para>The log ingestion traffic for Cloud Threat Detection and Response (CTDR). Valid values:</para>
+            /// <para>The log ingestion traffic for threat detection and response. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-9999999999</b>: The value range.</description></item>
-            /// <item><description><b>100</b>: The step size.</description></item>
+            /// <item><description><b>1-9999999999</b>: Range.</description></item>
+            /// <item><description><b>100</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -237,10 +237,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ThreatAnalysisFlow { get; set; }
 
             /// <summary>
-            /// <para>The web tamper-proofing authorization quota. Valid values:</para>
+            /// <para>The number of web tamper-proofing authorizations. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1-9999</b>: The value range.</description></item>
-            /// <item><description><b>1</b>: The step size.</description></item>
+            /// <item><description><b>1-9999</b>: Range.</description></item>
+            /// <item><description><b>1</b>: Step size.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -253,7 +253,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.</para>
+        /// <para>The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F8B6F758-BCD4-597A-8A2C-DA5A552C****</para>

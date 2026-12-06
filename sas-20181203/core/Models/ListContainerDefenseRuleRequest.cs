@@ -19,7 +19,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The condition type. The following types are supported:</para>
             /// <list type="bullet">
-            /// <item><description><b>ruleName</b>: the rule name.</description></item>
+            /// <item><description><b>ruleName</b>: rule name</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The condition content.</para>
+            /// <para>The condition value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>auto-test-rule-**</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>Specifies the page number from which to display the query results. Default value: <b>1</b>.</para>
+        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the rule is a system default rule. <notice><b>[Deprecated]</b></notice></para>
+        /// <para>Specifies whether the rule is a default system rule. &gt;Notice: This parameter is deprecated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -76,10 +76,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.</para>
-        /// <remarks>
-        /// <para>Specify a value for PageSize.</para>
-        /// </remarks>
+        /// <para>The maximum number of entries to return per page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned during paging. We recommend that you do not leave this parameter empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

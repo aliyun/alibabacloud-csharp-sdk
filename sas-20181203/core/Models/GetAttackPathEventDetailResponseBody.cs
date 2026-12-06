@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The name of the instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>test</para>
+                /// <para>db-server-01</para>
                 /// </summary>
                 [NameInMap("InstanceName")]
                 [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The sensitive asset identifier. Valid values:</para>
+                /// <para>The sensitive asset flag. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>0</b>: Non-sensitive asset.</description></item>
                 /// <item><description><b>1</b>: Sensitive asset.</description></item>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FirstTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the event was last detected. Unit: milliseconds.</para>
+            /// <para>The timestamp when the event was last discovered. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1741832168000</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeList> PathEventEdgeList { get; set; }
             public class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventEdgeList : TeaModel {
                 /// <summary>
-                /// <para>The edge ID.</para>
+                /// <para>The ID of the edge.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? EdgeId { get; set; }
 
                 /// <summary>
-                /// <para>The edge type.</para>
+                /// <para>The type of the edge.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>role_trust_user</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string EndNodeUuid { get; set; }
 
                 /// <summary>
-                /// <para>The description of the remediation suggestion.</para>
+                /// <para>The description of the repair suggestion.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>The RAM role is granted the administrator permissions and trusts the user of another Alibaba Cloud account. In this case, the current Alibaba Cloud account may be fully controlled by the trusted Alibaba Cloud account. We recommend that you delete the trust relationship. If you need to trust another Alibaba Cloud account, we recommend that you split your business requirements and follow the principle of least privilege to grant permissions across accounts in a fine-grained manner. You can also use RAM.\n\nIf you confirm that the role does not need to trust an Alibaba Cloud account, perform the following operations: In the RAM console, click the required RAM role. On the page that appears, view the trust policy of the role. Then, edit the Service field to delete the trust relationship. If you confirm that permissions can be reduced, perform the following operations: In the RAM console, click the required RAM role. On the page that appears, view the permissions of the role. Then, find the policy that defines the administrator permissions and revoke the policy. Attach another policy to the role based on your business requirements.</para>
@@ -206,7 +206,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeList> PathEventNodeList { get; set; }
             public class GetAttackPathEventDetailResponseBodyAttackPathEventPathEventNodeList : TeaModel {
                 /// <summary>
-                /// <para>The AI asset identifier. Valid values:</para>
+                /// <para>The AI asset flag. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>0</b>: Non-AI asset.</description></item>
                 /// <item><description><b>1</b>: AI asset.</description></item>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ElementType { get; set; }
 
                 /// <summary>
-                /// <para>The node details.</para>
+                /// <para>The details of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;assetId&quot;:0}</para>
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeDetail { get; set; }
 
                 /// <summary>
-                /// <para>The node name.</para>
+                /// <para>The name of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hypermatch_uploader</para>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeName { get; set; }
 
                 /// <summary>
-                /// <para>The node type.</para>
+                /// <para>The type of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user</para>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeType { get; set; }
 
                 /// <summary>
-                /// <para>The node UUID.</para>
+                /// <para>The UUID of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>52d59cca9d1768bab5fe081317637990</para>
@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string NodeUuid { get; set; }
 
                 /// <summary>
-                /// <para>The sensitive asset identifier. Valid values:</para>
+                /// <para>The sensitive asset flag. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>0</b>: Non-sensitive asset.</description></item>
                 /// <item><description><b>1</b>: Sensitive asset.</description></item>
@@ -287,13 +287,16 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The generation status of the attack path interpretation result.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>COMPLETED</para>
             /// </summary>
             [NameInMap("PathInterpretationStatus")]
             [Validation(Required=false)]
             public string PathInterpretationStatus { get; set; }
 
             /// <summary>
-            /// <para>The access URL of the attack path interpretation result.</para>
+            /// <para>The URL for accessing the attack path interpretation result.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.com/attack-path/interpretation.html">https://example.com/attack-path/interpretation.html</a></para>
@@ -303,7 +306,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PathInterpretationUrl { get; set; }
 
             /// <summary>
-            /// <para>The path name.</para>
+            /// <para>The name of the path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs_get_credential_by_create_login_profile</para>
@@ -323,7 +326,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string PathNameDesc { get; set; }
 
             /// <summary>
-            /// <para>The path type.</para>
+            /// <para>The type of the path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>role_escalation</para>
@@ -393,7 +396,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The name of the instance.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>test</para>
+                /// <para>web-server-01</para>
                 /// </summary>
                 [NameInMap("InstanceName")]
                 [Validation(Required=false)]
@@ -410,7 +413,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The sensitive asset identifier. Valid values:</para>
+                /// <para>The sensitive asset flag. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>0</b>: Non-sensitive asset.</description></item>
                 /// <item><description><b>1</b>: Sensitive asset.</description></item>

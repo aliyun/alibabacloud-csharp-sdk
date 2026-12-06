@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The instance ID of the policy in the cluster.</para>
             /// <remarks>
-            /// <para>Notice: This parameter is not required when you create a policy.</para>
+            /// <para>Notice: This parameter is not required during creation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The list of namespaces.</para>
             /// <remarks>
-            /// <para>Notice: This parameter takes effect only when AllNamespace is set to 0.</para>
+            /// <para>Notice: This parameter takes effect only when AllNamespace is set to 0.</notice></para>
             /// </remarks>
             /// </summary>
             [NameInMap("NamespaceList")]
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <remarks>
         /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</para>
         /// </remarks>
-        /// <para><notice>This parameter does not take effect when you create a policy.</para>
+        /// <para><notice>This parameter does not take effect when you create a policy.</notice></para>
         /// 
         /// <b>Example:</b>
         /// <para>16</para>

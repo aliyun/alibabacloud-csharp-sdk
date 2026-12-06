@@ -10,23 +10,27 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class PublicSyncAndCreateImageScanTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the images to be imported to the asset center. This parameter is in JSON format and contains the following fields:</para>
+        /// <para>The information about the image to be imported to the asset center. This parameter is in JSON format and contains the following fields:</para>
         /// <list type="bullet">
         /// <item><description><b>RegistryType</b>: The type of the image repository. Valid values:<list type="bullet">
-        /// <item><description>acr</description></item>
-        /// <item><description>harbor</description></item>
-        /// <item><description>quay</description></item>
+        /// <item><description>acr: ACR Enterprise Edition</description></item>
+        /// <item><description>defaultAcr: default ACR</description></item>
+        /// <item><description>acrInner: internal ACR</description></item>
+        /// <item><description>harbor: Harbor</description></item>
+        /// <item><description>quay: Quay</description></item>
+        /// <item><description>gitlab: GitLab</description></item>
+        /// <item><description>dockerhub: Docker Hub</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><b>RepoId</b>: The ID of the image repository.</description></item>
-        /// <item><description><b>InstanceId</b>: The ID of the ACR instance.</description></item>
+        /// <item><description><b>InstanceId</b>: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. A failed verification returns IllegalParameter (HTTP 400, error code -101). Numeric IDs of other image repository types cannot pass this verification.</description></item>
         /// <item><description><b>RepoNamespace</b>: The namespace of the image repository.</description></item>
         /// <item><description><b>RegionId</b>: The region ID of the image.</description></item>
         /// <item><description><b>RepoName</b>: The name of the image repository.</description></item>
-        /// <item><description><b>Digest</b>: The digest of the image.</description></item>
-        /// <item><description><b>Tag</b>: The tag of the image.</description></item>
-        /// <item><description><b>CreateTime</b>: The timestamp when the image was created. Unit: milliseconds.</description></item>
-        /// <item><description><b>UpdateTime</b>: The timestamp when the image was updated. Unit: milliseconds.</description></item>
+        /// <item><description><b>Digest</b>: The summary of the image.</description></item>
+        /// <item><description><b>Tag</b>: The label of the image.</description></item>
+        /// <item><description><b>CreateTime</b>: The UNIX timestamp when the image was created. Unit: milliseconds.</description></item>
+        /// <item><description><b>UpdateTime</b>: The UNIX timestamp when the image was updated. Unit: milliseconds.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

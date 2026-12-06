@@ -39,9 +39,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The policy type of the custom check item rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>STANDARD</b>: standard</description></item>
-            /// <item><description><b>REQUIREMENT</b>: requirement</description></item>
-            /// <item><description><b>SECTION</b>: section</description></item>
+            /// <item><description><b>STANDARD</b>: standard policy</description></item>
+            /// <item><description><b>REQUIREMENT</b>: requirement policy</description></item>
+            /// <item><description><b>SECTION</b>: section policy</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

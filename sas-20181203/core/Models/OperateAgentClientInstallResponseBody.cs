@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class OperateAgentClientInstallResponseBody : TeaModel {
         /// <summary>
-        /// <para>An array that consists of the returned results.</para>
+        /// <para>The installation results of the agent.</para>
         /// </summary>
         [NameInMap("AegisCelintInstallResposeList")]
         [Validation(Required=false)]
         public List<OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList> AegisCelintInstallResposeList { get; set; }
         public class OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList : TeaModel {
             /// <summary>
-            /// <para>The ID of the server.</para>
+            /// <para>The instance ID of the server.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-uf6j8vq9l4r5ntht****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the installation task.</para>
+            /// <para>The ID of the agent installation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2856</para>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is used to locate and troubleshoot issues.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AE79B457-877C-51C6-AD72-0D34A025D***</para>

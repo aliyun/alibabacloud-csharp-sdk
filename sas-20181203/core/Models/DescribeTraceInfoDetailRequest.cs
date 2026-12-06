@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeTraceInfoDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The identifier of the request source. The value is fixed to <b>sas</b>.</para>
+        /// <para>The identifier of the request source. The value is fixed as <b>sas</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The type of the vertex. For alerts, the value is fixed to <b>SAS_INCIDENT</b>.</para>
+        /// <para>The type of the vertex. For alerts, the value is fixed as <b>SAS_INCIDENT</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

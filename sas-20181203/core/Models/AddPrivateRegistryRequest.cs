@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string DomainName { get; set; }
 
         /// <summary>
-        /// <para>The additional parameters for the image repository. This parameter is required when you use <b>quay</b>. The parameters include:</para>
+        /// <para>The additional parameters of the image repository. This parameter is required when <b>quay</b> is used. The parameters include:</para>
         /// <list type="bullet">
         /// <item><description><b>namespace</b>: The namespace.</description></item>
         /// <item><description><b>authToken</b>: The authorization token.</description></item>
@@ -114,8 +114,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the private image repository. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>harbor</b>: Harbor environment.</description></item>
-        /// <item><description><b>quay</b>: Quay environment.</description></item>
+        /// <item><description><b>harbor</b>: harbor environment.</description></item>
+        /// <item><description><b>quay</b>: quay environment.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

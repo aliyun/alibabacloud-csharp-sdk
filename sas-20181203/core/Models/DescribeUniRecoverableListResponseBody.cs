@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeUniRecoverableListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of recoverable database backup snapshots displayed on the current page.</para>
+        /// <para>The number of recoverable database backup snapshots returned on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paged query.</para>
+        /// <para>The page number of the current page in a paged query for paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>msdb</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Database { get; set; }
 
         /// <summary>
-        /// <para>The number of recoverable database backup snapshots displayed per page in a paged query.</para>
+        /// <para>The number of recoverable database backup snapshots returned per page in a paged query for paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<DescribeUniRecoverableListResponseBodyRecoverableInfoList> RecoverableInfoList { get; set; }
         public class DescribeUniRecoverableListResponseBodyRecoverableInfoList : TeaModel {
             /// <summary>
-            /// <para>The timestamp of the first backup, in milliseconds.</para>
+            /// <para>The timestamp when the backup started. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1671468180000</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? FirstTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the most recent backup, in milliseconds.</para>
+            /// <para>The timestamp of the latest backup. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1671468180000</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastTime { get; set; }
 
             /// <summary>
-            /// <para>The <b>reset_scn</b> value of the selected record among the recoverable points in time when querying backups for an Oracle database.</para>
+            /// <para>The <b>reset_scn</b> value of the selected record for the queried recoverable point in time when you query backups for an Oracle database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4529940.0</para>
@@ -87,7 +87,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ResetScn { get; set; }
 
             /// <summary>
-            /// <para>The reset_time value of the selected recoverable point in time when querying backups for an Oracle database. The format is YYYY-MM-DD HH:mm:ss.</para>
+            /// <para>The reset_time value of the selected recoverable point-in-time record when you query backups for an Oracle database. The format is YYYY-MM-DD HH:mm:ss.</para>
+            /// <remarks>
+            /// <para>Notice: The actual data type of this field is String.</para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>2021-01-30 08:04:36</para>
@@ -97,10 +100,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? ResetTime { get; set; }
 
             /// <summary>
-            /// <para>The database recovery information when the database type to restore is MSSQL. The value is a JSON string. Valid values:</para>
+            /// <para>The database restoration information when the type of the restored database is MSSQL. The value is a JSON string that contains the following fields:</para>
             /// <list type="bullet">
-            /// <item><description><b>name</b>: the database name.</description></item>
-            /// <item><description><b>files</b>: the database file path.</description></item>
+            /// <item><description><b>name</b>: the name of the database.</description></item>
+            /// <item><description><b>files</b>: the path of the database files.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -119,7 +122,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID. The ID is a unique identifier generated by Alibaba Cloud for the request. You can use the ID to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F35F45B0-5D6B-4238-BE02-A62D0760****</para>
@@ -129,7 +132,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of recoverable database backup snapshots returned by the query.</para>
+        /// <para>The total number of recoverable database backup snapshots returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>23</para>

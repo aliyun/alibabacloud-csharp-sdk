@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAccesskeyLeakListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of AccessKey leak details.</para>
+        /// <para>The list of detailed AccessKey leak information.</para>
         /// </summary>
         [NameInMap("AccessKeyLeakList")]
         [Validation(Required=false)]
@@ -40,14 +40,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The platform where the asset resides. The value is fixed as <b>cloud platform</b>.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>cloud platform</para>
+            /// <para>Cloud platform</para>
             /// </summary>
             [NameInMap("Asset")]
             [Validation(Required=false)]
             public string Asset { get; set; }
 
             /// <summary>
-            /// <para>The time when the AccessKey leak record was processed.</para>
+            /// <para>The time when the AccessKey leak information was processed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-03 21:23:38</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DealTime { get; set; }
 
             /// <summary>
-            /// <para>The processing method for the AccessKey leak record. Valid values:</para>
+            /// <para>The processing method for the AccessKey leak information. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>pending</b>: Unprocessed.</description></item>
             /// <item><description><b>manual</b>: Manually processed.</description></item>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string DealType { get; set; }
 
             /// <summary>
-            /// <para>The time when the AccessKey leak was first discovered. The value is a timestamp in milliseconds.</para>
+            /// <para>The time when the AccessKey leak was first discovered. This parameter is a timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1612357897000</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The type of the leak information. The value is fixed as <b>AccessKey</b>.</para>
+            /// <para>The type of the leaked information. The value is fixed as <b>AccessKey</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AccessKey</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AkLeakCount { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page during paging in a paged query.</para>
+        /// <para>The page number of the current page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? GmtLast { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries returned on each page during paging in a paged query.</para>
+        /// <para>The maximum number of entries returned on each page in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of AccessKey leak records returned.</para>
+        /// <para>The total number of queried AccessKey leak records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

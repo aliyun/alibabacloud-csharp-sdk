@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetHoneypotNodeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public GetHoneypotNodeResponseBodyHoneypotNode HoneypotNode { get; set; }
         public class GetHoneypotNodeResponseBodyHoneypotNode : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the honeypot is allowed to access the Internet. Valid values:</para>
+            /// <para>Specifies whether the honeypot is allowed to access the Internet. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Allowed.</description></item>
             /// <item><description><b>false</b>: Not allowed.</description></item>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? AllowHoneypotAccessInternet { get; set; }
 
             /// <summary>
-            /// <para>The time when the node was created. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The creation time. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-12-02 17:13:43</para>
@@ -140,11 +140,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the management node. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Preparing.</description></item>
-            /// <item><description><b>1</b>: Running.</description></item>
-            /// <item><description><b>2</b>: Abnormal.</description></item>
-            /// <item><description><b>4</b>: Starting.</description></item>
-            /// <item><description><b>5</b>: Upgrading.</description></item>
+            /// <item><description><b>0</b>: Preparing</description></item>
+            /// <item><description><b>1</b>: Running normally</description></item>
+            /// <item><description><b>2</b>: Abnormal</description></item>
+            /// <item><description><b>4</b>: Starting</description></item>
+            /// <item><description><b>5</b>: Upgrading</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? TotalStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the node can be upgraded to a major version. Valid values:</para>
+            /// <para>Specifies whether the node can be upgraded to a major version. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: The node can be upgraded.</description></item>
             /// <item><description><b>false</b>: The node cannot be upgraded.</description></item>
@@ -201,10 +201,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
-        /// <item><description><b>false</b>: The request failed.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

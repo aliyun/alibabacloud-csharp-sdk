@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteBinarySecurityPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the binary security policy.</para>
+        /// <para>The name of the binary policy.</para>
+        /// <para>This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400) with the error message The parameter Name should not be empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>policy-auto-bfu7pm</para>
@@ -24,7 +25,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The source IP address.</para>
         /// 
         /// <b>Example:</b>
         /// <para>42.120.XXX.XXX</para>

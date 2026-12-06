@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AutomaticCount { get; set; }
 
             /// <summary>
-            /// <para>The region ID of the database instance.</para>
+            /// <para>The ID of the region where the database instance resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>

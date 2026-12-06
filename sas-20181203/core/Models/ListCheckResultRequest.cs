@@ -34,7 +34,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> CheckTypes { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page returned during paging for a paged query.</para>
+        /// <para>The list of policy IDs.</para>
+        /// </summary>
+        [NameInMap("ConfigIds")]
+        [Validation(Required=false)]
+        public List<string> ConfigIds { get; set; }
+
+        /// <summary>
+        /// <para>The page number of the current page for a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>
@@ -58,7 +65,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? CustomParam { get; set; }
 
         /// <summary>
-        /// <para>The instance ID of the cloud services to query. Separate multiple instance IDs with commas (,).</para>
+        /// <para>The instance IDs of the cloud services to query. Separate multiple instance IDs with commas (,).</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]
@@ -67,28 +74,28 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The asset types of the cloud services. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS</b>: cloud server.</description></item>
+        /// <item><description><b>ECS</b>: Elastic Compute Service (ECS) server.</description></item>
         /// <item><description><b>SLB</b>: load balancing.</description></item>
         /// <item><description><b>RDS</b>: RDS database.</description></item>
         /// <item><description><b>MONGODB</b>: MongoDB database.</description></item>
         /// <item><description><b>KVSTORE</b>: Redis database.</description></item>
-        /// <item><description><b>ACR</b>: ACR.</description></item>
-        /// <item><description><b>CSK</b>: CSK.</description></item>
-        /// <item><description><b>VPC</b>: VPC.</description></item>
+        /// <item><description><b>ACR</b>: Container Registry.</description></item>
+        /// <item><description><b>CSK</b>: Container Service for Kubernetes.</description></item>
+        /// <item><description><b>VPC</b>: Virtual Private Cloud (VPC).</description></item>
         /// <item><description><b>ACTIONTRAIL</b>: ActionTrail.</description></item>
-        /// <item><description><b>CDN</b>: CDN.</description></item>
-        /// <item><description><b>CAS</b>: Certificate Management Service [formerly SSL Certificates Service].</description></item>
+        /// <item><description><b>CDN</b>: Content Delivery Network (CDN).</description></item>
+        /// <item><description><b>CAS</b>: Certificate Management Service.</description></item>
         /// <item><description><b>RDC</b>: Apsara Devops.</description></item>
-        /// <item><description><b>RAM</b>: RAM.</description></item>
-        /// <item><description><b>DDOS</b>: distributed deny service.</description></item>
-        /// <item><description><b>WAF</b>: WAF.</description></item>
-        /// <item><description><b>OSS</b>: access control.</description></item>
+        /// <item><description><b>RAM</b>: Resource Access Management (RAM).</description></item>
+        /// <item><description><b>DDOS</b>: distributed deny of service.</description></item>
+        /// <item><description><b>WAF</b>: Web Application Firewall (WAF).</description></item>
+        /// <item><description><b>OSS</b>: Object Storage Service (OSS).</description></item>
         /// <item><description><b>POLARDB</b>: PolarDB.</description></item>
         /// <item><description><b>POSTGRESQL</b>: PostgreSQL.</description></item>
-        /// <item><description><b>MSE</b>: MSE.</description></item>
-        /// <item><description><b>NAS</b>: NAS.</description></item>
-        /// <item><description><b>SDDP</b>: SDDP.</description></item>
-        /// <item><description><b>EIP</b>: EIP.</description></item>
+        /// <item><description><b>MSE</b>: Microservices Engine (MSE).</description></item>
+        /// <item><description><b>NAS</b>: File Storage NAS.</description></item>
+        /// <item><description><b>SDDP</b>: Data Security Center.</description></item>
+        /// <item><description><b>EIP</b>: Elastic IP Address (EIP).</description></item>
         /// </list>
         /// </summary>
         [NameInMap("InstanceTypes")]
@@ -130,7 +137,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? LastCheckTimeStart { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether remediation is supported. Valid values:</para>
+        /// <para>Specifies whether repair is supported. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>SUPPORT_REPAIR</b>: Supported.</description></item>
         /// <item><description><b>NOT_SUPPORT_REPAIR</b>: Not supported.</description></item>
@@ -141,7 +148,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> OperationTypes { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page during paging for a paged query. Maximum value: 100.</para>
+        /// <para>The maximum number of entries per page for a paging query. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -172,7 +179,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<long?> RequirementIds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).</para>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
         /// <remarks>
         /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -197,7 +204,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> RiskLevels { get; set; }
 
         /// <summary>
-        /// <para>The sorting type for check items. Valid values:</para>
+        /// <para>The sort type for check items. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>RISK_LEVEL</b>: Risk level.</description></item>
         /// <item><description><b>STATUS</b>: Check item status.</description></item>
@@ -230,7 +237,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> Statuses { get; set; }
 
         /// <summary>
-        /// <para>The custom category of the custom check items to delete.</para>
+        /// <para>Deletes the custom category in custom check items.</para>
         /// </summary>
         [NameInMap("TaskSources")]
         [Validation(Required=false)]

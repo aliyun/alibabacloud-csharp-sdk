@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string KeyId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the Key Management Service (KMS) key.</para>
+        /// <para>The region ID of the KMS key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -40,7 +40,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string KeyVersionId { get; set; }
 
         /// <summary>
-        /// <para>The name of the witness.</para>
+        /// <para>The name of the attester.</para>
+        /// <remarks>
+        /// <para>Note: This parameter is required. If you do not specify this parameter, the API returns an InvalidParam fault (HTTP 400) with the error message &quot;The parameter Name should not be empty&quot;.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>attestor-auto-ad5316</para>
@@ -50,7 +53,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The description.</para>
+        /// <para>The remark.</para>
+        /// <para>This parameter is required. If you do not specify this parameter, the service returns an InvalidParam fault (HTTP 400) with the error message &quot;The parameter Remark should not be empty&quot;.</para>
         /// 
         /// <b>Example:</b>
         /// <para>attestor</para>

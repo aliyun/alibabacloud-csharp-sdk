@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AlarmUniqueInfo { get; set; }
 
         /// <summary>
-        /// <para>The list of asset types.</para>
+        /// <para>The collection of asset types.</para>
         /// </summary>
         [NameInMap("AssetsTypeList")]
         [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ContainerFieldValue { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>The page number of the returned page. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string EventNames { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the data source to which the alert event belongs. Set the value to sas.</para>
+        /// <para>The data source identifier of the alert event. Set the value to sas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sas</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The list of alert event handling result codes.</para>
+        /// <para>The collection of alert event handling result codes.</para>
         /// </summary>
         [NameInMap("OperateErrorCodeList")]
         [Validation(Required=false)]
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string OperateTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The settings for the paged query, specifying the number of alert events to return on each page. Default value: <b>20</b>, which indicates that 20 alert events are returned on each page. Maximum value: 100.</para>
+        /// <para>The number of alert events to return on each page. Default value: <b>20</b>, which indicates that 20 alert events are returned per page. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The Alarm Metric of the alert events to query. Valid values:</para>
+        /// <para>The alert types of the alert events to query. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Abnormal process behavior</b></description></item>
         /// <item><description><b>Web shell</b></description></item>
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>Abnormal events</b></description></item>
         /// <item><description><b>Sensitive file tampering</b></description></item>
         /// <item><description><b>Malicious process (cloud scan)</b></description></item>
-        /// <item><description><b>Suspicious network connection</b></description></item>
+        /// <item><description><b>Suspicious network connectivity</b></description></item>
         /// <item><description><b>Abnormal accounts</b></description></item>
         /// <item><description><b>Application intrusion events</b></description></item>
         /// <item><description><b>Cloud service threat detection</b></description></item>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>Web shell (local scan)</b></description></item>
         /// <item><description><b>Vulnerability exploits</b></description></item>
         /// <item><description><b>Malicious process (local scan)</b></description></item>
-        /// <item><description><b>Trusted exceptions</b></description></item>
+        /// <item><description><b>Trusted anomalies</b></description></item>
         /// <item><description><b>Others</b></description></item>
         /// </list>
         /// 
@@ -286,9 +286,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account to which the resource folder member accounts belong.</para>
+        /// <para>The ID of the primary Alibaba Cloud account of the member account in the resource directory.</para>
         /// <remarks>
-        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -367,7 +367,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>2</b>: Ignored.</description></item>
         /// <item><description><b>4</b>: Confirmed.</description></item>
         /// <item><description><b>8</b>: Marked as false positive.</description></item>
-        /// <item><description><b>16</b>: Processing.</description></item>
+        /// <item><description><b>16</b>: Handling.</description></item>
         /// <item><description><b>32</b>: Handled.</description></item>
         /// <item><description><b>64</b>: Expired.</description></item>
         /// <item><description><b>128</b>: Deleted.</description></item>
@@ -385,8 +385,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether the alert is in strict mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>N: No.</description></item>
-        /// <item><description>Y: Yes.</description></item>
+        /// <item><description><b>N</b>: No.</description></item>
+        /// <item><description><b>Y</b>: Yes.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

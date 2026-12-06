@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The status of the API call. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The API call succeeded.</description></item>
-        /// <item><description><b>false</b>: The API call failed.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string StartId { get; set; }
 
                 /// <summary>
-                /// <para>The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-12-21 10:24:42</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The creation time.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2022-10-09T11:47Z</para>
+                /// <para>Deprecated</para>
                 /// </summary>
                 [NameInMap("GmtCreate")]
                 [Validation(Required=false)]
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The last modification time.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2022-10-09T11:47Z</para>
+                /// <para>Deprecated</para>
                 /// </summary>
                 [NameInMap("GmtModified")]
                 [Validation(Required=false)]
@@ -200,9 +200,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The namespace.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <list type="bullet">
-                /// <item><description></description></item>
-                /// </list>
+                /// <para>testNamespace</para>
                 /// </summary>
                 [NameInMap("Namespace")]
                 [Validation(Required=false)]
@@ -230,8 +228,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>Indicates whether the edge is directed. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: Yes</description></item>
-                /// <item><description><b>0</b>: No</description></item>
+                /// <item><description><b>1</b>: Yes.</description></item>
+                /// <item><description><b>0</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -338,7 +336,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public int? Count { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether more pages are available.</para>
+                    /// <para>Indicates whether more pages exist.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>False</para>
@@ -348,7 +346,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public bool? HasMore { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the neighbor node. The value is fixed to <b>alert</b>.</para>
+                    /// <para>The type of the neighbor node. The value is fixed as <b>alert</b>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>alert</para>
@@ -360,7 +358,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 }
 
                 /// <summary>
-                /// <para>The point in time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-12-21 10:24:42</para>

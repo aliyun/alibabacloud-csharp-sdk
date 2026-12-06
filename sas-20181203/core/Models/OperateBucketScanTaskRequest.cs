@@ -10,10 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class OperateBucketScanTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The bucket name.</para>
-        /// <remarks>
-        /// <para>Note: This parameter is required. If this parameter is not specified, the API returns the InvalidBucketName (400) error.</para>
-        /// </remarks>
+        /// <para>The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).</para>
         /// 
         /// <b>Example:</b>
         /// <para>iboxpublic****</para>
@@ -25,7 +22,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The operation to perform on the bucket. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Cancel the scan task.</description></item>
+        /// <item><description><b>1</b>: Cancel the scan.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

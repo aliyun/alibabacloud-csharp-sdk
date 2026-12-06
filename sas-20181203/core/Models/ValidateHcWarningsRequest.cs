@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ValidateHcWarningsRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the check items. Separate multiple check item IDs with commas (,).</para>
+        /// <para>The IDs of the check items. Separate multiple IDs with commas (,).</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain check item IDs.
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/116179.html">DescribeCheckWarningSummary</a> operation to obtain the IDs of the check items.
         /// Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.</para>
         /// </remarks>
         /// 
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CheckIds { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the risk items to verify. Separate multiple IDs with commas (,).</para>
+        /// <para>The list of IDs of the risk items to be verified. Separate multiple IDs with commas (,).</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain this parameter.
+        /// <para>You can call the <a href="~~DescribeCheckWarnings~~">DescribeCheckWarnings</a> operation to obtain the parameter value.
         /// Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.</para>
         /// </remarks>
         /// 
@@ -38,13 +38,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RiskIds { get; set; }
 
         /// <summary>
-        /// <para>The status of the check items to verify.</para>
+        /// <para>The status of the check items. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>1: Not passed</para>
+        /// <item><description><para>1: Failed.</para>
         /// </description></item>
-        /// <item><description><para>3: Passed</para>
+        /// <item><description><para>3: Passed.</para>
         /// </description></item>
-        /// <item><description><para>5: Expired</para>
+        /// <item><description><para>5: Invalid.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -56,9 +56,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Status { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the servers to verify. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The UUIDs of the servers to be verified. Separate multiple UUIDs with commas (,).</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain server UUIDs.</para>
+        /// <para>You can call the <a href="~~DescribeCloudCenterInstances~~">DescribeCloudCenterInstances</a> operation to obtain the UUIDs of the servers.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

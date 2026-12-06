@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTimeStamp { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.</para>
+        /// <para>The ID of the Alibaba Cloud account of the member accounts in the resource folder.</para>
         /// <remarks>
-        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to query this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -45,8 +45,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The data statistics type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>CheckPassRate</b>: The pass rate of check items.</description></item>
-        /// <item><description><b>AssetPassRate</b>: The pass rate of assets.</description></item>
+        /// <item><description><b>CheckPassRate</b>: the pass rate of check items</description></item>
+        /// <item><description><b>AssetPassRate</b>: the pass rate of assets</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string StatisticType { get; set; }
 
         /// <summary>
-        /// <para>The list of cloud providers.</para>
+        /// <para>The list of cloud service providers.</para>
         /// </summary>
         [NameInMap("Vendors")]
         [Validation(Required=false)]

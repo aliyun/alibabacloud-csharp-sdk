@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ModifyCheckRuleRequest : TeaModel {
         /// <summary>
-        /// <para>The list of instances to add for this rule update. If no instances need to be added, you do not need to specify this parameter.</para>
+        /// <para>The list of instances to be added in this rule update. If no instances need to be added, you do not need to specify this parameter.</para>
         /// </summary>
         [NameInMap("AddInstanceList")]
         [Validation(Required=false)]
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The list of instances to remove for this rule update. If no instances need to be removed, you do not need to specify this parameter.</para>
+        /// <para>The list of instances to be removed in this rule update. If no instances need to be removed, you do not need to specify this parameter.</para>
         /// </summary>
         [NameInMap("DeleteInstanceList")]
         [Validation(Required=false)]
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The whitelist effective end time.</para>
+        /// <para>The end time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1774915200000</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EffectEndTime { get; set; }
 
         /// <summary>
-        /// <para>The whitelist effective start time.</para>
+        /// <para>The start time when the whitelist takes effect. The value is a UNIX timestamp in milliseconds. This parameter is required when EffectType is set to CUSTOM.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1767225600000</para>
@@ -107,6 +107,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Remark { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -114,7 +123,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The rule ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to retrieve this parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2590599.html">ListCheckRule</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -128,7 +137,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The rule type. Default value: <b>WHITE</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>WHITE</b>: Whitelist.</description></item>
+        /// <item><description><b>WHITE</b>: Adds to the whitelist.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -139,10 +148,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleType { get; set; }
 
         /// <summary>
-        /// <para>The effective scope of the rule. Valid values:</para>
+        /// <para>The effective scope of the modified rule:</para>
         /// <list type="bullet">
-        /// <item><description><b>INSTNACE</b>: Instance.</description></item>
-        /// <item><description><b>ITEM</b>: Check item.</description></item>
+        /// <item><description><b>INSTNACE</b>: instance.</description></item>
+        /// <item><description><b>ITEM</b>: check item.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

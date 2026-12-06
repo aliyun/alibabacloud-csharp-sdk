@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetSensitiveDefineRuleConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code returned by the API request.</para>
+        /// <para>The status code returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data details.</para>
+        /// <para>The details of the returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetSensitiveDefineRuleConfigResponseBodyData Data { get; set; }
         public class GetSensitiveDefineRuleConfigResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Indicates whether automatic check is enabled for new rules. This parameter takes effect only for agentless checks. Valid values:</para>
+            /// <para>Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para><b>0</b>: Disabled.</para>
             /// </description></item>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? EnableNewRule { get; set; }
 
             /// <summary>
-            /// <para>The custom configuration ID.</para>
+            /// <para>The ID of the custom configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>44616</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<GetSensitiveDefineRuleConfigResponseBodyDataRuleTree> RuleTree { get; set; }
             public class GetSensitiveDefineRuleConfigResponseBodyDataRuleTree : TeaModel {
                 /// <summary>
-                /// <para>The classification keyword of the check item.</para>
+                /// <para>The keyword of the check item category.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>password</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ClassKey { get; set; }
 
                 /// <summary>
-                /// <para>The classification name of the check item.</para>
+                /// <para>The name of the check item category.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>password</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public List<GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList> RuleList { get; set; }
                 public class GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList : TeaModel {
                     /// <summary>
-                    /// <para>The rule keyword.</para>
+                    /// <para>The keyword of the rule.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>huaweicloud_ak</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string RuleKey { get; set; }
 
                     /// <summary>
-                    /// <para>The rule name.</para>
+                    /// <para>The name of the rule.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>huaweicloud_ak</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string RuleName { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the rule is selected. Valid values:</para>
+                    /// <para>Specifies whether the rule is selected. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>true</b>: Selected.</description></item>
                     /// <item><description><b>false</b>: Not selected.</description></item>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7E0618A9-D5EF-4220-9471-C42B5E92****</para>

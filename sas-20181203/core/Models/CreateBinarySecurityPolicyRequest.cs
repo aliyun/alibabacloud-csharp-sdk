@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateBinarySecurityPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The information about the cluster.</para>
+        /// <para>The cluster information.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Clusters { get; set; }
 
         /// <summary>
-        /// <para>The name of the policy.</para>
+        /// <para>The policy name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>mv-test</para>
@@ -31,10 +31,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The content of the policy. Specify a value in the JSON format. You can specify the following keys:</para>
+        /// <para>The policy content in JSON format. Valid keys:</para>
         /// <list type="bullet">
-        /// <item><description><b>policyMode</b>: the type of the policy. Default value: requireAttestor.</description></item>
-        /// <item><description><b>requiredAttestors</b>: the required witnesses.</description></item>
+        /// <item><description><b>policyMode</b>: the policy type. Default value: requireAttestor.</description></item>
+        /// <item><description><b>requiredAttestors</b>: the required attestors.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -46,7 +46,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Policy { get; set; }
 
         /// <summary>
-        /// <para>The description.</para>
+        /// <para>The remark.</para>
+        /// <remarks>
+        /// <para>Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message The parameter Remark should not be empty.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>remark test</para>
@@ -70,14 +73,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The status of the policy. Valid values:</para>
+        /// <para>The policy status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>enable</b></description></item>
-        /// <item><description><b>disable</b></description></item>
+        /// <item><description><b>enabled</b>: Enables the policy.</description></item>
+        /// <item><description><b>disabled</b>: Disables the policy.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>enable</para>
+        /// <para>enabled</para>
         /// </summary>
         [NameInMap("Status")]
         [Validation(Required=false)]

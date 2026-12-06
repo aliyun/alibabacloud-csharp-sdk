@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeCloudCenterInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The search conditions for assets. This parameter is in JSON format. Pay attention to the case sensitivity when you specify this parameter.</para>
+        /// <para>The search conditions for assets. This parameter is in JSON format. Note that the parameter is case-sensitive.</para>
         /// <remarks>
-        /// <para>You can search for assets by conditions such as instance ID, instance name, VPC ID, region, and public IP address. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</para>
+        /// <para>You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the <a href="~~DescribeCriteria~~">DescribeCriteria</a> operation to query the supported search conditions.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <item><description><b>0</b>: Alibaba Cloud asset</description></item>
         /// <item><description><b>1</b>: non-Alibaba Cloud asset</description></item>
         /// <item><description><b>2</b>: IDC asset</description></item>
-        /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, <b>7</b>, <b>14</b>, and <b>16</b>: asset on other cloud platforms</description></item>
+        /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, <b>7</b>, <b>14</b>, and <b>16</b>: other cloud assets</description></item>
         /// <item><description><b>8</b>: lightweight asset</description></item>
         /// <item><description><b>9</b>: SAE</description></item>
         /// <item><description><b>10</b>: PAI</description></item>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Flags { get; set; }
 
         /// <summary>
-        /// <para>The importance of the asset. Valid values:</para>
+        /// <para>The importance level of the asset. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>2</b>: important asset</description></item>
         /// <item><description><b>1</b>: general asset</description></item>
@@ -83,8 +83,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The logical relationship between multiple search conditions. Default value: <b>OR</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>OR</b>: The logical relationship between multiple search conditions is <b>OR</b>.</description></item>
-        /// <item><description><b>AND</b>: The logical relationship between multiple search conditions is <b>AND</b>.</description></item>
+        /// <item><description><b>OR</b>: The logical relationship between multiple search conditions is OR.</description></item>
+        /// <item><description><b>AND</b>: The logical relationship between multiple search conditions is AND.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MachineTypes { get; set; }
 
         /// <summary>
-        /// <para>The NextToken value returned when the NextToken method is used. Leave this parameter empty for the first query.</para>
+        /// <para>The NextToken value returned when the NextToken method is used. Leave this parameter empty for the first retrieval.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E17B501887A2D3AA5E8360A6EFA3B***</para>
@@ -124,8 +124,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>Specifies whether to internationalize the default group <b>Ungrouped</b>. Default value: <b>false</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: does not internationalize the default group. If the value of the GroupTrace response parameter is the default group <b>Ungrouped</b> in Security Center, <b>Ungrouped</b> is still displayed as <b>Ungrouped</b>.</description></item>
-        /// <item><description><b>false</b>: internationalizes the default group. If the value of the GroupTrace response parameter is the default group <b>Ungrouped</b> in Security Center, <b>Ungrouped</b> is displayed as <b>default</b>.</description></item>
+        /// <item><description><b>true</b>: Does not internationalize the default group. If the value of the GroupTrace response parameter is the default group <b>Ungrouped</b> in Security Center, <b>Ungrouped</b> is displayed.</description></item>
+        /// <item><description><b>false</b>: Internationalizes the default group. If the value of the GroupTrace response parameter is the default group <b>Ungrouped</b> in Security Center, <b>default</b> is displayed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? NoGroupTrace { get; set; }
 
         /// <summary>
-        /// <para>The number of Asset entries to display on each page when you configure paging for a paged query through Settings. Default value: <b>20</b>, which indicates that 20 pieces of Asset information are displayed on each page.</para>
+        /// <para>The Settings for the number of assets to return on each page during a paged query. Default value: <b>20</b>, which indicates that 20 entries of asset information are displayed during paging.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Alibaba Cloud account to which the member accounts in the resource folder belong.</para>
+        /// <para>The ID of the Alibaba Cloud account that is one of the member accounts in the resource folder.</para>
         /// <remarks>
         /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
@@ -172,10 +172,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the NextToken method to pull asset list data. If you use this parameter, TotalCount is not returned. Valid values:</para>
+        /// <para>Specifies whether to use the NextToken method to retrieve the asset list. If you use this parameter, the TotalCount parameter is not returned. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: uses the NextToken method.</description></item>
-        /// <item><description><b>false</b>: does not use the NextToken method.</description></item>
+        /// <item><description><b>true</b>: Uses the NextToken method.</description></item>
+        /// <item><description><b>false</b>: Does not use the NextToken method.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -181,7 +181,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CheckType { get; set; }
 
             /// <summary>
-            /// <para>The time of the first check.</para>
+            /// <para>The timestamp of the first check, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1794153600000</para>
@@ -193,29 +193,29 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The asset subtype of the cloud service. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>When <b>InstanceType</b> is set to <b>ECS</b>, valid values are:<list type="bullet">
+            /// <item><description>If <b>InstanceType</b> is set to <b>ECS</b>, valid values are:<list type="bullet">
             /// <item><description><b>INSTANCE</b></description></item>
             /// <item><description><b>DISK</b></description></item>
             /// <item><description><b>SECURITY_GROUP</b></description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>When <b>InstanceType</b> is set to <b>ACR</b>, valid values are:<list type="bullet">
+            /// <item><description>If <b>InstanceType</b> is set to <b>ACR</b>, valid values are:<list type="bullet">
             /// <item><description><b>REPOSITORY_ENTERPRISE</b></description></item>
             /// <item><description><b>REPOSITORY_PERSON</b></description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>When <b>InstanceType</b> is set to <b>RAM</b>, valid values are:<list type="bullet">
+            /// <item><description>If <b>InstanceType</b> is set to <b>RAM</b>, valid values are:<list type="bullet">
             /// <item><description><b>ALIAS</b></description></item>
             /// <item><description><b>USER</b></description></item>
             /// <item><description><b>POLICY</b></description></item>
             /// <item><description><b>GROUP</b></description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>When <b>InstanceType</b> is set to <b>WAF</b>, valid values are:<list type="bullet">
+            /// <item><description>If <b>InstanceType</b> is set to <b>WAF</b>, valid values are:<list type="bullet">
             /// <item><description><b>DOMAIN</b></description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>When <b>InstanceType</b> is set to other values, valid values are:<list type="bullet">
+            /// <item><description>If <b>InstanceType</b> is set to other values, valid values are:<list type="bullet">
             /// <item><description><b>INSTANCE</b></description></item>
             /// </list>
             /// </description></item>
@@ -231,28 +231,28 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The asset types of the cloud services. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ECS</b>: cloud server.</description></item>
+            /// <item><description><b>ECS</b>: Elastic Compute Service (ECS) server.</description></item>
             /// <item><description><b>SLB</b>: load balancing.</description></item>
             /// <item><description><b>RDS</b>: RDS database.</description></item>
             /// <item><description><b>MONGODB</b>: MongoDB database.</description></item>
             /// <item><description><b>KVSTORE</b>: Redis database.</description></item>
-            /// <item><description><b>ACR</b>: ACR.</description></item>
-            /// <item><description><b>CSK</b>: CSK.</description></item>
-            /// <item><description><b>VPC</b>: VPC.</description></item>
+            /// <item><description><b>ACR</b>: Container Registry.</description></item>
+            /// <item><description><b>CSK</b>: Container Service for Kubernetes.</description></item>
+            /// <item><description><b>VPC</b>: Virtual Private Cloud (VPC).</description></item>
             /// <item><description><b>ACTIONTRAIL</b>: ActionTrail.</description></item>
-            /// <item><description><b>CDN</b>: CDN.</description></item>
-            /// <item><description><b>CAS</b>: Certificate Management Service [formerly SSL Certificates Service].</description></item>
+            /// <item><description><b>CDN</b>: Content Delivery Network (CDN).</description></item>
+            /// <item><description><b>CAS</b>: Certificate Management Service.</description></item>
             /// <item><description><b>RDC</b>: Apsara Devops.</description></item>
-            /// <item><description><b>RAM</b>: RAM.</description></item>
-            /// <item><description><b>DDOS</b>: distributed deny service.</description></item>
-            /// <item><description><b>WAF</b>: WAF.</description></item>
-            /// <item><description><b>OSS</b>: access control.</description></item>
+            /// <item><description><b>RAM</b>: Resource Access Management (RAM).</description></item>
+            /// <item><description><b>DDOS</b>: distributed deny of service.</description></item>
+            /// <item><description><b>WAF</b>: Web Application Firewall (WAF).</description></item>
+            /// <item><description><b>OSS</b>: Object Storage Service (OSS).</description></item>
             /// <item><description><b>POLARDB</b>: PolarDB.</description></item>
             /// <item><description><b>POSTGRESQL</b>: PostgreSQL.</description></item>
-            /// <item><description><b>MSE</b>: MSE.</description></item>
-            /// <item><description><b>NAS</b>: NAS.</description></item>
-            /// <item><description><b>SDDP</b>: SDDP.</description></item>
-            /// <item><description><b>EIP</b>: EIP.</description></item>
+            /// <item><description><b>MSE</b>: Microservices Engine (MSE).</description></item>
+            /// <item><description><b>NAS</b>: File Storage NAS.</description></item>
+            /// <item><description><b>SDDP</b>: Data Security Center.</description></item>
+            /// <item><description><b>EIP</b>: Elastic IP Address (EIP).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the last check. Unit: milliseconds.</para>
+            /// <para>The timestamp of the latest check, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1657793398000</para>
@@ -273,7 +273,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastCheckTime { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether remediation is supported. Valid values:</para>
+            /// <para>Specifies whether repair is supported. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>SUPPORT_REPAIR</b>: Supported.</description></item>
             /// <item><description><b>NOT_SUPPORT_REPAIR</b>: Not supported.</description></item>
@@ -350,7 +350,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? TrialPermission { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the check item requires ActionTrail data delivery to be enabled for more than 30 days to build a behavior baseline. Valid values:</para>
+            /// <para>Specifies whether the check item requires enabling ActionTrail data delivery for more than 30 days to build a behavior baseline. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Required.</description></item>
             /// <item><description><b>0</b>: Not required.</description></item>
@@ -386,14 +386,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The paging information for a paged query.</para>
+        /// <para>The page information for a paging query.</para>
         /// </summary>
         [NameInMap("PageInfo")]
         [Validation(Required=false)]
         public ListCheckResultResponseBodyPageInfo PageInfo { get; set; }
         public class ListCheckResultResponseBodyPageInfo : TeaModel {
             /// <summary>
-            /// <para>The number of entries returned on the current page during paging for a paged query.</para>
+            /// <para>The number of entries returned on the current page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -403,7 +403,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page returned during paging for a paged query.</para>
+            /// <para>The page number of the current page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -413,7 +413,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page during paging for a paged query.</para>
+            /// <para>The maximum number of entries per page for a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>

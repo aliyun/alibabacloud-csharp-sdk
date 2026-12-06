@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribePropertyScaDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The type of Asset Fingerprints to query. Default value: <b>sca</b>. Valid values:</para>
+        /// <para>Specifies the type of asset fingerprint to query. Default value: <b>sca</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>sca</b>: middleware</description></item>
-        /// <item><description><b>sca_database</b>: database</description></item>
-        /// <item><description><b>sca_web</b>: web service</description></item>
+        /// <item><description><b>sca</b>: Middleware.</description></item>
+        /// <item><description><b>sca_database</b>: Database.</description></item>
+        /// <item><description><b>sca_web</b>: Web service.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not set this parameter, the default value <b>sca</b> is used, which indicates that the Asset Fingerprints information of the middleware type is queried.</para>
+        /// <para>If you do not specify this parameter, the default value <b>sca</b> is used, which indicates that middleware asset fingerprints are queried.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -28,15 +28,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Biz { get; set; }
 
         /// <summary>
-        /// <para>The type of the middleware, database, or web service to query. Valid values:  </para>
+        /// <para>Specifies the type of the middleware, database, or web service to query. Valid values:  </para>
         /// <list type="bullet">
-        /// <item><description><b>system_service</b>: system service</description></item>
-        /// <item><description><b>software_library</b>: software library</description></item>
-        /// <item><description><b>docker_component</b>: container component</description></item>
-        /// <item><description><b>database</b>: database</description></item>
-        /// <item><description><b>web_container</b>: web container</description></item>
-        /// <item><description><b>jar</b>: JAR package</description></item>
-        /// <item><description><b>web_framework</b>: web framework</description></item>
+        /// <item><description><b>system_service</b>: System service.</description></item>
+        /// <item><description><b>software_library</b>: Software library.</description></item>
+        /// <item><description><b>docker_component</b>: Docker component.</description></item>
+        /// <item><description><b>database</b>: Database.</description></item>
+        /// <item><description><b>web_container</b>: Web container.</description></item>
+        /// <item><description><b>jar</b>: JAR package.</description></item>
+        /// <item><description><b>web_framework</b>: Web framework.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BizType { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return in the query results. Default value: <b>1</b>, which indicates that the query results are displayed from page 1.</para>
+        /// <para>Specifies the page number of the returned results to display. Default value: <b>1</b>, which indicates that the first page is displayed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -57,10 +57,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The language type for the request and response messages. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language type for requests and responses. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The name of the middleware, database, or web service.</para>
         /// <remarks>
-        /// <para>This parameter is deprecated and does not need to be specified.</para>
+        /// <para>This parameter is deprecated. Ignore this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -84,9 +84,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? Name { get; set; }
 
         /// <summary>
-        /// <para>The token that marks the current position from which to start reading. Leave this parameter empty to start reading from the beginning.</para>
+        /// <para>The token that marks the position from which to start reading. If you leave this parameter empty, the reading starts from the beginning.</para>
         /// <remarks>
-        /// <para>You do not need to set this parameter for the first call. The response includes the NextToken value for the second call. Each subsequent response includes the NextToken value for the next call.</para>
+        /// <para>You do not need to specify this parameter for the first call. The response to the first call includes the NextToken for the second call. The response to each subsequent call includes the NextToken for the next call.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -97,9 +97,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page in a paged query. Default value: <b>10</b>, which indicates that 10 entries of Asset Fingerprints information are displayed per page.</para>
+        /// <para>The number of asset fingerprint entries to return on each page in a paging query. Default value: <b>10</b>, which indicates that 10 asset fingerprint entries are returned on each page.</para>
         /// <remarks>
-        /// <para>We recommend that you do not leave PageSize empty.</para>
+        /// <para>Do not leave PageSize empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Pid { get; set; }
 
         /// <summary>
-        /// <para>The port on which the process listens.</para>
+        /// <para>The listening port of the process.</para>
         /// 
         /// <b>Example:</b>
         /// <para>68</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Port { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query the process start timestamp. Unit: seconds.</para>
+        /// <para>The end time of the timestamp query for process startup, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1641110965</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ProcessStartedEnd { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range to query the process start timestamp. Unit: seconds.</para>
+        /// <para>The start time of the timestamp query for process startup, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1641024565</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ProcessStartedStart { get; set; }
 
         /// <summary>
-        /// <para>The search condition (server name or IP address).</para>
+        /// <para>The search condition, which is the server name or IP address.</para>
         /// <remarks>
         /// <para>Fuzzy search is supported.</para>
         /// </remarks>
@@ -163,9 +163,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID of the member account in the resource directory.</para>
+        /// <para>The ID of the Alibaba Cloud account of the member accounts in the resource folder.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>The name of the Asset Fingerprints to query.</para>
+        /// <para>The name of the asset fingerprint to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>openssl</para>
@@ -206,14 +206,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ScaVersion { get; set; }
 
         /// <summary>
-        /// <para>The list of search criteria.</para>
+        /// <para>The search condition list.</para>
         /// </summary>
         [NameInMap("SearchCriteriaList")]
         [Validation(Required=false)]
         public List<DescribePropertyScaDetailRequestSearchCriteriaList> SearchCriteriaList { get; set; }
         public class DescribePropertyScaDetailRequestSearchCriteriaList : TeaModel {
             /// <summary>
-            /// <para>The name of the search criterion.</para>
+            /// <para>The name of the search condition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Name</para>
@@ -223,7 +223,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The filter value of the search criterion.</para>
+            /// <para>The filter value of the search condition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -235,22 +235,22 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The content to query. You must enter different content based on the value of <b>SearchItem</b>:</para>
+        /// <para>Specifies the content to query. You must enter different query content based on the value of <b>SearchItem</b>:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>SearchItem</b> is set to <b>name</b>, enter the name of the Asset Fingerprints.</description></item>
-        /// <item><description>If <b>SearchItem</b> is set to <b>type</b>, select the type of the Asset Fingerprints to query. Valid values:   <list type="bullet">
-        /// <item><description><b>system_service</b>: system service</description></item>
-        /// <item><description><b>software_library</b>: software library</description></item>
-        /// <item><description><b>docker_component</b>: container component</description></item>
-        /// <item><description><b>database</b>: database</description></item>
-        /// <item><description><b>web_container</b>: web container</description></item>
-        /// <item><description><b>jar</b>: JAR package</description></item>
-        /// <item><description><b>web_framework</b>: web framework</description></item>
+        /// <item><description>If <b>SearchItem</b> is set to <b>name</b>, you must enter the name of the asset fingerprint.</description></item>
+        /// <item><description>If <b>SearchItem</b> is set to <b>type</b>, you must select the type of the asset fingerprint to query. Valid values:   <list type="bullet">
+        /// <item><description><b>system_service</b>: System service.</description></item>
+        /// <item><description><b>software_library</b>: Software library.</description></item>
+        /// <item><description><b>docker_component</b>: Docker component.</description></item>
+        /// <item><description><b>database</b>: Database.</description></item>
+        /// <item><description><b>web_container</b>: Web container.</description></item>
+        /// <item><description><b>jar</b>: JAR package.</description></item>
+        /// <item><description><b>web_framework</b>: Web framework.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>The <b>SearchItem</b> and <b>SearchInfo</b> parameters are used together. You must set both parameters at the same time (setting only one parameter does not take effect). This allows you to view all data of the specified Asset Fingerprints by name or type.</para>
+        /// <para>You must use <b>SearchItem</b> and <b>SearchInfo</b> together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specific name or type.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -261,15 +261,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SearchInfo { get; set; }
 
         /// <summary>
-        /// <para>The content of the sub-query condition. You must enter different content based on the value of <b>SearchItemSub</b>:</para>
+        /// <para>Specifies the content of the sub-search condition. You must enter different query content based on the value of <b>SearchItemSub</b>:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>SearchItemSub</b> is set to <b>port</b>, enter the port as the sub-query condition.</description></item>
-        /// <item><description>If <b>SearchItemSub</b> is set to <b>pid</b>, enter the process ID as the sub-query condition.</description></item>
-        /// <item><description>If <b>SearchItemSub</b> is set to <b>version</b>, enter the version of the middleware, database, or web service as the sub-query condition.</description></item>
-        /// <item><description>If <b>SearchItemSub</b> is set to <b>user</b>, enter the username as the sub-query condition.</description></item>
+        /// <item><description>If <b>SearchItemSub</b> is set to <b>port</b>, you must enter the port.</description></item>
+        /// <item><description>If <b>SearchItemSub</b> is set to <b>pid</b>, you must enter the process ID.</description></item>
+        /// <item><description>If <b>SearchItemSub</b> is set to <b>version</b>, you must enter the version of the middleware, database, or web service.</description></item>
+        /// <item><description>If <b>SearchItemSub</b> is set to <b>user</b>, you must enter the username.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Sub-query conditions help you search for the data list of a specific middleware, database, or web service.</para>
+        /// <para>Sub-search conditions help you search for specific data lists of middleware, databases, or web services.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -280,13 +280,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SearchInfoSub { get; set; }
 
         /// <summary>
-        /// <para>The type of the search condition. Valid values:</para>
+        /// <para>Specifies the type of the search condition. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>name</b>: the name of the middleware, database, or web service.</description></item>
-        /// <item><description><b>type</b>: the type of the middleware, database, or web service.</description></item>
+        /// <item><description><b>name</b>: The name of the middleware, database, or web service.</description></item>
+        /// <item><description><b>type</b>: The type of the middleware, database, or web service.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>The <b>SearchItem</b> and <b>SearchInfo</b> parameters are used together. You must set both parameters at the same time (setting only one parameter does not take effect). This allows you to view all data of the specified Asset Fingerprints by name or type.</para>
+        /// <para>You must use <b>SearchItem</b> and <b>SearchInfo</b> together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specific name or type.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -297,12 +297,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SearchItem { get; set; }
 
         /// <summary>
-        /// <para>The type of the sub-query condition. Valid values:</para>
+        /// <para>Specifies the type of the sub-search condition. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>port</b>: port</description></item>
-        /// <item><description><b>pid</b>: process ID</description></item>
-        /// <item><description><b>version</b>: version</description></item>
-        /// <item><description><b>user</b>: user</description></item>
+        /// <item><description><b>port</b>: Port.</description></item>
+        /// <item><description><b>pid</b>: Process ID.</description></item>
+        /// <item><description><b>version</b>: Version.</description></item>
+        /// <item><description><b>user</b>: User.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -313,7 +313,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SearchItemSub { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the NextToken method to retrieve asset list data. If this parameter is used, TotalCount is no longer returned. Valid values:</para>
+        /// <para>Specifies whether to use the NextToken method to pull asset list data. If you use this parameter, TotalCount is not returned. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Use the NextToken method.</description></item>
         /// <item><description><b>false</b>: Do not use the NextToken method.</description></item>
@@ -337,7 +337,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string User { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server on which the middleware, database, or web service is deployed.</para>
+        /// <para>The UUID of the server where the middleware, database, or web service resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>uuid-02ebabe7-1c19-ab****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListCloudAssetSchemasRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to filter properties that can be associated with other assets.</para>
+        /// <para>Specifies whether to filter out the properties that can be associated with other assets.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -27,28 +27,28 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<ListCloudAssetSchemasRequestCloudAssetTypes> CloudAssetTypes { get; set; }
         public class ListCloudAssetSchemasRequestCloudAssetTypes : TeaModel {
             /// <summary>
-            /// <para>The subtype of the cloud service asset. Format: Asset type - subtype. Valid values:</para>
+            /// <para>The child class of the cloud service. Asset type-child class. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: ECS server <list type="bullet">
-            /// <item><description><b>1</b>: Cloud disk</description></item>
+            /// <item><description><b>0</b>: Elastic Compute Service (ECS) <list type="bullet">
+            /// <item><description><b>1</b>: Disk (storage)</description></item>
             /// <item><description><b>2</b>: Security group</description></item>
             /// <item><description><b>100</b>: Instance</description></item>
             /// </list>
             /// </description></item>
             /// <item><description><b>1</b>: load balancing<list type="bullet">
-            /// <item><description><b>0</b>: load balancing</description></item>
-            /// <item><description><b>1</b>: Application Load Balancer (ALB)</description></item>
+            /// <item><description><b>0</b>: Server Load Balancer</description></item>
+            /// <item><description><b>1</b>: Application Load Balancer</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>3</b>: ApsaraDB RDS<list type="bullet">
+            /// <item><description><b>3</b>: ApsaraDB RDS database<list type="bullet">
             /// <item><description><b>0</b>: Instance</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>4</b>: ApsaraDB for MongoDB<list type="bullet">
+            /// <item><description><b>4</b>: ApsaraDB for MongoDB database<list type="bullet">
             /// <item><description><b>0</b>: Instance</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>5</b>: ApsaraDB Tair (Redis OSS-Compatible)<list type="bullet">
+            /// <item><description><b>5</b>: Tair (Redis® OSS-Compatible) database<list type="bullet">
             /// <item><description><b>0</b>: Instance</description></item>
             /// </list>
             /// </description></item>
@@ -96,15 +96,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: Bucket</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>19</b>: PolarDB<list type="bullet">
+            /// <item><description><b>19</b>: PolarDB cloud-native relational database<list type="bullet">
             /// <item><description><b>0</b>: Cluster</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>20</b>: ApsaraDB for PostgreSQL<list type="bullet">
+            /// <item><description><b>20</b>: ApsaraDB RDS for PostgreSQL database<list type="bullet">
             /// <item><description><b>0</b>: Instance</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>21</b>: Microservices Engine<list type="bullet">
+            /// <item><description><b>21</b>: Microservices DPI engine<list type="bullet">
             /// <item><description><b>0</b>: Cluster</description></item>
             /// </list>
             /// </description></item>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>0</b>: Instance</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><b>24</b>: Elastic IP Address (EIP)<list type="bullet">
+            /// <item><description><b>24</b>: Elastic IP Address<list type="bullet">
             /// <item><description><b>0</b>: Anycast EIP</description></item>
             /// </list>
             /// </description></item>
@@ -142,13 +142,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AssetSubType { get; set; }
 
             /// <summary>
-            /// <para>The asset type. Valid values:</para>
+            /// <para>The type of the asset. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: ECS server</description></item>
+            /// <item><description><b>0</b>: Elastic Compute Service (ECS) server</description></item>
             /// <item><description><b>1</b>: load balancing</description></item>
-            /// <item><description><b>3</b>: ApsaraDB RDS</description></item>
-            /// <item><description><b>4</b>: ApsaraDB for MongoDB</description></item>
-            /// <item><description><b>5</b>: ApsaraDB Tair (Redis OSS-Compatible)</description></item>
+            /// <item><description><b>3</b>: ApsaraDB RDS database</description></item>
+            /// <item><description><b>4</b>: ApsaraDB for MongoDB database</description></item>
+            /// <item><description><b>5</b>: Tair (Redis® OSS-Compatible) database</description></item>
             /// <item><description><b>6</b>: Container Registry</description></item>
             /// <item><description><b>8</b>: Container Service for Kubernetes</description></item>
             /// <item><description><b>9</b>: Virtual Private Cloud (VPC)</description></item>
@@ -159,12 +159,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <item><description><b>16</b>: Anti-DDoS</description></item>
             /// <item><description><b>17</b>: Web Application Firewall (WAF)</description></item>
             /// <item><description><b>18</b>: Object Storage Service (OSS)</description></item>
-            /// <item><description><b>19</b>: PolarDB</description></item>
-            /// <item><description><b>20</b>: ApsaraDB for PostgreSQL</description></item>
-            /// <item><description><b>21</b>: Microservices Engine</description></item>
+            /// <item><description><b>19</b>: PolarDB cloud-native relational database</description></item>
+            /// <item><description><b>20</b>: ApsaraDB RDS for PostgreSQL database</description></item>
+            /// <item><description><b>21</b>: Microservices DPI engine</description></item>
             /// <item><description><b>22</b>: File Storage NAS</description></item>
             /// <item><description><b>23</b>: Data Security Center</description></item>
-            /// <item><description><b>24</b>: Elastic IP Address (EIP)</description></item>
+            /// <item><description><b>24</b>: Elastic IP Address</description></item>
             /// <item><description><b>25</b>: EIAM</description></item>
             /// <item><description><b>26</b>: PolarDB-X</description></item>
             /// <item><description><b>27</b>: Elasticsearch</description></item>
@@ -180,8 +180,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The server vendor. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Alibaba Cloud</description></item>
-            /// <item><description><b>1</b>: Off-cloud asset</description></item>
+            /// <item><description><b>0</b>: Alibaba Cloud asset</description></item>
+            /// <item><description><b>1</b>: Non-cloud asset</description></item>
             /// <item><description><b>2</b>: IDC asset</description></item>
             /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, <b>7</b>: Other cloud assets</description></item>
             /// <item><description><b>8</b>: Lightweight asset</description></item>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The page number of the current page in paging queries. Default value: <b>1</b>.</para>
+        /// <para>The page number of the current page in a paging query. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of whitelist rules to display on each page in paging queries. Default value: <b>10</b>, which indicates that 10 whitelist rules are displayed on each page.</para>
+        /// <para>The number of whitelist rules to return on each page in a paging query. Default value: <b>10</b>, which indicates that 10 whitelist rules are displayed on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -237,6 +237,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? PageSize { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }

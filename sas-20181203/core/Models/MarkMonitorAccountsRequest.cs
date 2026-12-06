@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class MarkMonitorAccountsRequest : TeaModel {
         /// <summary>
-        /// <para>The list of member account IDs.</para>
+        /// <para>The IDs of the member accounts.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

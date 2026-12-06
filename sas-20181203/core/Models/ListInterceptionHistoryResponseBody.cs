@@ -98,21 +98,24 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
             /// <summary>
             /// <para>The alert name.</para>
+            /// <remarks>
+            /// <para>Notice: The actual data type of this field is String.</notice></para>
+            /// </remarks>
             /// 
             /// <b>Example:</b>
-            /// <para>Unusual access</para>
+            /// <para>Unusual Access</para>
             /// </summary>
             [NameInMap("InterceptionName")]
             [Validation(Required=false)]
             public long? InterceptionName { get; set; }
 
             /// <summary>
-            /// <para>The processing type. Valid values:</para>
+            /// <para>The action type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: monitor</description></item>
-            /// <item><description><b>1</b>: block</description></item>
-            /// <item><description><b>2</b>: alert</description></item>
-            /// <item><description><b>3</b>: allow</description></item>
+            /// <item><description><b>0</b>: Monitor</description></item>
+            /// <item><description><b>1</b>: Block</description></item>
+            /// <item><description><b>2</b>: Alert</description></item>
+            /// <item><description><b>3</b>: Allow</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -173,12 +176,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string RealDstPodName { get; set; }
 
             /// <summary>
-            /// <para>The actual processing type that is matched. Valid values:</para>
+            /// <para>The actual action type that is triggered. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: monitor</description></item>
-            /// <item><description><b>1</b>: block</description></item>
-            /// <item><description><b>2</b>: alert</description></item>
-            /// <item><description><b>3</b>: allow</description></item>
+            /// <item><description><b>0</b>: Monitor</description></item>
+            /// <item><description><b>1</b>: Block</description></item>
+            /// <item><description><b>2</b>: Alert</description></item>
+            /// <item><description><b>3</b>: Allow</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -231,11 +234,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The risk level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>-1</b>: unknown</description></item>
-            /// <item><description><b>0</b>: none</description></item>
-            /// <item><description><b>1</b>: low</description></item>
-            /// <item><description><b>2</b>: medium</description></item>
-            /// <item><description><b>3</b>: high</description></item>
+            /// <item><description><b>-1</b>: Unknown</description></item>
+            /// <item><description><b>0</b>: None</description></item>
+            /// <item><description><b>1</b>: Low</description></item>
+            /// <item><description><b>2</b>: Medium</description></item>
+            /// <item><description><b>3</b>: High</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -298,10 +301,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The processing status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: unhandled</description></item>
-            /// <item><description><b>1</b>: handled</description></item>
-            /// <item><description><b>2</b>: manually handled</description></item>
-            /// <item><description><b>3</b>: ignored</description></item>
+            /// <item><description><b>0</b>: Unhandled</description></item>
+            /// <item><description><b>1</b>: Handled</description></item>
+            /// <item><description><b>2</b>: Manually handled</description></item>
+            /// <item><description><b>3</b>: Ignored</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

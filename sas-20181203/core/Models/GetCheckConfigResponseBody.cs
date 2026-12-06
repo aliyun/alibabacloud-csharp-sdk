@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigId { get; set; }
 
         /// <summary>
-        /// <para>The periodic check time.</para>
+        /// <para>The days of the week for periodic checks.</para>
         /// </summary>
         [NameInMap("CycleDays")]
         [Validation(Required=false)]
         public List<int?> CycleDays { get; set; }
 
         /// <summary>
-        /// <para>The list of days when the policy cycle is monthly.</para>
+        /// <para>The list of days of the month when the policy cycle is monthly.</para>
         /// </summary>
         [NameInMap("DaysOfMonth")]
         [Validation(Required=false)]
         public List<int?> DaysOfMonth { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable default checks when new check items are added to the selected standards. Valid values:</para>
+        /// <para>Specifies whether to enable checks by default when new check items are added to the selected regulations. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Enabled.</description></item>
         /// <item><description><b>false</b>: Disabled.</description></item>
@@ -62,12 +62,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? EnableAutoCheck { get; set; }
 
         /// <summary>
-        /// <para>The end time of the check time period, which indicates the hour of the day. The start time and end time of the check can only be selected from the following time intervals.</para>
+        /// <para>The end time of the check period, indicating the hour of the day. The start time and end time of the query can only be selected from the following time intervals:</para>
         /// <list type="bullet">
         /// <item><description><b>0 to 6</b>: When the start time is 0, the end time must be set to 6 on the same day.</description></item>
         /// <item><description><b>6 to 12</b>: When the start time is 6, the end time must be set to 12 on the same day.</description></item>
         /// <item><description><b>12 to 18</b>: When the start time is 12, the end time must be set to 18 on the same day.</description></item>
-        /// <item><description><b>18 to 24</b>: When the start time is 18, the end time must be set to 24 on the same day. The unit is hours (h).</description></item>
+        /// <item><description><b>18 to 24</b>: When the start time is 18, the end time must be set to 24 on the same day. Unit: hours.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? EndTimeSeconds { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the requested ConfigId has a corresponding policy.</para>
+        /// <para>Indicates whether a policy corresponding to the requested ConfigId exists.</para>
         /// </summary>
         [NameInMap("Exists")]
         [Validation(Required=false)]
@@ -97,10 +97,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The frequency type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DAILY: Daily.</description></item>
-        /// <item><description>WEEKLY: Weekly.</description></item>
-        /// <item><description>MONTHLY: Monthly.</description></item>
-        /// <item><description>6HOURLY: Every 6 hours.</description></item>
+        /// <item><description>DAILY: daily</description></item>
+        /// <item><description>WEEKLY: weekly</description></item>
+        /// <item><description>MONTHLY: monthly</description></item>
+        /// <item><description>6HOURLY: every 6 hours</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -200,9 +200,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the check item. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RISK</b>: Cloud service configuration management.</description></item>
-            /// <item><description><b>IDENTITY_PERMISSION</b>: Identity and permission management.</description></item>
-            /// <item><description><b>COMPLIANCE</b>: Compliance.</description></item>
+            /// <item><description><b>RISK</b>: cloud service configuration management</description></item>
+            /// <item><description><b>IDENTITY_PERMISSION</b>: identity and permission management</description></item>
+            /// <item><description><b>COMPLIANCE</b>: compliance</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The start time of the check time period, which indicates the hour of the day. The unit is hours (h).</para>
+        /// <para>The start time of the check period, indicating the hour of the day. Unit: hours.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The policy name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>test</para>
+        /// <para>Default policy</para>
         /// </summary>
         [NameInMap("StrategyName")]
         [Validation(Required=false)]

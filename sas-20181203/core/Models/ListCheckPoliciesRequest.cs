@@ -27,7 +27,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the associated parent policy. The dependency hierarchy from lowest to highest is section, requirement, and standard.</para>
+        /// <para>The ID of the associated parent policy.
+        /// The dependency hierarchy from lowest to highest is section &gt; requirement &gt; standard.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000000002</para>
@@ -51,7 +52,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The number of check item entries to return per page in a paging query. Default value: <b>50</b>.</para>
+        /// <para>The number of check item entries displayed per page during paging in a paged query. Default value: <b>50</b>, which indicates that 50 check item entries are displayed per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -61,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the classification setting.</para>
+        /// <para>The ID of the added classification setting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000000000001</para>
@@ -71,7 +72,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The name of the classification setting.</para>
+        /// <para>The name of the added classification setting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>testPolicyName</para>
@@ -83,9 +84,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The policy type of the custom check item rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>STANDARD</b>: Standard.</description></item>
-        /// <item><description><b>REQUIREMENT</b>: Requirement.</description></item>
-        /// <item><description><b>SECTION</b>: Section.</description></item>
+        /// <item><description><b>STANDARD</b>: standard.</description></item>
+        /// <item><description><b>REQUIREMENT</b>: requirement.</description></item>
+        /// <item><description><b>SECTION</b>: section.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -96,6 +97,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string PolicyType { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain the value of this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -103,10 +113,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The name of the associated policy category. This parameter is required when PolicyType is set to STANDARD. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>AISPM</b>: AI configuration management (AI-SPM).</description></item>
-        /// <item><description><b>IDENTITY_PERMISSION</b>: Identity and permission management (CIEM).</description></item>
-        /// <item><description><b>RISK</b>: Security risk.</description></item>
-        /// <item><description><b>COMPLIANCE</b>: Compliance risk.</description></item>
+        /// <item><description><b>AISPM</b>: AI security posture management (AI-SPM).</description></item>
+        /// <item><description><b>IDENTITY_PERMISSION</b>: identity and permission management (CIEM).</description></item>
+        /// <item><description><b>RISK</b>: security risk.</description></item>
+        /// <item><description><b>COMPLIANCE</b>: compliance risk.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

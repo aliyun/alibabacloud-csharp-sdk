@@ -43,14 +43,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The alert name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Unusual access</para>
+        /// <para>Abnormal access</para>
         /// </summary>
         [NameInMap("HistoryName")]
         [Validation(Required=false)]
         public string HistoryName { get; set; }
 
         /// <summary>
-        /// <para>The type of the unusual event.</para>
+        /// <para>The type of the abnormal event.</para>
         /// </summary>
         [NameInMap("InterceptionTypes")]
         [Validation(Required=false)]

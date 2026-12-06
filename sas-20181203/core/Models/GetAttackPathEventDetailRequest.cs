@@ -12,7 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The event ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListAttackPathEvent~~">ListAttackPathEvent</a> operation to query the event ID.</para>
+        /// <para>You can call the <a href="~~ListAttackPathEvent~~">ListAttackPathEvent</a> operation to query the event ID.
+        /// Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message &quot;The parameter EventId should not be null&quot;.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

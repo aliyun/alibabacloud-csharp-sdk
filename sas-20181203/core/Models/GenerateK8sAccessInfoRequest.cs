@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AuditRegionId { get; set; }
 
         /// <summary>
-        /// <para>The multi-cloud cluster ID generated synchronously by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.</para>
+        /// <para>The multi-cloud cluster ID generated and synchronized by the server. This parameter is optional. If provided, the cluster must belong to the current trusted tenant and remain valid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cf3824769c85441b4bf3****</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? GroupId { get; set; }
 
         /// <summary>
-        /// <para>The new multi-cloud policy cloud-k8s-install-v2. If omitted, the historical behavior is retained.</para>
+        /// <para>The new multi-cloud policy cloud-k8s-install-v2. If this parameter is omitted, the historical behavior is retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cloud-k8s-install-v2</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListClusterPluginInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the plug-in.</para>
+        /// <para>The plugin information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<ListClusterPluginInfoResponseBodyData> Data { get; set; }
         public class ListClusterPluginInfoResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the cluster.</para>
+            /// <para>The cluster ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c8ca91e0907d94efaba7fb0827eb9****</para>
@@ -37,11 +37,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The status of the cluster. Valid values:</para>
+            /// <para>The running status of the cluster. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: normal</description></item>
-            /// <item><description>2: abnormal</description></item>
-            /// <item><description>3: offline</description></item>
+            /// <item><description>1: Normal.</description></item>
+            /// <item><description>2: Abnormal.</description></item>
+            /// <item><description>3: Offline.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -52,14 +52,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterStatus { get; set; }
 
             /// <summary>
-            /// <para>The plug-ins.</para>
+            /// <para>The list of cluster plugins.</para>
             /// </summary>
             [NameInMap("NodePluginInfoList")]
             [Validation(Required=false)]
             public List<ListClusterPluginInfoResponseBodyDataNodePluginInfoList> NodePluginInfoList { get; set; }
             public class ListClusterPluginInfoResponseBodyDataNodePluginInfoList : TeaModel {
                 /// <summary>
-                /// <para>The error code returned.</para>
+                /// <para>The error code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>kenerl not support</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned.</para>
+                /// <para>The error message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>kenerl not support</para>
@@ -79,10 +79,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string ErrorMsg { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the plug-in is installed. Valid values:</para>
+                /// <para>Indicates whether the plugin is installed. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b></description></item>
-                /// <item><description><b>false</b></description></item>
+                /// <item><description><b>true</b>: Installed.</description></item>
+                /// <item><description><b>false</b>: Not installed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string MachineIntranetIp { get; set; }
 
                 /// <summary>
-                /// <para>The name of the server.</para>
+                /// <para>The hostname of the server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>npznas05</para>
@@ -123,14 +123,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string MachineName { get; set; }
 
                 /// <summary>
-                /// <para>The type of the instance. Valid values include:</para>
+                /// <para>The machine type of the instance. Valid values include but are not limited to:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ecs</b>: Elastic Compute Service (ECS) instance</description></item>
-                /// <item><description><b>slb</b>: Server Load Balancer (SLB) instance</description></item>
+                /// <item><description><b>0</b>: ECS.</description></item>
+                /// <item><description><b>1</b>: SLB.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>ECS</para>
+                /// <para>0</para>
                 /// </summary>
                 [NameInMap("MachineType")]
                 [Validation(Required=false)]
@@ -139,11 +139,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>Indicates whether the Security Center agent is online. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>true</b></description></item>
-                /// <item><description><b>false</b></description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// <remarks>
-                /// <para> If the Security Center agent of the server is offline, Security Center does not protect the server.</para>
+                /// <para>If the agent is offline, Security Center cannot provide security protection for the server.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public bool? Online { get; set; }
 
                 /// <summary>
-                /// <para>The name of the plug-in.</para>
+                /// <para>The name of the plugin.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>alihips</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string PluginName { get; set; }
 
                 /// <summary>
-                /// <para>The version of the plug-in.</para>
+                /// <para>The plugin version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.3.1</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0B48AB3C-84FC-424D-A01D-B9270EF46038</para>

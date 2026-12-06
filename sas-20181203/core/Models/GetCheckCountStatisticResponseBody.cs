@@ -76,29 +76,29 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The asset subtype of the cloud service. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>If <b>InstanceType</b> is set to <b>ECS</b>, valid values of this parameter:<list type="bullet">
+                /// <item><description>If <b>InstanceType</b> is set to <b>ECS</b>, valid values:<list type="bullet">
                 /// <item><description><b>INSTANCE</b></description></item>
                 /// <item><description><b>DISK</b></description></item>
                 /// <item><description><b>SECURITY_GROUP</b></description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description>If <b>InstanceType</b> is set to <b>ACR</b>, valid values of this parameter:<list type="bullet">
+                /// <item><description>If <b>InstanceType</b> is set to <b>ACR</b>, valid values:<list type="bullet">
                 /// <item><description><b>REPOSITORY_ENTERPRISE</b></description></item>
                 /// <item><description><b>REPOSITORY_PERSON</b></description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description>If <b>InstanceType</b> is set to <b>RAM</b>, valid values of this parameter:<list type="bullet">
+                /// <item><description>If <b>InstanceType</b> is set to <b>RAM</b>, valid values:<list type="bullet">
                 /// <item><description><b>ALIAS</b></description></item>
                 /// <item><description><b>USER</b></description></item>
                 /// <item><description><b>POLICY</b></description></item>
                 /// <item><description><b>GROUP</b></description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description>If <b>InstanceType</b> is set to <b>WAF</b>, valid values of this parameter:<list type="bullet">
+                /// <item><description>If <b>InstanceType</b> is set to <b>WAF</b>, valid values:<list type="bullet">
                 /// <item><description><b>DOMAIN</b></description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description>If <b>InstanceType</b> is set to other values, valid values of this parameter:<list type="bullet">
+                /// <item><description>If <b>InstanceType</b> is set to other values, valid values:<list type="bullet">
                 /// <item><description><b>INSTANCE</b></description></item>
                 /// </list>
                 /// </description></item>
@@ -115,11 +115,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <para>The asset type. Valid values:  </para>
                 /// <list type="bullet">
                 /// <item><description><b>0</b>: Cloud server</description></item>
-                /// <item><description><b>1</b>: Load balancing</description></item>
+                /// <item><description><b>1</b>: load balancing</description></item>
                 /// <item><description><b>2</b>: NAT gateway</description></item>
-                /// <item><description><b>3</b>: RDS database</description></item>
-                /// <item><description><b>4</b>: MongoDB database</description></item>
-                /// <item><description><b>5</b>: Redis database</description></item>
+                /// <item><description><b>3</b>: ApsaraDB RDS database</description></item>
+                /// <item><description><b>4</b>: ApsaraDB for MongoDB database</description></item>
+                /// <item><description><b>5</b>: ApsaraDB for Redis database</description></item>
                 /// <item><description><b>6</b>: Container image</description></item>
                 /// <item><description><b>7</b>: Container</description></item>
                 /// </list>
@@ -134,8 +134,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <summary>
                 /// <para>The asset type of the cloud service. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ECS</b>: Elastic Compute Service</description></item>
-                /// <item><description><b>SLB</b>: Server Load Balancer</description></item>
+                /// <item><description><b>ECS</b>: Elastic Compute Service (ECS)</description></item>
+                /// <item><description><b>SLB</b>: Server Load Balancer (SLB)</description></item>
                 /// <item><description><b>RDS</b>: ApsaraDB RDS</description></item>
                 /// <item><description><b>MONGODB</b>: ApsaraDB for MongoDB</description></item>
                 /// <item><description><b>KVSTORE</b>: ApsaraDB for Redis</description></item>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <item><description><b>ACTIONTRAIL</b>: ActionTrail</description></item>
                 /// <item><description><b>CDN</b>: Content Delivery Network</description></item>
                 /// <item><description><b>CAS</b>: Certificate Management Service (formerly SSL Certificates Service)</description></item>
-                /// <item><description><b>RDC</b>: Apsara Devops</description></item>
+                /// <item><description><b>RDC</b>: Apsara DevOps</description></item>
                 /// <item><description><b>RAM</b>: Resource Access Management</description></item>
                 /// <item><description><b>DDOS</b>: Anti-DDoS</description></item>
                 /// <item><description><b>WAF</b>: Web Application Firewall</description></item>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// <item><description><b>POLARDB</b>: PolarDB</description></item>
                 /// <item><description><b>POSTGRESQL</b>: PostgreSQL</description></item>
                 /// <item><description><b>MSE</b>: Microservices Engine</description></item>
-                /// <item><description><b>NAS</b>: File Storage NAS</description></item>
+                /// <item><description><b>NAS</b>: Apsara File Storage NAS</description></item>
                 /// <item><description><b>SDDP</b>: Sensitive Data Discovery and Protection</description></item>
                 /// <item><description><b>EIP</b>: Elastic IP Address</description></item>
                 /// </list>
@@ -226,23 +226,31 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string Uuid { get; set; }
 
                 /// <summary>
-                /// <para>The cloud provider. Valid values:</para>
+                /// <para>The cloud service provider. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>ALIYUN</b>: Alibaba Cloud</description></item>
-                /// <item><description><b>TENCENT</b>: Tencent Cloud</description></item>
-                /// <item><description><b>MICROSOFT</b>: Azure</description></item>
-                /// <item><description><b>AWS</b>: Amazon Web Services (AWS)</description></item>
+                /// <item><description><b>0</b>: Alibaba Cloud</description></item>
+                /// <item><description><b>3</b>: Tencent Cloud</description></item>
+                /// <item><description><b>4</b>: Huawei Cloud</description></item>
+                /// <item><description><b>5</b>: Microsoft Azure</description></item>
+                /// <item><description><b>7</b>: Amazon Web Services (AWS)</description></item>
+                /// <item><description><b>14</b>: Volcengine</description></item>
+                /// <item><description><b>16</b>: Google Cloud</description></item>
+                /// <item><description><b>17</b>: CTyun</description></item>
+                /// <item><description><b>18</b>: Baidu Cloud</description></item>
+                /// <item><description><b>19</b>: UCloud</description></item>
+                /// <item><description><b>20</b>: Kingsoft Cloud</description></item>
+                /// <item><description><b>21</b>: Oracle Cloud</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
-                /// <para>ALIYUN</para>
+                /// <para>0</para>
                 /// </summary>
                 [NameInMap("Vendor")]
                 [Validation(Required=false)]
                 public int? Vendor { get; set; }
 
                 /// <summary>
-                /// <para>The name of the vendor.</para>
+                /// <para>The name of the cloud service provider.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Alibaba Cloud</para>
@@ -282,7 +290,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20456DD5-5CBF-5015-9173-12CA4246B***</para>

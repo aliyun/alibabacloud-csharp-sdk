@@ -47,9 +47,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The policy classification type of the custom check item rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>STANDARD</b>: Adds an associated standard.</description></item>
-        /// <item><description><b>REQUIREMENT</b>: Adds an associated requirement.</description></item>
-        /// <item><description><b>SECTION</b>: Adds an associated section.</description></item>
+        /// <item><description><b>STANDARD</b>: Standard.</description></item>
+        /// <item><description><b>REQUIREMENT</b>: Requirement.</description></item>
+        /// <item><description><b>SECTION</b>: Section.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -61,6 +61,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PolicyType { get; set; }
 
         /// <summary>
+        /// <para>The ID of the resource folder member accounts (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

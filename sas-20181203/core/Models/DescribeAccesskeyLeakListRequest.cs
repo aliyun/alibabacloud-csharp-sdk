@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeAccesskeyLeakListRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies the page number of the current page during paging in a paged query. Default value: <b>1</b>.</para>
+        /// <para>Specifies the page number of the current page in a paged query. Default value: <b>1</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies the maximum number of entries to return on each page in a paged query.<br>The maximum value of the PageSize parameter is 100. The default number of entries displayed per page during paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default.</para>
+        /// <para>Specifies the maximum number of entries to return on each page in a paged query.<br>The maximum value of the PageSize parameter is 100. The default value is 20. If you leave this parameter empty, 20 entries are returned by default.</para>
         /// <remarks>
         /// <para>Do not leave the PageSize parameter empty.</para>
         /// </remarks>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceDirectoryAccountId { get; set; }
 
         /// <summary>
-        /// <para>Specifies the discovery time of the leak information to query. You can query all AccessKey leak information discovered after this point in time. The value is a timestamp in milliseconds.</para>
+        /// <para>Specifies the discovery time of the leak information to query. You can query all AccessKey leak information discovered after this point in time. This parameter is a timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1614155361489</para>

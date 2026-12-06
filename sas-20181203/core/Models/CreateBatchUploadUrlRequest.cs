@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateBatchUploadUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The identifiers of files. Only MD5 hash values are supported.</para>
+        /// <para>The list of file MD5 hashes.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Md5List")]
@@ -18,16 +18,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> Md5List { get; set; }
 
         /// <summary>
-        /// <para>The type of the file. Valid values:</para>
+        /// <para>The file type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: unknown file</description></item>
-        /// <item><description><b>1</b>: binary file</description></item>
-        /// <item><description><b>2</b>: webshell file</description></item>
-        /// <item><description><b>4</b>: script file</description></item>
+        /// <item><description><b>0</b>: Unknown file type.</description></item>
         /// </list>
-        /// <remarks>
-        /// <para>If you do not know the type of the file, set this parameter to <b>0</b>.</para>
-        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

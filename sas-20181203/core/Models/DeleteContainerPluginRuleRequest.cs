@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the rule. You can call the addContainerWebDefenseRule operation to obtain the rule ID.</para>
+        /// <para>The ID of the rule. You can obtain the rule ID by calling the addContainerWebDefenseRule operation.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

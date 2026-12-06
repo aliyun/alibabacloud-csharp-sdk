@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetCanTrySasRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the request is from the ECS console. Valid values:</para>
+        /// <para>Specifies whether the request is initiated from the ECS console. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Yes.</description></item>
         /// <item><description><b>false</b>: No.</description></item>

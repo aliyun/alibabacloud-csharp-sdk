@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The ID of the custom check item to be updated.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListCheckItems~~">ListCheckItems</a> operation to retrieve this parameter.</para>
+        /// <para>You can call the <a href="~~ListCheckItems~~">ListCheckItems</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? CheckId { get; set; }
 
         /// <summary>
-        /// <para>The definition rule of the custom check item.</para>
+        /// <para>The definition rules of the custom check item.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;AssociatedData&quot;:{&quot;ToDataList&quot;:[{&quot;DataName&quot;:&quot;ACS_ECS_Instance&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;FromPropertyPath&quot;:&quot;InstanceId&quot;}]},&quot;MatchProperty&quot;:{&quot;Operator&quot;:&quot;AND&quot;,&quot;MatchProperties&quot;:[{&quot;DataName&quot;:&quot;ACS_ECS_Disk&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;MatchOperator&quot;:&quot;EQ&quot;,&quot;MatchPropertyValue&quot;:&quot;testId&quot;},{&quot;DataName&quot;:&quot;ACS_ECS_Instance&quot;,&quot;PropertyPath&quot;:&quot;InstanceId&quot;,&quot;MatchOperator&quot;:&quot;EQ&quot;,&quot;MatchPropertyValue&quot;:&quot;testInstanceId&quot;}]}}</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The asset subtype of the cloud service.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve this parameter.</para>
+        /// <para>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The asset type of the cloud service.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve this parameter.</para>
+        /// <para>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InstanceType { get; set; }
 
         /// <summary>
-        /// <para>The remark.</para>
+        /// <para>The remarks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>remark.</para>
@@ -144,6 +144,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
+        /// <para>The ID of the resource directory member account (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>
@@ -154,9 +159,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The risk level of the check item. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>HIGH</b>: High-risk.</description></item>
-        /// <item><description><b>MEDIUM</b>: Medium-risk.</description></item>
-        /// <item><description><b>LOW</b>: Low-risk.</description></item>
+        /// <item><description><b>HIGH</b>: High.</description></item>
+        /// <item><description><b>MEDIUM</b>: Medium.</description></item>
+        /// <item><description><b>LOW</b>: Low.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -213,8 +218,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Changing the status from <b>RELEASE</b> to <b>EDIT</b> clears all history records.</description></item>
-        /// <item><description>Only check items in the <b>RELEASE</b> status can be used for checks.</description></item>
+        /// <item><description>Changing the status from <b>Published</b> to <b>Editing</b> purges all historical records.</description></item>
+        /// <item><description>Only check items in the <b>Published</b> state can be used for checks.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -228,7 +233,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The cloud asset vendor.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to retrieve the available vendors.</para>
+        /// <para>You can call the <a href="~~ListCloudAssetSchemas~~">ListCloudAssetSchemas</a> operation to query the available vendors.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

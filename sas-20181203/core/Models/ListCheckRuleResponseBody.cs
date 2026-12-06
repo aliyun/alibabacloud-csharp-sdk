@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The subtype of the cloud service.</para>
             /// <remarks>
-            /// <para>For more information, refer to the AssetSubType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
+            /// <para>For more information about the specific meaning, refer to the AssetSubType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The type of the cloud asset.</para>
             /// <remarks>
-            /// <para>For more information, refer to the AssetType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
+            /// <para>For more information about the specific meaning, refer to the AssetType parameter in the <a href="~~GetCloudAssetCriteria~~">GetCloudAssetCriteria</a> operation.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -63,14 +63,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? CheckId { get; set; }
 
             /// <summary>
-            /// <para>The display name of the check item section.</para>
+            /// <para>The section display name of the check item.</para>
             /// </summary>
             [NameInMap("CheckPolicies")]
             [Validation(Required=false)]
             public List<ListCheckRuleResponseBodyCheckRulesCheckPolicies> CheckPolicies { get; set; }
             public class ListCheckRuleResponseBodyCheckRulesCheckPolicies : TeaModel {
                 /// <summary>
-                /// <para>The display name of the check item section.</para>
+                /// <para>The section display name of the check item.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Access Control</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string CheckShowName { get; set; }
 
             /// <summary>
-            /// <para>The end time when the whitelist takes effect.</para>
+            /// <para>The effective end time of the whitelist. The value is a UNIX timestamp in milliseconds. A value of -1 indicates that the whitelist takes effect permanently.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1774915200000</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? EffectEndTime { get; set; }
 
             /// <summary>
-            /// <para>The start time when the whitelist takes effect.</para>
+            /// <para>The effective start time of the whitelist. The value is a UNIX timestamp in milliseconds. A value of -1 indicates that the whitelist takes effect permanently.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1767225600000</para>
@@ -152,7 +152,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The remark.</para>
+            /// <para>The remarks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>remark</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Remark { get; set; }
 
             /// <summary>
-            /// <para>The rule ID.</para>
+            /// <para>The ID of the rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8000**</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The rule type. Default value: <b>WHITE</b>. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>WHITE</b>: whitelist</description></item>
+            /// <item><description><b>WHITE</b>: Whitelist.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -187,8 +187,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The effective scope of the rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>INSTNACE</b>: instance</description></item>
-            /// <item><description><b>ITEM</b>: check item</description></item>
+            /// <item><description><b>INSTNACE</b>: Instance.</description></item>
+            /// <item><description><b>ITEM</b>: Check item.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -201,10 +201,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The server vendor. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Alibaba Cloud asset</description></item>
-            /// <item><description><b>1</b>: non-Alibaba Cloud asset</description></item>
-            /// <item><description><b>2</b>: IDC asset</description></item>
-            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, <b>7</b>: other cloud asset</description></item>
+            /// <item><description><b>0</b>: Alibaba Cloud asset.</description></item>
+            /// <item><description><b>1</b>: Asset outside the cloud.</description></item>
+            /// <item><description><b>2</b>: IDC asset.</description></item>
+            /// <item><description><b>3</b>, <b>4</b>, <b>5</b>, and <b>7</b>: Assets of other cloud providers.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>52870893-48A7-5A9E-9E05-6253E5B6****</para>

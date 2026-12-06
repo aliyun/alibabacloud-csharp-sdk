@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class RemoveCheckResultWhiteListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code of the request. A value of 200 indicates success.</para>
+        /// <para>The status code of the request. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

@@ -79,10 +79,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The CPU architecture, which can be the ARM architecture or the x86 architecture. Examples:</para>
             /// <list type="bullet">
-            /// <item><description><para>arm64</para>
-            /// </description></item>
-            /// <item><description><para>x86</para>
-            /// </description></item>
+            /// <item><description>arm64</description></item>
+            /// <item><description>x86</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -137,7 +135,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GroupPolicy { get; set; }
 
             /// <summary>
-            /// <para>The installation key for the server.</para>
+            /// <para>The key used for server installation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BC66185***</para>

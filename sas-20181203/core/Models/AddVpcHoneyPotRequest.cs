@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class AddVpcHoneyPotRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the virtual private cloud (VPC) in which you want to create a honeypot.</para>
+        /// <para>The ID of the VPC where the cloud honeypot is created.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID. The VPC ID is the value of the InstanceId parameter.</para>
+        /// <para>You can call the <a href="~~DescribeVpcList~~">DescribeVpcList</a> operation to obtain the VPC ID from the InstanceId response parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

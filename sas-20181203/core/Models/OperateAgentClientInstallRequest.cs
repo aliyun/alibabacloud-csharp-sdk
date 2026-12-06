@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class OperateAgentClientInstallRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of the servers on which you want to install the Security Center agent. Separate multiple IDs with commas (,).</para>
+        /// <para>The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).</para>
         /// <remarks>
-        /// <para>: You must specify at least one of <b>InstanceIds</b> and <b>Uuids</b>. If you specify <b>InstanceIds</b>, you must also specify <b>Region</b> and <b>Os</b>.</para>
+        /// <para>You must specify either <b>InstanceIds</b> or <b>Uuids</b> to successfully call this operation. If you specify <b>InstanceIds</b>, you must also specify <b>Region</b> and <b>Os</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b>: Chinese</description></item>
         /// <item><description><b>en</b>: English</description></item>
@@ -37,10 +37,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The operating system of the servers. Valid values:</para>
+        /// <para>The operating system of the instance. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>linux</b></description></item>
-        /// <item><description><b>windows</b></description></item>
+        /// <item><description><para><b>linux</b>: Linux</para>
+        /// </description></item>
+        /// <item><description><para><b>windows</b>: Windows</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -51,13 +53,18 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Os { get; set; }
 
         /// <summary>
-        /// <para>The region where the servers reside. Valid values include the following regions:</para>
+        /// <para>The region where the server resides. This includes but is not limited to the following regions:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: China (Hangzhou)</description></item>
-        /// <item><description>cn-beijing: China (Beijing)</description></item>
-        /// <item><description>cn-shanghai: China (Shanghai)</description></item>
-        /// <item><description>cn-zhangjiakou: China (Zhangjiakou)</description></item>
-        /// <item><description>cn-shenzhen: China (Shenzhen)</description></item>
+        /// <item><description><para>cn-hangzhou: Hangzhou</para>
+        /// </description></item>
+        /// <item><description><para>cn-beijing: Beijing</para>
+        /// </description></item>
+        /// <item><description><para>cn-shanghai: Shanghai</para>
+        /// </description></item>
+        /// <item><description><para>cn-zhangjiakou: Zhangjiakou</para>
+        /// </description></item>
+        /// <item><description><para>cn-shenzhen: Shenzhen</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -68,9 +75,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Region { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the servers on which you want to install the Security Center agent. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).</para>
         /// <remarks>
-        /// <para>You must specify at least one of the <b>InstanceIds</b> and <b>Uuids</b> parameters before you can call this operation.</para>
+        /// <para>You must specify either <b>InstanceIds</b> or <b>Uuids</b> to successfully call this operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

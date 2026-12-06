@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetSensitiveDefineRuleConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The language type for the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language for the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
@@ -24,11 +24,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The source of the sensitive file check item. Valid values:</para>
+        /// <para>The source of the sensitive file check items. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>image</b>: image</description></item>
-        /// <item><description><b>agentless</b>: agentless.</description></item>
+        /// <item><description><b>image</b>: Image.</description></item>
+        /// <item><description><b>agentless</b>: Agentless.</description></item>
         /// </list>
+        /// <para>This parameter is optional. If this parameter is omitted or set to a value other than <b>agentless</b>, the system processes the request based on the image source (default) and returns only the check item configurations for the image source, not all sources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>image</para>

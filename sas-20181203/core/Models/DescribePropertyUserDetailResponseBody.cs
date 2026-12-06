@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? Count { get; set; }
 
             /// <summary>
-            /// <para>The page number of the current page during paging for a paged query.</para>
+            /// <para>The page number of the current page in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The number of account Asset fingerprint entries to return on each page during paging for a paged query. Default value: <b>10</b>, which indicates that 10 account Asset fingerprint entries are returned on each page.</para>
+            /// <para>The number of account Asset Fingerprints returned on each page in a paged query. Default value: <b>10</b>, which indicates that 10 account Asset Fingerprints are returned on each page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -69,14 +69,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The list of details about the queried account asset fingerprints.</para>
+        /// <para>The details of the queried account asset fingerprints.</para>
         /// </summary>
         [NameInMap("Propertys")]
         [Validation(Required=false)]
         public List<DescribePropertyUserDetailResponseBodyPropertys> Propertys { get; set; }
         public class DescribePropertyUserDetailResponseBodyPropertys : TeaModel {
             /// <summary>
-            /// <para>The expiration time of the account. A value of <b>never</b> indicates that the account never expires.</para>
+            /// <para>The expiration time of the account. A value of <b>never</b> indicates that the account never expires. The date is in the yyyy-MM-dd HH:mm:ss format. A value of <b>N/A</b> indicates that the expiration information is not collected. Other unrecognized special values are returned as they are.</para>
             /// 
             /// <b>Example:</b>
             /// <para>never</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AccountsExpirationDate { get; set; }
 
             /// <summary>
-            /// <para>The timestamp of the latest scan for the asset fingerprints. Unit: milliseconds.</para>
+            /// <para>The UNIX timestamp of the latest scan for the Asset Fingerprints. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649149566000</para>
@@ -155,8 +155,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the account is an interactive logon account. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: No.</description></item>
-            /// <item><description><b>1</b>: Yes.</description></item>
+            /// <item><description><b>0</b>: no</description></item>
+            /// <item><description><b>1</b>: yes</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -169,8 +169,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the password has expired. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Expired.</description></item>
-            /// <item><description><b>1</b>: Not expired.</description></item>
+            /// <item><description><b>0</b>: expired</description></item>
+            /// <item><description><b>1</b>: not expired</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -183,8 +183,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the password is locked. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Locked.</description></item>
-            /// <item><description><b>1</b>: Not locked.</description></item>
+            /// <item><description><b>0</b>: locked</description></item>
+            /// <item><description><b>1</b>: not locked</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -197,8 +197,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the account has root permissions. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: No.</description></item>
-            /// <item><description><b>1</b>: Yes.</description></item>
+            /// <item><description><b>0</b>: no</description></item>
+            /// <item><description><b>1</b>: yes</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -211,8 +211,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the account is a sudo account. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: No.</description></item>
-            /// <item><description><b>1</b>: Yes.</description></item>
+            /// <item><description><b>0</b>: no</description></item>
+            /// <item><description><b>1</b>: yes</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -225,8 +225,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Specifies whether the user has expired. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Expired.</description></item>
-            /// <item><description><b>1</b>: Not expired.</description></item>
+            /// <item><description><b>0</b>: expired</description></item>
+            /// <item><description><b>1</b>: not expired</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -277,7 +277,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? LastLoginTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the account password. A value of <b>never</b> indicates that the password never expires.</para>
+            /// <para>The expiration time of the account password. A value of <b>never</b> indicates that the password never expires. The date is in the yyyy-MM-dd HH:mm:ss format. A value of <b>N/A</b> indicates that the expiration information is not collected. Other unrecognized special values are returned as they are.</para>
             /// 
             /// <b>Example:</b>
             /// <para>never</para>
@@ -290,7 +290,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>**</para>
+            /// <para>Deprecated</para>
             /// </summary>
             [NameInMap("Status")]
             [Validation(Required=false)]
@@ -319,7 +319,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
+        /// <para>The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>33A71BE3-2CC2-14CB-B460-33A1DD82953A</para>

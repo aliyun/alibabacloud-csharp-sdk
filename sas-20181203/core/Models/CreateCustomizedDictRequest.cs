@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class CreateCustomizedDictRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language for requests and responses. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>Whether to overwrite. Value range: - true: Overwrite. - false: Do not overwrite.</para>
+        /// <para>Specifies whether to overwrite the existing dictionary. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Overwrites the existing dictionary.</description></item>
+        /// <item><description>false: Does not overwrite the existing dictionary.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

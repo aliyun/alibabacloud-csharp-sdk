@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? CheckId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page returned for a paged query during paging.</para>
+        /// <para>The page number of the current page displayed during paging in a paged query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The Asset instance ID filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</para>
+        /// <para>The instance ID of the asset filtered in real-time mode. This parameter takes effect only when Realtime is set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-example001</para>
@@ -69,6 +69,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public bool? Realtime { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
+        /// </remarks>
+        /// 
+        /// <b>Example:</b>
+        /// <para>127608589417****</para>
+        /// </summary>
         [NameInMap("ResourceDirectoryAccountId")]
         [Validation(Required=false)]
         public long? ResourceDirectoryAccountId { get; set; }
@@ -115,13 +124,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> TaskSources { get; set; }
 
         /// <summary>
-        /// <para>The task types. Valid values:</para>
+        /// <para>The task type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>CHECK_ALL: Full check.</description></item>
-        /// <item><description>CHECK_POLICY: Checks executed based on the check items in the configured policy.</description></item>
-        /// <item><description>CHECK_SCHEDULE: Scheduled checks.</description></item>
-        /// <item><description>CHECK_ITEM: Checks based on specified check items.</description></item>
-        /// <item><description>CHECK_INSTANCE: Checks based on specified check items and instances.</description></item>
+        /// <item><description>CHECK_POLICY: Check executed based on the check items of the configured policy.</description></item>
+        /// <item><description>CHECK_SCHEDULE: Scheduled check.</description></item>
+        /// <item><description>CHECK_ITEM: Check executed based on specified check items.</description></item>
+        /// <item><description>CHECK_INSTANCE: Check executed based on specified check items and instances.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("TaskTypes")]

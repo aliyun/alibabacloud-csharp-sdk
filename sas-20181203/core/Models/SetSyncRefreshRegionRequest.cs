@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The access type of the multi-cloud site. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: No default site is configured. You can select this site.</description></item>
+        /// <item><description><b>0</b>: No default site is set. You can select this option.</description></item>
         /// <item><description><b>1</b>: The current site is already the default site.</description></item>
         /// </list>
         /// 
@@ -31,6 +31,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> RegionIds { get; set; }
 
         /// <summary>
+        /// <para>The ID of the member accounts in the resource folder (Alibaba Cloud account).</para>
+        /// <remarks>
+        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to retrieve this parameter.</para>
+        /// </remarks>
+        /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>
         /// </summary>

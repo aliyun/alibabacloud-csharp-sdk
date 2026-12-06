@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: <b>10</b>.</para>
+        /// <para>The number of backup files to return on each page during paging. Default value: <b>10</b>, which indicates that 10 backup files are returned on each page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The path to the backup file.</para>
+        /// <para>The path of the backup file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>“”</para>
@@ -42,7 +42,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Path { get; set; }
 
         /// <summary>
-        /// <para>The hash value of the backup file.</para>
+        /// <para>The hash value of the backup file version.</para>
+        /// <remarks>
+        /// <para>You can first call the <a href="~~DescribeUserBackupMachines~~">DescribeUserBackupMachines</a> operation to obtain the server UUID, and then call the <a href="~~DescribeSnapshots~~">DescribeSnapshots</a> operation to query snapshots. You can obtain this parameter from the Snapshots[].SnapshotHash field in the response.</para>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +56,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SnapshotHash { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server to which an anti-ransomware policy is applied.</para>
+        /// <para>The UUID of the server protected by the anti-ransomware policy.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="~~DescribeUserBackupMachines~~">DescribeUserBackupMachines</a> operation to obtain this parameter.</para>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

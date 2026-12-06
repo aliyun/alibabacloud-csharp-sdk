@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeRiskCheckResultRequest : TeaModel {
         /// <summary>
-        /// <para>The cloud service whose configuration check results you want to query. For more information about the check items for the cloud service, see the check item table in the &quot;Response parameters&quot; section of this topic.</para>
+        /// <para>Specifies the type of the Alibaba Cloud service to query. For more information about the risk check items corresponding to each service type, see the risk check item table after the response parameters in this topic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RDS</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string AssetType { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>Specifies the page number of the returned page. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,23 +30,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The type of the check item that you want to query. Valid values:</para>
+        /// <para>Specifies the type of the check item to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>1</b>: identity authentication and permissions</para>
-        /// </description></item>
-        /// <item><description><para><b>2</b>: network access control</para>
-        /// </description></item>
-        /// <item><description><para><b>3</b>: log audit</para>
-        /// </description></item>
-        /// <item><description><para><b>4</b>: data security</para>
-        /// </description></item>
-        /// <item><description><para><b>5</b>: monitoring and alerting</para>
-        /// </description></item>
-        /// <item><description><para><b>6</b>: basic security protection</para>
-        /// </description></item>
+        /// <item><description><b>1</b>: Identity authentication and permissions</description></item>
+        /// <item><description><b>2</b>: Network access control</description></item>
+        /// <item><description><b>3</b>: Log audit</description></item>
+        /// <item><description><b>4</b>: Data security</description></item>
+        /// <item><description><b>5</b>: Monitoring and alerting</description></item>
+        /// <item><description><b>6</b>: Basic security protection</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not specify this parameter, all types of check items are queried.</para>
+        /// <para>If you do not specify the check item type, all check item types are queried by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -57,7 +51,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? GroupId { get; set; }
 
         /// <summary>
-        /// <para>An array that consists of the IDs of check items. For more information about the check item, see the check item table in the &quot;Response parameters&quot; section of this topic.</para>
+        /// <para>The IDs of the check items. For more information about the risk check items corresponding to the IDs, see the risk check item table after the response parameters in this topic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -67,12 +61,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> ItemIds { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -83,7 +75,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The name of the check item. For more information about the check item, see the check item table in the &quot;Response parameters&quot; section of this topic.</para>
+        /// <para>The name of the check item. For more information about the check item names and the corresponding risk check items, see the risk check item table after the response parameters in this topic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ALB_NetWorkAccessControl</para>
@@ -93,7 +85,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: <b>20</b>.</para>
+        /// <para>The number of check results to display on each page during a paged query. Default value: <b>20</b>, which indicates that 20 check results are displayed on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -103,12 +95,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the check item is supported by the edition of Security Center that you purchase. Valid values:</para>
+        /// <para>Specifies the enabling status of the check item. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>enabled</b>: yes</para>
-        /// </description></item>
-        /// <item><description><para><b>disabled</b>: no</para>
-        /// </description></item>
+        /// <item><description><b>enabled</b>: Enabled</description></item>
+        /// <item><description><b>disabled</b>: Disabled</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -123,14 +113,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The risk level of the check item that you want to query. Valid values:</para>
+        /// <para>Specifies the risk level of the check item to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>high</b></para>
-        /// </description></item>
-        /// <item><description><para><b>medium</b></para>
-        /// </description></item>
-        /// <item><description><para><b>low</b></para>
-        /// </description></item>
+        /// <item><description><b>high</b>: High</description></item>
+        /// <item><description><b>medium</b>: Medium</description></item>
+        /// <item><description><b>low</b>: Low</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -141,7 +128,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RiskLevel { get; set; }
 
         /// <summary>
-        /// <para>The source IP address of the request.</para>
+        /// <para>The IP address of the access source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1.2.XX.XX</para>
@@ -151,20 +138,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string SourceIp { get; set; }
 
         /// <summary>
-        /// <para>The status of the check results. Valid values:</para>
+        /// <para>Specifies the status of the check result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>pass</b></para>
-        /// </description></item>
-        /// <item><description><para><b>failed</b></para>
-        /// </description></item>
-        /// <item><description><para><b>running</b></para>
-        /// </description></item>
-        /// <item><description><para><b>waiting</b></para>
-        /// </description></item>
-        /// <item><description><para><b>ignored</b></para>
-        /// </description></item>
-        /// <item><description><para><b>falsePositive</b></para>
-        /// </description></item>
+        /// <item><description><b>pass</b>: Passed  </description></item>
+        /// <item><description><b>failed</b>: Failed </description></item>
+        /// <item><description><b>running</b>: Running  </description></item>
+        /// <item><description><b>waiting</b>: Waiting </description></item>
+        /// <item><description><b>ignored</b>: Ignored  </description></item>
+        /// <item><description><b>falsePositive</b>: Marked as false positive</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -19,12 +19,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>Indicates whether you are eligible for a trial. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Eligible.</description></item>
-            /// <item><description><b>false</b>: Not eligible.</description></item>
+            /// <item><description><b>1</b>: Eligible.</description></item>
+            /// <item><description><b>0</b>: Not eligible.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>true</para>
+            /// <para>0</para>
             /// </summary>
             [NameInMap("CanTry")]
             [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The trial type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Not allowed.</description></item>
+            /// <item><description><b>0</b>: Trial not allowed.</description></item>
             /// <item><description><b>1</b>: First trial.</description></item>
             /// <item><description><b>2</b>: Second trial.</description></item>
             /// </list>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeSuspEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of entries displayed on the current page in a paging query.</para>
+        /// <para>The number of entries displayed on the current page during a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? Count { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paging query.</para>
+        /// <para>The page number of the current page during a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries that can be displayed on each page in a paging query.</para>
+        /// <para>The maximum number of entries displayed per page during a paging query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AlarmEventTypeDisplay { get; set; }
 
             /// <summary>
-            /// <para>The unique ID of the alert event.</para>
+            /// <para>The unique identifier of the alert event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8df914418f****</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? AutoBreaking { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the alert event can be handled online, such as isolation. Valid values:</para>
+            /// <para>Indicates whether the alert event can be handled online, such as by isolation. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Supported.</description></item>
             /// <item><description><b>false</b>: Not supported.</description></item>
@@ -151,10 +151,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? CanBeDealOnLine { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the false positive mark can be unmarked. Valid values:</para>
+            /// <para>Indicates whether you can unmark the alerting event as a false positive. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The mark can be unmarked.</description></item>
-            /// <item><description><b>false</b>: The mark cannot be unmarked.</description></item>
+            /// <item><description><b>true</b>: You can unmark the event.</description></item>
+            /// <item><description><b>false</b>: You cannot unmark the event.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? ContainHwMode { get; set; }
 
             /// <summary>
-            /// <para>The ID of the container.</para>
+            /// <para>The container ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>container_1648601865161_14925_02_000****</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ContainerId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the container image.</para>
+            /// <para>The container image ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sha256:2e5a3b0ae5f452b3cb458789a9a7542ef40035a84318469a8528c5e444db1****</para>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ContainerImageId { get; set; }
 
             /// <summary>
-            /// <para>The name of the container image.</para>
+            /// <para>The container image name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>centos7_apache:v1.0.1</para>
@@ -322,10 +322,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<DescribeSuspEventsResponseBodySuspEventsEventNotes> EventNotes { get; set; }
             public class DescribeSuspEventsResponseBodySuspEventsEventNotes : TeaModel {
                 /// <summary>
-                /// <para>The note content.</para>
+                /// <para>The note.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Test</para>
+                /// <para>The alert is confirmed as a false positive and added to the whitelist</para>
                 /// </summary>
                 [NameInMap("Note")]
                 [Validation(Required=false)]
@@ -342,7 +342,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public long? NoteId { get; set; }
 
                 /// <summary>
-                /// <para>The time when the event was recorded. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The time when the event was recorded. The format is YYYY-MM-DD HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2018-09-26 01:51:01</para>
@@ -356,14 +356,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the alert event. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Pending.</description></item>
-            /// <item><description><b>2</b>: Ignored.</description></item>
-            /// <item><description><b>4</b>: Handled.</description></item>
-            /// <item><description><b>8</b>: Marked as false positive.</description></item>
-            /// <item><description><b>16</b>: Processing.</description></item>
-            /// <item><description><b>32</b>: Processed.</description></item>
-            /// <item><description><b>64</b>: Expired.</description></item>
-            /// <item><description><b>604</b>: Marked as false positive by the system.</description></item>
+            /// <item><description><b>1</b>: PENDING (Pending)</description></item>
+            /// <item><description><b>2</b>: IGNORE (Ignored)</description></item>
+            /// <item><description><b>4</b>: HANDLED (Confirmed)</description></item>
+            /// <item><description><b>8</b>: FAULT (Marked as false positive)</description></item>
+            /// <item><description><b>16</b>: DEALING (Processing)</description></item>
+            /// <item><description><b>32</b>: DONE (Handled)</description></item>
+            /// <item><description><b>64</b>: EXPIRE (Expired)</description></item>
+            /// <item><description><b>604</b>: SYSTEM_FAULT (Marked as false positive by the system)</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -398,7 +398,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? HasTraceInfo { get; set; }
 
             /// <summary>
-            /// <para>The unique ID of the alert event.</para>
+            /// <para>The unique identifier of the alert event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>
@@ -501,7 +501,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <para>The name of the Kubernetes node.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>N/A</para>
+            /// <para>cn-hangzhou.10.188.139.**</para>
             /// </summary>
             [NameInMap("K8sNodeName")]
             [Validation(Required=false)]
@@ -532,7 +532,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? LargeModel { get; set; }
 
             /// <summary>
-            /// <para>The last time when the alert event occurred. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The last time when the alert event occurred. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-09-26 01:51:01</para>
@@ -554,9 +554,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The severity level of the alert event. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>serious</b>: Critical.</description></item>
-            /// <item><description><b>suspicious</b>: Suspicious.</description></item>
-            /// <item><description><b>remind</b>: Reminder.</description></item>
+            /// <item><description><b>serious</b>: Urgent</description></item>
+            /// <item><description><b>suspicious</b>: Suspicious</description></item>
+            /// <item><description><b>remind</b>: Reminder</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -569,8 +569,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The status of the malicious behavior defense rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>open</b>: Enabled.</description></item>
-            /// <item><description><b>close</b>: Disabled.</description></item>
+            /// <item><description><b>open</b>: Enabled</description></item>
+            /// <item><description><b>close</b>: Disabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -608,7 +608,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The time when the alert event first occurred. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The time when the alert event first occurred. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-09-26 01:51:01</para>
@@ -660,8 +660,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The product edition that supports the detection of the alert event. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: Basic edition.</description></item>
-            /// <item><description><b>1</b>: Enterprise edition.</description></item>
+            /// <item><description><b>0</b>: Basic edition</description></item>
+            /// <item><description><b>1</b>: Enterprise edition</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -682,7 +682,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string SecurityEventIds { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud account ID that generated the alerting.</para>
+            /// <para>The Alibaba Cloud account ID that generated the alerting event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>196072141348****</para>
@@ -766,7 +766,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Uuid { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cluster.</para>
+            /// <para>The cluster ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>c2051775877374cccbf68af596e6****</para>

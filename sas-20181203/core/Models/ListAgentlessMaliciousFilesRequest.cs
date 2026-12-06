@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class ListAgentlessMaliciousFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paged query.</para>
+        /// <para>The page number of the current page in a paged query. This parameter is used for paging.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the alert has been handled. Valid values:</para>
+        /// <para>Specifies whether the alert is handled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Y: handled</description></item>
-        /// <item><description>N: not handled</description></item>
+        /// <item><description>Y: Handled.</description></item>
+        /// <item><description>N: Unhandled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The name of the malicious file to query.</para>
         /// <remarks>
-        /// <para>Fuzzy match is supported.</para>
+        /// <para>Fuzzy search is supported.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -58,10 +58,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string FuzzyMaliciousName { get; set; }
 
         /// <summary>
-        /// <para>The language type for the request and response messages. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,11 +72,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The severity levels. Separate multiple values with commas (,). Valid values:</para>
+        /// <para>The urgency levels. Separate multiple values with commas (,). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>serious: urgent</description></item>
-        /// <item><description>suspicious: suspicious</description></item>
-        /// <item><description>remind: reminder</description></item>
+        /// <item><description>serious: Urgent.</description></item>
+        /// <item><description>suspicious: Suspicious.</description></item>
+        /// <item><description>remind: Reminder.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -100,15 +100,15 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <para>The alerting type.</para>
         /// <para>If Lang is set to zh, valid values:</para>
         /// <list type="bullet">
-        /// <item><description>WebShell: WebShell</description></item>
-        /// <item><description>恶意软件: malware</description></item>
-        /// <item><description>恶意脚本: malicious script</description></item>
+        /// <item><description>WebShell: WebShell.</description></item>
+        /// <item><description>恶意软件: Malicious software.</description></item>
+        /// <item><description>恶意脚本: Malicious script.</description></item>
         /// </list>
         /// <para>If Lang is set to en, valid values:</para>
         /// <list type="bullet">
-        /// <item><description>WebShell: WebShell</description></item>
-        /// <item><description>Malicious Software: malware</description></item>
-        /// <item><description>Malicious Script: malicious script</description></item>
+        /// <item><description>WebShell: WebShell.</description></item>
+        /// <item><description>Malicious Software: Malicious software.</description></item>
+        /// <item><description>Malicious Script: Malicious script.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string MaliciousType { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return per page in a paged query.</para>
+        /// <para>The maximum number of entries to return on each page in a paged query. This parameter is used for paging.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The asset information to query. You can set this parameter to the asset name, public IP address, or private IP address. Fuzzy match is supported.</para>
+        /// <para>The asset information for the vulnerability query. You can specify the asset name, public IP address, or private IP address. Fuzzy search is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.XX.XX</para>
@@ -140,14 +140,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The file sources.</para>
+        /// <para>The source of the file.</para>
         /// </summary>
         [NameInMap("ScanRange")]
         [Validation(Required=false)]
         public List<string> ScanRange { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the asset.</para>
+        /// <para>The UUID of the asset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d2d94e8b-bb25-4744-8004-1e08a53c****</para>
