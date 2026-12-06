@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class UpdateCloudAccountRequest : TeaModel {
         /// <summary>
-        /// <para>Ensures the idempotence of the request. You can generate a parameter value on your client to ensure that the parameter value is unique across different requests. The ClientToken parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see References: <a href="https://www.alibabacloud.com/help/zh/ecs/developer-reference/how-to-ensure-idempotence">How to ensure idempotence</a>.</para>
+        /// <para>Ensures the idempotence of the request. You can generate a parameter value from your client to ensure that the parameter value is unique among different requests. The ClientToken can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see References: <a href="https://www.alibabacloud.com/help/zh/ecs/developer-reference/how-to-ensure-idempotence">How to ensure idempotence</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -33,7 +33,6 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 
         /// <summary>
         /// <para>The cloud account name.</para>
-        /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cloud_account_xxx</para>
@@ -41,6 +40,22 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         [NameInMap("CloudAccountName")]
         [Validation(Required=false)]
         public string CloudAccountName { get; set; }
+
+        /// <summary>
+        /// <para>The cloud account approval owner.</para>
+        /// </summary>
+        [NameInMap("CloudAccountOwner")]
+        [Validation(Required=false)]
+        public UpdateCloudAccountRequestCloudAccountOwner CloudAccountOwner { get; set; }
+        public class UpdateCloudAccountRequestCloudAccountOwner : TeaModel {
+            /// <summary>
+            /// <para>The list of owner user IDs.</para>
+            /// </summary>
+            [NameInMap("UserIds")]
+            [Validation(Required=false)]
+            public List<string> UserIds { get; set; }
+
+        }
 
         /// <summary>
         /// <para>The instance ID.</para>

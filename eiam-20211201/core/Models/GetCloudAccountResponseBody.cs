@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudAccountExternalId { get; set; }
 
             /// <summary>
-            /// <para>The cloud account health status. Valid values:</para>
+            /// <para>The health status of the cloud account. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>healthy: Healthy.</description></item>
             /// <item><description>unhealthy: Unhealthy.</description></item>
@@ -42,14 +42,14 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudAccountHealth { get; set; }
 
             /// <summary>
-            /// <para>The cloud account health check result.</para>
+            /// <para>The health check result of the cloud account.</para>
             /// </summary>
             [NameInMap("CloudAccountHealthCheckResult")]
             [Validation(Required=false)]
             public GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult CloudAccountHealthCheckResult { get; set; }
             public class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult : TeaModel {
                 /// <summary>
-                /// <para>The error reason. This field returns a value when the health check status is unhealthy.</para>
+                /// <para>The error cause. This field returns a value when the health check status is unhealthy.</para>
                 /// </summary>
                 [NameInMap("ErrorReason")]
                 [Validation(Required=false)]
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 }
 
                 /// <summary>
-                /// <para>The last check time in UNIX timestamp format. Unit: milliseconds.</para>
+                /// <para>The last check time. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1649830226000</para>
@@ -88,10 +88,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public long? LastCheckTime { get; set; }
 
                 /// <summary>
-                /// <para>The cloud account health check result. Valid values:</para>
+                /// <para>The health check result of the cloud account. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>success: Success.</description></item>
-                /// <item><description>failed: Failure.</description></item>
+                /// <item><description>success: Succeeded.</description></item>
+                /// <item><description>failed: Failed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -122,6 +122,22 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             [NameInMap("CloudAccountName")]
             [Validation(Required=false)]
             public string CloudAccountName { get; set; }
+
+            /// <summary>
+            /// <para>The approval owner of the cloud account.</para>
+            /// </summary>
+            [NameInMap("CloudAccountOwner")]
+            [Validation(Required=false)]
+            public GetCloudAccountResponseBodyCloudAccountCloudAccountOwner CloudAccountOwner { get; set; }
+            public class GetCloudAccountResponseBodyCloudAccountCloudAccountOwner : TeaModel {
+                /// <summary>
+                /// <para>The user IDs of the owners. If not configured, an empty array is returned.</para>
+                /// </summary>
+                [NameInMap("UserIds")]
+                [Validation(Required=false)]
+                public List<string> UserIds { get; set; }
+
+            }
 
             /// <summary>
             /// <para>The identity provider configuration information.</para>
@@ -161,7 +177,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string Issuer { get; set; }
 
                 /// <summary>
-                /// <para>The public key endpoint for signature verification.</para>
+                /// <para>The signature verification public key endpoint.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://xxxxx.aliyunidaas.com/api/v2/iauths_system/oauth2/jwks">https://xxxxx.aliyunidaas.com/api/v2/iauths_system/oauth2/jwks</a></para>
@@ -210,7 +226,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudAccountVendorType { get; set; }
 
             /// <summary>
-            /// <para>The creation time in UNIX timestamp format. Unit: milliseconds.</para>
+            /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649830225000</para>
@@ -220,7 +236,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The cloud account description.</para>
+            /// <para>The description of the cloud account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_accout_description</para>
@@ -276,14 +292,14 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The cloud account hosting state. Default value: hosting_unmanaged. Valid values:</para>
+            /// <para>The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.</description></item>
-            /// <item><description>hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.</description></item>
-            /// <item><description>hosting_completed: Hosting completed. The cloud account hosting process is executed successfully, and the related permission templates and hosting bindings are in effect.</description></item>
+            /// <item><description>hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.</description></item>
+            /// <item><description>hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.</description></item>
             /// <item><description>hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.</description></item>
-            /// <item><description>hosting_removing: Removing. The remove hosting task is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.</description></item>
-            /// <item><description>hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.</description></item>
+            /// <item><description>hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.</description></item>
+            /// <item><description>hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -294,10 +310,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PrivilegeHostingState { get; set; }
 
             /// <summary>
-            /// <para>The privilege status. Valid values:</para>
+            /// <para>The privilege switch status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>enabled: Enabled. The resource is in effect and can be used normally.</description></item>
-            /// <item><description>disabled: Disabled. The resource is deactivated and no longer in effect. You can re-enable it to restore it.</description></item>
+            /// <item><description>enabled: Enabled. The resource is in the effective state and can be used normally.</description></item>
+            /// <item><description>disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -308,7 +324,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PrivilegeStatus { get; set; }
 
             /// <summary>
-            /// <para>The last update time in UNIX timestamp format. Unit: milliseconds.</para>
+            /// <para>The last update time. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1649830227000</para>

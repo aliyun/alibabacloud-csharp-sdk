@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class GetCloudPermissionTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>The cloud account ID.</para>
+        /// <para>The ID of the cloud account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string CloudAccountId { get; set; }
 
         /// <summary>
-        /// <para>The permission template ID.</para>
+        /// <para>The ID of the permission template.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

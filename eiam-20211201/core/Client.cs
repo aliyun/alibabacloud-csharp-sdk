@@ -4811,6 +4811,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             {
                 query["ApplicableScope"] = request.ApplicableScope;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApprovalExemptStatus))
+            {
+                query["ApprovalExemptStatus"] = request.ApprovalExemptStatus;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
@@ -4884,6 +4888,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicableScope))
             {
                 query["ApplicableScope"] = request.ApplicableScope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApprovalExemptStatus))
+            {
+                query["ApprovalExemptStatus"] = request.ApprovalExemptStatus;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
@@ -24046,7 +24054,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a permission template.</para>
+        /// <para>Queries permission templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24096,7 +24104,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a permission template.</para>
+        /// <para>Queries permission templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24146,7 +24154,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a permission template.</para>
+        /// <para>Queries permission templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24164,7 +24172,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a permission template.</para>
+        /// <para>Queries permission templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33278,7 +33286,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.</para>
+        /// <para>Queries the information of one or more permission templates by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33348,7 +33356,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.</para>
+        /// <para>Queries the information of one or more permission templates by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33418,7 +33426,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.</para>
+        /// <para>Queries the information of one or more permission templates by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33436,7 +33444,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the information of one or more permission templates. This operation supports paging.</para>
+        /// <para>Queries the information of one or more permission templates by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36222,7 +36230,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of identity providers.</para>
+        /// <para>Queries a list of identity providers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36242,6 +36250,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
             {
                 query["Direction"] = request.Direction;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdentityProviderType))
+            {
+                query["IdentityProviderType"] = request.IdentityProviderType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
@@ -36276,7 +36288,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of identity providers.</para>
+        /// <para>Queries a list of identity providers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36296,6 +36308,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Direction))
             {
                 query["Direction"] = request.Direction;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IdentityProviderType))
+            {
+                query["IdentityProviderType"] = request.IdentityProviderType;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
@@ -36330,7 +36346,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of identity providers.</para>
+        /// <para>Queries a list of identity providers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -36348,7 +36364,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of identity providers.</para>
+        /// <para>Queries a list of identity providers.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49675,6 +49691,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             {
                 query["CloudAccountName"] = request.CloudAccountName;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountOwner))
+            {
+                query["CloudAccountOwner"] = request.CloudAccountOwner;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
@@ -49728,6 +49748,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountName))
             {
                 query["CloudAccountName"] = request.CloudAccountName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CloudAccountOwner))
+            {
+                query["CloudAccountOwner"] = request.CloudAccountOwner;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
@@ -50116,6 +50140,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             {
                 query["ApplicableScope"] = request.ApplicableScope;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApprovalExemptStatus))
+            {
+                query["ApprovalExemptStatus"] = request.ApprovalExemptStatus;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
@@ -50194,6 +50222,10 @@ namespace AlibabaCloud.SDK.Eiam20211201
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApplicableScope))
             {
                 query["ApplicableScope"] = request.ApplicableScope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ApprovalExemptStatus))
+            {
+                query["ApprovalExemptStatus"] = request.ApprovalExemptStatus;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
@@ -52250,7 +52282,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic configuration of an identity provider.</para>
+        /// <para>Updates the basic configuration information of an identity provider.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52336,7 +52368,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic configuration of an identity provider.</para>
+        /// <para>Updates the basic configuration information of an identity provider.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52422,7 +52454,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic configuration of an identity provider.</para>
+        /// <para>Updates the basic configuration information of an identity provider.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -52440,7 +52472,7 @@ namespace AlibabaCloud.SDK.Eiam20211201
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the basic configuration of an identity provider.</para>
+        /// <para>Updates the basic configuration information of an identity provider.</para>
         /// </summary>
         /// 
         /// <param name="request">

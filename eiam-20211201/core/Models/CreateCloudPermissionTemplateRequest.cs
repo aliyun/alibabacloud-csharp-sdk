@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
 {
     public class CreateCloudPermissionTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether users are allowed to apply for the permission template. Default value: true.</para>
+        /// <para>Specifies whether users can apply for the template. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public bool? AllowRequest { get; set; }
 
         /// <summary>
-        /// <para>The applicable scope of the permission template, including the scope type and specified users, groups, or organizational units.</para>
+        /// <para>The applicable scope of the permission template, including the scope type and the specified users, groups, or organizational units.</para>
         /// </summary>
         [NameInMap("ApplicableScope")]
         [Validation(Required=false)]
@@ -69,7 +69,17 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         }
 
         /// <summary>
-        /// <para>Ensures the idempotence of the request. You can generate a client token on your client to ensure that the value is unique across different requests. The client token can only contain ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>The approval exemption configuration of the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>disabled</para>
+        /// </summary>
+        [NameInMap("ApprovalExemptStatus")]
+        [Validation(Required=false)]
+        public string ApprovalExemptStatus { get; set; }
+
+        /// <summary>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that the value is unique among different requests. The client token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>client-token-example</para>

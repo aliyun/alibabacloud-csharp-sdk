@@ -20,6 +20,16 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public string Direction { get; set; }
 
         /// <summary>
+        /// <para>Filters identity providers by an exact identity provider type URN. This parameter can be used with Direction. If this parameter is omitted, all visible types are queried.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>urn:alibaba:idaas:idp:alibaba:dingtalk:orgapp:pull</para>
+        /// </summary>
+        [NameInMap("IdentityProviderType")]
+        [Validation(Required=false)]
+        public string IdentityProviderType { get; set; }
+
+        /// <summary>
         /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 

@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public List<ListIdentityProvidersResponseBodyIdentityProviders> IdentityProviders { get; set; }
         public class ListIdentityProvidersResponseBodyIdentityProviders : TeaModel {
             /// <summary>
-            /// <para>Specifies whether the advanced configuration capability is enabled. Valid values:</para>
+            /// <para>Specifies whether the advanced configuration feature is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>disabled: Disabled.</para>
             /// </description></item>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string AdvancedStatus { get; set; }
 
             /// <summary>
-            /// <para>The authentication source product, such as Okta, Google, or Azure AD. Valid values:</para>
+            /// <para>The corresponding authentication source product, such as Okta, Google, or Azure AD. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.</para>
             /// </description></item>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string AuthnSourceSupplier { get; set; }
 
             /// <summary>
-            /// <para>The authentication method type, which can be OIDC or SAML. Valid values:</para>
+            /// <para>The authentication method type, such as OIDC or SAML. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>urn:alibaba:idaas:authntype:oidc: OIDC.</para>
             /// </description></item>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string AuthnSourceType { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the IdP supports authentication. Valid values:</para>
+            /// <para>Specifies whether the corresponding IdP supports authentication. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>disabled: Disabled.</para>
             /// </description></item>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string IdentityProviderName { get; set; }
 
             /// <summary>
-            /// <para>The identity provider synchronization type. Valid values:</para>
+            /// <para>The synchronization type of the identity provider. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.</para>
             /// </description></item>
@@ -153,7 +153,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// </description></item>
             /// <item><description><para>urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.</para>
             /// </description></item>
-            /// <item><description><para>urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound Active Directory.</para>
+            /// <item><description><para>urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.</para>
             /// </description></item>
             /// <item><description><para>urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.</para>
             /// </description></item>
@@ -171,7 +171,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string IdentityProviderType { get; set; }
 
             /// <summary>
-            /// <para>The incremental callback status, which specifies whether to process incremental callback data from the IdP. Valid values:</para>
+            /// <para>The incremental callback status. Specifies whether to process incremental callback data from the IdP. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>disabled: Disabled.</para>
             /// </description></item>
@@ -207,7 +207,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string LastStatusCheckJobResult { get; set; }
 
             /// <summary>
-            /// <para>The lock reason.</para>
+            /// <para>The reason for locking.</para>
             /// 
             /// <b>Example:</b>
             /// <para>financial</para>
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string LogoUrl { get; set; }
 
             /// <summary>
-            /// <para>The periodic verification status, which specifies whether to periodically verify data differences between EIAM and the identity provider.</para>
+            /// <para>The periodic synchronization status. Specifies whether to periodically check data differences between EIAM and the identity provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para>disabled</para>
@@ -263,7 +263,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string UdPullTargetScope { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the outbound synchronization capability is enabled. Valid values:</para>
+            /// <para>Specifies whether the outbound synchronization feature is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>disabled: Disabled.</para>
             /// </description></item>

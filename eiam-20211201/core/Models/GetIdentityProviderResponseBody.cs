@@ -19,8 +19,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The advanced configuration capabilities. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>disabled: Disabled.</description></item>
-            /// <item><description>enabled: Enabled.</description></item>
+            /// <item><description><para>disabled: Disabled.</para>
+            /// </description></item>
+            /// <item><description><para>enabled: Enabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -33,14 +35,22 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The authentication source product, such as Okta, Google, or Azure AD. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:unknown:ldap: LDAP.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:alibaba:idaas: Alibaba Cloud IDaaS.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:tencent:wecom: WeCom.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:bytedance:lark: Lark.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:microsoft:ad: Active Directory.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:microsoft:aad: Azure Active Directory.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:alibaba:sase: Alibaba Cloud SASE.</description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:alibaba:dingtalk: DingTalk.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:unknown:ldap: LDAP.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:alibaba:idaas: Alibaba Cloud IDaaS.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:tencent:wecom: WeCom.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:bytedance:lark: Lark.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:microsoft:ad: Active Directory.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:microsoft:aad: Azure Active Directory.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:alibaba:sase: Alibaba Cloud SASE.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,8 +63,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The authentication method type, such as OIDC or SAML. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>urn:alibaba:idaas:authntype:oidc: OIDC.</description></item>
-            /// <item><description>urn:alibaba:idaas:authntype:saml2: SAML.</description></item>
+            /// <item><description><para>urn:alibaba:idaas:authntype:oidc: OIDC.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:authntype:saml2: SAML.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -67,8 +79,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>Specifies whether the corresponding IdP supports authentication. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>disabled: Disabled.</description></item>
-            /// <item><description>enabled: Enabled.</description></item>
+            /// <item><description><para>disabled: Disabled.</para>
+            /// </description></item>
+            /// <item><description><para>enabled: Enabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -106,6 +120,16 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig DingtalkAppConfig { get; set; }
             public class GetIdentityProviderResponseBodyIdentityProviderDetailDingtalkAppConfig : TeaModel {
                 /// <summary>
+                /// <para>The AgentId of the DingTalk first-party inbound application.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1289xxxxx</para>
+                /// </summary>
+                [NameInMap("AgentId")]
+                [Validation(Required=false)]
+                public string AgentId { get; set; }
+
+                /// <summary>
                 /// <para>The AppKey of the DingTalk first-party application.</para>
                 /// 
                 /// <b>Example:</b>
@@ -136,7 +160,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string CorpId { get; set; }
 
                 /// <summary>
-                /// <para>The DingTalk scan-to-logon version.</para>
+                /// <para>The DingTalk QR code logon version.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>old_version</para>
@@ -148,8 +172,10 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 /// <summary>
                 /// <para>The DingTalk version. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>public_dingtalk: Standard DingTalk.</description></item>
-                /// <item><description>private_dingtalk: Exclusive DingTalk.</description></item>
+                /// <item><description><para>public_dingtalk: Standard DingTalk.</para>
+                /// </description></item>
+                /// <item><description><para>private_dingtalk: Exclusive DingTalk.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -235,7 +261,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                     public string Name { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the DingTalk user.</para>
+                    /// <para>The user ID of the DingTalk user.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>130308333929200479</para>
@@ -340,14 +366,22 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             /// <summary>
             /// <para>The synchronization type of the identity provider. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:alibaba:dingtalk:push: Outbound DingTalk.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:tencent:wecom:pull: Inbound WeCom.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:standard:oidc: Standard OIDC.</description></item>
-            /// <item><description>urn:alibaba:idaas:idp:alibaba:sase: SASE custom OIDC.</description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:alibaba:dingtalk:pull: Inbound DingTalk.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:alibaba:dingtalk:push: Outbound DingTalk.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:tencent:wecom:pull: Inbound WeCom.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:bytedance:lark:pull: Inbound Lark.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:microsoft:ad:pull: Inbound AD.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:unknown:ldap:pull: Inbound LDAP.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:standard:oidc: Standard OIDC.</para>
+            /// </description></item>
+            /// <item><description><para>urn:alibaba:idaas:idp:alibaba:sase: SASE custom OIDC.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -375,7 +409,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetIdentityProviderResponseBodyIdentityProviderDetailLarkConfig LarkConfig { get; set; }
             public class GetIdentityProviderResponseBodyIdentityProviderDetailLarkConfig : TeaModel {
                 /// <summary>
-                /// <para>The App ID of the Lark custom application.</para>
+                /// <para>The CorpId of the Lark custom application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cli_a7a99f53a317100c</para>
@@ -464,10 +498,12 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string AdministratorUsername { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to verify the certificate fingerprint. Valid values:</para>
+                /// <para>Specifies whether the certificate fingerprint is verified. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>disabled: Disabled.</description></item>
-                /// <item><description>enabled: Enabled.</description></item>
+                /// <item><description><para>disabled: Disabled.</para>
+                /// </description></item>
+                /// <item><description><para>enabled: Enabled.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -495,7 +531,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string LdapProtocol { get; set; }
 
                 /// <summary>
-                /// <para>The AD/LDAP server address.</para>
+                /// <para>The address of the AD/LDAP server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>127.xx.xx.100</para>
@@ -505,7 +541,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string LdapServerHost { get; set; }
 
                 /// <summary>
-                /// <para>The AD/LDAP server address.</para>
+                /// <para>The address of the AD/LDAP server.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>389</para>
@@ -533,7 +569,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The lock reason.</para>
+            /// <para>The reason for the lock.</para>
             /// 
             /// <b>Example:</b>
             /// <para>financial</para>
@@ -553,7 +589,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string LogoUrl { get; set; }
 
             /// <summary>
-            /// <para>The network endpoint ID.</para>
+            /// <para>The ID of the network endpoint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>nae_mx4vsadfe6govkqkwckxxxx</para>
@@ -570,7 +606,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig OidcConfig { get; set; }
             public class GetIdentityProviderResponseBodyIdentityProviderDetailOidcConfig : TeaModel {
                 /// <summary>
-                /// <para>The OIDC client authentication configuration.</para>
+                /// <para>The authentication configuration for the OIDC client.</para>
                 /// </summary>
                 [NameInMap("AuthnParam")]
                 [Validation(Required=false)]
@@ -587,7 +623,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                     public string AuthnMethod { get; set; }
 
                     /// <summary>
-                    /// <para>The OIDC client ID.</para>
+                    /// <para>The ID of the OIDC client.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>mkv7rgt4d7i4u7zqtzev2mxxxx</para>
@@ -597,7 +633,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                     public string ClientId { get; set; }
 
                     /// <summary>
-                    /// <para>The OIDC client secret.</para>
+                    /// <para>The secret of the OIDC client.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>CSEHDddddddxxxxuxkJEHPveWRXBGqVqRsxxxx</para>
@@ -609,7 +645,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 }
 
                 /// <summary>
-                /// <para>The OIDC endpoint configuration.</para>
+                /// <para>The endpoint configuration for OIDC.</para>
                 /// </summary>
                 [NameInMap("EndpointConfig")]
                 [Validation(Required=false)]
@@ -636,7 +672,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                     public string Issuer { get; set; }
 
                     /// <summary>
-                    /// <para>The OIDC JWKS URI.</para>
+                    /// <para>The URI of the OIDC JWKS.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://example.com/oauth/jwks">https://example.com/oauth/jwks</a></para>
@@ -656,7 +692,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                     public string TokenEndpoint { get; set; }
 
                     /// <summary>
-                    /// <para>The OIDC userinfo endpoint.</para>
+                    /// <para>The OIDC user information endpoint.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para><a href="https://example.com/oauth/userinfo">https://example.com/oauth/userinfo</a></para>
@@ -690,7 +726,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 /// <summary>
                 /// <para>The PKCE algorithm. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>S256: SHA-256.</para>
+                /// <item><description><para>SHA256: S256.</para>
                 /// </description></item>
                 /// <item><description><para>plain: Plaintext.</para>
                 /// </description></item>
@@ -704,7 +740,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string PkceChallengeMethod { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use PKCE in the authorization code mode.</para>
+                /// <para>Specifies whether PKCE is used in the Authorization Code grant mode.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -811,7 +847,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public long? MaxClockSkew { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether requests are required to be signed.</para>
+                /// <para>Specifies whether requests must be signed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -821,7 +857,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public bool? RequireRequestSigned { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the external IdP is required to sign the assertion.</para>
+                /// <para>Specifies whether the external IdP must sign assertions.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -831,7 +867,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public bool? WantAssertionsSigned { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the external IdP is required to sign the response.</para>
+                /// <para>Specifies whether the external IdP must sign responses.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -882,7 +918,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string IncrementalCallbackStatus { get; set; }
 
                 /// <summary>
-                /// <para>The synchronization scope configuration information.</para>
+                /// <para>The synchronization scope configuration.</para>
                 /// </summary>
                 [NameInMap("UdSyncScopeConfig")]
                 [Validation(Required=false)]
@@ -1004,7 +1040,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig WeComConfig { get; set; }
             public class GetIdentityProviderResponseBodyIdentityProviderDetailWeComConfig : TeaModel {
                 /// <summary>
-                /// <para>The ID of the WeCom custom application.</para>
+                /// <para>The ID of the WeCom self-built application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1242350</para>
@@ -1024,7 +1060,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string AuthorizeCallbackDomain { get; set; }
 
                 /// <summary>
-                /// <para>The WeCom address book secret.</para>
+                /// <para>The secret of the WeCom address book.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>mPLLiWv-_9witxxxEJCpk1xkF5hOgBzpRt4kBkxxxx</para>
@@ -1034,7 +1070,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ContactSecret { get; set; }
 
                 /// <summary>
-                /// <para>The CorpId of the WeCom custom application.</para>
+                /// <para>The corpId of the WeCom self-built application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3562012953454577801</para>
@@ -1044,7 +1080,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string CorpId { get; set; }
 
                 /// <summary>
-                /// <para>The CorpSecret of the WeCom custom application.</para>
+                /// <para>The corpSecret of the WeCom self-built application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>weaseiszjskejskaj12sjeszojxxxx</para>

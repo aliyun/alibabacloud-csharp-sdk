@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public List<string> OrganizationalUnitIds { get; set; }
 
             /// <summary>
-            /// <para>The application scope type. Valid values: global and custom.</para>
+            /// <para>The type of the application scope. Valid values: global and custom.</para>
             /// 
             /// <b>Example:</b>
             /// <para>global</para>
@@ -69,7 +69,17 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         }
 
         /// <summary>
-        /// <para>The idempotency token.</para>
+        /// <para>The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this feature enabled. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>disabled</para>
+        /// </summary>
+        [NameInMap("ApprovalExemptStatus")]
+        [Validation(Required=false)]
+        public string ApprovalExemptStatus { get; set; }
+
+        /// <summary>
+        /// <para>The client token that is used to ensure idempotence.</para>
         /// 
         /// <b>Example:</b>
         /// <para>client-token-example</para>

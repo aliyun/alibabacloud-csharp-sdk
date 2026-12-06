@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
         public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate CloudPermissionTemplate { get; set; }
         public class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate : TeaModel {
             /// <summary>
-            /// <para>Specifies whether users are allowed to apply for the permission template.</para>
+            /// <para>Specifies whether users are allowed to apply.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -34,25 +34,21 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope ApplicableScope { get; set; }
             public class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope : TeaModel {
                 /// <summary>
-                /// <para>The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.</para>
+                /// <para>The list of specified group IDs. This field has a value only when ScopeType is set to custom.</para>
                 /// </summary>
                 [NameInMap("GroupIds")]
                 [Validation(Required=false)]
                 public List<string> GroupIds { get; set; }
 
                 /// <summary>
-                /// <para>The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.</para>
+                /// <para>The list of specified organizational unit IDs. This field has a value only when ScopeType is set to custom.</para>
                 /// </summary>
                 [NameInMap("OrganizationalUnitIds")]
                 [Validation(Required=false)]
                 public List<string> OrganizationalUnitIds { get; set; }
 
                 /// <summary>
-                /// <para>The scope type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>global</description></item>
-                /// <item><description>custom</description></item>
-                /// </list>
+                /// <para>The type of the applicable scope. Valid values: global and custom.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>global</para>
@@ -62,7 +58,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ScopeType { get; set; }
 
                 /// <summary>
-                /// <para>The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.</para>
+                /// <para>The list of specified user IDs. This field has a value only when ScopeType is set to custom.</para>
                 /// </summary>
                 [NameInMap("UserIds")]
                 [Validation(Required=false)]
@@ -71,7 +67,17 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             }
 
             /// <summary>
-            /// <para>The cloud account ID.</para>
+            /// <para>The approval exemption switch for the template. Valid values: enabled and disabled. Default value: disabled.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>disabled</para>
+            /// </summary>
+            [NameInMap("ApprovalExemptStatus")]
+            [Validation(Required=false)]
+            public string ApprovalExemptStatus { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the cloud account.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ca_01kq1us6frlbo3rr8m216vj3bkak2</para>
@@ -108,11 +114,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string CreatorName { get; set; }
 
                 /// <summary>
-                /// <para>The creator type. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>idaas_admin: Created by an administrator.</description></item>
-                /// <item><description>idaas_user: Created by a user.</description></item>
-                /// </list>
+                /// <para>The type of the creator. Valid values: idaas_admin and idaas_user.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>idaas_user</para>
@@ -134,7 +136,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudPermissionTemplateId { get; set; }
 
             /// <summary>
-            /// <para>The initialization result. This parameter is returned only when the status is init_failed.</para>
+            /// <para>The initialization result. This field is returned only when the status is init_failed.</para>
             /// </summary>
             [NameInMap("CloudPermissionTemplateInitResult")]
             [Validation(Required=false)]
@@ -161,11 +163,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The initialization result. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>success</description></item>
-                /// <item><description>failed</description></item>
-                /// </list>
+                /// <para>The initialization result. Valid values: success and failed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>success</para>
@@ -187,7 +185,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudPermissionTemplateName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.</para>
+            /// <para>The ID of the application to which the exclusive template belongs. This field is empty for shared templates.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user_01kexamplexxxx</para>
@@ -197,12 +195,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudPermissionTemplateOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The owner type of the exclusive template. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>application: M2M application.</description></item>
-            /// <item><description>user: Human user.
-            /// This parameter is empty for shared templates.</description></item>
-            /// </list>
+            /// <para>The owner type of the exclusive template. Valid values: application (M2M application) and user (human user). This field is empty for shared templates.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user</para>
@@ -212,11 +205,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudPermissionTemplateOwnerType { get; set; }
 
             /// <summary>
-            /// <para>The sharing mode of the permission template. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>shared: Shared.</description></item>
-            /// <item><description>exclusive: Exclusive.</description></item>
-            /// </list>
+            /// <para>The sharing mode of the permission template. Valid values: shared and exclusive.</para>
             /// 
             /// <b>Example:</b>
             /// <para>shared</para>
@@ -226,11 +215,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string CloudPermissionTemplateSharingMode { get; set; }
 
             /// <summary>
-            /// <para>The usage type of the permission template. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>user: Privilege escalation for human users.</description></item>
-            /// <item><description>application: Privilege escalation for M2M applications.</description></item>
-            /// </list>
+            /// <para>The usage type of the permission template. Valid values: user (privilege escalation for human users) and application (privilege escalation for M2M applications).</para>
             /// 
             /// <b>Example:</b>
             /// <para>user</para>
@@ -290,7 +275,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PermissionEntityId { get; set; }
 
             /// <summary>
-            /// <para>The permission entity type. Fixed value: cloud_account_role.</para>
+            /// <para>The type of the permission entity. Fixed value: cloud_account_role.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cloud_account_role</para>
@@ -300,13 +285,7 @@ namespace AlibabaCloud.SDK.Eiam20211201.Models
             public string PermissionEntityType { get; set; }
 
             /// <summary>
-            /// <para>The status of the permission template. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>initializing</description></item>
-            /// <item><description>init_failed</description></item>
-            /// <item><description>enabled</description></item>
-            /// <item><description>disabled</description></item>
-            /// </list>
+            /// <para>The status of the permission template. Valid values: initializing, init_failed, enabled, and disabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>enabled</para>
