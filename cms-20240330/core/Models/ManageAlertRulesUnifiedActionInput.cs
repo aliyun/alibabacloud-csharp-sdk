@@ -51,17 +51,17 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public ArmsIntegrationConfig ArmsIntegrationConfig { get; set; }
 
         /// <summary>
-        /// <para>The business source (optional). Examples include managed_service_for_prometheus, umodel, application_insights, cloud_monitoring, and sls. Pass as needed for CREATE, UPDATE, and PATCH.</para>
+        /// <para>The business source. This parameter is optional. Valid values include managed_service_for_prometheus, umodel, application_insights, cloud_monitoring, and sls. Specify this parameter as needed for CREATE, UPDATE, and PATCH operations.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Sample value</para>
+        /// <para>示例值</para>
         /// </summary>
         [NameInMap("bizSource")]
         [Validation(Required=false)]
         public string BizSource { get; set; }
 
         /// <summary>
-        /// <para>The condition aggregation configuration.</para>
+        /// <para>The aggregated condition configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;PROMETHEUS_SIMPLE_CONDITION&quot;,&quot;durationSecs&quot;:0,&quot;severity&quot;:&quot;CRITICAL&quot;}</para>
@@ -74,14 +74,14 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <para>The content template.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Instance {{instance}} CPU usage exceeds {{threshold}}%</para>
+        /// <para>实例 {{instance}} CPU 使用率超过 {{threshold}}%</para>
         /// </summary>
         [NameInMap("contentTemplate")]
         [Validation(Required=false)]
         public string ContentTemplate { get; set; }
 
         /// <summary>
-        /// <para>The data source aggregation configuration.</para>
+        /// <para>The aggregated data source configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;PROMETHEUS&quot;,&quot;instanceId&quot;:&quot;prom-cn-hangzhou-xxxxx&quot;}</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The alert drill time, in Unix milliseconds. Required by the backend when drillMode is ONE_SHOT. It cannot be later than the current time or earlier than 90 days ago.</para>
+        /// <para>The alert drill time, specified as a UNIX timestamp in milliseconds. This parameter is required by the backend when drillMode is set to ONE_SHOT. The time cannot be later than the current time and cannot be more than 90 days before the current time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1783728000000</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public long? DrillEvalTime { get; set; }
 
         /// <summary>
-        /// <para>The alert drill mode. Required by the backend when action is DRILL_ALERT. ONE_SHOT specifies a single time point to simulate a complete lifecycle (three events: OCCURRED, PERSISTENT, and RECOVERED). TIME_TRAVEL specifies a time period to simulate round by round according to the rule scheduling interval (OCCURRED, PERSISTENT, ..., RECOVERED).</para>
+        /// <para>The alert drill mode. This parameter is required by the backend when action is set to DRILL_ALERT. Valid values: ONE_SHOT: specifies a single point in time to simulate a complete lifecycle, generating three events: OCCURRED, PERSISTENT, and RECOVERED. TIME_TRAVEL: specifies a time range to simulate the lifecycle in multiple rounds based on the rule scheduling interval, generating events from OCCURRED to PERSISTENT and finally RECOVERED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ONE_SHOT</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string DrillMode { get; set; }
 
         /// <summary>
-        /// <para>The alert drill time range, in Unix milliseconds. Required by the backend when drillMode is TIME_TRAVEL. The endTime must be later than the startTime and cannot be later than the current time. The span between endTime and startTime cannot exceed 1 hour (the backend returns 400 if exceeded). Simulates round by round according to the rule scheduling interval, with a maximum of 500 rounds (the backend returns 400 if exceeded).</para>
+        /// <para>The time range for the alert drill, specified as UNIX timestamps in milliseconds. This parameter is required by the backend when drillMode is set to TIME_TRAVEL. The endTime must be later than the startTime and cannot be later than the current time. The duration between endTime and startTime cannot exceed 1 hour. Otherwise, the backend returns a 400 error. The drill is simulated in multiple rounds based on the rule scheduling interval, with a maximum of 500 rounds. If the number of rounds exceeds 500, the backend returns a 400 error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;startTime&quot;:1783728000000,&quot;endTime&quot;:1783731600000}</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public ManageAlertRulesUnifiedActionInputDrillTimeRange DrillTimeRange { get; set; }
         public class ManageAlertRulesUnifiedActionInputDrillTimeRange : TeaModel {
             /// <summary>
-            /// <para>The drill end time, in Unix milliseconds. Must be later than the start time, and the span from the start time cannot exceed 1 hour.</para>
+            /// <para>The end time of the drill, specified as a UNIX timestamp in milliseconds. The end time must be later than the start time, and the duration between the start time and the end time cannot exceed 1 hour.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1783731600000</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The drill start time, in Unix milliseconds.</para>
+            /// <para>The start time of the drill, specified as a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1783728000000</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public Dictionary<string, string> Labels { get; set; }
 
         /// <summary>
-        /// <para>The notification aggregation configuration.</para>
+        /// <para>The aggregated notification configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;DIRECT_NOTIFY&quot;,&quot;channels&quot;:[{&quot;type&quot;:&quot;GROUP&quot;,&quot;identifiers&quot;:[&quot;<contact-group-id>&quot;]}]}</para>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public NotifyConfigUnified NotifyConfig { get; set; }
 
         /// <summary>
-        /// <para>The observable resource configuration.</para>
+        /// <para>The observability resource configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;relationType&quot;:&quot;CLOUD_INSTANCE&quot;,&quot;resources&quot;:[]}</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> The monitored object instance ID. Use observeResourceConfig.resources for new integrations. Retained only for compatibility with legacy SDKs.</para>
+        /// <para><b>[Deprecated]</b> The ID of the monitored object instance. For new integrations, use observeResourceConfig.resources instead. This parameter is retained only for compatibility with legacy SDKs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-id-001</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> The monitored object resource type. Use observeResourceConfig.entityType for new integrations. Retained only for compatibility with legacy SDKs.</para>
+        /// <para><b>[Deprecated]</b> The resource type of the monitored object. For new integrations, use observeResourceConfig.entityType instead. This parameter is retained only for compatibility with legacy SDKs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string ObserveResourceType { get; set; }
 
         /// <summary>
-        /// <para>The query aggregation configuration.</para>
+        /// <para>The aggregated query configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;PROMETHEUS_SINGLE_QUERY&quot;,&quot;expr&quot;:&quot;up &gt; 0&quot;}</para>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public QueryConfigUnified QueryConfig { get; set; }
 
         /// <summary>
-        /// <para>The root cause analysis (RCA) configuration (optional). Pass as needed for CREATE, UPDATE, and PATCH.</para>
+        /// <para>The root cause analysis (RCA) configuration. This parameter is optional. Specify this parameter as needed for CREATE, UPDATE, and PATCH operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;enabled&quot;:false}</para>
@@ -239,7 +239,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public AlertRuleRcaConfig RcaConfig { get; set; }
 
         /// <summary>
-        /// <para>The region ID. Aligned with V1 AlertRule.regionId. The gateway callerRegionId is used if not provided.</para>
+        /// <para>The region ID. This parameter aligns with V1 AlertRule.regionId. If this parameter is not provided, the callerRegionId of the gateway is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-id-001</para>
@@ -249,7 +249,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The scheduling aggregation configuration.</para>
+        /// <para>The aggregated schedule configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;type&quot;:&quot;FIXED&quot;,&quot;intervalSecs&quot;:60}</para>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public ScheduleConfigUnified ScheduleConfig { get; set; }
 
         /// <summary>
-        /// <para>The rule UUID. Required for UPDATE and PATCH.</para>
+        /// <para>The UUID of the rule. This parameter is required for UPDATE and PATCH operations.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxx-xxx-xxx</para>
@@ -269,7 +269,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public string Uuid { get; set; }
 
         /// <summary>
-        /// <para>The list of rule UUIDs to be deleted (BATCH_DELETE).</para>
+        /// <para>The list of UUIDs of the rules to be deleted. This parameter is used for the BATCH_DELETE operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;cms_v2_81d01768-fee9-459f-af49-ab2704f1db2b&quot;]</para>
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<string> UuidList { get; set; }
 
         /// <summary>
-        /// <para>The workspace (for CREATE, UPDATE, and other actions).</para>
+        /// <para>The workspace. This parameter is used for operations such as CREATE and UPDATE.</para>
         /// 
         /// <b>Example:</b>
         /// <para>workspace-test</para>

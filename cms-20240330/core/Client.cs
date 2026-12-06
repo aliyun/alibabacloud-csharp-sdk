@@ -22095,12 +22095,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data pipelines.</para>
+        /// <para>Queries the list of DataPipelines.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of data streams in a specified workspace. Supports paging.</para>
+        /// <para>Queries data pipelines in a specified workspace by using paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22150,12 +22150,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data pipelines.</para>
+        /// <para>Queries the list of DataPipelines.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of data streams in a specified workspace. Supports paging.</para>
+        /// <para>Queries data pipelines in a specified workspace by using paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22205,12 +22205,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data pipelines.</para>
+        /// <para>Queries the list of DataPipelines.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of data streams in a specified workspace. Supports paging.</para>
+        /// <para>Queries data pipelines in a specified workspace by using paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22229,12 +22229,12 @@ namespace AlibabaCloud.SDK.Cms20240330
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data pipelines.</para>
+        /// <para>Queries the list of DataPipelines.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of data streams in a specified workspace. Supports paging.</para>
+        /// <para>Queries data pipelines in a specified workspace by using paging.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31470,7 +31470,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the specified data pipeline by using a complete candidate configuration.</para>
+        /// <para>Updates the specified data pipeline with the full candidate configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31545,7 +31545,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the specified data pipeline by using a complete candidate configuration.</para>
+        /// <para>Updates the specified data pipeline with the full candidate configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31620,7 +31620,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the specified data pipeline by using a complete candidate configuration.</para>
+        /// <para>Updates the specified data pipeline with the full candidate configuration.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -31644,7 +31644,7 @@ namespace AlibabaCloud.SDK.Cms20240330
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the specified data pipeline by using a complete candidate configuration.</para>
+        /// <para>Updates the specified data pipeline with the full candidate configuration.</para>
         /// </description>
         /// 
         /// <param name="request">

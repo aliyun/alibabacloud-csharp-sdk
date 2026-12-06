@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public List<PreviewDataPipelineRequestOutputsProcessors> Processors { get; set; }
             public class PreviewDataPipelineRequestOutputsProcessors : TeaModel {
                 /// <summary>
-                /// <para>The processor configuration.</para>
+                /// <para>The configuration of the processor.</para>
                 /// </summary>
                 [NameInMap("config")]
                 [Validation(Required=false)]
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                                 public string Kind { get; set; }
 
                                 /// <summary>
-                                /// <para>The name of the field or dimension.</para>
+                                /// <para>The field or dimension name.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>service.name</para>
@@ -305,7 +305,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         }
 
                         /// <summary>
-                        /// <para>The metric name scope.</para>
+                        /// <para>The scope of the metric name.</para>
                         /// </summary>
                         [NameInMap("metricName")]
                         [Validation(Required=false)]
@@ -322,7 +322,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                             public string MatchType { get; set; }
 
                             /// <summary>
-                            /// <para>The metric names.</para>
+                            /// <para>The metric name.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>[&quot;http_requests_total&quot;]</para>
@@ -381,7 +381,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public PreviewDataPipelineRequestOutputsProcessorsConfigSelector Selector { get; set; }
                     public class PreviewDataPipelineRequestOutputsProcessorsConfigSelector : TeaModel {
                         /// <summary>
-                        /// <para>The service name list.</para>
+                        /// <para>The list of service names.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>[&quot;checkout-*&quot;,&quot;order-service&quot;]</para>
@@ -400,6 +400,36 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public PreviewDataPipelineRequestOutputsProcessorsConfigTarget Target { get; set; }
                     public class PreviewDataPipelineRequestOutputsProcessorsConfigTarget : TeaModel {
                         /// <summary>
+                        /// <para>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>target-license-key</para>
+                        /// </summary>
+                        [NameInMap("licenseKey")]
+                        [Validation(Required=false)]
+                        public string LicenseKey { get; set; }
+
+                        /// <summary>
+                        /// <para>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>cn-beijing</para>
+                        /// </summary>
+                        [NameInMap("regionId")]
+                        [Validation(Required=false)]
+                        public string RegionId { get; set; }
+
+                        /// <summary>
+                        /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>1234567890123456</para>
+                        /// </summary>
+                        [NameInMap("userId")]
+                        [Validation(Required=false)]
+                        public string UserId { get; set; }
+
+                        /// <summary>
                         /// <para>The target workspace.</para>
                         /// 
                         /// <b>Example:</b>
@@ -414,7 +444,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 }
 
                 /// <summary>
-                /// <para>The processor name.</para>
+                /// <para>The name of the processor.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>drop-health-check</para>
@@ -424,7 +454,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The processor type.</para>
+                /// <para>The type of the processor.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>filter</para>
@@ -438,7 +468,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The pipeline name.</para>
+        /// <para>The name of the pipeline.</para>
         /// 
         /// <b>Example:</b>
         /// <para>trace-archive-routing</para>
@@ -455,7 +485,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<PreviewDataPipelineRequestProcessors> Processors { get; set; }
         public class PreviewDataPipelineRequestProcessors : TeaModel {
             /// <summary>
-            /// <para>The processor configuration.</para>
+            /// <para>The configuration of the processor.</para>
             /// </summary>
             [NameInMap("config")]
             [Validation(Required=false)]
@@ -658,7 +688,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                             public string Kind { get; set; }
 
                             /// <summary>
-                            /// <para>The name of the field or dimension.</para>
+                            /// <para>The field or dimension name.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>service.name</para>
@@ -696,7 +726,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     }
 
                     /// <summary>
-                    /// <para>The metric name scope.</para>
+                    /// <para>The scope of the metric name.</para>
                     /// </summary>
                     [NameInMap("metricName")]
                     [Validation(Required=false)]
@@ -713,7 +743,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string MatchType { get; set; }
 
                         /// <summary>
-                        /// <para>The metric names.</para>
+                        /// <para>The metric name.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>[&quot;http_requests_total&quot;]</para>
@@ -772,7 +802,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public PreviewDataPipelineRequestProcessorsConfigSelector Selector { get; set; }
                 public class PreviewDataPipelineRequestProcessorsConfigSelector : TeaModel {
                     /// <summary>
-                    /// <para>The service name list.</para>
+                    /// <para>The list of service names.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>[&quot;checkout-*&quot;,&quot;order-service&quot;]</para>
@@ -791,6 +821,36 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public PreviewDataPipelineRequestProcessorsConfigTarget Target { get; set; }
                 public class PreviewDataPipelineRequestProcessorsConfigTarget : TeaModel {
                     /// <summary>
+                    /// <para>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>target-license-key</para>
+                    /// </summary>
+                    [NameInMap("licenseKey")]
+                    [Validation(Required=false)]
+                    public string LicenseKey { get; set; }
+
+                    /// <summary>
+                    /// <para>The region where the target workspace resides. If omitted or left empty, the region of the current task is used.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>cn-beijing</para>
+                    /// </summary>
+                    [NameInMap("regionId")]
+                    [Validation(Required=false)]
+                    public string RegionId { get; set; }
+
+                    /// <summary>
+                    /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1234567890123456</para>
+                    /// </summary>
+                    [NameInMap("userId")]
+                    [Validation(Required=false)]
+                    public string UserId { get; set; }
+
+                    /// <summary>
                     /// <para>The target workspace.</para>
                     /// 
                     /// <b>Example:</b>
@@ -805,7 +865,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The processor name.</para>
+            /// <para>The name of the processor.</para>
             /// 
             /// <b>Example:</b>
             /// <para>drop-health-check</para>
@@ -815,7 +875,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The processor type.</para>
+            /// <para>The type of the processor.</para>
             /// 
             /// <b>Example:</b>
             /// <para>filter</para>
@@ -834,7 +894,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         public List<PreviewDataPipelineRequestSinks> Sinks { get; set; }
         public class PreviewDataPipelineRequestSinks : TeaModel {
             /// <summary>
-            /// <para>The dataset list.</para>
+            /// <para>The list of datasets.</para>
             /// </summary>
             [NameInMap("datasets")]
             [Validation(Required=false)]
@@ -851,7 +911,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Logstore { get; set; }
 
             /// <summary>
-            /// <para>The output destination name.</para>
+            /// <para>The name of the output destination.</para>
             /// 
             /// <b>Example:</b>
             /// <para>error-archive</para>
@@ -871,7 +931,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             public string Project { get; set; }
 
             /// <summary>
-            /// <para>The output destination type.</para>
+            /// <para>The type of the output destination.</para>
             /// 
             /// <b>Example:</b>
             /// <para>logstore</para>
@@ -907,7 +967,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string RunMode { get; set; }
 
                 /// <summary>
-                /// <para>The read start position.</para>
+                /// <para>The read start point.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>latest</para>
@@ -948,7 +1008,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
             }
 
             /// <summary>
-            /// <para>The data source type.</para>
+            /// <para>The type of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>traces-default</para>
@@ -960,7 +1020,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
         }
 
         /// <summary>
-        /// <para>The end time for the preview, specified as a UNIX timestamp in seconds.</para>
+        /// <para>The end time of the preview. The value is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1784566800</para>

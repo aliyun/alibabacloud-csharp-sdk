@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public List<UpdateDataPipelineRequestOutputsProcessorsConfigRules> Rules { get; set; }
                     public class UpdateDataPipelineRequestOutputsProcessorsConfigRules : TeaModel {
                         /// <summary>
-                        /// <para>The length of the prefix to retain.</para>
+                        /// <para>The length of the retained prefix.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public int? KeepPrefix { get; set; }
 
                         /// <summary>
-                        /// <para>The length of the suffix to retain.</para>
+                        /// <para>The length of the retained suffix.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -226,7 +226,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     }
 
                     /// <summary>
-                    /// <para>The effective scope of pipeline processing.</para>
+                    /// <para>The scope of pipeline processing.</para>
                     /// </summary>
                     [NameInMap("scope")]
                     [Validation(Required=false)]
@@ -305,7 +305,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         }
 
                         /// <summary>
-                        /// <para>The scope of metric names.</para>
+                        /// <para>The scope of the metric name.</para>
                         /// </summary>
                         [NameInMap("metricName")]
                         [Validation(Required=false)]
@@ -322,7 +322,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                             public string MatchType { get; set; }
 
                             /// <summary>
-                            /// <para>The metric names.</para>
+                            /// <para>The metric name.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>[&quot;http_requests_total&quot;]</para>
@@ -334,7 +334,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         }
 
                         /// <summary>
-                        /// <para>The scope of service names.</para>
+                        /// <para>The service name scope.</para>
                         /// </summary>
                         [NameInMap("serviceName")]
                         [Validation(Required=false)]
@@ -399,6 +399,36 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     [Validation(Required=false)]
                     public UpdateDataPipelineRequestOutputsProcessorsConfigTarget Target { get; set; }
                     public class UpdateDataPipelineRequestOutputsProcessorsConfigTarget : TeaModel {
+                        /// <summary>
+                        /// <para>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>target-license-key</para>
+                        /// </summary>
+                        [NameInMap("licenseKey")]
+                        [Validation(Required=false)]
+                        public string LicenseKey { get; set; }
+
+                        /// <summary>
+                        /// <para>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>cn-beijing</para>
+                        /// </summary>
+                        [NameInMap("regionId")]
+                        [Validation(Required=false)]
+                        public string RegionId { get; set; }
+
+                        /// <summary>
+                        /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</para>
+                        /// 
+                        /// <b>Example:</b>
+                        /// <para>1234567890123456</para>
+                        /// </summary>
+                        [NameInMap("userId")]
+                        [Validation(Required=false)]
+                        public string UserId { get; set; }
+
                         /// <summary>
                         /// <para>The target workspace.</para>
                         /// 
@@ -551,7 +581,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public List<UpdateDataPipelineRequestProcessorsConfigRules> Rules { get; set; }
                 public class UpdateDataPipelineRequestProcessorsConfigRules : TeaModel {
                     /// <summary>
-                    /// <para>The length of the prefix to retain.</para>
+                    /// <para>The length of the retained prefix.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -561,7 +591,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     public int? KeepPrefix { get; set; }
 
                     /// <summary>
-                    /// <para>The length of the suffix to retain.</para>
+                    /// <para>The length of the retained suffix.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2</para>
@@ -686,7 +716,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     }
 
                     /// <summary>
-                    /// <para>The scope of metric names.</para>
+                    /// <para>The scope of the metric name.</para>
                     /// </summary>
                     [NameInMap("metricName")]
                     [Validation(Required=false)]
@@ -703,7 +733,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                         public string MatchType { get; set; }
 
                         /// <summary>
-                        /// <para>The metric names.</para>
+                        /// <para>The metric name.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>[&quot;http_requests_total&quot;]</para>
@@ -715,7 +745,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                     }
 
                     /// <summary>
-                    /// <para>The scope of service names.</para>
+                    /// <para>The service name scope.</para>
                     /// </summary>
                     [NameInMap("serviceName")]
                     [Validation(Required=false)]
@@ -780,6 +810,36 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 [Validation(Required=false)]
                 public UpdateDataPipelineRequestProcessorsConfigTarget Target { get; set; }
                 public class UpdateDataPipelineRequestProcessorsConfigTarget : TeaModel {
+                    /// <summary>
+                    /// <para>The LicenseKey of the target workspace. Specify this parameter together with the userId parameter. If omitted, the system configures the credentials for the same account.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>target-license-key</para>
+                    /// </summary>
+                    [NameInMap("licenseKey")]
+                    [Validation(Required=false)]
+                    public string LicenseKey { get; set; }
+
+                    /// <summary>
+                    /// <para>The region where the target workspace is located. If omitted or left empty, the region of the current task is used.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>cn-beijing</para>
+                    /// </summary>
+                    [NameInMap("regionId")]
+                    [Validation(Required=false)]
+                    public string RegionId { get; set; }
+
+                    /// <summary>
+                    /// <para>The UID of the target account. Specify this parameter and the licenseKey parameter when you export data across accounts. Omit this parameter when you export data within the same account.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1234567890123456</para>
+                    /// </summary>
+                    [NameInMap("userId")]
+                    [Validation(Required=false)]
+                    public string UserId { get; set; }
+
                     /// <summary>
                     /// <para>The target workspace.</para>
                     /// 
@@ -897,7 +957,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string RunMode { get; set; }
 
                 /// <summary>
-                /// <para>The start point for reading.</para>
+                /// <para>The read start point.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>latest</para>
@@ -907,7 +967,7 @@ namespace AlibabaCloud.SDK.Cms20240330.Models
                 public string StartFrom { get; set; }
 
                 /// <summary>
-                /// <para>The time range for backfilling.</para>
+                /// <para>The backfill time range.</para>
                 /// </summary>
                 [NameInMap("timeRange")]
                 [Validation(Required=false)]
