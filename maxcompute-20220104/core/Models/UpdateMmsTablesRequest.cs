@@ -56,11 +56,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         [Validation(Required=false)]
         public List<string> TableNames { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>Deprecated</para>
         /// </summary>
         [NameInMap("tables")]
         [Validation(Required=false)]
+        [Obsolete]
         public List<long?> Tables { get; set; }
 
     }

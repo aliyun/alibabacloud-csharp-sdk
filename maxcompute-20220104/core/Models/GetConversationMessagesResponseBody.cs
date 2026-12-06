@@ -236,6 +236,26 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string TurnId { get; set; }
 
                     /// <summary>
+                    /// <para>The workflow plan draft saved for the current conversation turn. The plan field contains the collected configurations, the missing field lists the parameters that still need to be provided, and the planVersion field identifies the saved plan version.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;],&quot;planVersion&quot;:&quot;pv-example&quot;}</para>
+                    /// </summary>
+                    [NameInMap("workflowDraft")]
+                    [Validation(Required=false)]
+                    public Dictionary<string, object> WorkflowDraft { get; set; }
+
+                    /// <summary>
+                    /// <para>The workflow execution information for the current conversation turn. The executionId field identifies the current execution, the planVersion field associates the plan used, the action field indicates the executed operation, and the status field indicates whether the execution is accepted, started, or succeeded.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>{&quot;executionId&quot;:&quot;run-0123456789abcdef0123456789abcdef&quot;,&quot;planVersion&quot;:&quot;pv-example&quot;,&quot;action&quot;:&quot;sample&quot;,&quot;status&quot;:&quot;started&quot;}</para>
+                    /// </summary>
+                    [NameInMap("workflowExecution")]
+                    [Validation(Required=false)]
+                    public Dictionary<string, object> WorkflowExecution { get; set; }
+
+                    /// <summary>
                     /// <para>The ID of the Solutions workflow associated with the command.</para>
                     /// 
                     /// <b>Example:</b>
@@ -334,6 +354,26 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 [NameInMap("turnId")]
                 [Validation(Required=false)]
                 public string TurnId { get; set; }
+
+                /// <summary>
+                /// <para>The workflow stage result associated with the current message. The workflowId field identifies the workflow, and the stage field identifies the stage. The remaining fields are determined by the workflow and stage. For example, during the planning stage of text deduplication, the collected configurations and the parameters that still need to be provided are returned.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;workflowId&quot;:&quot;text-dedup&quot;,&quot;stage&quot;:&quot;plan&quot;,&quot;plan&quot;:{&quot;project&quot;:&quot;demo_project&quot;,&quot;schema&quot;:&quot;default&quot;,&quot;mode&quot;:&quot;training&quot;},&quot;missing&quot;:[&quot;table&quot;,&quot;id&quot;,&quot;text&quot;]}</para>
+                /// </summary>
+                [NameInMap("workflowResult")]
+                [Validation(Required=false)]
+                public Dictionary<string, object> WorkflowResult { get; set; }
+
+                /// <summary>
+                /// <para>The data format version of the workflow result, which is used to parse the workflowResult field. The current version is 1.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1</para>
+                /// </summary>
+                [NameInMap("workflowResultVersion")]
+                [Validation(Required=false)]
+                public int? WorkflowResultVersion { get; set; }
 
             }
 

@@ -137,6 +137,16 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         [Validation(Required=false)]
         public string Source { get; set; }
 
+        /// <summary>
+        /// <para>The workflow operation request. The value is a JSON string. This parameter is used to submit structured confirmation information for trial runs or full executions. The gateway verifies the confirmation ID, plan version, and source run record. This parameter is not required for regular conversations.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;action&quot;:&quot;sample&quot;,&quot;confirmation&quot;:{&quot;id&quot;:&quot;550e8400-e29b-41d4-a716-446655440000&quot;,&quot;planVersion&quot;:&quot;<saved plan version>&quot;}}</para>
+        /// </summary>
+        [NameInMap("workflowRequest")]
+        [Validation(Required=false)]
+        public string WorkflowRequest { get; set; }
+
     }
 
 }

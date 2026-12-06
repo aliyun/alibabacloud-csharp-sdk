@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public GetRunningJobsResponseBodyData Data { get; set; }
         public class GetRunningJobsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The list of jobs in the running state.</para>
+            /// <para>The list of running jobs.</para>
             /// </summary>
             [NameInMap("runningJobInfoList")]
             [Validation(Required=false)]
             public List<GetRunningJobsResponseBodyDataRunningJobInfoList> RunningJobInfoList { get; set; }
             public class GetRunningJobsResponseBodyDataRunningJobInfoList : TeaModel {
                 /// <summary>
-                /// <para>The compute unit (CU) snapshot proportion of the job.</para>
+                /// <para>The CU snapshot ratio of the job.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.45</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>The account that submits the job.</para>
+                /// <para>The account that submitted the job.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ALIYUN$<a href="mailto:xxx@test.aliyunid.com">xxx@test.aliyunid.com</a></para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string JobOwner { get; set; }
 
                 /// <summary>
-                /// <para>The memory snapshot proportion of the job.</para>
+                /// <para>The memory snapshot ratio of the job.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.45</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? MemorySnapshot { get; set; }
 
                 /// <summary>
-                /// <para>The progress of the job.</para>
+                /// <para>The job progress.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public double? Progress { get; set; }
 
                 /// <summary>
-                /// <para>The name of the MaxCompute project.</para>
+                /// <para>The MaxCompute project name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>project_20221021123044_981b</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Project { get; set; }
 
                 /// <summary>
-                /// <para>The nickname of the quota that is used by the job.</para>
+                /// <para>The quota nickname used by the job.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>my_quota</para>
@@ -114,7 +114,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string QuotaNickname { get; set; }
 
                 /// <summary>
-                /// <para>The time when the job starts to run.</para>
+                /// <para>The start time of the job.
+                /// The value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1689746864</para>
@@ -124,7 +125,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? RunningAtTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the job is submitted.</para>
+                /// <para>The submission time of the job.
+                /// The value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1689746864</para>
@@ -148,10 +150,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         }
 
         /// <summary>
+        /// <para>The business error code or a null value.</para>
         /// <list type="bullet">
-        /// <item><description><para>If the value of success was false, an error code was returned.</para>
+        /// <item><description><para>If success is false, a business error code is returned.</para>
         /// </description></item>
-        /// <item><description><para>If the value of success was true, a null value was returned.</para>
+        /// <item><description><para>If success is true, a null value is returned.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -173,7 +176,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. If this parameter was not empty and the value of this parameter was not 200, the request failed.</para>
+        /// <para>The HTTP status code. If the value is not empty and is not 200, the request failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -183,7 +186,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0bc3b4ab16684833172127321e2c25</para>

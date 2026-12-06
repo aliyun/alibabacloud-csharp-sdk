@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Comment { get; set; }
 
             /// <summary>
-            /// <para>The total storage capacity. The current storage size of the project. This storage size is consistent with the billing metric, which represents the logical storage size after collection and compression at the project level.</para>
+            /// <para>The total storage capacity. This value indicates the current storage size of the project and is consistent with the billing metric. It represents the logical storage size of the project after data compression.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16489027</para>
@@ -47,7 +47,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public long? CreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The default compute quota. This quota is used to allocate compute resources. If no compute quota is specified, jobs initiated by this project consume the default quota resources. For more information about compute resources, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources">Use of compute resources</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources">Use of compute resources</a>.</para>
+            /// <para>The default compute quota. This parameter is used to allocate compute resources. If no compute quota is specified, jobs initiated in this project consume the default quota resources. For more information about compute resources, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources">Use of compute resources</a>
+            /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/use-of-computing-resources">Use of compute resources</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>os_PayAsYouGoQuota</para>
@@ -64,9 +65,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public GetProjectResponseBodyDataIpWhiteList IpWhiteList { get; set; }
             public class GetProjectResponseBodyDataIpWhiteList : TeaModel {
                 /// <summary>
-                /// <para>The IP address whitelist for the Internet and cloud service interconnection network.</para>
+                /// <para>The IP address whitelist for the Internet and Alibaba Cloud service interconnection network.</para>
                 /// <remarks>
-                /// <para>If you configure only the IP address whitelist for the Internet and cloud service interconnection network, access from the Internet and cloud service interconnection network is restricted by the configuration, and all access from VPCs is prohibited.</para>
+                /// <para>If you configure only the IP address whitelist for the Internet and Alibaba Cloud service interconnection network, access from the Internet and Alibaba Cloud service interconnection network is restricted by the configuration, and all access from VPCs is denied.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -79,7 +80,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 /// <summary>
                 /// <para>The IP address whitelist for VPCs.</para>
                 /// <remarks>
-                /// <para>If you configure only the IP address whitelist for VPCs, access from VPCs is restricted by the configuration, and all access from the Internet and cloud service interconnection network is prohibited.</para>
+                /// <para>If you configure only the IP address whitelist for VPCs, access from VPCs is restricted by the configuration, and all access from the Internet and Alibaba Cloud service interconnection network is denied.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -149,7 +150,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? AutoMvQuotaGb { get; set; }
 
                 /// <summary>
-                /// <para>The parent group of the data transfer service resource group bound to the project. You can ignore this field.</para>
+                /// <para>The parent resource group of the data transfer service EPS resource attached to the project. You can ignore this parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Default_p</para>
@@ -199,7 +200,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? EnableDr { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to forcibly enable the external table cache.</para>
+                /// <para>Specifies whether to force-enable the cache for external tables.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -209,7 +210,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? EnableFdcCacheForce { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage">tiered storage</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage">tiered storage</a>.</para>
+                /// <para>Specifies whether to enable &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage">tiered storage</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage">tiered storage</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -219,10 +221,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? EnableTieredStorage { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable routing for the data transfer EPS resource group. Valid values:</para>
+                /// <para>Specifies whether to enable routing for the data transfer EPS resource group.</para>
                 /// <list type="bullet">
                 /// <item><description>true: Data transfer tasks submitted by default in this project use the bound data transfer EPS resource group.</description></item>
-                /// <item><description>false: Data transfer tasks submitted by default in this project use the shared data transfer EPS resource group.</description></item>
+                /// <item><description>false: Data transfer tasks submitted by default in this project use the shared resource group of the data transfer service.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -240,7 +242,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public GetProjectResponseBodyDataPropertiesEncryption Encryption { get; set; }
                 public class GetProjectResponseBodyDataPropertiesEncryption : TeaModel {
                     /// <summary>
-                    /// <para>The data encryption algorithm supported by the key. Valid values: AES256, AESCTR, and RC4.</para>
+                    /// <para>The data encryption algorithm. Valid algorithms supported by the key include AES256, AESCTR, and RC4.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AES256</para>
@@ -250,7 +252,9 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string Algorithm { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable data encryption for the project. For more information about data encryption, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>.</para>
+                    /// <para>Specifies whether to enable data encryption for the project. For more information about data encryption, see 
+                    /// &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/storage-encryption">Storage encryption</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -260,7 +264,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public bool? Enable { get; set; }
 
                     /// <summary>
-                    /// <para>The type of key used for data encryption. Valid values: MaxCompute Default Key and BYOK. The MaxCompute Default Key is a default key created internally by MaxCompute. BYOK stands for Bring Your Own Key.</para>
+                    /// <para>The type of key used for data encryption. Valid values include the default key (MaxCompute Default Key) and bring your own key (BYOK). The default key is a built-in key created within MaxCompute.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>dafault</para>
@@ -309,7 +313,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string ForeignServerType { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether the project is a &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a> external project.</para>
+                    /// <para>Specifies whether the project is an external project of &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/lake-warehouse-integrated-2-0-use-guide">Data Lakehouse Solution 2.0</a>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -328,6 +333,12 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     [Validation(Required=false)]
                     public string TableFormat { get; set; }
 
+                    /// <summary>
+                    /// <para>The data folder mapped to the external project. The folder format depends on the external server type.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>oss://example-bucket/iceberg/warehouse/</para>
+                    /// </summary>
                     [NameInMap("warehouse")]
                     [Validation(Required=false)]
                     public string Warehouse { get; set; }
@@ -335,7 +346,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>The external table cache quota.</para>
+                /// <para>The cache quota for external tables.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>fdc_quota</para>
@@ -345,7 +356,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string FdcQuota { get; set; }
 
                 /// <summary>
-                /// <para>The retention period of backup data, in days. During this period, you can restore the current version to any backed-up data version. Valid values: 0 to 30. Default value: 1. A value of 0 indicates that the backup feature is disabled.</para>
+                /// <para>The retention period of backup data, in days. During this period, you can restore the current version to any backed-up data version.
+                /// Valid values: 0 to 30. Default value: 1. A value of 0 indicates that the backup feature is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -355,7 +367,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? RetentionDays { get; set; }
 
                 /// <summary>
-                /// <para>The maximum consumption threshold for a single SQL statement. Unit: scanned data volume (GB) × complexity.</para>
+                /// <para>The maximum consumption threshold for a single SQL statement.
+                /// Unit: Scanned data volume (GB) × Complexity.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1500</para>
@@ -365,14 +378,15 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string SqlMeteringMax { get; set; }
 
                 /// <summary>
-                /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage">tiered storage</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage">tiered storage</a> information.</para>
+                /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage">tiered storage</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage">tiered storage</a> information.</para>
                 /// </summary>
                 [NameInMap("storageTierInfo")]
                 [Validation(Required=false)]
                 public GetProjectResponseBodyDataPropertiesStorageTierInfo StorageTierInfo { get; set; }
                 public class GetProjectResponseBodyDataPropertiesStorageTierInfo : TeaModel {
                     /// <summary>
-                    /// <para>The backup storage size.</para>
+                    /// <para>The size of backup storage.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>86672917</para>
@@ -392,7 +406,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public long? ProjectTotalSize { get; set; }
 
                     /// <summary>
-                    /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage">tiered storage</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage">tiered storage</a> information.</para>
+                    /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage">tiered storage</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage">tiered storage</a> information.</para>
                     /// </summary>
                     [NameInMap("storageTierSize")]
                     [Validation(Required=false)]
@@ -444,7 +459,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     /// <list type="bullet">
                     /// <item><description><b>mandatory</b>: The LIFECYCLE clause is required. You must specify a lifecycle for the table.</description></item>
                     /// <item><description><b>optional</b>: The LIFECYCLE clause is optional when you create a table. If you do not specify a lifecycle for the table, the table remains valid permanently.</description></item>
-                    /// <item><description><b>inherit</b>: If you do not specify a lifecycle when you create a table, the lifecycle of the table is set to the value of odps.table.lifecycle.value.</description></item>
+                    /// <item><description><b>inherit</b>: If you do not specify a lifecycle for a table when you create the table, the lifecycle of the table is the value of odps.table.lifecycle.value.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -467,26 +482,27 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna">tiered storage lifecycle rules</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna">tiered storage lifecycle rules</a> properties. After configuration, the system automatically triggers the conversion of tiered storage types based on these rules.</para>
+                /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/tiered-storage#f61fc9db76nna">tiered storage lifecycle rules</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/tiered-storage#f61fc9db76nna">tiered storage lifecycle rules</a>. After you configure this parameter, the system automatically converts the tiered storage type based on the rules.</para>
                 /// </summary>
                 [NameInMap("tableLifecycleConfig")]
                 [Validation(Required=false)]
                 public GetProjectResponseBodyDataPropertiesTableLifecycleConfig TableLifecycleConfig { get; set; }
                 public class GetProjectResponseBodyDataPropertiesTableLifecycleConfig : TeaModel {
                     /// <summary>
-                    /// <para>The long-term storage identifier.</para>
+                    /// <para>The identifier for long-term storage.</para>
                     /// </summary>
                     [NameInMap("TierToLongterm")]
                     [Validation(Required=false)]
                     public GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongterm TierToLongterm { get; set; }
                     public class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLongterm : TeaModel {
                         /// <summary>
-                        /// <para>The number of days after the last data access time before the setting is automatically applied. This corresponds to the LastAccessTime of the table or partition.</para>
+                        /// <para>The number of days after the last data access time before the storage type is automatically converted. This corresponds to the <c>LastAccessTime</c> of the table or partition.</para>
                         /// <remarks>
                         /// <para>If the LastAccessTime of the table or partition is empty:</para>
                         /// <list type="bullet">
-                        /// <item><description>For tables or partitions created before October 1, 2023, the calculation defaults to 00:00:00 on October 1, 2023, in the UTC+0 time zone.</description></item>
-                        /// <item><description>For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.</description></item>
+                        /// <item><description>For tables or partitions created before October 1, 2023, the time is calculated based on 00:00:00 on October 1, 2023 (UTC+0) by default.</description></item>
+                        /// <item><description>For tables or partitions created after October 1, 2023, if the data has never been accessed, the time is calculated based on the CreateTime.</description></item>
                         /// </list>
                         /// </remarks>
                         /// 
@@ -498,7 +514,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public long? DaysAfterLastAccessGreaterThan { get; set; }
 
                         /// <summary>
-                        /// <para>The number of days after the last data modification time before the setting is automatically applied. This corresponds to the LastModifiedTime of the table or partition.</para>
+                        /// <para>The number of days after the last data modification time before the storage type is automatically converted. This corresponds to the <c>LastModifiedTime</c> of the table or partition.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>180</para>
@@ -508,7 +524,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public long? DaysAfterLastModificationGreaterThan { get; set; }
 
                         /// <summary>
-                        /// <para>The number of days since the last storage tier conversion.</para>
+                        /// <para>The number of days since the last storage type conversion.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -520,19 +536,19 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     }
 
                     /// <summary>
-                    /// <para>The low-frequency storage identifier.</para>
+                    /// <para>The identifier for low-frequency storage.</para>
                     /// </summary>
                     [NameInMap("TierToLowFrequency")]
                     [Validation(Required=false)]
                     public GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFrequency TierToLowFrequency { get; set; }
                     public class GetProjectResponseBodyDataPropertiesTableLifecycleConfigTierToLowFrequency : TeaModel {
                         /// <summary>
-                        /// <para>The number of days after the last data access time before the setting is automatically applied. This corresponds to the LastAccessTime of the table or partition.</para>
+                        /// <para>The number of days after the last data access time before the storage type is automatically converted. This corresponds to the <c>LastAccessTime</c> of the table or partition.</para>
                         /// <remarks>
                         /// <para>If the LastAccessTime of the table or partition is empty:</para>
                         /// <list type="bullet">
-                        /// <item><description>For tables or partitions created before October 1, 2023, the calculation defaults to 00:00:00 on October 1, 2023, in the UTC+0 time zone.</description></item>
-                        /// <item><description>For tables or partitions created after October 1, 2023, if the data has never been accessed, the calculation is based on the CreateTime.</description></item>
+                        /// <item><description>For tables or partitions created before October 1, 2023, the time is calculated based on 00:00:00 on October 1, 2023 (UTC+0) by default.</description></item>
+                        /// <item><description>For tables or partitions created after October 1, 2023, if the data has never been accessed, the time is calculated based on the CreateTime.</description></item>
                         /// </list>
                         /// </remarks>
                         /// 
@@ -544,7 +560,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public long? DaysAfterLastAccessGreaterThan { get; set; }
 
                         /// <summary>
-                        /// <para>The number of days after the last data modification time before the setting is automatically applied. This corresponds to the LastModifiedTime of the table or partition.</para>
+                        /// <para>The number of days after the last data modification time before the storage type is automatically converted. This corresponds to the <c>LastModifiedTime</c> of the table or partition.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>30</para>
@@ -554,7 +570,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                         public long? DaysAfterLastModificationGreaterThan { get; set; }
 
                         /// <summary>
-                        /// <para>The number of days since the last storage tier conversion.</para>
+                        /// <para>The number of days since the last storage type conversion.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -568,7 +584,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>The time zone of the project, which is the odps.sql.timezone property.</para>
+                /// <para>The time zone of the project, which is the <c>odps.sql.timezone</c> property.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Asia/Shanghai</para>
@@ -578,10 +594,13 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string Timezone { get; set; }
 
                 /// <summary>
-                /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts">data transfer service</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts">data transfer service</a> resource group bound to the project. Valid values:</para>
+                /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/overview-of-dts">data transfer service</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/overview-of-dts">data transfer service</a> EPS resource group attached to the project.</para>
                 /// <list type="bullet">
-                /// <item><description>Default (shared data transfer EPS resource group): The project is not allowed to use subscription data transfer EPS resource groups. Regardless of the default data transfer EPS resource group configuration, data transfer tasks submitted by default in this project automatically use the Default resource group.</description></item>
-                /// <item><description>Subscription data transfer EPS resource group: The project is allowed to use subscription data transfer EPS resource groups.</description></item>
+                /// <item><description><para>Default (shared EPS resource group of the data transfer service): The project is not allowed to use the subscription EPS resource group of the data transfer service. Regardless of the default data transfer service EPS resource group configured, data transfer tasks committed by default in this project automatically use the Default EPS resource group.</para>
+                /// </description></item>
+                /// <item><description><para>Subscription EPS resource group of the data transfer service: The project is allowed to use the subscription EPS resource group of the data transfer service.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -592,13 +611,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string TunnelQuota { get; set; }
 
                 /// <summary>
-                /// <para>The data type edition. Valid values:</para>
+                /// <para>The data type version. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>1</b>: MaxCompute V1.0 data type edition.</description></item>
-                /// <item><description><b>2</b>: MaxCompute V2.0 data type edition.</description></item>
-                /// <item><description><b>hive</b>: Hive-compatible data type edition.
-                /// For more information about the differences among the three data type editions, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions">Data type editions</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions">Data type editions</a>.</description></item>
+                /// <item><description><b>1</b>: V1.0</description></item>
+                /// <item><description><b>2</b>: V2.0</description></item>
+                /// <item><description><b>hive</b>: Hive-compatible type</description></item>
                 /// </list>
+                /// <para>For more information about the differences among the three data type versions, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/data-type-editions">Data type editions</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/data-type-editions">Data type editions</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2.0</para>
@@ -656,7 +676,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public GetProjectResponseBodyDataSecurityProperties SecurityProperties { get; set; }
             public class GetProjectResponseBodyDataSecurityProperties : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control">download control</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">download control</a> feature. By default, this feature is disabled.</para>
+                /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control">Download permission control</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">Download permission control</a> feature. By default, this feature is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -680,7 +701,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? EnableNamespacePrivilege { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control">label-based access control</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">label-based access control</a> feature. By default, this feature is disabled.</para>
+                /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control">Label-based access control</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/label-based-access-control">Label-based access control</a> feature. By default, this feature is disabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -710,14 +732,15 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? ObjectCreatorHasGrantPermission { get; set; }
 
                 /// <summary>
-                /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">project data protection</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">project data protection</a> properties.</para>
+                /// <para>The &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> properties.</para>
                 /// </summary>
                 [NameInMap("projectProtection")]
                 [Validation(Required=false)]
                 public GetProjectResponseBodyDataSecurityPropertiesProjectProtection ProjectProtection { get; set; }
                 public class GetProjectResponseBodyDataSecurityPropertiesProjectProtection : TeaModel {
                     /// <summary>
-                    /// <para>If project data protection is enabled, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.</para>
+                    /// <para>If you enable data protection for the project, you can configure exceptions or trusted projects to allow specified users to transfer data of specified objects to specified projects. All scenarios described in the exception policy can bypass the data protection mechanism.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{
@@ -746,7 +769,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                     public string ExceptionPolicy { get; set; }
 
                     /// <summary>
-                    /// <para>The enabling status of the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">project data protection</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">project data protection</a> mechanism for the project, which prohibits or allows the data stream to flow out of the project. By default, this mechanism is disabled.</para>
+                    /// <para>Specifies whether to enable the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a>
+                    /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/security-and-compliance/project-data-protection">data protection mechanism</a> for the project to prohibit or allow the data stream out of the project. The default enabling status is disabled.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -758,7 +782,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 }
 
                 /// <summary>
-                /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a> feature. By default, this feature is enabled.</para>
+                /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/acl-based-access-control">ACL-based access control</a> feature. By default, this feature is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -768,7 +793,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public bool? UsingAcl { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a> feature. By default, this feature is enabled.</para>
+                /// <para>Specifies whether to use the &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a>
+                /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/policy-based-access-control-1">policy-based access control</a> feature. By default, this feature is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -796,14 +822,14 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The list of members in the Super_Administrator role of the project.</para>
+            /// <para>The list of members who are assigned the <c>Super_Administrator</c> role in the project.</para>
             /// </summary>
             [NameInMap("superAdmins")]
             [Validation(Required=false)]
             public List<string> SuperAdmins { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether schema-based storage is supported. MaxCompute supports schemas, which reside under projects and categorize objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations">Schema operations</a>
+            /// <para>Specifies whether schema-based storage is supported. MaxCompute supports schemas, which are located under projects and used to categorize objects such as tables, resources, and UDFs. A project can contain multiple schemas. For more information, see &lt;props=&quot;china&quot;&gt;<a href="https://www.alibabacloud.com/help/en/maxcompute/user-guide/schema-related-operations">Schema operations</a>
             /// &lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/help/zh/maxcompute/user-guide/schema-related-operations">Schema operations</a>.</para>
             /// 
             /// <b>Example:</b>
@@ -816,8 +842,8 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
             /// <summary>
             /// <para>The project type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>managed</b>: Internal project.</description></item>
-            /// <item><description><b>external</b>: External project.</description></item>
+            /// <item><description><b>managed</b>: internal project</description></item>
+            /// <item><description><b>external</b>: external project</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -852,11 +878,11 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <summary>
         /// <para>The HTTP status code.</para>
         /// <list type="bullet">
-        /// <item><description>1xx: Informational response. The request was received and is being processed.</description></item>
-        /// <item><description>2xx: Success. The request was successfully received, understood, and accepted by the server.</description></item>
-        /// <item><description>3xx: Redirection. The request was redirected, and further action is required to complete it.</description></item>
-        /// <item><description>4xx: Client error. The request contains invalid parameters or bad syntax, or cannot be fulfilled.</description></item>
-        /// <item><description>5xx: Server error. The server failed to fulfill the request due to other reasons.</description></item>
+        /// <item><description>1xx: Informational response - the request was received and is being processed.</description></item>
+        /// <item><description>2xx: Success - the request action was successfully received, understood, and accepted by the server.</description></item>
+        /// <item><description>3xx: Redirection - the request was redirected, and further action is required to complete the request.</description></item>
+        /// <item><description>4xx: Client error - the request contains invalid parameters or bad syntax, or specific request conditions cannot be met.</description></item>
+        /// <item><description>5xx: Server error - the server failed to fulfill the request due to other reasons.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
