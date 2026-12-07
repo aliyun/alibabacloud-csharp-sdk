@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class ExperimentRecord : TeaModel {
         /// <summary>
-        /// <para>The completion timestamp in milliseconds.</para>
+        /// <para>The completion time in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1767229200000</para>
@@ -28,6 +28,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         [NameInMap("completedTasks")]
         [Validation(Required=false)]
         public int? CompletedTasks { get; set; }
+
+        /// <summary>
+        /// <para>The experiment-level general configuration. The experiment record returns the configuration snapshot at the time of execution creation.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</para>
+        /// </summary>
+        [NameInMap("config")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> Config { get; set; }
 
         /// <summary>
         /// <para>The data source type. Valid values: simple, dataset-full, and dataset-partial.</para>
@@ -90,7 +100,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public List<Evaluator> Evaluators { get; set; }
 
         /// <summary>
-        /// <para>The execution timestamp in milliseconds.</para>
+        /// <para>The execution time in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1767225600000</para>

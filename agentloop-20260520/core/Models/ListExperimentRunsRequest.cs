@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string DatasetId { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by using a fuzzy match on the name in the experiment configuration.</para>
+        /// <para>Filters the results by fuzzy match of the name in the experiment configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>experimentA</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ExperimentName { get; set; }
 
         /// <summary>
-        /// <para>Optional. For pagination, use page and pageSize.</para>
+        /// <para>Optional. For pagination, use <c>page</c> and <c>pageSize</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Optional. For pagination, use page and pageSize.</para>
+        /// <para>Optional. For pagination, use <c>page</c> and <c>pageSize</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJwYWdlIjoxfQ==</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number, starting from 0. Default value: 0.</para>
+        /// <para>The page number. Pages start from 0. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Filters the results by using a fuzzy match on the experiment plan name.</para>
+        /// <para>Filters the results by fuzzy match of the experiment plan name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>arms_agent_experiment</para>

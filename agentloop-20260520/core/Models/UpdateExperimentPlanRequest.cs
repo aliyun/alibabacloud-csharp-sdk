@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class UpdateExperimentPlanRequest : TeaModel {
         /// <summary>
+        /// <para>The experiment-level common configuration. evaluation.scoringCount specifies the number of evaluations per data entry. Valid values: 1, 3, and 5. Default value: 1. If config is omitted during an update, the original value is retained. If an empty object is passed, the default settings are restored.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</para>
+        /// </summary>
+        [NameInMap("config")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> Config { get; set; }
+
+        /// <summary>
         /// <para>The ID of the associated dataset.</para>
         /// 
         /// <b>Example:</b>
@@ -60,7 +70,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         public string ExperimentType { get; set; }
 
         /// <summary>
-        /// <para>The list of experiment configurations. When passed, the entire list is replaced. The number of items must be between 1 and 5.</para>
+        /// <para>The list of experiment configurations. When passed, the entire list is replaced. The number of items must be 1 to 5.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;label&quot;: &quot;A&quot;, &quot;name&quot;: &quot;baseline&quot;, &quot;modelName&quot;: &quot;qwen-max&quot;}]</para>
@@ -73,14 +83,14 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>Optional.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;question&quot;: &quot;How do I request a refund?&quot;}</para>
+        /// <para>{&quot;question&quot;: &quot;How do I get a refund?&quot;}</para>
         /// </summary>
         [NameInMap("input")]
         [Validation(Required=false)]
         public Dictionary<string, object> Input { get; set; }
 
         /// <summary>
-        /// <para>The name of the associated data processing pipeline. This parameter is optional. If this parameter is not specified, the pipeline is not updated. If an empty character string is specified, the association is dissociated. After the association, when an experiment under this plan executes and completes writing experiment results to the Logstore, the system filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline.</para>
+        /// <para>The name of the associated data processing pipeline. This parameter is optional. If it is not passed, the pipeline is not updated. If an empty character string is passed, the pipeline is dissociated. After association, when an experiment under this plan executes and completes writing experiment results to the Logstore, it filters by the traceId of the current experiment trace and invokes PreviewPipeline to write the results processed by the pipeline together.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-pipeline</para>

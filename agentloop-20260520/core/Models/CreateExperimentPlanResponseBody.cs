@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class CreateExperimentPlanResponseBody : TeaModel {
         /// <summary>
-        /// <para>The message.</para>
+        /// <para>The prompt message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The experiment plan is created</para>

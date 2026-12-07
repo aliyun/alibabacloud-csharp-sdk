@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
 {
     public class GetExperimentPlanResponseBody : TeaModel {
         /// <summary>
+        /// <para>The experiment-level common configuration. The evaluation.scoringCount field specifies the number of evaluation times for each data item.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;evaluation&quot;:{&quot;scoringCount&quot;:3}}</para>
+        /// </summary>
+        [NameInMap("config")]
+        [Validation(Required=false)]
+        public Dictionary<string, object> Config { get; set; }
+
+        /// <summary>
         /// <para>The creation time. The value is a UNIX timestamp in milliseconds.</para>
         /// 
         /// <b>Example:</b>
@@ -33,7 +43,7 @@ namespace AlibabaCloud.SDK.AgentLoop20260520.Models
         /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Compare the checkout agent baseline with the optimized version</para>
+        /// <para>Compare the checkout Agent baseline with the optimized version</para>
         /// </summary>
         [NameInMap("description")]
         [Validation(Required=false)]
