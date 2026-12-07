@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListWorkspaceCrossAccountAcrConfigsRequest : TeaModel {
         /// <summary>
-        /// <para>Performs a case-insensitive substring match by instance name, instance ID, or role ARN. Leading and trailing spaces are trimmed. An empty string queries all records.</para>
+        /// <para>Performs a case-insensitive substring match by instance name, instance ID, or role ARN. Leading and trailing whitespaces are removed. An empty string queries all items.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acr-pull</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results returned per page. Default value: 20.</para>
+        /// <para>The maximum number of records returned per page. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token returned from the previous page. Omit this parameter for the first page. The same query conditions are used for the next page.</para>
+        /// <para>The cursor returned from the previous page. Omit this parameter for the first page. Use the same query conditions for the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>opaque-cursor</para>

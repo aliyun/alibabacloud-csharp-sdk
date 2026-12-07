@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The saved cross-account ACR configuration of the workspace.</para>
+        /// <para>The saved cross-account ACR configuration for the workspace.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("data")]

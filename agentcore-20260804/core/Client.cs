@@ -220,6 +220,198 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes multiple agent files or directories.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchDeleteAgentFilesRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchDeleteAgentFilesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchDeleteAgentFilesResponse
+        /// </returns>
+        public BatchDeleteAgentFilesResponse BatchDeleteAgentFilesWithOptions(string workspaceId, string agentId, BatchDeleteAgentFilesRequest tmpReq, BatchDeleteAgentFilesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchDeleteAgentFilesShrinkRequest request = new BatchDeleteAgentFilesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.IdempotencyKey))
+            {
+                realHeaders["Idempotency-Key"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.IdempotencyKey);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchDeleteAgentFiles",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/actions/batch-delete",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchDeleteAgentFilesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes multiple agent files or directories.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// BatchDeleteAgentFilesRequest
+        /// </param>
+        /// <param name="headers">
+        /// BatchDeleteAgentFilesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchDeleteAgentFilesResponse
+        /// </returns>
+        public async Task<BatchDeleteAgentFilesResponse> BatchDeleteAgentFilesWithOptionsAsync(string workspaceId, string agentId, BatchDeleteAgentFilesRequest tmpReq, BatchDeleteAgentFilesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            BatchDeleteAgentFilesShrinkRequest request = new BatchDeleteAgentFilesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.IdempotencyKey))
+            {
+                realHeaders["Idempotency-Key"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.IdempotencyKey);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchDeleteAgentFiles",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/actions/batch-delete",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchDeleteAgentFilesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes multiple agent files or directories.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// BatchDeleteAgentFilesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchDeleteAgentFilesResponse
+        /// </returns>
+        public BatchDeleteAgentFilesResponse BatchDeleteAgentFiles(string workspaceId, string agentId, BatchDeleteAgentFilesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchDeleteAgentFilesHeaders headers = new BatchDeleteAgentFilesHeaders();
+            return BatchDeleteAgentFilesWithOptions(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes multiple agent files or directories.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns itemized results synchronously for up to eight files. If directories are included or the number of items exceeds eight, the operation returns a 202 status code and a task ID. A directory includes all its descendants.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// BatchDeleteAgentFilesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchDeleteAgentFilesResponse
+        /// </returns>
+        public async Task<BatchDeleteAgentFilesResponse> BatchDeleteAgentFilesAsync(string workspaceId, string agentId, BatchDeleteAgentFilesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            BatchDeleteAgentFilesHeaders headers = new BatchDeleteAgentFilesHeaders();
+            return await BatchDeleteAgentFilesWithOptionsAsync(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes models from a specified workspace in batches. If any model is in use, the entire batch request fails.</para>
         /// </summary>
         /// 
@@ -896,6 +1088,330 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Stops an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelAgentFileUploadRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelAgentFileUploadResponse
+        /// </returns>
+        public CancelAgentFileUploadResponse CancelAgentFileUploadWithOptions(string workspaceId, string agentId, string uploadId, CancelAgentFileUploadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelAgentFileUpload",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/uploads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(uploadId) + "/cancel",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelAgentFileUploadResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelAgentFileUploadRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelAgentFileUploadResponse
+        /// </returns>
+        public async Task<CancelAgentFileUploadResponse> CancelAgentFileUploadWithOptionsAsync(string workspaceId, string agentId, string uploadId, CancelAgentFileUploadRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelAgentFileUpload",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/uploads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(uploadId) + "/cancel",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelAgentFileUploadResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelAgentFileUploadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelAgentFileUploadResponse
+        /// </returns>
+        public CancelAgentFileUploadResponse CancelAgentFileUpload(string workspaceId, string agentId, string uploadId, CancelAgentFileUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CancelAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Stops a specified upload session. Returns 200 if the session is already stopped, 202 if the cancellation is in progress, and 409 if a final submission conflict occurs.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CancelAgentFileUploadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelAgentFileUploadResponse
+        /// </returns>
+        public async Task<CancelAgentFileUploadResponse> CancelAgentFileUploadAsync(string workspaceId, string agentId, string uploadId, CancelAgentFileUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CancelAgentFileUploadWithOptionsAsync(workspaceId, agentId, uploadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CommitAgentFileUploadRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CommitAgentFileUploadResponse
+        /// </returns>
+        public CommitAgentFileUploadResponse CommitAgentFileUploadWithOptions(string workspaceId, string agentId, string uploadId, CommitAgentFileUploadRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CommitAgentFileUploadShrinkRequest request = new CommitAgentFileUploadShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CommitAgentFileUpload",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/uploads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(uploadId) + "/commit",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CommitAgentFileUploadResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CommitAgentFileUploadRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CommitAgentFileUploadResponse
+        /// </returns>
+        public async Task<CommitAgentFileUploadResponse> CommitAgentFileUploadWithOptionsAsync(string workspaceId, string agentId, string uploadId, CommitAgentFileUploadRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CommitAgentFileUploadShrinkRequest request = new CommitAgentFileUploadShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CommitAgentFileUpload",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/uploads/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(uploadId) + "/commit",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CommitAgentFileUploadResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CommitAgentFileUploadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CommitAgentFileUploadResponse
+        /// </returns>
+        public CommitAgentFileUploadResponse CommitAgentFileUpload(string workspaceId, string agentId, string uploadId, CommitAgentFileUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CommitAgentFileUploadWithOptions(workspaceId, agentId, uploadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Verifies the staged files in the current session and processes the publish request, returning 202 and the original task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CommitAgentFileUploadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CommitAgentFileUploadResponse
+        /// </returns>
+        public async Task<CommitAgentFileUploadResponse> CommitAgentFileUploadAsync(string workspaceId, string agentId, string uploadId, CommitAgentFileUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CommitAgentFileUploadWithOptionsAsync(workspaceId, agentId, uploadId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, an actual size of 1 byte to 50 MiB, and the content type. By using the metadata and chunking configuration saved during acceptance, the system enters the pending state through a compare-and-swap (CAS) operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict and does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete operation.</para>
         /// </summary>
         /// 
@@ -1204,6 +1720,564 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await ConvertMcpToFreeEditWithOptionsAsync(workspaceId, mcpServerId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an agent file directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a subdirectory in the selected parent directory.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAgentDirectoryRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentDirectoryResponse
+        /// </returns>
+        public CreateAgentDirectoryResponse CreateAgentDirectoryWithOptions(string workspaceId, string agentId, CreateAgentDirectoryRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAgentDirectoryShrinkRequest request = new CreateAgentDirectoryShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAgentDirectory",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/directories",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAgentDirectoryResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an agent file directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a subdirectory in the selected parent directory.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAgentDirectoryRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentDirectoryResponse
+        /// </returns>
+        public async Task<CreateAgentDirectoryResponse> CreateAgentDirectoryWithOptionsAsync(string workspaceId, string agentId, CreateAgentDirectoryRequest tmpReq, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAgentDirectoryShrinkRequest request = new CreateAgentDirectoryShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAgentDirectory",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/directories",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAgentDirectoryResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an agent file directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a subdirectory in the selected parent directory.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAgentDirectoryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentDirectoryResponse
+        /// </returns>
+        public CreateAgentDirectoryResponse CreateAgentDirectory(string workspaceId, string agentId, CreateAgentDirectoryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateAgentDirectoryWithOptions(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an agent file directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a subdirectory in the selected parent directory.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAgentDirectoryRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentDirectoryResponse
+        /// </returns>
+        public async Task<CreateAgentDirectoryResponse> CreateAgentDirectoryAsync(string workspaceId, string agentId, CreateAgentDirectoryRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateAgentDirectoryWithOptionsAsync(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Requests the download of agent files.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAgentFileDownloadRequest
+        /// </param>
+        /// <param name="headers">
+        /// CreateAgentFileDownloadHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentFileDownloadResponse
+        /// </returns>
+        public CreateAgentFileDownloadResponse CreateAgentFileDownloadWithOptions(string workspaceId, string agentId, CreateAgentFileDownloadRequest tmpReq, CreateAgentFileDownloadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAgentFileDownloadShrinkRequest request = new CreateAgentFileDownloadShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.IdempotencyKey))
+            {
+                realHeaders["Idempotency-Key"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.IdempotencyKey);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAgentFileDownload",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/downloads",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAgentFileDownloadResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Requests the download of agent files.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAgentFileDownloadRequest
+        /// </param>
+        /// <param name="headers">
+        /// CreateAgentFileDownloadHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentFileDownloadResponse
+        /// </returns>
+        public async Task<CreateAgentFileDownloadResponse> CreateAgentFileDownloadWithOptionsAsync(string workspaceId, string agentId, CreateAgentFileDownloadRequest tmpReq, CreateAgentFileDownloadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAgentFileDownloadShrinkRequest request = new CreateAgentFileDownloadShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.IdempotencyKey))
+            {
+                realHeaders["Idempotency-Key"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.IdempotencyKey);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAgentFileDownload",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/downloads",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAgentFileDownloadResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Requests the download of agent files.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAgentFileDownloadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentFileDownloadResponse
+        /// </returns>
+        public CreateAgentFileDownloadResponse CreateAgentFileDownload(string workspaceId, string agentId, CreateAgentFileDownloadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            CreateAgentFileDownloadHeaders headers = new CreateAgentFileDownloadHeaders();
+            return CreateAgentFileDownloadWithOptions(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Requests the download of agent files.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the download URL directly for a single file. Returns a 202 status code and an archive task ID for a directory or multiple selections.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAgentFileDownloadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentFileDownloadResponse
+        /// </returns>
+        public async Task<CreateAgentFileDownloadResponse> CreateAgentFileDownloadAsync(string workspaceId, string agentId, CreateAgentFileDownloadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            CreateAgentFileDownloadHeaders headers = new CreateAgentFileDownloadHeaders();
+            return await CreateAgentFileDownloadWithOptionsAsync(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initiates an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAgentFileUploadRequest
+        /// </param>
+        /// <param name="headers">
+        /// CreateAgentFileUploadHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentFileUploadResponse
+        /// </returns>
+        public CreateAgentFileUploadResponse CreateAgentFileUploadWithOptions(string workspaceId, string agentId, CreateAgentFileUploadRequest tmpReq, CreateAgentFileUploadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAgentFileUploadShrinkRequest request = new CreateAgentFileUploadShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.IdempotencyKey))
+            {
+                realHeaders["Idempotency-Key"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.IdempotencyKey);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAgentFileUpload",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/uploads",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAgentFileUploadResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initiates an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// CreateAgentFileUploadRequest
+        /// </param>
+        /// <param name="headers">
+        /// CreateAgentFileUploadHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentFileUploadResponse
+        /// </returns>
+        public async Task<CreateAgentFileUploadResponse> CreateAgentFileUploadWithOptionsAsync(string workspaceId, string agentId, CreateAgentFileUploadRequest tmpReq, CreateAgentFileUploadHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            CreateAgentFileUploadShrinkRequest request = new CreateAgentFileUploadShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.IdempotencyKey))
+            {
+                realHeaders["Idempotency-Key"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.IdempotencyKey);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAgentFileUpload",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/uploads",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAgentFileUploadResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initiates an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAgentFileUploadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentFileUploadResponse
+        /// </returns>
+        public CreateAgentFileUploadResponse CreateAgentFileUpload(string workspaceId, string agentId, CreateAgentFileUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            CreateAgentFileUploadHeaders headers = new CreateAgentFileUploadHeaders();
+            return CreateAgentFileUploadWithOptions(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Initiates an agent file upload.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>After the entire batch is successfully validated and pre-allocated, returns an independent upload session, task, and temporary upload credentials for each file.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// CreateAgentFileUploadRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentFileUploadResponse
+        /// </returns>
+        public async Task<CreateAgentFileUploadResponse> CreateAgentFileUploadAsync(string workspaceId, string agentId, CreateAgentFileUploadRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            CreateAgentFileUploadHeaders headers = new CreateAgentFileUploadHeaders();
+            return await CreateAgentFileUploadWithOptionsAsync(workspaceId, agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -7056,12 +8130,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
         /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
@@ -7120,12 +8194,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
         /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
@@ -7184,12 +8258,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
         /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
@@ -7209,12 +8283,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.</para>
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates an AgentCore workspace as a resource scope to organize agents, models, MCP services, and collaboration configurations.
+        /// <para>Creates an AgentCore workspace as a resource scope for organizing agents, models, MCP services, and collaboration configurations.
         /// After the workspace is created, you can use the returned workspace ID to call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetWorkspace">GetWorkspace</a> to query the details, and then manage agents and associated resources in the workspace. For network configuration fields and their dependencies, see the request parameters table.</para>
         /// </description>
         /// 
@@ -7692,6 +8766,198 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await DeleteAccessApplicationWithOptionsAsync(workspaceId, applicationId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an agent file or directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// DeleteAgentFilesRequest
+        /// </param>
+        /// <param name="headers">
+        /// DeleteAgentFilesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAgentFilesResponse
+        /// </returns>
+        public DeleteAgentFilesResponse DeleteAgentFilesWithOptions(string workspaceId, string agentId, DeleteAgentFilesRequest tmpReq, DeleteAgentFilesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            DeleteAgentFilesShrinkRequest request = new DeleteAgentFilesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.IdempotencyKey))
+            {
+                realHeaders["Idempotency-Key"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.IdempotencyKey);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAgentFiles",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/deletions",
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAgentFilesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an agent file or directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="tmpReq">
+        /// DeleteAgentFilesRequest
+        /// </param>
+        /// <param name="headers">
+        /// DeleteAgentFilesHeaders
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAgentFilesResponse
+        /// </returns>
+        public async Task<DeleteAgentFilesResponse> DeleteAgentFilesWithOptionsAsync(string workspaceId, string agentId, DeleteAgentFilesRequest tmpReq, DeleteAgentFilesHeaders headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(tmpReq);
+            DeleteAgentFilesShrinkRequest request = new DeleteAgentFilesShrinkRequest();
+            AlibabaCloud.OpenApiUtil.Client.Convert(tmpReq, request);
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.Body))
+            {
+                request.BodyShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.Body, "body", "json");
+            }
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BodyShrink))
+            {
+                body["body"] = request.BodyShrink;
+            }
+            Dictionary<string, string> realHeaders = new Dictionary<string, string>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.CommonHeaders))
+            {
+                realHeaders = headers.CommonHeaders;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(headers.IdempotencyKey))
+            {
+                realHeaders["Idempotency-Key"] = AlibabaCloud.TeaUtil.Common.ToJSONString(headers.IdempotencyKey);
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = realHeaders,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAgentFiles",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/deletions",
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAgentFilesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an agent file or directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteAgentFilesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAgentFilesResponse
+        /// </returns>
+        public DeleteAgentFilesResponse DeleteAgentFiles(string workspaceId, string agentId, DeleteAgentFilesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            DeleteAgentFilesHeaders headers = new DeleteAgentFilesHeaders();
+            return DeleteAgentFilesWithOptions(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes an agent file or directory.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Deleting a directory includes all its descendants. Synchronous completion returns itemized results, while asynchronous processing returns a 202 status code and a task ID.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DeleteAgentFilesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAgentFilesResponse
+        /// </returns>
+        public async Task<DeleteAgentFilesResponse> DeleteAgentFilesAsync(string workspaceId, string agentId, DeleteAgentFilesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            DeleteAgentFilesHeaders headers = new DeleteAgentFilesHeaders();
+            return await DeleteAgentFilesWithOptionsAsync(workspaceId, agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -11779,7 +13045,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</para>
+        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11824,7 +13090,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</para>
+        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11869,7 +13135,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</para>
+        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11893,7 +13159,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, ongoing deployments, release operations, or cache replication tasks. If dependencies exist, the corresponding conflicts are returned. A successful operation removes only the configuration of the current workspace.</para>
+        /// <para>Before deletion, the system rechecks running versions, submitted versions that still depend on the configuration, in-flight deployments, release operations, or cache replication tasks. If dependencies exist, corresponding conflicts are returned. Upon success, only the configuration of the current workspace is removed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13732,6 +14998,464 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await GetAgentCodePackageUploadUrlWithOptionsAsync(workspaceId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the text file of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the text of the specified file and indicates whether the content is truncated.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFilePreviewRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFilePreviewResponse
+        /// </returns>
+        public GetAgentFilePreviewResponse GetAgentFilePreviewWithOptions(string workspaceId, string agentId, GetAgentFilePreviewRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Path))
+            {
+                query["path"] = request.Path;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentFilePreview",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/preview",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentFilePreviewResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the text file of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the text of the specified file and indicates whether the content is truncated.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFilePreviewRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFilePreviewResponse
+        /// </returns>
+        public async Task<GetAgentFilePreviewResponse> GetAgentFilePreviewWithOptionsAsync(string workspaceId, string agentId, GetAgentFilePreviewRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Path))
+            {
+                query["path"] = request.Path;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentFilePreview",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/preview",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentFilePreviewResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the text file of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the text of the specified file and indicates whether the content is truncated.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFilePreviewRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFilePreviewResponse
+        /// </returns>
+        public GetAgentFilePreviewResponse GetAgentFilePreview(string workspaceId, string agentId, GetAgentFilePreviewRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetAgentFilePreviewWithOptions(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Previews the text file of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the text of the specified file and indicates whether the content is truncated.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFilePreviewRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFilePreviewResponse
+        /// </returns>
+        public async Task<GetAgentFilePreviewResponse> GetAgentFilePreviewAsync(string workspaceId, string agentId, GetAgentFilePreviewRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetAgentFilePreviewWithOptionsAsync(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries an agent file task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFileTaskRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFileTaskResponse
+        /// </returns>
+        public GetAgentFileTaskResponse GetAgentFileTaskWithOptions(string workspaceId, string agentId, string taskId, GetAgentFileTaskRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentFileTask",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/tasks/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(taskId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentFileTaskResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries an agent file task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFileTaskRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFileTaskResponse
+        /// </returns>
+        public async Task<GetAgentFileTaskResponse> GetAgentFileTaskWithOptionsAsync(string workspaceId, string agentId, string taskId, GetAgentFileTaskRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentFileTask",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/tasks/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(taskId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentFileTaskResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries an agent file task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFileTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFileTaskResponse
+        /// </returns>
+        public GetAgentFileTaskResponse GetAgentFileTask(string workspaceId, string agentId, string taskId, GetAgentFileTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetAgentFileTaskWithOptions(workspaceId, agentId, taskId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries an agent file task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns the upload progress, archive download URL, or item-by-item deletion results based on the task type.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFileTaskRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFileTaskResponse
+        /// </returns>
+        public async Task<GetAgentFileTaskResponse> GetAgentFileTaskAsync(string workspaceId, string agentId, string taskId, GetAgentFileTaskRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetAgentFileTaskWithOptionsAsync(workspaceId, agentId, taskId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the file space usage of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFileUsageRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFileUsageResponse
+        /// </returns>
+        public GetAgentFileUsageResponse GetAgentFileUsageWithOptions(string workspaceId, string agentId, GetAgentFileUsageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentFileUsage",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/usage",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentFileUsageResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the file space usage of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFileUsageRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFileUsageResponse
+        /// </returns>
+        public async Task<GetAgentFileUsageResponse> GetAgentFileUsageWithOptionsAsync(string workspaceId, string agentId, GetAgentFileUsageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentFileUsage",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/usage",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentFileUsageResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the file space usage of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFileUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFileUsageResponse
+        /// </returns>
+        public GetAgentFileUsageResponse GetAgentFileUsage(string workspaceId, string agentId, GetAgentFileUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the file space usage of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Retrieves the latest capacity snapshot, reserved bytes, and currently allowed operations.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// GetAgentFileUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentFileUsageResponse
+        /// </returns>
+        public async Task<GetAgentFileUsageResponse> GetAgentFileUsageAsync(string workspaceId, string agentId, GetAgentFileUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetAgentFileUsageWithOptionsAsync(workspaceId, agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -22122,6 +23846,204 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Lists the file directory of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists only the direct children of the specified directory and returns the total number of filtered items.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAgentFileEntriesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentFileEntriesResponse
+        /// </returns>
+        public ListAgentFileEntriesResponse ListAgentFileEntriesWithOptions(string workspaceId, string agentId, ListAgentFileEntriesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Directory))
+            {
+                query["directory"] = request.Directory;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Kind))
+            {
+                query["kind"] = request.Kind;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Skip))
+            {
+                query["skip"] = request.Skip;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentFileEntries",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/entries",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentFileEntriesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the file directory of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists only the direct children of the specified directory and returns the total number of filtered items.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAgentFileEntriesRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentFileEntriesResponse
+        /// </returns>
+        public async Task<ListAgentFileEntriesResponse> ListAgentFileEntriesWithOptionsAsync(string workspaceId, string agentId, ListAgentFileEntriesRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Directory))
+            {
+                query["directory"] = request.Directory;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Keyword))
+            {
+                query["keyword"] = request.Keyword;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Kind))
+            {
+                query["kind"] = request.Kind;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["maxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["nextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Skip))
+            {
+                query["skip"] = request.Skip;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentFileEntries",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/entries",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentFileEntriesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the file directory of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists only the direct children of the specified directory and returns the total number of filtered items.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAgentFileEntriesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentFileEntriesResponse
+        /// </returns>
+        public ListAgentFileEntriesResponse ListAgentFileEntries(string workspaceId, string agentId, ListAgentFileEntriesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListAgentFileEntriesWithOptions(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Lists the file directory of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Lists only the direct children of the specified directory and returns the total number of filtered items.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ListAgentFileEntriesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentFileEntriesResponse
+        /// </returns>
+        public async Task<ListAgentFileEntriesResponse> ListAgentFileEntriesAsync(string workspaceId, string agentId, ListAgentFileEntriesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListAgentFileEntriesWithOptionsAsync(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the IM channels of a specified agent.</para>
         /// </summary>
         /// 
@@ -29579,7 +31501,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
+        /// <para>Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29634,7 +31556,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
+        /// <para>Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29689,7 +31611,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
+        /// <para>Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29713,7 +31635,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Calculates statistics based on running versions, deduplicates the results by agentId, stably sorts them, and paginates the output. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
+        /// <para>Collects statistics based on running versions, deduplicates by agentId, stably sorts, and then paginates the results. The current role, complete set, and pagination cursor correspond to the same snapshot.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29732,12 +31654,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</para>
+        /// <para>Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</para>
+        /// <para>Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29791,12 +31713,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</para>
+        /// <para>Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</para>
+        /// <para>Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29850,12 +31772,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</para>
+        /// <para>Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</para>
+        /// <para>Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29874,12 +31796,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query on the cross-account ACR Enterprise Edition instances and their pull roles configured for the current workspace.</para>
+        /// <para>Performs a paged query to retrieve the cross-account ACR Enterprise instances and their pull roles configured in the current workspace with paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Searches the current workspace by instance name, instance ID, or role ARN, filters all matching items, and then paginates the results.</para>
+        /// <para>Searches the current workspace by instance name, ID, or role ARN, filters all matching items, and then paginates the results.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -29898,17 +31820,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</para>
+        /// <para>Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.</para>
+        /// <para>Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>nameLike</c> for fuzzy filtering by name.</description></item>
-        /// <item><description>Use <c>maxResults</c> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
-        /// <item><description>Use <c>nextToken</c> to query the next page during paging, or use <c>skip</c> to skip a specified number of workspaces.
-        /// The list is arranged by creation order. By default, deleted workspaces with the <c>Deleted</c> status are not returned.</description></item>
+        /// <item><description>Use <c>nameLike</c> to filter workspaces by name using fuzzy match.</description></item>
+        /// <item><description>Use <c>maxResults</c> to set the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
+        /// <item><description>Use <c>nextToken</c> to query the next page, or use <c>skip</c> to skip a specified number of workspaces.
+        /// The list is sorted by creation time. By default, deleted workspaces with the <c>Deleted</c> status are not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29963,17 +31885,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</para>
+        /// <para>Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.</para>
+        /// <para>Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>nameLike</c> for fuzzy filtering by name.</description></item>
-        /// <item><description>Use <c>maxResults</c> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
-        /// <item><description>Use <c>nextToken</c> to query the next page during paging, or use <c>skip</c> to skip a specified number of workspaces.
-        /// The list is arranged by creation order. By default, deleted workspaces with the <c>Deleted</c> status are not returned.</description></item>
+        /// <item><description>Use <c>nameLike</c> to filter workspaces by name using fuzzy match.</description></item>
+        /// <item><description>Use <c>maxResults</c> to set the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
+        /// <item><description>Use <c>nextToken</c> to query the next page, or use <c>skip</c> to skip a specified number of workspaces.
+        /// The list is sorted by creation time. By default, deleted workspaces with the <c>Deleted</c> status are not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30028,17 +31950,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</para>
+        /// <para>Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.</para>
+        /// <para>Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>nameLike</c> for fuzzy filtering by name.</description></item>
-        /// <item><description>Use <c>maxResults</c> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
-        /// <item><description>Use <c>nextToken</c> to query the next page during paging, or use <c>skip</c> to skip a specified number of workspaces.
-        /// The list is arranged by creation order. By default, deleted workspaces with the <c>Deleted</c> status are not returned.</description></item>
+        /// <item><description>Use <c>nameLike</c> to filter workspaces by name using fuzzy match.</description></item>
+        /// <item><description>Use <c>maxResults</c> to set the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
+        /// <item><description>Use <c>nextToken</c> to query the next page, or use <c>skip</c> to skip a specified number of workspaces.
+        /// The list is sorted by creation time. By default, deleted workspaces with the <c>Deleted</c> status are not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30058,17 +31980,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query of workspaces under the current tenant. By default, the list does not return soft-deleted records with the Deleted status, and the server performs stable sorting of the results by creation order during paging.</para>
+        /// <para>Queries the workspaces under the current tenant by using paging. By default, the list does not return soft-deleted records with the Deleted status, and the results are stably sorted by the server in creation order.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query of workspaces accessible to the current account for selecting a workspace or viewing a workspace overview.</para>
+        /// <para>Queries the workspaces accessible to the current account by using paging for workspace selection or workspace overview.</para>
         /// <list type="bullet">
-        /// <item><description>Use <c>nameLike</c> for fuzzy filtering by name.</description></item>
-        /// <item><description>Use <c>maxResults</c> to configure the Settings for the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
-        /// <item><description>Use <c>nextToken</c> to query the next page during paging, or use <c>skip</c> to skip a specified number of workspaces.
-        /// The list is arranged by creation order. By default, deleted workspaces with the <c>Deleted</c> status are not returned.</description></item>
+        /// <item><description>Use <c>nameLike</c> to filter workspaces by name using fuzzy match.</description></item>
+        /// <item><description>Use <c>maxResults</c> to set the number of entries per page. If this parameter is omitted or set to <c>0</c>, the default value is 20.</description></item>
+        /// <item><description>Use <c>nextToken</c> to query the next page, or use <c>skip</c> to skip a specified number of workspaces.
+        /// The list is sorted by creation time. By default, deleted workspaces with the <c>Deleted</c> status are not returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -31464,6 +33386,156 @@ namespace AlibabaCloud.SDK.AgentCore20260804
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await RedraftSkillVersionWithOptionsAsync(workspaceId, skillName, skillVersion, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Refreshes the file space usage of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RefreshAgentFileUsageRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RefreshAgentFileUsageResponse
+        /// </returns>
+        public RefreshAgentFileUsageResponse RefreshAgentFileUsageWithOptions(string workspaceId, string agentId, RefreshAgentFileUsageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RefreshAgentFileUsage",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/usage/refresh",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RefreshAgentFileUsageResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Refreshes the file space usage of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RefreshAgentFileUsageRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RefreshAgentFileUsageResponse
+        /// </returns>
+        public async Task<RefreshAgentFileUsageResponse> RefreshAgentFileUsageWithOptionsAsync(string workspaceId, string agentId, RefreshAgentFileUsageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ServiceEndpointId))
+            {
+                query["serviceEndpointId"] = request.ServiceEndpointId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RefreshAgentFileUsage",
+                Version = "2026-08-04",
+                Protocol = "HTTPS",
+                Pathname = "/workspaces/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(workspaceId) + "/agents/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(agentId) + "/file-space/usage/refresh",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RefreshAgentFileUsageResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Refreshes the file space usage of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RefreshAgentFileUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RefreshAgentFileUsageResponse
+        /// </returns>
+        public RefreshAgentFileUsageResponse RefreshAgentFileUsage(string workspaceId, string agentId, RefreshAgentFileUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return RefreshAgentFileUsageWithOptions(workspaceId, agentId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Refreshes the file space usage of an agent.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Returns HTTP 202 and a refresh ID. Use the capacity query API to retrieve the refresh results.</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// RefreshAgentFileUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RefreshAgentFileUsageResponse
+        /// </returns>
+        public async Task<RefreshAgentFileUsageResponse> RefreshAgentFileUsageAsync(string workspaceId, string agentId, RefreshAgentFileUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await RefreshAgentFileUsageWithOptionsAsync(workspaceId, agentId, request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -39316,12 +41388,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</para>
+        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c> and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
+        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+        /// The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c> and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -39379,12 +41452,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</para>
+        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c> and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
+        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+        /// The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c> and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -39442,12 +41516,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</para>
+        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c> and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
+        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+        /// The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c> and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39466,12 +41541,13 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. The Status, TenantId, and RegionId fields are maintained by the server and cannot be modified through this operation.</para>
+        /// <para>Updates the name or network configuration of a workspace. Only workspaces in the Initialized state can be updated. Status, TenantId, and RegionId are maintained by the server and cannot be modified through this operation.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents. The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c> and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
+        /// <para>Modifies the name or network configuration of a workspace to adjust workspace information and the private network access environment for agents.
+        /// The workspace must be in the <c>Initialized</c> state. To enable VPC networking, set <c>Enabled</c> in the network configuration to <c>true</c> and provide both <c>VpcId</c> and at least one <c>VSwitchIds</c>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39490,12 +41566,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</para>
+        /// <para>Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
+        /// <para>Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -39547,12 +41623,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</para>
+        /// <para>Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
+        /// <para>Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -39604,12 +41680,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</para>
+        /// <para>Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
+        /// <para>Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -39628,12 +41704,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Replaces the pull role by using the confirmed list of associated agents. Reconfirmation is required if the role or the list changes.</para>
+        /// <para>Replaces the pull role by using the confirmed list of associated agents. Re-confirmation is required if the role or the list changes.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Validates that the target role can access the instance. During write operations, it atomically verifies the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
+        /// <para>Verifies that the target role can access the instance. During write operations, it atomically checks the role revision and the complete set of agent IDs corresponding to the impactToken. If either changes, a 409 error is returned and the effective role is retained. If both change, AcrConfigRoleChanged is returned with higher priority. After the role takes effect, subsequent pulls and newly created cache replication tasks use the new role. Existing replication tasks continue to use the role from their startup time, and the image digest of the agent version remains unchanged.</para>
         /// </description>
         /// 
         /// <param name="request">

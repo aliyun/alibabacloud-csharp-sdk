@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateWorkspaceCrossAccountAcrConfigRequest : TeaModel {
         /// <summary>
-        /// <para>Specify the new RAM pull role ARN and pass the impactToken obtained when the user confirms the list of associated agents. This credential must be provided even if the list is empty.</para>
+        /// <para>Specifies the new RAM pull role ARN and the impactToken obtained when the user confirms the list of associated agents. This credential is required even if the list is empty.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("body")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public UpdateWorkspaceCrossAccountAcrConfigRequestBody Body { get; set; }
         public class UpdateWorkspaceCrossAccountAcrConfigRequestBody : TeaModel {
             /// <summary>
-            /// <para>The original credential obtained from the associated agent list during user confirmation. This parameter is required even if the number of associated agents is zero.</para>
+            /// <para>The original credential obtained from the associated agent list upon user confirmation. This parameter is required even if the number of associated agents is zero.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

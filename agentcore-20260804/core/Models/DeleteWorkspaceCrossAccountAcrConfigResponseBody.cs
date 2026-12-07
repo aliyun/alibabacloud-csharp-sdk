@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Null when the deletion is successful.</para>
+        /// <para>The value is null upon successful deletion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>

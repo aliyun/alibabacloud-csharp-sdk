@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The cursor returned from the previous page. Omit this parameter for the first page and use the same query conditions for subsequent pages.</para>
+        /// <para>The cursor returned from the previous page. Omit this parameter for the first page, and use the same query conditions for the next page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>opaque-cursor</para>

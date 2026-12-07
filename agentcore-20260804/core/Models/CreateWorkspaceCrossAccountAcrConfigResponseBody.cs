@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The saved cross-account Container Registry configuration for the workspace.</para>
+        /// <para>The saved cross-account ACR configuration for the workspace.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("data")]
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The Container Registry instance name.</para>
+            /// <para>The ACR instance name.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string PullRoleArn { get; set; }
 
             /// <summary>
-            /// <para>The number of agents that use this instance and have at least one running version in the current workspace. The count is deduplicated by agentId and includes agents that pull images directly and agents with caching enabled.</para>
+            /// <para>The number of agents that use this instance and have at least one running version in the current workspace. The count is deduplicated by agentId and includes agents that pull images directly and agents that have caching enabled.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>

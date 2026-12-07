@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateWorkspaceShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The request body for updating a workspace.</para>
+        /// <para>The update workspace request body.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

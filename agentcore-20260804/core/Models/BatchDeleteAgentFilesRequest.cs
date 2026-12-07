@@ -1,0 +1,66 @@
+// This file is auto-generated, don't edit it. Thanks.
+
+using System;
+using System.Collections.Generic;
+using System.IO;
+
+using Tea;
+
+namespace AlibabaCloud.SDK.AgentCore20260804.Models
+{
+    public class BatchDeleteAgentFilesRequest : TeaModel {
+        /// <summary>
+        /// <para>The request parameters for deleting agent files or directories.</para>
+        /// <para>This parameter is required.</para>
+        /// </summary>
+        [NameInMap("body")]
+        [Validation(Required=false)]
+        public BatchDeleteAgentFilesRequestBody Body { get; set; }
+        public class BatchDeleteAgentFilesRequestBody : TeaModel {
+            /// <summary>
+            /// <para>The items selected for this operation. At least one item is required. If a directory is selected, all its descendants are included.</para>
+            /// <para>This parameter is required.</para>
+            /// </summary>
+            [NameInMap("items")]
+            [Validation(Required=false)]
+            public List<BatchDeleteAgentFilesRequestBodyItems> Items { get; set; }
+            public class BatchDeleteAgentFilesRequestBodyItems : TeaModel {
+                /// <summary>
+                /// <para>The type of the item. Valid values: FILE (file) and DIRECTORY (directory).</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>FILE</para>
+                /// </summary>
+                [NameInMap("kind")]
+                [Validation(Required=false)]
+                public string Kind { get; set; }
+
+                /// <summary>
+                /// <para>The path of the item in the selected file space. A directory path must end with a forward slash (/).</para>
+                /// <para>This parameter is required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>/data/notes.txt</para>
+                /// </summary>
+                [NameInMap("path")]
+                [Validation(Required=false)]
+                public string Path { get; set; }
+
+            }
+
+        }
+
+        /// <summary>
+        /// <para>The optional service endpoint ID. If omitted, the workspace of the current agent is selected. If specified, the file space of the endpoint is selected.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>se-example</para>
+        /// </summary>
+        [NameInMap("serviceEndpointId")]
+        [Validation(Required=false)]
+        public string ServiceEndpointId { get; set; }
+
+    }
+
+}
