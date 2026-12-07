@@ -102,6 +102,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             [Validation(Required=false)]
             public bool? DefaultRule { get; set; }
 
+            /// <term><b>Obsolete</b></term>
+            /// 
             /// <summary>
             /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
             /// 
@@ -110,6 +112,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// </summary>
             [NameInMap("EnableSmartRule")]
             [Validation(Required=false)]
+            [Obsolete]
             public bool? EnableSmartRule { get; set; }
 
             /// <summary>

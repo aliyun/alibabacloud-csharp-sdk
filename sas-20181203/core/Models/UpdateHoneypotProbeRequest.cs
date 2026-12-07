@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Arp { get; set; }
 
         /// <summary>
-        /// <para>The name of the probe.</para>
+        /// <para>The probe name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>svwsx-vpc-4430</para>
@@ -54,9 +54,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? Ping { get; set; }
 
         /// <summary>
-        /// <para>The ID of the probe.</para>
+        /// <para>The probe ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain the value.</para>
+        /// <para>You can call the <a href="~~ListHoneypotProbe~~">ListHoneypotProbe</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

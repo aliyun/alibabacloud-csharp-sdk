@@ -21,10 +21,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigId { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID of the member accounts in the resource folder.</para>
-        /// <remarks>
-        /// <para>You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The ID of the Alibaba Cloud account of the member accounts in the resource folder.
+        /// You can invoke the <a href="~~DescribeMonitorAccounts~~">DescribeMonitorAccounts</a> operation to obtain this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127608589417****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeVulNumStatisticsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The number of scanner application vulnerability records in the assets.</para>
+        /// <para>The number of records for scanner application vulnerabilities in the assets.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? AppNum { get; set; }
 
         /// <summary>
-        /// <para>The number of handled Web-CMS vulnerabilities.</para>
+        /// <para>The number of handled CMS vulnerabilities.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CmsDealedTotalNum { get; set; }
 
         /// <summary>
-        /// <para>The number of the Web-CMS vulnerability in the assets.</para>
+        /// <para>The number of Web-CMS vulnerability records in the assets.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? CmsNum { get; set; }
 
         /// <summary>
-        /// <para>The number of the Linux system vulnerability in the assets.</para>
+        /// <para>The number of Linux system vulnerability records in the assets.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? ScaNum { get; set; }
 
         /// <summary>
-        /// <para>The number of the Windows system vulnerability in the assets.</para>
+        /// <para>The number of Windows system vulnerability records in the assets.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -109,14 +109,17 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? VulAsapSum { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> This field is deprecated.</para>
+        /// <para><b>[Deprecated]</b></para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
         /// </summary>
         [NameInMap("VulDealedTotalNum")]
         [Validation(Required=false)]
+        [Obsolete]
         public int? VulDealedTotalNum { get; set; }
 
         /// <summary>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeBackupFilesRequest : TeaModel {
         /// <summary>
-        /// <para>The number of the page to return. Default value: <b>1</b>.</para>
+        /// <para>The number of the page to return. Default value: <b>1</b>, which indicates that the first page is returned.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The number of backup files to return on each page during paging. Default value: <b>10</b>, which indicates that 10 backup files are returned on each page.</para>
+        /// <para>The settings for the number of backup files to return on each page during paging in a paged query. Default value: <b>10</b>, which indicates that 10 backup files are returned on each page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The path of the backup file.</para>
+        /// <para>The path of the backup policy file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>“”</para>

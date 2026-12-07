@@ -159,6 +159,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? CurrentPage { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
         /// 
@@ -167,6 +169,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("GmtLast")]
         [Validation(Required=false)]
+        [Obsolete]
         public long? GmtLast { get; set; }
 
         /// <summary>

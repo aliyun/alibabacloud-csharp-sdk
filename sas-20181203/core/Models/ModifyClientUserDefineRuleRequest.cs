@@ -156,6 +156,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Platform { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para><b>[Deprecated]</b> The port number.</para>
         /// 
@@ -164,6 +166,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("Port")]
         [Validation(Required=false)]
+        [Obsolete]
         public int? Port { get; set; }
 
         /// <summary>

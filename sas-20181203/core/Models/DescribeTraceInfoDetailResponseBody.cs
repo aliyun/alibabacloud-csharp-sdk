@@ -136,6 +136,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 [Validation(Required=false)]
                 public string DisplayIcon { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b></para>
                 /// 
@@ -144,6 +146,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// </summary>
                 [NameInMap("DisplayTemplate")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string DisplayTemplate { get; set; }
 
                 /// <summary>
@@ -269,6 +272,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 [Validation(Required=false)]
                 public string RelationTypeId { get; set; }
 
+                /// <term><b>Obsolete</b></term>
+                /// 
                 /// <summary>
                 /// <para><b>[Deprecated]</b></para>
                 /// 
@@ -277,6 +282,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 /// </summary>
                 [NameInMap("ShowType")]
                 [Validation(Required=false)]
+                [Obsolete]
                 public string ShowType { get; set; }
 
             }

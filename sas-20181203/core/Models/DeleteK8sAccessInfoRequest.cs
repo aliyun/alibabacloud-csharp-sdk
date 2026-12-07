@@ -9,6 +9,8 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DeleteK8sAccessInfoRequest : TeaModel {
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
         /// 
@@ -17,8 +19,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("AliyunYundunGatewayApiName")]
         [Validation(Required=false)]
+        [Obsolete]
         public string AliyunYundunGatewayApiName { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
         /// 
@@ -27,8 +32,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("AliyunYundunGatewayPopName")]
         [Validation(Required=false)]
+        [Obsolete]
         public string AliyunYundunGatewayPopName { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
         /// 
@@ -37,10 +45,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("AliyunYundunGatewayProjectName")]
         [Validation(Required=false)]
+        [Obsolete]
         public string AliyunYundunGatewayProjectName { get; set; }
 
         /// <summary>
-        /// <para>The cluster ID. To delete multi-cloud installation information, you must specify both the ClusterId and Id parameters. If you omit this parameter, the legacy self-managed path is retained.</para>
+        /// <para>The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cf3824769c85441b4bf3****</para>

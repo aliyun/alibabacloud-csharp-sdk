@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <remarks>
         /// <para>You can call the <a href="~~DescribeGroupedContainerInstances~~">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
         /// </remarks>
-        /// <para>This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (ACK) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.</para>
+        /// <para>This parameter must be from an ACK cluster. You can call the DescribeClustersV1 operation of Container Service for Kubernetes (CS) to query existing clusters, or call the CreateCluster operation to create a cluster, and then call the DescribeGroupedContainerInstances operation of Security Center to obtain the ID of a managed cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -36,11 +36,12 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The list of destination objects. The metric descriptions are as follows:</para>
+        /// <para>The list of destination objects. The included metric descriptions are as follows:</para>
         /// <list type="bullet">
-        /// <item><description>targetId: The ID of the destination object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</description></item>
-        /// <item><description>ports: The list of destination port ranges.</description></item>
+        /// <item><description>targetId: the ID of the destination object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</description></item>
+        /// <item><description>ports: the list of destination port ranges.</description></item>
         /// </list>
+        /// <para>The value of this parameter is a JSON array character string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[
@@ -57,9 +58,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public Dictionary<string, object> DstTargetList { get; set; }
 
         /// <summary>
-        /// <para>The interception mode. Valid values:</para>
+        /// <para>The block mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>1</b>: Block Mode.</description></item>
+        /// <item><description><b>1</b>: Block mode.</description></item>
         /// <item><description><b>2</b>: Alert mode.</description></item>
         /// <item><description><b>3</b>: Allow mode.</description></item>
         /// </list>
@@ -95,7 +96,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the rule. Valid values:</para>
+        /// <para>Specifies whether the rule is enabled. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>0</b>: Disabled.</description></item>
         /// <item><description><b>1</b>: Enabled.</description></item>
@@ -112,7 +113,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The type of the rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>customize: user-defined rule</description></item>
+        /// <item><description>customize: custom rule.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -123,9 +124,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RuleType { get; set; }
 
         /// <summary>
-        /// <para>The source object. The metric description is as follows:</para>
+        /// <para>The source object. The included metric descriptions are as follows:</para>
         /// <list type="bullet">
-        /// <item><description>targetId: The ID of the source object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</description></item>
+        /// <item><description>targetId: the ID of the source object. You can invoke the <a href="~~ListInterceptionTargetPage~~">ListInterceptionTargetPage</a> operation to obtain this parameter.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

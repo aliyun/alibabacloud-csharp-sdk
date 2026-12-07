@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ConfigId { get; set; }
 
             /// <summary>
-            /// <para>The specific days of the month for reminders. Valid values: 1 to 31.</para>
+            /// <para>The specific days of the month for monthly reminders. Valid values: 1 to 31.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[1,2]</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string GmtModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the policy is the default policy.</para>
+            /// <para>Specifies whether the policy is the default policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string StrategyName { get; set; }
 
             /// <summary>
-            /// <para>Leave this parameter empty.</para>
+            /// <para>Do not specify this parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user</para>

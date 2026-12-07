@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeSoarPlaybookTaskDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the playbook.</para>
+        /// <para>The playbook ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/3000306.html">DescribePlaybooks</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/3000306.html">DescribePlaybooks</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? PlaybookId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vulnerability passed when creating the policy task.</para>
+        /// <para>The ID of the vulnerability that is passed when the policy task is created.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeVulList~~">DescribeVulList</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeVulList~~">DescribeVulList</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The UUID of the playbook task execution.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2627455.html">DescribeSoarRecords</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2627455.html">DescribeSoarRecords</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

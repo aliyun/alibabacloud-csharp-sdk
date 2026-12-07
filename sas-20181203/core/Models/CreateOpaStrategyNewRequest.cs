@@ -310,6 +310,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 
         }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
@@ -321,8 +323,11 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("ClusterId")]
         [Validation(Required=false)]
+        [Obsolete]
         public string ClusterId { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>The cluster name.</para>
         /// <remarks>
@@ -334,6 +339,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("ClusterName")]
         [Validation(Required=false)]
+        [Obsolete]
         public string ClusterName { get; set; }
 
         /// <summary>

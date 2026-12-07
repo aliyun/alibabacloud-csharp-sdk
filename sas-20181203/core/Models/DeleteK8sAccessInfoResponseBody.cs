@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The processing result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: Success.</description></item>
-        /// <item><description><b>false</b>: Failure.</description></item>
+        /// <item><description><b>true</b>: Succeeded.</description></item>
+        /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -39,6 +39,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? HealthTotal { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para><b>[Deprecated]</b> The total number of fixed baseline checks.</para>
         /// 
@@ -47,6 +49,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("HealthdealedTotal")]
         [Validation(Required=false)]
+        [Obsolete]
         public int? HealthdealedTotal { get; set; }
 
         /// <summary>
@@ -79,6 +82,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? HealthmediumTotal { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para><b>[Deprecated]</b> The number of baseline checks with urgent priority.</para>
         /// 
@@ -87,6 +92,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("HealthseriousTotal")]
         [Validation(Required=false)]
+        [Obsolete]
         public int? HealthseriousTotal { get; set; }
 
         /// <summary>
@@ -169,6 +175,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public int? SuspiciousdealedTotal { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para><b>[Deprecated]</b> The total number of security alerts.</para>
         /// 
@@ -177,6 +185,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("SuspicioushighTotal")]
         [Validation(Required=false)]
+        [Obsolete]
         public int? SuspicioushighTotal { get; set; }
 
         /// <summary>

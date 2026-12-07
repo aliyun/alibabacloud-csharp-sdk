@@ -9,6 +9,8 @@ using Tea;
 namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class DescribeGroupedTagsResponseBody : TeaModel {
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
         /// 
@@ -17,6 +19,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("Count")]
         [Validation(Required=false)]
+        [Obsolete]
         public int? Count { get; set; }
 
         /// <summary>

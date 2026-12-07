@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class EnableCustomInstanceBlockRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The IP address on the server for which to enable protection against brute-force attacks.</para>
+        /// <para>The IP address for which to enable protection against brute-force attacks on the server.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BlockIp { get; set; }
 
         /// <summary>
-        /// <para>The direction of the IP address blocked by the interception policy for brute-force attacks on the server. Valid values:</para>
+        /// <para>The direction of the IP address blocked by the blocking policy for brute-force attacks on the server. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>in</b>: inbound</description></item>
-        /// <item><description><b>out</b>: outbound</description></item>
+        /// <item><description><b>in</b>: Inbound.</description></item>
+        /// <item><description><b>out</b>: Outbound.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

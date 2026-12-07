@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>Configures the check policy by passing the regulation IDs.</para>
+        /// <para>Configures the check policy by using the specified regulation IDs.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the regulation IDs. If the ConfigStandardIds parameter is configured, this parameter does not take effect.</para>
         /// </remarks>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ConfigRequirementIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>Configures the check policy by passing the standard IDs.</para>
+        /// <para>Configures the check policy by using the specified standard IDs.</para>
         /// <remarks>
         /// <para>You can call the <a href="~~ListCheckResult~~">ListCheckResult</a> operation to obtain the standard IDs.</para>
         /// </remarks>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<int?> CycleDays { get; set; }
 
         /// <summary>
-        /// <para>The specific day of the month for reminders. Valid values: 1 to 31.</para>
+        /// <para>The specific days of the month for reminders. Valid values: 1 to 31.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[1,2]</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? EnableAddCheck { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable automatic periodic checks. Valid values:</para>
+        /// <para>Specifies whether to enable automatic periodic detection. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Enabled.</description></item>
         /// <item><description><b>false</b>: Disabled.</description></item>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The end time of policy execution.</para>
+        /// <para>The end time of the policy execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>32399</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of policy execution.</para>
+        /// <para>The start time of the policy execution.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25200</para>

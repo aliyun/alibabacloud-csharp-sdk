@@ -70,6 +70,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [Validation(Required=false)]
         public string Lang { get; set; }
 
+        /// <term><b>Obsolete</b></term>
+        /// 
         /// <summary>
         /// <para>The name of the middleware, database, or web service.</para>
         /// <remarks>
@@ -81,6 +83,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// </summary>
         [NameInMap("Name")]
         [Validation(Required=false)]
+        [Obsolete]
         public long? Name { get; set; }
 
         /// <summary>

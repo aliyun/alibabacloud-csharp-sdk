@@ -27,15 +27,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public DescribeEventOnStageResponseBodySecurityEventStageResponse SecurityEventStageResponse { get; set; }
         public class DescribeEventOnStageResponseBodySecurityEventStageResponse : TeaModel {
             /// <summary>
-            /// <para>The platforms supported by threat detection. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><b>container</b>: Container</description></item>
-            /// <item><description><b>linux</b>: Linux</description></item>
-            /// <item><description><b>windows</b>: Windows</description></item>
-            /// </list>
+            /// <para>The threat detection events supported in each attack stage. The key is the stage sequence number (incrementing from 1), and the value is a JSON string that maps tactics to event lists. Each event includes displayEventType, displayEventName, and stageSupportType (the platforms supported by the event: container, linux, or windows).</para>
             /// 
             /// <b>Example:</b>
-            /// <para>container</para>
+            /// <para>{&quot;1&quot;:&quot;{}&quot;}</para>
             /// </summary>
             [NameInMap("SecurityEventOnStag")]
             [Validation(Required=false)]

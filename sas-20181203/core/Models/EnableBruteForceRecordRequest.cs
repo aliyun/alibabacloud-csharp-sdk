@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class EnableBruteForceRecordRequest : TeaModel {
         /// <summary>
-        /// <para>The IP address that is specified in the policy.</para>
+        /// <para>The IP address blocked to prevent brute-force attacks.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string BlockIp { get; set; }
 
         /// <summary>
-        /// <para>The traffic direction that is specified in the policy. Valid values:</para>
+        /// <para>The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>in</b>: inbound</description></item>
-        /// <item><description><b>out</b>: outbound</description></item>
+        /// <item><description><b>in</b>: Inbound.</description></item>
+        /// <item><description><b>out</b>: Outbound.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,9 +35,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Bound { get; set; }
 
         /// <summary>
-        /// <para>The ID of the policy that you want to enable.</para>
+        /// <para>The ID of the blocking record for brute-force attacks to be enabled.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> operation to query the IDs of policies.</para>
+        /// <para>This parameter must be the ID of a system-generated blocking record returned by <a href="~~DescribeBruteForceRecords~~">DescribeBruteForceRecords</a> and does not apply to custom blocking records returned by <a href="~~DescribeCustomBlockRecords~~">DescribeCustomBlockRecords</a>. For custom blocking records, use the <a href="~~EnableCustomBlockRecord~~">EnableCustomBlockRecord</a> operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the server.</para>
+        /// <para>The UUID of the server to which the brute-force attacks prevention rule applies.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
