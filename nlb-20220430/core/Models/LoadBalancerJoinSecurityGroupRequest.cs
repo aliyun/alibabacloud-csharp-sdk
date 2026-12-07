@@ -11,9 +11,9 @@ namespace AlibabaCloud.SDK.Nlb20220430.Models
     public class LoadBalancerJoinSecurityGroupRequest : TeaModel {
         /// <summary>
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the token. Ensure that the token is unique among different requests. The client token can contain only ASCII characters.</para>
+        /// <para>You can generate a parameter value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.</para>
         /// <remarks>
-        /// <para> If you do not specify this parameter, the system uses the <b>request ID</b> as the <b>client token</b>. The <b>request ID</b> is different for each request.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request is different.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -24,10 +24,10 @@ namespace AlibabaCloud.SDK.Nlb20220430.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run, without sending the actual request. Valid values:</para>
+        /// <para>Specifies whether to only precheck the request. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: prechecks the request without performing the operation. The system checks the required parameters, request syntax, and limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the <c>DryRunOperation</c> error code is returned.</description></item>
-        /// <item><description><b>false</b> (default): performs a dry run and sends the actual request. If the request passes the dry run, a 2xx HTTP status code is returned and the operation is performed.</description></item>
+        /// <item><description><b>true</b>: The system checks the request but does not associate the security group with the instance. The system checks items such as whether required parameters are specified, the request format, and service limits. If the request fails the check, the system returns an error. If the request passes the check, the system returns the error code DryRunOperation.</description></item>
+        /// <item><description><b>false</b> (default): The system sends a normal request. If the request passes the check, the system returns an HTTP 2xx status code and performs the operation.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Nlb20220430.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>The ID of the NLB instance which you want to add to a security group.</para>
+        /// <para>The ID of the Network Load Balancing (NLB) instance to which you want to attach the security group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -49,8 +49,8 @@ namespace AlibabaCloud.SDK.Nlb20220430.Models
         public string LoadBalancerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the NLB instance.</para>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/443657.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The region ID of the Network Load Balancing (NLB) instance.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/443657.html">DescribeRegions</a> operation to query region IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Nlb20220430.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The security group ID of the instance.</para>
+        /// <para>The IDs of the security groups.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("SecurityGroupIds")]

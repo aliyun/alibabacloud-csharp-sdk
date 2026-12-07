@@ -5490,18 +5490,17 @@ namespace AlibabaCloud.SDK.Nlb20220430
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates a security group with a Network Load Balancer (NLB) instance.</para>
+        /// <para>Attaches an existing security group to a Network Load Balancing (NLB) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Make sure that you have created a security group. For more information about how to create a security group, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</para>
         /// <list type="bullet">
-        /// <item><description>An NLB instance can be associated with up to four security groups.</description></item>
-        /// <item><description>You can query the security groups that are associated with an NLB instance by calling the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation.</description></item>
-        /// <item><description>LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the status of a task.<list type="bullet">
-        /// <item><description>If the task is in the <b>Succeeded</b> state, the security group is associated.</description></item>
-        /// <item><description>If the task is in the <b>Processing</b> state, the security group is being associated. In this case, you can perform only query operations.</description></item>
+        /// <item><description>Make sure that you have created a security group. For more information, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation to query the security groups attached to the instance.</description></item>
+        /// <item><description>LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the attachment status of the security group:<list type="bullet">
+        /// <item><description>If the task status is <b>Succeeded</b>, the security group is attached.</description></item>
+        /// <item><description>If the task status is <b>Processing</b>, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -5562,18 +5561,17 @@ namespace AlibabaCloud.SDK.Nlb20220430
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates a security group with a Network Load Balancer (NLB) instance.</para>
+        /// <para>Attaches an existing security group to a Network Load Balancing (NLB) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Make sure that you have created a security group. For more information about how to create a security group, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</para>
         /// <list type="bullet">
-        /// <item><description>An NLB instance can be associated with up to four security groups.</description></item>
-        /// <item><description>You can query the security groups that are associated with an NLB instance by calling the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation.</description></item>
-        /// <item><description>LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the status of a task.<list type="bullet">
-        /// <item><description>If the task is in the <b>Succeeded</b> state, the security group is associated.</description></item>
-        /// <item><description>If the task is in the <b>Processing</b> state, the security group is being associated. In this case, you can perform only query operations.</description></item>
+        /// <item><description>Make sure that you have created a security group. For more information, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation to query the security groups attached to the instance.</description></item>
+        /// <item><description>LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the attachment status of the security group:<list type="bullet">
+        /// <item><description>If the task status is <b>Succeeded</b>, the security group is attached.</description></item>
+        /// <item><description>If the task status is <b>Processing</b>, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -5634,18 +5632,17 @@ namespace AlibabaCloud.SDK.Nlb20220430
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates a security group with a Network Load Balancer (NLB) instance.</para>
+        /// <para>Attaches an existing security group to a Network Load Balancing (NLB) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Make sure that you have created a security group. For more information about how to create a security group, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</para>
         /// <list type="bullet">
-        /// <item><description>An NLB instance can be associated with up to four security groups.</description></item>
-        /// <item><description>You can query the security groups that are associated with an NLB instance by calling the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation.</description></item>
-        /// <item><description>LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the status of a task.<list type="bullet">
-        /// <item><description>If the task is in the <b>Succeeded</b> state, the security group is associated.</description></item>
-        /// <item><description>If the task is in the <b>Processing</b> state, the security group is being associated. In this case, you can perform only query operations.</description></item>
+        /// <item><description>Make sure that you have created a security group. For more information, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation to query the security groups attached to the instance.</description></item>
+        /// <item><description>LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the attachment status of the security group:<list type="bullet">
+        /// <item><description>If the task status is <b>Succeeded</b>, the security group is attached.</description></item>
+        /// <item><description>If the task status is <b>Processing</b>, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -5666,18 +5663,17 @@ namespace AlibabaCloud.SDK.Nlb20220430
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Associates a security group with a Network Load Balancer (NLB) instance.</para>
+        /// <para>Attaches an existing security group to a Network Load Balancing (NLB) instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  Make sure that you have created a security group. For more information about how to create a security group, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</para>
         /// <list type="bullet">
-        /// <item><description>An NLB instance can be associated with up to four security groups.</description></item>
-        /// <item><description>You can query the security groups that are associated with an NLB instance by calling the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation.</description></item>
-        /// <item><description>LoadBalancerJoinSecurityGroup is an asynchronous operation. After a request is sent, the system returns a request ID and runs the task in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the status of a task.<list type="bullet">
-        /// <item><description>If the task is in the <b>Succeeded</b> state, the security group is associated.</description></item>
-        /// <item><description>If the task is in the <b>Processing</b> state, the security group is being associated. In this case, you can perform only query operations.</description></item>
+        /// <item><description>Make sure that you have created a security group. For more information, see <a href="https://help.aliyun.com/document_detail/25553.html">CreateSecurityGroup</a>.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/214362.html">GetLoadBalancerAttribute</a> operation to query the security groups attached to the instance.</description></item>
+        /// <item><description>LoadBalancerJoinSecurityGroup is an asynchronous operation. The system returns a request ID, but the security group is not yet attached to the Network Load Balancing (NLB) instance. The attachment task is still running in the background. You can call the <a href="https://help.aliyun.com/document_detail/445904.html">GetJobStatus</a> operation to query the attachment status of the security group:<list type="bullet">
+        /// <item><description>If the task status is <b>Succeeded</b>, the security group is attached.</description></item>
+        /// <item><description>If the task status is <b>Processing</b>, the security group is being attached. In this state, you can only perform query operations and cannot perform other operations.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -7158,6 +7154,158 @@ namespace AlibabaCloud.SDK.Nlb20220430
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>UpdateAddressIpVersion</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAddressIpVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAddressIpVersionResponse
+        /// </returns>
+        public UpdateAddressIpVersionResponse UpdateAddressIpVersionWithOptions(UpdateAddressIpVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AddressIpVersion))
+            {
+                body["AddressIpVersion"] = request.AddressIpVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                body["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoadBalancerId))
+            {
+                body["LoadBalancerId"] = request.LoadBalancerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAddressIpVersion",
+                Version = "2022-04-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAddressIpVersionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>UpdateAddressIpVersion</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAddressIpVersionRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAddressIpVersionResponse
+        /// </returns>
+        public async Task<UpdateAddressIpVersionResponse> UpdateAddressIpVersionWithOptionsAsync(UpdateAddressIpVersionRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AddressIpVersion))
+            {
+                body["AddressIpVersion"] = request.AddressIpVersion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
+            {
+                body["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LoadBalancerId))
+            {
+                body["LoadBalancerId"] = request.LoadBalancerId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                body["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAddressIpVersion",
+                Version = "2022-04-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAddressIpVersionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>UpdateAddressIpVersion</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAddressIpVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAddressIpVersionResponse
+        /// </returns>
+        public UpdateAddressIpVersionResponse UpdateAddressIpVersion(UpdateAddressIpVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UpdateAddressIpVersionWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>UpdateAddressIpVersion</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAddressIpVersionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAddressIpVersionResponse
+        /// </returns>
+        public async Task<UpdateAddressIpVersionResponse> UpdateAddressIpVersionAsync(UpdateAddressIpVersionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UpdateAddressIpVersionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Updates the configuration of a Network Load Balancer (NLB) listener.</para>
         /// </summary>
         /// 
@@ -7806,8 +7954,15 @@ namespace AlibabaCloud.SDK.Nlb20220430
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>create operation</para>
+        /// <para>Enables or disables the deletion protection feature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/445873.html">GetLoadBalancerAttribute</a> operation to query the details about deletion protection and the configuration read-only mode.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateLoadBalancerProtectionRequest
@@ -7876,8 +8031,15 @@ namespace AlibabaCloud.SDK.Nlb20220430
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>create operation</para>
+        /// <para>Enables or disables the deletion protection feature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/445873.html">GetLoadBalancerAttribute</a> operation to query the details about deletion protection and the configuration read-only mode.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateLoadBalancerProtectionRequest
@@ -7946,8 +8108,15 @@ namespace AlibabaCloud.SDK.Nlb20220430
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>create operation</para>
+        /// <para>Enables or disables the deletion protection feature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/445873.html">GetLoadBalancerAttribute</a> operation to query the details about deletion protection and the configuration read-only mode.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateLoadBalancerProtectionRequest
@@ -7964,8 +8133,15 @@ namespace AlibabaCloud.SDK.Nlb20220430
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>create operation</para>
+        /// <para>Enables or disables the deletion protection feature.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/445873.html">GetLoadBalancerAttribute</a> operation to query the details about deletion protection and the configuration read-only mode.</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateLoadBalancerProtectionRequest

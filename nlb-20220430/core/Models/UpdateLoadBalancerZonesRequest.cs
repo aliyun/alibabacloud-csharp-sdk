@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Nlb20220430.Models
         /// <para>The client token used to ensure the idempotence of the request.</para>
         /// <para>You can use the client to generate the token. Ensure that the token is unique among different requests. Only ASCII characters are allowed.</para>
         /// <remarks>
-        /// <para>If you do not set this parameter, the value of <b>RequestId</b> is used.\<em>\</em>\<em>\</em> The value of <b>RequestId</b> is different for each request.</para>
+        /// <para>If you do not set this parameter, the value of <b>RequestId</b> is used.**** The value of <b>RequestId</b> is different for each request.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

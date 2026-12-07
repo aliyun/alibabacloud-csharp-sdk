@@ -1,3 +1,7 @@
+2026-12-07 Version: 4.2.0
+- Support API UpdateAddressIpVersion.
+
+
 2026-11-10 Version: 4.1.4
 - Update API CreateListener: add request parameters ProxyProtocolV2Config.Ppv2CnIdEnabled.
 - Update API GetListenerAttribute: add response parameters Body.ProxyProtocolV2Config.Ppv2CnIdEnabled.

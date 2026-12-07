@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Nlb20220430.Models
 
             /// <summary>
             /// <para>The health check path.</para>
-            /// <para>The path must be 1 to 80 characters in length. It can contain only letters, digits, the characters <c>-/.%?#&amp;=</c>, and extension characters <c>_;~!()*[]@$^:\\&quot;,+</c>. It must start with a forward slash (/).</para>
+            /// <para>The path must be 1 to 80 characters in length. It can contain only letters, digits, the characters <c>-/.%?#&amp;=</c>, and extension characters <c>_;~!()*[]@$^:\&quot;,+</c>. It must start with a forward slash (/).</para>
             /// <remarks>
             /// <para>This parameter takes effect only when <b>HealthCheckType</b> is set to <b>HTTP</b>.</para>
             /// </remarks>
