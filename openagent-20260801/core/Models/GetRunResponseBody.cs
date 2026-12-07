@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public GetRunResponseBodyData Data { get; set; }
         public class GetRunResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The time when the run was created, in ISO 8601 format.</para>
+            /// <para>The creation time of the run, in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-01T00:00:00Z</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                         public string ApprovalUrl { get; set; }
 
                         /// <summary>
-                        /// <para>Indicates whether it can be cancelled.</para>
+                        /// <para>Indicates whether the interrupt can be canceled.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>true</para>
@@ -179,7 +179,13 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                     public Dictionary<string, object> Metadata { get; set; }
 
                     /// <summary>
-                    /// <para>The interrupt reason. Valid values: <c>tool_call</c> (tool invocation requires handling), <c>input_required</c> (user input is required), <c>confirmation</c> (confirmation is required), and <c>out_of_band_approval</c> (waiting for out-of-band approval).</para>
+                    /// <para>The interrupt reason. Valid values:</para>
+                    /// <list type="bullet">
+                    /// <item><description><c>tool_call</c>: tool invoke processing required</description></item>
+                    /// <item><description><c>input_required</c>: user input required</description></item>
+                    /// <item><description><c>confirmation</c>: confirmation required</description></item>
+                    /// <item><description><c>out_of_band_approval</c>: out-of-band approval pending</description></item>
+                    /// </list>
                     /// 
                     /// <b>Example:</b>
                     /// <para>input_required</para>
@@ -189,7 +195,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                     public string Reason { get; set; }
 
                     /// <summary>
-                    /// <para>The JSON schema that the payload must conform to when resuming the interrupt.</para>
+                    /// <para>The JSON Schema that the payload must conform to when resuming the interrupt.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;region&quot;:{&quot;type&quot;:&quot;string&quot;}},&quot;required&quot;:[&quot;region&quot;]}</para>
@@ -199,7 +205,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                     public Dictionary<string, object> ResponseSchema { get; set; }
 
                     /// <summary>
-                    /// <para>The tool invocation ID.</para>
+                    /// <para>The tool invoke ID.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>tool_call_example_001</para>
@@ -211,7 +217,11 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
                 }
 
                 /// <summary>
-                /// <para>The outcome type. Valid values: <c>success</c> (successfully completed) and <c>interrupt</c> (waiting for interrupt handling).</para>
+                /// <para>The outcome type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description><c>success</c>: successfully completed</description></item>
+                /// <item><description><c>interrupt</c>: waiting for interrupt processing</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>interrupt</para>
@@ -243,7 +253,16 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>The run status. Valid values: <c>PENDING</c> (pending execution), <c>RUNNING</c> (running), <c>WAITING_USER</c> (waiting for interrupt handling), <c>COMPLETED</c> (completed), <c>FAILED</c> (failed), <c>CANCELLED</c> (cancelled), and <c>REJECTED</c> (rejected).</para>
+            /// <para>The run status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><c>PENDING</c>: pending execution</description></item>
+            /// <item><description><c>RUNNING</c>: running</description></item>
+            /// <item><description><c>WAITING_USER</c>: waiting for interrupt processing</description></item>
+            /// <item><description><c>COMPLETED</c>: completed</description></item>
+            /// <item><description><c>FAILED</c>: failed</description></item>
+            /// <item><description><c>CANCELLED</c>: canceled</description></item>
+            /// <item><description><c>REJECTED</c>: rejected</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETED</para>
@@ -253,7 +272,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the run was last updated, in ISO 8601 format.</para>
+            /// <para>The last update time of the run, in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-01T00:01:00Z</para>

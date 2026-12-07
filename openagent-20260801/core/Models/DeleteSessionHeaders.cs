@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>The idempotency key of the request. Subsequent calls after deletion, including those using the same key, return 404 Session.NotFound.</para>
+        /// <para>The idempotency key for the request. Subsequent calls after the session is deleted, including those using the same key, return a 404 Session.NotFound error.</para>
         /// 
         /// <b>Example:</b>
         /// <para>delete-session-example-001</para>

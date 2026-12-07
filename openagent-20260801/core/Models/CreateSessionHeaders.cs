@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>The request idempotency key. Use the same value and business parameters when you retry the same request.</para>
+        /// <para>The idempotency key for the request. Use the same value and business parameters when retrying the same request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>create-session-example-001</para>

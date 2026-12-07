@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public UpdateReadonlyModeResponseBodyData Data { get; set; }
         public class UpdateReadonlyModeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The configuration name. The value is fixed as readonly.</para>
+            /// <para>The configuration name. The value is fixed to readonly.</para>
             /// 
             /// <b>Example:</b>
             /// <para>readonly</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string ConfigName { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a configuration record already exists.</para>
+            /// <para>Indicates whether a configuration record exists.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string GmtUpdate { get; set; }
 
             /// <summary>
-            /// <para>The current effective configuration value. The value is returned as a string, either true or false.</para>
+            /// <para>The current effective configuration value, returned as a string of true or false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
             public string Value { get; set; }
 
             /// <summary>
-            /// <para>The type of the configuration value. For this operation, the value is BOOL.</para>
+            /// <para>The type of the configuration value. The value is BOOL for this operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>BOOL</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         }
 
         /// <summary>
-        /// <para>The request ID used to locate and troubleshoot issues.</para>
+        /// <para>The request ID, which is used to locate and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. A value of true indicates success.</para>
+        /// <para>Indicates whether the request was successful. A value of true indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

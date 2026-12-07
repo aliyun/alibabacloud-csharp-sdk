@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.OpenAgent20260801.Models
         public CreateSessionResponseBodyData Data { get; set; }
         public class CreateSessionResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The time when the session was created, in ISO 8601 format.</para>
+            /// <para>The session creation time in ISO 8601 format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-01T00:00:00Z</para>
