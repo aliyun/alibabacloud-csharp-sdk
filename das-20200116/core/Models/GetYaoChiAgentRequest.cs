@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetYaoChiAgentRequest : TeaModel {
         /// <summary>
-        /// <para>Optional. The additional information, which is a JSON string.</para>
+        /// <para>The additional information, which is a JSON string. This parameter is optional.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -19,6 +19,12 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         [Validation(Required=false)]
         public string ExtraInfo { get; set; }
 
+        /// <summary>
+        /// <para>The paths of multimodal resources, such as OSS paths. This parameter is optional and required for multimodal interaction. Separate multiple paths with commas.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[&quot;yaochi-agent/112xxxxx/2026-06-06/9273yyyyy/iwzzzzz.png&quot;]</para>
+        /// </summary>
         [NameInMap("ImageKeys")]
         [Validation(Required=false)]
         public string ImageKeys { get; set; }
@@ -35,7 +41,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Query { get; set; }
 
         /// <summary>
-        /// <para>Optional. The session ID, which is a UUID string. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.</para>
+        /// <para>The session ID, which is a UUID string. This parameter is optional. If this parameter is not specified, a new session is created. To maintain context in a conversation, keep the same session ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-xxxxxxxxxxxx</para>
@@ -45,7 +51,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>Optional. The source cloud service. Specifies the cloud service to which the Q&amp;A belongs. Default value: yaochi.</para>
+        /// <para>The source cloud service. This parameter is optional. It specifies the cloud service to which the Q&amp;A belongs. If this parameter is not specified, the default value is yaochi.</para>
         /// 
         /// <b>Example:</b>
         /// <para>yaochi</para>

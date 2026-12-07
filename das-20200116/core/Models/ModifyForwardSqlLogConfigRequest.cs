@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Service { get; set; }
 
         /// <summary>
-        /// <para>The source of the task. Valid values:</para>
+        /// <para>The task source. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>TOP_KEY: enables top key delivery.</description></item>
         /// </list>

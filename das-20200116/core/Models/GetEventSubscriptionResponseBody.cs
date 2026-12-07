@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <para>The members of the alert contact group.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>&quot;[\&quot;Mr. Zhang\&quot;,\&quot;Mr. Wang\&quot;,\&quot;Mr. Li\&quot;]&quot;</para>
+                /// <para>&quot;[&quot;Mr. Zhang&quot;,&quot;Mr. Wang&quot;,&quot;Mr. Li&quot;]&quot;</para>
                 /// </summary>
                 [NameInMap("contacts")]
                 [Validation(Required=false)]

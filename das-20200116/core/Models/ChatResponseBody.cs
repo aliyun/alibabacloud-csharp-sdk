@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the content is incremental.</para>
+        /// <para>Indicates whether the content is incremental.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hello</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Kind { get; set; }
 
         /// <summary>
-        /// <para>The display name of the sub-agent for STEP_STARTED.</para>
+        /// <para>The display name of the child agent for STEP_STARTED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SQL performance diagnostics</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The original ID of the tool call.</para>
+        /// <para>The originating ID of the tool call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ag-xxxx</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RunId { get; set; }
 
         /// <summary>
-        /// <para>The name of the execution step.</para>
+        /// <para>The execution step name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sub_agent_performance_diagnose_mysql</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? Timestamp { get; set; }
 
         /// <summary>
-        /// <para>The fault that occurs when you invoke tool calling.</para>
+        /// <para>The fault that occurred during the tool calling invoke.</para>
         /// 
         /// <b>Example:</b>
         /// <para>error</para>
@@ -220,7 +220,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ToolCallError { get; set; }
 
         /// <summary>
-        /// <para>The ID of the tool calling to invoke.</para>
+        /// <para>The tool calling invoke ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>call_edf9cdb69e0e4c9796a6a5a6</para>

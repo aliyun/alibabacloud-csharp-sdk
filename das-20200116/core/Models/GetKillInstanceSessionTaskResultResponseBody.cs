@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public GetKillInstanceSessionTaskResultResponseBodyData Data { get; set; }
         public class GetKillInstanceSessionTaskResultResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The number of ignored sessions, including sessions of the accounts that are specified by IgnoredUsers, sessions of internal O\&amp;M accounts of Alibaba Cloud, and <b>Binlog Dump</b> sessions.</para>
+            /// <para>The number of ignored sessions, including sessions of the accounts that are specified by IgnoredUsers, sessions of internal O&amp;M accounts of Alibaba Cloud, and <b>Binlog Dump</b> sessions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// </description></item>
                 /// <item><description><para><b>SESSION_IGNORED_USER</b>: The session of the account does not need to be terminated.</para>
                 /// </description></item>
-                /// <item><description><para><b>SESSION_INTERNAL_USER_OR_COMMAND</b>: The session is a session initiated by or a command run by an Alibaba Cloud O\&amp;M account.</para>
+                /// <item><description><para><b>SESSION_INTERNAL_USER_OR_COMMAND</b>: The session is a session initiated by or a command run by an Alibaba Cloud O&amp;M account.</para>
                 /// </description></item>
                 /// <item><description><para><b>SESSION_KILL_TASK_TIMEOUT</b>: Timeout occurs when the session is terminated.</para>
                 /// </description></item>
@@ -224,6 +224,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <remarks>
             /// <para>If all sessions are terminated, the IDs of all sessions on the instance or node are returned.</para>
             /// </remarks>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[152, 112, 106, 146, 8357323, 5697053, 8357518, 8357519, 14964383]</para>
             /// </summary>
             [NameInMap("Sessions")]
             [Validation(Required=false)]

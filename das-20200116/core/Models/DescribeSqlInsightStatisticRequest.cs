@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class DescribeSqlInsightStatisticRequest : TeaModel {
         /// <summary>
-        /// <para>The sort order. Default value: <b>false</b> (descending order). Valid values:</para>
+        /// <para>The sorting order. Default value: <b>false</b> (descending order). Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: ascending order.</description></item>
         /// <item><description><b>false</b>: descending order.</description></item>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ConsoleContext { get; set; }
 
         /// <summary>
-        /// <para>The name of the database used to filter the results.</para>
+        /// <para>The database name used for filtering.</para>
         /// <remarks>
         /// <para>In the aggregation storage links of some instances, you can specify multiple database names separated by commas. In other links, you can specify only a single database name.</para>
         /// </remarks>
@@ -47,10 +47,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string DbName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to populate time series trend data for each statistical result, which corresponds to the <b>Trend</b> field in the response. Default value: <b>true</b>. Valid values:</para>
+        /// <para>Specifies whether to fill time series trend data for each statistical result, which corresponds to the <b>Trend</b> field in the response. Default value: <b>true</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: populates trend data.</description></item>
-        /// <item><description><b>false</b>: does not populate trend data.</description></item>
+        /// <item><description><b>true</b>: fills trend data.</description></item>
+        /// <item><description><b>false</b>: does not fill trend data.</description></item>
         /// </list>
         /// <remarks>
         /// <para>If this parameter is set to true, the system additionally queries data for each time slice for each result, which significantly increases the query overhead. If the trend filling capability is not enabled for the instance, this parameter does not take effect.</para>
@@ -66,10 +66,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The end time of the query. The value is a UNIX timestamp in milliseconds. The system rounds up the value to the nearest minute.</para>
         /// <remarks>
-        /// <para>The time span between <b>EndTime</b> and <b>StartTime</b> cannot exceed 7 days. If <b>EndTime</b> is earlier than the time when the SQL Explorer feature was enabled for the instance, an error indicating that the query time is earlier than the available time is returned.</para>
+        /// <para>The interval between <b>EndTime</b> and <b>StartTime</b> cannot exceed 7 days. If <b>EndTime</b> is earlier than the time when the SQL Explorer feature was enabled for the instance, an error indicating that the query time is earlier than the available time is returned.</para>
         /// </remarks>
         /// <remarks>
-        /// <para>Due to delays in data aggregation, the actual effective value is truncated to a few minutes before the current time. Therefore, data from the most recent few minutes may not be queried.</para>
+        /// <para>Due to data aggregation delays, the actual effective value is truncated to a few minutes before the current time. Therefore, data from the most recent minutes may not be queried.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -83,19 +83,19 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The list of structured filter conditions. The conditions are passed as key-value pairs. The POP format is <b>Filters.N.Key</b> and <b>Filters.N.Value</b>. A maximum of 100 pairs can be specified. <b>Key</b> is not case-sensitive. Entries with an empty <b>Value</b> are ignored. Valid values of <b>Key</b> that take effect in this operation:</para>
         /// <list type="bullet">
-        /// <item><description><b>keyWord</b>: the keywords. The keywords are split into multiple words by whitespace characters and take effect together with the <b>Keyword</b> parameter.</description></item>
-        /// <item><description><b>hostAddress</b>: the access source addresses. Separate multiple addresses with commas. This key takes effect together with <b>TemplateId</b> when <b>Type</b> is set to <b>OriginHost</b>.</description></item>
-        /// <item><description><b>accountName</b>: the database usernames. Separate multiple usernames with commas.</description></item>
-        /// <item><description><b>dbName</b>: the database names. Separate multiple names with commas. This key takes effect together with the <b>DbName</b> parameter.</description></item>
-        /// <item><description><b>sqlType</b>: the SQL statement types. Separate multiple types with commas. This key takes effect together with the <b>SqlType</b> parameter.</description></item>
-        /// <item><description><b>sqlId</b>: the SQL template IDs. Separate multiple IDs with commas. This key takes effect together with <b>TemplateId</b> when <b>Type</b> is set to <b>SQL</b>.</description></item>
+        /// <item><description><b>keyWord</b>: the keyword. It is split into multiple words by whitespace characters and takes effect together with the <b>Keyword</b> parameter.</description></item>
+        /// <item><description><b>hostAddress</b>: the access source address. Multiple addresses are separated by commas. It takes effect together with <b>TemplateId</b> when <b>Type</b> is set to <b>OriginHost</b>.</description></item>
+        /// <item><description><b>accountName</b>: the database username. Multiple usernames are separated by commas.</description></item>
+        /// <item><description><b>dbName</b>: the database name. Multiple names are separated by commas. It takes effect together with the <b>DbName</b> parameter.</description></item>
+        /// <item><description><b>sqlType</b>: the SQL type. Multiple types are separated by commas. It takes effect together with the <b>SqlType</b> parameter.</description></item>
+        /// <item><description><b>sqlId</b>: the SQL template ID. Multiple IDs are separated by commas. It takes effect together with <b>TemplateId</b> when <b>Type</b> is set to <b>SQL</b>.</description></item>
         /// <item><description><b>insRole</b>: the primary/secondary role. Valid values are <b>master</b> and <b>slave</b>. This value is case-sensitive.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you specify a <b>Key</b> other than the preceding values, the key is ignored.</para>
+        /// <para>If you specify a <b>Key</b> other than the preceding values, it is ignored.</para>
         /// </remarks>
         /// <remarks>
-        /// <para>This parameter takes effect only in the aggregation storage links of some instances. In other links, this parameter is completely ignored.</para>
+        /// <para>This parameter takes effect only in the aggregation storage links of some instances. It is completely ignored in other links.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("Filters")]
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public List<DescribeSqlInsightStatisticRequestFilters> Filters { get; set; }
         public class DescribeSqlInsightStatisticRequestFilters : TeaModel {
             /// <summary>
-            /// <para>The key of the conditional filter. The key is not case-sensitive. For active values, see the metric description of the <b>Filters</b> parameter.</para>
+            /// <para>The key of the conditional filter. The key is not case-sensitive. For valid values, see the description of the <b>Filters</b> parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sqlType</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the filter condition. If the value is null or an empty string, the filter condition is ignored. Separate multiple values with commas. The specific upper limit depends on the corresponding key.</para>
+            /// <para>The value of the filter condition. If the value is null or an empty string, the filter condition is ignored. Multiple values are separated by commas. The specific upper limit depends on the corresponding key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>select</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The database instance ID.</para>
         /// <remarks>
-        /// <para>This operation supports ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, ApsaraDB RDS for SQL Server, and Lindorm instances that have the SQL Explorer feature enabled. MongoDB and Redis instances are not supported. If you invoke this operation for unsupported instances, a fault indicating that the operation is not supported is returned.</para>
+        /// <para>This operation supports ApsaraDB RDS for MySQL, PolarDB for MySQL, PolarDB-X, ApsaraDB RDS for PostgreSQL, PolarDB for PostgreSQL, ApsaraDB RDS for SQL Server, and Lindorm instances that have the SQL Explorer feature enabled. MongoDB and Redis instances are not supported. If you invoke this operation for them, an unsupported operation error is returned.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The keywords used to retrieve SQL templates by fuzzy match based on the SQL template content. Separate multiple keywords with spaces. The system first performs keyword match to retrieve up to 1,000 corresponding SQL templates, and then performs aggregation statistics based on these templates. If no matching templates are found, an empty list is returned.</para>
+        /// <para>The keyword used to retrieve SQL template content through fuzzy match. Separate multiple keywords with spaces. The system first performs a keyword match based on the keywords to obtain the corresponding SQL templates (up to 1,000 templates) and then performs aggregation statistics based on these templates. If no matching template is found, an empty list is returned.</para>
         /// <remarks>
         /// <para>This parameter does not take effect when <b>Type</b> is set to <b>SQL</b> and <b>TemplateId</b> is specified.</para>
         /// </remarks>
@@ -162,9 +162,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The ID of the node in the instance. This parameter is used to narrow the statistics scope to the specified node. Only a single node ID is supported. Multiple node IDs separated by commas are not supported.</para>
+        /// <para>The ID of the node in the instance. This parameter is used to narrow the statistical scope to the specified node. Only a single node ID is supported. Multiple node IDs separated by commas are not supported.</para>
         /// <remarks>
-        /// <para>This parameter is required only for instances that consist of multiple nodes, such as PolarDB-X and Lindorm instances. You can ignore this parameter for single-node instances.</para>
+        /// <para>This parameter is required only for multi-node instances such as PolarDB-X and Lindorm. You can ignore this parameter for single-node instances.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string NodeId { get; set; }
 
         /// <summary>
-        /// <para>The field by which to sort the results. If this parameter is not specified or an unsupported value is specified, the results are sorted by <b>rt</b> (total response time). Valid values:</para>
+        /// <para>The field used for sorting. If this parameter is not specified or an unsupported value is specified, the data is sorted by <b>rt</b> (total response time). Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Response time: <b>rt</b>, <b>avgRt</b>, <b>maxRt</b>, <b>minRt</b>, and <b>rtRate</b>.</description></item>
         /// <item><description>Executions: <b>count</b>, <b>countRate</b>, and <b>timestamp</b>.</description></item>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <item><description>Affected rows (valid only for Lindorm instances): <b>totalAffectRows</b> and <b>avgAffectRows</b>.</description></item>
         /// </list>
         /// <remarks>
-        /// <para><b>timestamp</b> indicates that the results are sorted by data timestamp. The timestamp is a UNIX timestamp in milliseconds.</para>
+        /// <para><b>timestamp</b> indicates that the data is sorted by data timestamp, which is a UNIX timestamp in milliseconds.</para>
         /// </remarks>
         /// <remarks>
         /// <para>Only the first letter is case-insensitive. The remaining characters must exactly match the preceding values. For example, <b>AvgRt</b> is valid, but <b>avgrt</b> is invalid.</para>
@@ -203,7 +203,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. If this parameter is not specified, the default value 1 is used.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -213,12 +213,12 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of statistical entries to return on each page. If this parameter is not specified, the default value 10 is used. The maximum value is 2000.</para>
+        /// <para>The number of statistical entries to return on each page. If this parameter is not specified, the default value is 10. The maximum value is 2000.</para>
         /// <remarks>
         /// <para>If the value exceeds 2000, an InvalidParams error is returned instead of being truncated.</para>
         /// </remarks>
         /// <remarks>
-        /// <para>When statistics are aggregated by access source or database user (when <b>Type</b> is set to <b>FullRequestOrigin</b> or <b>FullRequestUser</b>), a value greater than 100 is reset to 10 in some aggregation storage links.</para>
+        /// <para>When data is aggregated by access source or database user (when <b>Type</b> is set to <b>FullRequestOrigin</b> or <b>FullRequestUser</b>), a value greater than 100 is reset to 10 in some aggregation storage links.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -229,13 +229,13 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The role of the instance node. The value is not case-sensitive. If this parameter is not specified, the role is automatically parsed based on <b>InstanceId</b>. Valid values:</para>
+        /// <para>The role of the instance node. The value is not case-sensitive. If this parameter is not specified, the value is automatically parsed based on <b>InstanceId</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>polarx_cn</b>: PolarDB-X compute node.</description></item>
         /// <item><description><b>polarx_dn</b>: PolarDB-X storage node.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This value affects the scope of returned fields. For example, <b>Scnt</b>, <b>Rows</b>, and <b>Frows</b> are returned only when the value is <b>polarx_cn</b>.</para>
+        /// <para>This value affects the filling scope of the returned fields. For example, <b>Scnt</b>, <b>Rows</b>, and <b>Frows</b> are returned only when the value is <b>polarx_cn</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Role { get; set; }
 
         /// <summary>
-        /// <para>The SQL statement type used to filter the results. Valid values:</para>
+        /// <para>The SQL type used for filtering. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>select</b></description></item>
         /// <item><description><b>insert</b></description></item>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <item><description><b>delete</b></description></item>
         /// </list>
         /// <remarks>
-        /// <para>The values must be in lowercase. In the aggregation storage links of some instances, you can specify multiple values separated by commas. In other links, you can specify only a single value.</para>
+        /// <para>The value must be in lowercase. In the aggregation storage links of some instances, you can specify multiple values separated by commas. In other links, you can specify only a single value.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The start time of the query. The value is a UNIX timestamp in milliseconds. The system rounds down the value to the nearest minute.</para>
         /// <remarks>
-        /// <para>The start time cannot be more than 30 days before the current time. If the specified start time is earlier than the time when the SQL Explorer feature was enabled for the instance, the start time is automatically adjusted to the enabling time.</para>
+        /// <para>The interval between the start time and the current time cannot exceed 30 days. If the start time is earlier than the time when the SQL Explorer feature was enabled for the instance, the start time is automatically converged to the enabling time.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? StartTime { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the statistics object. The meaning varies based on the value of <b>Type</b>. Valid values:</para>
+        /// <para>The identifier of the statistical object. The meaning varies based on the value of <b>Type</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>When <b>Type</b> is set to <b>SQL</b>: specify the SQL template ID, which is the <b>SqlId</b> in the response.</description></item>
         /// <item><description>When <b>Type</b> is set to <b>OriginHost</b>: specify the access source address.</description></item>
@@ -300,13 +300,13 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string TemplateId { get; set; }
 
         /// <summary>
-        /// <para>The aggregation or filter dimension for statistics. The value is not case-sensitive. If this parameter is not specified, the statistics are aggregated by SQL template by default. Valid values:</para>
+        /// <para>The aggregation or filtering dimension for statistics. The value is not case-sensitive. If this parameter is not specified, the default aggregation dimension is the SQL template. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>FullRequestOrigin</b>: aggregates statistics by access source address.</description></item>
-        /// <item><description><b>FullRequestUser</b>: aggregates statistics by database user.</description></item>
-        /// <item><description><b>SQL</b>: filters statistics by SQL template. You must also specify <b>TemplateId</b> as the SQL template ID.</description></item>
-        /// <item><description><b>OriginHost</b>: filters statistics by access source. You must also specify <b>TemplateId</b> as the source address.</description></item>
-        /// <item><description><b>User</b>: filters statistics by database user. You must also specify <b>TemplateId</b> as the username.</description></item>
+        /// <item><description><b>FullRequestOrigin</b>: aggregates data by access source address.</description></item>
+        /// <item><description><b>FullRequestUser</b>: aggregates data by database user.</description></item>
+        /// <item><description><b>SQL</b>: filters data by SQL template. You must also specify <b>TemplateId</b> as the SQL template ID.</description></item>
+        /// <item><description><b>OriginHost</b>: filters data by access source. You must also specify <b>TemplateId</b> as the source address.</description></item>
+        /// <item><description><b>User</b>: filters data by database user. You must also specify <b>TemplateId</b> as the username.</description></item>
         /// </list>
         /// <remarks>
         /// <para>If you specify a value other than the preceding values, an InvalidParams error is returned.</para>

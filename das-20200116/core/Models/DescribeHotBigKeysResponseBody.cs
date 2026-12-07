@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The reason why the big keys sorted by the number of child elements failed to be retrieved.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>current version doesn\&quot;t support</para>
+            /// <para>current version doesn&quot;t support</para>
             /// </summary>
             [NameInMap("BigKeyMsg")]
             [Validation(Required=false)]
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The reason why the hot keys sorted by traffic failed to be retrieved.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>current version doesn\&quot;t support</para>
+            /// <para>current version doesn&quot;t support</para>
             /// </summary>
             [NameInMap("HighTrafficKeyMsg")]
             [Validation(Required=false)]
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The reason why the hot keys sorted by QPS failed to be retrieved.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>current version doesn\&quot;t support</para>
+            /// <para>current version doesn&quot;t support</para>
             /// </summary>
             [NameInMap("HotKeyMsg")]
             [Validation(Required=false)]
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The reason why the big keys sorted by memory usage failed to be retrieved.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>current version doesn\&quot;t support</para>
+            /// <para>current version doesn&quot;t support</para>
             /// </summary>
             [NameInMap("LargeKeyMsg")]
             [Validation(Required=false)]

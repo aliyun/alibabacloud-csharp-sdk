@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The database account.</para>
         /// <remarks>
-        /// <para>You can use multiple database accounts for a combined query. Separate multiple database accounts with spaces. Example: <c>user1 user2 user3</c>.</para>
+        /// <para>You can specify multiple database accounts for a combined query. Separate multiple accounts with spaces. Example: <c>user1 user2 user3</c>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The node ID.</para>
         /// <remarks>
-        /// <para>For a PolarDB for MySQL instance, you must specify the node ID.</para>
+        /// <para>For PolarDB for MySQL instances, you must specify the node ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The database name.</para>
         /// <remarks>
-        /// <para>You can use multiple database names for a combined query. Separate multiple database names with spaces. Example: <c>DB1 DB2 DB3</c>.</para>
+        /// <para>You can specify multiple database names for a combined query. Separate multiple names with spaces. Example: <c>DB1 DB2 DB3</c>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string DBName { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</para>
+        /// <para>The end time of the query. The time is a UNIX timestamp in milliseconds.</para>
         /// <remarks>
         /// <para>The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.</para>
         /// </remarks>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? End { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the SQL statement is executed. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</para>
+        /// <para>The error code returned for the SQL execution. You can call the <a href="https://help.aliyun.com/document_detail/409804.html">GetAsyncErrorRequestStatByCode</a> operation to obtain the error code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1064</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The IP address of the client.</para>
         /// <remarks>
-        /// <para>You can use multiple client IP addresses for a combined query. Separate multiple client IP addresses with spaces. Example: <c>IP1 IP2 IP3</c>.</para>
+        /// <para>You can specify multiple client IP addresses for a combined query. Separate multiple IP addresses with spaces. Example: <c>IP1 IP2 IP3</c>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string LogicalOperator { get; set; }
 
         /// <summary>
-        /// <para>The maximum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</para>
+        /// <para>The maximum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is less than the specified value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <para>The reserved parameter. This parameter is not supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>None</para>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("MaxRows")]
         [Validation(Required=false)]
@@ -154,14 +154,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <para>The reserved parameter. This parameter is not supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>None</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("MaxSpillCnt")]
         [Validation(Required=false)]
         public long? MaxSpillCnt { get; set; }
 
         /// <summary>
-        /// <para>The minimum execution duration. Unit: microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</para>
+        /// <para>The minimum execution duration, in microseconds. This parameter is used to query SQL statements whose execution duration is greater than or equal to the specified value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <para>The reserved parameter. This parameter is not supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>None</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("MinRows")]
         [Validation(Required=false)]
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <para>The reserved parameter. This parameter is not supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>None</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("MinSpillCnt")]
         [Validation(Required=false)]
@@ -213,7 +213,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The keyword.</para>
         /// <remarks>
-        /// <para>Fuzzy match is supported. You can use a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</para>
+        /// <para>Fuzzy queries are supported. You can specify a maximum of 10 keywords for a combined query. Separate multiple keywords with spaces. Example: a1 b2 c3.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Role { get; set; }
 
         /// <summary>
-        /// <para>The sort key. Valid values:</para>
+        /// <para>The sorting criterion. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>ScanRows</b>: the number of scanned rows.</description></item>
         /// <item><description><b>UpdateRows</b>: the number of updated rows.</description></item>
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SortKey { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Valid values:</para>
+        /// <para>The sorting method. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>ASC</b>: ascending order.</description></item>
         /// <item><description><b>DESC</b>: descending order.</description></item>
@@ -280,9 +280,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SqlType { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. The time is in the UNIX timestamp format. Unit: milliseconds.</para>
+        /// <para>The start time of the query. The time is a UNIX timestamp in milliseconds.</para>
         /// <remarks>
-        /// <para>You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be more than 7 days earlier than the current time.</para>
+        /// <para>You can only query data generated after DAS Enterprise Edition is enabled. The start time cannot be earlier than 7 days before the current time.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? Start { get; set; }
 
         /// <summary>
-        /// <para>The execution result. If you enter <b>0</b>, the system queries SQL statements that are successfully executed. You can also enter a specific error code to query the corresponding SQL statements.</para>
+        /// <para>The execution result. Enter <b>0</b> to query SQL statements that were successfully executed. You can also enter a specific error code to query the corresponding SQL statements.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -306,7 +306,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The thread ID.</para>
         /// <remarks>
-        /// <para>You can use multiple thread IDs for a combined query. Separate multiple thread IDs with spaces. Example: <c>ThreadID1 ThreadID2 ThreadID3</c>.</para>
+        /// <para>You can specify multiple thread IDs for a combined query. Separate multiple thread IDs with spaces. Example: <c>ThreadID1 ThreadID2 ThreadID3</c>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

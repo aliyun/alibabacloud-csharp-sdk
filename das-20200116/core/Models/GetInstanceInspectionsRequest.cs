@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetInstanceInspectionsRequest : TeaModel {
         /// <summary>
-        /// <para>The end of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The end time of the task. The value is a UNIX timestamp in milliseconds.</para>
         /// <remarks>
         /// <para>The end time must be later than the start time.</para>
         /// </remarks>
@@ -26,12 +26,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The database engine. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>MySQL</b></para>
-        /// </description></item>
-        /// <item><description><para><b>Redis</b></para>
-        /// </description></item>
-        /// <item><description><para><b>PolarDBMySQL</b></para>
-        /// </description></item>
+        /// <item><description><b>MySQL</b></description></item>
+        /// <item><description><b>Redis</b></description></item>
+        /// <item><description><b>PolarDB MySQL</b></description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -43,17 +40,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Engine { get; set; }
 
         /// <summary>
-        /// <para>The type of the instance on which the database is deployed. Valid values:</para>
+        /// <para>The database service to which the instance belongs. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>RDS</b>: an Alibaba Cloud database instance.</para>
-        /// </description></item>
-        /// <item><description><para><b>ECS</b>: an ECS instance on which a self-managed database is deployed.</para>
-        /// </description></item>
-        /// <item><description><para><b>IDC</b>: a self-managed database instance that is not deployed on Alibaba Cloud.</para>
-        /// </description></item>
+        /// <item><description><b>RDS</b>: cloud instances.</description></item>
+        /// <item><description><b>ECS</b>: self-managed instances on ECS instances.</description></item>
+        /// <item><description><b>IDC</b>: self-managed instances in data centers.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>The value IDC specifies that the instance is deployed in a data center.</para>
+        /// <para>IDC refers to a user data center.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -65,7 +59,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string InstanceArea { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be a positive integer. Default value: 1.</para>
+        /// <para>The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -76,7 +70,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10.</para>
+        /// <para>The maximum number of entries per page. Default value: 10.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -87,7 +81,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-aek2eil6npi****</para>
@@ -97,14 +91,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The filter condition, which can be specified in one of the following formats:</para>
+        /// <para>The filter conditions. You can filter data based on the following conditions:</para>
         /// <list type="bullet">
-        /// <item><description><para>Specify the ID of a single instance in the {&quot;InstanceId&quot;:&quot;Instance ID&quot;} format.</para>
-        /// </description></item>
-        /// <item><description><para>Specify the IDs of multiple instances in the {&quot;InstanceIds&quot;:[&quot;Instance ID1&quot;,&quot;Instance ID2&quot;]} format. Separate the instance IDs with commas (,).</para>
-        /// </description></item>
-        /// <item><description><para>Specify the region in which the instance resides in the {&quot;region&quot;:&quot;Region of the instance&quot;} format.</para>
-        /// </description></item>
+        /// <item><description>To filter by a single instance ID, use the following format: {&quot;InstanceId&quot;:&quot;Instance ID&quot;}.</description></item>
+        /// <item><description>To filter by multiple instance IDs, use the following format: {&quot;InstanceIds&quot;:[&quot;Instance ID 1&quot;,&quot;Instance ID 2&quot;]}. Separate multiple instance IDs with commas (,).</description></item>
+        /// <item><description>To filter by the region where the instance is located, use the following format: {&quot;region&quot;:&quot;Region ID&quot;}.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -115,7 +106,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SearchMap { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The start time of the task. The value is a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

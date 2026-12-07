@@ -1228,7 +1228,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <para>The details of the SQL statement.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>SELECT \&quot;Hello, World!\&quot; FROM DUAL</para>
+                    /// <para>SELECT &quot;Hello, World!&quot; FROM DUAL</para>
                     /// </summary>
                     [NameInMap("SQLText")]
                     [Validation(Required=false)]

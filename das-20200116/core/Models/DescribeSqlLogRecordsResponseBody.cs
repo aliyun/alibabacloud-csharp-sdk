@@ -372,7 +372,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <para>The SQL statement.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>select resource_id as cluster_id, tpl_name \n\tfrom dbfree_alert_resource_tpl_ref\n\twhere user_id=? and type=\&quot;cluster\&quot; group by resource_id, tpl_name</para>
+                    /// <para>select resource_id as cluster_id, tpl_name \n\tfrom dbfree_alert_resource_tpl_ref\n\twhere user_id=? and type=&quot;cluster&quot; group by resource_id, tpl_name</para>
                     /// </summary>
                     [NameInMap("SqlText")]
                     [Validation(Required=false)]

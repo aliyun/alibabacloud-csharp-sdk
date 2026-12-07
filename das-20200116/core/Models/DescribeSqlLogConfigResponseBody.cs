@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>Indicates whether cold data storage is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Enabled.</description></item>
-            /// <item><description><b>false</b>: Not enabled.</description></item>
+            /// <item><description><b>false</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? ColdRetention { get; set; }
 
             /// <summary>
-            /// <para>The start time of cold data storage. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The start time of cold data storage. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683712800000</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>Indicates whether hot data storage is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Enabled.</description></item>
-            /// <item><description><b>false</b>: Not enabled.</description></item>
+            /// <item><description><b>false</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public int? HotRetention { get; set; }
 
             /// <summary>
-            /// <para>The start time of hot data storage. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The start time of hot data storage. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683712800000</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? HotStartTime { get; set; }
 
             /// <summary>
-            /// <para>A reserved parameter.</para>
+            /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>None</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>Indicates whether SQL Explorer is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Enabled.</description></item>
-            /// <item><description><b>false</b>: Not enabled.</description></item>
+            /// <item><description><b>false</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public bool? RequestEnable { get; set; }
 
             /// <summary>
-            /// <para>The time when SQL Explorer was enabled. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The time when SQL Explorer was enabled. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683712800000</para>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? RequestStartTime { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The expiration time of DAS Enterprise Edition V1. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1715335200000</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>Indicates whether DAS Enterprise Edition is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Enabled.</description></item>
-            /// <item><description><b>false</b>: Not enabled.</description></item>
+            /// <item><description><b>false</b>: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public bool? SqlLogEnable { get; set; }
 
             /// <summary>
-            /// <para>A reserved parameter.</para>
+            /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>None</para>
@@ -201,7 +201,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The data migration status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>FINISH</b>: Historical data migration is complete.</description></item>
+            /// <item><description><b>FINISH</b>: Historical data migration is completed.</description></item>
             /// <item><description><b>RUNNING</b>: Historical data migration is in progress.</description></item>
             /// <item><description><b>FAILURE</b>: Historical data migration failed.</description></item>
             /// </list>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string SqlLogState { get; set; }
 
             /// <summary>
-            /// <para>The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp. Unit: milliseconds.</para>
+            /// <para>The time when DAS Enterprise Edition was enabled. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683712800000</para>
@@ -224,24 +224,24 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? SqlLogVisibleTime { get; set; }
 
             /// <summary>
-            /// <para>A reserved parameter.</para>
+            /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>None</para>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("SupportMigration")]
             [Validation(Required=false)]
             public bool? SupportMigration { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the engine and region of the current instance support security audit activation. This field only indicates product capability and does not indicate that security audit is already enabled.</para>
+            /// <para>Indicates whether the engine and region of the current instance support security audit. This field only indicates the product support capability and does not indicate that security audit is enabled.</para>
             /// </summary>
             [NameInMap("SupportSecurityAudit")]
             [Validation(Required=false)]
             public bool? SupportSecurityAudit { get; set; }
 
             /// <summary>
-            /// <para>The latest DAS Enterprise Edition version supported by the current instance. Valid values:</para>
+            /// <para>The latest supported DAS Enterprise Edition version. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>SQL_LOG_V0</b>: Enterprise Edition V0.</description></item>
             /// <item><description><b>SQL_LOG_V1</b>: Enterprise Edition V1.</description></item>
@@ -259,7 +259,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string SupportVersion { get; set; }
 
             /// <summary>
-            /// <para>The current DAS Enterprise Edition version that is enabled. Valid values:</para>
+            /// <para>The enabled DAS Enterprise Edition version. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>SQL_LOG_V0</b>: Enterprise Edition V0.</description></item>
             /// <item><description><b>SQL_LOG_V1</b>: Enterprise Edition V1.</description></item>
@@ -281,7 +281,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The returned message.</para>
         /// <remarks>
-        /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an error message is returned, such as an error code.</para>
+        /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an error message such as an error code is returned.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0A74B755-98B7-59DB-8724-1321B394****</para>

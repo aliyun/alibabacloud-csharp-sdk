@@ -34,11 +34,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The list of accounts whose sessions will not be terminated.</para>
         /// <remarks>
-        /// <para>The data is in JSONArray format, such as [\&quot;DatabaseAccount1\&quot;,\&quot;DatabaseAccount2\&quot;\]. Separate multiple database accounts with commas (,).</para>
+        /// <para>The data is in JSONArray format, such as [&quot;DatabaseAccount1&quot;,&quot;DatabaseAccount2&quot;]. Separate multiple database accounts with commas (,).</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;db_user1\&quot;,\&quot;db_user2\&quot;]</para>
+        /// <para>[&quot;db_user1&quot;,&quot;db_user2&quot;]</para>
         /// </summary>
         [NameInMap("IgnoredUsers")]
         [Validation(Required=false)]
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The list of session IDs to be terminated.</para>
         /// <remarks>
-        /// <para>The data is in JSONArray format, such as [SessionID1,SessionID2\]. Separate multiple session IDs with commas (,). If the <b>KillAllSessions</b> request parameter is set to <b>true</b> (terminate all sessions), this list is ignored.</para>
+        /// <para>The data is in JSONArray format, such as [SessionID1,SessionID2]. Separate multiple session IDs with commas (,). If the <b>KillAllSessions</b> request parameter is set to <b>true</b> (terminate all sessions), this list is ignored.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

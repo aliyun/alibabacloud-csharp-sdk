@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetQueryOptimizeRuleListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The returned status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The detailed information.</para>
+        /// <para>The list of details.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetQueryOptimizeRuleListResponseBodyData Data { get; set; }
         public class GetQueryOptimizeRuleListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>A reserved parameter.</para>
+            /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>None</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Extra { get; set; }
 
             /// <summary>
-            /// <para>The information about tags.</para>
+            /// <para>The list of rules.</para>
             /// </summary>
             [NameInMap("List")]
             [Validation(Required=false)]
             public List<GetQueryOptimizeRuleListResponseBodyDataList> List { get; set; }
             public class GetQueryOptimizeRuleListResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>The name of the tag.</para>
+                /// <para>The rule name. For more information, see <a href="https://help.aliyun.com/document_detail/290038.html">Query Governance</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>LARGE_ROWS_EXAMINED</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>A reserved parameter.</para>
+                /// <para>The reserved parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>None</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string RuleId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the tag. <b>Predefined</b> is returned, which indicates that the tag is added by the system.</para>
+                /// <para>The rule type. Currently, only <b>Predefined</b> (system-defined) is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Predefined</para>
@@ -76,27 +76,27 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>A reserved parameter.</para>
+            /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>None</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("PageNo")]
             [Validation(Required=false)]
             public int? PageNo { get; set; }
 
             /// <summary>
-            /// <para>A reserved parameter.</para>
+            /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>None</para>
+            /// <para>10</para>
             /// </summary>
             [NameInMap("PageSize")]
             [Validation(Required=false)]
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -130,10 +130,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b></para>
-        /// </description></item>
-        /// <item><description><para><b>false</b></para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

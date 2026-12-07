@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>select * from test where name = \&quot;mockUser\&quot;</para>
+        /// <para>select * from test where name = &quot;mockUser&quot;</para>
         /// </summary>
         [NameInMap("Sql")]
         [Validation(Required=false)]

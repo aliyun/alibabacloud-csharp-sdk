@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The archiving task ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>\&quot;202105211430070112231480820340758****</para>
+            /// <para>&quot;202105211430070112231480820340758****</para>
             /// </summary>
             [NameInMap("ArchiveJobId")]
             [Validation(Required=false)]

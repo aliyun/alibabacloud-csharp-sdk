@@ -12,12 +12,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The database engine. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>MySQL</b></para>
-        /// </description></item>
-        /// <item><description><para><b>PolarDBMySQL</b></para>
-        /// </description></item>
-        /// <item><description><para><b>PostgreSQL</b></para>
-        /// </description></item>
+        /// <item><description><b>MySQL</b></description></item>
+        /// <item><description><b>PolarDBMySQL</b></description></item>
+        /// <item><description><b>PostgreSQL</b></description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -29,7 +26,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Engine { get; set; }
 
         /// <summary>
-        /// <para>The instance IDs. Separate multiple IDs with commas (,).</para>
+        /// <para>The instance IDs. Separate multiple instance IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-2ze8g2am97624****</para>
@@ -39,18 +36,15 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The region in which the instance resides. Valid values:</para>
+        /// <para>The region where the instance resides. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>cn-china</b>: Chinese mainland</para>
-        /// </description></item>
-        /// <item><description><para><b>cn-hongkong</b>: China (Hong Kong)</para>
-        /// </description></item>
-        /// <item><description><para><b>ap-southeast-1</b>: Singapore</para>
-        /// </description></item>
+        /// <item><description><b>cn-china</b>: the Chinese mainland.</description></item>
+        /// <item><description><b>cn-hongkong</b>: Hong Kong (China).</description></item>
+        /// <item><description><b>ap-southeast-1</b>: Singapore.</description></item>
         /// </list>
-        /// <para>This parameter takes effect only if <b>InstanceIds</b> is left empty. If you leave <b>InstanceIds</b> empty, the system obtains data from the region set by <b>Region</b>. By default, Region is set to <b>cn-china</b>. If you specify <b>InstanceIds</b>, <b>Region</b> does not take effect and the system obtains data from the region in which the first specified instance resides.\<em>\</em>\<em>\</em></para>
+        /// <para>This parameter takes effect only when the <b>InstanceIds</b> request parameter is left empty. If the <b>InstanceIds</b> request parameter is left empty, data is retrieved based on the region specified by the <b>Region</b> parameter. By default, the system sets the region to <b>cn-china</b>. If the <b>InstanceIds</b> request parameter is not empty, data is retrieved based on the region of the first instance specified by <b>InstanceIds</b>, regardless of whether the <b>Region</b> parameter is specified.</para>
         /// <remarks>
-        /// <para>Set this parameter to <b>cn-china</b> for all your instances that reside in the regions in the Chinese mainland.</para>
+        /// <para>For instances created in regions in the Chinese mainland, set this parameter to <b>cn-china</b>.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -71,7 +65,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string TagNames { get; set; }
 
         /// <summary>
-        /// <para>The time range to query. Set this parameter to a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+        /// <para>The date when the data is queried. Specify the time in the UNIX timestamp format. Unit: milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -82,12 +76,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Time { get; set; }
 
         /// <summary>
-        /// <para>The type of instances that you want to query. Valid values:</para>
+        /// <para>The type of the list to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>RED</b>: the best-performing instances</para>
-        /// </description></item>
-        /// <item><description><para><b>BLACK</b>: the worst-performing instances</para>
-        /// </description></item>
+        /// <item><description><b>RED</b>: Best-performing Instances.</description></item>
+        /// <item><description><b>BLACK</b>: Worst-performing Instances.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

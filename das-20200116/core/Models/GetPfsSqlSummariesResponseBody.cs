@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetPfsSqlSummariesResponseBody : TeaModel {
         /// <summary>
-        /// <para>Response status code.</para>
+        /// <para>The response status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public long? Code { get; set; }
 
         /// <summary>
-        /// <para>Response data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetPfsSqlSummariesResponseBodyData Data { get; set; }
         public class GetPfsSqlSummariesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Reserved parameter.</para>
+            /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>None</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public object Extra { get; set; }
 
             /// <summary>
-            /// <para>Detailed information list.</para>
+            /// <para>The list of details.</para>
             /// </summary>
             [NameInMap("List")]
             [Validation(Required=false)]
             public List<GetPfsSqlSummariesResponseBodyDataList> List { get; set; }
             public class GetPfsSqlSummariesResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>Average SQL execution duration, in milliseconds.</para>
+                /// <para>The average SQL execution duration. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.1717</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? AvgLatency { get; set; }
 
                 /// <summary>
-                /// <para>Total number of executions.</para>
+                /// <para>The total number of executions.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100000</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>Percentage of total executions.</para>
+                /// <para>The proportion of executions.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.0586</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? CountRate { get; set; }
 
                 /// <summary>
-                /// <para>Ratio of CPU execution time to total SQL execution time.</para>
+                /// <para>The ratio of the CPU execution time to the total SQL execution time.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? CpuRate { get; set; }
 
                 /// <summary>
-                /// <para>CPU runtime, in milliseconds.</para>
+                /// <para>The CPU execution time. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? CpuTime { get; set; }
 
                 /// <summary>
-                /// <para>Data read time, in milliseconds.</para>
+                /// <para>The readable data timestamp. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? DataReadTime { get; set; }
 
                 /// <summary>
-                /// <para>Number of readable data nodes.</para>
+                /// <para>The number of readable data nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? DataReads { get; set; }
 
                 /// <summary>
-                /// <para>Data write time, in milliseconds.</para>
+                /// <para>The data write time. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? DataWriteTime { get; set; }
 
                 /// <summary>
-                /// <para>Number of writable data nodes.</para>
+                /// <para>The number of writable data nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? DataWrites { get; set; }
 
                 /// <summary>
-                /// <para>Database name.</para>
+                /// <para>The database name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>testDB</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string Db { get; set; }
 
                 /// <summary>
-                /// <para>Actual runtime, in milliseconds.</para>
+                /// <para>The actual execution time. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? ElapsedTime { get; set; }
 
                 /// <summary>
-                /// <para>Number of errors.</para>
+                /// <para>The number of errors.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? ErrCount { get; set; }
 
                 /// <summary>
-                /// <para>First execution time, in Unix time format, in milliseconds.</para>
+                /// <para>The first execution time in the UNIX timestamp format. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1659308149000</para>
@@ -174,12 +174,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? FirstTime { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether a full table scan occurred. Valid values:</para>
+                /// <para>Specifies whether a full table scan is performed. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>true</b>: Yes.</para>
-                /// </description></item>
-                /// <item><description><para><b>false</b>: No.</para>
-                /// </description></item>
+                /// <item><description><b>true</b>: Yes.</description></item>
+                /// <item><description><b>false</b>: No.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -190,7 +188,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public bool? FullScan { get; set; }
 
                 /// <summary>
-                /// <para>Primary key ID.</para>
+                /// <para>The primary key ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>26186357</para>
@@ -200,7 +198,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? Id { get; set; }
 
                 /// <summary>
-                /// <para>Instance ID.</para>
+                /// <para>The instance ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rm-2ze8g2am97624****</para>
@@ -210,7 +208,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string InstanceId { get; set; }
 
                 /// <summary>
-                /// <para>Last update time, in Unix time format, in milliseconds.</para>
+                /// <para>The last modification time in the UNIX timestamp format. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1661306520000</para>
@@ -220,7 +218,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? LastTime { get; set; }
 
                 /// <summary>
-                /// <para>Average lock wait time, in milliseconds.</para>
+                /// <para>The average lock wait time. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -230,7 +228,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? LockLatencyAvg { get; set; }
 
                 /// <summary>
-                /// <para>Logical database ID.</para>
+                /// <para>The logical database ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>58275984</para>
@@ -240,7 +238,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? LogicId { get; set; }
 
                 /// <summary>
-                /// <para>Number of logical nodes.</para>
+                /// <para>The number of logical nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -250,7 +248,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? LogicReads { get; set; }
 
                 /// <summary>
-                /// <para>Maximum execution duration, in milliseconds.</para>
+                /// <para>The maximum execution duration. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>36.233</para>
@@ -260,7 +258,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? MaxLatency { get; set; }
 
                 /// <summary>
-                /// <para>Number of mutex spins.</para>
+                /// <para>The number of mutex spins.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -270,7 +268,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? MutexSpins { get; set; }
 
                 /// <summary>
-                /// <para>Number of mutex waits.</para>
+                /// <para>The number of mutex waits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -280,9 +278,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? MutexWaits { get; set; }
 
                 /// <summary>
-                /// <para>Node ID.</para>
+                /// <para>The node ID.</para>
                 /// <remarks>
-                /// <para>This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL database instances.</para>
+                /// <para>This parameter is returned for ApsaraDB RDS for MySQL Cluster Edition or PolarDB for MySQL instances.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -293,7 +291,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string NodeId { get; set; }
 
                 /// <summary>
-                /// <para>Number of physical asynchronous nodes.</para>
+                /// <para>The number of physical asynchronous nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -303,7 +301,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? PhysicalAsyncReads { get; set; }
 
                 /// <summary>
-                /// <para>Number of physical nodes.</para>
+                /// <para>The number of physical nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -313,7 +311,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? PhysicalReads { get; set; }
 
                 /// <summary>
-                /// <para>SQL template.</para>
+                /// <para>The SQL template.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>select ?</para>
@@ -323,7 +321,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string Psql { get; set; }
 
                 /// <summary>
-                /// <para>Number of redo nodes.</para>
+                /// <para>The number of redo nodes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -333,7 +331,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? RedoWrites { get; set; }
 
                 /// <summary>
-                /// <para>Number of rows affected.</para>
+                /// <para>The number of affected rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -343,7 +341,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? RowsAffected { get; set; }
 
                 /// <summary>
-                /// <para>Average number of rows affected.</para>
+                /// <para>The average number of affected rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -353,7 +351,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? RowsAffectedAvg { get; set; }
 
                 /// <summary>
-                /// <para>Total number of rows scanned.</para>
+                /// <para>The total number of scanned rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -363,7 +361,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? RowsExamined { get; set; }
 
                 /// <summary>
-                /// <para>Average number of rows scanned.</para>
+                /// <para>The average number of scanned rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -373,7 +371,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? RowsExaminedAvg { get; set; }
 
                 /// <summary>
-                /// <para>Average number of rows sent.</para>
+                /// <para>The average number of sent rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -383,7 +381,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? RowsSendAvg { get; set; }
 
                 /// <summary>
-                /// <para>Number of rows returned.</para>
+                /// <para>The number of returned rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -393,7 +391,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? RowsSent { get; set; }
 
                 /// <summary>
-                /// <para>Average number of rows returned per SQL statement.</para>
+                /// <para>The average number of rows returned per SQL statement.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.52</para>
@@ -403,7 +401,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? RowsSentAvg { get; set; }
 
                 /// <summary>
-                /// <para>Number of rows sorted.</para>
+                /// <para>The number of sorted rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -413,7 +411,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? RowsSorted { get; set; }
 
                 /// <summary>
-                /// <para>Percentage of total execution duration.</para>
+                /// <para>The proportion of the execution duration.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.1384</para>
@@ -423,12 +421,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? RtRate { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether read/write splitting is enabled. Valid values:</para>
+                /// <para>Specifies whether read/write splitting is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>0</b>: Disabled.</para>
-                /// </description></item>
-                /// <item><description><para><b>1</b>: Enabled.</para>
-                /// </description></item>
+                /// <item><description><b>0</b>: Disabled.</description></item>
+                /// <item><description><b>1</b>: Enabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -439,7 +435,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? RwlockOsWaits { get; set; }
 
                 /// <summary>
-                /// <para>Read/write splitting parameter.</para>
+                /// <para>The read/write splitting parameter.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -449,12 +445,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? RwlockSpinRounds { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether multiple index scans are enabled. Valid values:</para>
+                /// <para>Specifies whether multiple index scanning is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>0</b>: Disabled.</para>
-                /// </description></item>
-                /// <item><description><para><b>1</b>: Enabled.</para>
-                /// </description></item>
+                /// <item><description><b>0</b>: Disabled.</description></item>
+                /// <item><description><b>1</b>: Enabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -465,9 +459,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? RwlockSpinWaits { get; set; }
 
                 /// <summary>
-                /// <para>The average number of connections that perform table scans without using an index.</para>
+                /// <para>The average number of joins that perform table scans without using indexes.</para>
                 /// <remarks>
-                /// <para>Notice: If this parameter value is not 0, carefully check the indexes of the table.</para>
+                /// <para>Notice: If the value of this parameter is not 0, carefully check the indexes of the table.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -478,7 +472,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? SelectFullJoinAvg { get; set; }
 
                 /// <summary>
-                /// <para>Average number of range joins.</para>
+                /// <para>The average number of range joins.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -488,7 +482,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? SelectFullRangeJoinAvg { get; set; }
 
                 /// <summary>
-                /// <para>Average range selection.</para>
+                /// <para>The average selection range.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -498,7 +492,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? SelectRangeAvg { get; set; }
 
                 /// <summary>
-                /// <para>Average number of scans.</para>
+                /// <para>The average number of scans.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -508,7 +502,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? SelectScanAvg { get; set; }
 
                 /// <summary>
-                /// <para>Semi-synchronous replication delay, in milliseconds.</para>
+                /// <para>The semi-synchronous delay time. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.12</para>
@@ -518,7 +512,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? SemisyncDelayTime { get; set; }
 
                 /// <summary>
-                /// <para>Server lock time, in milliseconds.</para>
+                /// <para>The server lock time. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -528,7 +522,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? ServerLockTime { get; set; }
 
                 /// <summary>
-                /// <para>Number of merge passes required by the sort algorithm.</para>
+                /// <para>The number of merge passes that the sorting algorithm must perform.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -538,7 +532,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? SortMergePasses { get; set; }
 
                 /// <summary>
-                /// <para>Average number of range-based sorts.</para>
+                /// <para>The average number of range sorts.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -548,7 +542,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? SortRangeAvg { get; set; }
 
                 /// <summary>
-                /// <para>Average number of sorted rows.</para>
+                /// <para>The average number of sorted rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -558,7 +552,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? SortRowsAvg { get; set; }
 
                 /// <summary>
-                /// <para>Average number of sorted scans.</para>
+                /// <para>The average number of sort scans.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -568,7 +562,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? SortScanAvg { get; set; }
 
                 /// <summary>
-                /// <para>SQL template ID.</para>
+                /// <para>The SQL template ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2e8147b5ca2dfc640dfd5e43d96a****</para>
@@ -578,14 +572,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string SqlId { get; set; }
 
                 /// <summary>
-                /// <para>SQL type. Valid values:</para>
+                /// <para>The SQL type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>SELECT</b></para>
-                /// </description></item>
-                /// <item><description><para><b>UPDATE</b></para>
-                /// </description></item>
-                /// <item><description><para><b>DELETE</b></para>
-                /// </description></item>
+                /// <item><description><b>SELECT</b></description></item>
+                /// <item><description><b>UPDATE</b></description></item>
+                /// <item><description><b>DELETE</b></description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -596,24 +587,24 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string SqlType { get; set; }
 
                 /// <summary>
-                /// <para>Database table names.</para>
+                /// <para>The database table name.</para>
                 /// </summary>
                 [NameInMap("Tables")]
                 [Validation(Required=false)]
                 public List<string> Tables { get; set; }
 
                 /// <summary>
-                /// <para>Reserved parameter.</para>
+                /// <para>The reserved parameter.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>None</para>
+                /// <para>0</para>
                 /// </summary>
                 [NameInMap("TimerWaitAvg")]
                 [Validation(Required=false)]
                 public double? TimerWaitAvg { get; set; }
 
                 /// <summary>
-                /// <para>Data timestamp in Unix time format, in milliseconds.</para>
+                /// <para>The data date in the UNIX timestamp format. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1643040000000</para>
@@ -623,7 +614,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? Timestamp { get; set; }
 
                 /// <summary>
-                /// <para>Number of temporary disk tables.</para>
+                /// <para>The number of temporary disk tables.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -633,7 +624,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? TmpDiskTables { get; set; }
 
                 /// <summary>
-                /// <para>Average number of temporary disk tables.</para>
+                /// <para>The average number of temporary disk tables.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -643,7 +634,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? TmpDiskTablesAvg { get; set; }
 
                 /// <summary>
-                /// <para>Number of temporary tables.</para>
+                /// <para>The number of temporary tables.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -653,7 +644,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? TmpTables { get; set; }
 
                 /// <summary>
-                /// <para>Average number of temporary tables.</para>
+                /// <para>The average number of temporary tables.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -663,7 +654,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? TmpTablesAvg { get; set; }
 
                 /// <summary>
-                /// <para>Total execution duration, in milliseconds.</para>
+                /// <para>The total execution duration. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>60913.256</para>
@@ -673,7 +664,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? TotalLatency { get; set; }
 
                 /// <summary>
-                /// <para>Transaction lock time, in milliseconds.</para>
+                /// <para>The storage transaction lock time. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -683,7 +674,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public double? TransactionLockTime { get; set; }
 
                 /// <summary>
-                /// <para>User ID.</para>
+                /// <para>The user ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>196278346919****</para>
@@ -693,7 +684,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string UserId { get; set; }
 
                 /// <summary>
-                /// <para>Number of warnings.</para>
+                /// <para>The number of warnings.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -705,7 +696,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>Page number.</para>
+            /// <para>The page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -715,7 +706,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? PageNo { get; set; }
 
             /// <summary>
-            /// <para>Maximum number of records per page.</para>
+            /// <para>The maximum number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -725,7 +716,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>Total number of records.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>264</para>
@@ -737,9 +728,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         }
 
         /// <summary>
-        /// <para>Response message.</para>
+        /// <para>The response message.</para>
         /// <remarks>
-        /// <para>If the request succeeds, this parameter returns <b>Successful</b>. If it fails, it returns error details such as an error code.</para>
+        /// <para>If the request is successful, this parameter returns <b>Successful</b>. If the request fails, this parameter returns the exception information, such as the error code.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -750,7 +741,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>54F3DBAE-9420-511A-9C29-265E8C04****</para>
@@ -760,12 +751,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request succeeded:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Succeeded.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: Failed.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
+        /// <item><description><b>false</b>: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

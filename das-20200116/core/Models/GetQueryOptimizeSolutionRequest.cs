@@ -12,12 +12,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The database engine. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>MySQL</b></para>
-        /// </description></item>
-        /// <item><description><para><b>PolarDBMySQL</b></para>
-        /// </description></item>
-        /// <item><description><para><b>PostgreSQL</b></para>
-        /// </description></item>
+        /// <item><description><b>MySQL</b></description></item>
+        /// <item><description><b>PolarDBMySQL</b></description></item>
+        /// <item><description><b>PostgreSQL</b></description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -29,7 +26,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Engine { get; set; }
 
         /// <summary>
-        /// <para>The instance ID. You can call the <a href="https://help.aliyun.com/document_detail/405261.html">GetQueryOptimizeDataStats</a> operation to query the instance ID.</para>
+        /// <para>Instance ID of the instance. You can call the <a href="https://help.aliyun.com/document_detail/405261.html">GetQueryOptimizeDataStats</a> operation to query instance ID of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rm-bp1o3z6beqpej****</para>
@@ -39,7 +36,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The tag ID. For more information, see <a href="https://help.aliyun.com/document_detail/290038.html">Query governance</a>.</para>
+        /// <para>The IDs of the rules. For more information, see <a href="https://help.aliyun.com/document_detail/290038.html">Query Governance</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -50,7 +47,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RuleIds { get; set; }
 
         /// <summary>
-        /// <para>The SQL template ID. You can call the <a href="https://help.aliyun.com/document_detail/405261.html">GetQueryOptimizeDataStats</a> operation to query the SQL template ID.</para>
+        /// <para>The ID of the SQL template. You can call the <a href="https://help.aliyun.com/document_detail/405261.html">GetQueryOptimizeDataStats</a> operation to query the ID of the SQL template.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

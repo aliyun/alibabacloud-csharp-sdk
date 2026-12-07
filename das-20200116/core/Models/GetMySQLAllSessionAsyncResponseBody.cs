@@ -133,6 +133,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 
                     /// <summary>
                     /// <para>The IDs of the sessions that belong to the client IP address.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[14526018, 14525956]</para>
                     /// </summary>
                     [NameInMap("ThreadIdList")]
                     [Validation(Required=false)]
@@ -189,6 +192,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 
                     /// <summary>
                     /// <para>The IDs of the sessions of the database.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[14525727, 14526269]</para>
                     /// </summary>
                     [NameInMap("ThreadIdList")]
                     [Validation(Required=false)]
@@ -407,6 +413,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 
                     /// <summary>
                     /// <para>The IDs of the sessions within the account.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>[14525727, 14526269]</para>
                     /// </summary>
                     [NameInMap("ThreadIdList")]
                     [Validation(Required=false)]

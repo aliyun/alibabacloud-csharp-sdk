@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The end time of the query. The time is a UNIX timestamp in milliseconds.</para>
         /// <remarks>
-        /// <para>The end time must be later than the start time, and the interval between the start time and the end time cannot exceed one day.</para>
+        /// <para>The end time must be later than the start time, and the interval between the start time and the end time cannot exceed 1 day.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The node ID.</para>
         /// <remarks>
-        /// <para>For PolarDB for MySQL instances, the node ID is required.</para>
+        /// <para>For a PolarDB for MySQL instance, you must specify the node ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -78,13 +78,13 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string NodeId { get; set; }
 
         /// <summary>
-        /// <para>The field by which to sort the results. Default value: <b>count</b>.</para>
+        /// <para>The field by which to sort the results. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>count</b>: the number of executions.</para>
         /// </description></item>
         /// <item><description><para><b>avgRt</b>: the average execution time.</para>
         /// </description></item>
-        /// <item><description><para><b>rtRate</b>: the execution time proportion.</para>
+        /// <item><description><para><b>rtRate</b>: the proportion of execution time.</para>
         /// </description></item>
         /// <item><description><para><b>rowsExamined</b>: the total number of scanned rows.</para>
         /// </description></item>
@@ -93,6 +93,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <item><description><para><b>avgRowsReturned</b>: the average number of returned rows.</para>
         /// </description></item>
         /// </list>
+        /// <para>Default value: <b>count</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>count</para>
@@ -102,7 +103,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the client that executed the SQL statement.</para>
+        /// <para>The IP address of the client that executes the SQL statement.</para>
         /// <remarks>
         /// <para>This parameter is optional. If you specify a client IP address, the full request data of the specified client IP address is aggregated. If you leave this parameter empty, the full request data of the entire database instance is aggregated.</para>
         /// </remarks>
@@ -115,7 +116,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string OriginHost { get; set; }
 
         /// <summary>
-        /// <para>The page number for the paged query. The paging starts from 1. Default value: 1.</para>
+        /// <para>The page number for paging in a paged query. Pages start from 1. Default value: 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -126,7 +127,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The data volume per page for paging in a paged query. Default value: 20.</para>
+        /// <para>The number of entries per page for paging in a paged query. Default value: 20.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -137,7 +138,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The node information of the PolarDB-X 2.0 database instance. Valid values:</para>
+        /// <para>The node type of the PolarDB-X 2.0 database instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>polarx_cn</b>: compute node.</para>
         /// </description></item>
@@ -179,9 +180,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string SqlType { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. The format is a UNIX timestamp, in milliseconds.</para>
+        /// <para>The start time of the query. The format is a UNIX timestamp in milliseconds.</para>
         /// <remarks>
-        /// <para>The start time must be within the SQL Explorer storage duration for the database instance and cannot be more than 90 days earlier than the current time.</para>
+        /// <para>The start time must be within the storage duration of SQL Explorer data for the database instance and cannot be more than 90 days earlier than the current time.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -191,19 +192,6 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         [NameInMap("Start")]
         [Validation(Required=false)]
         public long? Start { get; set; }
-
-        /// <summary>
-        /// <para>The instance ID, which is the ID of the Alibaba Cloud account that created the database instance.</para>
-        /// <remarks>
-        /// <para>This parameter is optional. After you enter the ID of the target database instance, the system automatically obtains the instance ID when you call the API operation.</para>
-        /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>196278346919****</para>
-        /// </summary>
-        [NameInMap("UserId")]
-        [Validation(Required=false)]
-        public string UserId { get; set; }
 
     }
 

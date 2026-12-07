@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <para>The logon name of the user.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>sd7402****\\Administrator</para>
+                    /// <para>sd7402****\Administrator</para>
                     /// </summary>
                     [NameInMap("LoginName")]
                     [Validation(Required=false)]
@@ -292,7 +292,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <para>The logon name of the user.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>sd7402****\\Administrator</para>
+                /// <para>sd7402****\Administrator</para>
                 /// </summary>
                 [NameInMap("LoginName")]
                 [Validation(Required=false)]

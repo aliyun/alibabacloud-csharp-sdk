@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetQueryOptimizeDataTopResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The returned status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The detailed information.</para>
+        /// <para>The list of detailed information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string Extra { get; set; }
 
             /// <summary>
-            /// <para>The information about the instances.</para>
+            /// <para>The list of ranking information.</para>
             /// </summary>
             [NameInMap("List")]
             [Validation(Required=false)]
@@ -56,10 +56,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 /// <summary>
                 /// <para>The metric name. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>sqlExecuteCount</b>: the number of slow SQL executions.</para>
-                /// </description></item>
-                /// <item><description><para><b>optimizedSqlExecuteCount</b>: the number of slow SQL executions that need to be optimized.</para>
-                /// </description></item>
+                /// <item><description><b>sqlExecuteCount</b>: the number of slow SQL query executions.</description></item>
+                /// <item><description><b>optimizedSqlExecuteCount</b>: the number of executions of slow SQL queries that are recommended for optimization.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -70,7 +68,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public string Type { get; set; }
 
                 /// <summary>
-                /// <para>The metric value.</para>
+                /// <para>The value of the metric.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -85,7 +83,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>None</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("PageNo")]
             [Validation(Required=false)]
@@ -95,14 +93,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>None</para>
+            /// <para>10</para>
             /// </summary>
             [NameInMap("PageSize")]
             [Validation(Required=false)]
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of data entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -136,10 +134,8 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>Indicates whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: The request was successful.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b>: The request failed.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetInstanceInspectionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code returned.</para>
+        /// <para>The returned status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,28 +27,25 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public GetInstanceInspectionsResponseBodyData Data { get; set; }
         public class GetInstanceInspectionsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The detailed information.</para>
+            /// <para>The list of details.</para>
             /// </summary>
             [NameInMap("List")]
             [Validation(Required=false)]
             public List<GetInstanceInspectionsResponseBodyDataList> List { get; set; }
             public class GetInstanceInspectionsResponseBodyDataList : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether the autonomy service is enabled.</para>
+                /// <para>The enabling status of autonomy features.</para>
                 /// </summary>
                 [NameInMap("AutoFunction")]
                 [Validation(Required=false)]
                 public GetInstanceInspectionsResponseBodyDataListAutoFunction AutoFunction { get; set; }
                 public class GetInstanceInspectionsResponseBodyDataListAutoFunction : TeaModel {
                     /// <summary>
-                    /// <para>Indicates whether the feature of automatically creating and deleting indexes is enabled. Valid values:</para>
+                    /// <para>The auto index creation and deletion status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>0</b>: disabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>1</b>: enabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>2</b>: not supported.</para>
-                    /// </description></item>
+                    /// <item><description><b>0</b>: Disabled.</description></item>
+                    /// <item><description><b>1</b>: Enabled.</description></item>
+                    /// <item><description><b>2</b>: Not supported.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -59,14 +56,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public int? AutoIndex { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the automatic throttling feature is enabled. Valid values:</para>
+                    /// <para>The automatic SQL throttling status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>0</b>: disabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>1</b>: enabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>2</b>: not supported.</para>
-                    /// </description></item>
+                    /// <item><description><b>0</b>: Disabled.</description></item>
+                    /// <item><description><b>1</b>: Enabled.</description></item>
+                    /// <item><description><b>2</b>: Not supported.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -77,14 +71,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public int? AutoLimitedSql { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the automatic fragment recycling feature is enabled. Valid values:</para>
+                    /// <para>The automatic fragment reclamation status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>0</b>: disabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>1</b>: enabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>2</b>: not supported.</para>
-                    /// </description></item>
+                    /// <item><description><b>0</b>: Disabled.</description></item>
+                    /// <item><description><b>1</b>: Enabled.</description></item>
+                    /// <item><description><b>2</b>: Not supported.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -95,14 +86,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public int? AutoResourceOptimize { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the auto scaling feature is enabled. Valid values:</para>
+                    /// <para>The automatic elastic scaling status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>0</b>: disabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>1</b>: enabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>2</b>: not supported.</para>
-                    /// </description></item>
+                    /// <item><description><b>0</b>: Disabled.</description></item>
+                    /// <item><description><b>1</b>: Enabled.</description></item>
+                    /// <item><description><b>2</b>: Not supported.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -113,14 +101,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public int? AutoScale { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the event subscription feature is enabled. Valid values:</para>
+                    /// <para>The event subscription status. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>0</b>: disabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>1</b>: enabled.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>2</b>: not supported.</para>
-                    /// </description></item>
+                    /// <item><description><b>0</b>: Disabled.</description></item>
+                    /// <item><description><b>1</b>: Enabled.</description></item>
+                    /// <item><description><b>2</b>: Not supported.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -133,24 +118,21 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 }
 
                 /// <summary>
-                /// <para>The data returned.</para>
+                /// <para>The returned data.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>&quot;data&quot;: { &quot;hasDeadLock&quot;: false, &quot;exceptionTableMap&quot;: {}, &quot;bigTransactionCount&quot;: 0, &quot;cpu&quot;: 4, &quot;isRds&quot;: true, &quot;rdsEnable&quot;: true, &quot;enable&quot;: false, &quot;activeSessions&quot;: [], &quot;bigTransactionList&quot;: [], &quot;bigSessionList&quot;: [ { &quot;blockDuration&quot;: 0, &quot;active&quot;: false, &quot;Time&quot;: 0, &quot;db&quot;: &quot;&quot; },</para>
+                /// <para>{}</para>
                 /// </summary>
                 [NameInMap("Data")]
                 [Validation(Required=false)]
                 public Dictionary<string, object> Data { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether DAS Enterprise Edition is enabled. Valid values:</para>
+                /// <para>The DAS Enterprise Edition status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>0</b>: disabled.</para>
-                /// </description></item>
-                /// <item><description><para><b>1</b>: enabled.</para>
-                /// </description></item>
-                /// <item><description><para><b>2</b>: not supported.</para>
-                /// </description></item>
+                /// <item><description><b>0</b>: Disabled.</description></item>
+                /// <item><description><b>1</b>: Enabled.</description></item>
+                /// <item><description><b>2</b>: Not supported.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -161,7 +143,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? EnableDasPro { get; set; }
 
                 /// <summary>
-                /// <para>The end time of the inspection and scoring task. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+                /// <para>The end time of the task. The value is a UNIX timestamp in milliseconds.</para>
                 /// <remarks>
                 /// <para>The end time must be later than the start time.</para>
                 /// </remarks>
@@ -174,7 +156,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? EndTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the task was created. The value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+                /// <para>The creation time of the task. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1603247192000</para>
@@ -184,14 +166,14 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? GmtCreate { get; set; }
 
                 /// <summary>
-                /// <para>The information about the instance.</para>
+                /// <para>The instance information.</para>
                 /// </summary>
                 [NameInMap("Instance")]
                 [Validation(Required=false)]
                 public GetInstanceInspectionsResponseBodyDataListInstance Instance { get; set; }
                 public class GetInstanceInspectionsResponseBodyDataListInstance : TeaModel {
                     /// <summary>
-                    /// <para>The account ID. You can view the ID of the logon account by moving the pointer over the profile in the Alibaba Cloud management console.</para>
+                    /// <para>The account ID. You can obtain the logon account ID on the <b>Security Settings</b> page of <b>Account Management</b> in the Alibaba Cloud Management Console.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>108398049688****</para>
@@ -201,12 +183,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string AccountId { get; set; }
 
                     /// <summary>
-                    /// <para>The connection mode of the instance. Valid values:</para>
+                    /// <para>The access mode of the instance. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>standard</b>: standard mode.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>safe</b>: database proxy mode.</para>
-                    /// </description></item>
+                    /// <item><description><b>standard</b>: standard access mode.</description></item>
+                    /// <item><description><b>safe</b>: database proxy mode.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -217,7 +197,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string Category { get; set; }
 
                     /// <summary>
-                    /// <para>The CPU specification of the instance. For example, if a value of 8 is returned, the instance has eight CPU cores.</para>
+                    /// <para>The CPU specifications. For example, a value of 8 indicates 8 CPU cores.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8</para>
@@ -229,12 +209,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The database engine. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>MySQL</b></para>
-                    /// </description></item>
-                    /// <item><description><para><b>Redis</b></para>
-                    /// </description></item>
-                    /// <item><description><para><b>PolarDBMySQL</b></para>
-                    /// </description></item>
+                    /// <item><description><b>MySQL</b></description></item>
+                    /// <item><description><b>Redis</b></description></item>
+                    /// <item><description><b>PolarDBMySQL</b></description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -245,7 +222,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string Engine { get; set; }
 
                     /// <summary>
-                    /// <para>The version number of the database engine.</para>
+                    /// <para>The database engine version.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>8.0</para>
@@ -265,18 +242,15 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string InstanceAlias { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the instance on which the database is deployed. Valid values:</para>
+                    /// <para>The database service to which the instance belongs. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><para><b>RDS</b>: an Alibaba Cloud database instance.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>ECS</b>: an Elastic Compute Service (ECS) instance on which a self-managed database is deployed.</para>
-                    /// </description></item>
-                    /// <item><description><para><b>IDC</b>: a self-managed database instance that is not deployed on Alibaba Cloud.</para>
+                    /// <item><description><b>RDS</b>: cloud instances.</description></item>
+                    /// <item><description><b>ECS</b>: self-managed instances on ECS instances.</description></item>
+                    /// <item><description><b>IDC</b>: self-managed instances in data centers.<remarks>
+                    /// <para>IDC refers to a user data center.</para>
+                    /// </remarks>
                     /// </description></item>
                     /// </list>
-                    /// <remarks>
-                    /// <para>The value IDC indicates that the instance is deployed in a data center.</para>
-                    /// </remarks>
                     /// 
                     /// <b>Example:</b>
                     /// <para>RDS</para>
@@ -306,7 +280,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string InstanceId { get; set; }
 
                     /// <summary>
-                    /// <para>The memory capacity of the database that is deployed on the instance. Unit: MB.</para>
+                    /// <para>The memory size of the database. Unit: MB.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>32768</para>
@@ -326,7 +300,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string NetworkType { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the node on the instance.</para>
+                    /// <para>The node ID of the instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>rm-bp10usoc1erj7****</para>
@@ -346,7 +320,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string Region { get; set; }
 
                     /// <summary>
-                    /// <para>The storage space of the instance. Unit: GB.</para>
+                    /// <para>The storage capacity. Unit: GB.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>150</para>
@@ -356,7 +330,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public int? Storage { get; set; }
 
                     /// <summary>
-                    /// <para>The unique identifier of the instance.</para>
+                    /// <para>The UUID of the instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>hdm_3063db6792965c080a4bcb6e6304****</para>
@@ -366,7 +340,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string Uuid { get; set; }
 
                     /// <summary>
-                    /// <para>The ID of the virtual private cloud (VPC) in which the instance is deployed.</para>
+                    /// <para>The VPC ID of the instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vpc-bp1knt7m55z9exoo7****</para>
@@ -378,7 +352,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 }
 
                 /// <summary>
-                /// <para>The inspection score of the instance.</para>
+                /// <para>The inspection score.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -388,14 +362,33 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? Score { get; set; }
 
                 /// <summary>
-                /// <para>The scores that are deducted for the instance.</para>
+                /// <para>The details of score deductions.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{
+                ///     &quot;BigTable&quot;: {
+                ///         &quot;score&quot;: -8,
+                ///         &quot;metric&quot;: &quot;BigTable&quot;,
+                ///         &quot;module&quot;: &quot;InstanceStorage&quot;
+                ///     },
+                ///     &quot;SlowLogDanger&quot;: {
+                ///         &quot;score&quot;: -30,
+                ///         &quot;metric&quot;: &quot;SlowLogDanger&quot;,
+                ///         &quot;module&quot;: &quot;InstanceSql&quot;
+                ///     },
+                ///     &quot;ThreadRunningWarning&quot;: {
+                ///         &quot;score&quot;: -3,
+                ///         &quot;metric&quot;: &quot;ThreadRunningWarning&quot;,
+                ///         &quot;module&quot;: &quot;ThreadRunning&quot;
+                ///     }
+                /// }</para>
                 /// </summary>
                 [NameInMap("ScoreMap")]
                 [Validation(Required=false)]
                 public Dictionary<string, object> ScoreMap { get; set; }
 
                 /// <summary>
-                /// <para>The start time of the inspection and scoring task. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+                /// <para>The start time of the task. The value is a UNIX timestamp in milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1608888296000</para>
@@ -405,14 +398,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public long? StartTime { get; set; }
 
                 /// <summary>
-                /// <para>The state of the inspection and scoring task. Valid values:</para>
+                /// <para>The inspection task status. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>0</b>: The task is waiting for execution.</para>
-                /// </description></item>
-                /// <item><description><para><b>1</b>: The task is in progress.</para>
-                /// </description></item>
-                /// <item><description><para><b>2</b>: The task is complete.</para>
-                /// </description></item>
+                /// <item><description><b>0</b>: Pending execution.</description></item>
+                /// <item><description><b>1</b>: Executing.</description></item>
+                /// <item><description><b>2</b>: Inspection completed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -423,12 +413,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                 public int? State { get; set; }
 
                 /// <summary>
-                /// <para>The mode in which the inspection and scoring task was initiated. Valid values:</para>
+                /// <para>The initiation type of the inspection task. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para><b>0</b>: automatic mode.</para>
-                /// </description></item>
-                /// <item><description><para><b>1</b>: manual mode.</para>
-                /// </description></item>
+                /// <item><description><b>0</b>: Automatic.</description></item>
+                /// <item><description><b>1</b>: Manual.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -441,7 +429,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>The page number. The value returned is a positive integer. Default value: 1.</para>
+            /// <para>The page number. The value must be an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -451,7 +439,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? PageNo { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page. Default value: 10.</para>
+            /// <para>The maximum number of entries per page. Default value: 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -461,7 +449,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -475,7 +463,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The returned message.</para>
         /// <remarks>
-        /// <para>If the request was successful, Successful is returned. If the request failed, an error message such as an error code is returned.</para>
+        /// <para>If the request is successful, Successful is returned. If the request fails, an error message such as an error code is returned.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -486,7 +474,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B6D17591-B48B-4D31-9CD6-9B9796B2****</para>
@@ -496,12 +484,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Specifies whether the request was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b></para>
-        /// </description></item>
-        /// <item><description><para><b>false</b></para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Successful.</description></item>
+        /// <item><description><b>false</b>: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

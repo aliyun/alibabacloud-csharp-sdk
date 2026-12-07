@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>SELECT * FROM test where name = \&quot;das\&quot;</para>
+        /// <para>SELECT * FROM test where name = &quot;das&quot;</para>
         /// </summary>
         [NameInMap("SqlText")]
         [Validation(Required=false)]

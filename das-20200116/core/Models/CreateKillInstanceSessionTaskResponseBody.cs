@@ -22,7 +22,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The task ID for terminating sessions.</para>
         /// <remarks>
-        /// <para>When you invoke this API operation for a PolarDB for MySQL instance with the <b>NodeId</b> request parameter left empty (no node ID specified) and the <b>KillAllSessions</b> request parameter set to <b>true</b> (terminate all sessions), a list of task IDs is returned based on the number of nodes, such as [&quot;f77d535b45405bd462b21caa3ee8\<em>\</em>\<em>\</em>&quot;, &quot;e93ab549abb081eb5dcd5396a29b\<em>\</em>\<em>\</em>&quot;\].</para>
+        /// <para>When you invoke this API operation for a PolarDB for MySQL instance with the <b>NodeId</b> request parameter left empty (no node ID specified) and the <b>KillAllSessions</b> request parameter set to <b>true</b> (terminate all sessions), a list of task IDs is returned based on the number of nodes, such as [&quot;f77d535b45405bd462b21caa3ee8****&quot;, &quot;e93ab549abb081eb5dcd5396a29b****&quot;].</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetFullRequestStatResultByInstanceIdResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned status code.</para>
+        /// <para>The returned HTTP status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The average number of scanned rows.</para>
                     /// <remarks>
-                    /// <para>This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</para>
+                    /// <para>This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public double? AvgExaminedRows { get; set; }
 
                     /// <summary>
-                    /// <para>The average number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.</para>
+                    /// <para>The average number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public double? AvgReturnedRows { get; set; }
 
                     /// <summary>
-                    /// <para>The average time to execute.</para>
+                    /// <para>The average execution duration.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2.499</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The average number of updated rows.</para>
                     /// <remarks>
-                    /// <para>This field is supported by the following databases: ApsaraDB RDS for MySQL and PolarDB-X 2.0.</para>
+                    /// <para>This field is supported by ApsaraDB RDS for MySQL and PolarDB-X 2.0.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public long? Count { get; set; }
 
                     /// <summary>
-                    /// <para>The proportion of times the statements execute.</para>
+                    /// <para>The proportion of executions.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.0586</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The total number of scanned rows.</para>
                     /// <remarks>
-                    /// <para>This field is supported by the following databases: ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</para>
+                    /// <para>This field is supported by ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and PolarDB for MySQL.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public long? ExaminedRows { get; set; }
 
                     /// <summary>
-                    /// <para>The number of rows pulled by the compute node from the data node in the PolarDB-X 2.0 database instance.</para>
+                    /// <para>The number of rows pulled by the compute node from the data node of the PolarDB-X 2.0 database instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -312,7 +312,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string Psql { get; set; }
 
                     /// <summary>
-                    /// <para>The total number of rows updated or returned by the compute node in the PolarDB-X 2.0 database instance.</para>
+                    /// <para>The total number of rows updated or returned by the compute node of the PolarDB-X 2.0 database instance.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -332,7 +332,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public long? RtGreaterThanOneSecondCount { get; set; }
 
                     /// <summary>
-                    /// <para>The execution time proportion.</para>
+                    /// <para>The proportion of execution time.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2.499</para>
@@ -362,7 +362,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string SqlId { get; set; }
 
                     /// <summary>
-                    /// <para>The total number of changed rows.</para>
+                    /// <para>The total number of updated rows.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>100</para>
@@ -425,11 +425,11 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The execution status of the asynchronous request. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>RUNNING</b>: running.</para>
+            /// <item><description><para><b>RUNNING</b>: The request is running.</para>
             /// </description></item>
-            /// <item><description><para><b>SUCCESS</b>: successful.</para>
+            /// <item><description><para><b>SUCCESS</b>: The request succeeded.</para>
             /// </description></item>
-            /// <item><description><para><b>FAIL</b>: failed.</para>
+            /// <item><description><para><b>FAIL</b>: The request failed.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -453,7 +453,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         }
 
         /// <summary>
-        /// <para>The message returned for the request.</para>
+        /// <para>The returned message.</para>
         /// <remarks>
         /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an error message such as an error code is returned.</para>
         /// </remarks>
@@ -466,7 +466,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7172BECE-588A-5961-8126-C216E16B****</para>

@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The keywords that are used to identify the SQL statements that need to be throttled.</para>
         /// <remarks>
-        /// <para>If you specify multiple SQL keywords, separate them with tildes (\~). If the number of concurrent SQL statements that contain all the specified SQL keywords reaches the specified upper limit, the throttling rule is triggered.</para>
+        /// <para>If you specify multiple SQL keywords, separate them with tildes (~). If the number of concurrent SQL statements that contain all the specified SQL keywords reaches the specified upper limit, the throttling rule is triggered.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

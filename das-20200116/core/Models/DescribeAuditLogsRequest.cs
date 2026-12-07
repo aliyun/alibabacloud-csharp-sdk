@@ -139,6 +139,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         [Validation(Required=false)]
         public bool? LoadWhiteList { get; set; }
 
+        /// <summary>
+        /// <b>Example:</b>
+        /// <para>{&quot;test&quot;:&quot;test&quot;}</para>
+        /// </summary>
         [NameInMap("LogQueryOpJson")]
         [Validation(Required=false)]
         public string LogQueryOpJson { get; set; }
@@ -256,7 +260,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <para>The content of the SQL statement.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>SELECT * FROM test where name = \&quot;das\&quot;</para>
+        /// <para>SELECT * FROM test where name = &quot;das&quot;</para>
         /// </summary>
         [NameInMap("SqlText")]
         [Validation(Required=false)]

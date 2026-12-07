@@ -115,12 +115,12 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         /// <summary>
         /// <para>The database instance IDs.</para>
         /// <remarks>
-        /// <para>The data format is JSONArray, such as <c>[\\&quot;Instance ID 1\\&quot;,\\&quot;Instance ID 2\\&quot;]</c>. Separate instance IDs with commas (,).</para>
+        /// <para>The data format is JSONArray, such as <c>[\&quot;Instance ID 1\&quot;,\&quot;Instance ID 2\&quot;]</c>. Separate instance IDs with commas (,).</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;rm-2ze8g2am97624****\&quot;,\&quot;rm-2ze9xrhze0709****\&quot;]</para>
+        /// <para>[&quot;rm-2ze8g2am97624****&quot;,&quot;rm-2ze9xrhze0709****&quot;]</para>
         /// </summary>
         [NameInMap("InstanceIds")]
         [Validation(Required=false)]

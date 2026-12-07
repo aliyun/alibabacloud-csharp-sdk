@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public List<GetInstanceGroupInspectReportListResponseBodyData> Data { get; set; }
         public class GetInstanceGroupInspectReportListResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The time when the task was created, in the YYYY-MM-DD HH:mm:ss format.</para>
+            /// <para>The time when the task was created. The format is YYYY-MM-DD HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-12-11 00:39:00</para>
@@ -37,7 +37,17 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The date of diagnosis, in the YYYY-MM-DD format.</para>
+            /// <para>The end date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-10-30</para>
+            /// </summary>
+            [NameInMap("EndDate")]
+            [Validation(Required=false)]
+            public string EndDate { get; set; }
+
+            /// <summary>
+            /// <para>The diagnosis date. The format is YYYY-MM-DD.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2025-12-10</para>
@@ -57,7 +67,27 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public string ReportId { get; set; }
 
             /// <summary>
-            /// <para>The status of the task. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.</para>
+            /// <para>The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>monthly</para>
+            /// </summary>
+            [NameInMap("ReportType")]
+            [Validation(Required=false)]
+            public string ReportType { get; set; }
+
+            /// <summary>
+            /// <para>The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-10-01</para>
+            /// </summary>
+            [NameInMap("StartDate")]
+            [Validation(Required=false)]
+            public string StartDate { get; set; }
+
+            /// <summary>
+            /// <para>The task status. Valid values: WAITING_UNREADY = 0, WAITING_READY = 1, PROCESSING = 2, FINISHED = 3, ERROR = 4, and STOPPED = -1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -69,7 +99,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         }
 
         /// <summary>
-        /// <para>The returned message.</para>
+        /// <para>The message returned for the request.</para>
         /// <remarks>
         /// <para>If the request is successful, <b>Successful</b> is returned. If the request fails, an exception message such as an error code is returned.</para>
         /// </remarks>

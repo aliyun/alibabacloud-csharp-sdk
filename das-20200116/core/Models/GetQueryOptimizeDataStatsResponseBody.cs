@@ -270,7 +270,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>None</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("PageNo")]
             [Validation(Required=false)]
@@ -280,7 +280,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <para>The reserved parameter.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>None</para>
+            /// <para>10</para>
             /// </summary>
             [NameInMap("PageSize")]
             [Validation(Required=false)]

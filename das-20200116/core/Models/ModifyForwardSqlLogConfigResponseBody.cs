@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public ModifyForwardSqlLogConfigResponseBodyData Data { get; set; }
         public class ModifyForwardSqlLogConfigResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The name of the Simple Log Service Logstore for real-time log delivery.</para>
+            /// <para>The name of the Simple Log Service Logstore used for real-time log delivery.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cdn222</para>

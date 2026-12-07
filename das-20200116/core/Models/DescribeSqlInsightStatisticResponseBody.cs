@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public double? AvgRowsUpdated { get; set; }
 
                     /// <summary>
-                    /// <para>The average execution time per execution, in milliseconds.</para>
+                    /// <para>The average execution time, in milliseconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2.499</para>
@@ -244,7 +244,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The average number of scanned rows.</para>
                     /// <remarks>
-                    /// <para>This operation does not return this field. To obtain the average number of scanned rows, use <b>AvgRowsExamined</b>.</para>
+                    /// <para>This operation does not return this field. Use <b>AvgRowsExamined</b> for the average number of scanned rows.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -281,7 +281,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public double? AvgWrites { get; set; }
 
                     /// <summary>
-                    /// <para>The total number of executions for the SQL template within the statistical period.</para>
+                    /// <para>The total number of executions for the SQL template within the statistical interval.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>127</para>
@@ -291,7 +291,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public long? Count { get; set; }
 
                     /// <summary>
-                    /// <para>The ratio of the number of times the SQL template in this entry is executed to the total number of times SQL statements execute on the instance. Valid values: 0 to 1.</para>
+                    /// <para>The ratio of the executions in this statistic to the total number of SQL statements that execute on the instance. Valid values: 0 to 1.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.0586</para>
@@ -326,7 +326,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The error code returned by the SQL execution.</para>
                     /// <remarks>
-                    /// <para>Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field. To check error occurrences, use <b>ErrorCount</b>.</para>
+                    /// <para>Error codes belong to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field. Use <b>ErrorCount</b> for error statistics.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -337,7 +337,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string ErrorCode { get; set; }
 
                     /// <summary>
-                    /// <para>The number of execution errors for the SQL template within the statistical period.</para>
+                    /// <para>The number of execution errors for the SQL template within the statistical interval.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -388,7 +388,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The endpoint of the instance to which the statistical data belongs.</para>
                     /// <remarks>
-                    /// <para>Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.</para>
+                    /// <para>Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -425,7 +425,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public double? LogicalRead { get; set; }
 
                     /// <summary>
-                    /// <para>The maximum CPU time consumed in a single execution, in microseconds.</para>
+                    /// <para>The maximum CPU time in a single execution, in microseconds.</para>
                     /// <remarks>
                     /// <para>This is an exclusive metric for SQL Server instances. For other engines, the value is null.</para>
                     /// </remarks>
@@ -466,7 +466,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The maximum number of scanned rows in a single execution.</para>
                     /// <remarks>
-                    /// <para>This operation does not return this field. To obtain the number of scanned rows, use <b>RowsExamined</b> and <b>AvgRowsExamined</b>.</para>
+                    /// <para>This operation does not return this field. Use <b>RowsExamined</b> and <b>AvgRowsExamined</b> for the number of scanned rows.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -510,7 +510,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public long? MaxWrites { get; set; }
 
                     /// <summary>
-                    /// <para>The minimum CPU time consumed in a single execution, in microseconds.</para>
+                    /// <para>The minimum CPU time in a single execution, in microseconds.</para>
                     /// <remarks>
                     /// <para>This is an exclusive metric for SQL Server instances. For other engines, the value is null.</para>
                     /// </remarks>
@@ -584,7 +584,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The display alias configured for the source access address.</para>
                     /// <remarks>
-                    /// <para>Returned only when aggregated by access source (when <b>Type</b> is <b>FullRequestOrigin</b>). In other scenarios, the value is null.</para>
+                    /// <para>Returned only when aggregated by access source (when <b>Type</b> is <b>FullRequestOrigin</b>). For other scenarios, the value is null.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -597,7 +597,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The source address of the client that initiated the SQL statement.</para>
                     /// <remarks>
-                    /// <para>When <b>Type</b> is <b>FullRequestOrigin</b>, this field is the aggregation dimension for the statistics.</para>
+                    /// <para>When <b>Type</b> is <b>FullRequestOrigin</b>, this field is the aggregation dimension for the statistic.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -610,7 +610,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The parameter content of the SQL sample.</para>
                     /// <remarks>
-                    /// <para>This operation returns aggregated statistics at the template level and does not return this field.</para>
+                    /// <para>This operation returns aggregated statistics at the template dimension and does not return this field.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -662,7 +662,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The connection port of the instance to which the statistical data belongs.</para>
                     /// <remarks>
-                    /// <para>Whether this field is returned depends on the converged storage link of the instance. For some links, the value is null.</para>
+                    /// <para>Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -683,7 +683,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string Psql { get; set; }
 
                     /// <summary>
-                    /// <para>The total number of updated and returned rows for PolarDB-X compute nodes.</para>
+                    /// <para>The total number of updated and returned rows on PolarDB-X compute nodes.</para>
                     /// <remarks>
                     /// <para>This is an exclusive metric for PolarDB-X compute nodes. For other engines, the value is null or 0.</para>
                     /// </remarks>
@@ -716,7 +716,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public long? RowsReturned { get; set; }
 
                     /// <summary>
-                    /// <para>The total execution time of the SQL template within the statistical period, in milliseconds.</para>
+                    /// <para>The total execution duration for the SQL template within the statistical period, in milliseconds.</para>
                     /// <remarks>
                     /// <para>For PolarDB-X compute nodes (where <b>Role</b> is <b>polarx_cn</b>) with a kernel version earlier than 5.4.13, this value is converted from microseconds to milliseconds.</para>
                     /// </remarks>
@@ -729,9 +729,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public double? Rt { get; set; }
 
                     /// <summary>
-                    /// <para>The number of times the execution duration exceeded 1 second.</para>
+                    /// <para>The number of times the SQL statement takes more than 1 second to execute.</para>
                     /// <remarks>
-                    /// <para>Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.</para>
+                    /// <para>Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -742,7 +742,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public long? RtGreaterThanOneSecondCount { get; set; }
 
                     /// <summary>
-                    /// <para>The ratio of the total execution time of this statistic to the total execution time of all SQL statements for the instance. Valid values: 0 to 1.</para>
+                    /// <para>The ratio of the total execution duration of this record to the total execution duration of all SQL statements on the instance. Valid values: 0 to 1.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0.1384</para>
@@ -767,7 +767,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The number of scanned rows for a single SQL statement.</para>
                     /// <remarks>
-                    /// <para>This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics <b>RowsExamined</b> and <b>AvgRowsExamined</b> instead.</para>
+                    /// <para>This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics <b>RowsExamined</b> and <b>AvgRowsExamined</b> instead.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -804,7 +804,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string Sql { get; set; }
 
                     /// <summary>
-                    /// <para>The SQL template ID, which uniquely identifies a category of parameterized SQL statements. Multiple executions under the same template are aggregated into a single statistic. You can use this ID to associate the same category of SQL statements across multi-dimensional queries.</para>
+                    /// <para>The SQL template ID, which uniquely identifies a type of parameterized SQL statement. Multiple executions under the same template are aggregated into a single statistical record. You can use this ID to associate the same type of SQL statement across multi-dimensional queries.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>651b56fe9418d48edb8fdf0980ec****</para>
@@ -814,7 +814,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string SqlId { get; set; }
 
                     /// <summary>
-                    /// <para>The SQL text after unified processing of parameter values, used in sample data scenarios.</para>
+                    /// <para>The SQL text with unified processing applied to parameter values, used in sample data scenarios.</para>
                     /// <remarks>
                     /// <para>This operation does not return this field.</para>
                     /// </remarks>
@@ -876,7 +876,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The database thread ID that executed the SQL statement.</para>
                     /// <remarks>
-                    /// <para>The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template dimension and does not return this field.</para>
+                    /// <para>The thread ID belongs to the details of a single SQL statement. This operation returns aggregated statistics at the template level and does not return this field.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -887,9 +887,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string ThreadId { get; set; }
 
                     /// <summary>
-                    /// <para>The execution time proportion.</para>
+                    /// <para>The execution duration proportion.</para>
                     /// <remarks>
-                    /// <para>This operation returns the execution time proportion through <b>RtRate</b> and does not return this field.</para>
+                    /// <para>This operation returns the execution duration proportion through <b>RtRate</b> and does not return this field.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -902,7 +902,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The data timestamp, which is a UNIX timestamp in milliseconds.</para>
                     /// <remarks>
-                    /// <para>The statistical results are aggregated at the SQL template dimension and do not return this field.</para>
+                    /// <para>The statistical results are aggregated at the SQL template level and do not return this field.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -926,9 +926,9 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public long? TotalAffectRows { get; set; }
 
                     /// <summary>
-                    /// <para>The total execution time of the SQL statement.</para>
+                    /// <para>The total execution duration of the SQL statement.</para>
                     /// <remarks>
-                    /// <para>This operation does not return this field. Use <b>Rt</b> for the total execution time.</para>
+                    /// <para>This operation does not return this field. Use <b>Rt</b> for the total execution duration.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -952,7 +952,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public long? TotalScanRows { get; set; }
 
                     /// <summary>
-                    /// <para>The trend sequence of execution counts for the SQL template, divided by time slices within the query time window.</para>
+                    /// <para>The trend sequence of the number of times the SQL statements execute within the query time window, divided by time slices.</para>
                     /// <remarks>
                     /// <para>This field is returned only when the request parameter <b>DoFillTrend</b> is set to <b>true</b> and the trend padding feature is enabled for the instance. The time slice interval is automatically determined by the query span. Time slices with no data may be padded with zeros.</para>
                     /// </remarks>
@@ -986,7 +986,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The number of updated rows for a single SQL statement.</para>
                     /// <remarks>
-                    /// <para>This operation returns aggregated statistics at the template dimension and does not return this field. Use the aggregated metrics <b>SumRowsUpdated</b> and <b>AvgRowsUpdated</b> instead.</para>
+                    /// <para>This operation returns aggregated statistics at the template level and does not return this field. Use the aggregated metrics <b>SumRowsUpdated</b> and <b>AvgRowsUpdated</b> instead.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -999,7 +999,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The database username that executed the SQL statement.</para>
                     /// <remarks>
-                    /// <para>When <b>Type</b> is <b>FullRequestUser</b>, this field is the aggregation dimension for this statistic.</para>
+                    /// <para>When <b>Type</b> is <b>FullRequestUser</b>, this field is the aggregation dimension for the statistical record.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -1010,10 +1010,10 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     public string User { get; set; }
 
                     /// <summary>
-                    /// <para>The version of the SQL Explorer data collection link. If the instance collects logical read or lock wait data, the value is <b>1</b>. Otherwise, the value is <b>0</b>. Valid values:</para>
+                    /// <para>The version of the SQL Explorer data collection link. The value <b>1</b> is returned when the instance collects logical read or lock wait data. Otherwise, <b>0</b> is returned. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description><b>0</b>: V0 basic collection link.</description></item>
-                    /// <item><description><b>1</b>: V1 collection link, which collects four additional metrics based on V0: <b>LockWaitTime</b>, <b>LogicalRead</b>, <b>PhysicalSyncRead</b>, and <b>PhysicalAsyncRead</b>.</description></item>
+                    /// <item><description><b>1</b>: V1 collection link, which collects four additional metrics (<b>LockWaitTime</b>, <b>LogicalRead</b>, <b>PhysicalSyncRead</b>, and <b>PhysicalAsyncRead</b>) based on V0.</description></item>
                     /// </list>
                     /// <remarks>
                     /// <para>When <b>0</b> is returned, the preceding extended metrics have no data.</para>
@@ -1029,7 +1029,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
                     /// <summary>
                     /// <para>The VPC ID of the instance to which the statistical data belongs.</para>
                     /// <remarks>
-                    /// <para>Whether this field is returned depends on the aggregated storage link of the instance. For some links, the value is null.</para>
+                    /// <para>Whether this field is returned depends on the aggregated storage link of the instance. The value may be null for some links.</para>
                     /// </remarks>
                     /// 
                     /// <b>Example:</b>
@@ -1087,7 +1087,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             }
 
             /// <summary>
-            /// <para>The error code for the failed asynchronous query.</para>
+            /// <para>The error code returned when the asynchronous query fails.</para>
             /// <remarks>
             /// <para>This field is returned only when the query fails.</para>
             /// </remarks>
@@ -1111,7 +1111,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             public bool? IsFinish { get; set; }
 
             /// <summary>
-            /// <para>The error description for the failed asynchronous query.</para>
+            /// <para>The error description returned when the asynchronous query fails.</para>
             /// <remarks>
             /// <para>This field is returned only when the query fails.</para>
             /// </remarks>
@@ -1139,7 +1139,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
             /// <summary>
             /// <para>The asynchronous query result ID, which is in the format of an async_ prefix followed by a hash value. It is calculated based on all business parameters of the current request.</para>
             /// <remarks>
-            /// <para>Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the first call when polling. Any parameter change generates a different <b>ResultId</b> and triggers a new query.</para>
+            /// <para>Repeated calls with the same parameters hit the same query result. Therefore, you must carry the exact same request parameters as the initial call when polling. Any parameter change generates a different <b>ResultId</b> and triggers a new query.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

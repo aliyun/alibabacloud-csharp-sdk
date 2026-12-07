@@ -18,10 +18,46 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "DAS";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "central";
             this._endpointMap = new Dictionary<string, string>
             {
                 {"cn-shanghai", "das.cn-shanghai.aliyuncs.com"},
+                {"cn-beijing", "das.cn-beijing.aliyuncs.com"},
+                {"cn-wulanchabu", "das.cn-wulanchabu.aliyuncs.com"},
+                {"cn-qingdao", "das.cn-qingdao.aliyuncs.com"},
+                {"cn-hongkong", "das.cn-hongkong.aliyuncs.com"},
+                {"cn-heyuan", "das.cn-heyuan.aliyuncs.com"},
+                {"cn-zhangjiakou", "das.cn-zhangjiakou.aliyuncs.com"},
+                {"cn-shenzhen", "das.cn-shenzhen.aliyuncs.com"},
+                {"ap-northeast-2", "das.ap-northeast-2.aliyuncs.com"},
+                {"ap-northeast-1", "das.ap-northeast-1.aliyuncs.com"},
+                {"cn-chengdu", "das.cn-chengdu.aliyuncs.com"},
+                {"cn-guangzhou", "das.cn-guangzhou.aliyuncs.com"},
+                {"ap-southeast-1", "das.ap-southeast-1.aliyuncs.com"},
+                {"ap-southeast-3", "das.ap-southeast-3.aliyuncs.com"},
+                {"cn-huhehaote", "das.cn-huhehaote.aliyuncs.com"},
+                {"ap-southeast-5", "das.ap-southeast-5.aliyuncs.com"},
+                {"ap-southeast-6", "das.ap-southeast-6.aliyuncs.com"},
+                {"ap-southeast-7", "das.ap-southeast-7.aliyuncs.com"},
+                {"ap-southeast-8", "das.ap-southeast-8.aliyuncs.com"},
+                {"cn-hangzhou", "das.cn-hangzhou.aliyuncs.com"},
+                {"us-east-1", "das.us-east-1.aliyuncs.com"},
+                {"sa-east-1", "das.sa-east-1.aliyuncs.com"},
+                {"eu-west-1", "das.eu-west-1.aliyuncs.com"},
+                {"eu-west-2", "das.eu-west-2.aliyuncs.com"},
+                {"us-west-1", "das.us-west-1.aliyuncs.com"},
+                {"eu-central-1", "das.eu-central-1.aliyuncs.com"},
+                {"na-south-1", "das.na-south-1.aliyuncs.com"},
+                {"me-east-1", "das.me-east-1.aliyuncs.com"},
+                {"me-central-1", "das.me-central-1.aliyuncs.com"},
+                {"cn-hangzhou-finance", "das.cn-hangzhou-finance.aliyuncs.com"},
+                {"cn-shenzhen-finance-1", "das.cn-shenzhen-finance-1.aliyuncs.com"},
+                {"cn-beijing-finance-1", "das.cn-beijing-finance-1.aliyuncs.com"},
+                {"cn-shanghai-finance-1", "das.cn-shanghai-finance-1.aliyuncs.com"},
+                {"cn-north-2-gov-1", "das.cn-north-2-gov-1.aliyuncs.com"},
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("das", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -295,17 +331,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the asynchronous logic interface for the large language model capabilities of Database Autonomy Service (DAS).</para>
+        /// <para>Provides an asynchronous logic interface for DAS large language model capabilities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you begin:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When calling DAS services by using the SDK, set the region to cn-shanghai.</description></item>
-        /// <item><description>Only database instances with DAS Enterprise Edition enabled support the creation of offline tasks. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.
-        /// For more methods and examples of using the Chat API to interact with the DAS agent, see <a href="https://www.alibabacloud.com/help/en/das/developer-reference/chat-api-best-practice">Best practices for DAS agent interaction (Chat API integration)</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>Only database instances with DAS Enterprise Edition enabled support creating offline tasks. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.
+        /// For more methods and examples of using the Chat API to interact with DAS Agent, see <a href="https://www.alibabacloud.com/help/en/das/developer-reference/chat-api-best-practice">Best practices for DAS Agent interaction (Chat API integration)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -368,17 +404,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the asynchronous logic interface for the large language model capabilities of Database Autonomy Service (DAS).</para>
+        /// <para>Provides an asynchronous logic interface for DAS large language model capabilities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you begin:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When calling DAS services by using the SDK, set the region to cn-shanghai.</description></item>
-        /// <item><description>Only database instances with DAS Enterprise Edition enabled support the creation of offline tasks. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.
-        /// For more methods and examples of using the Chat API to interact with the DAS agent, see <a href="https://www.alibabacloud.com/help/en/das/developer-reference/chat-api-best-practice">Best practices for DAS agent interaction (Chat API integration)</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>Only database instances with DAS Enterprise Edition enabled support creating offline tasks. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.
+        /// For more methods and examples of using the Chat API to interact with DAS Agent, see <a href="https://www.alibabacloud.com/help/en/das/developer-reference/chat-api-best-practice">Best practices for DAS Agent interaction (Chat API integration)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -441,17 +477,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the asynchronous logic interface for the large language model capabilities of Database Autonomy Service (DAS).</para>
+        /// <para>Provides an asynchronous logic interface for DAS large language model capabilities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you begin:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When calling DAS services by using the SDK, set the region to cn-shanghai.</description></item>
-        /// <item><description>Only database instances with DAS Enterprise Edition enabled support the creation of offline tasks. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.
-        /// For more methods and examples of using the Chat API to interact with the DAS agent, see <a href="https://www.alibabacloud.com/help/en/das/developer-reference/chat-api-best-practice">Best practices for DAS agent interaction (Chat API integration)</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>Only database instances with DAS Enterprise Edition enabled support creating offline tasks. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.
+        /// For more methods and examples of using the Chat API to interact with DAS Agent, see <a href="https://www.alibabacloud.com/help/en/das/developer-reference/chat-api-best-practice">Best practices for DAS Agent interaction (Chat API integration)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -470,17 +506,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the asynchronous logic interface for the large language model capabilities of Database Autonomy Service (DAS).</para>
+        /// <para>Provides an asynchronous logic interface for DAS large language model capabilities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>Before you begin:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When calling DAS services by using the SDK, set the region to cn-shanghai.</description></item>
-        /// <item><description>Only database instances with DAS Enterprise Edition enabled support the creation of offline tasks. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.
-        /// For more methods and examples of using the Chat API to interact with the DAS agent, see <a href="https://www.alibabacloud.com/help/en/das/developer-reference/chat-api-best-practice">Best practices for DAS agent interaction (Chat API integration)</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>Only database instances with DAS Enterprise Edition enabled support creating offline tasks. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.
+        /// For more methods and examples of using the Chat API to interact with DAS Agent, see <a href="https://www.alibabacloud.com/help/en/das/developer-reference/chat-api-best-practice">Best practices for DAS Agent interaction (Chat API integration)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2832,21 +2868,21 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation responds to operation confirmation requests initiated by the ApsaraDB AI assistant in a session. It is not used to create sessions.</para>
-        /// <h3>Invocation flow</h3>
+        /// <para>This operation responds to operation confirmation requests initiated by the ApsaraDB AI assistant during a session. It is not used to create sessions.</para>
+        /// <h3>Call flow</h3>
         /// <ol>
-        /// <item><description>Initiate a chat with the ApsaraDB AI assistant, save the current session ID, and continuously read the chat response stream.</description></item>
-        /// <item><description>After receiving an event where the toolName in ui_function_call is humanConfirm, read the pending confirmation ID from argsText.confirmation_id. Use the ID of the session to which this event belongs as the SessionId. Do not use call_id or query_id in place of ConfirmationId.</description></item>
-        /// <item><description>Display the pending operation and its parameters to the user, and invoke this operation within the confirmation time limit. Approved=true indicates agreement to proceed with the execution. Approved=false indicates cancellation of the current tool invocation, which does not shut down the entire session. Omit ToolArgs in the current version.</description></item>
-        /// <item><description>Keep the original chat response stream open and continue reading subsequent responses or errors until the current session response ends. You can also query saved session messages later by invoking DescribeYaoChiAgentChatRecords.</description></item>
+        /// <item><description>Initiate a chat with the ApsaraDB AI assistant, save the session ID for the current round, and continuously read the chat response stream.</description></item>
+        /// <item><description>After receiving an event where toolName is humanConfirm in ui_function_call, read the pending confirmation ID from argsText.confirmation_id. Use the session ID of the event for SessionId. Do not use call_id or query_id in place of ConfirmationId.</description></item>
+        /// <item><description>Display the pending operation and its parameters to the user, and commit this request within the confirmation time limit. Approved=true indicates that you agree to continue the execution. Approved=false indicates that the current tool call is canceled, but the entire session is not shut down. Omit ToolArgs in the current version.</description></item>
+        /// <item><description>Keep the original chat response stream open and continue reading subsequent responses or errors until the response for the current round ends. You can also call DescribeYaoChiAgentChatRecords to query saved session messages later.</description></item>
         /// </ol>
         /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>You must use the same invocation identity and session ID as those used to initiate the confirmation request.</description></item>
-        /// <item><description>The default confirmation wait time limit is 120 seconds, subject to the actual server configuration. After a timeout, the tool invocation is automatically canceled. A late approval cannot be used to resume a canceled execution.</description></item>
-        /// <item><description>Do not shut down the original chat stream before submitting the confirmation, and do not initiate a new chat round to resume the tool invocation. Disconnecting the original chat stream may cause the current task to be canceled.</description></item>
-        /// <item><description>Submit a decision for the same ConfirmationId only once. Do not use historical confirmation cards as replayable requests. If the confirmation record is invalid or has been cleared, submitting a request may return Forbidden.Confirm.</description></item>
-        /// <item><description>This operation only processes the UUID confirmation identifier in humanConfirm events and is not used for interruption recovery in other interaction protocols.</description></item>
+        /// <item><description>You must use the same caller identity and session ID that were used to initiate the confirmation request.</description></item>
+        /// <item><description>The default confirmation timeout is 120 seconds, subject to the server configuration. The tool call is automatically canceled after a timeout. A late approval cannot be used to resume the canceled execution.</description></item>
+        /// <item><description>Do not shut down the original chat stream before you commit the confirmation, and do not initiate a new chat round to resume the tool call. Disconnecting the original chat stream may cause the current task to be canceled.</description></item>
+        /// <item><description>Commit a decision for the same ConfirmationId only once. Do not use historical confirmation cards as replayable requests. If the confirmation record is invalid or cleared, the request may return Forbidden.Confirm when you commit it.</description></item>
+        /// <item><description>This operation only processes UUID confirmation identifiers in humanConfirm events and is not used for interruption recovery in other interaction protocols.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2906,21 +2942,21 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation responds to operation confirmation requests initiated by the ApsaraDB AI assistant in a session. It is not used to create sessions.</para>
-        /// <h3>Invocation flow</h3>
+        /// <para>This operation responds to operation confirmation requests initiated by the ApsaraDB AI assistant during a session. It is not used to create sessions.</para>
+        /// <h3>Call flow</h3>
         /// <ol>
-        /// <item><description>Initiate a chat with the ApsaraDB AI assistant, save the current session ID, and continuously read the chat response stream.</description></item>
-        /// <item><description>After receiving an event where the toolName in ui_function_call is humanConfirm, read the pending confirmation ID from argsText.confirmation_id. Use the ID of the session to which this event belongs as the SessionId. Do not use call_id or query_id in place of ConfirmationId.</description></item>
-        /// <item><description>Display the pending operation and its parameters to the user, and invoke this operation within the confirmation time limit. Approved=true indicates agreement to proceed with the execution. Approved=false indicates cancellation of the current tool invocation, which does not shut down the entire session. Omit ToolArgs in the current version.</description></item>
-        /// <item><description>Keep the original chat response stream open and continue reading subsequent responses or errors until the current session response ends. You can also query saved session messages later by invoking DescribeYaoChiAgentChatRecords.</description></item>
+        /// <item><description>Initiate a chat with the ApsaraDB AI assistant, save the session ID for the current round, and continuously read the chat response stream.</description></item>
+        /// <item><description>After receiving an event where toolName is humanConfirm in ui_function_call, read the pending confirmation ID from argsText.confirmation_id. Use the session ID of the event for SessionId. Do not use call_id or query_id in place of ConfirmationId.</description></item>
+        /// <item><description>Display the pending operation and its parameters to the user, and commit this request within the confirmation time limit. Approved=true indicates that you agree to continue the execution. Approved=false indicates that the current tool call is canceled, but the entire session is not shut down. Omit ToolArgs in the current version.</description></item>
+        /// <item><description>Keep the original chat response stream open and continue reading subsequent responses or errors until the response for the current round ends. You can also call DescribeYaoChiAgentChatRecords to query saved session messages later.</description></item>
         /// </ol>
         /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>You must use the same invocation identity and session ID as those used to initiate the confirmation request.</description></item>
-        /// <item><description>The default confirmation wait time limit is 120 seconds, subject to the actual server configuration. After a timeout, the tool invocation is automatically canceled. A late approval cannot be used to resume a canceled execution.</description></item>
-        /// <item><description>Do not shut down the original chat stream before submitting the confirmation, and do not initiate a new chat round to resume the tool invocation. Disconnecting the original chat stream may cause the current task to be canceled.</description></item>
-        /// <item><description>Submit a decision for the same ConfirmationId only once. Do not use historical confirmation cards as replayable requests. If the confirmation record is invalid or has been cleared, submitting a request may return Forbidden.Confirm.</description></item>
-        /// <item><description>This operation only processes the UUID confirmation identifier in humanConfirm events and is not used for interruption recovery in other interaction protocols.</description></item>
+        /// <item><description>You must use the same caller identity and session ID that were used to initiate the confirmation request.</description></item>
+        /// <item><description>The default confirmation timeout is 120 seconds, subject to the server configuration. The tool call is automatically canceled after a timeout. A late approval cannot be used to resume the canceled execution.</description></item>
+        /// <item><description>Do not shut down the original chat stream before you commit the confirmation, and do not initiate a new chat round to resume the tool call. Disconnecting the original chat stream may cause the current task to be canceled.</description></item>
+        /// <item><description>Commit a decision for the same ConfirmationId only once. Do not use historical confirmation cards as replayable requests. If the confirmation record is invalid or cleared, the request may return Forbidden.Confirm when you commit it.</description></item>
+        /// <item><description>This operation only processes UUID confirmation identifiers in humanConfirm events and is not used for interruption recovery in other interaction protocols.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2980,21 +3016,21 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation responds to operation confirmation requests initiated by the ApsaraDB AI assistant in a session. It is not used to create sessions.</para>
-        /// <h3>Invocation flow</h3>
+        /// <para>This operation responds to operation confirmation requests initiated by the ApsaraDB AI assistant during a session. It is not used to create sessions.</para>
+        /// <h3>Call flow</h3>
         /// <ol>
-        /// <item><description>Initiate a chat with the ApsaraDB AI assistant, save the current session ID, and continuously read the chat response stream.</description></item>
-        /// <item><description>After receiving an event where the toolName in ui_function_call is humanConfirm, read the pending confirmation ID from argsText.confirmation_id. Use the ID of the session to which this event belongs as the SessionId. Do not use call_id or query_id in place of ConfirmationId.</description></item>
-        /// <item><description>Display the pending operation and its parameters to the user, and invoke this operation within the confirmation time limit. Approved=true indicates agreement to proceed with the execution. Approved=false indicates cancellation of the current tool invocation, which does not shut down the entire session. Omit ToolArgs in the current version.</description></item>
-        /// <item><description>Keep the original chat response stream open and continue reading subsequent responses or errors until the current session response ends. You can also query saved session messages later by invoking DescribeYaoChiAgentChatRecords.</description></item>
+        /// <item><description>Initiate a chat with the ApsaraDB AI assistant, save the session ID for the current round, and continuously read the chat response stream.</description></item>
+        /// <item><description>After receiving an event where toolName is humanConfirm in ui_function_call, read the pending confirmation ID from argsText.confirmation_id. Use the session ID of the event for SessionId. Do not use call_id or query_id in place of ConfirmationId.</description></item>
+        /// <item><description>Display the pending operation and its parameters to the user, and commit this request within the confirmation time limit. Approved=true indicates that you agree to continue the execution. Approved=false indicates that the current tool call is canceled, but the entire session is not shut down. Omit ToolArgs in the current version.</description></item>
+        /// <item><description>Keep the original chat response stream open and continue reading subsequent responses or errors until the response for the current round ends. You can also call DescribeYaoChiAgentChatRecords to query saved session messages later.</description></item>
         /// </ol>
         /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>You must use the same invocation identity and session ID as those used to initiate the confirmation request.</description></item>
-        /// <item><description>The default confirmation wait time limit is 120 seconds, subject to the actual server configuration. After a timeout, the tool invocation is automatically canceled. A late approval cannot be used to resume a canceled execution.</description></item>
-        /// <item><description>Do not shut down the original chat stream before submitting the confirmation, and do not initiate a new chat round to resume the tool invocation. Disconnecting the original chat stream may cause the current task to be canceled.</description></item>
-        /// <item><description>Submit a decision for the same ConfirmationId only once. Do not use historical confirmation cards as replayable requests. If the confirmation record is invalid or has been cleared, submitting a request may return Forbidden.Confirm.</description></item>
-        /// <item><description>This operation only processes the UUID confirmation identifier in humanConfirm events and is not used for interruption recovery in other interaction protocols.</description></item>
+        /// <item><description>You must use the same caller identity and session ID that were used to initiate the confirmation request.</description></item>
+        /// <item><description>The default confirmation timeout is 120 seconds, subject to the server configuration. The tool call is automatically canceled after a timeout. A late approval cannot be used to resume the canceled execution.</description></item>
+        /// <item><description>Do not shut down the original chat stream before you commit the confirmation, and do not initiate a new chat round to resume the tool call. Disconnecting the original chat stream may cause the current task to be canceled.</description></item>
+        /// <item><description>Commit a decision for the same ConfirmationId only once. Do not use historical confirmation cards as replayable requests. If the confirmation record is invalid or cleared, the request may return Forbidden.Confirm when you commit it.</description></item>
+        /// <item><description>This operation only processes UUID confirmation identifiers in humanConfirm events and is not used for interruption recovery in other interaction protocols.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3018,21 +3054,21 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation responds to operation confirmation requests initiated by the ApsaraDB AI assistant in a session. It is not used to create sessions.</para>
-        /// <h3>Invocation flow</h3>
+        /// <para>This operation responds to operation confirmation requests initiated by the ApsaraDB AI assistant during a session. It is not used to create sessions.</para>
+        /// <h3>Call flow</h3>
         /// <ol>
-        /// <item><description>Initiate a chat with the ApsaraDB AI assistant, save the current session ID, and continuously read the chat response stream.</description></item>
-        /// <item><description>After receiving an event where the toolName in ui_function_call is humanConfirm, read the pending confirmation ID from argsText.confirmation_id. Use the ID of the session to which this event belongs as the SessionId. Do not use call_id or query_id in place of ConfirmationId.</description></item>
-        /// <item><description>Display the pending operation and its parameters to the user, and invoke this operation within the confirmation time limit. Approved=true indicates agreement to proceed with the execution. Approved=false indicates cancellation of the current tool invocation, which does not shut down the entire session. Omit ToolArgs in the current version.</description></item>
-        /// <item><description>Keep the original chat response stream open and continue reading subsequent responses or errors until the current session response ends. You can also query saved session messages later by invoking DescribeYaoChiAgentChatRecords.</description></item>
+        /// <item><description>Initiate a chat with the ApsaraDB AI assistant, save the session ID for the current round, and continuously read the chat response stream.</description></item>
+        /// <item><description>After receiving an event where toolName is humanConfirm in ui_function_call, read the pending confirmation ID from argsText.confirmation_id. Use the session ID of the event for SessionId. Do not use call_id or query_id in place of ConfirmationId.</description></item>
+        /// <item><description>Display the pending operation and its parameters to the user, and commit this request within the confirmation time limit. Approved=true indicates that you agree to continue the execution. Approved=false indicates that the current tool call is canceled, but the entire session is not shut down. Omit ToolArgs in the current version.</description></item>
+        /// <item><description>Keep the original chat response stream open and continue reading subsequent responses or errors until the response for the current round ends. You can also call DescribeYaoChiAgentChatRecords to query saved session messages later.</description></item>
         /// </ol>
         /// <h3>Limits</h3>
         /// <list type="bullet">
-        /// <item><description>You must use the same invocation identity and session ID as those used to initiate the confirmation request.</description></item>
-        /// <item><description>The default confirmation wait time limit is 120 seconds, subject to the actual server configuration. After a timeout, the tool invocation is automatically canceled. A late approval cannot be used to resume a canceled execution.</description></item>
-        /// <item><description>Do not shut down the original chat stream before submitting the confirmation, and do not initiate a new chat round to resume the tool invocation. Disconnecting the original chat stream may cause the current task to be canceled.</description></item>
-        /// <item><description>Submit a decision for the same ConfirmationId only once. Do not use historical confirmation cards as replayable requests. If the confirmation record is invalid or has been cleared, submitting a request may return Forbidden.Confirm.</description></item>
-        /// <item><description>This operation only processes the UUID confirmation identifier in humanConfirm events and is not used for interruption recovery in other interaction protocols.</description></item>
+        /// <item><description>You must use the same caller identity and session ID that were used to initiate the confirmation request.</description></item>
+        /// <item><description>The default confirmation timeout is 120 seconds, subject to the server configuration. The tool call is automatically canceled after a timeout. A late approval cannot be used to resume the canceled execution.</description></item>
+        /// <item><description>Do not shut down the original chat stream before you commit the confirmation, and do not initiate a new chat round to resume the tool call. Disconnecting the original chat stream may cause the current task to be canceled.</description></item>
+        /// <item><description>Commit a decision for the same ConfirmationId only once. Do not use historical confirmation cards as replayable requests. If the confirmation record is invalid or cleared, the request may return Forbidden.Confirm when you commit it.</description></item>
+        /// <item><description>This operation only processes UUID confirmation identifiers in humanConfirm events and is not used for interruption recovery in other interaction protocols.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6685,12 +6721,12 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of DAS.</em>*
-        /// Before you begin:</para>
+        /// Before you begin, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description><b>DAS Enterprise Edition</b> or the intelligent Alibaba Cloud Managed Services (not yet online) is enabled for the requested instance.</description></item>
+        /// <item><description><b>DAS Enterprise Edition</b> or the intelligent Alibaba Cloud Managed Services (not yet online) is activated for the requested instance.</description></item>
         /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
         /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.
-        /// This operation is invoked asynchronously and does not immediately return complete results. If the value of isFinish in the returned data is false, wait 1 second and invoke the operation again until the value of isFinish is true and the complete results are returned.</description></item>
+        /// This operation is invoked asynchronously and does not immediately return the complete result. If the value of isFinish in the returned data is false, wait 1 second and invoke the operation again until the value of isFinish is true and the complete result is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6755,12 +6791,12 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of DAS.</em>*
-        /// Before you begin:</para>
+        /// Before you begin, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description><b>DAS Enterprise Edition</b> or the intelligent Alibaba Cloud Managed Services (not yet online) is enabled for the requested instance.</description></item>
+        /// <item><description><b>DAS Enterprise Edition</b> or the intelligent Alibaba Cloud Managed Services (not yet online) is activated for the requested instance.</description></item>
         /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
         /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.
-        /// This operation is invoked asynchronously and does not immediately return complete results. If the value of isFinish in the returned data is false, wait 1 second and invoke the operation again until the value of isFinish is true and the complete results are returned.</description></item>
+        /// This operation is invoked asynchronously and does not immediately return the complete result. If the value of isFinish in the returned data is false, wait 1 second and invoke the operation again until the value of isFinish is true and the complete result is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6825,12 +6861,12 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of DAS.</em>*
-        /// Before you begin:</para>
+        /// Before you begin, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description><b>DAS Enterprise Edition</b> or the intelligent Alibaba Cloud Managed Services (not yet online) is enabled for the requested instance.</description></item>
+        /// <item><description><b>DAS Enterprise Edition</b> or the intelligent Alibaba Cloud Managed Services (not yet online) is activated for the requested instance.</description></item>
         /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
         /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.
-        /// This operation is invoked asynchronously and does not immediately return complete results. If the value of isFinish in the returned data is false, wait 1 second and invoke the operation again until the value of isFinish is true and the complete results are returned.</description></item>
+        /// This operation is invoked asynchronously and does not immediately return the complete result. If the value of isFinish in the returned data is false, wait 1 second and invoke the operation again until the value of isFinish is true and the complete result is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6855,12 +6891,12 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para><em>Before you invoke this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/156195.html">billing methods and pricing</a> of DAS.</em>*
-        /// Before you begin:</para>
+        /// Before you begin, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description><b>DAS Enterprise Edition</b> or the intelligent Alibaba Cloud Managed Services (not yet online) is enabled for the requested instance.</description></item>
+        /// <item><description><b>DAS Enterprise Edition</b> or the intelligent Alibaba Cloud Managed Services (not yet online) is activated for the requested instance.</description></item>
         /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
         /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.
-        /// This operation is invoked asynchronously and does not immediately return complete results. If the value of isFinish in the returned data is false, wait 1 second and invoke the operation again until the value of isFinish is true and the complete results are returned.</description></item>
+        /// This operation is invoked asynchronously and does not immediately return the complete result. If the value of isFinish in the returned data is false, wait 1 second and invoke the operation again until the value of isFinish is true and the complete result is returned.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7363,26 +7399,26 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DescribeSqlInsightStatistic operation to perform aggregation of SQL Explorer statistics for a specified instance within a given time window by dimensions such as SQL template, access source, or database user.</para>
+        /// <para>Invokes the DescribeSqlInsightStatistic operation to perform aggregation on SQL Explorer data for a specified instance within a given time window by dimensions such as SQL template, access source, or database user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that the following prerequisites are met:</para>
+        /// <para>Before calling this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.</description></item>
         /// <item><description>The SQL Explorer feature must be enabled for the target instance. Otherwise, the operation returns an error.
         /// Usage notes:</description></item>
-        /// <item><description><b>This operation is asynchronous. The first call returns ResultId and State. You must poll the operation with the exact same request parameters until State is SUCCESS to obtain the statistics in Data</b>.</description></item>
-        /// <item><description>StartTime and EndTime are millisecond-level UNIX timestamps. StartTime cannot be more than 30 days before the current time, and the time span between StartTime and EndTime cannot exceed 7 days.</description></item>
-        /// <item><description>Due to delays in data aggregation, EndTime is automatically truncated to a few minutes before the current time. Data from the most recent few minutes may not be queried.</description></item>
-        /// <item><description>StartTime is automatically adjusted to a time no earlier than the time when the SQL Explorer feature was enabled for the instance.
+        /// <item><description><b>This operation is asynchronous. The first time you invoke this operation, it returns ResultId and State. You must use polling with the exact same request parameters until State is SUCCESS to obtain the statistical results in Data.</b></description></item>
+        /// <item><description>StartTime and EndTime are both millisecond-level UNIX timestamps. The interval between StartTime and the current time cannot exceed 30 days, and the interval between StartTime and EndTime cannot exceed 7 days.</description></item>
+        /// <item><description>Due to data aggregation delays, EndTime is automatically truncated to a few minutes before the current time. Data from the most recent minutes may not be queried.</description></item>
+        /// <item><description>StartTime is automatically converged to a time no earlier than the time when the SQL Explorer feature was enabled for the instance.
         /// Response description:</description></item>
-        /// <item><description>Data.Data.List contains the aggregated statistics grouped by the specified dimension. Each element corresponds to a type of SQL template or an aggregation key, rather than a detailed record of a single execution.</description></item>
+        /// <item><description>Data.Data.List contains the aggregated statistical results grouped by dimension. Each element corresponds to an SQL template category or an aggregation key, rather than a detailed record of a single execution.</description></item>
         /// <item><description>Scnt, AvgScnt, Rows, AvgRows, Frows, and AvgFrows are metrics specific to PolarDB-X compute nodes and are returned only when Role is polarx_cn.</description></item>
         /// <item><description>Writes, AvgWrites, MaxWrites, MinWrites, PhysicalRead, AvgPhysicalRead, MaxPhysicalRead, MinPhysicalRead, CpuTime, AvgCpuTime, MaxCpuTime, and MinCpuTime are metrics specific to SQL Server instances.</description></item>
-        /// <item><description>Trend is returned only when the request parameter DoFillTrend is set to true and the trend filling capability is enabled for the instance. The time slice interval is automatically determined by the query time span.</description></item>
+        /// <item><description>Trend is returned only when the request parameter DoFillTrend is set to true and the trend filling capability is enabled for the instance. The time slice interval is automatically determined by the query span.</description></item>
         /// <item><description>SQL sample dimension fields such as SqlNew, Params, FirstTime, and Extra are not returned by this operation. This operation provides aggregated statistics at the template dimension.</description></item>
         /// </list>
         /// </description>
@@ -7496,26 +7532,26 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DescribeSqlInsightStatistic operation to perform aggregation of SQL Explorer statistics for a specified instance within a given time window by dimensions such as SQL template, access source, or database user.</para>
+        /// <para>Invokes the DescribeSqlInsightStatistic operation to perform aggregation on SQL Explorer data for a specified instance within a given time window by dimensions such as SQL template, access source, or database user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that the following prerequisites are met:</para>
+        /// <para>Before calling this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.</description></item>
         /// <item><description>The SQL Explorer feature must be enabled for the target instance. Otherwise, the operation returns an error.
         /// Usage notes:</description></item>
-        /// <item><description><b>This operation is asynchronous. The first call returns ResultId and State. You must poll the operation with the exact same request parameters until State is SUCCESS to obtain the statistics in Data</b>.</description></item>
-        /// <item><description>StartTime and EndTime are millisecond-level UNIX timestamps. StartTime cannot be more than 30 days before the current time, and the time span between StartTime and EndTime cannot exceed 7 days.</description></item>
-        /// <item><description>Due to delays in data aggregation, EndTime is automatically truncated to a few minutes before the current time. Data from the most recent few minutes may not be queried.</description></item>
-        /// <item><description>StartTime is automatically adjusted to a time no earlier than the time when the SQL Explorer feature was enabled for the instance.
+        /// <item><description><b>This operation is asynchronous. The first time you invoke this operation, it returns ResultId and State. You must use polling with the exact same request parameters until State is SUCCESS to obtain the statistical results in Data.</b></description></item>
+        /// <item><description>StartTime and EndTime are both millisecond-level UNIX timestamps. The interval between StartTime and the current time cannot exceed 30 days, and the interval between StartTime and EndTime cannot exceed 7 days.</description></item>
+        /// <item><description>Due to data aggregation delays, EndTime is automatically truncated to a few minutes before the current time. Data from the most recent minutes may not be queried.</description></item>
+        /// <item><description>StartTime is automatically converged to a time no earlier than the time when the SQL Explorer feature was enabled for the instance.
         /// Response description:</description></item>
-        /// <item><description>Data.Data.List contains the aggregated statistics grouped by the specified dimension. Each element corresponds to a type of SQL template or an aggregation key, rather than a detailed record of a single execution.</description></item>
+        /// <item><description>Data.Data.List contains the aggregated statistical results grouped by dimension. Each element corresponds to an SQL template category or an aggregation key, rather than a detailed record of a single execution.</description></item>
         /// <item><description>Scnt, AvgScnt, Rows, AvgRows, Frows, and AvgFrows are metrics specific to PolarDB-X compute nodes and are returned only when Role is polarx_cn.</description></item>
         /// <item><description>Writes, AvgWrites, MaxWrites, MinWrites, PhysicalRead, AvgPhysicalRead, MaxPhysicalRead, MinPhysicalRead, CpuTime, AvgCpuTime, MaxCpuTime, and MinCpuTime are metrics specific to SQL Server instances.</description></item>
-        /// <item><description>Trend is returned only when the request parameter DoFillTrend is set to true and the trend filling capability is enabled for the instance. The time slice interval is automatically determined by the query time span.</description></item>
+        /// <item><description>Trend is returned only when the request parameter DoFillTrend is set to true and the trend filling capability is enabled for the instance. The time slice interval is automatically determined by the query span.</description></item>
         /// <item><description>SQL sample dimension fields such as SqlNew, Params, FirstTime, and Extra are not returned by this operation. This operation provides aggregated statistics at the template dimension.</description></item>
         /// </list>
         /// </description>
@@ -7629,26 +7665,26 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DescribeSqlInsightStatistic operation to perform aggregation of SQL Explorer statistics for a specified instance within a given time window by dimensions such as SQL template, access source, or database user.</para>
+        /// <para>Invokes the DescribeSqlInsightStatistic operation to perform aggregation on SQL Explorer data for a specified instance within a given time window by dimensions such as SQL template, access source, or database user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that the following prerequisites are met:</para>
+        /// <para>Before calling this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.</description></item>
         /// <item><description>The SQL Explorer feature must be enabled for the target instance. Otherwise, the operation returns an error.
         /// Usage notes:</description></item>
-        /// <item><description><b>This operation is asynchronous. The first call returns ResultId and State. You must poll the operation with the exact same request parameters until State is SUCCESS to obtain the statistics in Data</b>.</description></item>
-        /// <item><description>StartTime and EndTime are millisecond-level UNIX timestamps. StartTime cannot be more than 30 days before the current time, and the time span between StartTime and EndTime cannot exceed 7 days.</description></item>
-        /// <item><description>Due to delays in data aggregation, EndTime is automatically truncated to a few minutes before the current time. Data from the most recent few minutes may not be queried.</description></item>
-        /// <item><description>StartTime is automatically adjusted to a time no earlier than the time when the SQL Explorer feature was enabled for the instance.
+        /// <item><description><b>This operation is asynchronous. The first time you invoke this operation, it returns ResultId and State. You must use polling with the exact same request parameters until State is SUCCESS to obtain the statistical results in Data.</b></description></item>
+        /// <item><description>StartTime and EndTime are both millisecond-level UNIX timestamps. The interval between StartTime and the current time cannot exceed 30 days, and the interval between StartTime and EndTime cannot exceed 7 days.</description></item>
+        /// <item><description>Due to data aggregation delays, EndTime is automatically truncated to a few minutes before the current time. Data from the most recent minutes may not be queried.</description></item>
+        /// <item><description>StartTime is automatically converged to a time no earlier than the time when the SQL Explorer feature was enabled for the instance.
         /// Response description:</description></item>
-        /// <item><description>Data.Data.List contains the aggregated statistics grouped by the specified dimension. Each element corresponds to a type of SQL template or an aggregation key, rather than a detailed record of a single execution.</description></item>
+        /// <item><description>Data.Data.List contains the aggregated statistical results grouped by dimension. Each element corresponds to an SQL template category or an aggregation key, rather than a detailed record of a single execution.</description></item>
         /// <item><description>Scnt, AvgScnt, Rows, AvgRows, Frows, and AvgFrows are metrics specific to PolarDB-X compute nodes and are returned only when Role is polarx_cn.</description></item>
         /// <item><description>Writes, AvgWrites, MaxWrites, MinWrites, PhysicalRead, AvgPhysicalRead, MaxPhysicalRead, MinPhysicalRead, CpuTime, AvgCpuTime, MaxCpuTime, and MinCpuTime are metrics specific to SQL Server instances.</description></item>
-        /// <item><description>Trend is returned only when the request parameter DoFillTrend is set to true and the trend filling capability is enabled for the instance. The time slice interval is automatically determined by the query time span.</description></item>
+        /// <item><description>Trend is returned only when the request parameter DoFillTrend is set to true and the trend filling capability is enabled for the instance. The time slice interval is automatically determined by the query span.</description></item>
         /// <item><description>SQL sample dimension fields such as SqlNew, Params, FirstTime, and Extra are not returned by this operation. This operation provides aggregated statistics at the template dimension.</description></item>
         /// </list>
         /// </description>
@@ -7668,26 +7704,26 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the DescribeSqlInsightStatistic operation to perform aggregation of SQL Explorer statistics for a specified instance within a given time window by dimensions such as SQL template, access source, or database user.</para>
+        /// <para>Invokes the DescribeSqlInsightStatistic operation to perform aggregation on SQL Explorer data for a specified instance within a given time window by dimensions such as SQL template, access source, or database user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, ensure that the following prerequisites are met:</para>
+        /// <para>Before calling this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>When using the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
+        /// <item><description>When you use an SDK to invoke DAS, set the region to cn-shanghai.</description></item>
         /// <item><description>The SQL Explorer feature must be enabled for the target instance. Otherwise, the operation returns an error.
         /// Usage notes:</description></item>
-        /// <item><description><b>This operation is asynchronous. The first call returns ResultId and State. You must poll the operation with the exact same request parameters until State is SUCCESS to obtain the statistics in Data</b>.</description></item>
-        /// <item><description>StartTime and EndTime are millisecond-level UNIX timestamps. StartTime cannot be more than 30 days before the current time, and the time span between StartTime and EndTime cannot exceed 7 days.</description></item>
-        /// <item><description>Due to delays in data aggregation, EndTime is automatically truncated to a few minutes before the current time. Data from the most recent few minutes may not be queried.</description></item>
-        /// <item><description>StartTime is automatically adjusted to a time no earlier than the time when the SQL Explorer feature was enabled for the instance.
+        /// <item><description><b>This operation is asynchronous. The first time you invoke this operation, it returns ResultId and State. You must use polling with the exact same request parameters until State is SUCCESS to obtain the statistical results in Data.</b></description></item>
+        /// <item><description>StartTime and EndTime are both millisecond-level UNIX timestamps. The interval between StartTime and the current time cannot exceed 30 days, and the interval between StartTime and EndTime cannot exceed 7 days.</description></item>
+        /// <item><description>Due to data aggregation delays, EndTime is automatically truncated to a few minutes before the current time. Data from the most recent minutes may not be queried.</description></item>
+        /// <item><description>StartTime is automatically converged to a time no earlier than the time when the SQL Explorer feature was enabled for the instance.
         /// Response description:</description></item>
-        /// <item><description>Data.Data.List contains the aggregated statistics grouped by the specified dimension. Each element corresponds to a type of SQL template or an aggregation key, rather than a detailed record of a single execution.</description></item>
+        /// <item><description>Data.Data.List contains the aggregated statistical results grouped by dimension. Each element corresponds to an SQL template category or an aggregation key, rather than a detailed record of a single execution.</description></item>
         /// <item><description>Scnt, AvgScnt, Rows, AvgRows, Frows, and AvgFrows are metrics specific to PolarDB-X compute nodes and are returned only when Role is polarx_cn.</description></item>
         /// <item><description>Writes, AvgWrites, MaxWrites, MinWrites, PhysicalRead, AvgPhysicalRead, MaxPhysicalRead, MinPhysicalRead, CpuTime, AvgCpuTime, MaxCpuTime, and MinCpuTime are metrics specific to SQL Server instances.</description></item>
-        /// <item><description>Trend is returned only when the request parameter DoFillTrend is set to true and the trend filling capability is enabled for the instance. The time slice interval is automatically determined by the query time span.</description></item>
+        /// <item><description>Trend is returned only when the request parameter DoFillTrend is set to true and the trend filling capability is enabled for the instance. The time slice interval is automatically determined by the query span.</description></item>
         /// <item><description>SQL sample dimension fields such as SqlNew, Params, FirstTime, and Extra are not returned by this operation. This operation provides aggregated statistics at the template dimension.</description></item>
         /// </list>
         /// </description>
@@ -7712,10 +7748,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin:</para>
+        /// <para>Before you call this operation, make sure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
-        /// <item><description>When calling DAS by using the SDK, set the region to cn-shanghai.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7763,10 +7799,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin:</para>
+        /// <para>Before you call this operation, make sure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
-        /// <item><description>When calling DAS by using the SDK, set the region to cn-shanghai.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7814,10 +7850,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin:</para>
+        /// <para>Before you call this operation, make sure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
-        /// <item><description>When calling DAS by using the SDK, set the region to cn-shanghai.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -7841,10 +7877,10 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you begin:</para>
+        /// <para>Before you call this operation, make sure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
-        /// <item><description>When calling DAS by using the SDK, set the region to cn-shanghai.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9039,6 +9075,206 @@ namespace AlibabaCloud.SDK.DAS20200116
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeTopHotKeysWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询明细数据列表</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>本接口仅适用于 Lindorm 实例。</para>
+        /// <list type="bullet">
+        /// <item><description>使用阿里云或 DAS 的 SDK 时，建议使用最新版本。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeTopKeysRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeTopKeysResponse
+        /// </returns>
+        public DescribeTopKeysResponse DescribeTopKeysWithOptions(DescribeTopKeysRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filters))
+            {
+                query["Filters"] = request.Filters;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                query["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeTopKeys",
+                Version = "2020-01-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeTopKeysResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询明细数据列表</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>本接口仅适用于 Lindorm 实例。</para>
+        /// <list type="bullet">
+        /// <item><description>使用阿里云或 DAS 的 SDK 时，建议使用最新版本。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeTopKeysRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeTopKeysResponse
+        /// </returns>
+        public async Task<DescribeTopKeysResponse> DescribeTopKeysWithOptionsAsync(DescribeTopKeysRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndTime))
+            {
+                query["EndTime"] = request.EndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Filters))
+            {
+                query["Filters"] = request.Filters;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageNo))
+            {
+                query["PageNo"] = request.PageNo;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.StartTime))
+            {
+                query["StartTime"] = request.StartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
+            {
+                query["Type"] = request.Type;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeTopKeys",
+                Version = "2020-01-16",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeTopKeysResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询明细数据列表</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>本接口仅适用于 Lindorm 实例。</para>
+        /// <list type="bullet">
+        /// <item><description>使用阿里云或 DAS 的 SDK 时，建议使用最新版本。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeTopKeysRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeTopKeysResponse
+        /// </returns>
+        public DescribeTopKeysResponse DescribeTopKeys(DescribeTopKeysRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeTopKeysWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>查询明细数据列表</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>本接口仅适用于 Lindorm 实例。</para>
+        /// <list type="bullet">
+        /// <item><description>使用阿里云或 DAS 的 SDK 时，建议使用最新版本。</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// DescribeTopKeysRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeTopKeysResponse
+        /// </returns>
+        public async Task<DescribeTopKeysResponse> DescribeTopKeysAsync(DescribeTopKeysRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeTopKeysWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -12679,18 +12915,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the hot data of audit logs.</para>
+        /// <para>Retrieves hot audit log data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this API operation, the following prerequisites must be met:</para>
+        /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
-        /// <item><description>When you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you call DAS by using the SDK, you must set the region to cn-shanghai.</description></item>
-        /// <item><description>This API operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>Specify cn-shanghai as the region when you use the SDK to call DAS.</description></item>
+        /// <item><description>This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
         /// <item><description>Log indexing is enabled for the instance.<remarks>
-        /// <para>The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This API operation returns a maximum of 10,000 records.</para>
+        /// <para>The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -12843,18 +13079,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the hot data of audit logs.</para>
+        /// <para>Retrieves hot audit log data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this API operation, the following prerequisites must be met:</para>
+        /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
-        /// <item><description>When you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you call DAS by using the SDK, you must set the region to cn-shanghai.</description></item>
-        /// <item><description>This API operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>Specify cn-shanghai as the region when you use the SDK to call DAS.</description></item>
+        /// <item><description>This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
         /// <item><description>Log indexing is enabled for the instance.<remarks>
-        /// <para>The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This API operation returns a maximum of 10,000 records.</para>
+        /// <para>The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13007,18 +13243,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the hot data of audit logs.</para>
+        /// <para>Retrieves hot audit log data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this API operation, the following prerequisites must be met:</para>
+        /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
-        /// <item><description>When you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you call DAS by using the SDK, you must set the region to cn-shanghai.</description></item>
-        /// <item><description>This API operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>Specify cn-shanghai as the region when you use the SDK to call DAS.</description></item>
+        /// <item><description>This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
         /// <item><description>Log indexing is enabled for the instance.<remarks>
-        /// <para>The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This API operation returns a maximum of 10,000 records.</para>
+        /// <para>The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -13039,18 +13275,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the hot data of audit logs.</para>
+        /// <para>Retrieves hot audit log data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this API operation, the following prerequisites must be met:</para>
+        /// <para>To use this operation, the following prerequisites must be met:</para>
         /// <list type="bullet">
-        /// <item><description>When you use the Alibaba Cloud SDK or the DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you call DAS by using the SDK, you must set the region to cn-shanghai.</description></item>
-        /// <item><description>This API operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>Specify cn-shanghai as the region when you use the SDK to call DAS.</description></item>
+        /// <item><description>This operation is applicable to PolarDB for MySQL, ApsaraDB RDS for MySQL, ApsaraDB RDS for PostgreSQL, and ApsaraDB RDS for SQL Server.</description></item>
         /// <item><description>Log indexing is enabled for the instance.<remarks>
-        /// <para>The query start time cannot be earlier than 7 days ago. The interval between the query start time and the query end time cannot exceed 1 day. This API operation returns a maximum of 10,000 records.</para>
+        /// <para>The start time of the query cannot be earlier than 7 days ago. The interval between the start time and the end time cannot exceed 1 day. This operation returns a maximum of 10,000 records.</para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -14675,19 +14911,19 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously aggregates the full request data in the SQL Explorer results of a database instance by SQL ID.</para>
+        /// <para>Asynchronously retrieves the full request statistics from the SQL Explorer results of a database instance by SQL ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After you invoke the operation asynchronously, the complete results are not returned immediately. If the <b>isFinish</b> parameter in the response is <b>false</b>, wait 1 second and invoke the operation again until <b>isFinish</b> is <b>true</b>, which indicates that the complete results are returned.
-        /// The SQL Explorer feature diagnoses the health status of SQL statements and troubleshoots performance issues. For details, see <a href="https://help.aliyun.com/document_detail/204096.html">SQL Explorer</a>.</para>
+        /// <para>After an asynchronous call, the complete result is not returned immediately. If the <b>isFinish</b> parameter in the returned data is <b>false</b>, wait 1 second and call the operation again until <b>isFinish</b> is <b>true</b>, which indicates that the complete result is returned.
+        /// The SQL Explorer feature provides SQL health diagnosis and troubleshooting for performance issues. For more information, see <a href="https://help.aliyun.com/document_detail/204096.html">SQL Explorer</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>For supported database instances, see <a href="https://help.aliyun.com/document_detail/190912.html">Usage notes for DAS Enterprise Edition</a>.</description></item>
-        /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.</description></item>
-        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SqlId parameter will change when you invoke this operation. For details, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
+        /// <item><description>For supported database instances, see <a href="https://help.aliyun.com/document_detail/190912.html">DAS Enterprise Edition usage notes</a>.</description></item>
+        /// <item><description>When you use an SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SqlId field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14761,10 +14997,6 @@ namespace AlibabaCloud.SDK.DAS20200116
             {
                 query["Start"] = request.Start;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
-            {
-                query["UserId"] = request.UserId;
-            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -14786,19 +15018,19 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously aggregates the full request data in the SQL Explorer results of a database instance by SQL ID.</para>
+        /// <para>Asynchronously retrieves the full request statistics from the SQL Explorer results of a database instance by SQL ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After you invoke the operation asynchronously, the complete results are not returned immediately. If the <b>isFinish</b> parameter in the response is <b>false</b>, wait 1 second and invoke the operation again until <b>isFinish</b> is <b>true</b>, which indicates that the complete results are returned.
-        /// The SQL Explorer feature diagnoses the health status of SQL statements and troubleshoots performance issues. For details, see <a href="https://help.aliyun.com/document_detail/204096.html">SQL Explorer</a>.</para>
+        /// <para>After an asynchronous call, the complete result is not returned immediately. If the <b>isFinish</b> parameter in the returned data is <b>false</b>, wait 1 second and call the operation again until <b>isFinish</b> is <b>true</b>, which indicates that the complete result is returned.
+        /// The SQL Explorer feature provides SQL health diagnosis and troubleshooting for performance issues. For more information, see <a href="https://help.aliyun.com/document_detail/204096.html">SQL Explorer</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>For supported database instances, see <a href="https://help.aliyun.com/document_detail/190912.html">Usage notes for DAS Enterprise Edition</a>.</description></item>
-        /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.</description></item>
-        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SqlId parameter will change when you invoke this operation. For details, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
+        /// <item><description>For supported database instances, see <a href="https://help.aliyun.com/document_detail/190912.html">DAS Enterprise Edition usage notes</a>.</description></item>
+        /// <item><description>When you use an SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SqlId field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14872,10 +15104,6 @@ namespace AlibabaCloud.SDK.DAS20200116
             {
                 query["Start"] = request.Start;
             }
-            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserId))
-            {
-                query["UserId"] = request.UserId;
-            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -14897,19 +15125,19 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously aggregates the full request data in the SQL Explorer results of a database instance by SQL ID.</para>
+        /// <para>Asynchronously retrieves the full request statistics from the SQL Explorer results of a database instance by SQL ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After you invoke the operation asynchronously, the complete results are not returned immediately. If the <b>isFinish</b> parameter in the response is <b>false</b>, wait 1 second and invoke the operation again until <b>isFinish</b> is <b>true</b>, which indicates that the complete results are returned.
-        /// The SQL Explorer feature diagnoses the health status of SQL statements and troubleshoots performance issues. For details, see <a href="https://help.aliyun.com/document_detail/204096.html">SQL Explorer</a>.</para>
+        /// <para>After an asynchronous call, the complete result is not returned immediately. If the <b>isFinish</b> parameter in the returned data is <b>false</b>, wait 1 second and call the operation again until <b>isFinish</b> is <b>true</b>, which indicates that the complete result is returned.
+        /// The SQL Explorer feature provides SQL health diagnosis and troubleshooting for performance issues. For more information, see <a href="https://help.aliyun.com/document_detail/204096.html">SQL Explorer</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>For supported database instances, see <a href="https://help.aliyun.com/document_detail/190912.html">Usage notes for DAS Enterprise Edition</a>.</description></item>
-        /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.</description></item>
-        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SqlId parameter will change when you invoke this operation. For details, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
+        /// <item><description>For supported database instances, see <a href="https://help.aliyun.com/document_detail/190912.html">DAS Enterprise Edition usage notes</a>.</description></item>
+        /// <item><description>When you use an SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SqlId field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14928,19 +15156,19 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Asynchronously aggregates the full request data in the SQL Explorer results of a database instance by SQL ID.</para>
+        /// <para>Asynchronously retrieves the full request statistics from the SQL Explorer results of a database instance by SQL ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>After you invoke the operation asynchronously, the complete results are not returned immediately. If the <b>isFinish</b> parameter in the response is <b>false</b>, wait 1 second and invoke the operation again until <b>isFinish</b> is <b>true</b>, which indicates that the complete results are returned.
-        /// The SQL Explorer feature diagnoses the health status of SQL statements and troubleshoots performance issues. For details, see <a href="https://help.aliyun.com/document_detail/204096.html">SQL Explorer</a>.</para>
+        /// <para>After an asynchronous call, the complete result is not returned immediately. If the <b>isFinish</b> parameter in the returned data is <b>false</b>, wait 1 second and call the operation again until <b>isFinish</b> is <b>true</b>, which indicates that the complete result is returned.
+        /// The SQL Explorer feature provides SQL health diagnosis and troubleshooting for performance issues. For more information, see <a href="https://help.aliyun.com/document_detail/204096.html">SQL Explorer</a>.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>For supported database instances, see <a href="https://help.aliyun.com/document_detail/190912.html">Usage notes for DAS Enterprise Edition</a>.</description></item>
-        /// <item><description>When you use an SDK to invoke DAS, you must set the region to cn-shanghai.</description></item>
-        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SqlId parameter will change when you invoke this operation. For details, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
+        /// <item><description>For supported database instances, see <a href="https://help.aliyun.com/document_detail/190912.html">DAS Enterprise Edition usage notes</a>.</description></item>
+        /// <item><description>When you use an SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>Starting September 1, 2024, due to the optimization of the SQL template algorithm, the value of the SqlId field will change when you call this operation. For more information, see <a href="https://help.aliyun.com/document_detail/2845725.html">Notice: Optimization of the SQL template algorithm</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15156,14 +15384,14 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Enabling the O&amp;M report feature for DAS Agent allows the system to perform regular inspections on target instances and generate reports. Currently, only daily reports are supported.
-        /// Before you call this operation, make sure that the following prerequisites are met:</para>
+        /// <para>Enabling the O&amp;M report feature of DAS Agent allows the system to perform regular inspections on target instances and generate reports. Currently, only daily reports are supported.
+        /// Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>You have activated DAS Agent and the agent is still within its validity period.</description></item>
+        /// <item><description>You have activated DAS Agent and the agent is still valid.</description></item>
         /// <item><description>You have enabled the daily report feature on the DAS Agent configuration page.</description></item>
-        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. The latest version is recommended.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. Use the latest version.</description></item>
         /// <item><description>The version of the DAS SDK is 1.0.3 or later.</description></item>
-        /// <item><description>When you use the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15229,14 +15457,14 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Enabling the O&amp;M report feature for DAS Agent allows the system to perform regular inspections on target instances and generate reports. Currently, only daily reports are supported.
-        /// Before you call this operation, make sure that the following prerequisites are met:</para>
+        /// <para>Enabling the O&amp;M report feature of DAS Agent allows the system to perform regular inspections on target instances and generate reports. Currently, only daily reports are supported.
+        /// Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>You have activated DAS Agent and the agent is still within its validity period.</description></item>
+        /// <item><description>You have activated DAS Agent and the agent is still valid.</description></item>
         /// <item><description>You have enabled the daily report feature on the DAS Agent configuration page.</description></item>
-        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. The latest version is recommended.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. Use the latest version.</description></item>
         /// <item><description>The version of the DAS SDK is 1.0.3 or later.</description></item>
-        /// <item><description>When you use the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15302,14 +15530,14 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Enabling the O&amp;M report feature for DAS Agent allows the system to perform regular inspections on target instances and generate reports. Currently, only daily reports are supported.
-        /// Before you call this operation, make sure that the following prerequisites are met:</para>
+        /// <para>Enabling the O&amp;M report feature of DAS Agent allows the system to perform regular inspections on target instances and generate reports. Currently, only daily reports are supported.
+        /// Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>You have activated DAS Agent and the agent is still within its validity period.</description></item>
+        /// <item><description>You have activated DAS Agent and the agent is still valid.</description></item>
         /// <item><description>You have enabled the daily report feature on the DAS Agent configuration page.</description></item>
-        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. The latest version is recommended.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. Use the latest version.</description></item>
         /// <item><description>The version of the DAS SDK is 1.0.3 or later.</description></item>
-        /// <item><description>When you use the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15333,14 +15561,14 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Enabling the O&amp;M report feature for DAS Agent allows the system to perform regular inspections on target instances and generate reports. Currently, only daily reports are supported.
-        /// Before you call this operation, make sure that the following prerequisites are met:</para>
+        /// <para>Enabling the O&amp;M report feature of DAS Agent allows the system to perform regular inspections on target instances and generate reports. Currently, only daily reports are supported.
+        /// Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>You have activated DAS Agent and the agent is still within its validity period.</description></item>
+        /// <item><description>You have activated DAS Agent and the agent is still valid.</description></item>
         /// <item><description>You have enabled the daily report feature on the DAS Agent configuration page.</description></item>
-        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. The latest version is recommended.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. Use the latest version.</description></item>
         /// <item><description>The version of the DAS SDK is 1.0.3 or later.</description></item>
-        /// <item><description>When you use the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15359,18 +15587,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the result of an inspection that is performed on a database instance by using the inspection and scoring feature.</para>
+        /// <para>Queries the inspection and scoring results of database instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides the inspection and scoring feature. This feature allows you to inspect and score the health status of your instance on a regular basis. This helps you obtain information about the status of your databases. For more information, see <a href="https://help.aliyun.com/document_detail/205659.html">Inspection and scoring</a>.
-        /// Before you call this operation, take note of the following items:</para>
+        /// <para>Database Autonomy Service (DAS) supports the inspection and scoring feature. This feature performs regular inspections on target instances and provides health scores to help you understand the database running status. For more information, see <a href="https://help.aliyun.com/document_detail/205659.html">Inspection and scoring</a>.
+        /// Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable only to ApsaraDB RDS for MySQL databases, self-managed MySQL databases hosted on Elastic Compute Service (ECS) instances, self-managed MySQL databases in data centers, ApsaraDB for Redis databases, and PolarDB for MySQL databases.</description></item>
-        /// <item><description>If you use an Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V4.3.3. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of DAS SDK must be V1.0.3 or later.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable only to ApsaraDB RDS for MySQL, self-managed MySQL databases on ECS instances, self-managed MySQL databases in data centers, Tair (Redis OSS-compatible), and PolarDB for MySQL.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK is 1.0.3 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15441,18 +15669,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the result of an inspection that is performed on a database instance by using the inspection and scoring feature.</para>
+        /// <para>Queries the inspection and scoring results of database instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides the inspection and scoring feature. This feature allows you to inspect and score the health status of your instance on a regular basis. This helps you obtain information about the status of your databases. For more information, see <a href="https://help.aliyun.com/document_detail/205659.html">Inspection and scoring</a>.
-        /// Before you call this operation, take note of the following items:</para>
+        /// <para>Database Autonomy Service (DAS) supports the inspection and scoring feature. This feature performs regular inspections on target instances and provides health scores to help you understand the database running status. For more information, see <a href="https://help.aliyun.com/document_detail/205659.html">Inspection and scoring</a>.
+        /// Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable only to ApsaraDB RDS for MySQL databases, self-managed MySQL databases hosted on Elastic Compute Service (ECS) instances, self-managed MySQL databases in data centers, ApsaraDB for Redis databases, and PolarDB for MySQL databases.</description></item>
-        /// <item><description>If you use an Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V4.3.3. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of DAS SDK must be V1.0.3 or later.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable only to ApsaraDB RDS for MySQL, self-managed MySQL databases on ECS instances, self-managed MySQL databases in data centers, Tair (Redis OSS-compatible), and PolarDB for MySQL.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK is 1.0.3 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15523,18 +15751,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the result of an inspection that is performed on a database instance by using the inspection and scoring feature.</para>
+        /// <para>Queries the inspection and scoring results of database instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides the inspection and scoring feature. This feature allows you to inspect and score the health status of your instance on a regular basis. This helps you obtain information about the status of your databases. For more information, see <a href="https://help.aliyun.com/document_detail/205659.html">Inspection and scoring</a>.
-        /// Before you call this operation, take note of the following items:</para>
+        /// <para>Database Autonomy Service (DAS) supports the inspection and scoring feature. This feature performs regular inspections on target instances and provides health scores to help you understand the database running status. For more information, see <a href="https://help.aliyun.com/document_detail/205659.html">Inspection and scoring</a>.
+        /// Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable only to ApsaraDB RDS for MySQL databases, self-managed MySQL databases hosted on Elastic Compute Service (ECS) instances, self-managed MySQL databases in data centers, ApsaraDB for Redis databases, and PolarDB for MySQL databases.</description></item>
-        /// <item><description>If you use an Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V4.3.3. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of DAS SDK must be V1.0.3 or later.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable only to ApsaraDB RDS for MySQL, self-managed MySQL databases on ECS instances, self-managed MySQL databases in data centers, Tair (Redis OSS-compatible), and PolarDB for MySQL.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK is 1.0.3 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15553,18 +15781,18 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the result of an inspection that is performed on a database instance by using the inspection and scoring feature.</para>
+        /// <para>Queries the inspection and scoring results of database instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Database Autonomy Service (DAS) provides the inspection and scoring feature. This feature allows you to inspect and score the health status of your instance on a regular basis. This helps you obtain information about the status of your databases. For more information, see <a href="https://help.aliyun.com/document_detail/205659.html">Inspection and scoring</a>.
-        /// Before you call this operation, take note of the following items:</para>
+        /// <para>Database Autonomy Service (DAS) supports the inspection and scoring feature. This feature performs regular inspections on target instances and provides health scores to help you understand the database running status. For more information, see <a href="https://help.aliyun.com/document_detail/205659.html">Inspection and scoring</a>.
+        /// Before you call this operation, ensure that the following prerequisites are met:</para>
         /// <list type="bullet">
-        /// <item><description>This operation is applicable only to ApsaraDB RDS for MySQL databases, self-managed MySQL databases hosted on Elastic Compute Service (ECS) instances, self-managed MySQL databases in data centers, ApsaraDB for Redis databases, and PolarDB for MySQL databases.</description></item>
-        /// <item><description>If you use an Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V4.3.3. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of DAS SDK must be V1.0.3 or later.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable only to ApsaraDB RDS for MySQL, self-managed MySQL databases on ECS instances, self-managed MySQL databases in data centers, Tair (Redis OSS-compatible), and PolarDB for MySQL.</description></item>
+        /// <item><description>If you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 4.3.3. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK is 1.0.3 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17151,17 +17379,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the GetPfsSqlSummaries API to query all request data using the SQL ID dimension in Performance Insight (New Version) for a database instance.</para>
+        /// <para>Queries the full request data aggregated by SQL ID in Performance Insight (New Version) for a database instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites for using this API:</para>
+        /// <para>You must meet the following prerequisites to use this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
-        /// <item><description>When calling the DAS service using the SDK, specify the region as cn-shanghai.</description></item>
-        /// <item><description>The target database instance is RDS MySQL or PolarDB MySQL.</description></item>
-        /// <item><description>The target database instance has Performance Insight (New Version) enabled. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
+        /// <item><description>Performance Insight (New Version) is enabled for the target database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17240,17 +17468,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the GetPfsSqlSummaries API to query all request data using the SQL ID dimension in Performance Insight (New Version) for a database instance.</para>
+        /// <para>Queries the full request data aggregated by SQL ID in Performance Insight (New Version) for a database instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites for using this API:</para>
+        /// <para>You must meet the following prerequisites to use this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
-        /// <item><description>When calling the DAS service using the SDK, specify the region as cn-shanghai.</description></item>
-        /// <item><description>The target database instance is RDS MySQL or PolarDB MySQL.</description></item>
-        /// <item><description>The target database instance has Performance Insight (New Version) enabled. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
+        /// <item><description>Performance Insight (New Version) is enabled for the target database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17329,17 +17557,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the GetPfsSqlSummaries API to query all request data using the SQL ID dimension in Performance Insight (New Version) for a database instance.</para>
+        /// <para>Queries the full request data aggregated by SQL ID in Performance Insight (New Version) for a database instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites for using this API:</para>
+        /// <para>You must meet the following prerequisites to use this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
-        /// <item><description>When calling the DAS service using the SDK, specify the region as cn-shanghai.</description></item>
-        /// <item><description>The target database instance is RDS MySQL or PolarDB MySQL.</description></item>
-        /// <item><description>The target database instance has Performance Insight (New Version) enabled. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
+        /// <item><description>Performance Insight (New Version) is enabled for the target database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17358,17 +17586,17 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the GetPfsSqlSummaries API to query all request data using the SQL ID dimension in Performance Insight (New Version) for a database instance.</para>
+        /// <para>Queries the full request data aggregated by SQL ID in Performance Insight (New Version) for a database instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Prerequisites for using this API:</para>
+        /// <para>You must meet the following prerequisites to use this operation:</para>
         /// <list type="bullet">
-        /// <item><description>Use the latest version of the Alibaba Cloud or DAS SDK.</description></item>
-        /// <item><description>When calling the DAS service using the SDK, specify the region as cn-shanghai.</description></item>
-        /// <item><description>The target database instance is RDS MySQL or PolarDB MySQL.</description></item>
-        /// <item><description>The target database instance has Performance Insight (New Version) enabled. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>The target database instance is an ApsaraDB RDS for MySQL instance or a PolarDB for MySQL cluster.</description></item>
+        /// <item><description>Performance Insight (New Version) is enabled for the target database instance. For more information, see <a href="https://help.aliyun.com/document_detail/469117.html">Performance Insight (New Version)</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17559,16 +17787,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the best- and worst-performing instances based on query governance data.</para>
+        /// <para>Invokes the GetQueryOptimizeDataTop operation to retrieve the data of Best-performing Instances and Worst-performing Instances for Query Governance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use an Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>If you use the Alibaba Cloud SDK, make sure that the version of aliyun-sdk-core is later than 2.1.8. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -17612,16 +17840,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the best- and worst-performing instances based on query governance data.</para>
+        /// <para>Invokes the GetQueryOptimizeDataTop operation to retrieve the data of Best-performing Instances and Worst-performing Instances for Query Governance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use an Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>If you use the Alibaba Cloud SDK, make sure that the version of aliyun-sdk-core is later than 2.1.8. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -17665,16 +17893,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the best- and worst-performing instances based on query governance data.</para>
+        /// <para>Invokes the GetQueryOptimizeDataTop operation to retrieve the data of Best-performing Instances and Worst-performing Instances for Query Governance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use an Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>If you use the Alibaba Cloud SDK, make sure that the version of aliyun-sdk-core is later than 2.1.8. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -17698,16 +17926,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the best- and worst-performing instances based on query governance data.</para>
+        /// <para>Invokes the GetQueryOptimizeDataTop operation to retrieve the data of Best-performing Instances and Worst-performing Instances for Query Governance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use an Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>If you use the Alibaba Cloud SDK, make sure that the version of aliyun-sdk-core is later than 2.1.8. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -17731,16 +17959,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries query governance trend data.</para>
+        /// <para>Retrieves query governance trend data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>When using the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 2.1.8. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -17784,16 +18012,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries query governance trend data.</para>
+        /// <para>Retrieves query governance trend data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>When using the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 2.1.8. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -17837,16 +18065,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries query governance trend data.</para>
+        /// <para>Retrieves query governance trend data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>When using the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 2.1.8. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -17870,16 +18098,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries query governance trend data.</para>
+        /// <para>Retrieves query governance trend data.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>When using the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is later than 2.1.8. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -17903,16 +18131,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the failed SQL statements under a SQL template.</para>
+        /// <para>Retrieves sample data for failed executions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>When you use the Alibaba Cloud SDK, ensure that the aliyun-sdk-core version is 2.1.8 or later. We recommend that you use the latest version.</description></item>
+        /// <item><description>The DAS SDK version must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -17972,16 +18200,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the failed SQL statements under a SQL template.</para>
+        /// <para>Retrieves sample data for failed executions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>When you use the Alibaba Cloud SDK, ensure that the aliyun-sdk-core version is 2.1.8 or later. We recommend that you use the latest version.</description></item>
+        /// <item><description>The DAS SDK version must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -18041,16 +18269,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the failed SQL statements under a SQL template.</para>
+        /// <para>Retrieves sample data for failed executions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>When you use the Alibaba Cloud SDK, ensure that the aliyun-sdk-core version is 2.1.8 or later. We recommend that you use the latest version.</description></item>
+        /// <item><description>The DAS SDK version must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -18074,16 +18302,16 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the failed SQL statements under a SQL template.</para>
+        /// <para>Retrieves sample data for failed executions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>When you use the Alibaba Cloud SDK, ensure that the aliyun-sdk-core version is 2.1.8 or later. We recommend that you use the latest version.</description></item>
+        /// <item><description>The DAS SDK version must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, you must specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -18275,19 +18503,19 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags added by the query governance feature to specified database instances.</para>
+        /// <para>Queries a list of query optimization rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>When you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is 2.1.8 or later. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
+        /// <item><description>RDS MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -18328,19 +18556,19 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags added by the query governance feature to specified database instances.</para>
+        /// <para>Queries a list of query optimization rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>When you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is 2.1.8 or later. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
+        /// <item><description>RDS MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -18381,19 +18609,19 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags added by the query governance feature to specified database instances.</para>
+        /// <para>Queries a list of query optimization rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>When you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is 2.1.8 or later. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
+        /// <item><description>RDS MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -18414,19 +18642,19 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags added by the query governance feature to specified database instances.</para>
+        /// <para>Queries a list of query optimization rules.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use Alibaba Cloud SDK, make sure that the aliyun-sdk-core version is later than V2.1.8. We recommend that you use the latest version.</description></item>
-        /// <item><description>The version of your Database Autonomy Service (DAS) SDK must be V2.1.8 or later.</description></item>
-        /// <item><description>If you use an SDK to call API operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
-        /// <item><description>ApsaraDB RDS for MySQL</description></item>
+        /// <item><description>When you use the Alibaba Cloud SDK, ensure that the version of aliyun-sdk-core is 2.1.8 or later. Use the latest version.</description></item>
+        /// <item><description>The version of the DAS SDK must be 2.1.8 or later.</description></item>
+        /// <item><description>When you use the SDK to call DAS, specify the region as cn-shanghai.</description></item>
+        /// <item><description>This operation is applicable to the following database engines:<list type="bullet">
+        /// <item><description>RDS MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
-        /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
+        /// <item><description>RDS PostgreSQL</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -18743,15 +18971,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries suggestions provided by query governance for optimizing an SQL template.</para>
+        /// <para>Retrieves query governance suggestions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use an Alibaba Cloud SDK or a Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>This operation applies to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -18811,15 +19039,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries suggestions provided by query governance for optimizing an SQL template.</para>
+        /// <para>Retrieves query governance suggestions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use an Alibaba Cloud SDK or a Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>This operation applies to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -18879,15 +19107,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries suggestions provided by query governance for optimizing an SQL template.</para>
+        /// <para>Retrieves query governance suggestions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use an Alibaba Cloud SDK or a Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>This operation applies to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -18911,15 +19139,15 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries suggestions provided by query governance for optimizing an SQL template.</para>
+        /// <para>Retrieves query governance suggestions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If you use an Alibaba Cloud SDK or a Database Autonomy Service (DAS) SDK to call this operation, we recommend that you use the latest version of the SDK.</description></item>
-        /// <item><description>If you use an SDK to call operations of DAS, you must set the region ID to cn-shanghai.</description></item>
-        /// <item><description>This operation supports the following database engines:<list type="bullet">
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When using an SDK to call DAS, set the region to cn-shanghai.</description></item>
+        /// <item><description>This operation applies to the following database engines:<list type="bullet">
         /// <item><description>ApsaraDB RDS for MySQL</description></item>
         /// <item><description>PolarDB for MySQL</description></item>
         /// <item><description>ApsaraDB RDS for PostgreSQL</description></item>
@@ -20719,7 +20947,7 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ApsaraDB Agent large language model API to perform tasks such as knowledge Q&amp;A and performance diagnostics.</para>
+        /// <para>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20777,7 +21005,7 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ApsaraDB Agent large language model API to perform tasks such as knowledge Q&amp;A and performance diagnostics.</para>
+        /// <para>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20835,7 +21063,7 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ApsaraDB Agent large language model API to perform tasks such as knowledge Q&amp;A and performance diagnostics.</para>
+        /// <para>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20853,7 +21081,7 @@ namespace AlibabaCloud.SDK.DAS20200116
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the ApsaraDB Agent large language model API to perform tasks such as knowledge Q&amp;A and performance diagnostics.</para>
+        /// <para>Invokes the ApsaraDB Agent large language model API to perform knowledge Q&amp;A and performance diagnostics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21596,11 +21824,11 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this operation, the following prerequisites must be met:</para>
+        /// <para>To use this operation, you must meet the following prerequisites:</para>
         /// <list type="bullet">
-        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
-        /// <item><description>By default, this operation enables the latest supported version. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>Calling this operation enables the latest supported version by default. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21660,11 +21888,11 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this operation, the following prerequisites must be met:</para>
+        /// <para>To use this operation, you must meet the following prerequisites:</para>
         /// <list type="bullet">
-        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
-        /// <item><description>By default, this operation enables the latest supported version. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>Calling this operation enables the latest supported version by default. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21724,11 +21952,11 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this operation, the following prerequisites must be met:</para>
+        /// <para>To use this operation, you must meet the following prerequisites:</para>
         /// <list type="bullet">
-        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
-        /// <item><description>By default, this operation enables the latest supported version. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>Calling this operation enables the latest supported version by default. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -21752,11 +21980,11 @@ namespace AlibabaCloud.SDK.DAS20200116
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To use this operation, the following prerequisites must be met:</para>
+        /// <para>To use this operation, you must meet the following prerequisites:</para>
         /// <list type="bullet">
-        /// <item><description>If you use the Alibaba Cloud or DAS SDK, use the latest version.</description></item>
-        /// <item><description>When you use the SDK to call DAS, set the region to cn-shanghai.</description></item>
-        /// <item><description>By default, this operation enables the latest supported version. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.</description></item>
+        /// <item><description>Use the latest version of the Alibaba Cloud SDK or DAS SDK.</description></item>
+        /// <item><description>When you use an SDK to call DAS, you must set the region to cn-shanghai.</description></item>
+        /// <item><description>Calling this operation enables the latest supported version by default. For the databases and regions supported by each edition of DAS Enterprise Edition, see <a href="https://help.aliyun.com/document_detail/156204.html">DAS editions and supported features</a>.</description></item>
         /// </list>
         /// </description>
         /// 

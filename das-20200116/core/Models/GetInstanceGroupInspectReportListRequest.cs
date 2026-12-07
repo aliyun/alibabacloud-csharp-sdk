@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
 {
     public class GetInstanceGroupInspectReportListRequest : TeaModel {
         /// <summary>
-        /// <para>Optional. The default agent is used by default. Alternatively, you can specify an agent that was generated after DAS Agent was activated or manually created.</para>
+        /// <para>Optional. By default, the default agent is used. You can also specify an agent that is generated after DAS Agent is activated or manually created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ag-472T0DxtmjIxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query, which is a UNIX timestamp in milliseconds.</para>
+        /// <para>The end time of the query. Specify a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.DAS20200116.Models
         public string ReportType { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query, which is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start time of the query. Specify a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
