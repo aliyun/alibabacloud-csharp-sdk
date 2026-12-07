@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class CreateCrossRegionReplicationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the cross-region replication task returned after the task is created.</para>
+        /// <para>The ID of the cross-region replication task returned after the task is successfully created.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345</para>

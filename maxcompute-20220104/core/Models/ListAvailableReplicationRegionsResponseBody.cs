@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ListAvailableReplicationRegionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of region IDs that can serve as destinations for cross-region replication. The list does not include the region where the source project is located. If no destination regions are available, an empty list is returned.</para>
+        /// <para>The list of region IDs that can serve as destinations for cross-region replication. The list does not include the region of the source project. An empty list is returned if no destination regions are available.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]

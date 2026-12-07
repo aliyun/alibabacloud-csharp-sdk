@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string BackupRegion { get; set; }
 
         /// <summary>
-        /// <para>The end date of the query. This parameter is required. The format is yyyy-MM-dd. The date must be valid. If the end date is the same as the start date, the trend records for that day are queried.</para>
+        /// <para>The end date of the query. This parameter is required. The format is yyyy-MM-dd. The value must be a valid date. If the end date is the same as the start date, the trend records for that day are queried.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string EndDate { get; set; }
 
         /// <summary>
-        /// <para>The start date of the query. This parameter is required. The format is yyyy-MM-dd. The date must be valid and cannot be later than the end date.</para>
+        /// <para>The start date of the query. This parameter is required. The format is yyyy-MM-dd. The value must be a valid date and cannot be later than the end date.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

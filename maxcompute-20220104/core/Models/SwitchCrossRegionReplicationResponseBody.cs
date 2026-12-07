@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class SwitchCrossRegionReplicationResponseBody : TeaModel {
         /// <summary>
-        /// <para>The value ok returned when the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.</para>
+        /// <para>Returns ok if the request is processed successfully. This value is returned when the switchover is completed, the project has no replication tasks, or the tasks have already been switched.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ok</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code of the request. The value is 200 if the request succeeds.</para>
+        /// <para>The HTTP status code of the request. A value of 200 indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. You can provide this value for troubleshooting.</para>
+        /// <para>The unique identifier of the request. Provide this value for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

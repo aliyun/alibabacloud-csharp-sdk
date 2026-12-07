@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class GetCrossRegionReplicationTrendsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The query result, which contains a list of daily cross-region replication trends.</para>
+        /// <para>The query result, which includes a list of daily cross-region replication trends.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public GetCrossRegionReplicationTrendsResponseBodyData Data { get; set; }
         public class GetCrossRegionReplicationTrendsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of cross-region replication trend records. If no matching replication tasks exist, the list is empty.</para>
+            /// <para>The list of cross-region replication trend records. If no matching replication tasks are found, the list is empty.</para>
             /// </summary>
             [NameInMap("crossRegionReplicationTrends")]
             [Validation(Required=false)]
             public List<GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends> CrossRegionReplicationTrends { get; set; }
             public class GetCrossRegionReplicationTrendsResponseBodyDataCrossRegionReplicationTrends : TeaModel {
                 /// <summary>
-                /// <para>The statistical date to which the trend record belongs.</para>
+                /// <para>The date to which the trend record belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-04T00:00:00.000+08:00</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public string ProjectName { get; set; }
 
                 /// <summary>
-                /// <para>The amount of replicated data in the backup region on the statistical date.</para>
+                /// <para>The volume of replicated data in the backup region for the date.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>524288</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? ReplicatedDataSize { get; set; }
 
                 /// <summary>
-                /// <para>The cross-region replication traffic corresponding to the trend record. If no transmission record is matched for the day within the query range, 0 is returned.</para>
+                /// <para>The cross-region replication traffic for the trend record. If no transmission records are found for the date within the query range, 0 is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>131072</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
                 public long? ReplicationFlowSize { get; set; }
 
                 /// <summary>
-                /// <para>The total data volume of the source project on the statistical date.</para>
+                /// <para>The total data volume of the source project for the date.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1048576</para>

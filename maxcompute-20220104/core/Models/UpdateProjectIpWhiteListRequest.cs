@@ -13,8 +13,10 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <para>The request body parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;ipWhiteList&quot;:{&quot;ipList&quot;: &quot;&quot;, //string, separate multiple values with commas
-        ///                 &quot;vpcIpList&quot;: &quot;&quot;}}</para>
+        /// <para>json</para>
+        /// <para>{&quot;ipWhiteList&quot;:{&quot;ipList&quot;: &quot;&quot;, //string Separate multiple values with commas
+        ///                 &quot;vpcIpList&quot;: &quot;&quot;, //}
+        ///                }</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

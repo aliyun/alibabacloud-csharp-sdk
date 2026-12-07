@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public long? Data { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the region of the project cannot be determined.</para>
+        /// <para>The error code returned when the request fails. For example, ILLEGAL_ARGUMENT is returned when the project region cannot be determined.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ILLEGAL_ARGUMENT</para>

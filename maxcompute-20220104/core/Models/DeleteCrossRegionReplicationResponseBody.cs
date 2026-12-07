@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class DeleteCrossRegionReplicationResponseBody : TeaModel {
         /// <summary>
-        /// <para>Returns success when the request succeeds.</para>
+        /// <para>The value returned when the request succeeds. The value is success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public int? HttpCode { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the request. Provide this value for troubleshooting.</para>
+        /// <para>The unique identifier of the request. You can provide this value for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

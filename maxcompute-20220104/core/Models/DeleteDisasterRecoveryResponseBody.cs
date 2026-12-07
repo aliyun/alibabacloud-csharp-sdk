@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class DeleteDisasterRecoveryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned when the request is successful. The value is success. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.</para>
+        /// <para>The returned data. The value is success if the request is processed successfully. This value is also returned if the project passes the tenant ownership check but has no disaster recovery configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Data { get; set; }
 
         /// <summary>
-        /// <para>The error code returned when the request fails. For example, if you request to disable disaster recovery during initialization, ILLEGAL_REQUEST is returned.</para>
+        /// <para>The error code returned when the request fails. For example, if you request to disable disaster recovery while it is being initialized, ILLEGAL_REQUEST is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ILLEGAL_REQUEST</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery initialization is in progress.</para>
+        /// <para>The HTTP status code of the request. The value is 200 if the request is successful, or 400 if disaster recovery is being initialized.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

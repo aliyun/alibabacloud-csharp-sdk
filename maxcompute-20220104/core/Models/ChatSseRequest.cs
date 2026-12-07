@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
 {
     public class ChatSseRequest : TeaModel {
         /// <summary>
-        /// <para>The agent type. Valid values: MaxAgent (default, MaxCompute intelligent assistant) and DataAgent (data analytics agent).</para>
+        /// <para>The type of the agent. Valid values: MaxAgent (default, MaxCompute intelligent assistant) and DataAgent (data analytics agent).</para>
         /// 
         /// <b>Example:</b>
         /// <para>DataAgent</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AnalysisMode { get; set; }
 
         /// <summary>
-        /// <para>The ID of an existing analysis run. The value is a 32-character lowercase hexadecimal string. This parameter is only used to re-initiate an interpretation for a completed analysis run. It cannot be used together with prompt, commandId, reportOnCompletion, or the deep mode. Otherwise, a 400 error is returned.</para>
+        /// <para>The ID of an existing analysis run. The value is a 32-character lowercase hexadecimal string. This parameter is used only to re-initiate an interpretation for a completed analysis run. This parameter cannot be used together with prompt, commandId, reportOnCompletion, or the deep mode. Otherwise, a 400 error is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9f8e7d6c5b4a39281706f5e4d3c2b1a0</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string AnalysisRunId { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier for a multi-turn conversation. Conversations with the same chatId share the same context. The value must start with a lowercase letter or a digit, and can contain lowercase letters, digits, underscores (_), and hyphens (-). The value must be 1 to 64 characters in length.</para>
+        /// <para>The unique identifier for a multi-turn conversation. Conversations with the same chatId share the same context. The value must start with a lowercase letter or a digit, and can contain lowercase letters, digits, underscores (_), and hyphens (-). The length is 1 to 64 characters.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string CommandId { get; set; }
 
         /// <summary>
-        /// <para>The JSON string passed when starting a new standard DataAgent conversation in a dashboard. The value can be up to 32,768 characters in length. It includes the dashboard ID <c>dashboardId</c>, current version <c>version</c>, operation intent <c>intent</c> (<c>read</c> for interpretation, <c>modify</c> for modification), and optional <c>clientFilters</c> (up to 40 items). You must also provide <c>prompt</c>, set <c>agentType</c> to <c>DataAgent</c>, and omit the command, run ID, and auto-report options.</para>
+        /// <para>The JSON string passed when starting a new standard DataAgent conversation in a dashboard. The value can be up to 32,768 characters in length. It includes the dashboard ID <c>dashboardId</c>, current version <c>version</c>, operation intent <c>intent</c> (<c>read</c> for interpretation, <c>modify</c> for modification), and optional <c>clientFilters</c> (up to 40 items). You must also provide <c>prompt</c>, set <c>agentType</c> to <c>DataAgent</c>, and omit the command, run ID, and automatic report options.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;dashboardId&quot;:&quot;01J8ZYK0Q4M5N6P7R8S9T0V1W2&quot;,&quot;version&quot;:1,&quot;intent&quot;:&quot;read&quot;}</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the project schema model. The server does not use this parameter in the current version. Passing this parameter does not affect the call result.</para>
+        /// <para>The identifier of the project schema model. The server does not use this parameter in the current version. Specifying this parameter does not affect the call result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>default</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string ProjectSchemaModel { get; set; }
 
         /// <summary>
-        /// <para>The user question. You can leave this parameter empty when used with commandId, where the preset command provides the task input.</para>
+        /// <para>The user&quot;s question. This parameter can be left empty when used with commandId, as the task input is provided by the preset command.</para>
         /// 
         /// <b>Example:</b>
         /// <para>What projects do I have</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public string Prompt { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to automatically generate an interpretation report after the command execute is completed. If this parameter is set to true, commandId must point to a Solutions workflow. Otherwise, a 400 error is returned. Default value: false.</para>
+        /// <para>Specifies whether to automatically generate an interpretation report after the command execute is completed. If you set this parameter to true, commandId must point to a Solutions workflow. Otherwise, a 400 error is returned. Default value: false.</para>
         /// </summary>
         [NameInMap("reportOnCompletion")]
         [Validation(Required=false)]

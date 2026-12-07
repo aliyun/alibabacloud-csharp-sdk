@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>The credential used to verify the ownership of the AccessKey (AK) identity. This parameter is automatically injected by the POP gateway during request forwarding. Callers do not need to pass this parameter.</para>
+        /// <para>The credential used to verify the AccessKey identity ownership. This parameter is automatically injected by the POP gateway when forwarding requests. Callers do not need to specify this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>auto-injected-by-pop</para>

@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.MaxCompute20220104.Models
         /// <list type="bullet">
         /// <item><description>true: Refreshes the status.</description></item>
         /// <item><description>false: Does not refresh the status.
-        /// Default value: false. The refresh result is returned in the runRefresh field.</description></item>
+        /// Default value: false. The refresh results are returned in the runRefresh field.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("refreshRuns")]
