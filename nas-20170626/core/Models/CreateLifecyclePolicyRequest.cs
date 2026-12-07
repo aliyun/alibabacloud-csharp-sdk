@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class CreateLifecyclePolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The file data expiration and deletion rules. You can configure up to 1 rule.</para>
+        /// <para>The file data expiration and deletion rules. You can configure up to one rule.</para>
         /// </summary>
         [NameInMap("DeleteRules")]
         [Validation(Required=false)]
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <para>The attribute of the rule.</para>
             /// <para>Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Atime: the access time of the file.</description></item>
+            /// <item><description>Atime: The access time of the file.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -88,8 +88,8 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         /// <summary>
         /// <para>The policy type.</para>
         /// <list type="bullet">
-        /// <item><description>Auto (default): automatic execution.</description></item>
-        /// <item><description>OnDemand: on-demand execution.</description></item>
+        /// <item><description>Auto: Automatically executed. This is the default value.</description></item>
+        /// <item><description>OnDemand: Executed on demand.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -103,13 +103,13 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         /// <para>The management rule associated with the lifecycle management policy. This parameter is supported only by General-purpose NAS.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>DEFAULT_ATIME_14: files that have not been accessed for 14 days.</description></item>
-        /// <item><description>DEFAULT_ATIME_30: files that have not been accessed for 30 days.</description></item>
-        /// <item><description>DEFAULT_ATIME_60: files that have not been accessed for 60 days.</description></item>
-        /// <item><description>DEFAULT_ATIME_90: files that have not been accessed for 90 days.</description></item>
-        /// <item><description>DEFAULT_ATIME_180: files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.<remarks>
+        /// <item><description>DEFAULT_ATIME_14: Files that have not been accessed for 14 days.</description></item>
+        /// <item><description>DEFAULT_ATIME_30: Files that have not been accessed for 30 days.</description></item>
+        /// <item><description>DEFAULT_ATIME_60: Files that have not been accessed for 60 days.</description></item>
+        /// <item><description>DEFAULT_ATIME_90: Files that have not been accessed for 90 days.</description></item>
+        /// <item><description>DEFAULT_ATIME_180: Files that have not been accessed for 180 days. DEFAULT_ATIME_180 is supported only when StorageType is set to Archive.<remarks>
         /// <list type="bullet">
-        /// <item><description>If an IA storage class policy is already configured for the directory, the time threshold for the archive storage class policy must be longer than that of the IA storage class policy when you configure the archive storage class policy.</description></item>
+        /// <item><description>If an IA storage class policy is already configured for the directory, the time specified in the archive policy must be longer than that in the IA storage class policy when you configure an archive policy.</description></item>
         /// <item><description>This parameter is supported only by General-purpose NAS.</description></item>
         /// </list>
         /// </remarks>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         /// <item><description>General-purpose NAS supports associating only a single directory. The path must start with a forward slash (/) and must be an existing path in the mount target.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>This parameter is supported only by General-purpose NAS. For General-purpose NAS, configure Paths.N to associate multiple directories at the same time.</para>
+        /// <para>This parameter is supported only by General-purpose NAS. For General-purpose NAS, we recommend that you configure Paths.N to associate multiple directories at the same time.</para>
         /// <list type="bullet">
         /// <item><description>You must specify either Path or Paths, but not both.</description></item>
         /// </list>
@@ -153,12 +153,12 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public List<string> Paths { get; set; }
 
         /// <summary>
-        /// <para>The file data retrieval rules. You can configure up to 1 rule.</para>
+        /// <para>The file data retrieval rules. You can configure up to one rule.</para>
         /// <remarks>
         /// <para>This parameter is supported only by CPFS for Lingjun file systems.</para>
         /// </remarks>
         /// <remarks>
-        /// <para>When LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transition rules (TransitRules) and retrieval rules (RetrieveRules).</para>
+        /// <para>If LifecyclePolicyType is set to OnDemand, you must specify at least one of the active transit rules (TransitRules) and retrieval rules (RetrieveRules).</para>
         /// </remarks>
         /// </summary>
         [NameInMap("RetrieveRules")]
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <summary>
             /// <para>The attribute of the rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>RetrieveType: the retrieval method.</description></item>
+            /// <item><description>RetrieveType: The retrieval method.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -182,8 +182,8 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <para>The threshold of the rule. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>RetrieveType<list type="bullet">
-            /// <item><description>AfterVisit: supported when LifecyclePolicyType is set to Auto, which indicates best-effort recall on visit.</description></item>
-            /// <item><description>All: supported when LifecyclePolicyType is set to OnDemand, which indicates retrieving all files.</description></item>
+            /// <item><description>AfterVisit: Supported when LifecyclePolicyType is set to Auto. It indicates best-effort recall on visit.</description></item>
+            /// <item><description>All: Supported when LifecyclePolicyType is set to OnDemand. It indicates retrieving all files.</description></item>
             /// </list>
             /// </description></item>
             /// </list>
@@ -198,10 +198,10 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         }
 
         /// <summary>
-        /// <para>The tiered storage type.</para>
+        /// <para>The tiered storage class.</para>
         /// <list type="bullet">
         /// <item><description>InfrequentAccess: IA storage class.</description></item>
-        /// <item><description>Archive: archive storage class.</description></item>
+        /// <item><description>Archive: Archive storage class.</description></item>
         /// </list>
         /// <remarks>
         /// <para>General-purpose NAS supports both InfrequentAccess and Archive. CPFS for Lingjun supports only InfrequentAccess.</para>
@@ -216,7 +216,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string StorageType { get; set; }
 
         /// <summary>
-        /// <para>The file data transit rules. You can configure up to 1 rule.</para>
+        /// <para>The file data transit rules. You can configure up to one rule.</para>
         /// <remarks>
         /// <para>This parameter is supported only when LifecyclePolicyType is set to Auto for CPFS for Lingjun file systems.</para>
         /// </remarks>
@@ -229,7 +229,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <para>The attribute of the rule.</para>
             /// <para>Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Atime: the access time of the file.</description></item>
+            /// <item><description>Atime: The access time of the file.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

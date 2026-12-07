@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class DescribePriceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The price information, including the order price, commodity details, and discount rules.</para>
+        /// <para>The pricing information, including the order price, commodity details, and discount rules.</para>
         /// </summary>
         [NameInMap("Price")]
         [Validation(Required=false)]
         public DescribePriceResponseBodyPrice Price { get; set; }
         public class DescribePriceResponseBodyPrice : TeaModel {
             /// <summary>
-            /// <para>The order price information.</para>
+            /// <para>The order pricing information.</para>
             /// </summary>
             [NameInMap("Order")]
             [Validation(Required=false)]

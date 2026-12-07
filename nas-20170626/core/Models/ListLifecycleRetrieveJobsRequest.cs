@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class ListLifecycleRetrieveJobsRequest : TeaModel {
         /// <summary>
-        /// <para>The file system ID.</para>
+        /// <para>The ID of the file system.</para>
         /// 
         /// <b>Example:</b>
         /// <para>31a8e4****</para>
@@ -20,8 +20,8 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string FileSystemId { get; set; }
 
         /// <summary>
-        /// <para>The page number of the list.</para>
-        /// <para>Start value (default value): 1.</para>
+        /// <para>The page number.</para>
+        /// <para>Starting value (default value): 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of data retrieval tasks on each page.</para>
+        /// <para>The number of data retrieval tasks per page.</para>
         /// <para>Valid values: 1 to 100.</para>
         /// <para>Default value: 10.</para>
         /// 
@@ -59,14 +59,14 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The storage class. Valid values:</para>
+        /// <para>The tiered storage type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>InfrequentAccess: IA storage class.</description></item>
-        /// <item><description>Archive: Archive storage class.<remarks>
-        /// <para>If StorageType is not specified, data retrieval tasks of all storage classes are returned.</para>
-        /// </remarks>
-        /// </description></item>
+        /// <item><description>Archive: Archive storage class.</description></item>
         /// </list>
+        /// <remarks>
+        /// <para>If StorageType is not specified, data retrieval tasks of all storage types are returned.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>InfrequentAccess</para>

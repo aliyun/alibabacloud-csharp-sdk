@@ -10,12 +10,12 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class DescribeFileSystemsRequest : TeaModel {
         /// <summary>
-        /// <para>The file system ID.</para>
+        /// <para>The ID of the file system.</para>
         /// <list type="bullet">
         /// <item><description>General-purpose NAS: 31a8e4****.</description></item>
-        /// <item><description>Extreme NAS: Must start with extreme-, such as extreme-0015****.</description></item>
-        /// <item><description>Cloud Parallel File Storage (CPFS) (locally redundant version): Must start with cpfs-, such as cpfs-125487****.</description></item>
-        /// <item><description>CPFS SE (zone-redundant version): Must start with cpfsse-, such as cpfsse-022c71b134****.</description></item>
+        /// <item><description>Extreme NAS: must start with extreme-, for example, extreme-0015****.</description></item>
+        /// <item><description>Cloud Paralleled File System (CPFS) (locally redundant edition): must start with cpfs-, for example, cpfs-125487****.</description></item>
+        /// <item><description>CPFS SE (zone-redundant edition): must start with cpfsse-, for example, cpfsse-022c71b134****.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,17 +26,17 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string FileSystemId { get; set; }
 
         /// <summary>
-        /// <para>The file system type.</para>
+        /// <para>The type of the file system.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>all (default): queries all types.</description></item>
+        /// <item><description>all (default): Queries all types.</description></item>
         /// <item><description>standard: General-purpose NAS.</description></item>
         /// <item><description>extreme: Extreme NAS.</description></item>
-        /// <item><description>cpfs: Cloud Parallel File Storage (CPFS) (locally redundant version).</description></item>
-        /// <item><description>cpfsse: CPFS SE (zone-redundant version).</description></item>
+        /// <item><description>cpfs: Cloud Parallel File Storage (locally redundant edition).</description></item>
+        /// <item><description>cpfsse: Cloud Parallel File Storage SE (zone-redundant edition).</description></item>
         /// </list>
         /// <remarks>
-        /// <para>To query multiple types, separate them with commas (,).</para>
+        /// <para>To query multiple types, separate them with commas.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 
         /// <summary>
         /// <para>The page number of the file system list.</para>
-        /// <para>Default value: 1.</para>
+        /// <para>Starting value (default): 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -58,8 +58,8 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of file systems on each page during a paged query.</para>
-        /// <para>Valid values: 1 to 100.</para>
+        /// <para>The number of file systems to return on each page for a paged query.</para>
+        /// <para>Valid values for paging: 1 to 100.</para>
         /// <para>Default value: 10.</para>
         /// 
         /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// <para>You can view the resource group ID in the <a href="https://resourcemanager.console.aliyun.com/resource-groups?">Resource Management console</a>.</para>
         /// 
         /// <b>Example:</b>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The storage type. Currently, only CPFS for Lingjun specifications are supported for filtered query. Other file system types (FileSystemType) are not supported. The following specifications are supported:</para>
+        /// <para>The storage type. Currently, only the specifications of CPFS for Lingjun are supported for a filtered query. Other file system types are not supported. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>bm_advance_400</description></item>
         /// <item><description>bm_advance_400_large</description></item>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         /// <item><description>bm_p400_stepsize_1</description></item>
         /// <item><description>bm_p400_stepsize_300</description></item>
         /// </list>
-        /// <para>You can specify multiple specifications separated by commas (,). For example: bm_advance_400,bm_advance_new.</para>
+        /// <para>You can specify multiple specifications at the same time. Separate multiple specifications with commas. Example: bm_advance_400,bm_advance_new.</para>
         /// 
         /// <b>Example:</b>
         /// <para>bm_advance_400</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string StorageType { get; set; }
 
         /// <summary>
-        /// <para>The tag information.</para>
+        /// <para>The tags.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
@@ -113,9 +113,9 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <para>Limits:</para>
             /// <list type="bullet">
             /// <item><description>Valid values of N: 1 to 20.</description></item>
-            /// <item><description>The tag key can be up to 128 characters in length.</description></item>
-            /// <item><description>The tag key cannot start with <c>aliyun</c> or <c>acs:</c>.</description></item>
-            /// <item><description>The tag key cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+            /// <item><description>Maximum length: 128 characters.</description></item>
+            /// <item><description>Cannot start with <c>aliyun</c> or <c>acs:</c>.</description></item>
+            /// <item><description>Cannot contain <c>http://</c> or <c>https://</c>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -130,9 +130,9 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
             /// <para>Limits:</para>
             /// <list type="bullet">
             /// <item><description>Valid values of N: 1 to 20.</description></item>
-            /// <item><description>The tag value can be up to 128 characters in length.</description></item>
-            /// <item><description>The tag value cannot start with <c>aliyun</c> or <c>acs:</c>.</description></item>
-            /// <item><description>The tag value cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+            /// <item><description>Maximum length: 128 characters.</description></item>
+            /// <item><description>Cannot start with <c>aliyun</c> or <c>acs:</c>.</description></item>
+            /// <item><description>Cannot contain <c>http://</c> or <c>https://</c>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -145,8 +145,8 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         }
 
         /// <summary>
-        /// <para>The virtual private cloud (VPC) ID.</para>
-        /// <para>The VPC must be the same as the VPC of the Elastic Computing Service (ECS) server to which you want to mount the file system.</para>
+        /// <para>The ID of the virtual private cloud (VPC).</para>
+        /// <para>The VPC must be the same as that of the Elastic Computing Service (ECS) server to which you want to mount the file system.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-bp1sevsgtqvk5gxbl****</para>

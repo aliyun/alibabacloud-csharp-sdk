@@ -10,12 +10,13 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
 {
     public class UntagResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to unbind all tags from the target file system.</para>
-        /// <para>This parameter takes effect when TagKey.N is empty.</para>
+        /// <para>Specifies whether to remove all tags from the target file system.</para>
+        /// <para>This parameter takes effect only when TagKey.N is empty.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Unbinds all tags from the target file system. If a file system has no tags, no processing is performed and success is returned directly.</description></item>
-        /// <item><description>false (default): Does not perform the operation and returns success directly.</description></item>
+        /// <item><description>true: Removes all tags from the target file system. If the file system has no tags, no operation is performed and a success response is returned.</description></item>
+        /// <item><description>false: Does not execute the operation and directly returns a success response.
+        /// Default value: false.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -31,7 +32,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>03e08484f0</para>
+        /// <para>[&quot;03e08484f0&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
@@ -54,7 +55,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The list of tag keys of the resource. You can enter up to 20 tag keys.</para>
+        /// <para>The list of tag keys of the resource. You can specify up to 20 tag keys.</para>
         /// 
         /// <b>Example:</b>
         /// <para>nastest</para>

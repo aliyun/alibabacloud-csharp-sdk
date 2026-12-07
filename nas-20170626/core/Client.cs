@@ -81,12 +81,12 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.</para>
+        /// <para>Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports only CPFS parallel file systems.</para>
+        /// <para>This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -146,12 +146,12 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.</para>
+        /// <para>Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports only CPFS parallel file systems.</para>
+        /// <para>This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -211,12 +211,12 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.</para>
+        /// <para>Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports only CPFS parallel file systems.</para>
+        /// <para>This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -240,12 +240,12 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests, which serves as an I/O fencing mechanism.</para>
+        /// <para>Adds a client to the blacklist in Cloud Parallel File Storage (CPFS) to evict its write requests and implement I/O fencing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation supports only CPFS parallel file systems.</para>
+        /// <para>This operation supports only Cloud Parallel File Storage (CPFS) parallel file systems.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2158,7 +2158,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This feature is supported only by General-purpose NAS file systems.</para>
+        /// <para>Only general-purpose NAS file systems support this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2175,6 +2175,10 @@ namespace AlibabaCloud.SDK.NAS20170626
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileSystemId))
+            {
+                query["FileSystemId"] = request.FileSystemId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
                 query["JobId"] = request.JobId;
@@ -2205,7 +2209,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This feature is supported only by General-purpose NAS file systems.</para>
+        /// <para>Only general-purpose NAS file systems support this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2222,6 +2226,10 @@ namespace AlibabaCloud.SDK.NAS20170626
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileSystemId))
+            {
+                query["FileSystemId"] = request.FileSystemId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
                 query["JobId"] = request.JobId;
@@ -2252,7 +2260,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This feature is supported only by General-purpose NAS file systems.</para>
+        /// <para>Only general-purpose NAS file systems support this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2275,7 +2283,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This feature is supported only by General-purpose NAS file systems.</para>
+        /// <para>Only general-purpose NAS file systems support this feature.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5669,12 +5677,12 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.aliyun.com/price/product?#/nas/">Pricing</a>.</description></item>
-        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</description></item>
-        /// <item><description>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
+        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</description></item>
+        /// <item><description>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
         /// <item><description>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk">Pricing</a>.</description></item>
-        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</description></item>
-        /// <item><description>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</description></item>
+        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</description></item>
+        /// <item><description>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5739,6 +5747,10 @@ namespace AlibabaCloud.SDK.NAS20170626
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtocolType))
             {
                 query["ProtocolType"] = request.ProtocolType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadCacheCapacity))
+            {
+                query["ReadCacheCapacity"] = request.ReadCacheCapacity;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RedundancyType))
             {
@@ -5805,12 +5817,12 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.aliyun.com/price/product?#/nas/">Pricing</a>.</description></item>
-        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</description></item>
-        /// <item><description>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
+        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</description></item>
+        /// <item><description>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
         /// <item><description>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk">Pricing</a>.</description></item>
-        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</description></item>
-        /// <item><description>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</description></item>
+        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</description></item>
+        /// <item><description>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5875,6 +5887,10 @@ namespace AlibabaCloud.SDK.NAS20170626
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProtocolType))
             {
                 query["ProtocolType"] = request.ProtocolType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadCacheCapacity))
+            {
+                query["ReadCacheCapacity"] = request.ReadCacheCapacity;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RedundancyType))
             {
@@ -5941,12 +5957,12 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.aliyun.com/price/product?#/nas/">Pricing</a>.</description></item>
-        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</description></item>
-        /// <item><description>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
+        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</description></item>
+        /// <item><description>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
         /// <item><description>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk">Pricing</a>.</description></item>
-        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</description></item>
-        /// <item><description>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</description></item>
+        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</description></item>
+        /// <item><description>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5973,12 +5989,12 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// <para>&lt;props=&quot;china&quot;&gt;</para>
         /// <list type="bullet">
         /// <item><description>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.aliyun.com/price/product?#/nas/">Pricing</a>.</description></item>
-        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</description></item>
-        /// <item><description>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
+        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</description></item>
+        /// <item><description>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.
         /// &lt;props=&quot;intl&quot;&gt;</description></item>
         /// <item><description>Before you call this operation, make sure that you fully understand the billing rules and pricing of File Storage NAS. For more information, see <a href="https://help.aliyun.com/document_detail/178365.html">Billing overview</a> and <a href="https://www.alibabacloud.com/zh/product/nas/pricing?_p_lc=1&spm=a2796.7960336.8215766810.64.414bb91aiZQiRG&spm=a2c4g.11186623.help-menu-27516.d_5_1_4_2_0.572a1880hEiKCk">Pricing</a>.</description></item>
-        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification for an Alibaba Cloud account</a>.</description></item>
-        /// <item><description>When you invoke this operation, the automatic creation of the NAS service-linked role required for the operation is triggered. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</description></item>
+        /// <item><description>To create a file system, you must pass real-name verification. For more information, see <a href="https://help.aliyun.com/document_detail/48263.html">Real-name verification</a>.</description></item>
+        /// <item><description>When you invoke this operation, the system performs automatic creation of the service-linked role associated with NAS. For more information, see <a href="https://help.aliyun.com/document_detail/208530.html">Manage the service-linked role for NAS</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15280,7 +15296,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// <description>
         /// <para>Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
         /// This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
-        /// The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.</para>
+        /// The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15329,6 +15345,10 @@ namespace AlibabaCloud.SDK.NAS20170626
             {
                 query["ProtocolType"] = request.ProtocolType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadCacheCapacity))
+            {
+                query["ReadCacheCapacity"] = request.ReadCacheCapacity;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -15369,7 +15389,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// <description>
         /// <para>Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
         /// This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
-        /// The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.</para>
+        /// The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15418,6 +15438,10 @@ namespace AlibabaCloud.SDK.NAS20170626
             {
                 query["ProtocolType"] = request.ProtocolType;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadCacheCapacity))
+            {
+                query["ReadCacheCapacity"] = request.ReadCacheCapacity;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
             {
                 query["RegionId"] = request.RegionId;
@@ -15458,7 +15482,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// <description>
         /// <para>Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
         /// This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
-        /// The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.</para>
+        /// The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15483,7 +15507,7 @@ namespace AlibabaCloud.SDK.NAS20170626
         /// <description>
         /// <para>Queries the commodity price of a file system instance based on all selected configuration parameters, such as region, zone, file system type, storage type, protocol type, capacity, and features.
         /// This operation is used for price estimation before creating a file system instance. It only calculates the price and does not create or modify any resources, nor does it verify inventory. To verify inventory availability, call CreateFileSystem or UpgradeFileSystem with DryRun=true.
-        /// The returned price is calculated based on the currently selected configurations. The actual price at the time of order placement may vary due to promotions, coupons, and other factors.</para>
+        /// The returned price is calculated based on the currently selected configurations. The actual price at checkout may vary due to promotions, coupons, and other factors.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23947,6 +23971,10 @@ namespace AlibabaCloud.SDK.NAS20170626
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileSystemId))
+            {
+                query["FileSystemId"] = request.FileSystemId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
                 query["JobId"] = request.JobId;
@@ -23994,6 +24022,10 @@ namespace AlibabaCloud.SDK.NAS20170626
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileSystemId))
+            {
+                query["FileSystemId"] = request.FileSystemId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
                 query["JobId"] = request.JobId;
@@ -25525,7 +25557,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes specified resource tags.</para>
+        /// <para>Deletes the specified resource tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25579,7 +25611,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes specified resource tags.</para>
+        /// <para>Deletes the specified resource tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25633,7 +25665,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes specified resource tags.</para>
+        /// <para>Deletes the specified resource tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25651,7 +25683,7 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes specified resource tags.</para>
+        /// <para>Deletes the specified resource tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25977,14 +26009,14 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.</para>
+        /// <para>Expands the storage capacity of an Extreme NAS file system or a CPFS file system.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only Extreme NAS file systems and CPFS file systems can be scaled up.</description></item>
-        /// <item><description>General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.</description></item>
+        /// <item><description>Only Extreme NAS file systems and CPFS file systems support capacity expansion.</description></item>
+        /// <item><description>General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26018,6 +26050,10 @@ namespace AlibabaCloud.SDK.NAS20170626
             {
                 query["FileSystemId"] = request.FileSystemId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadCacheCapacity))
+            {
+                query["ReadCacheCapacity"] = request.ReadCacheCapacity;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -26039,14 +26075,14 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.</para>
+        /// <para>Expands the storage capacity of an Extreme NAS file system or a CPFS file system.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only Extreme NAS file systems and CPFS file systems can be scaled up.</description></item>
-        /// <item><description>General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.</description></item>
+        /// <item><description>Only Extreme NAS file systems and CPFS file systems support capacity expansion.</description></item>
+        /// <item><description>General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26080,6 +26116,10 @@ namespace AlibabaCloud.SDK.NAS20170626
             {
                 query["FileSystemId"] = request.FileSystemId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReadCacheCapacity))
+            {
+                query["ReadCacheCapacity"] = request.ReadCacheCapacity;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
@@ -26101,14 +26141,14 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.</para>
+        /// <para>Expands the storage capacity of an Extreme NAS file system or a CPFS file system.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only Extreme NAS file systems and CPFS file systems can be scaled up.</description></item>
-        /// <item><description>General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.</description></item>
+        /// <item><description>Only Extreme NAS file systems and CPFS file systems support capacity expansion.</description></item>
+        /// <item><description>General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -26127,14 +26167,14 @@ namespace AlibabaCloud.SDK.NAS20170626
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Scales up the storage capacity of an Extreme NAS file system or a Cloud Parallel File Storage (CPFS) file system.</para>
+        /// <para>Expands the storage capacity of an Extreme NAS file system or a CPFS file system.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Only Extreme NAS file systems and CPFS file systems can be scaled up.</description></item>
-        /// <item><description>General-purpose NAS file systems scale up automatically on demand. You do not need to call this operation.</description></item>
+        /// <item><description>Only Extreme NAS file systems and CPFS file systems support capacity expansion.</description></item>
+        /// <item><description>General-purpose NAS file systems are automatically expanded on demand. You do not need to call this API operation.</description></item>
         /// </list>
         /// </description>
         /// 

@@ -275,6 +275,36 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
                 [Validation(Required=false)]
                 public string QuorumVswId { get; set; }
 
+                [NameInMap("ReadCache")]
+                [Validation(Required=false)]
+                public DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache ReadCache { get; set; }
+                public class DescribeFileSystemsResponseBodyFileSystemsFileSystemReadCache : TeaModel {
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>10240</para>
+                    /// </summary>
+                    [NameInMap("ReadCacheCapacity")]
+                    [Validation(Required=false)]
+                    public long? ReadCacheCapacity { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>Running</para>
+                    /// </summary>
+                    [NameInMap("Status")]
+                    [Validation(Required=false)]
+                    public string Status { get; set; }
+
+                    /// <summary>
+                    /// <b>Example:</b>
+                    /// <para>2020-01-05T16:00:00Z</para>
+                    /// </summary>
+                    [NameInMap("UpdateTime")]
+                    [Validation(Required=false)]
+                    public string UpdateTime { get; set; }
+
+                }
+
                 /// <summary>
                 /// <b>Example:</b>
                 /// <para>LRS</para>
@@ -380,7 +410,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of file systems on each page.</para>
+        /// <para>The number of file systems per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

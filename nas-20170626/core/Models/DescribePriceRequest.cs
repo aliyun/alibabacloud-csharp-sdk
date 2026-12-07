@@ -11,7 +11,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
     public class DescribePriceRequest : TeaModel {
         /// <summary>
         /// <para>The capacity of the file system. Unit: GiB. The value must be a positive integer and meet the capacity constraints (minimum, maximum, and step size) of the corresponding StorageType.</para>
-        /// <para>The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10,240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.</para>
+        /// <para>The minimum capacity is 500 GiB for General-purpose NAS, 100 GiB for Extreme NAS, and 10240 GiB for General-purpose CPFS. For CPFS for Lingjun, the capacity tiers vary based on StorageType. You can call DescribeSpecifications to query the capacity tiers.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -24,8 +24,8 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         /// <summary>
         /// <para>Specifies whether to perform a trial calculation (lightweight price inquiry). Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Trial calculation mode. Only returns the display price for estimation. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.</description></item>
-        /// <item><description>false (default): Order inquiry mode. The pricing result is completely consistent with the order placement process, and returns the billing module details and discount rules.</description></item>
+        /// <item><description>true: Trial calculation mode. Only the display price is returned as an estimated bill. Price.Order.OrderLines.ModuleInstance and Price.Rules are empty arrays. This mode is applicable to pure display scenarios such as calculators.</description></item>
+        /// <item><description>false (default): Order price inquiry mode. The pricing result is completely consistent with the order placement process, and the billing module details and discount rules are returned.</description></item>
         /// </list>
         /// <para>Neither mode verifies inventory.</para>
         /// 
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public bool? DryRun { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity General-purpose NAS.</para>
+        /// <para>Specifies whether to enable lifecycle management rules. Default value: false. This parameter is supported only for Capacity NAS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -115,6 +115,16 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string ProtocolType { get; set; }
 
         /// <summary>
+        /// <para>The read cache capacity.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10240</para>
+        /// </summary>
+        [NameInMap("ReadCacheCapacity")]
+        [Validation(Required=false)]
+        public long? ReadCacheCapacity { get; set; }
+
+        /// <summary>
         /// <para>The region ID.</para>
         /// <para>You can call DescribeRegions to query the most recent region list.</para>
         /// <para>This parameter is required.</para>
@@ -132,7 +142,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         /// <item><description>If FileSystemType is set to standard, valid values are Performance, Capacity, Premium, and AgenticFS.</description></item>
         /// <item><description>If FileSystemType is set to extreme, valid values are Standard and Advanced.</description></item>
         /// <item><description>If FileSystemType is set to cpfs, valid values are Standard, Advanced, Economic, and different baseline specifications.</description></item>
-        /// <item><description>If FileSystemType is set to bmcpfs, valid values are the storage specifications for CPFS for Lingjun.</description></item>
+        /// <item><description>If FileSystemType is set to bmcpfs, valid values are storage specifications for CPFS for Lingjun.</description></item>
         /// </list>
         /// <para>You can call DescribeSpecifications to query the available storage types for the current configurations.</para>
         /// <para>This parameter is required.</para>

@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.NAS20170626.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The request status.</para>
+        /// <para>The status of the request.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: The request is successful.</description></item>
