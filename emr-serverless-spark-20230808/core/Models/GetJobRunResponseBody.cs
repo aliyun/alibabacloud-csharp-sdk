@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string CodeType { get; set; }
 
             /// <summary>
-            /// <para>The Spark job configurations.</para>
+            /// <para>The configuration overrides for the Spark job.</para>
             /// </summary>
             [NameInMap("configurationOverrides")]
             [Validation(Required=false)]
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             }
 
             /// <summary>
-            /// <para>The version displayed in the console.</para>
+            /// <para>The version actually displayed in the console.</para>
             /// 
             /// <b>Example:</b>
             /// <para>esr-4.0.0 (Spark 3.5.2, Scala 2.12)</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string DisplayReleaseVersion { get; set; }
 
             /// <summary>
-            /// <para>The time when the job run ended. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The end time of the job run. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1684122914000</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public int? ExecutionTimeoutSeconds { get; set; }
 
             /// <summary>
-            /// <para>The timestamp in milliseconds when the resources become ready, which is the first report time. If the first report time is empty, the job report time is used. If both values are missing, null is returned.</para>
+            /// <para>The timestamp in milliseconds when the resources are ready, which is the first report time. If the first report time is empty, the job report time is used. If both are empty, null is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1684119314000</para>
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Priority { get; set; }
 
             /// <summary>
-            /// <para>The database engine version of the Spark DPI engine used to run the node.</para>
+            /// <para>The Spark DPI engine version used to run the job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>esr-3.3.1</para>
@@ -195,7 +195,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string ResourceQueueId { get; set; }
 
             /// <summary>
-            /// <para>The resource startup duration in milliseconds, calculated by subtracting the first submit time from the resource ready time. If the first submit time or the resource ready time is missing, or if the result is negative, null is returned instead of 0.</para>
+            /// <para>The resource startup duration in milliseconds, which is calculated by subtracting the first submission time from the resource ready time. If the first submission time or the resource ready time is missing, or if the calculation result is negative, null is returned instead of 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>60000</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public long? ResourceStartupDurationMs { get; set; }
 
             /// <summary>
-            /// <para>The job run duration in milliseconds, calculated by subtracting the resource ready time from the job end time. If the job has not ended, the current time is used. If the resource ready time is missing, or if the result is negative, null is returned instead of 0.</para>
+            /// <para>The job run duration in milliseconds, which is calculated by subtracting the resource ready time from the job end time. If the job is not ended, the current time is used. If the resource ready time is missing or the calculation result is negative, null is returned instead of 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>120000</para>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             }
 
             /// <summary>
-            /// <para>The time when the job run was submitted. The value is a UNIX timestamp in milliseconds.</para>
+            /// <para>The submission time of the job run. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1684119314000</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public List<Tag> Tags { get; set; }
 
             /// <summary>
-            /// <para>The details of the number of tokens consumed.</para>
+            /// <para>The details of the tokens consumed.</para>
             /// </summary>
             [NameInMap("tokenDetails")]
             [Validation(Required=false)]
@@ -298,6 +298,26 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public string InputModality { get; set; }
 
                 /// <summary>
+                /// <para>The metering item.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>context_0-256k_input_token</para>
+                /// </summary>
+                [NameInMap("itemCode")]
+                [Validation(Required=false)]
+                public string ItemCode { get; set; }
+
+                /// <summary>
+                /// <para>The metering type. Valid values: LANGUAGE, EMBEDDING, COUNT, MULTI, BATCH, ASR, TTS, and REQUEST.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>LANGUAGE</para>
+                /// </summary>
+                [NameInMap("meterKind")]
+                [Validation(Required=false)]
+                public string MeterKind { get; set; }
+
+                /// <summary>
                 /// <para>The name of the model.</para>
                 /// 
                 /// <b>Example:</b>
@@ -306,6 +326,16 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 [NameInMap("modelName")]
                 [Validation(Required=false)]
                 public string ModelName { get; set; }
+
+                /// <summary>
+                /// <para>The quantity.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>100</para>
+                /// </summary>
+                [NameInMap("quantity")]
+                [Validation(Required=false)]
+                public long? Quantity { get; set; }
 
                 /// <summary>
                 /// <para>The range of input tokens.</para>
@@ -350,7 +380,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public long? TotalTokens { get; set; }
 
             /// <summary>
-            /// <para>The web UI of the job run.</para>
+            /// <para>The Web UI of the job run.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://spark-ui">http://spark-ui</a></para>

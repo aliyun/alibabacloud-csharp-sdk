@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of secrets.</para>
+        /// <para>The list of ciphertexts.</para>
         /// </summary>
         [NameInMap("secrets")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Comment { get; set; }
 
             /// <summary>
-            /// <para>The content of the secret.</para>
+            /// <para>The ciphertext content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>password</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string CreatorName { get; set; }
 
             /// <summary>
-            /// <para>The name of the secret.</para>
+            /// <para>The ciphertext name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mysecret</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The secret ID.</para>
+            /// <para>The ciphertext ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>st-xxxxxxxxxxxx</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string SecretId { get; set; }
 
             /// <summary>
-            /// <para>The type of the secret. The value is fixed to secret.</para>
+            /// <para>The ciphertext type. The value is fixed to secret.</para>
             /// 
             /// <b>Example:</b>
             /// <para>secret</para>

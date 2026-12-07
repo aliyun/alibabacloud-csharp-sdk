@@ -5084,7 +5084,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a job run.</para>
+        /// <para>Retrieves the details of a job run.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5130,7 +5130,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a job run.</para>
+        /// <para>Retrieves the details of a job run.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5176,7 +5176,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a job run.</para>
+        /// <para>Retrieves the details of a job run.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5195,7 +5195,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a job run.</para>
+        /// <para>Retrieves the details of a job run.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9906,7 +9906,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists secrets.</para>
+        /// <para>Lists ciphertexts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9946,7 +9946,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists secrets.</para>
+        /// <para>Lists ciphertexts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9986,7 +9986,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists secrets.</para>
+        /// <para>Lists ciphertexts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10005,7 +10005,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists secrets.</para>
+        /// <para>Lists ciphertexts.</para>
         /// </summary>
         /// 
         /// <param name="request">

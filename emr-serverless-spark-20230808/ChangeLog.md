@@ -1,3 +1,9 @@
+2026-12-07 Version: 2.6.2
+- Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.itemCode.
+- Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.meterKind.
+- Update API GetJobRun: add response parameters Body.jobRun.tokenDetails.$.quantity.
+
+
 2026-12-01 Version: 2.6.1
 - Update API GetWorkspace: add response parameters Body.workspace.features.systemComponentMetering.
 
