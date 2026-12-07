@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string BusinessChannel { get; set; }
 
         /// <summary>
-        /// <para>The list of logon policy IDs in the desired order.</para>
+        /// <para>The list of logon policy IDs arranged in the target order.</para>
         /// </summary>
         [NameInMap("PolicyIds")]
         [Validation(Required=false)]

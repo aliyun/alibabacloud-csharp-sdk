@@ -51,17 +51,17 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string Phone { get; set; }
 
         /// <summary>
-        /// <para>The real nickname of the convenience account.</para>
+        /// <para>The actual nickname of the convenience account.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Zhang San</para>
+        /// <para>John Doe</para>
         /// </summary>
         [NameInMap("RealNickName")]
         [Validation(Required=false)]
         public string RealNickName { get; set; }
 
         /// <summary>
-        /// <para>The remarks of the convenience account.</para>
+        /// <para>The remarks for the convenience account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>R&amp;D department account</para>

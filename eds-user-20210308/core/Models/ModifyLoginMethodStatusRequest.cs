@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public bool? Enable { get; set; }
 
         /// <summary>
-        /// <para>The ID of the identity source associated with the logon method.</para>
+        /// <para>The ID of the identity source corresponding to the logon method.</para>
         /// 
         /// <b>Example:</b>
         /// <para>idp-hlyexfvwert9m8****</para>

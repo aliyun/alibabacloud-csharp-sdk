@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string BusinessChannel { get; set; }
 
         /// <summary>
-        /// <para>The ID of the logon policy to which the user groups are associated.</para>
+        /// <para>The ID of the logon policy to which you want to associate the user groups.</para>
         /// 
         /// <b>Example:</b>
         /// <para>up-89unlabdl****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the user groups to be associated.</para>
+        /// <para>The list of user group IDs to associate.</para>
         /// </summary>
         [NameInMap("UserGroupIds")]
         [Validation(Required=false)]

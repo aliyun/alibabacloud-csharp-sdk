@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 {
     public class DeleteSamlIdpMetadataRequest : TeaModel {
         /// <summary>
+        /// <para>The business channel.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>ENTERPRISE</para>
         /// </summary>
@@ -18,6 +20,8 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string BusinessChannel { get; set; }
 
         /// <summary>
+        /// <para>The ID of the SAML identity source whose metadata you want to delete.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>idp-hlyexfvwert9m8****</para>
         /// </summary>

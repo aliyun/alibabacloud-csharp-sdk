@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string BusinessChannel { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the user groups to dissociate.</para>
+        /// <para>The list of user group IDs to dissociate.</para>
         /// </summary>
         [NameInMap("UserGroupIds")]
         [Validation(Required=false)]

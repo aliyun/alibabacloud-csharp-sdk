@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of resources in the resource ownership check results.</para>
+        /// <para>The list of resources in the resource ownership check result.</para>
         /// </summary>
         [NameInMap("Resources")]
         [Validation(Required=false)]
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
             /// <para>The name of the resource.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>R&amp;D Department Office Network</para>
+            /// <para>R&amp;D department office network</para>
             /// </summary>
             [NameInMap("ResourceName")]
             [Validation(Required=false)]

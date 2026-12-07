@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Eds_user20210308.Models
 {
     public class CheckSasePermissionResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether SASE service authorization is obtained.</para>
+        /// <para>Indicates whether SASE service authorization has been granted.</para>
         /// </summary>
         [NameInMap("Authorize")]
         [Validation(Required=false)]
