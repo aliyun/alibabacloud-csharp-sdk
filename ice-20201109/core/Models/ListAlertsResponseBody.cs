@@ -10,22 +10,22 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAlertsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The alert list.</para>
+        /// <para>The list of alerts.</para>
         /// </summary>
         [NameInMap("Alerts")]
         [Validation(Required=false)]
         public List<ListAlertsResponseBodyAlerts> Alerts { get; set; }
         public class ListAlertsResponseBodyAlerts : TeaModel {
             /// <summary>
-            /// <para>The category. Valid values:</para>
+            /// <para>The alert category identifier, returned as a number by the server. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Scheduling Error: An error occurred while building the schedule.</description></item>
-            /// <item><description>PlayBack Warning: An exception occurred while pulling the address when adding a source.</description></item>
-            /// <item><description>info: Information.</description></item>
+            /// <item><description>0: Scheduling error (SchedulingError).</description></item>
+            /// <item><description>1: Playback alert (PlayBackWarning).</description></item>
+            /// <item><description>2: Information (Info).</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>Scheduling Error</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("Category")]
             [Validation(Required=false)]
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The error code.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>ScheduleError</para>
+            /// <para>SourceCodecNotMatch</para>
             /// </summary>
             [NameInMap("Code")]
             [Validation(Required=false)]
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The error message.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxxxx</para>
+            /// <para>At least two source&quot;s codec does not match which may affect the playback effect. Info: SourceGroup: group1, Source:MySource,Codec:[mp4a.40.2, avc1.64001f] and Source:MySource2,Codec:[mp4a.40.2, hev1.1.6.L120.90]</para>
             /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]
@@ -75,17 +75,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The ARNs of related resources.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</para>
+            /// <para>acs:ims:mediaWeaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</para>
             /// </summary>
             [NameInMap("RelatedResourceArns")]
             [Validation(Required=false)]
             public string RelatedResourceArns { get; set; }
 
             /// <summary>
-            /// <para>The resource ARN.</para>
+            /// <para>The ARN of the resource.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</para>
+            /// <para>acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName></para>
             /// </summary>
             [NameInMap("ResourceArn")]
             [Validation(Required=false)]
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageNo { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10. Maximum value: 100.</para>
+        /// <para>The page size, which is the number of entries per page. Default value: 10. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

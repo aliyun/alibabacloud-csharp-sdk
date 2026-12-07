@@ -3801,12 +3801,12 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a digital human training task and configures the basic information and training material information for the digital human.</para>
+        /// <para>Creates a digital human training task and configures the basic information and training materials for the digital human.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation only initializes the training task information and does not submit the training. To formally submit the training, call the <a href="https://help.aliyun.com/document_detail/2526196.html">SubmitAvatarTrainingJob</a> operation.</para>
+        /// <para>This operation initializes the training task information but does not submit the training job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3872,12 +3872,12 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a digital human training task and configures the basic information and training material information for the digital human.</para>
+        /// <para>Creates a digital human training task and configures the basic information and training materials for the digital human.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation only initializes the training task information and does not submit the training. To formally submit the training, call the <a href="https://help.aliyun.com/document_detail/2526196.html">SubmitAvatarTrainingJob</a> operation.</para>
+        /// <para>This operation initializes the training task information but does not submit the training job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3943,12 +3943,12 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a digital human training task and configures the basic information and training material information for the digital human.</para>
+        /// <para>Creates a digital human training task and configures the basic information and training materials for the digital human.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation only initializes the training task information and does not submit the training. To formally submit the training, call the <a href="https://help.aliyun.com/document_detail/2526196.html">SubmitAvatarTrainingJob</a> operation.</para>
+        /// <para>This operation initializes the training task information but does not submit the training job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3966,12 +3966,12 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a digital human training task and configures the basic information and training material information for the digital human.</para>
+        /// <para>Creates a digital human training task and configures the basic information and training materials for the digital human.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation only initializes the training task information and does not submit the training. To formally submit the training, call the <a href="https://help.aliyun.com/document_detail/2526196.html">SubmitAvatarTrainingJob</a> operation.</para>
+        /// <para>This operation initializes the training task information but does not submit the training job.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3989,8 +3989,13 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a channel in MediaWeaver.</para>
+        /// <para>Creates a channel.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the CreateChannel operation to create a channel.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateChannelRequest
@@ -4059,8 +4064,13 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a channel in MediaWeaver.</para>
+        /// <para>Creates a channel.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the CreateChannel operation to create a channel.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateChannelRequest
@@ -4129,8 +4139,13 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a channel in MediaWeaver.</para>
+        /// <para>Creates a channel.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the CreateChannel operation to create a channel.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateChannelRequest
@@ -4147,8 +4162,13 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a channel in MediaWeaver.</para>
+        /// <para>Creates a channel.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the CreateChannel operation to create a channel.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateChannelRequest
@@ -9873,7 +9893,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Yike user.</para>
+        /// <para>Creates a Yike sub-user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9931,7 +9951,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Yike user.</para>
+        /// <para>Creates a Yike sub-user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9989,7 +10009,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Yike user.</para>
+        /// <para>Creates a Yike sub-user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10007,7 +10027,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Yike user.</para>
+        /// <para>Creates a Yike sub-user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17685,7 +17705,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.</para>
+        /// <para>Queries the details of a Real-time Conversational AI agent instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17727,7 +17747,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.</para>
+        /// <para>Queries the details of a Real-time Conversational AI agent instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17769,7 +17789,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.</para>
+        /// <para>Queries the details of a Real-time Conversational AI agent instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17787,7 +17807,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of a Real-Time Communication (RTC) Real-time Conversational AI agent instance.</para>
+        /// <para>Queries the details of a Real-time Conversational AI agent instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31437,7 +31457,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all personalized voices of the current user.</para>
+        /// <para>Lists all personalized voices for the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31487,7 +31507,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all personalized voices of the current user.</para>
+        /// <para>Lists all personalized voices for the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31537,7 +31557,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all personalized voices of the current user.</para>
+        /// <para>Lists all personalized voices for the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -31555,7 +31575,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists all personalized voices of the current user.</para>
+        /// <para>Lists all personalized voices for the current user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47561,7 +47581,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a Real-time Conversational AI agent instance and joins an RTC call.</para>
+        /// <para>Starts an RTC interactive AI agent instance and joins an RTC call.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -47629,7 +47649,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a Real-time Conversational AI agent instance and joins an RTC call.</para>
+        /// <para>Starts an RTC interactive AI agent instance and joins an RTC call.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -47697,7 +47717,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a Real-time Conversational AI agent instance and joins an RTC call.</para>
+        /// <para>Starts an RTC interactive AI agent instance and joins an RTC call.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -47715,7 +47735,7 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts a Real-time Conversational AI agent instance and joins an RTC call.</para>
+        /// <para>Starts an RTC interactive AI agent instance and joins an RTC call.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -58601,8 +58621,13 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a MediaWeaver channel.</para>
+        /// <para>Updates a channel.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the UpdateChannel operation to update a channel.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateChannelRequest
@@ -58663,8 +58688,13 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a MediaWeaver channel.</para>
+        /// <para>Updates a channel.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the UpdateChannel operation to update a channel.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateChannelRequest
@@ -58725,8 +58755,13 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a MediaWeaver channel.</para>
+        /// <para>Updates a channel.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the UpdateChannel operation to update a channel.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateChannelRequest
@@ -58743,8 +58778,13 @@ namespace AlibabaCloud.SDK.ICE20201109
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a MediaWeaver channel.</para>
+        /// <para>Updates a channel.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Calls the UpdateChannel operation to update a channel.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// UpdateChannelRequest

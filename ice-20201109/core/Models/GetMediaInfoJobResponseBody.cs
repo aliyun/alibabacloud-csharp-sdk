@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class GetMediaInfoJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>MediaInfoJobDTO</para>
+        /// <para>The media information job details.</para>
         /// </summary>
         [NameInMap("MediaInfoJob")]
         [Validation(Required=false)]
         public GetMediaInfoJobResponseBodyMediaInfoJob MediaInfoJob { get; set; }
         public class GetMediaInfoJobResponseBodyMediaInfoJob : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the job is processed asynchronously.</para>
+            /// <para>Specifies whether asynchronous processing is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? Async { get; set; }
 
             /// <summary>
-            /// <para>The job completion time in ISO 8601 format, in UTC.</para>
+            /// <para>The time when the job was completed. The time is in ISO 8601 format and displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-01-12T08:49:41Z</para>
@@ -44,13 +44,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public GetMediaInfoJobResponseBodyMediaInfoJobInput Input { get; set; }
             public class GetMediaInfoJobResponseBodyMediaInfoJobInput : TeaModel {
                 /// <summary>
-                /// <para>The media value:</para>
-                /// <list type="bullet">
-                /// <item><description><para>If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.</para>
-                /// </description></item>
-                /// <item><description><para>If the type is Media, the value is a media asset ID.</para>
-                /// </description></item>
-                /// </list>
+                /// <para>The media value. If Type is set to OSS, this parameter is a URL that supports the OSS and HTTP protocols. If Type is set to Media, this parameter is a media asset ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>oss://bucket/path/to/video.mp4</para>
@@ -180,7 +174,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTimeBase { get; set; }
 
                     /// <summary>
-                    /// <para>The duration, in seconds.</para>
+                    /// <para>The duration. Unit: seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>403.039989</para>
@@ -220,7 +214,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string SampleFmt { get; set; }
 
                     /// <summary>
-                    /// <para>The sample rate in Hz.</para>
+                    /// <para>The sample rate. Unit: Hz.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>44100</para>
@@ -230,7 +224,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string SampleRate { get; set; }
 
                     /// <summary>
-                    /// <para>The start time, in seconds.</para>
+                    /// <para>The start time. Unit: seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.473556</para>
@@ -240,7 +234,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>The time base.</para>
+                    /// <para>The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1/90000</para>
@@ -269,7 +263,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Bitrate { get; set; }
 
                     /// <summary>
-                    /// <para>The video duration in seconds.</para>
+                    /// <para>The video duration. Unit: seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>403.039999</para>
@@ -289,7 +283,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string FileName { get; set; }
 
                     /// <summary>
-                    /// <para>The file size.</para>
+                    /// <para>The file size. Unit: bytes.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>31737</para>
@@ -488,7 +482,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Fps { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether B-frames exist. Valid values:</para>
+                    /// <para>Specifies whether B-frames are present. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>0: No B-frames.</description></item>
                     /// <item><description>1: One B-frame.</description></item>
@@ -573,7 +567,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Profile { get; set; }
 
                     /// <summary>
-                    /// <para>The video rotation angle.</para>
+                    /// <para>The rotation angle of the video.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>0</para>
@@ -593,7 +587,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Sar { get; set; }
 
                     /// <summary>
-                    /// <para>The start time, in seconds.</para>
+                    /// <para>The start time. Unit: seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.473556</para>
@@ -695,13 +689,16 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The job submission information.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{}</para>
             /// </summary>
             [NameInMap("SubmitResultJson")]
             [Validation(Required=false)]
             public Dictionary<string, object> SubmitResultJson { get; set; }
 
             /// <summary>
-            /// <para>The job submission time in ISO 8601 format, in UTC.</para>
+            /// <para>The time when the job was submitted. The time is in ISO 8601 format and displayed in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-01-12T08:49:41Z</para>

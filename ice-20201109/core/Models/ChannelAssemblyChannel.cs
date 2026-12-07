@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ChannelAssemblyChannel : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable access control.</para>
+        /// <para>Specifies whether access control is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public bool? AccessPolicy { get; set; }
 
         /// <summary>
-        /// <para>The token for accessing the channel.</para>
+        /// <para>The playback token of the channel.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>exampleAccessToken001</para>
         /// </summary>
         [NameInMap("AccessToken")]
         [Validation(Required=false)]
         public string AccessToken { get; set; }
 
         /// <summary>
-        /// <para>The ARN of the channel.</para>
+        /// <para>The ARN of the resource.</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ims:mediaweaver:<regionId>:<userId>:channel/myChannel</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelName { get; set; }
 
         /// <summary>
-        /// <para>The tier of the channel. Valid values: basic and standard.</para>
+        /// <para>The tier of the channel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>basic</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelTier { get; set; }
 
         /// <summary>
-        /// <para>The source location of the filler slate.</para>
+        /// <para>The name of the filler source location.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MySourceLocation</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FillerSourceLocationName { get; set; }
 
         /// <summary>
-        /// <para>The source name of the filler slate.</para>
+        /// <para>The name of the filler source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MySource</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FillerSourceName { get; set; }
 
         /// <summary>
-        /// <para>The time when the channel was created.</para>
+        /// <para>The creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-01-15T03:44:16Z</para>
@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string GmtCreate { get; set; }
 
         /// <summary>
-        /// <para>The time when the channel was last modified.</para>
+        /// <para>The modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2024-09-01T10:09Z</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string GmtModified { get; set; }
 
         /// <summary>
-        /// <para>The channel output configurations.</para>
+        /// <para>The output configurations of the channel.</para>
         /// </summary>
         [NameInMap("OutPutConfigList")]
         [Validation(Required=false)]
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ChannelName { get; set; }
 
             /// <summary>
-            /// <para>The streaming protocol. Only HTTP Live Streaming (HLS) is supported.</para>
+            /// <para>The output format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hls</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Format { get; set; }
 
             /// <summary>
-            /// <para>The name of the manifest file.</para>
+            /// <para>The name of the manifest.</para>
             /// 
             /// <b>Example:</b>
             /// <para>index1</para>
@@ -169,7 +169,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The playback mode. Valid values: loop and linear.</para>
+        /// <para>The playback mode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>loop</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string PlaybackMode { get; set; }
 
         /// <summary>
-        /// <para>The channel status. A value of 0 specifies stopped. A value of 1 specifies running.</para>
+        /// <para>The status of the channel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

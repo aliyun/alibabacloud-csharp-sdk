@@ -46,8 +46,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The media value.</para>
                 /// <list type="bullet">
-                /// <item><description>If the type is OSS, the value is a URL that supports the OSS and HTTP protocols.</description></item>
-                /// <item><description>If the type is Media, the value is a media asset ID.</description></item>
+                /// <item><description>If Type is set to OSS, the value is a URL that supports the OSS and HTTP protocols.</description></item>
+                /// <item><description>If Type is set to Media, the value is a media asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The media object type. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>OSS: OSS file.</description></item>
-                /// <item><description>Media: media asset ID.</description></item>
+                /// <item><description>Media: Media asset ID.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Channels { get; set; }
 
                     /// <summary>
-                    /// <para>The full codec name.</para>
+                    /// <para>The codec long name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AAC (Advanced Audio Coding)</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecLongName { get; set; }
 
                     /// <summary>
-                    /// <para>The codec format.</para>
+                    /// <para>The codec name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>aac</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecTimeBase { get; set; }
 
                     /// <summary>
-                    /// <para>The duration, in seconds.</para>
+                    /// <para>The duration. Unit: seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>403.039989</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string SampleRate { get; set; }
 
                     /// <summary>
-                    /// <para>The start time, in seconds.</para>
+                    /// <para>The start time. Unit: seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.473556</para>
@@ -238,7 +238,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>The time base.</para>
+                    /// <para>The time base. It is a fractional string in the format of numerator/denominator, which represents the time scale unit of the audio stream. Time values such as StartTime and Duration are expressed in this time base and must be converted to actual time accordingly. This is not a date and time field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1/90000</para>
@@ -309,8 +309,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     /// <summary>
                     /// <para>The file type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>source_file: source file.</description></item>
-                    /// <item><description>transcode_file: transcoded file.</description></item>
+                    /// <item><description>source_file: Source file.</description></item>
+                    /// <item><description>transcode_file: Transcoded file.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -410,7 +410,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string BitRate { get; set; }
 
                     /// <summary>
-                    /// <para>The full codec name.</para>
+                    /// <para>The codec long name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10</para>
@@ -420,7 +420,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string CodecLongName { get; set; }
 
                     /// <summary>
-                    /// <para>The codec format.</para>
+                    /// <para>The codec name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>h264</para>
@@ -470,7 +470,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Dar { get; set; }
 
                     /// <summary>
-                    /// <para>The duration, in seconds.</para>
+                    /// <para>The duration. Unit: seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>403.039989</para>
@@ -490,10 +490,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Fps { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether B-frames are present. Valid values:</para>
+                    /// <para>Specifies whether B-frames are included. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>0: No B-frames.</description></item>
-                    /// <item><description>1: One B-frame.</description></item>
+                    /// <item><description>0: No B-frames. </description></item>
+                    /// <item><description>1: One B-frame. </description></item>
                     /// <item><description>2: Multiple consecutive B-frames.</description></item>
                     /// </list>
                     /// 
@@ -599,7 +599,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                     public string Sar { get; set; }
 
                     /// <summary>
-                    /// <para>The start time, in seconds.</para>
+                    /// <para>The start time. Unit: seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1.473556</para>
@@ -685,7 +685,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The job status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Init: Submitted.</description></item>
-            /// <item><description>Success: Succeeded.</description></item>
+            /// <item><description>Success: Successful.</description></item>
             /// <item><description>Fail: Failed.</description></item>
             /// </list>
             /// 
@@ -698,6 +698,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
             /// <summary>
             /// <para>The job submission information.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{}</para>
             /// </summary>
             [NameInMap("SubmitResultJson")]
             [Validation(Required=false)]
@@ -714,11 +717,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SubmitTime { get; set; }
 
             /// <summary>
-            /// <para>The job source. Valid values:</para>
+            /// <para>The source of the job. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>API: API.</description></item>
-            /// <item><description>WorkFlow: workflow.</description></item>
-            /// <item><description>Console: console.</description></item>
+            /// <item><description>WorkFlow: Workflow.</description></item>
+            /// <item><description>Console: Console.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

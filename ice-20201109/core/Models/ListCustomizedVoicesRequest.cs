@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <list type="bullet">
         /// <item><description>Basic: Basic edition.</description></item>
         /// <item><description>Standard: Standard edition.
-        /// If you do not specify this parameter, the default value Basic is used.</description></item>
+        /// Default value: Basic. If you do not specify this parameter, voices of the basic edition are queried.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

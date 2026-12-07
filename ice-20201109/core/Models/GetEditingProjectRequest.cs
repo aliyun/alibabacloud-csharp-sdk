@@ -23,8 +23,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The identifier of the request source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>OpenAPI: Default. No timeline conversion is performed.</description></item>
-        /// <item><description>WebSDK: If this field is passed, the project timeline is automatically converted to the frontend style, and the associated media assets in the timeline are bound to the project for preview in the frontend WebSDK.</description></item>
+        /// <item><description>OpenAPI: Default value. No timeline conversion is performed.</description></item>
+        /// <item><description>WebSDK: If this value is specified, the project timeline is automatically converted to the frontend style, and the associated media assets in the timeline are bound to the project for preview in the frontend WebSDK.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

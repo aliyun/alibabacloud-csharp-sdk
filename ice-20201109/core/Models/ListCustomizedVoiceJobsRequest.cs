@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <item><description>Standard: Standard Edition.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Notice: If you do not specify this parameter, Basic Edition tasks are queried by default.</para>
+        /// <para>Notice: If you leave this parameter empty, Basic Edition tasks are queried by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

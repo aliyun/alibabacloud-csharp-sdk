@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class DescribeRtcRobotInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The authentication token for joining the RTC channel.</para>
+        /// <para>The token for joining the RTC channel.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>abc***123</para>
         /// </summary>
         [NameInMap("AuthToken")]
         [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelId { get; set; }
 
         /// <summary>
-        /// <para>The advanced configuration of the AI agent.</para>
+        /// <para>The advanced configuration of the agent.</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]
@@ -81,10 +81,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <summary>
         /// <para>The instance status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Executing: Running.</para>
-        /// </description></item>
-        /// <item><description><para>Finished: Finished.</para>
-        /// </description></item>
+        /// <item><description>Executing: Running.</description></item>
+        /// <item><description>Finished: Finished.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -95,7 +93,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The custom user information.</para>
+        /// <para>The custom user data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -105,7 +103,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string UserData { get; set; }
 
         /// <summary>
-        /// <para>The ID of the AI agent in the channel.</para>
+        /// <para>The ID of the agent in the channel.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-robot</para>

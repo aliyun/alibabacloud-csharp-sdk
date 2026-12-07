@@ -1,3 +1,9 @@
+2026-12-07 Version: 6.19.3
+- Update API GetCustomizedVoice: add response parameters Body.Data.CustomizedVoice.ModelId.
+- Update API GetCustomizedVoice: add response parameters Body.Data.CustomizedVoice.Type.
+- Update API ListCustomizedVoices: add response parameters Body.Data.CustomizedVoiceList.$.ModelId.
+
+
 2026-11-30 Version: 6.19.2
 - Generated csharp 2020-11-09 for ICE.
 

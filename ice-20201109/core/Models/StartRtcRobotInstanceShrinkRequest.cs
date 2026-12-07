@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class StartRtcRobotInstanceShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The RTC join token. You must generate this token by using the RTC AppKey.</para>
+        /// <para>The RTC access token, which you must generate by using the RTC AppKey.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>abc***123</para>
         /// </summary>
         [NameInMap("AuthToken")]
         [Validation(Required=false)]
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelId { get; set; }
 
         /// <summary>
-        /// <para>The advanced call configuration. If specified, this configuration overwrites the default configurations that were set when the AI agent was created. If not specified, the default configurations are used.</para>
+        /// <para>The advanced call configurations. If specified, these configurations override the default configurations set when the AI agent was created. Otherwise, the default configurations are used.</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]

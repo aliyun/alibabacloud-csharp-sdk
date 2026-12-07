@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class VodPackagingAsset : TeaModel {
         /// <summary>
-        /// <para>The asset name. It must be unique per user, up to 128 characters in length, and match the format [A-Za-z0-9_-]+.</para>
+        /// <para>The asset name. It must be unique per user, have a maximum length of 128 characters, and match the format [A-Za-z0-9_-]+.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-asset</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string AssetName { get; set; }
 
         /// <summary>
-        /// <para>The content ID in the DRM system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.</para>
+        /// <para>The content ID in the digital rights management (DRM) system. The format is [A-Za-z0-9_-]+, and the maximum length is 256 characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-content</para>
@@ -40,14 +40,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The name of the packaging group.</para>
+        /// <para>The name of the packaging group to which the VOD packaging asset belongs, which is used to associate the packaging configurations and playback domain names of the group.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>example-group</para>
         /// </summary>
         [NameInMap("GroupName")]
         [Validation(Required=false)]
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The input configuration of the asset.</para>
+        /// <para>The asset input configuration.</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
@@ -64,7 +67,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Media { get; set; }
 
             /// <summary>
-            /// <para>The input type. Currently, only OSS is supported.</para>
+            /// <para>The input type. Currently, only Object Storage Service (OSS) is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OSS</para>

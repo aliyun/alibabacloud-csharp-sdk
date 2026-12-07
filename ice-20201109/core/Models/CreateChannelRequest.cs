@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public bool? AccessPolicy { get; set; }
 
         /// <summary>
-        /// <para>The token for accessing the channel.</para>
+        /// <para>The access token for the channel.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para><b><b>12e8864746a0a398</b></b></para>
         /// </summary>
         [NameInMap("AccessToken")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelName { get; set; }
 
         /// <summary>
-        /// <para>The tier of the channel. Valid values: basic and standard.</para>
+        /// <para>The tier of the channel.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelTier { get; set; }
 
         /// <summary>
-        /// <para>The source location of the filler slate.</para>
+        /// <para>The name of the filler source location.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MySourceLocation</para>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FillerSourceLocationName { get; set; }
 
         /// <summary>
-        /// <para>The name of the filler slate.</para>
+        /// <para>The name of the filler source.</para>
         /// 
         /// <b>Example:</b>
         /// <para>FillerSource</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FillerSourceName { get; set; }
 
         /// <summary>
-        /// <para>The channel output configurations.</para>
+        /// <para>The output configurations of the channel.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OutPutConfigList { get; set; }
 
         /// <summary>
-        /// <para>The playback mode. Valid values: loop and linear.</para>
+        /// <para>The playback mode.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

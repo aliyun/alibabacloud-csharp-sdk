@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class UpdateChannelRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to enable access control.</para>
+        /// <para>Specifies whether access control is enabled.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public bool? AccessPolicy { get; set; }
 
         /// <summary>
-        /// <para>The token for accessing the channel.</para>
+        /// <para>The access token for channel playback.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>exampleAccessToken001</para>
         /// </summary>
         [NameInMap("AccessToken")]
         [Validation(Required=false)]
         public string AccessToken { get; set; }
 
         /// <summary>
-        /// <para>The name of the channel.</para>
+        /// <para>The channel name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ChannelName { get; set; }
 
         /// <summary>
-        /// <para>The source location of the filler slate.</para>
+        /// <para>The filler source location.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MySourceLocation</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string FillerSourceLocationName { get; set; }
 
         /// <summary>
-        /// <para>The name of the filler slate.</para>
+        /// <para>The filler source name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MySource</para>

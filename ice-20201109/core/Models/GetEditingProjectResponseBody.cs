@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public GetEditingProjectResponseBodyProject Project { get; set; }
         public class GetEditingProjectResponseBodyProject : TeaModel {
             /// <summary>
-            /// <para>The business configuration of the project. This can be ignored for standard editing projects.</para>
+            /// <para>The business configuration of the project. You can ignore this parameter for regular editing projects.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{ &quot;OutputMediaConfig&quot; : { &quot;StorageLocation&quot;: &quot;test-bucket.oss-cn-shanghai.aliyuncs.com&quot;, &quot;Path&quot;: &quot;test-path&quot; }, &quot;OutputMediaTarget&quot;: &quot;oss-object&quot;, &quot;ReservationTime&quot;: &quot;2021-06-21T08:05:00Z&quot; }</para>
@@ -27,13 +27,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string BusinessConfig { get; set; }
 
             /// <summary>
-            /// <para>The business status of the project. This can be ignored for standard editing projects. Valid values:</para>
+            /// <para>The business status of the project. You can ignore this parameter for regular editing projects. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Reserving: Reserving.</description></item>
-            /// <item><description>ReservationCanceled: Reservation canceled.</description></item>
-            /// <item><description>BroadCasting: Broadcasting.</description></item>
+            /// <item><description>Reserving: The reservation is in progress.</description></item>
+            /// <item><description>ReservationCanceled: The reservation is canceled.</description></item>
+            /// <item><description>BroadCasting: The live streaming is in progress.</description></item>
             /// <item><description>LoadingFailed: Loading failed.</description></item>
-            /// <item><description>LiveFinished: Live streaming finished.</description></item>
+            /// <item><description>LiveFinished: The live streaming is finished.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string BusinessStatus { get; set; }
 
             /// <summary>
-            /// <para>The media asset parameters corresponding to the template, in JSON format. When TemplateId is not empty, ClipsParam cannot be empty. For the specific format, see <a href="https://help.aliyun.com/document_detail/445399.html">Create and use standard templates</a> and <a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a>.</para>
+            /// <para>The media asset parameters corresponding to the template, in JSON format. If TemplateId is not empty, ClipsParam cannot be empty. For more information about the specific format, see <a href="https://help.aliyun.com/document_detail/445399.html">Create and use basic templates</a> and <a href="https://help.aliyun.com/document_detail/445389.html">Create and use advanced templates</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>See the template usage documentation</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CoverURL { get; set; }
 
             /// <summary>
-            /// <para>The creation method of the cloud editing project. Valid values:</para>
+            /// <para>The method used to create the cloud editing project. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>OpenAPI</description></item>
             /// <item><description>AliyunConsole</description></item>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CreateSource { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
+            /// <para>The time when the cloud editing project was created. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-20T12:00:00Z</para>
@@ -104,14 +104,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The total duration of the cloud editing project.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>24.120000</para>
+            /// <para>24</para>
             /// </summary>
             [NameInMap("Duration")]
             [Validation(Required=false)]
             public long? Duration { get; set; }
 
             /// <summary>
-            /// <para>The editing method of the cloud editing project. Valid values:</para>
+            /// <para>The method used to edit the cloud editing project. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>OpenAPI</description></item>
             /// <item><description>AliyunConsole</description></item>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ModifiedSource { get; set; }
 
             /// <summary>
-            /// <para>The last modified time of the cloud editing project. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).</para>
+            /// <para>The time when the cloud editing project was last modified. The time follows the ISO 8601 standard in UTC (ending with Z).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-20T13:00:00Z</para>
@@ -150,8 +150,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The type of the editing project. Default value: EditingProject. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>EditingProject: Standard editing project.</description></item>
-            /// <item><description>LiveEditingProject: Live editing project.</description></item>
+            /// <item><description>EditingProject: A regular editing project.</description></item>
+            /// <item><description>LiveEditingProject: A live editing project.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Timeline { get; set; }
 
             /// <summary>
-            /// <para>The error message for project conversion failure. This is returned only when TimelineConvertStatus is ConvertFailed and contains detailed information about the conversion failure.</para>
+            /// <para>The error message for project conversion failure. This parameter is returned only when TimelineConvertStatus is ConvertFailed. It contains the detailed failure information of the project conversion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>The StorageLocation must be in the same division(apiRegion) as ICE service access point.</para>
@@ -224,11 +224,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string TimelineConvertErrorMessage { get; set; }
 
             /// <summary>
-            /// <para>The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process and takes effect only when RequestSource is set to WebSDK. Valid values:</para>
+            /// <para>The timeline conversion status of the project. Converting an API-style timeline to a frontend-style timeline is an asynchronous process. This parameter takes effect only when RequestSource is set to WebSDK. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>Unconverted: The timeline is not converted.</description></item>
             /// <item><description>Converting: The project is being converted.</description></item>
-            /// <item><description>Converted: The project conversion is completed.</description></item>
+            /// <item><description>Converted: The project is converted.</description></item>
             /// <item><description>ConvertFailed: The project conversion failed.</description></item>
             /// </list>
             /// 

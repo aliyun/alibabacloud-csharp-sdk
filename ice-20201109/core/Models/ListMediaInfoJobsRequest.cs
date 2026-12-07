@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string EndOfCreateTime { get; set; }
 
         /// <summary>
-        /// <para>The job ID used to filter results.</para>
+        /// <para>The job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7b38a5d86f1e47838927b6e7ccb1****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The mark for the next page during consecutive paging. This parameter is not required for the first paged query.</para>
+        /// <para>The mark for the next page in a paged query. This parameter is not required for the first paging request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ab4802364a2e49208c99efab82df****</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string OrderBy { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Default value: 10.</para>
+        /// <para>The page size. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <para>The job status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Init: Submitted.</description></item>
-        /// <item><description>Success: Succeeded.</description></item>
+        /// <item><description>Success: Successful.</description></item>
         /// <item><description>Fail: Failed.</description></item>
         /// </list>
         /// 

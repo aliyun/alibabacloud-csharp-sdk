@@ -10,15 +10,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListAlertsRequest : TeaModel {
         /// <summary>
-        /// <para>The alert type. Valid values:</para>
+        /// <para>Filters alerts by category. Pass the category identifier numbers, separated by commas. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Scheduling Error: An error occurred while building the schedule.</description></item>
-        /// <item><description>PlayBack Warning: An exception occurred while pulling the address when adding a source.</description></item>
-        /// <item><description>info: Information.</description></item>
+        /// <item><description>0: Scheduling error (SchedulingError).</description></item>
+        /// <item><description>1: Playback alert (PlayBackWarning).</description></item>
+        /// <item><description>2: Information (Info).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>Scheduling Error</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("Category")]
         [Validation(Required=false)]
@@ -65,18 +65,18 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The resource ARN of the source or program.</para>
+        /// <para>The ARN of the resource to which the alert belongs. The server performs an exact match query based on the entire string. A source resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:vodSource/<sourceLocationName>/<sourceName> (use liveSource for live sources). A program resource ARN is in the format of acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName>. Image quality consistency alerts between a source and a program are recorded under the program resource. To query alerts by channel, use ListChannelAlerts.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>acs:ims:mediaweaver:<regionId>:<userId>:vodSource/mySourceLocation/MySource</para>
+        /// <para>acs:ims:mediaWeaver:<regionId>:<userId>:program/<channelName>/<programName></para>
         /// </summary>
         [NameInMap("ResourceArn")]
         [Validation(Required=false)]
         public string ResourceArn { get; set; }
 
         /// <summary>
-        /// <para>The sorting parameter. By default, items are sorted in descending order of creation time.</para>
+        /// <para>The sorting parameter. By default, alerts are sorted in descending order of creation time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>Sorts items by modification time.</para>
+        /// <para>Sorts the results by modification time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>asc</para>

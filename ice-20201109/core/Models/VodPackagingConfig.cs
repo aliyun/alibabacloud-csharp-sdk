@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string EncryptionMethod { get; set; }
 
             /// <summary>
-            /// <para>The optional 128-bit (16-byte) hexadecimal value represented by a 32-character string, which is used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.</para>
+            /// <para>The optional 128-bit (16-byte) hexadecimal value, represented by a 32-character string, used with the key for encrypted data blocks. If you do not specify this value, MediaPackage creates a constant initialization vector (IV). Default value: empty. If specified, the value is passed through to the provider as a constant initialization vector.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0123456789abcdef0123456789abcdef</para>
@@ -41,12 +41,12 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string IV { get; set; }
 
             /// <summary>
-            /// <para>The DRM system IDs. The number of system IDs depends on the protocol type used:</para>
+            /// <para>The DRM system IDs. The number of system IDs is determined by the protocol type used:</para>
             /// <list type="bullet">
-            /// <item><description>DASH: up to two</description></item>
-            /// <item><description>HLS: one</description></item>
-            /// <item><description>HLS_CMAF: up to two
-            /// Only the following three DRM systems are supported: Apple FairPlay, Google Widevine, and Microsoft PlayReady. The corresponding system IDs are:
+            /// <item><description>DASH: up to two.</description></item>
+            /// <item><description>HLS: one.</description></item>
+            /// <item><description>HLS_CMAF: up to two.
+            /// Only Apple FairPlay, Google Widevine, and Microsoft PlayReady DRM systems are supported. The corresponding SystemIds are:
             /// Apple FairPlay:
             /// 94ce86fb-07ff-4f43-adb8-93d2fa968ca2
             /// Google Widevine:
@@ -60,7 +60,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<string> SystemIds { get; set; }
 
             /// <summary>
-            /// <para>The URL of the DRM key provider.</para>
+            /// <para>The service URL of the DRM key provider. Specify this parameter based on the provider&quot;s integration plan when configuring DRM encryption.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para><a href="https://drm.example.com/getcontent">https://drm.example.com/getcontent</a></para>
             /// </summary>
             [NameInMap("Url")]
             [Validation(Required=false)]
@@ -69,7 +72,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and cannot exceed 128 characters in length.</para>
+        /// <para>The manifest name. The value must match the regular expression [A-Za-z0-9_]+ and be up to 128 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>index</para>
@@ -79,7 +82,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ManifestName { get; set; }
 
         /// <summary>
-        /// <para>The duration of each segment in seconds. The actual segment duration is rounded to the nearest multiple of the source segment duration. Valid values: 1 to 30.</para>
+        /// <para>The duration of each segment, in seconds. The actual segment duration is rounded to the nearest multiple of the source segment duration. Valid values: 1 to 30.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>
@@ -89,14 +92,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public long? SegmentDuration { get; set; }
 
         /// <summary>
-        /// <para>The stream selection configuration for packaging output.</para>
+        /// <para>The packaging output stream selection configuration.</para>
         /// </summary>
         [NameInMap("StreamSelection")]
         [Validation(Required=false)]
         public VodPackagingConfigStreamSelection StreamSelection { get; set; }
         public class VodPackagingConfigStreamSelection : TeaModel {
             /// <summary>
-            /// <para>The maximum video stream bitrate in bps.</para>
+            /// <para>The maximum video stream bitrate, in bps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000000000</para>
@@ -106,7 +109,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? MaxVideoBitsPerSecond { get; set; }
 
             /// <summary>
-            /// <para>The minimum video stream bitrate in bps.</para>
+            /// <para>The minimum video stream bitrate, in bps.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100000</para>
@@ -116,11 +119,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public long? MinVideoBitsPerSecond { get; set; }
 
             /// <summary>
-            /// <para>The stream sorting rule. Valid values:</para>
+            /// <para>The stream sorting rules. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ORIGINAL: Keeps the input sequence number.</description></item>
-            /// <item><description>VIDEO_BITRATE_ASCENDING: Sorts streams by video bitrate in ascending order.</description></item>
-            /// <item><description>VIDEO_BITRATE_DESCENDING: Sorts streams by video bitrate in descending order.</description></item>
+            /// <item><description>ORIGINAL: Keeps the input ordinal numbers.</description></item>
+            /// <item><description>VIDEO_BITRATE_ASCENDING: Sorts by video stream bitrate in ascending order.</description></item>
+            /// <item><description>VIDEO_BITRATE_DESCENDING: Sorts by video stream bitrate in descending order.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

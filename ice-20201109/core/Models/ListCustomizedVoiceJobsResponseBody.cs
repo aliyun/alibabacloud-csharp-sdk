@@ -24,7 +24,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList> CustomizedVoiceJobList { get; set; }
             public class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList : TeaModel {
                 /// <summary>
-                /// <para>The time when the task was created. The time is in UTC.</para>
+                /// <para>The time when the task was created.</para>
+                /// <list type="bullet">
+                /// <item><description>The time is in UTC.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-04-01T06:23:59Z</para>
@@ -93,7 +96,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Scenario { get; set; }
 
                 /// <summary>
-                /// <para>The status of the task. Valid values:</para>
+                /// <para>The task status. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>Initialization: Initialized.</description></item>
                 /// <item><description>AudioDetecting: Audio detection in progress.</description></item>
@@ -113,8 +116,8 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The voice type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Basic: Basic edition.</description></item>
-                /// <item><description>Standard: Standard edition.</description></item>
+                /// <item><description>Basic: Basic Edition.</description></item>
+                /// <item><description>Standard: Standard Edition.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -163,7 +166,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>271</para>
@@ -185,11 +188,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the operation was successful. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: Successful.</description></item>
-        /// <item><description>false: Failed.</description></item>
-        /// </list>
+        /// <para>Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

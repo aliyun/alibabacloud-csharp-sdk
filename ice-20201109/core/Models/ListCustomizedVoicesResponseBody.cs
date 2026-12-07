@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class ListCustomizedVoicesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<ListCustomizedVoicesResponseBodyDataCustomizedVoiceList> CustomizedVoiceList { get; set; }
             public class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList : TeaModel {
                 /// <summary>
-                /// <para>The media asset ID of the demo audio.</para>
+                /// <para>The ID of the demo audio media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>4d5e829d498aaf966b119348</b></b></para>
@@ -46,6 +46,16 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 [NameInMap("Gender")]
                 [Validation(Required=false)]
                 public string Gender { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the voice cloning model.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cosyvoice-v3.5-flash</para>
+                /// </summary>
+                [NameInMap("ModelId")]
+                [Validation(Required=false)]
+                public string ModelId { get; set; }
 
                 /// <summary>
                 /// <para>The scenario. Valid values:</para>

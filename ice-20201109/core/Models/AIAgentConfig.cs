@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public AIAgentConfigAmbientSoundConfig AmbientSoundConfig { get; set; }
         public class AIAgentConfigAmbientSoundConfig : TeaModel {
             /// <summary>
-            /// <para>The ID of the ambient sound for calls. You can obtain this ID in the advanced settings of the agent configuration in the console.</para>
+            /// <para>The ID of the ambient sound resource. You can obtain the ID from the advanced settings of the agent configuration in the console.</para>
             /// 
             /// <b>Example:</b>
             /// <para>f67901c595834************</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string ResourceId { get; set; }
 
             /// <summary>
-            /// <para>The volume of the background sound for calls. Valid values: 0 to 100. A value of 0 indicates that the background sound is turned off.</para>
+            /// <para>The volume of the background sound during the call. Valid values: 0 to 100. A value of 0 indicates that the background sound is disabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>
@@ -65,15 +65,15 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The ASR language ID. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>zh_mandarin: Chinese</para>
+            /// <item><description><para>zh_mandarin: Chinese.</para>
             /// </description></item>
-            /// <item><description><para>en: English</para>
+            /// <item><description><para>en: English.</para>
             /// </description></item>
-            /// <item><description><para>zh_en: mixed Chinese and English</para>
+            /// <item><description><para>zh_en: Mixed Chinese and English.</para>
             /// </description></item>
-            /// <item><description><para>es: Spanish</para>
+            /// <item><description><para>es: Spanish.</para>
             /// </description></item>
-            /// <item><description><para>jp: Japanese</para>
+            /// <item><description><para>jp: Japanese.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <list type="bullet">
             /// <item><description>0: Disables the voice activity detection (VAD) feature.</description></item>
             /// <item><description>1 to 10: A higher value indicates that it is more difficult to interrupt the agent.</description></item>
-            /// <item><description>11: Significantly different from previous values, providing lower speech distortion during pre-processing and stronger anti-interference capability.</description></item>
+            /// <item><description>11: Significantly different from previous values, providing lower voice damage during pre-processing and stronger anti-interference capability.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -139,6 +139,16 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             [Validation(Required=false)]
             public int? VadLevel { get; set; }
 
+            /// <summary>
+            /// <para>The near-field or far-field VAD model for speech recognition. If not specified, the default value <c>far_field_meeting_16k</c> is used. The value is case-sensitive and cannot contain leading or trailing spaces.</para>
+            /// <list type="bullet">
+            /// <item><description>near_meeting_16k</description></item>
+            /// <item><description>far_field_meeting_16k</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>far_field_meeting_16k</para>
+            /// </summary>
             [NameInMap("VadModel")]
             [Validation(Required=false)]
             public string VadModel { get; set; }
@@ -146,7 +156,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The automatic speech configuration module for the agent, including LLM wait prompts and user long-silence inquiries.</para>
+        /// <para>The automatic speech configuration module for the agent, including LLM wait prompts and user idle inquiries.</para>
         /// </summary>
         [NameInMap("AutoSpeechConfig")]
         [Validation(Required=false)]
@@ -189,10 +199,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The mode for selecting the soothing message (LlmPending.Messages) to broadcast while waiting for the agent to reply. Valid values:</para>
+                /// <para>The mode for selecting a soothing message from LlmPending.Messages to broadcast while waiting for the agent to reply. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>ai_select (default): The AI selects the most appropriate message from Messages based on the current conversation. This mode does not check whether the sum of Probability values equals 1, but WaitTime must not be less than 800 milliseconds.</description></item>
-                /// <item><description>probability: A message is randomly selected based on the Probability weight of each message. The sum of all Probability values must equal 1.0.</description></item>
+                /// <item><description>ai_select: The AI selects the most appropriate message from Messages based on the current conversation. This mode does not check whether the sum of Probability values is 1, but WaitTime must not be less than 800 milliseconds. This is the default value.</description></item>
+                /// <item><description>probability: A message is randomly selected based on the Probability weight of each message. The sum of all Probability values must be exactly 1.0.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -203,7 +213,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Mode { get; set; }
 
                 /// <summary>
-                /// <para>The wait time threshold for LLM responses. A broadcast prompt is triggered when the wait time exceeds this threshold. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Configure this parameter based on the actual usage of the large language model.</para>
+                /// <para>The wait time threshold for LLM responses. A broadcast prompt is triggered when the wait time exceeds this threshold. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Set this parameter based on the actual usage of the LLM.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3000</para>
@@ -215,14 +225,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The inquiry broadcast configuration for long user silence.</para>
+            /// <para>The inquiry broadcast configuration for prolonged user silence.</para>
             /// </summary>
             [NameInMap("UserIdle")]
             [Validation(Required=false)]
             public AIAgentConfigAutoSpeechConfigUserIdle UserIdle { get; set; }
             public class AIAgentConfigAutoSpeechConfigUserIdle : TeaModel {
                 /// <summary>
-                /// <para>The hang-up closing remark. This remark is broadcast before hanging up after a long period of user unresponsiveness. Maximum length: 200 characters.</para>
+                /// <para>The closing remark played before hanging up due to prolonged user unresponsiveness. Maximum length: 200 characters.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>I&quot;m hanging up, bye</para>
@@ -232,7 +242,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string HangupEndWord { get; set; }
 
                 /// <summary>
-                /// <para>The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If this limit is exceeded, no more inquiries are triggered and the call is closed directly.</para>
+                /// <para>The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If the number of inquiries exceeds this value, no more inquiries are triggered and the call is disconnected.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5</para>
@@ -271,7 +281,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 }
 
                 /// <summary>
-                /// <para>The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence exceeds this duration. Valid values: 5000 to 600000.</para>
+                /// <para>The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence duration exceeds this threshold. Valid values: 5000 to 600000.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5000</para>
@@ -302,7 +312,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string AvatarId { get; set; }
 
             /// <summary>
-            /// <para>The resolution of the digital human video stream. The value must be strictly in lowercase and must be passed together with AvatarId. Valid values:</para>
+            /// <para>The resolution of the digital human video stream. The value must be strictly lowercase and must be passed together with <c>AvatarId</c>. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>360p</description></item>
             /// <item><description>480p</description></item>
@@ -318,7 +328,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Resolution { get; set; }
 
             /// <summary>
-            /// <para>The digital human template ID, used to specify which template to use when the digital human starts. The template is provided by the digital human service provider, and the validity of the value is also verified by the provider.</para>
+            /// <para>The digital human template ID, used to specify the template used when the digital human starts. The template is provided by the digital human service provider, and the validity of the value is also verified by the provider.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tpl-9527</para>
@@ -352,7 +362,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para><b>[Deprecated]</b> Use BackChannelingConfigs instead.</para>
+        /// <remarks>
+        /// <para>Notice: <b>[Deprecated]</b> Use BackChannelingConfigs instead.</notice></para>
+        /// </remarks>
         /// </summary>
         [NameInMap("BackChannelingConfig")]
         [Validation(Required=false)]
@@ -360,7 +372,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public List<AIAgentConfigBackChannelingConfig> BackChannelingConfig { get; set; }
         public class AIAgentConfigBackChannelingConfig : TeaModel {
             /// <summary>
-            /// <para>Specifies whether the backchanneling feature is enabled. This parameter is required. Valid values: true and false.</para>
+            /// <para>Specifies whether to enable the backchanneling feature. This parameter is required. Valid values: true and false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -380,7 +392,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public double? Probability { get; set; }
 
             /// <summary>
-            /// <para>The trigger moment for backchanneling. Valid values:</para>
+            /// <para>The trigger point for backchanneling. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>pause_detected: A short pause in speech is detected.</description></item>
             /// </list>
@@ -400,7 +412,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<AIAgentConfigBackChannelingConfigWords> Words { get; set; }
             public class AIAgentConfigBackChannelingConfigWords : TeaModel {
                 /// <summary>
-                /// <para>The trigger probability of this phrase. Valid values: 0.0 to 1.0. This parameter is required.</para>
+                /// <para>The trigger probability of the phrase. Valid values: 0.0 to 1.0. This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.3</para>
@@ -424,14 +436,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The backchanneling feature configuration module. When enabled, the system randomly broadcasts short backchanneling phrases at specific trigger moments.</para>
+        /// <para>The backchanneling configuration module. When enabled, the system randomly broadcasts short backchanneling phrases at specific trigger points.</para>
         /// </summary>
         [NameInMap("BackChannelingConfigs")]
         [Validation(Required=false)]
         public List<AIAgentConfigBackChannelingConfigs> BackChannelingConfigs { get; set; }
         public class AIAgentConfigBackChannelingConfigs : TeaModel {
             /// <summary>
-            /// <para>Specifies whether the backchanneling feature is enabled. This parameter is required. Valid values: true and false.</para>
+            /// <para>Specifies whether to enable the backchanneling feature. This parameter is required. Valid values: true and false.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -451,7 +463,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public double? Probability { get; set; }
 
             /// <summary>
-            /// <para>The trigger moment for backchanneling. Valid values:</para>
+            /// <para>The trigger point for backchanneling. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>pause_detected: A short pause in speech is detected.</description></item>
             /// </list>
@@ -471,7 +483,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<AIAgentConfigBackChannelingConfigsWords> Words { get; set; }
             public class AIAgentConfigBackChannelingConfigsWords : TeaModel {
                 /// <summary>
-                /// <para>The trigger probability of this phrase. Valid values: 0.0 to 1.0. This parameter is required.</para>
+                /// <para>The trigger probability of the phrase. Valid values: 0.0 to 1.0. This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.3</para>
@@ -495,7 +507,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>Specifies whether to enable intelligent segmentation. When enabled, fragmented speech from the user is intelligently merged into a single sentence. Default value: true.</para>
+        /// <para>Specifies whether to enable intelligent segmentation. When enabled, fragmented sentences spoken by the user are intelligently merged into a single sentence. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -526,7 +538,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 
         /// <summary>
         /// <para>Specifies whether to enable graceful shutdown. Default value: false.</para>
-        /// <para>Graceful shutdown: When the agent is stopped, it finishes speaking the current sentence before stopping, with a maximum speaking duration of 10 seconds.</para>
+        /// <para>Graceful shutdown: When the agent is stopped, it finishes speaking the current sentence before shutting down, with a maximum speaking time of 10 seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -572,7 +584,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>Specifies whether to retain the interruption words and send them to the LLM. Default value: discard.</para>
             /// <remarks>
-            /// <para>Example: If the interruption word is &quot;wait&quot;, the phrase &quot;wait how is the weather today&quot; becomes &quot;how is the weather today&quot; after the interruption word is discarded and sent to the LLM.</para>
+            /// <para>Example: If the interruption word is &quot;wait&quot;, the sentence &quot;wait how is the weather today&quot; becomes &quot;how is the weather today&quot; after the interruption word is discarded and sent to the LLM.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -610,7 +622,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public class AIAgentConfigLlmConfig : TeaModel {
             /// <summary>
             /// <para>The parameters for Alibaba Cloud Model Studio Application Center. The type is a JSON string. For the parameter format, refer to:
-            /// <a href="https://help.aliyun.com/document_detail/2858132.html">Alibaba Cloud Model Studio Application Center parameters</a>.</para>
+            /// <a href="https://help.aliyun.com/document_detail/2858132.html">Alibaba Cloud Model Studio Application Center parameters</a></para>
             /// 
             /// <b>Example:</b>
             /// <para>&quot;{&quot;biz_params&quot;:{&quot;user_defined_params&quot;:{&quot;your_plugin_id&quot;:{&quot;article_index&quot;:2}}},&quot;memory_id&quot;:&quot;your_memory_id&quot;,&quot;image_list&quot;:[&quot;<a href="https://your_image_url%5C%22%5D,%5C%22rag_options%5C%22:%7B%5C%22pipeline_ids%5C%22:%5B%5C%22your_id%5C%22%5D,%5C%22file_ids%5C%22:%5B%5C%22DocumentID1%5C%22,%5C%22DocumentID2%5C%22%5D,%5C%22metadata_filter%5C%22:%7B%5C%22name%5C%22:%5C%22ZhangSan%5C%22%7D,%5C%22structured_filter%5C%22:%7B%5C%22key1%5C%22:%5C%22value1%5C%22,%5C%22key2%5C%22:%5C%22value2%5C%22%7D,%5C%22tags%5C%22:%5B%5C%22Tag1%5C%22,%5C%22Tag2%5C%22%5D%7D%7D">https://your_image_url\&quot;],\&quot;rag_options\&quot;:{\&quot;pipeline_ids\&quot;:[\&quot;your_id\&quot;],\&quot;file_ids\&quot;:[\&quot;DocumentID1\&quot;,\&quot;DocumentID2\&quot;],\&quot;metadata_filter\&quot;:{\&quot;name\&quot;:\&quot;ZhangSan\&quot;},\&quot;structured_filter\&quot;:{\&quot;key1\&quot;:\&quot;value1\&quot;,\&quot;key2\&quot;:\&quot;value2\&quot;},\&quot;tags\&quot;:[\&quot;Tag1\&quot;,\&quot;Tag2\&quot;]}}</a>&quot;</para>
@@ -627,7 +639,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public List<AIAgentConfigLlmConfigFunctionMap> FunctionMap { get; set; }
             public class AIAgentConfigLlmConfigFunctionMap : TeaModel {
                 /// <summary>
-                /// <para>The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup (hang up) is supported.</para>
+                /// <para>The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup (hang up the call) is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hangup</para>
@@ -637,7 +649,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Function { get; set; }
 
                 /// <summary>
-                /// <para>The name of the LLM function that corresponds to this feature. This name is customized by the user and used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to <a href="https://help.aliyun.com/document_detail/2839094.html">LLM standard API</a>.</para>
+                /// <para>The name of the LLM function that corresponds to this feature. This name is user-defined and used to call the corresponding feature in the LLM. For user-defined LLM protocols, refer to <a href="https://help.aliyun.com/document_detail/2839094.html">LLM standard API</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hangup</para>
@@ -649,13 +661,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to keep the LLM message history consistent with the TTS playback content. Default value: false. When enabled, the saved LLM messages remain consistent with the TTS playback content.</para>
+            /// <para>Specifies whether to keep the LLM message history consistent with the TTS playback content. Default value: false. When enabled, the saved LLM messages match the TTS playback content.</para>
             /// <remarks>
-            /// <para>In the LLM message history, when the user interrupts the agent, the next message sent to the LLM will include the <ims_agent_interrupted> tag inserted at the interruption point. Example:</para>
+            /// <para>In the LLM message history, when the user interrupts the agent, the next message sent to the LLM will include the <c>&lt;ims_agent_interrupted&gt;</c> tag inserted at the interruption point. Example:</para>
             /// </remarks>
             /// <pre><c>[
             ///   {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Tell me a story.&quot;},
-            ///   {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Sure, let me tell you a story about Romance of the Three Kingdoms. Do you&lt;ims_agent_interrupted&gt; want to listen?&quot;},
+            ///   {&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: &quot;Sure, let me tell you a story about the Romance of the Three Kingdoms. Do&lt;ims_agent_interrupted&gt; you want to listen?&quot;},
             ///   {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Tell me another one.&quot;}
             /// ]
             /// </c></pre>
@@ -668,7 +680,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? HistorySyncWithTTS { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to send the complete LLM result to the client after the LLM generates the full response. When enabled, the agent sends the complete result. This switch does not affect the streaming generation of subtitles.</para>
+            /// <para>Specifies whether to send the complete LLM response to the client after the LLM finishes generating the response. Enabling this feature does not affect the streaming generation of subtitles.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -678,7 +690,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? LlmCompleteReply { get; set; }
 
             /// <summary>
-            /// <para>The LLM or multimodal LLM (MLLM) historical conversation context.</para>
+            /// <para>The LLM or MLLM historical conversation context.</para>
             /// </summary>
             [NameInMap("LlmHistory")]
             [Validation(Required=false)]
@@ -697,17 +709,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <summary>
                 /// <para>The role of the conversation participant. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>user: user</para>
+                /// <item><description><para>user: User</para>
                 /// </description></item>
-                /// <item><description><para>assistant: assistant</para>
+                /// <item><description><para>assistant: Assistant</para>
                 /// </description></item>
-                /// <item><description><para>system: system</para>
+                /// <item><description><para>system: System</para>
                 /// </description></item>
-                /// <item><description><para>function: function</para>
+                /// <item><description><para>function: Function</para>
                 /// </description></item>
-                /// <item><description><para>plugin: plugin</para>
+                /// <item><description><para>plugin: Plugin</para>
                 /// </description></item>
-                /// <item><description><para>tool: tool</para>
+                /// <item><description><para>tool: Tool</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -761,7 +773,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public int? OutputMaxDelay { get; set; }
 
             /// <summary>
-            /// <para>The minimum length of text output in characters. Text shorter than this length is cached and waiting to be concatenated. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.</para>
+            /// <para>The minimum length of text output in characters. Text shorter than this length is cached and waiting for concatenation. Valid values: 0 to 100. A value of 0 or empty indicates no limit. Default value: empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -773,7 +785,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The maximum idle time without interaction with the agent. The agent goes offline upon timeout. Unit: seconds. Default value: 600.</para>
+        /// <para>The maximum idle time without interaction with the agent. The agent goes offline when this time expires. Unit: seconds. Default value: 600.</para>
         /// 
         /// <b>Example:</b>
         /// <para>600</para>
@@ -783,14 +795,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? MaxIdleTime { get; set; }
 
         /// <summary>
-        /// <para>The RTC call transfer configuration. When you call ForwardAIAgentCall to transfer an RTC call (CallMode=0) to a regular phone call, this configuration specifies the line and the caller number. The transfer requires CallerNumber to be configured. If CallerNumber is not configured, calling the transfer API returns a 400 error. This configuration is read only once when the instance starts. Modifications during a call do not take effect. This configuration does not apply to inbound or outbound call transfers. For inbound and outbound calls, use InboundCallConfig and OutboundCallConfig respectively.</para>
+        /// <para>The RTC call transfer configuration. When you call the ForwardAIAgentCall operation to transfer an RTC call (CallMode=0) to a regular phone call, this configuration specifies the line and the caller number. The transfer is allowed only if CallerNumber is configured. If CallerNumber is not configured, calling the transfer operation returns a 400 error. This configuration is read only once when the instance starts. Modifications during a call do not take effect. This configuration does not apply to inbound or outbound call transfers. For inbound and outbound call transfers, use InboundCallConfig and OutboundCallConfig respectively.</para>
         /// </summary>
         [NameInMap("TransferCallConfig")]
         [Validation(Required=false)]
         public AIAgentConfigTransferCallConfig TransferCallConfig { get; set; }
         public class AIAgentConfigTransferCallConfig : TeaModel {
             /// <summary>
-            /// <para>The default transfer number. This is a backup number. You must still explicitly pass the called number when calling the transfer API.</para>
+            /// <para>The default callee number. This is a backup number. You must still explicitly specify the callee number when you call the transfer operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0571xxxxxxx</para>
@@ -800,7 +812,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CalledNumber { get; set; }
 
             /// <summary>
-            /// <para>The caller number used for call transfers. Configuring this field enables the RTC call transfer capability. If this field is not configured, the behavior remains exactly the same as before the change.</para>
+            /// <para>The caller number used for call transfers. Configuring this parameter enables the RTC call transfer capability. If this parameter is not configured, the behavior remains the same as before the modification.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0571xxxxxxx</para>
@@ -810,10 +822,10 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string CallerNumber { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to perform real-time speech recognition for both parties (the RTC user and the transferred phone party) after the transfer is connected. When enabled, the recognition results are pushed to the client as subtitles through the RTC message channel and written to the call record. Valid values:</para>
+            /// <para>Specifies whether to perform real-time speech recognition for both parties (the RTC user and the transferred phone user) after the transfer is connected. When enabled, the recognition results are pushed to the client as subtitles through the RTC message channel and written to the call record. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true (default): Enabled.</description></item>
-            /// <item><description>false: Disabled. No subtitles or call records are generated during the transfer.</description></item>
+            /// <item><description>true: Enabled. This is the default value.</description></item>
+            /// <item><description>false: Disabled. Subtitles and call records are not generated during the transfer.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -834,9 +846,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string SipDomain { get; set; }
 
             /// <summary>
-            /// <para>Valid values:</para>
+            /// <para>The line type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0 (default): Alibaba Cloud communication line.</description></item>
+            /// <item><description>0: Alibaba Cloud communication line. This is the default value.</description></item>
             /// <item><description>1: Custom SIP line.</description></item>
             /// </list>
             /// 
@@ -859,13 +871,13 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The emotion. Currently, only minimax is supported. minimax supports the following 7 emotions:</para>
             /// <list type="bullet">
-            /// <item><description>happy: happy</description></item>
-            /// <item><description>sad: sad</description></item>
-            /// <item><description>angry: angry</description></item>
-            /// <item><description>fearful: fearful</description></item>
-            /// <item><description>disgusted: disgusted</description></item>
-            /// <item><description>surprised: surprised</description></item>
-            /// <item><description>calm: neutral</description></item>
+            /// <item><description>happy: Happy</description></item>
+            /// <item><description>sad: Sad</description></item>
+            /// <item><description>angry: Angry</description></item>
+            /// <item><description>fearful: Fearful</description></item>
+            /// <item><description>disgusted: Disgusted</description></item>
+            /// <item><description>surprised: Surprised</description></item>
+            /// <item><description>calm: Neutral</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -879,7 +891,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <para>The TTS pronunciation correction and text replacement.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{&quot;pronunciation&quot;:[{&quot;weather&quot;:&quot;tian1 qi4&quot;}],&quot;replace&quot;:[{&quot;today&quot;:&quot;jin tian&quot;}]}</para>
+            /// <para>{&quot;pronunciation&quot;:[{&quot;weather&quot;:&quot;wea-ther&quot;}],&quot;replace&quot;:[{&quot;today&quot;:&quot;toda&quot;}]}</para>
             /// </summary>
             [NameInMap("HotFix")]
             [Validation(Required=false)]
@@ -896,7 +908,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string Instruction { get; set; }
 
             /// <summary>
-            /// <para>The language ID. Currently, only minimax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, improving speech performance in those scenarios. If the specific minority language is unknown, you can set this parameter to &quot;auto&quot;, and the model will automatically determine the language type. Valid values:</para>
+            /// <para>The language ID. Currently, only minimax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, improving voice performance in those scenarios. If the specific minority language is unknown, you can set this parameter to &quot;auto&quot;, and the model will automatically determine the language. Valid values:</para>
             /// <details>
             /// <summary>Supported languages</summary>
             /// 
@@ -925,7 +937,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <item><description>Czech: Czech</description></item>
             /// <item><description>Finnish: Finnish</description></item>
             /// <item><description>Hindi: Hindi</description></item>
-            /// <item><description>auto: auto-detect</details></description></item>
+            /// <item><description>auto: Automatic detection</details></description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -936,7 +948,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string LanguageId { get; set; }
 
             /// <summary>
-            /// <para>The model ID. Currently, only minimax is supported. Valid values:
+            /// <para>The TTS model ID. Currently, only minimax is supported. Valid values:
             /// speech-01-turbo and speech-02-turbo.</para>
             /// 
             /// <b>Example:</b>
@@ -967,7 +979,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 /// <para>The specific pronunciation rule type.
                 /// Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>replacement: directly replaces the Word with the Pronunciation.</description></item>
+                /// <item><description>replacement: Directly replaces the Word with the Pronunciation.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1030,9 +1042,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The eagerness level. This parameter takes effect only in Semantic mode. It controls how quickly the AI starts responding after detecting a pause:</para>
             /// <list type="bullet">
-            /// <item><description>&quot;Low&quot;: Patient waiting. The maximum waiting time is 6 seconds, which reduces the risk of being interrupted.</description></item>
-            /// <item><description>&quot;Medium&quot;: Balanced waiting. The maximum waiting time is 4 seconds, which is suitable for most scenarios.</description></item>
-            /// <item><description>&quot;High&quot;: Fast response. The maximum waiting time is 2 seconds, which improves speed but may increase the risk of false cuts.</description></item>
+            /// <item><description>&quot;Low&quot;: Patient waiting, with a maximum waiting time of 6 seconds, reducing the risk of being interrupted.</description></item>
+            /// <item><description>&quot;Medium&quot;: Balanced waiting, with a maximum waiting time of 4 seconds, suitable for most scenarios.</description></item>
+            /// <item><description>&quot;High&quot;: Fast response, with a maximum waiting time of 2 seconds, improving speed but potentially increasing the risk of false cuts.</description></item>
             /// </list>
             /// <para>Default value: empty.</para>
             /// 
@@ -1046,9 +1058,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <summary>
             /// <para>The turn detection mode.</para>
             /// <list type="bullet">
-            /// <item><description><para>Normal (default): Normal mode. AI is not used to determine semantics.</para>
+            /// <item><description><para>Normal (default): Normal mode, which does not use AI to determine semantics.</para>
             /// </description></item>
-            /// <item><description><para>Semantic: Semantic mode. AI is used to determine whether the user has finished speaking based on the context semantics.</para>
+            /// <item><description><para>Semantic: Semantic mode, which uses AI to determine whether the user has finished speaking based on the context semantics.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -1064,7 +1076,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// <list type="bullet">
             /// <item><description><para>-1: AI automatically determines the appropriate waiting time.</para>
             /// </description></item>
-            /// <item><description><para>0 to 10000: Custom waiting time. Recommended range: 0 to 1500 milliseconds.</para>
+            /// <item><description><para>0 to 10000: Custom waiting time. We recommend setting it to 0 to 1500 milliseconds.</para>
             /// </description></item>
             /// </list>
             /// <remarks>
@@ -1108,7 +1120,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public int? UserOnlineTimeout { get; set; }
 
         /// <summary>
-        /// <para>The video content recognition feature configuration. This configuration supports calling back the content recognized by the algorithm in the video to the client.</para>
+        /// <para>The video content recognition configuration, which supports sending callbacks to the client with the content recognized by the algorithm in the video.</para>
         /// </summary>
         [NameInMap("VcrConfig")]
         [Validation(Required=false)]
@@ -1122,7 +1134,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public AIAgentConfigVcrConfigEquipment Equipment { get; set; }
             public class AIAgentConfigVcrConfigEquipment : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether prohibited device detection is enabled. Default value: false.</para>
+                /// <para>Specifies whether to enable prohibited device detection. Default value: false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1141,7 +1153,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public AIAgentConfigVcrConfigHeadMotion HeadMotion { get; set; }
             public class AIAgentConfigVcrConfigHeadMotion : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether head motion recognition is enabled. Default value: false.</para>
+                /// <para>Specifies whether to enable head motion recognition. Default value: false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1160,7 +1172,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public AIAgentConfigVcrConfigInvalidFrameMotion InvalidFrameMotion { get; set; }
             public class AIAgentConfigVcrConfigInvalidFrameMotion : TeaModel {
                 /// <summary>
-                /// <para>The delay for invalid frame detection notifications. If specified, the notification is triggered only after the invalid frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.</para>
+                /// <para>The delay for sending an invalid frame detection notification. After this parameter is set, the notification is triggered only after an invalid frame lasts for the specified duration. Unit: milliseconds. Default value: null. If this parameter is left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3000</para>
@@ -1170,7 +1182,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? CallbackDelay { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether invalid frame detection is enabled.</para>
+                /// <para>Specifies whether to enable invalid frame detection.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1189,7 +1201,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public AIAgentConfigVcrConfigLookAway LookAway { get; set; }
             public class AIAgentConfigVcrConfigLookAway : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether look-away detection is enabled. Default value: false.</para>
+                /// <para>Specifies whether to enable look-away detection. Default value: false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -1201,14 +1213,14 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             }
 
             /// <summary>
-            /// <para>The people counting feature configuration.</para>
+            /// <para>The people counting configuration.</para>
             /// </summary>
             [NameInMap("PeopleCount")]
             [Validation(Required=false)]
             public AIAgentConfigVcrConfigPeopleCount PeopleCount { get; set; }
             public class AIAgentConfigVcrConfigPeopleCount : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether people counting is enabled. Default value: false.</para>
+                /// <para>Specifies whether to enable people counting. Default value: false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1227,7 +1239,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public AIAgentConfigVcrConfigStillFrameMotion StillFrameMotion { get; set; }
             public class AIAgentConfigVcrConfigStillFrameMotion : TeaModel {
                 /// <summary>
-                /// <para>The delay for still frame detection notifications. If specified, the notification is triggered only after the still frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.</para>
+                /// <para>The delay for sending a still frame detection notification. After this parameter is set, the notification is triggered only after a still frame lasts for the specified duration. Unit: milliseconds. Default value: null. If this parameter is left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>3000</para>
@@ -1237,7 +1249,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public int? CallbackDelay { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether still frame detection is enabled. Default value: false.</para>
+                /// <para>Specifies whether to enable still frame detection. Default value: false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -1268,11 +1280,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             /// </thead>
             /// <tbody><tr>
             /// <td>Explicit</td>
-            /// <td>Explicit registration mode. The user must upload audio through the voiceprint registration API in advance to complete the registration.</td>
+            /// <td>Explicit registration mode. Users must upload audio through the voiceprint registration API in advance to complete the registration.</td>
             /// </tr>
             /// <tr>
             /// <td>Implicit</td>
-            /// <td>Implicit registration mode. The user&quot;s voice is automatically collected during the conversation to generate voiceprint features.</td>
+            /// <td>Implicit registration mode. User voice is automatically collected and voiceprint features are generated during the conversation.</td>
             /// </tr>
             /// </tbody></table>
             /// 
@@ -1284,7 +1296,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public string RegistrationMode { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable voiceprint recognition. Default value: false. When voiceprint recognition is enabled, a valid voiceprint ID must be passed.</para>
+            /// <para>Specifies whether to enable voiceprint recognition. Default value: false. When voiceprint recognition is enabled, a valid voiceprint ID must be provided.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -1294,7 +1306,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public bool? UseVoiceprint { get; set; }
 
             /// <summary>
-            /// <para>The unique identity ID for voiceprint recognition. Default value: empty. The passed voiceprint ID must have been registered through the voiceprint registration API. For the API documentation, refer to <a href="https://help.aliyun.com/document_detail/2964738.html">Register voiceprint</a>.</para>
+            /// <para>The unique identity ID for voiceprint recognition. Default value: empty. The provided voiceprint ID must be registered through the voiceprint registration API. For API documentation, refer to <a href="https://help.aliyun.com/document_detail/2964738.html">Register voiceprint</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>zhixiaoxia</para>
@@ -1306,11 +1318,11 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         }
 
         /// <summary>
-        /// <para>The volume of the agent&quot;s speech.</para>
+        /// <para>The volume of the agent&quot;s voice.</para>
         /// <list type="bullet">
-        /// <item><description><para>If not specified: The adaptive volume mode recommended by Alibaba Cloud is used by default.</para>
+        /// <item><description><para>If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.</para>
         /// </description></item>
-        /// <item><description><para>If specified: The valid range is 0 to 400. Output volume = Speech output volume in the workflow × volume / 100. Examples:</para>
+        /// <item><description><para>If specified: The valid range is 0 to 400. Output volume = Voice output volume in the workflow × volume/100. Examples:</para>
         /// </description></item>
         /// </list>
         /// <ol>

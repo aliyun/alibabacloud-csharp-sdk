@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
 {
     public class VodPackagingConfiguration : TeaModel {
         /// <summary>
-        /// <para>The name of the packaging configuration. The name can be up to 128 characters in length, must match the [A-Za-z0-9_-]+ format, and must be unique per user.</para>
+        /// <para>The name of the packaging configuration. The name must be unique per user, can be up to 128 characters in length, and must be in the <c>[A-Za-z0-9_-]+</c> format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-config</para>
@@ -20,21 +20,27 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         public string ConfigurationName { get; set; }
 
         /// <summary>
-        /// <para>The creation time.</para>
+        /// <para>The time when the configuration was created. This value is returned by the service.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2024-11-21T06:46:00Z</para>
         /// </summary>
         [NameInMap("CreateTime")]
         [Validation(Required=false)]
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The description of the packaging configuration.</para>
+        /// <para>The description of the packaging configuration, which specifies the protocol, segment, or business purpose.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>HLS 6-second segment course video configuration</para>
         /// </summary>
         [NameInMap("Description")]
         [Validation(Required=false)]
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The name of the packaging group. The name can be up to 128 characters in length and must match the [A-Za-z0-9_-]+ format.</para>
+        /// <para>The name of the packaging group to which the configuration belongs. It can be up to 128 characters in length and must be in the <c>[A-Za-z0-9_-]+</c> format.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-group</para>
@@ -43,6 +49,9 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
         [Validation(Required=false)]
         public string GroupName { get; set; }
 
+        /// <summary>
+        /// <para>The specific packaging parameters of the <c>VodPackagingConfig</c> type.</para>
+        /// </summary>
         [NameInMap("PackageConfig")]
         [Validation(Required=false)]
         public VodPackagingConfig PackageConfig { get; set; }

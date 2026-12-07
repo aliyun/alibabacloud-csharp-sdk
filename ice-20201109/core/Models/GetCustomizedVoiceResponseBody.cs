@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
             public GetCustomizedVoiceResponseBodyDataCustomizedVoice CustomizedVoice { get; set; }
             public class GetCustomizedVoiceResponseBodyDataCustomizedVoice : TeaModel {
                 /// <summary>
-                /// <para>The ID of the sample audio media asset.</para>
+                /// <para>The ID of the demo audio media asset.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><b><b>42d3c312402982be65975f5b</b></b></para>
@@ -50,7 +50,17 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 public string Gender { get; set; }
 
                 /// <summary>
-                /// <para>The demonstration scenario. Valid values:</para>
+                /// <para>The ID of the voice cloning model.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>cosyvoice-v3.5-flash</para>
+                /// </summary>
+                [NameInMap("ModelId")]
+                [Validation(Required=false)]
+                public string ModelId { get; set; }
+
+                /// <summary>
+                /// <para>The demo scenario. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>story</b>: Story.</description></item>
                 /// <item><description><b>interaction</b>: Interaction.</description></item>
@@ -63,6 +73,16 @@ namespace AlibabaCloud.SDK.ICE20201109.Models
                 [NameInMap("Scenario")]
                 [Validation(Required=false)]
                 public string Scenario { get; set; }
+
+                /// <summary>
+                /// <para>The voice cloning timbre type.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>CosyVoice</para>
+                /// </summary>
+                [NameInMap("Type")]
+                [Validation(Required=false)]
+                public string Type { get; set; }
 
                 /// <summary>
                 /// <para>The voice description.</para>
