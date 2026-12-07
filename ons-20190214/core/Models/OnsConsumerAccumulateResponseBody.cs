@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsConsumerAccumulateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The message accumulation information about topics to which the specified consumer subscribes.</para>
+        /// <para>The message consumption backlog of the specified consumer.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public OnsConsumerAccumulateResponseBodyData Data { get; set; }
         public class OnsConsumerAccumulateResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The transactions per second (TPS) for message consumption performed by consumers in the group.</para>
+            /// <para>The total transactions per second (TPS) of messages received by the consumer instance group under the group ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -27,7 +27,8 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public float? ConsumeTps { get; set; }
 
             /// <summary>
-            /// <para>The consumption latency.</para>
+            /// <para>The maximum delay time for message consumption under the group ID. The value is the maximum delay time among all topics to which the group ID subscribes.</para>
+            /// <para>Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10000</para>
@@ -65,7 +66,8 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             }
 
             /// <summary>
-            /// <para>The point in time when the latest message consumed by a consumer in the consumer group was produced.</para>
+            /// <para>The production time of the most recently consumed message in the consumer instance group under the group ID.</para>
+            /// <para>Unit: UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1566231000000</para>
@@ -75,10 +77,12 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? LastTimestamp { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the consumer group is online. The consumer group is online if one of the consumers in the group is online. Valid values:</para>
+            /// <para>Indicates whether a consumer instance is online under the group ID. If at least one consumer instance is online, the group ID is considered online. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The consumer group is online.</description></item>
-            /// <item><description><b>false</b>: The consumer group is offline.</description></item>
+            /// <item><description><para><b>true</b>: The group ID is online.</para>
+            /// </description></item>
+            /// <item><description><para><b>false</b>: The group ID is offline.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -89,7 +93,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public bool? Online { get; set; }
 
             /// <summary>
-            /// <para>The total number of accumulated messages in all topics to which the consumer group subscribes.</para>
+            /// <para>The total number of backlogged messages for all topics to which the group ID subscribes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -101,7 +105,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The common parameter. Each request has a unique ID that can be used for troubleshooting and locating issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CE817BFF-B389-43CD-9419-95011AC9****</para>

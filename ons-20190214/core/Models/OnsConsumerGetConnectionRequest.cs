@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsConsumerGetConnectionRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the consumer group whose client connection status you want to query.</para>
+        /// <para>The ID of the group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to which the consumer group belongs.</para>
+        /// <para>The instance ID corresponding to the group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTrendGroupOutputTpsRequest : TeaModel {
         /// <summary>
-        /// <para>The timestamp that indicates the beginning of the time range to query. Unit: milliseconds.</para>
+        /// <para>The beginning of the time range to query. This value is a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public long? BeginTime { get; set; }
 
         /// <summary>
-        /// <para>The timestamp that indicates the end of the time range to query. Unit: milliseconds.</para>
+        /// <para>The end of the time range to query. This value is a UNIX timestamp in milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the consumer group that you want to query.</para>
+        /// <para>The ID of the group to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to which the consumer group you want to query belongs.</para>
+        /// <para>The ID of the instance to which the group belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public long? Period { get; set; }
 
         /// <summary>
-        /// <para>The name of the topic that you want to query.</para>
+        /// <para>The name of the topic to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -74,10 +74,12 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string Topic { get; set; }
 
         /// <summary>
-        /// <para>The type of information that you want to query. Valid values:</para>
+        /// <para>The type of information to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: the number of messages that are consumed during each sampling period.</description></item>
-        /// <item><description><b>1</b>: the TPS for message consumption during each sampling period.</description></item>
+        /// <item><description><para><b>0</b>: The statistical curve of the total number of consumed messages.</para>
+        /// </description></item>
+        /// <item><description><para><b>1</b>: The statistical curve of the TPS for message consumption.</para>
+        /// </description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

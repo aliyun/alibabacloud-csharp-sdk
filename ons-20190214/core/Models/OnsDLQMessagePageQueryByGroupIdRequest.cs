@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsDLQMessagePageQueryByGroupIdRequest : TeaModel {
         /// <summary>
-        /// <para>The beginning of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds. If you specify a valid value for the <b>TaskId</b> parameter in the request, this parameter does not take effect. The system uses the value of the BeginTime parameter that you specified in the request when you created the specified query task.</para>
+        /// <para>The start timestamp of the query range. Unit: milliseconds.
+        /// When you retrieve subsequent messages by using <b>TaskId</b>, the value of this parameter does not take effect. The start time specified in the first query is used by default.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +22,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public long? BeginTime { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Pages start from page 1. Valid values: 1 to 50.</para>
+        /// <para>The current page number of messages to retrieve. The value starts from 1 and increments. The maximum value is 50. The page number cannot exceed the maximum number of pages when you retrieve messages.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +33,8 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public int? CurrentPage { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds. If you specify a valid value for the <b>TaskId</b> parameter in the request, this parameter does not take effect. The system uses the value of the EndTime parameter that you specified in the request when you created the specified query task.</para>
+        /// <para>The end timestamp of the query range. Unit: milliseconds.
+        /// When you retrieve subsequent messages by using <b>TaskId</b>, the value of this parameter does not take effect. The end time specified in the first query is used by default.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -43,7 +45,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the consumer group whose dead-letter messages you want to query.</para>
+        /// <para>The ID of the consumer group to be queried.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,7 +56,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to which the dead-letter messages you want to query belong.</para>
+        /// <para>The instance ID corresponding to the messages to be queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -64,7 +66,8 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The number of dead-letter messages to return on each page. Valid values: 5 to 50. Default value: 20. If you specify a valid value for the <b>TaskId</b> parameter in the request, this parameter does not take effect. The system uses the value of the PageSize parameter that you specified in the request when you created the specified query task.</para>
+        /// <para>The maximum number of messages to display per page during paging. Default value: 20. Minimum value: 5. Maximum value: 50.
+        /// When you retrieve subsequent messages by using <b>TaskId</b>, the settings of this parameter do not take effect. The number of messages per page specified in the first query is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -74,7 +77,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the query task. The first time you call this operation to query dead-letter messages that are sent to a specified consumer group within a specified time range, this parameter is not required. This parameter is required in subsequent queries for dead-letter messages on a specified page. You can obtain the task ID from the returned result of the first query.</para>
+        /// <para>The ID of the query task. This parameter is not required for the first query but is required for retrieving subsequent messages. You can obtain this field from the result of the previous query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0BC1310300002A9F000021E4D7A48346</para>

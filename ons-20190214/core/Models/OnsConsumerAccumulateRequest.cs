@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsConsumerAccumulateRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to query the details of each topic to which the consumer group subscribes. Valid values:</para>
+        /// <para>Specifies whether to query the details of each topic. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The details of each topic are queried. You can obtain the details from the <b>DetailInTopicList</b> response parameter.</description></item>
-        /// <item><description><b>false</b>: The details of each topic are not queried. This is the default value. If you use this value, the value of the <b>DetailInTopicList</b> response parameter is empty.</description></item>
+        /// <item><description><para><b>true</b>: queries the details and returns the details of the <b>DetailInTopicList</b> parameter.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: does not query the details. This is the default value. The <b>DetailInTopicList</b> parameter is empty.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public bool? Detail { get; set; }
 
         /// <summary>
-        /// <para>The ID of the consumer group.</para>
+        /// <para>The ID of the consumer group to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +37,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>

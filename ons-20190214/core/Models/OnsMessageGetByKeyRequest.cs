@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsMessageGetByKeyRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance to which the messages that you want to query belong.</para>
+        /// <para>The ID of the instance to which the message belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The key of the messages that you want to query.</para>
+        /// <para>The message key of the message to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string Key { get; set; }
 
         /// <summary>
-        /// <para>The topic that contains the messages that you want to query.</para>
+        /// <para>The topic of the message to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsDLQMessageGetByIdRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the consumer group whose dead-letter message you want to query.</para>
+        /// <para>The ID of the consumer group to be queried.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to which the message you want to query belongs.</para>
+        /// <para>The instance ID corresponding to the message to be queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the dead-letter message that you want to query.</para>
+        /// <para>The ID of the message to be queried.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

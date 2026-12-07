@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTopicCreateRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance in which you want to create the topic.</para>
+        /// <para>The ID of the instance where the topic resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_188077086902****_BXSuW61e</para>
@@ -20,15 +20,18 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The type of messages that you want to publish to the topic. Valid values:</para>
+        /// <para>The message type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: normal messages</description></item>
-        /// <item><description><b>1</b>: partitionally ordered messages</description></item>
-        /// <item><description><b>2</b>: globally ordered messages</description></item>
-        /// <item><description><b>4</b>: transactional messages</description></item>
-        /// <item><description><b>5</b>: scheduled or delayed messages</description></item>
+        /// <item><description><para><b>0</b>: Normal message</para>
+        /// </description></item>
+        /// <item><description><para><b>1</b>: Partitionally ordered message</para>
+        /// </description></item>
+        /// <item><description><para><b>4</b>: Transactional message</para>
+        /// </description></item>
+        /// <item><description><para><b>5</b>: Scheduled and delayed message</para>
+        /// </description></item>
         /// </list>
-        /// <para>For more information about message types, see <a href="https://help.aliyun.com/document_detail/155952.html">Message types</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/155952.html">Message types</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -39,25 +42,29 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public int? MessageType { get; set; }
 
         /// <summary>
-        /// <para>The description of the topic that you want to create.</para>
+        /// <para>The description of the topic.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Test</para>
+        /// <para>测试</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]
         public string Remark { get; set; }
 
         /// <summary>
-        /// <para>The name of the topic that you want to create. The name must meet the following rules:</para>
+        /// <para>The name of the topic to create. The name must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), and underscores (_).</description></item>
-        /// <item><description>The topic name cannot start with CID or GID because CID and GID are reserved prefixes for group IDs.</description></item>
-        /// <item><description>If the ApsaraMQ for RocketMQ instance in which you want to create the topic uses a namespace, the topic name must be unique in the instance. The topic name cannot be the same as an existing topic name or a group ID in the instance. The topic name can be the same as a topic name or a group ID in another instance that uses a different namespace. For example, if Instance A and Instance B use different namespaces, a topic name in Instance A can be the same as a topic name or a group ID in Instance B.</description></item>
-        /// <item><description>If the instance in which you want to create the topic does not use a namespace, the topic name must be globally unique across instances and regions. The topic name cannot be the same as an existing topic name or group ID in all ApsaraMQ for RocketMQ instances that belong to your Alibaba Cloud account.</description></item>
+        /// <item><description><para>The name must be 3 to 64 characters long. It can contain only letters, digits, hyphens (-), and underscores (_).</para>
+        /// </description></item>
+        /// <item><description><para>The name cannot start with CID or GID. These prefixes are reserved for group IDs.</para>
+        /// </description></item>
+        /// <item><description><para>If the instance has a namespace, the topic name must be unique within the instance. The name cannot match an existing topic name or group ID in the same instance. However, topic names can be reused across different instances. For example, a topic in instance A can have the same name as a topic in instance B.</para>
+        /// </description></item>
+        /// <item><description><para>If the instance does not have a namespace, the topic name must be globally unique across all instances and regions. The name cannot match any existing topic name or group ID.</para>
+        /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>To check whether an instance uses a namespace, log on to the ApsaraMQ for RocketMQ console, go to the <b>Instance Details</b> page, and then view the value of the Namespace field in the <b>Basic Information</b> section.</para>
+        /// <para>To check if an instance has a namespace, go to the <b>Instance Details</b> page in the ApsaraMQ for RocketMQ console. The information is in the <b>Basic Information</b> section.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

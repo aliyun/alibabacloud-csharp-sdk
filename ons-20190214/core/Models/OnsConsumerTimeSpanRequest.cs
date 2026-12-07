@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsConsumerTimeSpanRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the consumer group whose reset time range you want to query.</para>
+        /// <para>The ID of the consumer group to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to which the consumer group belongs.</para>
+        /// <para>The instance ID corresponding to the consumer group ID to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The topic to which the consumer group subscribes.</para>
+        /// <para>The topic subscribed to by the consumer group to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

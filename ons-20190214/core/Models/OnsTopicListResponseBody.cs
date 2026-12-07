@@ -82,7 +82,17 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The next token. If this parameter is empty, no next page exists. The client uses this value as the NextToken parameter for the next request.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>FFmyTO70tTpLG6I3FmYAXGKPd****</para>
+        /// </summary>
+        [NameInMap("NextToken")]
+        [Validation(Required=false)]
+        public string NextToken { get; set; }
+
+        /// <summary>
+        /// <para>The common parameter. Each request ID is a unique parameter that remains active for troubleshooting and locating issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4A978869-7681-4529-B470-107E1379****</para>

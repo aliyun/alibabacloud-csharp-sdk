@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsMessagePushRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the consumer client. You can call the <a href="https://help.aliyun.com/document_detail/29598.html">OnsConsumerGetConnection</a> operation to query client IDs.</para>
+        /// <para>The ID of the consumer instance. Call the <a href="https://help.aliyun.com/document_detail/29598.html">OnsConsumerGetConnection</a> operation to obtain this ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string ClientId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the consumer group. For information about what a consumer group is, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</para>
+        /// <para>The group ID. For more information, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ApsaraMQ for RocketMQ instance to which the specified consumer group belongs.</para>
+        /// <para>The ID of the instance that contains the message that you want to push.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the message.</para>
+        /// <para>The message ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

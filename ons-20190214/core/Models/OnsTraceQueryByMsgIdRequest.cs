@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTraceQueryByMsgIdRequest : TeaModel {
         /// <summary>
-        /// <para>The beginning of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.</para>
+        /// <para>The start timestamp of the query time range. Unit: milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public long? BeginTime { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. The value of this parameter is a UNIX timestamp in milliseconds.</para>
+        /// <para>The end timestamp of the query time range. Unit: milliseconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public long? EndTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the ApsaraMQ for RocketMQ instance that contains the specified topic.</para>
+        /// <para>The ID of the instance to which the topic of the message belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the message that you want to query.</para>
+        /// <para>The ID of the message to query. This is the message ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string MsgId { get; set; }
 
         /// <summary>
-        /// <para>The topic that contains the message you want to query.</para>
+        /// <para>The topic of the message to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

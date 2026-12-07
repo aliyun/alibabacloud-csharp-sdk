@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsConsumerResetOffsetRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the consumer group whose dead-letter message you want to query.</para>
+        /// <para>The ID of the consumer group.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to which the consumer group belongs.</para>
+        /// <para>The ID of the instance to which the group ID to be queried belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The timestamp to which you want to reset the consumer offset. This parameter takes effect only when the <b>Type</b> parameter is set to <b>1</b>. Unit: milliseconds.</para>
+        /// <para>The timestamp to which the consumption offset is reset. This parameter takes effect only when <b>Type</b> is set to <b>1</b>. Unit: milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1591153871000</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public long? ResetTimestamp { get; set; }
 
         /// <summary>
-        /// <para>The name of the topic for which you want to reset the consumer offset.</para>
+        /// <para>The topic for which the consumption offset is reset.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -52,15 +52,15 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string Topic { get; set; }
 
         /// <summary>
-        /// <para>The method that you want to use to clear accumulated messages. Valid values:</para>
+        /// <para>The message clearing type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0:</b> All accumulated messages are cleared. Messages that are not consumed are ignored. Consumers in the specified consumer group consume only messages that are published to the topic after the specified point in time.</description></item>
+        /// <item><description><b>0</b>: clears all messages. When the consumer group consumes messages under this topic, it skips all currently accumulated (unconsumed) messages and starts consuming from the latest message sent after this point.</description></item>
         /// </list>
-        /// <para>If &quot;reconsumeLater&quot; is returned, the accumulated messages are not cleared because the system is retrying to resend the messages to consumers.</para>
+        /// <para> This clearing method is invalid for messages for which the program returns &quot;reconsumeLater&quot;, that is, messages that go through the retry process.</para>
         /// <list type="bullet">
-        /// <item><description><b>1:</b> The messages that were published to the topic before the specified point in time are cleared. You must specify a point in time. Consumers in the specified consumer group consume only the messages that are published to the topic after the specified point in time.</description></item>
+        /// <item><description><b>1</b>: clears messages to a specified time. Specify a point in time. Only messages sent after this point in time are consumed.</description></item>
         /// </list>
-        /// <para>You can specify a point in time from the earliest point in time when a message was published to the topic to the most recent point in time when a message was published to the topic. Points in time that are not within the allowed time range are invalid.</para>
+        /// <para> The start and end times in the optional time range are respectively the production time of the earliest and latest messages stored in the topic. You cannot select a point in time beyond the optional time range.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

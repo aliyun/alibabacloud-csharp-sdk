@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsGroupSubDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The returned Data object.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public OnsGroupSubDetailResponseBodyData Data { get; set; }
         public class OnsGroupSubDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the consumer group that you want to query.</para>
+            /// <para>The ID of the group to query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>GID_test_group_id</para>
@@ -29,10 +29,12 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             /// <summary>
             /// <para>The consumption mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>CLUSTERING</b>: the clustering consumption mode</description></item>
-            /// <item><description><b>BROADCASTING</b>: the broadcasting consumption mode</description></item>
+            /// <item><description><para><b>CLUSTERING</b>: Cluster subscription.</para>
+            /// </description></item>
+            /// <item><description><para><b>BROADCASTING</b>: Broadcast subscription.</para>
+            /// </description></item>
             /// </list>
-            /// <para>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</para>
+            /// <para>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Cluster consumption and broadcast consumption</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CLUSTERING</para>
@@ -42,7 +44,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string MessageModel { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether consumers in the group are online.</para>
+            /// <para>Indicates whether the consumer is online.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -74,7 +76,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The common parameter. The ID of each request is unique and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3364E875-013B-442A-BC3C-C1A84DC6****</para>

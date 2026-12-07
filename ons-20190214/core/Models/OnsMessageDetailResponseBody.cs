@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsMessageDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The query result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public OnsMessageDetailResponseBodyData Data { get; set; }
         public class OnsMessageDetailResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The string that is obtained after the message body is encrypted by using the Base 64 algorithm.</para>
+            /// <para>The message body, which is a Base64-encoded string.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aGVsbG8=</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? BodyCRC { get; set; }
 
             /// <summary>
-            /// <para>The information about the message body.</para>
+            /// <para>The content of the message body.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hello</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string BodyStr { get; set; }
 
             /// <summary>
-            /// <para>The producer instance that generated the message.</para>
+            /// <para>The client instance that generated the message.</para>
             /// 
             /// <b>Example:</b>
             /// <para><c>42.120.**.**</c>:64646</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string BornHost { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.</para>
+            /// <para>The UNIX timestamp when the message was generated. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570761026630</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? BornTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The ID of the ApsaraMQ for RocketMQ Instance.</para>
+            /// <para>The ID of the ApsaraMQ for RocketMQ instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MQ_INST_184681981******_BXig0x6A</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the message.</para>
+            /// <para>The message ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1E0578FE110F18B4AAC235C05F2*****</para>
@@ -87,22 +87,27 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string MsgId { get; set; }
 
             /// <summary>
-            /// <para>The attributes of the message.</para>
+            /// <para>The list of message attributes.</para>
             /// </summary>
             [NameInMap("PropertyList")]
             [Validation(Required=false)]
             public List<OnsMessageDetailResponseBodyDataPropertyList> PropertyList { get; set; }
             public class OnsMessageDetailResponseBodyDataPropertyList : TeaModel {
                 /// <summary>
-                /// <para>The name of the attribute. Valid values:</para>
+                /// <para>The message attribute. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>TRACE_ON</b>: indicates whether the trace of the message exists.</description></item>
-                /// <item><description><b>MSG_REGION</b>: The region ID of the instance to which the topic belongs.</description></item>
-                /// <item><description><b>__MESSAGE_DECODED_TIME</b>: The time when the message was decoded.</description></item>
-                /// <item><description><b>__BORNHOST</b>: The IP address of the producer client.</description></item>
-                /// <item><description><b>UNIQ_KEY</b>: The ID of the message.</description></item>
+                /// <item><description><para><b>TRACE_ON</b>: Indicates whether a message trace exists.</para>
+                /// </description></item>
+                /// <item><description><para><b>MSG_REGION</b>: The region ID of the instance that contains the message topic.</para>
+                /// </description></item>
+                /// <item><description><para><b>__MESSAGE_DECODED_TIME</b>: The time when the message was decoded.</para>
+                /// </description></item>
+                /// <item><description><para><b>__BORNHOST</b>: The IP address of the producer client.</para>
+                /// </description></item>
+                /// <item><description><para><b>UNIQ_KEY</b>: The unique identifier of the message. This is the message ID.</para>
+                /// </description></item>
                 /// </list>
-                /// <para>For information about the terms that are used in ApsaraMQ for RocketMQ, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</para>
+                /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -112,7 +117,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The value of the attribute.</para>
+                /// <para>The value of the message attribute.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MSG_REGION</para>
@@ -124,7 +129,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             }
 
             /// <summary>
-            /// <para>The number of retries that ApsaraMQ for RocketMQ performed to send the message to consumers.</para>
+            /// <para>The number of times the message consumption is retried.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -134,7 +139,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? ReconsumeTimes { get; set; }
 
             /// <summary>
-            /// <para>The ApsaraMQ for RocketMQ broker that stores the message.</para>
+            /// <para>The server instance where the message is stored.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11.220.<em><b>.</b></em>:10911</para>
@@ -154,7 +159,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? StoreSize { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.</para>
+            /// <para>The UNIX timestamp when the message was stored on the server-side. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570761026708</para>
@@ -176,7 +181,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>A common parameter. The ID of the request. Each request has a unique ID. Use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EAE5BE23-37A1-4354-94D6-E44AE17E****</para>

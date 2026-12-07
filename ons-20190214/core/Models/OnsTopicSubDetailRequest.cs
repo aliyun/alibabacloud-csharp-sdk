@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTopicSubDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance that contains the topic you want to query.</para>
+        /// <para>The ID of the instance to which the topic to query belongs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the topic that you want to query.</para>
+        /// <para>The topic to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

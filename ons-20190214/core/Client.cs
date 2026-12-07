@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "Ons";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -72,18 +75,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to a specified resource.</para>
+        /// <para>Queries the tags bound to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you call the <b>ListTagResources</b> operation, specify at least one of the following parameters in the request: <b>Key</b> and <b>ResourceId</b>. You can specify a resource ID to query all tags that are attached to the specified resource. You can also specify a tag key to query the tag value and resource to which the tag is attached.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management and control links. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the links.</notice>
+        /// When you call the <b>ListTagResources</b> operation, you must specify at least one of the tag key <b>Tag.N.Key</b> and the resource ID <b>ResourceId.N</b>. You can query all tags of a resource, or query tag values and the resources bound to the tags based on a specified tag key.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If you include the <b>Key</b> parameter in a request, you can obtain the tag value and the ID of the resource to which the tag is attached.</description></item>
-        /// <item><description>If you include the <b>ResourceId</b> parameter in a request, you can obtain the keys and values of all tags that are attached to the specified resource.</description></item>
+        /// <item><description>If you specify the tag key <b>Tag.N.Key</b>, you can query the tag value <b>Tag.N.Value</b> and the resource ID <b>ResourceId.N</b> bound to the tag.</description></item>
+        /// <item><description>If you specify the resource ID <b>ResourceId.N</b>, you can query all tag information of the specified resource, including the tag key <b>Tag.N.Key</b> and the tag value <b>Tag.N.Value</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -142,18 +145,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to a specified resource.</para>
+        /// <para>Queries the tags bound to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you call the <b>ListTagResources</b> operation, specify at least one of the following parameters in the request: <b>Key</b> and <b>ResourceId</b>. You can specify a resource ID to query all tags that are attached to the specified resource. You can also specify a tag key to query the tag value and resource to which the tag is attached.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management and control links. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the links.</notice>
+        /// When you call the <b>ListTagResources</b> operation, you must specify at least one of the tag key <b>Tag.N.Key</b> and the resource ID <b>ResourceId.N</b>. You can query all tags of a resource, or query tag values and the resources bound to the tags based on a specified tag key.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If you include the <b>Key</b> parameter in a request, you can obtain the tag value and the ID of the resource to which the tag is attached.</description></item>
-        /// <item><description>If you include the <b>ResourceId</b> parameter in a request, you can obtain the keys and values of all tags that are attached to the specified resource.</description></item>
+        /// <item><description>If you specify the tag key <b>Tag.N.Key</b>, you can query the tag value <b>Tag.N.Value</b> and the resource ID <b>ResourceId.N</b> bound to the tag.</description></item>
+        /// <item><description>If you specify the resource ID <b>ResourceId.N</b>, you can query all tag information of the specified resource, including the tag key <b>Tag.N.Key</b> and the tag value <b>Tag.N.Value</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -212,18 +215,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to a specified resource.</para>
+        /// <para>Queries the tags bound to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you call the <b>ListTagResources</b> operation, specify at least one of the following parameters in the request: <b>Key</b> and <b>ResourceId</b>. You can specify a resource ID to query all tags that are attached to the specified resource. You can also specify a tag key to query the tag value and resource to which the tag is attached.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management and control links. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the links.</notice>
+        /// When you call the <b>ListTagResources</b> operation, you must specify at least one of the tag key <b>Tag.N.Key</b> and the resource ID <b>ResourceId.N</b>. You can query all tags of a resource, or query tag values and the resources bound to the tags based on a specified tag key.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If you include the <b>Key</b> parameter in a request, you can obtain the tag value and the ID of the resource to which the tag is attached.</description></item>
-        /// <item><description>If you include the <b>ResourceId</b> parameter in a request, you can obtain the keys and values of all tags that are attached to the specified resource.</description></item>
+        /// <item><description>If you specify the tag key <b>Tag.N.Key</b>, you can query the tag value <b>Tag.N.Value</b> and the resource ID <b>ResourceId.N</b> bound to the tag.</description></item>
+        /// <item><description>If you specify the resource ID <b>ResourceId.N</b>, you can query all tag information of the specified resource, including the tag key <b>Tag.N.Key</b> and the tag value <b>Tag.N.Value</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -242,18 +245,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are attached to a specified resource.</para>
+        /// <para>Queries the tags bound to resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you call the <b>ListTagResources</b> operation, specify at least one of the following parameters in the request: <b>Key</b> and <b>ResourceId</b>. You can specify a resource ID to query all tags that are attached to the specified resource. You can also specify a tag key to query the tag value and resource to which the tag is attached.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management and control links. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the links.</notice>
+        /// When you call the <b>ListTagResources</b> operation, you must specify at least one of the tag key <b>Tag.N.Key</b> and the resource ID <b>ResourceId.N</b>. You can query all tags of a resource, or query tag values and the resources bound to the tags based on a specified tag key.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If you include the <b>Key</b> parameter in a request, you can obtain the tag value and the ID of the resource to which the tag is attached.</description></item>
-        /// <item><description>If you include the <b>ResourceId</b> parameter in a request, you can obtain the keys and values of all tags that are attached to the specified resource.</description></item>
+        /// <item><description>If you specify the tag key <b>Tag.N.Key</b>, you can query the tag value <b>Tag.N.Value</b> and the resource ID <b>ResourceId.N</b> bound to the tag.</description></item>
+        /// <item><description>If you specify the resource ID <b>ResourceId.N</b>, you can query all tag information of the specified resource, including the tag key <b>Tag.N.Key</b> and the tag value <b>Tag.N.Value</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -272,14 +275,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about message accumulation in topics to which a specified consumer group subscribes. The returned information includes the number of accumulated messages and the consumption latency.</para>
+        /// <para>Queries the message consumption backlog of a specified group ID, including the current number of backlogged messages and the consumption delay time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation in scenarios in which you want to know the message consumption progress of a specified consumer group in production environments. You can obtain the information about message consumption and consumption latency based on the returned information. This operation returns the total number of accumulated messages in all topics to which the specified consumer group subscribes and the number of accumulated messages in each topic.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management and control links. Do not rely on OpenAPI operations in the core data links for message sending and receiving. Otherwise, risks may occur in the links. You can query the message consumption backlog when you need to monitor the consumption progress of a group ID in a production environment. This helps you roughly estimate the message consumption and delay. You can query the message consumption backlog of all topics to which the group ID subscribes, as well as the message consumption backlog of each topic.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -330,14 +332,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about message accumulation in topics to which a specified consumer group subscribes. The returned information includes the number of accumulated messages and the consumption latency.</para>
+        /// <para>Queries the message consumption backlog of a specified group ID, including the current number of backlogged messages and the consumption delay time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation in scenarios in which you want to know the message consumption progress of a specified consumer group in production environments. You can obtain the information about message consumption and consumption latency based on the returned information. This operation returns the total number of accumulated messages in all topics to which the specified consumer group subscribes and the number of accumulated messages in each topic.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management and control links. Do not rely on OpenAPI operations in the core data links for message sending and receiving. Otherwise, risks may occur in the links. You can query the message consumption backlog when you need to monitor the consumption progress of a group ID in a production environment. This helps you roughly estimate the message consumption and delay. You can query the message consumption backlog of all topics to which the group ID subscribes, as well as the message consumption backlog of each topic.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -388,14 +389,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about message accumulation in topics to which a specified consumer group subscribes. The returned information includes the number of accumulated messages and the consumption latency.</para>
+        /// <para>Queries the message consumption backlog of a specified group ID, including the current number of backlogged messages and the consumption delay time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation in scenarios in which you want to know the message consumption progress of a specified consumer group in production environments. You can obtain the information about message consumption and consumption latency based on the returned information. This operation returns the total number of accumulated messages in all topics to which the specified consumer group subscribes and the number of accumulated messages in each topic.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management and control links. Do not rely on OpenAPI operations in the core data links for message sending and receiving. Otherwise, risks may occur in the links. You can query the message consumption backlog when you need to monitor the consumption progress of a group ID in a production environment. This helps you roughly estimate the message consumption and delay. You can query the message consumption backlog of all topics to which the group ID subscribes, as well as the message consumption backlog of each topic.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -414,14 +414,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about message accumulation in topics to which a specified consumer group subscribes. The returned information includes the number of accumulated messages and the consumption latency.</para>
+        /// <para>Queries the message consumption backlog of a specified group ID, including the current number of backlogged messages and the consumption delay time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation in scenarios in which you want to know the message consumption progress of a specified consumer group in production environments. You can obtain the information about message consumption and consumption latency based on the returned information. This operation returns the total number of accumulated messages in all topics to which the specified consumer group subscribes and the number of accumulated messages in each topic.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management and control links. Do not rely on OpenAPI operations in the core data links for message sending and receiving. Otherwise, risks may occur in the links. You can query the message consumption backlog when you need to monitor the consumption progress of a group ID in a production environment. This helps you roughly estimate the message consumption and delay. You can query the message consumption backlog of all topics to which the group ID subscribes, as well as the message consumption backlog of each topic.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -440,14 +439,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the client connection status of a specified consumer group.</para>
+        /// <para>Queries the connection status of current clients under a specified group ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When messages are accumulated in a topic, you can call this operation to check whether a consumer is online.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management links. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.
+        /// This operation is typically used to obtain the connection information of clients under a specified group ID when consumption exceptions occur. You can view the consumer status to preliminarily diagnose the cause.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -494,14 +493,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the client connection status of a specified consumer group.</para>
+        /// <para>Queries the connection status of current clients under a specified group ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When messages are accumulated in a topic, you can call this operation to check whether a consumer is online.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management links. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.
+        /// This operation is typically used to obtain the connection information of clients under a specified group ID when consumption exceptions occur. You can view the consumer status to preliminarily diagnose the cause.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -548,14 +547,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the client connection status of a specified consumer group.</para>
+        /// <para>Queries the connection status of current clients under a specified group ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When messages are accumulated in a topic, you can call this operation to check whether a consumer is online.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management links. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.
+        /// This operation is typically used to obtain the connection information of clients under a specified group ID when consumption exceptions occur. You can view the consumer status to preliminarily diagnose the cause.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -574,14 +573,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the client connection status of a specified consumer group.</para>
+        /// <para>Queries the connection status of current clients under a specified group ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When messages are accumulated in a topic, you can call this operation to check whether a consumer is online.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management links. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.
+        /// This operation is typically used to obtain the connection information of clients under a specified group ID when consumption exceptions occur. You can view the consumer status to preliminarily diagnose the cause.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -600,18 +599,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets a consumer offset to a specified timestamp for a consumer group.</para>
+        /// <para>Resets the consumption offset of a specified group ID to a specified timestamp.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to clear accumulated messages or reset a consumer offset to a specified timestamp. You can use one of the following methods to clear accumulated messages:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management APIs used to manage and query resources of Alibaba Cloud services. We recommend that you integrate them only into management workflows. Do not rely on OpenAPI operations in core data workflows for message sending and receiving. Otherwise, risks may occur in the workflows.</notice>
+        /// This operation is typically used to clear accumulated messages or trace back consumption. The following two clearing methods are available:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Clear all accumulated messages in a specified topic.</description></item>
-        /// <item><description>Clear the messages that were published to the specified topic before a specified point in time.</description></item>
+        /// <item><description>Clear all messages.</description></item>
+        /// <item><description>Reset the consumption offset to a specified time.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -670,18 +669,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets a consumer offset to a specified timestamp for a consumer group.</para>
+        /// <para>Resets the consumption offset of a specified group ID to a specified timestamp.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to clear accumulated messages or reset a consumer offset to a specified timestamp. You can use one of the following methods to clear accumulated messages:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management APIs used to manage and query resources of Alibaba Cloud services. We recommend that you integrate them only into management workflows. Do not rely on OpenAPI operations in core data workflows for message sending and receiving. Otherwise, risks may occur in the workflows.</notice>
+        /// This operation is typically used to clear accumulated messages or trace back consumption. The following two clearing methods are available:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Clear all accumulated messages in a specified topic.</description></item>
-        /// <item><description>Clear the messages that were published to the specified topic before a specified point in time.</description></item>
+        /// <item><description>Clear all messages.</description></item>
+        /// <item><description>Reset the consumption offset to a specified time.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -740,18 +739,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets a consumer offset to a specified timestamp for a consumer group.</para>
+        /// <para>Resets the consumption offset of a specified group ID to a specified timestamp.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to clear accumulated messages or reset a consumer offset to a specified timestamp. You can use one of the following methods to clear accumulated messages:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management APIs used to manage and query resources of Alibaba Cloud services. We recommend that you integrate them only into management workflows. Do not rely on OpenAPI operations in core data workflows for message sending and receiving. Otherwise, risks may occur in the workflows.</notice>
+        /// This operation is typically used to clear accumulated messages or trace back consumption. The following two clearing methods are available:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Clear all accumulated messages in a specified topic.</description></item>
-        /// <item><description>Clear the messages that were published to the specified topic before a specified point in time.</description></item>
+        /// <item><description>Clear all messages.</description></item>
+        /// <item><description>Reset the consumption offset to a specified time.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -770,18 +769,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resets a consumer offset to a specified timestamp for a consumer group.</para>
+        /// <para>Resets the consumption offset of a specified group ID to a specified timestamp.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to clear accumulated messages or reset a consumer offset to a specified timestamp. You can use one of the following methods to clear accumulated messages:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management APIs used to manage and query resources of Alibaba Cloud services. We recommend that you integrate them only into management workflows. Do not rely on OpenAPI operations in core data workflows for message sending and receiving. Otherwise, risks may occur in the workflows.</notice>
+        /// This operation is typically used to clear accumulated messages or trace back consumption. The following two clearing methods are available:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Clear all accumulated messages in a specified topic.</description></item>
-        /// <item><description>Clear the messages that were published to the specified topic before a specified point in time.</description></item>
+        /// <item><description>Clear all messages.</description></item>
+        /// <item><description>Reset the consumption offset to a specified time.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -800,17 +799,17 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about the status of a specified consumer group. This operation returns the transactions per second (TPS) for message consumption, load balancing status, consumer connection status, and whether all consumers in the consumer group subscribe to the same topics and tags.</para>
+        /// <para>Queries the detailed status data of a specified group ID, including subscription consistency check, consumption TPS statistics, load balancing status, and consumer connections.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management and control links. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the links.</notice></para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation in scenarios in which consumers are online and messages are accumulated. You can troubleshoot errors based on the information that is returned by this operation. You can check whether all consumers in the consumer group subscribe to the same topics and tags, and whether load balancing is performed as expected. You can also obtain the information about thread stack traces of online consumers.</description></item>
-        /// <item><description>This operation uses multiple backend operations to query and aggregate data. The system requires a long period of time to process a request. We recommend that you do not frequently call this operation.</description></item>
+        /// <item><description>This operation is typically used to troubleshoot consumption exceptions after a rough check of message accumulation and client online status. You can use the returned results to check whether the subscription relationships of the specified group ID are consistent, whether load balancing is normal, and obtain the Jstack information of online clients.</description></item>
+        /// <item><description>This operation calls a large number of backend API operations to aggregate data. Therefore, the query speed is slow. Do not call this operation frequently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -865,17 +864,17 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about the status of a specified consumer group. This operation returns the transactions per second (TPS) for message consumption, load balancing status, consumer connection status, and whether all consumers in the consumer group subscribe to the same topics and tags.</para>
+        /// <para>Queries the detailed status data of a specified group ID, including subscription consistency check, consumption TPS statistics, load balancing status, and consumer connections.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management and control links. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the links.</notice></para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation in scenarios in which consumers are online and messages are accumulated. You can troubleshoot errors based on the information that is returned by this operation. You can check whether all consumers in the consumer group subscribe to the same topics and tags, and whether load balancing is performed as expected. You can also obtain the information about thread stack traces of online consumers.</description></item>
-        /// <item><description>This operation uses multiple backend operations to query and aggregate data. The system requires a long period of time to process a request. We recommend that you do not frequently call this operation.</description></item>
+        /// <item><description>This operation is typically used to troubleshoot consumption exceptions after a rough check of message accumulation and client online status. You can use the returned results to check whether the subscription relationships of the specified group ID are consistent, whether load balancing is normal, and obtain the Jstack information of online clients.</description></item>
+        /// <item><description>This operation calls a large number of backend API operations to aggregate data. Therefore, the query speed is slow. Do not call this operation frequently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -930,17 +929,17 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about the status of a specified consumer group. This operation returns the transactions per second (TPS) for message consumption, load balancing status, consumer connection status, and whether all consumers in the consumer group subscribe to the same topics and tags.</para>
+        /// <para>Queries the detailed status data of a specified group ID, including subscription consistency check, consumption TPS statistics, load balancing status, and consumer connections.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management and control links. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the links.</notice></para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation in scenarios in which consumers are online and messages are accumulated. You can troubleshoot errors based on the information that is returned by this operation. You can check whether all consumers in the consumer group subscribe to the same topics and tags, and whether load balancing is performed as expected. You can also obtain the information about thread stack traces of online consumers.</description></item>
-        /// <item><description>This operation uses multiple backend operations to query and aggregate data. The system requires a long period of time to process a request. We recommend that you do not frequently call this operation.</description></item>
+        /// <item><description>This operation is typically used to troubleshoot consumption exceptions after a rough check of message accumulation and client online status. You can use the returned results to check whether the subscription relationships of the specified group ID are consistent, whether load balancing is normal, and obtain the Jstack information of online clients.</description></item>
+        /// <item><description>This operation calls a large number of backend API operations to aggregate data. Therefore, the query speed is slow. Do not call this operation frequently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -959,17 +958,17 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the detailed information about the status of a specified consumer group. This operation returns the transactions per second (TPS) for message consumption, load balancing status, consumer connection status, and whether all consumers in the consumer group subscribe to the same topics and tags.</para>
+        /// <para>Queries the detailed status data of a specified group ID, including subscription consistency check, consumption TPS statistics, load balancing status, and consumer connections.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management and control links. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the links.</notice></para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation in scenarios in which consumers are online and messages are accumulated. You can troubleshoot errors based on the information that is returned by this operation. You can check whether all consumers in the consumer group subscribe to the same topics and tags, and whether load balancing is performed as expected. You can also obtain the information about thread stack traces of online consumers.</description></item>
-        /// <item><description>This operation uses multiple backend operations to query and aggregate data. The system requires a long period of time to process a request. We recommend that you do not frequently call this operation.</description></item>
+        /// <item><description>This operation is typically used to troubleshoot consumption exceptions after a rough check of message accumulation and client online status. You can use the returned results to check whether the subscription relationships of the specified group ID are consistent, whether load balancing is normal, and obtain the Jstack information of online clients.</description></item>
+        /// <item><description>This operation calls a large number of backend API operations to aggregate data. Therefore, the query speed is slow. Do not call this operation frequently.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -988,14 +987,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range within which you can specify a point in time to reset the consumer offset for a specified topic. The time range is from the point in time when the earliest stored message was published to the topic to the point in time when the most recently stored message was published to the topic.</para>
+        /// <para>Queries the resettable time range of a topic, which is the production time of the earliest and latest messages stored in the topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the point in time when the earliest stored message was published to a specified topic and the point in time when the most recently stored message was published to the specified topic. You can also call this operation to query the most recent point in time when a message in the topic was consumed. This operation is usually used with the \<em>\<em>OnsConsumerAccumulate\</em>\</em> operation to display the overview of the consumption progress.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
+        /// You can call this operation to query the time when the earliest and latest messages of a topic are stored on the current server, and the time when the consumer last consumed messages. This operation is generally used to display an overview of the consumption progress and is used together with the <b>OnsConsumerAccumulate</b> operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1046,14 +1045,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range within which you can specify a point in time to reset the consumer offset for a specified topic. The time range is from the point in time when the earliest stored message was published to the topic to the point in time when the most recently stored message was published to the topic.</para>
+        /// <para>Queries the resettable time range of a topic, which is the production time of the earliest and latest messages stored in the topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the point in time when the earliest stored message was published to a specified topic and the point in time when the most recently stored message was published to the specified topic. You can also call this operation to query the most recent point in time when a message in the topic was consumed. This operation is usually used with the \<em>\<em>OnsConsumerAccumulate\</em>\</em> operation to display the overview of the consumption progress.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
+        /// You can call this operation to query the time when the earliest and latest messages of a topic are stored on the current server, and the time when the consumer last consumed messages. This operation is generally used to display an overview of the consumption progress and is used together with the <b>OnsConsumerAccumulate</b> operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1104,14 +1103,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range within which you can specify a point in time to reset the consumer offset for a specified topic. The time range is from the point in time when the earliest stored message was published to the topic to the point in time when the most recently stored message was published to the topic.</para>
+        /// <para>Queries the resettable time range of a topic, which is the production time of the earliest and latest messages stored in the topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the point in time when the earliest stored message was published to a specified topic and the point in time when the most recently stored message was published to the specified topic. You can also call this operation to query the most recent point in time when a message in the topic was consumed. This operation is usually used with the \<em>\<em>OnsConsumerAccumulate\</em>\</em> operation to display the overview of the consumption progress.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
+        /// You can call this operation to query the time when the earliest and latest messages of a topic are stored on the current server, and the time when the consumer last consumed messages. This operation is generally used to display an overview of the consumption progress and is used together with the <b>OnsConsumerAccumulate</b> operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1130,14 +1129,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the time range within which you can specify a point in time to reset the consumer offset for a specified topic. The time range is from the point in time when the earliest stored message was published to the topic to the point in time when the most recently stored message was published to the topic.</para>
+        /// <para>Queries the resettable time range of a topic, which is the production time of the earliest and latest messages stored in the topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the point in time when the earliest stored message was published to a specified topic and the point in time when the most recently stored message was published to the specified topic. You can also call this operation to query the most recent point in time when a message in the topic was consumed. This operation is usually used with the \<em>\<em>OnsConsumerAccumulate\</em>\</em> operation to display the overview of the consumption progress.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI operations are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.
+        /// You can call this operation to query the time when the earliest and latest messages of a topic are stored on the current server, and the time when the consumer last consumed messages. This operation is generally used to display an overview of the consumption progress and is used together with the <b>OnsConsumerAccumulate</b> operation.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1156,14 +1155,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a dead-letter message based on the message ID. The queried information about the dead-letter message includes the point in time when the message is stored, the message body, and attributes such as the message tag and the message key.</para>
+        /// <para>Queries a specified dead-letter message by message ID, including the storage time, message body, key, and tag.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation uses the exact match method to query a dead-letter message based on the message ID. You can obtain the message ID that is required to query the information about a dead-letter message from the SendResult parameter that is returned after the message is sent. You can also obtain the message ID by calling the OnsDLQMessagePageQueryByGroupId operation to query multiple messages at a time. The queried information about the dead-letter message includes the point in time when the message is stored, the message body, and attributes such as the message tag and the message key.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into the management link. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the link.
+        /// Querying a dead-letter message by message ID is an exact query. You can obtain the message ID required for the query from the SendResult returned after a message is successfully sent, or from a batch query operation. The queried information includes property fields of the dead-letter message, such as the storage time, message body, key, and tag.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1214,14 +1213,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a dead-letter message based on the message ID. The queried information about the dead-letter message includes the point in time when the message is stored, the message body, and attributes such as the message tag and the message key.</para>
+        /// <para>Queries a specified dead-letter message by message ID, including the storage time, message body, key, and tag.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation uses the exact match method to query a dead-letter message based on the message ID. You can obtain the message ID that is required to query the information about a dead-letter message from the SendResult parameter that is returned after the message is sent. You can also obtain the message ID by calling the OnsDLQMessagePageQueryByGroupId operation to query multiple messages at a time. The queried information about the dead-letter message includes the point in time when the message is stored, the message body, and attributes such as the message tag and the message key.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into the management link. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the link.
+        /// Querying a dead-letter message by message ID is an exact query. You can obtain the message ID required for the query from the SendResult returned after a message is successfully sent, or from a batch query operation. The queried information includes property fields of the dead-letter message, such as the storage time, message body, key, and tag.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1272,14 +1271,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a dead-letter message based on the message ID. The queried information about the dead-letter message includes the point in time when the message is stored, the message body, and attributes such as the message tag and the message key.</para>
+        /// <para>Queries a specified dead-letter message by message ID, including the storage time, message body, key, and tag.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation uses the exact match method to query a dead-letter message based on the message ID. You can obtain the message ID that is required to query the information about a dead-letter message from the SendResult parameter that is returned after the message is sent. You can also obtain the message ID by calling the OnsDLQMessagePageQueryByGroupId operation to query multiple messages at a time. The queried information about the dead-letter message includes the point in time when the message is stored, the message body, and attributes such as the message tag and the message key.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into the management link. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the link.
+        /// Querying a dead-letter message by message ID is an exact query. You can obtain the message ID required for the query from the SendResult returned after a message is successfully sent, or from a batch query operation. The queried information includes property fields of the dead-letter message, such as the storage time, message body, key, and tag.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1298,14 +1297,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a dead-letter message based on the message ID. The queried information about the dead-letter message includes the point in time when the message is stored, the message body, and attributes such as the message tag and the message key.</para>
+        /// <para>Queries a specified dead-letter message by message ID, including the storage time, message body, key, and tag.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation uses the exact match method to query a dead-letter message based on the message ID. You can obtain the message ID that is required to query the information about a dead-letter message from the SendResult parameter that is returned after the message is sent. You can also obtain the message ID by calling the OnsDLQMessagePageQueryByGroupId operation to query multiple messages at a time. The queried information about the dead-letter message includes the point in time when the message is stored, the message body, and attributes such as the message tag and the message key.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into the management link. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the link.
+        /// Querying a dead-letter message by message ID is an exact query. You can obtain the message ID required for the query from the SendResult returned after a message is successfully sent, or from a batch query operation. The queried information includes property fields of the dead-letter message, such as the storage time, message body, key, and tag.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1324,19 +1323,19 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all dead-letter messages in a group within a period of time by page.</para>
+        /// <para>Queries all dead-letter messages that exist in memory within a specified consumer group during a specified time period by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If you do not know the ID of the dead-letter message that you want to query, you can call this operation to query all dead-letter messages that are sent to a specified consumer group within a specified time range. The results are returned by page.</description></item>
-        /// <item><description>We recommend that you specify a short time range to query dead-letter messages in this method. If you specify a long time range, a large number of dead-letter messages are returned. In this case, you cannot find the dead-letter message that you want to query in an efficient manner. You can perform the following steps to query dead-letter messages:<ol>
-        /// <item><description>Perform a paged query by specifying the group ID, start time, end time, and number of entries to return on each page. If matched messages are found, the information about the dead-letter messages on the first page, total number of pages, and task ID are returned by default.</description></item>
-        /// <item><description>Specify the task ID and a page number to call this operation again to query the dead-letter messages on the specified page. In this query, the BeginTime, EndTime, and PageSize parameters do not take effect. By default, the system uses the values of these parameters that you specified in the request when you created the specified query task.</description></item>
+        /// <item><description>Querying dead-letter messages by consumer group ID is a range query. Paged query results are displayed to the caller in a paginated manner. This method is applicable only to scenarios where no message ID is specified as a search condition.</description></item>
+        /// <item><description>When you query dead-letter messages by consumer group ID, minimize paged query time range. Otherwise, too many messages may be matched, which makes troubleshooting difficult. The call procedure is as follows:<ol>
+        /// <item><description>Specify the consumer group ID, start time, end time, and number of messages per page to perform a paginated query. If messages exist, the messages on the first page, total number of pages, and query task ID are returned by default.</description></item>
+        /// <item><description>Use paged query task ID returned in the result to retrieve subsequent messages. When you retrieve subsequent messages, specify paged query task ID and the current page number. The start time, end time, and number of messages per page that you specify do not take effect. The parameter values specified in the first query are used by default.</description></item>
         /// </ol>
         /// </description></item>
         /// </list>
@@ -1405,19 +1404,19 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all dead-letter messages in a group within a period of time by page.</para>
+        /// <para>Queries all dead-letter messages that exist in memory within a specified consumer group during a specified time period by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If you do not know the ID of the dead-letter message that you want to query, you can call this operation to query all dead-letter messages that are sent to a specified consumer group within a specified time range. The results are returned by page.</description></item>
-        /// <item><description>We recommend that you specify a short time range to query dead-letter messages in this method. If you specify a long time range, a large number of dead-letter messages are returned. In this case, you cannot find the dead-letter message that you want to query in an efficient manner. You can perform the following steps to query dead-letter messages:<ol>
-        /// <item><description>Perform a paged query by specifying the group ID, start time, end time, and number of entries to return on each page. If matched messages are found, the information about the dead-letter messages on the first page, total number of pages, and task ID are returned by default.</description></item>
-        /// <item><description>Specify the task ID and a page number to call this operation again to query the dead-letter messages on the specified page. In this query, the BeginTime, EndTime, and PageSize parameters do not take effect. By default, the system uses the values of these parameters that you specified in the request when you created the specified query task.</description></item>
+        /// <item><description>Querying dead-letter messages by consumer group ID is a range query. Paged query results are displayed to the caller in a paginated manner. This method is applicable only to scenarios where no message ID is specified as a search condition.</description></item>
+        /// <item><description>When you query dead-letter messages by consumer group ID, minimize paged query time range. Otherwise, too many messages may be matched, which makes troubleshooting difficult. The call procedure is as follows:<ol>
+        /// <item><description>Specify the consumer group ID, start time, end time, and number of messages per page to perform a paginated query. If messages exist, the messages on the first page, total number of pages, and query task ID are returned by default.</description></item>
+        /// <item><description>Use paged query task ID returned in the result to retrieve subsequent messages. When you retrieve subsequent messages, specify paged query task ID and the current page number. The start time, end time, and number of messages per page that you specify do not take effect. The parameter values specified in the first query are used by default.</description></item>
         /// </ol>
         /// </description></item>
         /// </list>
@@ -1486,19 +1485,19 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all dead-letter messages in a group within a period of time by page.</para>
+        /// <para>Queries all dead-letter messages that exist in memory within a specified consumer group during a specified time period by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If you do not know the ID of the dead-letter message that you want to query, you can call this operation to query all dead-letter messages that are sent to a specified consumer group within a specified time range. The results are returned by page.</description></item>
-        /// <item><description>We recommend that you specify a short time range to query dead-letter messages in this method. If you specify a long time range, a large number of dead-letter messages are returned. In this case, you cannot find the dead-letter message that you want to query in an efficient manner. You can perform the following steps to query dead-letter messages:<ol>
-        /// <item><description>Perform a paged query by specifying the group ID, start time, end time, and number of entries to return on each page. If matched messages are found, the information about the dead-letter messages on the first page, total number of pages, and task ID are returned by default.</description></item>
-        /// <item><description>Specify the task ID and a page number to call this operation again to query the dead-letter messages on the specified page. In this query, the BeginTime, EndTime, and PageSize parameters do not take effect. By default, the system uses the values of these parameters that you specified in the request when you created the specified query task.</description></item>
+        /// <item><description>Querying dead-letter messages by consumer group ID is a range query. Paged query results are displayed to the caller in a paginated manner. This method is applicable only to scenarios where no message ID is specified as a search condition.</description></item>
+        /// <item><description>When you query dead-letter messages by consumer group ID, minimize paged query time range. Otherwise, too many messages may be matched, which makes troubleshooting difficult. The call procedure is as follows:<ol>
+        /// <item><description>Specify the consumer group ID, start time, end time, and number of messages per page to perform a paginated query. If messages exist, the messages on the first page, total number of pages, and query task ID are returned by default.</description></item>
+        /// <item><description>Use paged query task ID returned in the result to retrieve subsequent messages. When you retrieve subsequent messages, specify paged query task ID and the current page number. The start time, end time, and number of messages per page that you specify do not take effect. The parameter values specified in the first query are used by default.</description></item>
         /// </ol>
         /// </description></item>
         /// </list>
@@ -1519,19 +1518,19 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all dead-letter messages in a group within a period of time by page.</para>
+        /// <para>Queries all dead-letter messages that exist in memory within a specified consumer group during a specified time period by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>If you do not know the ID of the dead-letter message that you want to query, you can call this operation to query all dead-letter messages that are sent to a specified consumer group within a specified time range. The results are returned by page.</description></item>
-        /// <item><description>We recommend that you specify a short time range to query dead-letter messages in this method. If you specify a long time range, a large number of dead-letter messages are returned. In this case, you cannot find the dead-letter message that you want to query in an efficient manner. You can perform the following steps to query dead-letter messages:<ol>
-        /// <item><description>Perform a paged query by specifying the group ID, start time, end time, and number of entries to return on each page. If matched messages are found, the information about the dead-letter messages on the first page, total number of pages, and task ID are returned by default.</description></item>
-        /// <item><description>Specify the task ID and a page number to call this operation again to query the dead-letter messages on the specified page. In this query, the BeginTime, EndTime, and PageSize parameters do not take effect. By default, the system uses the values of these parameters that you specified in the request when you created the specified query task.</description></item>
+        /// <item><description>Querying dead-letter messages by consumer group ID is a range query. Paged query results are displayed to the caller in a paginated manner. This method is applicable only to scenarios where no message ID is specified as a search condition.</description></item>
+        /// <item><description>When you query dead-letter messages by consumer group ID, minimize paged query time range. Otherwise, too many messages may be matched, which makes troubleshooting difficult. The call procedure is as follows:<ol>
+        /// <item><description>Specify the consumer group ID, start time, end time, and number of messages per page to perform a paginated query. If messages exist, the messages on the first page, total number of pages, and query task ID are returned by default.</description></item>
+        /// <item><description>Use paged query task ID returned in the result to retrieve subsequent messages. When you retrieve subsequent messages, specify paged query task ID and the current page number. The start time, end time, and number of messages per page that you specify do not take effect. The parameter values specified in the first query are used by default.</description></item>
         /// </ol>
         /// </description></item>
         /// </list>
@@ -1552,18 +1551,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resends a dead-letter message based on a specified message ID so that the dead-letter message can be consumed by consumers.</para>
+        /// <para>Resends a dead-letter message with a specified message ID so that the message can be consumed again by a consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management workflows. Do not rely on OpenAPI operations in core data flows for message sending and receiving. Otherwise, risks may occur in the flows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A dead-letter message is a message that still fails to be consumed after the number of consumption retries reaches the upper limit. If the message still cannot be consumed after you re-send it, a message with the same message ID is added to the corresponding dead-letter queue. You can query the message ID on the Dead-letter Queues page in the ApsaraMQ for RocketMQ console or by calling API operations. You can obtain the number of consumption failures for a message based on the number of dead-letter messages with the same message ID in the dead-letter queue.</description></item>
-        /// <item><description>A dead-letter message is a message that fails to be consumed after the number of consumption retries reaches the upper limit. Generally, dead-letter messages are produced because of incorrect consumption logic. We recommend that you troubleshoot the consumption failures and then call this operation to send the message to the consumer group for consumption again.</description></item>
-        /// <item><description>ApsaraMQ for RocketMQ does not manage the status of dead-letter messages based on the consumption status of the dead-letter messages. After you call this operation to send a dead-letter message to a consumer group and the message is consumed, ApsaraMQ for RocketMQ does not remove the dead-letter message from the dead-letter queue. You must manage dead-letter messages and determine whether to send a dead-letter message to a consumer group for consumption. This way, you do not resend or reconsume the messages that are consumed.</description></item>
+        /// <item><description>A dead-letter message has reached the maximum retry limit. If the message fails to be consumed again after it is resent, the number of messages with the same message ID in the dead-letter queue will increase by one. You can view the result on the query page of the dead-letter queue in the console or through a management API operation. You can determine the number of consecutive consumption failures after resending based on the number of occurrences of messages with the same message ID.</description></item>
+        /// <item><description>A dead-letter message is a message that still fails to be consumed even after retries. This usually indicates that an issue may exist in the consumption logic. Therefore, identify the cause of multiple consumption failures before you invoke this operation to resend the message.</description></item>
+        /// <item><description>Currently, ApsaraMQ for RocketMQ does not manage the status of dead-letter message resending. Messages that are successfully consumed after being resent are not removed from the dead-letter queue. You must manage and determine whether a message needs to be resent. Avoid unnecessary resending to prevent duplicate consumption.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1614,18 +1613,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resends a dead-letter message based on a specified message ID so that the dead-letter message can be consumed by consumers.</para>
+        /// <para>Resends a dead-letter message with a specified message ID so that the message can be consumed again by a consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management workflows. Do not rely on OpenAPI operations in core data flows for message sending and receiving. Otherwise, risks may occur in the flows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A dead-letter message is a message that still fails to be consumed after the number of consumption retries reaches the upper limit. If the message still cannot be consumed after you re-send it, a message with the same message ID is added to the corresponding dead-letter queue. You can query the message ID on the Dead-letter Queues page in the ApsaraMQ for RocketMQ console or by calling API operations. You can obtain the number of consumption failures for a message based on the number of dead-letter messages with the same message ID in the dead-letter queue.</description></item>
-        /// <item><description>A dead-letter message is a message that fails to be consumed after the number of consumption retries reaches the upper limit. Generally, dead-letter messages are produced because of incorrect consumption logic. We recommend that you troubleshoot the consumption failures and then call this operation to send the message to the consumer group for consumption again.</description></item>
-        /// <item><description>ApsaraMQ for RocketMQ does not manage the status of dead-letter messages based on the consumption status of the dead-letter messages. After you call this operation to send a dead-letter message to a consumer group and the message is consumed, ApsaraMQ for RocketMQ does not remove the dead-letter message from the dead-letter queue. You must manage dead-letter messages and determine whether to send a dead-letter message to a consumer group for consumption. This way, you do not resend or reconsume the messages that are consumed.</description></item>
+        /// <item><description>A dead-letter message has reached the maximum retry limit. If the message fails to be consumed again after it is resent, the number of messages with the same message ID in the dead-letter queue will increase by one. You can view the result on the query page of the dead-letter queue in the console or through a management API operation. You can determine the number of consecutive consumption failures after resending based on the number of occurrences of messages with the same message ID.</description></item>
+        /// <item><description>A dead-letter message is a message that still fails to be consumed even after retries. This usually indicates that an issue may exist in the consumption logic. Therefore, identify the cause of multiple consumption failures before you invoke this operation to resend the message.</description></item>
+        /// <item><description>Currently, ApsaraMQ for RocketMQ does not manage the status of dead-letter message resending. Messages that are successfully consumed after being resent are not removed from the dead-letter queue. You must manage and determine whether a message needs to be resent. Avoid unnecessary resending to prevent duplicate consumption.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1676,18 +1675,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resends a dead-letter message based on a specified message ID so that the dead-letter message can be consumed by consumers.</para>
+        /// <para>Resends a dead-letter message with a specified message ID so that the message can be consumed again by a consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management workflows. Do not rely on OpenAPI operations in core data flows for message sending and receiving. Otherwise, risks may occur in the flows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A dead-letter message is a message that still fails to be consumed after the number of consumption retries reaches the upper limit. If the message still cannot be consumed after you re-send it, a message with the same message ID is added to the corresponding dead-letter queue. You can query the message ID on the Dead-letter Queues page in the ApsaraMQ for RocketMQ console or by calling API operations. You can obtain the number of consumption failures for a message based on the number of dead-letter messages with the same message ID in the dead-letter queue.</description></item>
-        /// <item><description>A dead-letter message is a message that fails to be consumed after the number of consumption retries reaches the upper limit. Generally, dead-letter messages are produced because of incorrect consumption logic. We recommend that you troubleshoot the consumption failures and then call this operation to send the message to the consumer group for consumption again.</description></item>
-        /// <item><description>ApsaraMQ for RocketMQ does not manage the status of dead-letter messages based on the consumption status of the dead-letter messages. After you call this operation to send a dead-letter message to a consumer group and the message is consumed, ApsaraMQ for RocketMQ does not remove the dead-letter message from the dead-letter queue. You must manage dead-letter messages and determine whether to send a dead-letter message to a consumer group for consumption. This way, you do not resend or reconsume the messages that are consumed.</description></item>
+        /// <item><description>A dead-letter message has reached the maximum retry limit. If the message fails to be consumed again after it is resent, the number of messages with the same message ID in the dead-letter queue will increase by one. You can view the result on the query page of the dead-letter queue in the console or through a management API operation. You can determine the number of consecutive consumption failures after resending based on the number of occurrences of messages with the same message ID.</description></item>
+        /// <item><description>A dead-letter message is a message that still fails to be consumed even after retries. This usually indicates that an issue may exist in the consumption logic. Therefore, identify the cause of multiple consumption failures before you invoke this operation to resend the message.</description></item>
+        /// <item><description>Currently, ApsaraMQ for RocketMQ does not manage the status of dead-letter message resending. Messages that are successfully consumed after being resent are not removed from the dead-letter queue. You must manage and determine whether a message needs to be resent. Avoid unnecessary resending to prevent duplicate consumption.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1706,18 +1705,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resends a dead-letter message based on a specified message ID so that the dead-letter message can be consumed by consumers.</para>
+        /// <para>Resends a dead-letter message with a specified message ID so that the message can be consumed again by a consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management workflows. Do not rely on OpenAPI operations in core data flows for message sending and receiving. Otherwise, risks may occur in the flows.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>A dead-letter message is a message that still fails to be consumed after the number of consumption retries reaches the upper limit. If the message still cannot be consumed after you re-send it, a message with the same message ID is added to the corresponding dead-letter queue. You can query the message ID on the Dead-letter Queues page in the ApsaraMQ for RocketMQ console or by calling API operations. You can obtain the number of consumption failures for a message based on the number of dead-letter messages with the same message ID in the dead-letter queue.</description></item>
-        /// <item><description>A dead-letter message is a message that fails to be consumed after the number of consumption retries reaches the upper limit. Generally, dead-letter messages are produced because of incorrect consumption logic. We recommend that you troubleshoot the consumption failures and then call this operation to send the message to the consumer group for consumption again.</description></item>
-        /// <item><description>ApsaraMQ for RocketMQ does not manage the status of dead-letter messages based on the consumption status of the dead-letter messages. After you call this operation to send a dead-letter message to a consumer group and the message is consumed, ApsaraMQ for RocketMQ does not remove the dead-letter message from the dead-letter queue. You must manage dead-letter messages and determine whether to send a dead-letter message to a consumer group for consumption. This way, you do not resend or reconsume the messages that are consumed.</description></item>
+        /// <item><description>A dead-letter message has reached the maximum retry limit. If the message fails to be consumed again after it is resent, the number of messages with the same message ID in the dead-letter queue will increase by one. You can view the result on the query page of the dead-letter queue in the console or through a management API operation. You can determine the number of consecutive consumption failures after resending based on the number of occurrences of messages with the same message ID.</description></item>
+        /// <item><description>A dead-letter message is a message that still fails to be consumed even after retries. This usually indicates that an issue may exist in the consumption logic. Therefore, identify the cause of multiple consumption failures before you invoke this operation to resend the message.</description></item>
+        /// <item><description>Currently, ApsaraMQ for RocketMQ does not manage the status of dead-letter message resending. Messages that are successfully consumed after being resent are not removed from the dead-letter queue. You must manage and determine whether a message needs to be resent. Avoid unnecessary resending to prevent duplicate consumption.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1736,15 +1735,12 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures read permissions on messages for a consumer group that is identified by a group ID.</para>
+        /// <para>Configures the message read permissions for the consumer cluster associated with a specified group ID. This operation is typically used to prohibit a specific group ID from reading messages.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to configure the permissions for a consumer group to read messages based on a specified region of ApsaraMQ for RocketMQ and a specified group ID. You can call this operation in scenarios in which you want to forbid consumers in a specific group from reading messages.</para>
-        /// </remarks>
+        /// <para><notice>The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control links. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the link.</notice></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1794,15 +1790,12 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures read permissions on messages for a consumer group that is identified by a group ID.</para>
+        /// <para>Configures the message read permissions for the consumer cluster associated with a specified group ID. This operation is typically used to prohibit a specific group ID from reading messages.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to configure the permissions for a consumer group to read messages based on a specified region of ApsaraMQ for RocketMQ and a specified group ID. You can call this operation in scenarios in which you want to forbid consumers in a specific group from reading messages.</para>
-        /// </remarks>
+        /// <para><notice>The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control links. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the link.</notice></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1852,15 +1845,12 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures read permissions on messages for a consumer group that is identified by a group ID.</para>
+        /// <para>Configures the message read permissions for the consumer cluster associated with a specified group ID. This operation is typically used to prohibit a specific group ID from reading messages.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to configure the permissions for a consumer group to read messages based on a specified region of ApsaraMQ for RocketMQ and a specified group ID. You can call this operation in scenarios in which you want to forbid consumers in a specific group from reading messages.</para>
-        /// </remarks>
+        /// <para><notice>The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control links. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the link.</notice></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1878,15 +1868,12 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures read permissions on messages for a consumer group that is identified by a group ID.</para>
+        /// <para>Configures the message read permissions for the consumer cluster associated with a specified group ID. This operation is typically used to prohibit a specific group ID from reading messages.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to configure the permissions for a consumer group to read messages based on a specified region of ApsaraMQ for RocketMQ and a specified group ID. You can call this operation in scenarios in which you want to forbid consumers in a specific group from reading messages.</para>
-        /// </remarks>
+        /// <para><notice>The OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control links. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the link.</notice></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1904,14 +1891,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a consumer group.</para>
+        /// <para>Creates a client group ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you release a new application or implement new business logic, you need new consumer groups. You can call this operation to create a consumer group.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud service resources. Integrate this API for management purposes only. Do not use this API for core data links to send and receive messages because this can introduce security threats.This operation is typically used to create a new group for deploying new applications or implementing business logic.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -1966,14 +1952,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a consumer group.</para>
+        /// <para>Creates a client group ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you release a new application or implement new business logic, you need new consumer groups. You can call this operation to create a consumer group.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud service resources. Integrate this API for management purposes only. Do not use this API for core data links to send and receive messages because this can introduce security threats.This operation is typically used to create a new group for deploying new applications or implementing business logic.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2028,14 +2013,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a consumer group.</para>
+        /// <para>Creates a client group ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you release a new application or implement new business logic, you need new consumer groups. You can call this operation to create a consumer group.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud service resources. Integrate this API for management purposes only. Do not use this API for core data links to send and receive messages because this can introduce security threats.This operation is typically used to create a new group for deploying new applications or implementing business logic.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2054,14 +2038,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a consumer group.</para>
+        /// <para>Creates a client group ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you release a new application or implement new business logic, you need new consumer groups. You can call this operation to create a consumer group.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud service resources. Integrate this API for management purposes only. Do not use this API for core data links to send and receive messages because this can introduce security threats.This operation is typically used to create a new group for deploying new applications or implementing business logic.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2080,17 +2063,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group.</para>
+        /// <para>Deletes a group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
+        /// <para>Notice: </para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</description></item>
-        /// <item><description>After you delete a group, the consumers in the group immediately stop receiving messages. Exercise caution when you call this operation.
-        /// You can call this operation to delete a group when you need to reclaim the resources of the group. For example, after an application is brought offline, you can delete the groups that are used for the application. After you delete a group, the backend of ApsaraMQ for RocketMQ reclaims the resources of the group. The system requires a long period of time to reclaim the resources. We recommend that you do not create a group that uses the same name as a deleted group immediately after you delete the group. If the system fails to delete the specified group, troubleshoot the issue based on the error code.</description></item>
+        /// <item><description>Alibaba Cloud OpenAPI operations are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not use OpenAPI operations in the core data link for message sending and receiving. Otherwise, the data link may be exposed to risks.</description></item>
+        /// <item><description>After a group is deleted, consumer instances identified by the group ID immediately stop accepting messages. Invoke this operation with caution.
+        /// This operation is typically used in resource revocation scenarios such as taking applications offline. When a group is deleted, the system performs resource revocation in the background, which is a slow process. Therefore, do not recreate the group immediately after deletion. If the deletion fails, handle the fault based on the error code.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2137,17 +2121,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group.</para>
+        /// <para>Deletes a group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
+        /// <para>Notice: </para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</description></item>
-        /// <item><description>After you delete a group, the consumers in the group immediately stop receiving messages. Exercise caution when you call this operation.
-        /// You can call this operation to delete a group when you need to reclaim the resources of the group. For example, after an application is brought offline, you can delete the groups that are used for the application. After you delete a group, the backend of ApsaraMQ for RocketMQ reclaims the resources of the group. The system requires a long period of time to reclaim the resources. We recommend that you do not create a group that uses the same name as a deleted group immediately after you delete the group. If the system fails to delete the specified group, troubleshoot the issue based on the error code.</description></item>
+        /// <item><description>Alibaba Cloud OpenAPI operations are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not use OpenAPI operations in the core data link for message sending and receiving. Otherwise, the data link may be exposed to risks.</description></item>
+        /// <item><description>After a group is deleted, consumer instances identified by the group ID immediately stop accepting messages. Invoke this operation with caution.
+        /// This operation is typically used in resource revocation scenarios such as taking applications offline. When a group is deleted, the system performs resource revocation in the background, which is a slow process. Therefore, do not recreate the group immediately after deletion. If the deletion fails, handle the fault based on the error code.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2194,17 +2179,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group.</para>
+        /// <para>Deletes a group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
+        /// <para>Notice: </para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</description></item>
-        /// <item><description>After you delete a group, the consumers in the group immediately stop receiving messages. Exercise caution when you call this operation.
-        /// You can call this operation to delete a group when you need to reclaim the resources of the group. For example, after an application is brought offline, you can delete the groups that are used for the application. After you delete a group, the backend of ApsaraMQ for RocketMQ reclaims the resources of the group. The system requires a long period of time to reclaim the resources. We recommend that you do not create a group that uses the same name as a deleted group immediately after you delete the group. If the system fails to delete the specified group, troubleshoot the issue based on the error code.</description></item>
+        /// <item><description>Alibaba Cloud OpenAPI operations are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not use OpenAPI operations in the core data link for message sending and receiving. Otherwise, the data link may be exposed to risks.</description></item>
+        /// <item><description>After a group is deleted, consumer instances identified by the group ID immediately stop accepting messages. Invoke this operation with caution.
+        /// This operation is typically used in resource revocation scenarios such as taking applications offline. When a group is deleted, the system performs resource revocation in the background, which is a slow process. Therefore, do not recreate the group immediately after deletion. If the deletion fails, handle the fault based on the error code.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2223,17 +2209,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a consumer group.</para>
+        /// <para>Deletes a group.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
+        /// <para>Notice: </para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</description></item>
-        /// <item><description>After you delete a group, the consumers in the group immediately stop receiving messages. Exercise caution when you call this operation.
-        /// You can call this operation to delete a group when you need to reclaim the resources of the group. For example, after an application is brought offline, you can delete the groups that are used for the application. After you delete a group, the backend of ApsaraMQ for RocketMQ reclaims the resources of the group. The system requires a long period of time to reclaim the resources. We recommend that you do not create a group that uses the same name as a deleted group immediately after you delete the group. If the system fails to delete the specified group, troubleshoot the issue based on the error code.</description></item>
+        /// <item><description>Alibaba Cloud OpenAPI operations are management APIs used to manage and query resources of Alibaba Cloud services. Integrate them only into management and control workflows. Do not use OpenAPI operations in the core data link for message sending and receiving. Otherwise, the data link may be exposed to risks.</description></item>
+        /// <item><description>After a group is deleted, consumer instances identified by the group ID immediately stop accepting messages. Invoke this operation with caution.
+        /// This operation is typically used in resource revocation scenarios such as taking applications offline. When a group is deleted, the system performs resource revocation in the background, which is a slow process. Therefore, do not recreate the group immediately after deletion. If the deletion fails, handle the fault based on the error code.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2252,13 +2239,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries one or more group IDs.</para>
+        /// <para>Queries the information of all group IDs in a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2288,6 +2275,14 @@ namespace AlibabaCloud.SDK.Ons20190214
             {
                 query["InstanceId"] = request.InstanceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
             {
                 query["Tag"] = request.Tag;
@@ -2313,13 +2308,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries one or more group IDs.</para>
+        /// <para>Queries the information of all group IDs in a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2349,6 +2344,14 @@ namespace AlibabaCloud.SDK.Ons20190214
             {
                 query["InstanceId"] = request.InstanceId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
             {
                 query["Tag"] = request.Tag;
@@ -2374,13 +2377,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries one or more group IDs.</para>
+        /// <para>Queries the information of all group IDs in a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2399,13 +2402,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries one or more group IDs.</para>
+        /// <para>Queries the information of all group IDs in a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur in the workflows.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2424,13 +2427,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all topics to which a specified consumer group subscribes. If no consumer instance in the consumer group is online, no data is returned.</para>
+        /// <para>Queries the topics subscribed to by a group. If the consumer instances corresponding to the group ID are offline, no data is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may be introduced to the workflows.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2477,13 +2480,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all topics to which a specified consumer group subscribes. If no consumer instance in the consumer group is online, no data is returned.</para>
+        /// <para>Queries the topics subscribed to by a group. If the consumer instances corresponding to the group ID are offline, no data is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may be introduced to the workflows.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2530,13 +2533,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all topics to which a specified consumer group subscribes. If no consumer instance in the consumer group is online, no data is returned.</para>
+        /// <para>Queries the topics subscribed to by a group. If the consumer instances corresponding to the group ID are offline, no data is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may be introduced to the workflows.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2555,13 +2558,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all topics to which a specified consumer group subscribes. If no consumer instance in the consumer group is online, no data is returned.</para>
+        /// <para>Queries the topics subscribed to by a group. If the consumer instances corresponding to the group ID are offline, no data is returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management and control APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management and control workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may be introduced to the workflows.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2580,14 +2583,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the basic information of a Message Queue for Apache RocketMQ instance and the endpoint that a client uses to connect to the Message Queue for Apache RocketMQ instance to send and receive messages.</para>
+        /// <para>Queries the basic information and endpoints for sending and receiving messages of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// To send and receive messages, a client must be connected to a ApsaraMQ for RocketMQ instance by using an endpoint. You can call this operation to query the endpoints of the instance.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the workflows.</notice>
+        /// Clients must connect to ApsaraMQ for RocketMQ through endpoints to send and receive messages. You can invoke this operation to query the endpoints of an instance.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2630,14 +2633,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the basic information of a Message Queue for Apache RocketMQ instance and the endpoint that a client uses to connect to the Message Queue for Apache RocketMQ instance to send and receive messages.</para>
+        /// <para>Queries the basic information and endpoints for sending and receiving messages of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// To send and receive messages, a client must be connected to a ApsaraMQ for RocketMQ instance by using an endpoint. You can call this operation to query the endpoints of the instance.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the workflows.</notice>
+        /// Clients must connect to ApsaraMQ for RocketMQ through endpoints to send and receive messages. You can invoke this operation to query the endpoints of an instance.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2680,14 +2683,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the basic information of a Message Queue for Apache RocketMQ instance and the endpoint that a client uses to connect to the Message Queue for Apache RocketMQ instance to send and receive messages.</para>
+        /// <para>Queries the basic information and endpoints for sending and receiving messages of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// To send and receive messages, a client must be connected to a ApsaraMQ for RocketMQ instance by using an endpoint. You can call this operation to query the endpoints of the instance.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the workflows.</notice>
+        /// Clients must connect to ApsaraMQ for RocketMQ through endpoints to send and receive messages. You can invoke this operation to query the endpoints of an instance.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2706,14 +2709,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the basic information of a Message Queue for Apache RocketMQ instance and the endpoint that a client uses to connect to the Message Queue for Apache RocketMQ instance to send and receive messages.</para>
+        /// <para>Queries the basic information and endpoints for sending and receiving messages of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// To send and receive messages, a client must be connected to a ApsaraMQ for RocketMQ instance by using an endpoint. You can call this operation to query the endpoints of the instance.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for sending and receiving messages. Otherwise, risks may occur in the workflows.</notice>
+        /// Clients must connect to ApsaraMQ for RocketMQ through endpoints to send and receive messages. You can invoke this operation to query the endpoints of an instance.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -2732,19 +2735,15 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>Call the OnsInstanceCreate operation to create an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// An instance is a virtual machine (VM) that can be used to store information about the topics and groups of ApsaraMQ for RocketMQ. You can call this operation when you need to create service resources for the business that you want to launch. Before you call this operation, take note of the following limits:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud service resources. Integrate OpenAPI for management purposes only. Do not use OpenAPI for core data links that send and receive messages because this can introduce security threats to your data links. An instance is a virtual machine resource for ApsaraMQ for RocketMQ that stores topic and group information. This operation is typically used to create a service resource when you publish a new service.
+        /// This operation supports only the creation of standard instances. It does not support Platinum instances. The ApsaraMQ for RocketMQ console supports the creation of both standard and Platinum instances. For more information, see <a href="https://help.aliyun.com/document_detail/200153.html">Instance management</a>.</para>
         /// </remarks>
-        /// <list type="bullet">
-        /// <item><description>A maximum of eight ApsaraMQ for RocketMQ instances can be deployed in each region.</description></item>
-        /// <item><description>This operation can be called to create only a Standard Edition instance. You can use the ApsaraMQ for RocketMQ console to create Standard Edition instances and Enterprise Platinum Edition instances. For information about how to create ApsaraMQ for RocketMQ instances, see <a href="https://help.aliyun.com/document_detail/200153.html">Manage instances</a>.</description></item>
-        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -2790,19 +2789,15 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>Call the OnsInstanceCreate operation to create an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// An instance is a virtual machine (VM) that can be used to store information about the topics and groups of ApsaraMQ for RocketMQ. You can call this operation when you need to create service resources for the business that you want to launch. Before you call this operation, take note of the following limits:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud service resources. Integrate OpenAPI for management purposes only. Do not use OpenAPI for core data links that send and receive messages because this can introduce security threats to your data links. An instance is a virtual machine resource for ApsaraMQ for RocketMQ that stores topic and group information. This operation is typically used to create a service resource when you publish a new service.
+        /// This operation supports only the creation of standard instances. It does not support Platinum instances. The ApsaraMQ for RocketMQ console supports the creation of both standard and Platinum instances. For more information, see <a href="https://help.aliyun.com/document_detail/200153.html">Instance management</a>.</para>
         /// </remarks>
-        /// <list type="bullet">
-        /// <item><description>A maximum of eight ApsaraMQ for RocketMQ instances can be deployed in each region.</description></item>
-        /// <item><description>This operation can be called to create only a Standard Edition instance. You can use the ApsaraMQ for RocketMQ console to create Standard Edition instances and Enterprise Platinum Edition instances. For information about how to create ApsaraMQ for RocketMQ instances, see <a href="https://help.aliyun.com/document_detail/200153.html">Manage instances</a>.</description></item>
-        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -2848,19 +2843,15 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>Call the OnsInstanceCreate operation to create an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// An instance is a virtual machine (VM) that can be used to store information about the topics and groups of ApsaraMQ for RocketMQ. You can call this operation when you need to create service resources for the business that you want to launch. Before you call this operation, take note of the following limits:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud service resources. Integrate OpenAPI for management purposes only. Do not use OpenAPI for core data links that send and receive messages because this can introduce security threats to your data links. An instance is a virtual machine resource for ApsaraMQ for RocketMQ that stores topic and group information. This operation is typically used to create a service resource when you publish a new service.
+        /// This operation supports only the creation of standard instances. It does not support Platinum instances. The ApsaraMQ for RocketMQ console supports the creation of both standard and Platinum instances. For more information, see <a href="https://help.aliyun.com/document_detail/200153.html">Instance management</a>.</para>
         /// </remarks>
-        /// <list type="bullet">
-        /// <item><description>A maximum of eight ApsaraMQ for RocketMQ instances can be deployed in each region.</description></item>
-        /// <item><description>This operation can be called to create only a Standard Edition instance. You can use the ApsaraMQ for RocketMQ console to create Standard Edition instances and Enterprise Platinum Edition instances. For information about how to create ApsaraMQ for RocketMQ instances, see <a href="https://help.aliyun.com/document_detail/200153.html">Manage instances</a>.</description></item>
-        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -2878,19 +2869,15 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>Call the OnsInstanceCreate operation to create an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// An instance is a virtual machine (VM) that can be used to store information about the topics and groups of ApsaraMQ for RocketMQ. You can call this operation when you need to create service resources for the business that you want to launch. Before you call this operation, take note of the following limits:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud service resources. Integrate OpenAPI for management purposes only. Do not use OpenAPI for core data links that send and receive messages because this can introduce security threats to your data links. An instance is a virtual machine resource for ApsaraMQ for RocketMQ that stores topic and group information. This operation is typically used to create a service resource when you publish a new service.
+        /// This operation supports only the creation of standard instances. It does not support Platinum instances. The ApsaraMQ for RocketMQ console supports the creation of both standard and Platinum instances. For more information, see <a href="https://help.aliyun.com/document_detail/200153.html">Instance management</a>.</para>
         /// </remarks>
-        /// <list type="bullet">
-        /// <item><description>A maximum of eight ApsaraMQ for RocketMQ instances can be deployed in each region.</description></item>
-        /// <item><description>This operation can be called to create only a Standard Edition instance. You can use the ApsaraMQ for RocketMQ console to create Standard Edition instances and Enterprise Platinum Edition instances. For information about how to create ApsaraMQ for RocketMQ instances, see <a href="https://help.aliyun.com/document_detail/200153.html">Manage instances</a>.</description></item>
-        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -2908,17 +2895,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>Call the OnsInstanceDelete operation to delete an ApsaraMQ for RocketMQ instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. Use this API only to manage and query resources of Alibaba Cloud services. Do not use OpenAPI for core data links that send and receive messages because this can pose a threat to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation when you need to reclaim resources. For example, after you unpublish an application, you can reclaim the resources that were used for the application. An instance can be deleted only when the instance does not contain topics and groups.</description></item>
-        /// <item><description>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</description></item>
+        /// <item><description>This operation is typically used to revoke resources when you unpublish an application. You can delete an instance only if it does not contain any topics or groups.</description></item>
+        /// <item><description>After an instance is deleted, it cannot be recovered. Call this operation with caution.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2961,17 +2949,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>Call the OnsInstanceDelete operation to delete an ApsaraMQ for RocketMQ instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. Use this API only to manage and query resources of Alibaba Cloud services. Do not use OpenAPI for core data links that send and receive messages because this can pose a threat to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation when you need to reclaim resources. For example, after you unpublish an application, you can reclaim the resources that were used for the application. An instance can be deleted only when the instance does not contain topics and groups.</description></item>
-        /// <item><description>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</description></item>
+        /// <item><description>This operation is typically used to revoke resources when you unpublish an application. You can delete an instance only if it does not contain any topics or groups.</description></item>
+        /// <item><description>After an instance is deleted, it cannot be recovered. Call this operation with caution.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3014,17 +3003,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>Call the OnsInstanceDelete operation to delete an ApsaraMQ for RocketMQ instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. Use this API only to manage and query resources of Alibaba Cloud services. Do not use OpenAPI for core data links that send and receive messages because this can pose a threat to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation when you need to reclaim resources. For example, after you unpublish an application, you can reclaim the resources that were used for the application. An instance can be deleted only when the instance does not contain topics and groups.</description></item>
-        /// <item><description>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</description></item>
+        /// <item><description>This operation is typically used to revoke resources when you unpublish an application. You can delete an instance only if it does not contain any topics or groups.</description></item>
+        /// <item><description>After an instance is deleted, it cannot be recovered. Call this operation with caution.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3043,17 +3033,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>Call the OnsInstanceDelete operation to delete an ApsaraMQ for RocketMQ instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. Use this API only to manage and query resources of Alibaba Cloud services. Do not use OpenAPI for core data links that send and receive messages because this can pose a threat to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation when you need to reclaim resources. For example, after you unpublish an application, you can reclaim the resources that were used for the application. An instance can be deleted only when the instance does not contain topics and groups.</description></item>
-        /// <item><description>After an instance is deleted, the instance cannot be restored. Exercise caution when you call this operation.</description></item>
+        /// <item><description>This operation is typically used to revoke resources when you unpublish an application. You can delete an instance only if it does not contain any topics or groups.</description></item>
+        /// <item><description>After an instance is deleted, it cannot be recovered. Call this operation with caution.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3072,13 +3063,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all Message Queue for Apache RocketMQ instances in a specified region within the current account.</para>
+        /// <para>Queries the information about all ApsaraMQ for RocketMQ 4.x instances in a specified region for the current account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3125,13 +3116,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all Message Queue for Apache RocketMQ instances in a specified region within the current account.</para>
+        /// <para>Queries the information about all ApsaraMQ for RocketMQ 4.x instances in a specified region for the current account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3178,13 +3169,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all Message Queue for Apache RocketMQ instances in a specified region within the current account.</para>
+        /// <para>Queries the information about all ApsaraMQ for RocketMQ 4.x instances in a specified region for the current account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3203,13 +3194,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all Message Queue for Apache RocketMQ instances in a specified region within the current account.</para>
+        /// <para>Queries the information about all ApsaraMQ for RocketMQ 4.x instances in a specified region for the current account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query resources of Alibaba Cloud services. Integrate these APIs only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3228,14 +3219,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>You can call the OnsInstanceUpdate operation to update the name and description of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// A maximum of eight ApsaraMQ for RocketMQ instances can be deployed in each region.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. You can use this API to manage and query resources for Alibaba Cloud services. Integrate OpenAPI for management purposes only. Do not use OpenAPI for core data links that send or receive messages. This helps prevent potential threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3286,14 +3277,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>You can call the OnsInstanceUpdate operation to update the name and description of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// A maximum of eight ApsaraMQ for RocketMQ instances can be deployed in each region.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. You can use this API to manage and query resources for Alibaba Cloud services. Integrate OpenAPI for management purposes only. Do not use OpenAPI for core data links that send or receive messages. This helps prevent potential threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3344,14 +3335,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>You can call the OnsInstanceUpdate operation to update the name and description of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// A maximum of eight ApsaraMQ for RocketMQ instances can be deployed in each region.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. You can use this API to manage and query resources for Alibaba Cloud services. Integrate OpenAPI for management purposes only. Do not use OpenAPI for core data links that send or receive messages. This helps prevent potential threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3370,14 +3361,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the name and description of a Message Queue for Apache RocketMQ instance.</para>
+        /// <para>You can call the OnsInstanceUpdate operation to update the name and description of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// A maximum of eight ApsaraMQ for RocketMQ instances can be deployed in each region.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. You can use this API to manage and query resources for Alibaba Cloud services. Integrate OpenAPI for management purposes only. Do not use OpenAPI for core data links that send or receive messages. This helps prevent potential threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3396,13 +3387,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a message.</para>
+        /// <para>You can call OnsMessageDetail to query the details of a specific message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a control-plane API. You can use it to manage and query Alibaba Cloud service resources. Do not use OpenAPI for core data links that send and receive messages because this can create threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3441,13 +3433,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a message.</para>
+        /// <para>You can call OnsMessageDetail to query the details of a specific message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a control-plane API. You can use it to manage and query Alibaba Cloud service resources. Do not use OpenAPI for core data links that send and receive messages because this can create threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3486,13 +3479,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a message.</para>
+        /// <para>You can call OnsMessageDetail to query the details of a specific message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a control-plane API. You can use it to manage and query Alibaba Cloud service resources. Do not use OpenAPI for core data links that send and receive messages because this can create threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3511,13 +3505,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a message.</para>
+        /// <para>You can call OnsMessageDetail to query the details of a specific message.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a control-plane API. You can use it to manage and query Alibaba Cloud service resources. Do not use OpenAPI for core data links that send and receive messages because this can create threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -3536,19 +3531,20 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries messages by using a specified topic and message key.</para>
+        /// <para>Performs a fuzzy query for a list of messages based on a topic and a message key.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. You can use it to manage and query resources of Alibaba Cloud services. We recommend that you integrate this API only into management data links. Do not use this API for core data links that send and receive messages. This can introduce security threats to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This operation uses the fuzzy match method to query messages based on a specified message key. The same message key may be used by multiple messages. Therefore, the returned result may contain information about multiple messages.</description></item>
-        /// <item><description>This operation can be used in scenarios in which you cannot obtain the IDs of the messages that you want to query. You can perform the following steps to query the information about messages:<ol>
-        /// <item><description>Call this operation to query message IDs.</description></item>
-        /// <item><description>Call the <b>OnsMessageGetByMsgId</b> operation that uses the exact match method to query the details of a specified message. For more information about the <b>OnsMessageGetByMsgId</b> operation, see <a href="https://help.aliyun.com/document_detail/29607.html">OnsMessageGetByMsgId</a>.</description></item>
+        /// <item><description>This operation performs a fuzzy query for messages based on a message key. Because a message key is not always unique, the query may return multiple messages.</description></item>
+        /// <item><description>You can use this operation when you cannot obtain a message ID. In this scenario, follow these steps:<ol>
+        /// <item><description>Call this operation to perform a fuzzy query and obtain a list of message IDs.</description></item>
+        /// <item><description>Call the <b>OnsMessageGetByMsgId</b> operation to perform a term query. For more information about the <b>OnsMessageGetByMsgId</b> operation, see <a href="https://help.aliyun.com/document_detail/29607.html">OnsMessageGetByMsgId</a>.</description></item>
         /// </ol>
         /// </description></item>
         /// </list>
@@ -3601,19 +3597,20 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries messages by using a specified topic and message key.</para>
+        /// <para>Performs a fuzzy query for a list of messages based on a topic and a message key.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. You can use it to manage and query resources of Alibaba Cloud services. We recommend that you integrate this API only into management data links. Do not use this API for core data links that send and receive messages. This can introduce security threats to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This operation uses the fuzzy match method to query messages based on a specified message key. The same message key may be used by multiple messages. Therefore, the returned result may contain information about multiple messages.</description></item>
-        /// <item><description>This operation can be used in scenarios in which you cannot obtain the IDs of the messages that you want to query. You can perform the following steps to query the information about messages:<ol>
-        /// <item><description>Call this operation to query message IDs.</description></item>
-        /// <item><description>Call the <b>OnsMessageGetByMsgId</b> operation that uses the exact match method to query the details of a specified message. For more information about the <b>OnsMessageGetByMsgId</b> operation, see <a href="https://help.aliyun.com/document_detail/29607.html">OnsMessageGetByMsgId</a>.</description></item>
+        /// <item><description>This operation performs a fuzzy query for messages based on a message key. Because a message key is not always unique, the query may return multiple messages.</description></item>
+        /// <item><description>You can use this operation when you cannot obtain a message ID. In this scenario, follow these steps:<ol>
+        /// <item><description>Call this operation to perform a fuzzy query and obtain a list of message IDs.</description></item>
+        /// <item><description>Call the <b>OnsMessageGetByMsgId</b> operation to perform a term query. For more information about the <b>OnsMessageGetByMsgId</b> operation, see <a href="https://help.aliyun.com/document_detail/29607.html">OnsMessageGetByMsgId</a>.</description></item>
         /// </ol>
         /// </description></item>
         /// </list>
@@ -3666,19 +3663,20 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries messages by using a specified topic and message key.</para>
+        /// <para>Performs a fuzzy query for a list of messages based on a topic and a message key.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. You can use it to manage and query resources of Alibaba Cloud services. We recommend that you integrate this API only into management data links. Do not use this API for core data links that send and receive messages. This can introduce security threats to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This operation uses the fuzzy match method to query messages based on a specified message key. The same message key may be used by multiple messages. Therefore, the returned result may contain information about multiple messages.</description></item>
-        /// <item><description>This operation can be used in scenarios in which you cannot obtain the IDs of the messages that you want to query. You can perform the following steps to query the information about messages:<ol>
-        /// <item><description>Call this operation to query message IDs.</description></item>
-        /// <item><description>Call the <b>OnsMessageGetByMsgId</b> operation that uses the exact match method to query the details of a specified message. For more information about the <b>OnsMessageGetByMsgId</b> operation, see <a href="https://help.aliyun.com/document_detail/29607.html">OnsMessageGetByMsgId</a>.</description></item>
+        /// <item><description>This operation performs a fuzzy query for messages based on a message key. Because a message key is not always unique, the query may return multiple messages.</description></item>
+        /// <item><description>You can use this operation when you cannot obtain a message ID. In this scenario, follow these steps:<ol>
+        /// <item><description>Call this operation to perform a fuzzy query and obtain a list of message IDs.</description></item>
+        /// <item><description>Call the <b>OnsMessageGetByMsgId</b> operation to perform a term query. For more information about the <b>OnsMessageGetByMsgId</b> operation, see <a href="https://help.aliyun.com/document_detail/29607.html">OnsMessageGetByMsgId</a>.</description></item>
         /// </ol>
         /// </description></item>
         /// </list>
@@ -3699,19 +3697,20 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries messages by using a specified topic and message key.</para>
+        /// <para>Performs a fuzzy query for a list of messages based on a topic and a message key.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a management API. You can use it to manage and query resources of Alibaba Cloud services. We recommend that you integrate this API only into management data links. Do not use this API for core data links that send and receive messages. This can introduce security threats to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>This operation uses the fuzzy match method to query messages based on a specified message key. The same message key may be used by multiple messages. Therefore, the returned result may contain information about multiple messages.</description></item>
-        /// <item><description>This operation can be used in scenarios in which you cannot obtain the IDs of the messages that you want to query. You can perform the following steps to query the information about messages:<ol>
-        /// <item><description>Call this operation to query message IDs.</description></item>
-        /// <item><description>Call the <b>OnsMessageGetByMsgId</b> operation that uses the exact match method to query the details of a specified message. For more information about the <b>OnsMessageGetByMsgId</b> operation, see <a href="https://help.aliyun.com/document_detail/29607.html">OnsMessageGetByMsgId</a>.</description></item>
+        /// <item><description>This operation performs a fuzzy query for messages based on a message key. Because a message key is not always unique, the query may return multiple messages.</description></item>
+        /// <item><description>You can use this operation when you cannot obtain a message ID. In this scenario, follow these steps:<ol>
+        /// <item><description>Call this operation to perform a fuzzy query and obtain a list of message IDs.</description></item>
+        /// <item><description>Call the <b>OnsMessageGetByMsgId</b> operation to perform a term query. For more information about the <b>OnsMessageGetByMsgId</b> operation, see <a href="https://help.aliyun.com/document_detail/29607.html">OnsMessageGetByMsgId</a>.</description></item>
         /// </ol>
         /// </description></item>
         /// </list>
@@ -4140,14 +4139,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pushes a message to a specified consumer.</para>
+        /// <para>The OnsMessagePush operation pushes a message to a specified consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation can be used to check whether messages in a specified topic can be consumed by consumers in a specified consumer group. This operation obtains the body of the message that is specified by the MsgId parameter, re-encapsulates the message body to produce a new message, and then pushes the new message to a specified consumer. The content of the message that is sent to the consumer is the same as the content of the original message. They are not the same message because they use different message IDs.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API that you can use to manage and query resources of Alibaba Cloud services. Integrate OpenAPI only on the control plane. Do not use OpenAPI for the core data link for sending and receiving messages. This practice introduces security threats to your data link.
+        /// This operation is primarily used for testing message consumption. The operation retrieves the body of a specified message based on its message ID, re-encapsulates the message body, and then pushes the message to a consumer. The resent message has the same content as the original message, but it is a new message with a different message ID.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4206,14 +4205,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pushes a message to a specified consumer.</para>
+        /// <para>The OnsMessagePush operation pushes a message to a specified consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation can be used to check whether messages in a specified topic can be consumed by consumers in a specified consumer group. This operation obtains the body of the message that is specified by the MsgId parameter, re-encapsulates the message body to produce a new message, and then pushes the new message to a specified consumer. The content of the message that is sent to the consumer is the same as the content of the original message. They are not the same message because they use different message IDs.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API that you can use to manage and query resources of Alibaba Cloud services. Integrate OpenAPI only on the control plane. Do not use OpenAPI for the core data link for sending and receiving messages. This practice introduces security threats to your data link.
+        /// This operation is primarily used for testing message consumption. The operation retrieves the body of a specified message based on its message ID, re-encapsulates the message body, and then pushes the message to a consumer. The resent message has the same content as the original message, but it is a new message with a different message ID.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4272,14 +4271,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pushes a message to a specified consumer.</para>
+        /// <para>The OnsMessagePush operation pushes a message to a specified consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation can be used to check whether messages in a specified topic can be consumed by consumers in a specified consumer group. This operation obtains the body of the message that is specified by the MsgId parameter, re-encapsulates the message body to produce a new message, and then pushes the new message to a specified consumer. The content of the message that is sent to the consumer is the same as the content of the original message. They are not the same message because they use different message IDs.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API that you can use to manage and query resources of Alibaba Cloud services. Integrate OpenAPI only on the control plane. Do not use OpenAPI for the core data link for sending and receiving messages. This practice introduces security threats to your data link.
+        /// This operation is primarily used for testing message consumption. The operation retrieves the body of a specified message based on its message ID, re-encapsulates the message body, and then pushes the message to a consumer. The resent message has the same content as the original message, but it is a new message with a different message ID.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4298,14 +4297,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pushes a message to a specified consumer.</para>
+        /// <para>The OnsMessagePush operation pushes a message to a specified consumer.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation can be used to check whether messages in a specified topic can be consumed by consumers in a specified consumer group. This operation obtains the body of the message that is specified by the MsgId parameter, re-encapsulates the message body to produce a new message, and then pushes the new message to a specified consumer. The content of the message that is sent to the consumer is the same as the content of the original message. They are not the same message because they use different message IDs.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API that you can use to manage and query resources of Alibaba Cloud services. Integrate OpenAPI only on the control plane. Do not use OpenAPI for the core data link for sending and receiving messages. This practice introduces security threats to your data link.
+        /// This operation is primarily used for testing message consumption. The operation retrieves the body of a specified message based on its message ID, re-encapsulates the message body, and then pushes the message to a consumer. The resent message has the same content as the original message, but it is a new message with a different message ID.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4324,17 +4323,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the consumption status of a message by using the message ID.</para>
+        /// <para>You can call the OnsMessageTrace operation to determine whether a message has been consumed based on its message ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a management API used to manage and query the resources of Alibaba Cloud services. Integrate this API for management purposes only. Do not use this API for core data links that send and receive messages. This can introduce threats to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to check whether a specified message is consumed. If the message is not consumed, you can troubleshoot the issue based on the returned information.</description></item>
-        /// <item><description>This operation queries information based on the built-in offset mechanism of ApsaraMQ for RocketMQ. In most cases, the results are correct. If you have reset the consumer offset or cleared accumulated messages, the results may not be correct.</description></item>
+        /// <item><description>You can use this operation to check the consumption status of a message for preliminary troubleshooting when a consumption exception occurs.</description></item>
+        /// <item><description>This operation is based on the internal offset mechanism of ApsaraMQ for RocketMQ. The results are reliable in most scenarios. However, if you reset offsets or purge messages, the results may be inaccurate.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4385,17 +4385,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the consumption status of a message by using the message ID.</para>
+        /// <para>You can call the OnsMessageTrace operation to determine whether a message has been consumed based on its message ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a management API used to manage and query the resources of Alibaba Cloud services. Integrate this API for management purposes only. Do not use this API for core data links that send and receive messages. This can introduce threats to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to check whether a specified message is consumed. If the message is not consumed, you can troubleshoot the issue based on the returned information.</description></item>
-        /// <item><description>This operation queries information based on the built-in offset mechanism of ApsaraMQ for RocketMQ. In most cases, the results are correct. If you have reset the consumer offset or cleared accumulated messages, the results may not be correct.</description></item>
+        /// <item><description>You can use this operation to check the consumption status of a message for preliminary troubleshooting when a consumption exception occurs.</description></item>
+        /// <item><description>This operation is based on the internal offset mechanism of ApsaraMQ for RocketMQ. The results are reliable in most scenarios. However, if you reset offsets or purge messages, the results may be inaccurate.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4446,17 +4447,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the consumption status of a message by using the message ID.</para>
+        /// <para>You can call the OnsMessageTrace operation to determine whether a message has been consumed based on its message ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a management API used to manage and query the resources of Alibaba Cloud services. Integrate this API for management purposes only. Do not use this API for core data links that send and receive messages. This can introduce threats to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to check whether a specified message is consumed. If the message is not consumed, you can troubleshoot the issue based on the returned information.</description></item>
-        /// <item><description>This operation queries information based on the built-in offset mechanism of ApsaraMQ for RocketMQ. In most cases, the results are correct. If you have reset the consumer offset or cleared accumulated messages, the results may not be correct.</description></item>
+        /// <item><description>You can use this operation to check the consumption status of a message for preliminary troubleshooting when a consumption exception occurs.</description></item>
+        /// <item><description>This operation is based on the internal offset mechanism of ApsaraMQ for RocketMQ. The results are reliable in most scenarios. However, if you reset offsets or purge messages, the results may be inaccurate.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4475,17 +4477,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the consumption status of a message by using the message ID.</para>
+        /// <para>You can call the OnsMessageTrace operation to determine whether a message has been consumed based on its message ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a management API used to manage and query the resources of Alibaba Cloud services. Integrate this API for management purposes only. Do not use this API for core data links that send and receive messages. This can introduce threats to your data links.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>You can call this operation to check whether a specified message is consumed. If the message is not consumed, you can troubleshoot the issue based on the returned information.</description></item>
-        /// <item><description>This operation queries information based on the built-in offset mechanism of ApsaraMQ for RocketMQ. In most cases, the results are correct. If you have reset the consumer offset or cleared accumulated messages, the results may not be correct.</description></item>
+        /// <item><description>You can use this operation to check the consumption status of a message for preliminary troubleshooting when a consumption exception occurs.</description></item>
+        /// <item><description>This operation is based on the internal offset mechanism of ApsaraMQ for RocketMQ. The results are reliable in most scenarios. However, if you reset offsets or purge messages, the results may be inaccurate.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4504,24 +4507,21 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries regions where Message Queue for Apache RocketMQ is available.</para>
+        /// <para>Call the OnsRegionList operation to obtain a list of regions where ApsaraMQ for RocketMQ is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you use an SDK to access and manage a ApsaraMQ for RocketMQ instance, you must sequentially specify the information about two regions. You can query the information about the second region by calling the OnsRegionList operation. You must apply for a public endpoint in the following scenarios:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API that is used to manage and query resources for Alibaba Cloud services. Integrate this API only on the control plane. Do not use OpenAPI for core data links that send and receive messages. This can introduce security threats to your data links.
+        /// When you use a software development kit (SDK) to connect to ApsaraMQ for RocketMQ and perform control operations, you must specify information for two regions. The information for the second region is obtained by calling the OnsRegionList operation. The scenarios are as follows:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Connect your application to ApsaraMQ for RocketMQ: Select the nearest API gateway endpoint based on the region where your application is deployed, and enter the corresponding <b>region ID</b>. The <b>regionId</b> is used to access Alibaba Cloud API Gateway because ApsaraMQ for RocketMQ instances provide API services by using the OpenAPI Explorer platform, which is also called POP.</description></item>
-        /// <item><description>Access a region to manage its resources: Specify a region where you want to manage ApsaraMQ for RocketMQ resources and enter the region ID. You can call the <b>OnsRegionList</b> operation to query a region ID.</description></item>
+        /// <item><description>Connect your application to the ApsaraMQ for RocketMQ service: Select the nearest API Gateway endpoint based on the deployment region of your application and enter the corresponding <b>regionId</b>. This <b>regionId</b> is used only to connect to the Alibaba Cloud OpenAPI gateway. ApsaraMQ for RocketMQ provides API services through the Alibaba Cloud OpenAPI platform (POP).</description></item>
+        /// <item><description>Connect to the region for control operations: Specify the region where you want to manage ApsaraMQ for RocketMQ resources and enter the ID for that region. You can obtain this region ID by calling the <b>OnsRegionList</b> operation.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
-        /// OnsRegionListRequest
-        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -4549,24 +4549,21 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries regions where Message Queue for Apache RocketMQ is available.</para>
+        /// <para>Call the OnsRegionList operation to obtain a list of regions where ApsaraMQ for RocketMQ is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you use an SDK to access and manage a ApsaraMQ for RocketMQ instance, you must sequentially specify the information about two regions. You can query the information about the second region by calling the OnsRegionList operation. You must apply for a public endpoint in the following scenarios:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API that is used to manage and query resources for Alibaba Cloud services. Integrate this API only on the control plane. Do not use OpenAPI for core data links that send and receive messages. This can introduce security threats to your data links.
+        /// When you use a software development kit (SDK) to connect to ApsaraMQ for RocketMQ and perform control operations, you must specify information for two regions. The information for the second region is obtained by calling the OnsRegionList operation. The scenarios are as follows:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Connect your application to ApsaraMQ for RocketMQ: Select the nearest API gateway endpoint based on the region where your application is deployed, and enter the corresponding <b>region ID</b>. The <b>regionId</b> is used to access Alibaba Cloud API Gateway because ApsaraMQ for RocketMQ instances provide API services by using the OpenAPI Explorer platform, which is also called POP.</description></item>
-        /// <item><description>Access a region to manage its resources: Specify a region where you want to manage ApsaraMQ for RocketMQ resources and enter the region ID. You can call the <b>OnsRegionList</b> operation to query a region ID.</description></item>
+        /// <item><description>Connect your application to the ApsaraMQ for RocketMQ service: Select the nearest API Gateway endpoint based on the deployment region of your application and enter the corresponding <b>regionId</b>. This <b>regionId</b> is used only to connect to the Alibaba Cloud OpenAPI gateway. ApsaraMQ for RocketMQ provides API services through the Alibaba Cloud OpenAPI platform (POP).</description></item>
+        /// <item><description>Connect to the region for control operations: Specify the region where you want to manage ApsaraMQ for RocketMQ resources and enter the ID for that region. You can obtain this region ID by calling the <b>OnsRegionList</b> operation.</description></item>
         /// </list>
         /// </description>
         /// 
-        /// <param name="request">
-        /// OnsRegionListRequest
-        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -4594,18 +4591,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries regions where Message Queue for Apache RocketMQ is available.</para>
+        /// <para>Call the OnsRegionList operation to obtain a list of regions where ApsaraMQ for RocketMQ is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you use an SDK to access and manage a ApsaraMQ for RocketMQ instance, you must sequentially specify the information about two regions. You can query the information about the second region by calling the OnsRegionList operation. You must apply for a public endpoint in the following scenarios:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API that is used to manage and query resources for Alibaba Cloud services. Integrate this API only on the control plane. Do not use OpenAPI for core data links that send and receive messages. This can introduce security threats to your data links.
+        /// When you use a software development kit (SDK) to connect to ApsaraMQ for RocketMQ and perform control operations, you must specify information for two regions. The information for the second region is obtained by calling the OnsRegionList operation. The scenarios are as follows:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Connect your application to ApsaraMQ for RocketMQ: Select the nearest API gateway endpoint based on the region where your application is deployed, and enter the corresponding <b>region ID</b>. The <b>regionId</b> is used to access Alibaba Cloud API Gateway because ApsaraMQ for RocketMQ instances provide API services by using the OpenAPI Explorer platform, which is also called POP.</description></item>
-        /// <item><description>Access a region to manage its resources: Specify a region where you want to manage ApsaraMQ for RocketMQ resources and enter the region ID. You can call the <b>OnsRegionList</b> operation to query a region ID.</description></item>
+        /// <item><description>Connect your application to the ApsaraMQ for RocketMQ service: Select the nearest API Gateway endpoint based on the deployment region of your application and enter the corresponding <b>regionId</b>. This <b>regionId</b> is used only to connect to the Alibaba Cloud OpenAPI gateway. ApsaraMQ for RocketMQ provides API services through the Alibaba Cloud OpenAPI platform (POP).</description></item>
+        /// <item><description>Connect to the region for control operations: Specify the region where you want to manage ApsaraMQ for RocketMQ resources and enter the ID for that region. You can obtain this region ID by calling the <b>OnsRegionList</b> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4620,18 +4617,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries regions where Message Queue for Apache RocketMQ is available.</para>
+        /// <para>Call the OnsRegionList operation to obtain a list of regions where ApsaraMQ for RocketMQ is available.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you use an SDK to access and manage a ApsaraMQ for RocketMQ instance, you must sequentially specify the information about two regions. You can query the information about the second region by calling the OnsRegionList operation. You must apply for a public endpoint in the following scenarios:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API that is used to manage and query resources for Alibaba Cloud services. Integrate this API only on the control plane. Do not use OpenAPI for core data links that send and receive messages. This can introduce security threats to your data links.
+        /// When you use a software development kit (SDK) to connect to ApsaraMQ for RocketMQ and perform control operations, you must specify information for two regions. The information for the second region is obtained by calling the OnsRegionList operation. The scenarios are as follows:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Connect your application to ApsaraMQ for RocketMQ: Select the nearest API gateway endpoint based on the region where your application is deployed, and enter the corresponding <b>region ID</b>. The <b>regionId</b> is used to access Alibaba Cloud API Gateway because ApsaraMQ for RocketMQ instances provide API services by using the OpenAPI Explorer platform, which is also called POP.</description></item>
-        /// <item><description>Access a region to manage its resources: Specify a region where you want to manage ApsaraMQ for RocketMQ resources and enter the region ID. You can call the <b>OnsRegionList</b> operation to query a region ID.</description></item>
+        /// <item><description>Connect your application to the ApsaraMQ for RocketMQ service: Select the nearest API Gateway endpoint based on the deployment region of your application and enter the corresponding <b>regionId</b>. This <b>regionId</b> is used only to connect to the Alibaba Cloud OpenAPI gateway. ApsaraMQ for RocketMQ provides API services through the Alibaba Cloud OpenAPI platform (POP).</description></item>
+        /// <item><description>Connect to the region for control operations: Specify the region where you want to manage ApsaraMQ for RocketMQ resources and enter the ID for that region. You can obtain this region ID by calling the <b>OnsRegionList</b> operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4646,14 +4643,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a topic.</para>
+        /// <para>You can call the OnsTopicCreate operation to create a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you want to release a new application or expand your business, you can call this operation to create a topic based on your business requirements.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud resources. Integrate OpenAPI for management purposes only. Do not use it for core data links that send and receive messages because this can threaten the security of your data links.
+        /// You can call this operation to create a topic for a new application or business extension.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4708,14 +4705,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a topic.</para>
+        /// <para>You can call the OnsTopicCreate operation to create a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you want to release a new application or expand your business, you can call this operation to create a topic based on your business requirements.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud resources. Integrate OpenAPI for management purposes only. Do not use it for core data links that send and receive messages because this can threaten the security of your data links.
+        /// You can call this operation to create a topic for a new application or business extension.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4770,14 +4767,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a topic.</para>
+        /// <para>You can call the OnsTopicCreate operation to create a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you want to release a new application or expand your business, you can call this operation to create a topic based on your business requirements.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud resources. Integrate OpenAPI for management purposes only. Do not use it for core data links that send and receive messages because this can threaten the security of your data links.
+        /// You can call this operation to create a topic for a new application or business extension.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4796,14 +4793,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a topic.</para>
+        /// <para>You can call the OnsTopicCreate operation to create a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// When you want to release a new application or expand your business, you can call this operation to create a topic based on your business requirements.</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a management API. You can use it to manage and query Alibaba Cloud resources. Integrate OpenAPI for management purposes only. Do not use it for core data links that send and receive messages because this can threaten the security of your data links.
+        /// You can call this operation to create a topic for a new application or business extension.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4822,14 +4819,17 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a topic.</para>
+        /// <para>Deletes a specified topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur. - After you delete the topic, the publishing and subscription relationships that are constructed based on the topic are cleared. Exercise caution when you call this operation.
-        /// You can call this operation to delete a topic when you need to reclaim the resources from the topic. For example, after an application is brought offline, you can delete the topics that are used for the application. After you delete a topic, the backend of ApsaraMQ for RocketMQ reclaims the resources from the topic. The system requires a long period of time to reclaim the resources. After you delete a topic, we recommend that you do not create a topic that uses the same name as the deleted topic within a short period of time. If the system fails to delete the specified topic, troubleshoot the issue based on the error code.</para>
+        /// <para>Notice: 
+        /// \- Alibaba Cloud OpenAPI is a control plane API used to manage and query resources of Alibaba Cloud services. Integrate this API only on the control plane. Do not use OpenAPI in the core data link for sending and receiving messages. This can create threats to your data link.
+        /// \- Deleting a topic also deletes all of its subscription relationships. Call this operation with caution.
+        /// This operation is typically used for resource revocation, such as when an application is unpublished.
+        /// When a topic is deleted, its resources are revoked in the background. This process is slow. Do not immediately recreate a topic after deleting it. If the deletion fails, handle the error based on the error code.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4876,14 +4876,17 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a topic.</para>
+        /// <para>Deletes a specified topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur. - After you delete the topic, the publishing and subscription relationships that are constructed based on the topic are cleared. Exercise caution when you call this operation.
-        /// You can call this operation to delete a topic when you need to reclaim the resources from the topic. For example, after an application is brought offline, you can delete the topics that are used for the application. After you delete a topic, the backend of ApsaraMQ for RocketMQ reclaims the resources from the topic. The system requires a long period of time to reclaim the resources. After you delete a topic, we recommend that you do not create a topic that uses the same name as the deleted topic within a short period of time. If the system fails to delete the specified topic, troubleshoot the issue based on the error code.</para>
+        /// <para>Notice: 
+        /// \- Alibaba Cloud OpenAPI is a control plane API used to manage and query resources of Alibaba Cloud services. Integrate this API only on the control plane. Do not use OpenAPI in the core data link for sending and receiving messages. This can create threats to your data link.
+        /// \- Deleting a topic also deletes all of its subscription relationships. Call this operation with caution.
+        /// This operation is typically used for resource revocation, such as when an application is unpublished.
+        /// When a topic is deleted, its resources are revoked in the background. This process is slow. Do not immediately recreate a topic after deleting it. If the deletion fails, handle the error based on the error code.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4930,14 +4933,17 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a topic.</para>
+        /// <para>Deletes a specified topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur. - After you delete the topic, the publishing and subscription relationships that are constructed based on the topic are cleared. Exercise caution when you call this operation.
-        /// You can call this operation to delete a topic when you need to reclaim the resources from the topic. For example, after an application is brought offline, you can delete the topics that are used for the application. After you delete a topic, the backend of ApsaraMQ for RocketMQ reclaims the resources from the topic. The system requires a long period of time to reclaim the resources. After you delete a topic, we recommend that you do not create a topic that uses the same name as the deleted topic within a short period of time. If the system fails to delete the specified topic, troubleshoot the issue based on the error code.</para>
+        /// <para>Notice: 
+        /// \- Alibaba Cloud OpenAPI is a control plane API used to manage and query resources of Alibaba Cloud services. Integrate this API only on the control plane. Do not use OpenAPI in the core data link for sending and receiving messages. This can create threats to your data link.
+        /// \- Deleting a topic also deletes all of its subscription relationships. Call this operation with caution.
+        /// This operation is typically used for resource revocation, such as when an application is unpublished.
+        /// When a topic is deleted, its resources are revoked in the background. This process is slow. Do not immediately recreate a topic after deleting it. If the deletion fails, handle the error based on the error code.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4956,14 +4962,17 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a topic.</para>
+        /// <para>Deletes a specified topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur. - After you delete the topic, the publishing and subscription relationships that are constructed based on the topic are cleared. Exercise caution when you call this operation.
-        /// You can call this operation to delete a topic when you need to reclaim the resources from the topic. For example, after an application is brought offline, you can delete the topics that are used for the application. After you delete a topic, the backend of ApsaraMQ for RocketMQ reclaims the resources from the topic. The system requires a long period of time to reclaim the resources. After you delete a topic, we recommend that you do not create a topic that uses the same name as the deleted topic within a short period of time. If the system fails to delete the specified topic, troubleshoot the issue based on the error code.</para>
+        /// <para>Notice: 
+        /// \- Alibaba Cloud OpenAPI is a control plane API used to manage and query resources of Alibaba Cloud services. Integrate this API only on the control plane. Do not use OpenAPI in the core data link for sending and receiving messages. This can create threats to your data link.
+        /// \- Deleting a topic also deletes all of its subscription relationships. Call this operation with caution.
+        /// This operation is typically used for resource revocation, such as when an application is unpublished.
+        /// When a topic is deleted, its resources are revoked in the background. This process is slow. Do not immediately recreate a topic after deleting it. If the deletion fails, handle the error based on the error code.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4982,14 +4991,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about topics that belong to the current account.</para>
+        /// <para>Queries a list of all topics within the account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation returns the basic information about topics and does not return the details of topics.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.This operation is generally used to generate a resource list and does not query specific information.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5010,6 +5018,14 @@ namespace AlibabaCloud.SDK.Ons20190214
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
             {
@@ -5040,14 +5056,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about topics that belong to the current account.</para>
+        /// <para>Queries a list of all topics within the account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation returns the basic information about topics and does not return the details of topics.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.This operation is generally used to generate a resource list and does not query specific information.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5068,6 +5083,14 @@ namespace AlibabaCloud.SDK.Ons20190214
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
             {
                 query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Tag))
             {
@@ -5098,14 +5121,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about topics that belong to the current account.</para>
+        /// <para>Queries a list of all topics within the account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation returns the basic information about topics and does not return the details of topics.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.This operation is generally used to generate a resource list and does not query specific information.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5124,14 +5146,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about topics that belong to the current account.</para>
+        /// <para>Queries a list of all topics within the account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// This operation returns the basic information about topics and does not return the details of topics.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.This operation is generally used to generate a resource list and does not query specific information.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5150,14 +5171,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the total number of messages in a topic and the status of the topic.</para>
+        /// <para>Queries the total number of messages and the status of the current topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can determine the resource usage of a topic based on the information that is returned by this operation. The returned information includes the total number of messages in the topic and the most recent point in time when a message was published to the topic.</para>
+        /// <para>Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.This operation is generally used to determine the usage of topic resources. The response returned after you invoke this operation includes the total number of messages for the topic on the current server and the time when the last message was written.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5204,14 +5224,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the total number of messages in a topic and the status of the topic.</para>
+        /// <para>Queries the total number of messages and the status of the current topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can determine the resource usage of a topic based on the information that is returned by this operation. The returned information includes the total number of messages in the topic and the most recent point in time when a message was published to the topic.</para>
+        /// <para>Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.This operation is generally used to determine the usage of topic resources. The response returned after you invoke this operation includes the total number of messages for the topic on the current server and the time when the last message was written.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5258,14 +5277,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the total number of messages in a topic and the status of the topic.</para>
+        /// <para>Queries the total number of messages and the status of the current topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can determine the resource usage of a topic based on the information that is returned by this operation. The returned information includes the total number of messages in the topic and the most recent point in time when a message was published to the topic.</para>
+        /// <para>Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.This operation is generally used to determine the usage of topic resources. The response returned after you invoke this operation includes the total number of messages for the topic on the current server and the time when the last message was written.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5284,14 +5302,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the total number of messages in a topic and the status of the topic.</para>
+        /// <para>Queries the total number of messages and the status of the current topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can determine the resource usage of a topic based on the information that is returned by this operation. The returned information includes the total number of messages in the topic and the most recent point in time when a message was published to the topic.</para>
+        /// <para>Notice: The OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the link.This operation is generally used to determine the usage of topic resources. The response returned after you invoke this operation includes the total number of messages for the topic on the current server and the time when the last message was written.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5310,14 +5327,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the online consumer groups that subscribe to a specified topic.</para>
+        /// <para>Queries the online consumer groups that subscribe to a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the online consumer groups that subscribe to a specified topic. If all consumers in a group are offline, the information about the group is not returned.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</notice> This operation queries the subscription relationship between a group and a topic. If the consumer instance corresponding to the group ID is offline, no data is returned.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5364,14 +5380,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the online consumer groups that subscribe to a specified topic.</para>
+        /// <para>Queries the online consumer groups that subscribe to a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the online consumer groups that subscribe to a specified topic. If all consumers in a group are offline, the information about the group is not returned.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</notice> This operation queries the subscription relationship between a group and a topic. If the consumer instance corresponding to the group ID is offline, no data is returned.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5418,14 +5433,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the online consumer groups that subscribe to a specified topic.</para>
+        /// <para>Queries the online consumer groups that subscribe to a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the online consumer groups that subscribe to a specified topic. If all consumers in a group are offline, the information about the group is not returned.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</notice> This operation queries the subscription relationship between a group and a topic. If the consumer instance corresponding to the group ID is offline, no data is returned.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5444,14 +5458,13 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the online consumer groups that subscribe to a specified topic.</para>
+        /// <para>Queries the online consumer groups that subscribe to a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the online consumer groups that subscribe to a specified topic. If all consumers in a group are offline, the information about the group is not returned.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management API operations used to manage and query resources of Alibaba Cloud services. Integrate these API operations only into management workflows. Do not rely on OpenAPI operations in the core data link for message sending and receiving. Otherwise, risks may occur in the workflows.</notice> This operation queries the subscription relationship between a group and a topic. If the consumer instance corresponding to the group ID is offline, no data is returned.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5474,14 +5487,13 @@ namespace AlibabaCloud.SDK.Ons20190214
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the read/write mode for a specified topic.</para>
+        /// <para>Calls the OnsTopicUpdate operation to configure the read and write mode of a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to forbid read or write operations on a specific topic.</para>
+        /// <para>Notice: The OpenAPI provided by Alibaba Cloud is a management API used to manage and query resources of Alibaba Cloud services. It is only recommended for integration in management scenarios. Do not rely on OpenAPI in the core data path of message sending and receiving. Otherwise, risks may be introduced to the link.This operation is generally used in scenarios where read or write operations are prohibited.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5538,14 +5550,13 @@ namespace AlibabaCloud.SDK.Ons20190214
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the read/write mode for a specified topic.</para>
+        /// <para>Calls the OnsTopicUpdate operation to configure the read and write mode of a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to forbid read or write operations on a specific topic.</para>
+        /// <para>Notice: The OpenAPI provided by Alibaba Cloud is a management API used to manage and query resources of Alibaba Cloud services. It is only recommended for integration in management scenarios. Do not rely on OpenAPI in the core data path of message sending and receiving. Otherwise, risks may be introduced to the link.This operation is generally used in scenarios where read or write operations are prohibited.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5602,14 +5613,13 @@ namespace AlibabaCloud.SDK.Ons20190214
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the read/write mode for a specified topic.</para>
+        /// <para>Calls the OnsTopicUpdate operation to configure the read and write mode of a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to forbid read or write operations on a specific topic.</para>
+        /// <para>Notice: The OpenAPI provided by Alibaba Cloud is a management API used to manage and query resources of Alibaba Cloud services. It is only recommended for integration in management scenarios. Do not rely on OpenAPI in the core data path of message sending and receiving. Otherwise, risks may be introduced to the link.This operation is generally used in scenarios where read or write operations are prohibited.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5634,14 +5644,13 @@ namespace AlibabaCloud.SDK.Ons20190214
         /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the read/write mode for a specified topic.</para>
+        /// <para>Calls the OnsTopicUpdate operation to configure the read and write mode of a topic.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to forbid read or write operations on a specific topic.</para>
+        /// <para>Notice: The OpenAPI provided by Alibaba Cloud is a management API used to manage and query resources of Alibaba Cloud services. It is only recommended for integration in management scenarios. Do not rely on OpenAPI in the core data path of message sending and receiving. Otherwise, risks may be introduced to the link.This operation is generally used in scenarios where read or write operations are prohibited.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5662,17 +5671,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The tracing results are queried by specifying the ID of a trace query task.</para>
+        /// <para>Fetches the results of a message trace query task using its task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a management API. Use it to manage and query resources for Alibaba Cloud services. Integrate this API for management purposes only. Do not use this API on the core data link for sending and receiving messages because this can create threats to your data link.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation to query the details of the trace of a message, you must create a task to query the trace of the message based on the message ID or message key and obtain the task ID. Then, you can call this operation to query the details of the message trace based on the task ID. You can call the <a href="https://help.aliyun.com/document_detail/445322.html">OnsTraceQueryByMsgId</a> operation or the <a href="https://help.aliyun.com/document_detail/445324.html">OnsTraceQueryByMsgKey</a> operation to create a task to query the trace of the message and obtain the task ID from the <b>QueryId</b> response parameter.</description></item>
-        /// <item><description>A trace query task is time-consuming. If you call this operation to query the details immediately after you create a trace query task, the results may be empty. In this case, we recommend that you try again later.</description></item>
+        /// <item><description>After you create a message trace query task by calling the <a href="https://help.aliyun.com/document_detail/445322.html">OnsTraceQueryByMsgId</a> or <a href="https://help.aliyun.com/document_detail/445324.html">OnsTraceQueryByMsgKey</a> operation, you receive a task ID. You can then call this operation to retrieve the details of the message trace. The task ID is the <b>QueryId</b> that is returned by the creation operation.</description></item>
+        /// <item><description>Message trace query tasks are time-consuming. If you call this operation immediately after creating a task, the query may return an empty result. If this occurs, wait for a short period and then retry the call.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5723,17 +5733,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The tracing results are queried by specifying the ID of a trace query task.</para>
+        /// <para>Fetches the results of a message trace query task using its task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a management API. Use it to manage and query resources for Alibaba Cloud services. Integrate this API for management purposes only. Do not use this API on the core data link for sending and receiving messages because this can create threats to your data link.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation to query the details of the trace of a message, you must create a task to query the trace of the message based on the message ID or message key and obtain the task ID. Then, you can call this operation to query the details of the message trace based on the task ID. You can call the <a href="https://help.aliyun.com/document_detail/445322.html">OnsTraceQueryByMsgId</a> operation or the <a href="https://help.aliyun.com/document_detail/445324.html">OnsTraceQueryByMsgKey</a> operation to create a task to query the trace of the message and obtain the task ID from the <b>QueryId</b> response parameter.</description></item>
-        /// <item><description>A trace query task is time-consuming. If you call this operation to query the details immediately after you create a trace query task, the results may be empty. In this case, we recommend that you try again later.</description></item>
+        /// <item><description>After you create a message trace query task by calling the <a href="https://help.aliyun.com/document_detail/445322.html">OnsTraceQueryByMsgId</a> or <a href="https://help.aliyun.com/document_detail/445324.html">OnsTraceQueryByMsgKey</a> operation, you receive a task ID. You can then call this operation to retrieve the details of the message trace. The task ID is the <b>QueryId</b> that is returned by the creation operation.</description></item>
+        /// <item><description>Message trace query tasks are time-consuming. If you call this operation immediately after creating a task, the query may return an empty result. If this occurs, wait for a short period and then retry the call.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5784,17 +5795,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The tracing results are queried by specifying the ID of a trace query task.</para>
+        /// <para>Fetches the results of a message trace query task using its task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a management API. Use it to manage and query resources for Alibaba Cloud services. Integrate this API for management purposes only. Do not use this API on the core data link for sending and receiving messages because this can create threats to your data link.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation to query the details of the trace of a message, you must create a task to query the trace of the message based on the message ID or message key and obtain the task ID. Then, you can call this operation to query the details of the message trace based on the task ID. You can call the <a href="https://help.aliyun.com/document_detail/445322.html">OnsTraceQueryByMsgId</a> operation or the <a href="https://help.aliyun.com/document_detail/445324.html">OnsTraceQueryByMsgKey</a> operation to create a task to query the trace of the message and obtain the task ID from the <b>QueryId</b> response parameter.</description></item>
-        /// <item><description>A trace query task is time-consuming. If you call this operation to query the details immediately after you create a trace query task, the results may be empty. In this case, we recommend that you try again later.</description></item>
+        /// <item><description>After you create a message trace query task by calling the <a href="https://help.aliyun.com/document_detail/445322.html">OnsTraceQueryByMsgId</a> or <a href="https://help.aliyun.com/document_detail/445324.html">OnsTraceQueryByMsgKey</a> operation, you receive a task ID. You can then call this operation to retrieve the details of the message trace. The task ID is the <b>QueryId</b> that is returned by the creation operation.</description></item>
+        /// <item><description>Message trace query tasks are time-consuming. If you call this operation immediately after creating a task, the query may return an empty result. If this occurs, wait for a short period and then retry the call.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5813,17 +5825,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The tracing results are queried by specifying the ID of a trace query task.</para>
+        /// <para>Fetches the results of a message trace query task using its task ID.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a management API. Use it to manage and query resources for Alibaba Cloud services. Integrate this API for management purposes only. Do not use this API on the core data link for sending and receiving messages because this can create threats to your data link.</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation to query the details of the trace of a message, you must create a task to query the trace of the message based on the message ID or message key and obtain the task ID. Then, you can call this operation to query the details of the message trace based on the task ID. You can call the <a href="https://help.aliyun.com/document_detail/445322.html">OnsTraceQueryByMsgId</a> operation or the <a href="https://help.aliyun.com/document_detail/445324.html">OnsTraceQueryByMsgKey</a> operation to create a task to query the trace of the message and obtain the task ID from the <b>QueryId</b> response parameter.</description></item>
-        /// <item><description>A trace query task is time-consuming. If you call this operation to query the details immediately after you create a trace query task, the results may be empty. In this case, we recommend that you try again later.</description></item>
+        /// <item><description>After you create a message trace query task by calling the <a href="https://help.aliyun.com/document_detail/445322.html">OnsTraceQueryByMsgId</a> or <a href="https://help.aliyun.com/document_detail/445324.html">OnsTraceQueryByMsgKey</a> operation, you receive a task ID. You can then call this operation to retrieve the details of the message trace. The task ID is the <b>QueryId</b> that is returned by the creation operation.</description></item>
+        /// <item><description>Message trace query tasks are time-consuming. If you call this operation immediately after creating a task, the query may return an empty result. If this occurs, wait for a short period and then retry the call.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5842,14 +5855,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to query the trace of a message based on the message ID and the name of the topic in which the message is stored. The task ID is returned.</para>
+        /// <para>Creates a trace query task based on a topic and a message ID, and returns the task ID. You can then call the OnsTraceGetResult operation with the returned task ID to retrieve the detailed message trace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// If you want to query the trace of a message based on the message ID, you can call this operation to create a query task. After you obtain the task ID, you can call the <a href="https://help.aliyun.com/document_detail/59832.html">OnsTraceGetResult</a> operation to query the details of the message trace based on the task ID.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI are control-plane APIs for managing and querying Alibaba Cloud service resources. Integrate these APIs only on the control plane. Do not use OpenAPI in the core data link for sending and receiving messages because this can introduce threats to your data link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5908,14 +5921,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to query the trace of a message based on the message ID and the name of the topic in which the message is stored. The task ID is returned.</para>
+        /// <para>Creates a trace query task based on a topic and a message ID, and returns the task ID. You can then call the OnsTraceGetResult operation with the returned task ID to retrieve the detailed message trace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// If you want to query the trace of a message based on the message ID, you can call this operation to create a query task. After you obtain the task ID, you can call the <a href="https://help.aliyun.com/document_detail/59832.html">OnsTraceGetResult</a> operation to query the details of the message trace based on the task ID.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI are control-plane APIs for managing and querying Alibaba Cloud service resources. Integrate these APIs only on the control plane. Do not use OpenAPI in the core data link for sending and receiving messages because this can introduce threats to your data link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5974,14 +5987,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to query the trace of a message based on the message ID and the name of the topic in which the message is stored. The task ID is returned.</para>
+        /// <para>Creates a trace query task based on a topic and a message ID, and returns the task ID. You can then call the OnsTraceGetResult operation with the returned task ID to retrieve the detailed message trace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// If you want to query the trace of a message based on the message ID, you can call this operation to create a query task. After you obtain the task ID, you can call the <a href="https://help.aliyun.com/document_detail/59832.html">OnsTraceGetResult</a> operation to query the details of the message trace based on the task ID.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI are control-plane APIs for managing and querying Alibaba Cloud service resources. Integrate these APIs only on the control plane. Do not use OpenAPI in the core data link for sending and receiving messages because this can introduce threats to your data link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6000,14 +6013,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a task to query the trace of a message based on the message ID and the name of the topic in which the message is stored. The task ID is returned.</para>
+        /// <para>Creates a trace query task based on a topic and a message ID, and returns the task ID. You can then call the OnsTraceGetResult operation with the returned task ID to retrieve the detailed message trace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// If you want to query the trace of a message based on the message ID, you can call this operation to create a query task. After you obtain the task ID, you can call the <a href="https://help.aliyun.com/document_detail/59832.html">OnsTraceGetResult</a> operation to query the details of the message trace based on the task ID.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI are control-plane APIs for managing and querying Alibaba Cloud service resources. Integrate these APIs only on the control plane. Do not use OpenAPI in the core data link for sending and receiving messages because this can introduce threats to your data link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6026,14 +6039,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trace query task based on the topic name and message key and obtains the ID of the query task.</para>
+        /// <para>Creates a trace query task based on a topic name and a message key and returns the ID of the query task. You must then call the OnsTraceGetResult operation and pass the returned query task ID to retrieve the detailed results of the message trace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// If you want to query the trace of a message based on the message key that you obtained, you can call this operation to create a query task. After you obtain the task ID, you can call the OnsTraceGetResult operation to query the details of the message trace based on the task ID.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a control plane API used to manage and query resources for Alibaba Cloud services. Use this API for control plane integration only. Do not use OpenAPI in the core data link to send or receive messages. Otherwise, this may introduce threats to the data link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6092,14 +6105,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trace query task based on the topic name and message key and obtains the ID of the query task.</para>
+        /// <para>Creates a trace query task based on a topic name and a message key and returns the ID of the query task. You must then call the OnsTraceGetResult operation and pass the returned query task ID to retrieve the detailed results of the message trace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// If you want to query the trace of a message based on the message key that you obtained, you can call this operation to create a query task. After you obtain the task ID, you can call the OnsTraceGetResult operation to query the details of the message trace based on the task ID.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a control plane API used to manage and query resources for Alibaba Cloud services. Use this API for control plane integration only. Do not use OpenAPI in the core data link to send or receive messages. Otherwise, this may introduce threats to the data link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6158,14 +6171,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trace query task based on the topic name and message key and obtains the ID of the query task.</para>
+        /// <para>Creates a trace query task based on a topic name and a message key and returns the ID of the query task. You must then call the OnsTraceGetResult operation and pass the returned query task ID to retrieve the detailed results of the message trace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// If you want to query the trace of a message based on the message key that you obtained, you can call this operation to create a query task. After you obtain the task ID, you can call the OnsTraceGetResult operation to query the details of the message trace based on the task ID.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a control plane API used to manage and query resources for Alibaba Cloud services. Use this API for control plane integration only. Do not use OpenAPI in the core data link to send or receive messages. Otherwise, this may introduce threats to the data link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6184,14 +6197,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a trace query task based on the topic name and message key and obtains the ID of the query task.</para>
+        /// <para>Creates a trace query task based on a topic name and a message key and returns the ID of the query task. You must then call the OnsTraceGetResult operation and pass the returned query task ID to retrieve the detailed results of the message trace.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// If you want to query the trace of a message based on the message key that you obtained, you can call this operation to create a query task. After you obtain the task ID, you can call the OnsTraceGetResult operation to query the details of the message trace based on the task ID.</para>
+        /// <para>Notice: 
+        /// The OpenAPI provided by Alibaba Cloud is a control plane API used to manage and query resources for Alibaba Cloud services. Use this API for control plane integration only. Do not use OpenAPI in the core data link to send or receive messages. Otherwise, this may introduce threats to the data link.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6210,19 +6223,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics about messages that are consumed by a consumer group within a specific period of time.</para>
+        /// <para>Queries the message consumption statistics for a specified group ID over a period of time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the following statistics that are collected in a production environment:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API used to manage and query resources of Alibaba Cloud services. You can integrate OpenAPI only on the control plane. Do not use OpenAPI for the core data link of message sending and receiving because this can pose a threat to the link.When you generate consumption data reports in a production environment, you can use this operation to query the following statistics for a specified group ID over a period of time:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The number of messages that are consumed during each sampling period</description></item>
-        /// <item><description>The transactions per second (TPS) for message consumption during each sampling period
-        /// If your application consumes a small number of messages and does not consume messages at specific intervals, we recommend that you query the number of messages that are consumed during each sampling period because the statistics of TPS may not show a clear change trend.</description></item>
+        /// <item><description>A statistical curve of the total number of consumed messages</description></item>
+        /// <item><description>A statistical curve of the Transaction Per Second (TPS) for message consumption
+        /// If your application has a small and uneven volume of messages, querying by TPS may not return meaningful data. In this case, you can query the total number of consumed messages.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6289,19 +6301,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics about messages that are consumed by a consumer group within a specific period of time.</para>
+        /// <para>Queries the message consumption statistics for a specified group ID over a period of time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the following statistics that are collected in a production environment:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API used to manage and query resources of Alibaba Cloud services. You can integrate OpenAPI only on the control plane. Do not use OpenAPI for the core data link of message sending and receiving because this can pose a threat to the link.When you generate consumption data reports in a production environment, you can use this operation to query the following statistics for a specified group ID over a period of time:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The number of messages that are consumed during each sampling period</description></item>
-        /// <item><description>The transactions per second (TPS) for message consumption during each sampling period
-        /// If your application consumes a small number of messages and does not consume messages at specific intervals, we recommend that you query the number of messages that are consumed during each sampling period because the statistics of TPS may not show a clear change trend.</description></item>
+        /// <item><description>A statistical curve of the total number of consumed messages</description></item>
+        /// <item><description>A statistical curve of the Transaction Per Second (TPS) for message consumption
+        /// If your application has a small and uneven volume of messages, querying by TPS may not return meaningful data. In this case, you can query the total number of consumed messages.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6368,19 +6379,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics about messages that are consumed by a consumer group within a specific period of time.</para>
+        /// <para>Queries the message consumption statistics for a specified group ID over a period of time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the following statistics that are collected in a production environment:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API used to manage and query resources of Alibaba Cloud services. You can integrate OpenAPI only on the control plane. Do not use OpenAPI for the core data link of message sending and receiving because this can pose a threat to the link.When you generate consumption data reports in a production environment, you can use this operation to query the following statistics for a specified group ID over a period of time:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The number of messages that are consumed during each sampling period</description></item>
-        /// <item><description>The transactions per second (TPS) for message consumption during each sampling period
-        /// If your application consumes a small number of messages and does not consume messages at specific intervals, we recommend that you query the number of messages that are consumed during each sampling period because the statistics of TPS may not show a clear change trend.</description></item>
+        /// <item><description>A statistical curve of the total number of consumed messages</description></item>
+        /// <item><description>A statistical curve of the Transaction Per Second (TPS) for message consumption
+        /// If your application has a small and uneven volume of messages, querying by TPS may not return meaningful data. In this case, you can query the total number of consumed messages.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6399,19 +6409,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics about messages that are consumed by a consumer group within a specific period of time.</para>
+        /// <para>Queries the message consumption statistics for a specified group ID over a period of time.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para> API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation to query the following statistics that are collected in a production environment:</para>
+        /// <para>Notice: Alibaba Cloud OpenAPI is a control plane API used to manage and query resources of Alibaba Cloud services. You can integrate OpenAPI only on the control plane. Do not use OpenAPI for the core data link of message sending and receiving because this can pose a threat to the link.When you generate consumption data reports in a production environment, you can use this operation to query the following statistics for a specified group ID over a period of time:</para>
         /// </remarks>
         /// <list type="bullet">
-        /// <item><description>The number of messages that are consumed during each sampling period</description></item>
-        /// <item><description>The transactions per second (TPS) for message consumption during each sampling period
-        /// If your application consumes a small number of messages and does not consume messages at specific intervals, we recommend that you query the number of messages that are consumed during each sampling period because the statistics of TPS may not show a clear change trend.</description></item>
+        /// <item><description>A statistical curve of the total number of consumed messages</description></item>
+        /// <item><description>A statistical curve of the Transaction Per Second (TPS) for message consumption
+        /// If your application has a small and uneven volume of messages, querying by TPS may not return meaningful data. In this case, you can query the total number of consumed messages.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6626,21 +6635,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates Message Queue for Apache RocketMQ.</para>
+        /// <para>Invokes the OpenOnsService operation to activate the ApsaraMQ for RocketMQ service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation the first time you use ApsaraMQ for RocketMQ. You can use ApsaraMQ for RocketMQ only after the service is activated.
-        /// The ApsaraMQ for RocketMQ service can be activated only in the China (Hangzhou) region. Service activation is not billed.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Integrate them only in management systems. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur.
+        /// This operation is used when you use ApsaraMQ for RocketMQ for the first time. You can use ApsaraMQ for RocketMQ only after you activate the service.
+        /// Currently, you can activate the ApsaraMQ for RocketMQ service only in the China (Hangzhou) region. No billing fees are incurred for activating the service.</para>
         /// </remarks>
         /// </description>
         /// 
-        /// <param name="request">
-        /// OpenOnsServiceRequest
-        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -6668,21 +6674,18 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates Message Queue for Apache RocketMQ.</para>
+        /// <para>Invokes the OpenOnsService operation to activate the ApsaraMQ for RocketMQ service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation the first time you use ApsaraMQ for RocketMQ. You can use ApsaraMQ for RocketMQ only after the service is activated.
-        /// The ApsaraMQ for RocketMQ service can be activated only in the China (Hangzhou) region. Service activation is not billed.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Integrate them only in management systems. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur.
+        /// This operation is used when you use ApsaraMQ for RocketMQ for the first time. You can use ApsaraMQ for RocketMQ only after you activate the service.
+        /// Currently, you can activate the ApsaraMQ for RocketMQ service only in the China (Hangzhou) region. No billing fees are incurred for activating the service.</para>
         /// </remarks>
         /// </description>
         /// 
-        /// <param name="request">
-        /// OpenOnsServiceRequest
-        /// </param>
         /// <param name="runtime">
         /// runtime options for this request RuntimeOptions
         /// </param>
@@ -6710,15 +6713,15 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates Message Queue for Apache RocketMQ.</para>
+        /// <para>Invokes the OpenOnsService operation to activate the ApsaraMQ for RocketMQ service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation the first time you use ApsaraMQ for RocketMQ. You can use ApsaraMQ for RocketMQ only after the service is activated.
-        /// The ApsaraMQ for RocketMQ service can be activated only in the China (Hangzhou) region. Service activation is not billed.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Integrate them only in management systems. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur.
+        /// This operation is used when you use ApsaraMQ for RocketMQ for the first time. You can use ApsaraMQ for RocketMQ only after you activate the service.
+        /// Currently, you can activate the ApsaraMQ for RocketMQ service only in the China (Hangzhou) region. No billing fees are incurred for activating the service.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6733,15 +6736,15 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Activates Message Queue for Apache RocketMQ.</para>
+        /// <para>Invokes the OpenOnsService operation to activate the ApsaraMQ for RocketMQ service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.
-        /// You can call this operation the first time you use ApsaraMQ for RocketMQ. You can use ApsaraMQ for RocketMQ only after the service is activated.
-        /// The ApsaraMQ for RocketMQ service can be activated only in the China (Hangzhou) region. Service activation is not billed.</para>
+        /// <para>Notice: OpenAPI operations provided by Alibaba Cloud are management APIs used to manage and query Alibaba Cloud service resources. Integrate them only in management systems. Do not rely on OpenAPI operations in core data links for message sending and receiving. Otherwise, risks may occur.
+        /// This operation is used when you use ApsaraMQ for RocketMQ for the first time. You can use ApsaraMQ for RocketMQ only after you activate the service.
+        /// Currently, you can activate the ApsaraMQ for RocketMQ service only in the China (Hangzhou) region. No billing fees are incurred for activating the service.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6932,13 +6935,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches tags from a specified resource and deletes the tags.</para>
+        /// <para>You can call UntagResources to detach and delete tags from resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a control-plane API. You can use it to manage and query Alibaba Cloud service resources. Integrate OpenAPI on the control plane only. Do not use OpenAPI for core data links that send and receive messages because this can introduce threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -6997,13 +7001,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches tags from a specified resource and deletes the tags.</para>
+        /// <para>You can call UntagResources to detach and delete tags from resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a control-plane API. You can use it to manage and query Alibaba Cloud service resources. Integrate OpenAPI on the control plane only. Do not use OpenAPI for core data links that send and receive messages because this can introduce threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7062,13 +7067,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches tags from a specified resource and deletes the tags.</para>
+        /// <para>You can call UntagResources to detach and delete tags from resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a control-plane API. You can use it to manage and query Alibaba Cloud service resources. Integrate OpenAPI on the control plane only. Do not use OpenAPI for core data links that send and receive messages because this can introduce threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -7087,13 +7093,14 @@ namespace AlibabaCloud.SDK.Ons20190214
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Detaches tags from a specified resource and deletes the tags.</para>
+        /// <para>You can call UntagResources to detach and delete tags from resources.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>API operations provided by Alibaba Cloud are used to manage and query resources of Alibaba Cloud services. We recommend that you integrate these API operations only in management systems. Do not use these API operations in the core system of messaging services. Otherwise, system risks may occur.</para>
+        /// <para>Notice: 
+        /// Alibaba Cloud OpenAPI is a control-plane API. You can use it to manage and query Alibaba Cloud service resources. Integrate OpenAPI on the control plane only. Do not use OpenAPI for core data links that send and receive messages because this can introduce threats to your data links.</para>
         /// </remarks>
         /// </description>
         /// 

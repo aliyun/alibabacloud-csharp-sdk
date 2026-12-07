@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTopicUpdateRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance to which the topic belongs.</para>
+        /// <para>The ID of the instance to which the topic that you want to configure belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The read/write mode that you want to configure for the topic. Valid values:</para>
+        /// <para>The read and write mode of the topic. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>6</b>: Both read and write operations are allowed.</description></item>
-        /// <item><description><b>4</b>: Write operations are forbidden.</description></item>
-        /// <item><description><b>2</b>: Read operations are forbidden.</description></item>
+        /// <item><description><b>6</b>: Both read and write operations are supported.</description></item>
+        /// <item><description><b>4</b>: Write operations are prohibited.</description></item>
+        /// <item><description><b>2</b>: Read operations are prohibited.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public int? Perm { get; set; }
 
         /// <summary>
-        /// <para>The name of the topic that you want to manage.</para>
+        /// <para>The name of the topic that you want to configure.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

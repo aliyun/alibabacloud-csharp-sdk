@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsGroupSubDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the consumer group that you want to query.</para>
+        /// <para>The ID of the group to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to which the consumer group you want to query belongs.</para>
+        /// <para>The instance ID to which the group ID to query belongs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

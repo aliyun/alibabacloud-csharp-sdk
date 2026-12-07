@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsInstanceBaseInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance that you want to query.</para>
+        /// <para>The ID of the instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

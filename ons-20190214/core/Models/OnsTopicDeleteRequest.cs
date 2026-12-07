@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTopicDeleteRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance to which the topic you want to delete belongs.</para>
+        /// <para>The ID of the instance that contains the topic to delete.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_188077086902****_BXSuW61e</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the topic that you want to delete.</para>
+        /// <para>The topic to delete.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTopicListRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance that contains the topics you want to query.</para>
+        /// <para>The instance ID corresponding to the topic list to retrieve.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_188077086902****_BXSuW61e</para>
@@ -20,17 +20,37 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The list of tags that are attached to the topic. A maximum of 20 tags can be included in the list.</para>
+        /// <para>The maximum number of entries to return on each page. Valid values: 1 to 1000. If you do not specify this parameter, all data is returned without pagination, which is compatible with legacy calls. If you specify this parameter, pagination is enabled.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>10</para>
+        /// </summary>
+        [NameInMap("MaxResults")]
+        [Validation(Required=false)]
+        public int? MaxResults { get; set; }
+
+        /// <summary>
+        /// <para>The next token returned from the previous call. Do not specify this parameter for the first query. This parameter must be specified together with MaxResults. If you specify only this parameter, a parameter error is reported.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>FFmyTO70tTpLG6I3FmYAXG****</para>
+        /// </summary>
+        [NameInMap("NextToken")]
+        [Validation(Required=false)]
+        public string NextToken { get; set; }
+
+        /// <summary>
+        /// <para>The list of tags bound to the topics. The list can contain a maximum of 20 elements.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]
         public List<OnsTopicListRequestTag> Tag { get; set; }
         public class OnsTopicListRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag that is attached to the topics you want to query. This parameter is not required. If you configure this parameter, you must also configure the <b>Value</b> parameter.**** If you include the Key and Value parameters in a request, this operation queries only the topics that use the specified tag. If you do not include these parameters in a request, this operation queries all topics that you can access.</para>
+            /// <para>The tag key of the topic. <b>Key</b> and <b>Value</b> must be both specified or both left empty. If both are specified, topics are filtered based on the tag. If neither is specified, all topics are queried.</para>
             /// <list type="bullet">
-            /// <item><description>The value of this parameter cannot be an empty string.</description></item>
-            /// <item><description>A tag value can be up to 128 characters in length and cannot start with <c>acs:</c> or <c>aliyun</c>. It cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+            /// <item><description>If this parameter is specified, the value cannot be an empty string.</description></item>
+            /// <item><description>The value can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>, or contain <c>http://</c> or <c>https://</c>.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -42,10 +62,10 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag that is attached to the topics you want to query. This parameter is not required. If you configure this parameter, you must also configure the <b>Key</b> parameter.**** If you include the Key and Value parameters in a request, this operation queries only the topics that use the specified tag. If you do not include these parameters in a request, this operation queries all topics that you can access.</para>
+            /// <para>The tag value of the topic. <b>Key</b> and <b>Value</b> must be both specified or both left empty. If both are specified, topics are filtered based on the tag. If neither is specified, all topics are queried.</para>
             /// <list type="bullet">
-            /// <item><description>The value of this parameter can be an empty string.</description></item>
-            /// <item><description>A tag key can be up to 128 characters in length and cannot contain <c>http://</c> or <c>https://</c>. It cannot start with <c>acs:</c> or <c>aliyun</c>.</description></item>
+            /// <item><description>If this parameter is specified, the value can be an empty string.</description></item>
+            /// <item><description>The value can be up to 128 characters in length, and cannot start with <c>aliyun</c> or <c>acs:</c>, or contain <c>http://</c> or <c>https://</c>.</description></item>
             /// </list>
             /// <para>This parameter is required.</para>
             /// 
@@ -59,7 +79,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The name of the topic that you want to query. This parameter is required if you want to query a specific topic. If you do not include this parameter in a request, all topics that you can access are queried.</para>
+        /// <para>Specifies the topic to query. If this parameter is not specified, all topics are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

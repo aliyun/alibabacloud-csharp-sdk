@@ -21,25 +21,28 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The new name of the instance. The name must meet the following rules:</para>
+        /// <para>The updated name of the instance. The name must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The name of the instance must be unique in the region where the instance is deployed.</description></item>
-        /// <item><description>The name must be 3 to 64 characters in length and can contain letters, digits, hyphens (-), underscores (_), and Chinese characters.</description></item>
-        /// <item><description>If you do not configure this parameter, the instance name remains unchanged.</description></item>
+        /// <item><description><para>The instance name must be unique in the region where the instance is deployed.</para>
+        /// </description></item>
+        /// <item><description><para>The name must be 3 to 64 characters in length and can contain Chinese characters, letters, digits, hyphens (-), and underscores (_).</para>
+        /// </description></item>
+        /// <item><description><para>If you leave this parameter empty, the name is not updated.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>Updatedname</para>
+        /// <para>名字更新</para>
         /// </summary>
         [NameInMap("InstanceName")]
         [Validation(Required=false)]
         public string InstanceName { get; set; }
 
         /// <summary>
-        /// <para>The updated description of the instance. If you do not configure this parameter, the instance description remains unchanged.</para>
+        /// <para>The updated description of the instance. If you leave this parameter empty, the description is not updated.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Updateddescription</para>
+        /// <para>备注更新</para>
         /// </summary>
         [NameInMap("Remark")]
         [Validation(Required=false)]

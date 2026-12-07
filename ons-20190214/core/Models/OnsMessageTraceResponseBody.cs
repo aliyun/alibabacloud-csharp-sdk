@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. This is a common parameter. Each request has a unique ID. Use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EAE5BE23-37A1-4354-94D6-E44AE17E****</para>

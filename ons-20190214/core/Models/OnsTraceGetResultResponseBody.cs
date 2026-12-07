@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTraceGetResultResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>84EE24D2-851F-40D6-B99E-4D6AB909****</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The details of the message trace.</para>
+        /// <para>The details of the query task results.</para>
         /// </summary>
         [NameInMap("TraceData")]
         [Validation(Required=false)]
         public OnsTraceGetResultResponseBodyTraceData TraceData { get; set; }
         public class OnsTraceGetResultResponseBodyTraceData : TeaModel {
             /// <summary>
-            /// <para>The point in time when the task was created.</para>
+            /// <para>The creation time of the query task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570966857000</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the instance</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the message that is queried.</para>
+            /// <para>The message ID that corresponds to the query task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1E05791C117818B4AAC23B1BB0CE****</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string MsgId { get; set; }
 
             /// <summary>
-            /// <para>The key of the message that is queried.</para>
+            /// <para>The message key that corresponds to the query task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ORDERID_100</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string MsgKey { get; set; }
 
             /// <summary>
-            /// <para>The ID of the task.</para>
+            /// <para>The ID of the query task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>272967562652883649157096685****</para>
@@ -77,11 +77,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string QueryId { get; set; }
 
             /// <summary>
-            /// <para>The status of the task. Valid values:</para>
+            /// <para>The result of the query task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>finish</b>: The task is complete.</description></item>
-            /// <item><description><b>working</b>: The task is in progress.</description></item>
-            /// <item><description><b>removed</b>: The task is deleted.</description></item>
+            /// <item><description><para><b>finish</b>: The query is complete.</para>
+            /// </description></item>
+            /// <item><description><para><b>working</b>: The query is in progress.</para>
+            /// </description></item>
+            /// <item><description><para><b>removed</b>: The task is deleted.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -92,7 +95,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The topic in which the message is stored.</para>
+            /// <para>The topic of the query task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -210,7 +213,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             }
 
             /// <summary>
-            /// <para>The most recent point in time when the task was updated.</para>
+            /// <para>The last update time of the query task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570966877000</para>
@@ -220,7 +223,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user who created the task.</para>
+            /// <para>The ID of the user who initiated the query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>27296756265288****</para>

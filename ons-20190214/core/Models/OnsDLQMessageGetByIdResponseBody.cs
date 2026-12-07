@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsDLQMessageGetByIdResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The query result.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public OnsDLQMessageGetByIdResponseBodyData Data { get; set; }
         public class OnsDLQMessageGetByIdResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The cyclic redundancy check (CRC) value of the message body.</para>
+            /// <para>The CRC checksum of the message body.</para>
             /// 
             /// <b>Example:</b>
             /// <para>914112295</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? BodyCRC { get; set; }
 
             /// <summary>
-            /// <para>The producer instance that generated the message.</para>
+            /// <para>The producer instance that generates the message.</para>
             /// 
             /// <b>Example:</b>
             /// <para><c>42.120.**.**</c>:64646</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string BornHost { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates the point in time when the message was generated. Unit: milliseconds.</para>
+            /// <para>The timestamp when the message is generated. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570761026630</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? BornTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The ID of the instance</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The ID of the dead-letter message.</para>
+            /// <para>The message ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0BC16699165C03B925DB8A404E2D****</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             }
 
             /// <summary>
-            /// <para>The number of retries that were performed to send the message to consumers.</para>
+            /// <para>The number of times the message is retried for consumption.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? ReconsumeTimes { get; set; }
 
             /// <summary>
-            /// <para>The ApsaraMQ for RocketMQ broker that stores the message.</para>
+            /// <para>The server instance that stores the message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11.220.<em><b>.</b></em>:10911</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? StoreSize { get; set; }
 
             /// <summary>
-            /// <para>The timestamp that indicates the point in time when the ApsaraMQ for RocketMQ broker stored the message. Unit: milliseconds.</para>
+            /// <para>The timestamp when the message is stored on the server. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570761026708</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? StoreTimestamp { get; set; }
 
             /// <summary>
-            /// <para>The topic to which the message belongs.</para>
+            /// <para>The topic of the message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-mq_topic</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID.</para>
+        /// <para>The common parameter. The request ID is unique for each request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A07E3902-B92E-44A6-B6C5-6AA111111****</para>

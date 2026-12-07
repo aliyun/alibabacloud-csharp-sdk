@@ -10,14 +10,15 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsInstanceBaseInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the instance.</para>
+        /// <para>The instance information object.</para>
         /// </summary>
         [NameInMap("InstanceBaseInfo")]
         [Validation(Required=false)]
         public OnsInstanceBaseInfoResponseBodyInstanceBaseInfo InstanceBaseInfo { get; set; }
         public class OnsInstanceBaseInfoResponseBodyInstanceBaseInfo : TeaModel {
             /// <summary>
-            /// <para>The time when the instance was created. The value of this parameter is a UNIX timestamp in milliseconds.</para>
+            /// <para>The time when the instance was created.
+            /// The value of this parameter is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570701259403</para>
@@ -27,14 +28,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The endpoints used to access ApsaraMQ for RocketMQ over different protocols.</para>
+            /// <para>The endpoints for different protocols.</para>
             /// </summary>
             [NameInMap("Endpoints")]
             [Validation(Required=false)]
             public OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints Endpoints { get; set; }
             public class OnsInstanceBaseInfoResponseBodyInstanceBaseInfoEndpoints : TeaModel {
                 /// <summary>
-                /// <para>The private HTTP endpoint of the instance.</para>
+                /// <para>The internal endpoint for the HTTP protocol.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://138015630679****.mqrest.cn-chengdu-internal.aliyuncs.com">http://138015630679****.mqrest.cn-chengdu-internal.aliyuncs.com</a></para>
@@ -44,7 +45,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
                 public string HttpInternalEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The public HTTP endpoint of the instance.</para>
+                /// <para>The public endpoint for the HTTP protocol.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://138015630679****.mqrest.cn-chengdu.aliyuncs.com">http://138015630679****.mqrest.cn-chengdu.aliyuncs.com</a></para>
@@ -54,7 +55,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
                 public string HttpInternetEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The public HTTPS endpoint of the instance.</para>
+                /// <para>The public endpoint for the HTTPS protocol.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://138015630679****.mqrest.cn-chengdu.aliyuncs.com">https://138015630679****.mqrest.cn-chengdu.aliyuncs.com</a></para>
@@ -64,7 +65,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
                 public string HttpInternetSecureEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The private TCP endpoint of the instance.</para>
+                /// <para>The internal endpoint for the TCP protocol.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="http://MQ_INST_138015630679****_BAAy1Hac.cn-chengdu.mq-internal.aliyuncs.com:8080">http://MQ_INST_138015630679****_BAAy1Hac.cn-chengdu.mq-internal.aliyuncs.com:8080</a></para>
@@ -74,18 +75,15 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
                 public string TcpEndpoint { get; set; }
 
                 /// <summary>
-                /// <para>The public TCP endpoint of the instance.</para>
+                /// <para>The public endpoint for the TCP protocol.</para>
                 /// <list type="bullet">
-                /// <item><description><para>Only instances that are deployed in the China (Chengdu), China (Qingdao), or China (Shenzhen) region can be accessed by using public TCP endpoints.</para>
-                /// </description></item>
-                /// <item><description><para>Before you use a public TCP endpoint, make sure that your client SDK meets the following requirements:</para>
-                /// <list type="bullet">
-                /// <item><description>TCP client SDK for Java: V2.0.0.Final or later For more information, see <a href="https://help.aliyun.com/document_detail/325569.html">Release notes for the SDK for Java</a>.</description></item>
-                /// <item><description>TCP client SDK for C++: V3.0.0 or later For more information, see <a href="https://help.aliyun.com/document_detail/325570.html">Release notes for the SDK for C++</a>.</description></item>
+                /// <item><description>Only instances in the China (Chengdu), China (Qingdao), or China (Shenzhen) region support public endpoints for the TCP protocol.</description></item>
+                /// <item><description>To use a public endpoint for the TCP protocol, you must upgrade the client SDK to the corresponding version:<list type="bullet">
+                /// <item><description>TCP SDK for Java: version 2.0.0.Final or later. For more information, see <a href="https://help.aliyun.com/document_detail/325569.html">Release notes for TCP SDK for Java</a>.</description></item>
+                /// <item><description>TCP SDK for C++: version 3.0.0 or later. For more information, see <a href="https://help.aliyun.com/document_detail/325570.html">Release notes for TCP SDK for C++</a>.</description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description><para>You are charged for Internet traffic when you use a public TCP endpoint. For more information, see <a href="https://help.aliyun.com/document_detail/325571.html">Internet traffic fee</a>.</para>
-                /// </description></item>
+                /// <item><description>You are charged for Internet traffic when you use a public endpoint for the TCP protocol. For more information about billing, see <a href="https://help.aliyun.com/document_detail/325571.html">Internet traffic fees</a>.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -98,10 +96,12 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             }
 
             /// <summary>
-            /// <para>Indicates whether the instance uses a namespace. Valid values:</para>
+            /// <para>Specifies whether the instance has a namespace. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: The instance uses a separate namespace. The name of each resource must be unique in the instance. The names of resources in different instances can be the same.</description></item>
-            /// <item><description><b>false</b>: The instance does not use a separate namespace. The name of each resource must be globally unique within the instance and across all instances.</description></item>
+            /// <item><description><para><b>true</b>: The instance has an independent namespace. Resource names must be unique within the instance but can be duplicated across instances.</para>
+            /// </description></item>
+            /// <item><description><para><b>false</b>: The instance does not have an independent namespace. Resource names must be globally unique within and across instances.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public bool? IndependentNaming { get; set; }
 
             /// <summary>
-            /// <para>The ID of the instance</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MQ_INST_138015630679****_BAAy1Hac</para>
@@ -133,12 +133,16 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The status of the instance. Valid values:</para>
+            /// <para>The instance status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: The instance is being deployed. This value is valid only for Enterprise Platinum Edition instances.</description></item>
-            /// <item><description><b>2</b>: The instance has overdue payments. This value is valid only for Standard Edition instances.</description></item>
-            /// <item><description><b>5</b>: The instance is running. This value is valid for Standard Edition instances and Enterprise Platinum Edition instances.</description></item>
-            /// <item><description><b>7</b>: The instance is being upgraded and is running. This value is valid only for Enterprise Platinum Edition instances.</description></item>
+            /// <item><description><para><b>0</b>: The Enterprise Platinum Edition instance is in deployment.</para>
+            /// </description></item>
+            /// <item><description><para><b>2</b>: The standard instance has an overdue payment.</para>
+            /// </description></item>
+            /// <item><description><para><b>5</b>: The standard instance or Enterprise Platinum Edition instance is running.</para>
+            /// </description></item>
+            /// <item><description><para><b>7</b>: The Enterprise Platinum Edition instance is being upgraded and is active.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -149,12 +153,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? InstanceStatus { get; set; }
 
             /// <summary>
-            /// <para>The instance type. Valid values:</para>
+            /// <para>The type of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>1</b>: Standard Edition instances that use the pay-as-you-go billing method.</description></item>
-            /// <item><description><b>2</b>: Enterprise Platinum Edition instances that use the subscription billing method.</description></item>
+            /// <item><description><para><b>1</b>: standard (pay-as-you-go) instance</para>
+            /// </description></item>
+            /// <item><description><para><b>2</b>: Enterprise Platinum Edition (subscription) instance</para>
+            /// </description></item>
             /// </list>
-            /// <para>For information about the editions and specifications of ApsaraMQ for RocketMQ instances, see <a href="https://help.aliyun.com/document_detail/185261.html">Instance editions</a>.</para>
+            /// <para>For more information about the instance types and specifications of ApsaraMQ for RocketMQ, see <a href="https://help.aliyun.com/document_detail/185261.html">Instance specifications</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -164,10 +170,11 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? InstanceType { get; set; }
 
             /// <summary>
-            /// <para>The maximum messaging transactions per second (TPS). Valid values: 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.</para>
-            /// <para>You can view the details about messaging TPS on the buy page of ApsaraMQ for RocketMQ.</para>
+            /// <para>The maximum transactions per second (TPS) for sending and receiving messages. Valid values:
+            /// 5000, 10000, 20000, 50000, 100000, 200000, 300000, 500000, 800000, and 1000000.</para>
+            /// <para>For more information, see the buy page.</para>
             /// <remarks>
-            /// <para>This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.</para>
+            /// <para>This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -178,7 +185,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? MaxTps { get; set; }
 
             /// <summary>
-            /// <para>The time when the Enterprise Platinum Edition instance expires.</para>
+            /// <para>The expiration time of the Enterprise Platinum Edition instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1603555200000</para>
@@ -188,7 +195,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? ReleaseTime { get; set; }
 
             /// <summary>
-            /// <para>The description of the instance.</para>
+            /// <para>The remarks.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ons-cn-m7r1r5f****</para>
@@ -198,6 +205,11 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string Remark { get; set; }
 
             /// <summary>
+            /// <para>Specifies whether the classic network is supported. Valid values:
+            /// 0: Unknown
+            /// 1: Supported
+            /// 2: Not supported</para>
+            /// 
             /// <b>Example:</b>
             /// <para>2</para>
             /// </summary>
@@ -206,9 +218,10 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? SupportClassic { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of topics that can be created on the instance. Valid values: 25, 50, 100, 300, and 500.</para>
+            /// <para>The maximum number of topics that can be created in the instance. Valid values:
+            /// 25, 50, 100, 300, and 500.</para>
             /// <remarks>
-            /// <para>This parameter is available only to the ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.</para>
+            /// <para>This parameter applies only to ApsaraMQ for RocketMQ Enterprise Platinum Edition instances.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -229,7 +242,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string SpInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The commodity type of the instance.</para>
+            /// <para>The sales type of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -241,7 +254,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6CC46974-65E8-4C20-AB07-D20D102E****</para>

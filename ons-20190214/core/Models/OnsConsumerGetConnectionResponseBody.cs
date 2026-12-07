@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsConsumerGetConnectionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data structure.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -44,6 +44,16 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 
             }
 
+            /// <summary>
+            /// <para>The consumption mode. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>CLUSTERING: clustered consumption.</description></item>
+            /// <item><description>BROADCASTING: broadcast consumption.</description></item>
+            /// </list>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CLUSTERING</para>
+            /// </summary>
             [NameInMap("MessageModel")]
             [Validation(Required=false)]
             public string MessageModel { get; set; }
@@ -51,7 +61,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The request ID. This is a common parameter. Each request has a unique ID that can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DE4140C7-F42D-473D-A5FF-B1E31692****</para>

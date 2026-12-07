@@ -10,16 +10,16 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTopicStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data structure of the queried topic.</para>
+        /// <para>The data structure that stores the queried topic information.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public OnsTopicStatusResponseBodyData Data { get; set; }
         public class OnsTopicStatusResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The point in time when the latest message is ready in the topic. If no message exists in the topic, the return value of this parameter is 0.</para>
+            /// <para>The ready time of the latest message in the current topic. If no messages exist in the topic, the value of this parameter is 0.</para>
             /// <para>The value of this parameter is a UNIX timestamp in milliseconds.</para>
-            /// <para>For information about the definition of ready messages and ready time, see <a href="https://help.aliyun.com/document_detail/29533.html">Terms</a>.</para>
+            /// <para>For more information about ready messages and ready time, see <a href="https://help.aliyun.com/document_detail/29533.html">Glossary</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1570864984364</para>
@@ -29,11 +29,11 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? LastTimeStamp { get; set; }
 
             /// <summary>
-            /// <para>Indicates the operations that you can perform on the topic. Valid values:</para>
+            /// <para>The permission code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>2</b>: You can publish messages to the topic.</description></item>
-            /// <item><description><b>4</b>: You can subscribe to the topic.</description></item>
-            /// <item><description><b>6</b>: You can publish messages to and subscribe to the topic.</description></item>
+            /// <item><description><b>2</b>: Publishing is allowed.</description></item>
+            /// <item><description><b>4</b>: Subscribing is allowed.</description></item>
+            /// <item><description><b>6</b>: Publishing and subscribing are allowed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public int? Perm { get; set; }
 
             /// <summary>
-            /// <para>The total number of messages in all partitions of the topic.</para>
+            /// <para>The total number of messages in all partitions of the current topic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2310</para>
@@ -56,7 +56,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The request ID. This is a common parameter. Each request ID is unique and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>427EE49D-D762-41FB-8F3D-9BAC96C3****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsMessageDetailRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the ApsaraMQ for RocketMQ Instance.</para>
+        /// <para>The ID of the ApsaraMQ for RocketMQ instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the message that you want to query.</para>
+        /// <para>The ID of the message to query. This is the message ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string MsgId { get; set; }
 
         /// <summary>
-        /// <para>The name of the topic in which the message you want to query is stored.</para>
+        /// <para>The topic of the message to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

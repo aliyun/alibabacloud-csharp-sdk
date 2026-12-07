@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsConsumerStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The query results.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -57,12 +57,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             }
 
             /// <summary>
-            /// <para>The consumption mode. Valid values:</para>
+            /// <para>The consumption model. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>CLUSTERING</b>: the clustering consumption mode</description></item>
-            /// <item><description><b>BROADCASTING</b>: the broadcasting consumption mode</description></item>
+            /// <item><description><para><b>CLUSTERING</b>: Clustering consumption mode.</para>
+            /// </description></item>
+            /// <item><description><para><b>BROADCASTING</b>: Broadcasting consumption mode.</para>
+            /// </description></item>
             /// </list>
-            /// <para>For more information about consumption modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</para>
+            /// <para>For more information about the two subscription modes, see <a href="https://help.aliyun.com/document_detail/43163.html">Clustering consumption and broadcasting consumption</a>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CLUSTERING</para>
@@ -72,7 +74,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string ConsumeModel { get; set; }
 
             /// <summary>
-            /// <para>The TPS for message consumption.</para>
+            /// <para>The total consumption TPS.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -222,7 +224,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             }
 
             /// <summary>
-            /// <para>The maximum latency of message consumption in all topics to which the consumer group subscribes. Unit: milliseconds.</para>
+            /// <para>The maximum consumption delay time among all topics subscribed by the specified group ID. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100857</para>
@@ -260,7 +262,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             }
 
             /// <summary>
-            /// <para>The ID of the instance</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -270,8 +272,8 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>The most recent point in time when a message was consumed.</para>
-            /// <para>The value of this parameter is a UNIX timestamp in milliseconds.</para>
+            /// <para>The last consumption time.</para>
+            /// <para>The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1566883844954</para>
@@ -281,7 +283,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? LastTimestamp { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the consumer group is online.</para>
+            /// <para>Indicates whether the client is online.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -291,10 +293,12 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public bool? Online { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether load balancing is performed as expected. Valid values:</para>
+            /// <para>Indicates whether client rebalancing is normal. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b>: Load balancing is performed as expected.</description></item>
-            /// <item><description><b>false</b>: Load balancing is not performed as expected.</description></item>
+            /// <item><description><para><b>true</b>: Normal.</para>
+            /// </description></item>
+            /// <item><description><para><b>false</b>: Abnormal.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -305,7 +309,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public bool? RebalanceOK { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether all consumers in the consumer group subscribe to the same topics and tags.</para>
+            /// <para>Indicates whether the subscription relationships are consistent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -315,7 +319,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public bool? SubscriptionSame { get; set; }
 
             /// <summary>
-            /// <para>The total number of accumulated messages.</para>
+            /// <para>The total number of accumulated messages in the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>197</para>
@@ -327,7 +331,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The common parameter. Each request ID is unique and active for troubleshooting and locating issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10EDC518-10E7-4B34-92FB-171235FA****</para>

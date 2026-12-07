@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTrendGroupOutputTpsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -40,24 +40,24 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             /// <para>The name of the table.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>MQ_INST_111111111111_DOxxxxxx%test@MQ_INST_111111111111_DOxxxxxx%GID_test trend chart of delivered messages</para>
+            /// <para>TopicXXX@GID_XXXReceive Trend Chart</para>
             /// </summary>
             [NameInMap("Title")]
             [Validation(Required=false)]
             public string Title { get; set; }
 
             /// <summary>
-            /// <para>The unit of the timestamp.</para>
+            /// <para>The unit of the x-axis. The time is measured in ms.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>time</para>
+            /// <para>ms</para>
             /// </summary>
             [NameInMap("XUnit")]
             [Validation(Required=false)]
             public string XUnit { get; set; }
 
             /// <summary>
-            /// <para>The total number of messages.</para>
+            /// <para>The unit of the y-axis. The value can be the number of consumed messages (msg) or the TPS for message consumption (msg/min).</para>
             /// 
             /// <b>Example:</b>
             /// <para>msg</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use the ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. This is a common parameter. Each request has a unique ID that you can use to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CE57AEDC-8FD2-43ED-8E3B-1F878077****</para>

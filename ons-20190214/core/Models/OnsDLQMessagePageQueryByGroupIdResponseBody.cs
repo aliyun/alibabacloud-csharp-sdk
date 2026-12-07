@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsDLQMessagePageQueryByGroupIdResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about dead-letter messages that are queried.</para>
+        /// <para>The query result.</para>
         /// </summary>
         [NameInMap("MsgFoundDo")]
         [Validation(Required=false)]
         public OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo MsgFoundDo { get; set; }
         public class OnsDLQMessagePageQueryByGroupIdResponseBodyMsgFoundDo : TeaModel {
             /// <summary>
-            /// <para>The page number of the returned page.</para>
+            /// <para>The current page number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             public long? CurrentPage { get; set; }
 
             /// <summary>
-            /// <para>The total number of returned pages.</para>
+            /// <para>The maximum number of pages in the query result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>400</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
             }
 
             /// <summary>
-            /// <para>The ID of the query task. The first time you call this operation to query the dead-letter messages that are sent to a specified consumer group within a specified time range, this parameter is returned. You can use the task ID to query the details of dead-letter messages on other returned pages.</para>
+            /// <para>The ID of the query task returned when the query is created for the first time. This ID is used to retrieve subsequent messages.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0BC1310300002A9F000021E4D7A48346</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request. This parameter is a common parameter. Each request has a unique ID. You can use this ID to troubleshoot issues.</para>
+        /// <para>The common parameter. The ID of each request is unique and can be used for troubleshooting and locating issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>B00CD3C8-D81E-4A41-85E2-38F19252****</para>

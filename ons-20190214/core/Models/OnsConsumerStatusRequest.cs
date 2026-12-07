@@ -10,10 +10,12 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsConsumerStatusRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to query the details of the consumer group. Valid values:</para>
+        /// <para>Specifies whether to query detailed information. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The details of the consumer group are queried. You can obtain details from the <b>ConsumerConnectionInfoList</b> and <b>DetailInTopicList</b> response parameters.</description></item>
-        /// <item><description><b>false</b>: The details of the consumer group are not queried. The values of the <b>ConsumerConnectionInfoList</b> and <b>DetailInTopicList</b> response parameters are empty. This value is the default value of the Detail parameter.</description></item>
+        /// <item><description><para><b>true</b>: Queries detailed information. You can obtain the <b>ConsumerConnectionInfoList</b> and <b>DetailInTopicList</b> response parameters.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: Does not query detailed information. The <b>ConsumerConnectionInfoList</b> and <b>DetailInTopicList</b> response parameters are empty. This is the default value.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +26,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public bool? Detail { get; set; }
 
         /// <summary>
-        /// <para>The ID of the consumer group whose details you want to query.</para>
+        /// <para>The ID of the consumer group to query.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -35,7 +37,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string GroupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the instance to which the consumer group belongs.</para>
+        /// <para>The instance ID corresponding to the group ID to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -45,15 +47,15 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to query the information about thread stack traces. Valid values:</para>
+        /// <para>Specifies whether to print Jstack information. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The information about thread stack traces is queried. You can obtain the information from the <b>Jstack</b> response parameter.</description></item>
-        /// </list>
+        /// <item><description><para><b>true</b>: Prints Jstack information. You can obtain the stack information from the <b>Jstack</b> response parameter.</para>
         /// <remarks>
-        /// <para>If you want to obtain the information about thread stack traces, make sure that the <b>Detail</b> parameter in the request is set to <b>true</b>.</para>
+        /// <para>To print Jstack information, make sure that the <b>Detail</b> request parameter is set to <b>true</b>.</para>
         /// </remarks>
-        /// <list type="bullet">
-        /// <item><description><b>false</b>: The information about thread stack traces is not queried. The value of the <b>Jstack</b> response parameter is empty. This value is the default value of the NeedJstack parameter.</description></item>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: Does not print Jstack information. The <b>Jstack</b> response parameter is empty. This is the default value.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

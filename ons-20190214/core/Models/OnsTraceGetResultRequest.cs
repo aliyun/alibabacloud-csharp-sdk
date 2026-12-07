@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
 {
     public class OnsTraceGetResultRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance to which the message you want to query belongs.</para>
+        /// <para>The ID of the instance that contains the message you want to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>MQ_INST_111111111111_DOxxxxxx</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task that was created to query the trace of the message.</para>
+        /// <para>The ID of the task for which to fetch the message trace query results.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ons20190214.Models
         public string QueryId { get; set; }
 
         /// <summary>
-        /// <para>The topic to which the message belongs.</para>
+        /// <para>The topic of the message you want to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
