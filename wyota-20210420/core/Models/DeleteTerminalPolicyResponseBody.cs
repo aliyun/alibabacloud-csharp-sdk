@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class DeleteTerminalPolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code that indicates the processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.</para>
+        /// <para>The status code that indicates the processing result. If the call fails, you can use this code and the error message for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PARAM_ERROR</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to identify the request.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>

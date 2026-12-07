@@ -342,7 +342,419 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>绑定免账号登录用户</para>
+        /// <para>Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AutoUpgradeInOneGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AutoUpgradeInOneGroupResponse
+        /// </returns>
+        public AutoUpgradeInOneGroupResponse AutoUpgradeInOneGroupWithOptions(AutoUpgradeInOneGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WakeUpByAgw))
+            {
+                body["WakeUpByAgw"] = request.WakeUpByAgw;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AutoUpgradeInOneGroup",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AutoUpgradeInOneGroupResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AutoUpgradeInOneGroupRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AutoUpgradeInOneGroupResponse
+        /// </returns>
+        public async Task<AutoUpgradeInOneGroupResponse> AutoUpgradeInOneGroupWithOptionsAsync(AutoUpgradeInOneGroupRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WakeUpByAgw))
+            {
+                body["WakeUpByAgw"] = request.WakeUpByAgw;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AutoUpgradeInOneGroup",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AutoUpgradeInOneGroupResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AutoUpgradeInOneGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AutoUpgradeInOneGroupResponse
+        /// </returns>
+        public AutoUpgradeInOneGroupResponse AutoUpgradeInOneGroup(AutoUpgradeInOneGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AutoUpgradeInOneGroupWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Upgrades a terminal group automatically and specifies whether to wake up terminals by using the Wuying gateway.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// AutoUpgradeInOneGroupRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AutoUpgradeInOneGroupResponse
+        /// </returns>
+        public async Task<AutoUpgradeInOneGroupResponse> AutoUpgradeInOneGroupAsync(AutoUpgradeInOneGroupRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AutoUpgradeInOneGroupWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds the specified resource groups to a virtual Express Connect circuit in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchAddRgToSdnRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchAddRgToSdnResponse
+        /// </returns>
+        public BatchAddRgToSdnResponse BatchAddRgToSdnWithOptions(BatchAddRgToSdnRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupIdJsonList))
+            {
+                body["ResourceGroupIdJsonList"] = request.ResourceGroupIdJsonList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupNameJsonList))
+            {
+                body["ResourceGroupNameJsonList"] = request.ResourceGroupNameJsonList;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchAddRgToSdn",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchAddRgToSdnResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds the specified resource groups to a virtual Express Connect circuit in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchAddRgToSdnRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchAddRgToSdnResponse
+        /// </returns>
+        public async Task<BatchAddRgToSdnResponse> BatchAddRgToSdnWithOptionsAsync(BatchAddRgToSdnRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupIdJsonList))
+            {
+                body["ResourceGroupIdJsonList"] = request.ResourceGroupIdJsonList;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceGroupNameJsonList))
+            {
+                body["ResourceGroupNameJsonList"] = request.ResourceGroupNameJsonList;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchAddRgToSdn",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchAddRgToSdnResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds the specified resource groups to a virtual Express Connect circuit in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchAddRgToSdnRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchAddRgToSdnResponse
+        /// </returns>
+        public BatchAddRgToSdnResponse BatchAddRgToSdn(BatchAddRgToSdnRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return BatchAddRgToSdnWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Adds the specified resource groups to a virtual Express Connect circuit in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchAddRgToSdnRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchAddRgToSdnResponse
+        /// </returns>
+        public async Task<BatchAddRgToSdnResponse> BatchAddRgToSdnAsync(BatchAddRgToSdnRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await BatchAddRgToSdnWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Unbinds restricted logon devices in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchUnbindDevicesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUnbindDevicesResponse
+        /// </returns>
+        public BatchUnbindDevicesResponse BatchUnbindDevicesWithOptions(BatchUnbindDevicesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BatchUnbindDevicesParams))
+            {
+                bodyFlat["BatchUnbindDevicesParams"] = request.BatchUnbindDevicesParams;
+            }
+            body = TeaConverter.merge<object>
+            (
+                body,
+                AlibabaCloud.OpenApiUtil.Client.Query(bodyFlat)
+            );
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchUnbindDevices",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchUnbindDevicesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Unbinds restricted logon devices in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchUnbindDevicesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUnbindDevicesResponse
+        /// </returns>
+        public async Task<BatchUnbindDevicesResponse> BatchUnbindDevicesWithOptionsAsync(BatchUnbindDevicesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.BatchUnbindDevicesParams))
+            {
+                bodyFlat["BatchUnbindDevicesParams"] = request.BatchUnbindDevicesParams;
+            }
+            body = TeaConverter.merge<object>
+            (
+                body,
+                AlibabaCloud.OpenApiUtil.Client.Query(bodyFlat)
+            );
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "BatchUnbindDevices",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<BatchUnbindDevicesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Unbinds restricted logon devices in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchUnbindDevicesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUnbindDevicesResponse
+        /// </returns>
+        public BatchUnbindDevicesResponse BatchUnbindDevices(BatchUnbindDevicesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return BatchUnbindDevicesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Unbinds restricted logon devices in batches.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// BatchUnbindDevicesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// BatchUnbindDevicesResponse
+        /// </returns>
+        public async Task<BatchUnbindDevicesResponse> BatchUnbindDevicesAsync(BatchUnbindDevicesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await BatchUnbindDevicesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Binds a user for passwordless logon.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -392,7 +804,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>绑定免账号登录用户</para>
+        /// <para>Binds a user for passwordless logon.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -442,7 +854,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>绑定免账号登录用户</para>
+        /// <para>Binds a user for passwordless logon.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -460,7 +872,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>绑定免账号登录用户</para>
+        /// <para>Binds a user for passwordless logon.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -618,6 +1030,366 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await BindPasswordFreeLoginUserWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks the binding status of a CNAME domain name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckCustomDomainCnameBindRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckCustomDomainCnameBindResponse
+        /// </returns>
+        public CheckCustomDomainCnameBindResponse CheckCustomDomainCnameBindWithOptions(CheckCustomDomainCnameBindRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomDomain))
+            {
+                body["CustomDomain"] = request.CustomDomain;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CheckCustomDomainCnameBind",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CheckCustomDomainCnameBindResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks the binding status of a CNAME domain name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckCustomDomainCnameBindRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckCustomDomainCnameBindResponse
+        /// </returns>
+        public async Task<CheckCustomDomainCnameBindResponse> CheckCustomDomainCnameBindWithOptionsAsync(CheckCustomDomainCnameBindRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomDomain))
+            {
+                body["CustomDomain"] = request.CustomDomain;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CheckCustomDomainCnameBind",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CheckCustomDomainCnameBindResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks the binding status of a CNAME domain name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckCustomDomainCnameBindRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckCustomDomainCnameBindResponse
+        /// </returns>
+        public CheckCustomDomainCnameBindResponse CheckCustomDomainCnameBind(CheckCustomDomainCnameBindRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CheckCustomDomainCnameBindWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks the binding status of a CNAME domain name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckCustomDomainCnameBindRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckCustomDomainCnameBindResponse
+        /// </returns>
+        public async Task<CheckCustomDomainCnameBindResponse> CheckCustomDomainCnameBindAsync(CheckCustomDomainCnameBindRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CheckCustomDomainCnameBindWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks the effective scope of SDN for a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckSdnInEffectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckSdnInEffectResponse
+        /// </returns>
+        public CheckSdnInEffectResponse CheckSdnInEffectWithOptions(CheckSdnInEffectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CheckSdnInEffect",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CheckSdnInEffectResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks the effective scope of SDN for a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckSdnInEffectRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckSdnInEffectResponse
+        /// </returns>
+        public async Task<CheckSdnInEffectResponse> CheckSdnInEffectWithOptionsAsync(CheckSdnInEffectRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CheckSdnInEffect",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CheckSdnInEffectResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks the effective scope of SDN for a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckSdnInEffectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckSdnInEffectResponse
+        /// </returns>
+        public CheckSdnInEffectResponse CheckSdnInEffect(CheckSdnInEffectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CheckSdnInEffectWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks the effective scope of SDN for a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckSdnInEffectRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckSdnInEffectResponse
+        /// </returns>
+        public async Task<CheckSdnInEffectResponse> CheckSdnInEffectAsync(CheckSdnInEffectRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CheckSdnInEffectWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the custom domain name enablement status for the current tenant.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckTenantCustomDomainRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckTenantCustomDomainResponse
+        /// </returns>
+        public CheckTenantCustomDomainResponse CheckTenantCustomDomainWithOptions(CheckTenantCustomDomainRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CheckTenantCustomDomain",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CheckTenantCustomDomainResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the custom domain name enablement status for the current tenant.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckTenantCustomDomainRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckTenantCustomDomainResponse
+        /// </returns>
+        public async Task<CheckTenantCustomDomainResponse> CheckTenantCustomDomainWithOptionsAsync(CheckTenantCustomDomainRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CheckTenantCustomDomain",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CheckTenantCustomDomainResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the custom domain name enablement status for the current tenant.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckTenantCustomDomainRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckTenantCustomDomainResponse
+        /// </returns>
+        public CheckTenantCustomDomainResponse CheckTenantCustomDomain(CheckTenantCustomDomainRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CheckTenantCustomDomainWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the custom domain name enablement status for the current tenant.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckTenantCustomDomainRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckTenantCustomDomainResponse
+        /// </returns>
+        public async Task<CheckTenantCustomDomainResponse> CheckTenantCustomDomainAsync(CheckTenantCustomDomainRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CheckTenantCustomDomainWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1106,6 +1878,142 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a user agent server.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomProxyServerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomProxyServerResponse
+        /// </returns>
+        public DeleteCustomProxyServerResponse DeleteCustomProxyServerWithOptions(DeleteCustomProxyServerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProxyId))
+            {
+                body["ProxyId"] = request.ProxyId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteCustomProxyServer",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteCustomProxyServerResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a user agent server.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomProxyServerRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomProxyServerResponse
+        /// </returns>
+        public async Task<DeleteCustomProxyServerResponse> DeleteCustomProxyServerWithOptionsAsync(DeleteCustomProxyServerRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProxyId))
+            {
+                body["ProxyId"] = request.ProxyId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteCustomProxyServer",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteCustomProxyServerResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a user agent server.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomProxyServerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomProxyServerResponse
+        /// </returns>
+        public DeleteCustomProxyServerResponse DeleteCustomProxyServer(DeleteCustomProxyServerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteCustomProxyServerWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a user agent server.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteCustomProxyServerRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteCustomProxyServerResponse
+        /// </returns>
+        public async Task<DeleteCustomProxyServerResponse> DeleteCustomProxyServerAsync(DeleteCustomProxyServerRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteCustomProxyServerWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes a custom resource.</para>
         /// </summary>
         /// 
@@ -1230,6 +2138,254 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DeleteCustomResourceWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified environment survey report by report ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteEnvTestReportRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteEnvTestReportResponse
+        /// </returns>
+        public DeleteEnvTestReportResponse DeleteEnvTestReportWithOptions(DeleteEnvTestReportRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestId))
+            {
+                body["TestId"] = request.TestId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteEnvTestReport",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteEnvTestReportResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified environment survey report by report ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteEnvTestReportRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteEnvTestReportResponse
+        /// </returns>
+        public async Task<DeleteEnvTestReportResponse> DeleteEnvTestReportWithOptionsAsync(DeleteEnvTestReportRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TestId))
+            {
+                body["TestId"] = request.TestId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteEnvTestReport",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteEnvTestReportResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified environment survey report by report ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteEnvTestReportRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteEnvTestReportResponse
+        /// </returns>
+        public DeleteEnvTestReportResponse DeleteEnvTestReport(DeleteEnvTestReportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteEnvTestReportWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified environment survey report by report ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteEnvTestReportRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteEnvTestReportResponse
+        /// </returns>
+        public async Task<DeleteEnvTestReportResponse> DeleteEnvTestReportAsync(DeleteEnvTestReportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteEnvTestReportWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified desktop client management invitation code.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteInvitationCodeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteInvitationCodeResponse
+        /// </returns>
+        public DeleteInvitationCodeResponse DeleteInvitationCodeWithOptions(DeleteInvitationCodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InvitationCode))
+            {
+                body["InvitationCode"] = request.InvitationCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteInvitationCode",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteInvitationCodeResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified desktop client management invitation code.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteInvitationCodeRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteInvitationCodeResponse
+        /// </returns>
+        public async Task<DeleteInvitationCodeResponse> DeleteInvitationCodeWithOptionsAsync(DeleteInvitationCodeRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InvitationCode))
+            {
+                body["InvitationCode"] = request.InvitationCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteInvitationCode",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteInvitationCodeResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified desktop client management invitation code.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteInvitationCodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteInvitationCodeResponse
+        /// </returns>
+        public DeleteInvitationCodeResponse DeleteInvitationCode(DeleteInvitationCodeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DeleteInvitationCodeWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified desktop client management invitation code.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteInvitationCodeRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteInvitationCodeResponse
+        /// </returns>
+        public async Task<DeleteInvitationCodeResponse> DeleteInvitationCodeAsync(DeleteInvitationCodeRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DeleteInvitationCodeWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1730,6 +2886,126 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Downloads the template for batch importing restricted logon devices.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DownloadBindDevicesTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DownloadBindDevicesTemplateResponse
+        /// </returns>
+        public DownloadBindDevicesTemplateResponse DownloadBindDevicesTemplateWithOptions(DownloadBindDevicesTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DownloadBindDevicesTemplate",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DownloadBindDevicesTemplateResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Downloads the template for batch importing restricted logon devices.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DownloadBindDevicesTemplateRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DownloadBindDevicesTemplateResponse
+        /// </returns>
+        public async Task<DownloadBindDevicesTemplateResponse> DownloadBindDevicesTemplateWithOptionsAsync(DownloadBindDevicesTemplateRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DownloadBindDevicesTemplate",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DownloadBindDevicesTemplateResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Downloads the template for batch importing restricted logon devices.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DownloadBindDevicesTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DownloadBindDevicesTemplateResponse
+        /// </returns>
+        public DownloadBindDevicesTemplateResponse DownloadBindDevicesTemplate(DownloadBindDevicesTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DownloadBindDevicesTemplateWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Downloads the template for batch importing restricted logon devices.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DownloadBindDevicesTemplateRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DownloadBindDevicesTemplateResponse
+        /// </returns>
+        public async Task<DownloadBindDevicesTemplateResponse> DownloadBindDevicesTemplateAsync(DownloadBindDevicesTemplateRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DownloadBindDevicesTemplateWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves custom resource statistics information.</para>
         /// </summary>
         /// 
@@ -1846,6 +3122,262 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetCustomResourceStatsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the administrators associated with a Linggou Exclusive Edition workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOfficeSiteBindAdminRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOfficeSiteBindAdminResponse
+        /// </returns>
+        public GetOfficeSiteBindAdminResponse GetOfficeSiteBindAdminWithOptions(GetOfficeSiteBindAdminRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetOfficeSiteBindAdmin",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetOfficeSiteBindAdminResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the administrators associated with a Linggou Exclusive Edition workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOfficeSiteBindAdminRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOfficeSiteBindAdminResponse
+        /// </returns>
+        public async Task<GetOfficeSiteBindAdminResponse> GetOfficeSiteBindAdminWithOptionsAsync(GetOfficeSiteBindAdminRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetOfficeSiteBindAdmin",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetOfficeSiteBindAdminResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the administrators associated with a Linggou Exclusive Edition workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOfficeSiteBindAdminRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOfficeSiteBindAdminResponse
+        /// </returns>
+        public GetOfficeSiteBindAdminResponse GetOfficeSiteBindAdmin(GetOfficeSiteBindAdminRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetOfficeSiteBindAdminWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the administrators associated with a Linggou Exclusive Edition workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOfficeSiteBindAdminRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOfficeSiteBindAdminResponse
+        /// </returns>
+        public async Task<GetOfficeSiteBindAdminResponse> GetOfficeSiteBindAdminAsync(GetOfficeSiteBindAdminRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetOfficeSiteBindAdminWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries or creates a gateway binding token.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOrCreateAgwBindTokenRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOrCreateAgwBindTokenResponse
+        /// </returns>
+        public GetOrCreateAgwBindTokenResponse GetOrCreateAgwBindTokenWithOptions(GetOrCreateAgwBindTokenRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetOrCreateAgwBindToken",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetOrCreateAgwBindTokenResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries or creates a gateway binding token.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOrCreateAgwBindTokenRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOrCreateAgwBindTokenResponse
+        /// </returns>
+        public async Task<GetOrCreateAgwBindTokenResponse> GetOrCreateAgwBindTokenWithOptionsAsync(GetOrCreateAgwBindTokenRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetOrCreateAgwBindToken",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetOrCreateAgwBindTokenResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries or creates a gateway binding token.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOrCreateAgwBindTokenRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOrCreateAgwBindTokenResponse
+        /// </returns>
+        public GetOrCreateAgwBindTokenResponse GetOrCreateAgwBindToken(GetOrCreateAgwBindTokenRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetOrCreateAgwBindTokenWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries or creates a gateway binding token.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetOrCreateAgwBindTokenRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetOrCreateAgwBindTokenResponse
+        /// </returns>
+        public async Task<GetOrCreateAgwBindTokenResponse> GetOrCreateAgwBindTokenAsync(GetOrCreateAgwBindTokenRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetOrCreateAgwBindTokenWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -1994,6 +3526,110 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetRightsDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetRightsDashboardResponse
+        /// </returns>
+        public GetRightsDashboardResponse GetRightsDashboardWithOptions(GetRightsDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetRightsDashboard",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetRightsDashboardResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetRightsDashboardRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetRightsDashboardResponse
+        /// </returns>
+        public async Task<GetRightsDashboardResponse> GetRightsDashboardWithOptionsAsync(GetRightsDashboardRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetRightsDashboard",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetRightsDashboardResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetRightsDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetRightsDashboardResponse
+        /// </returns>
+        public GetRightsDashboardResponse GetRightsDashboard(GetRightsDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetRightsDashboardWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the number of privileges that are pending activation, nearing expiration, or failed to activate.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetRightsDashboardRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetRightsDashboardResponse
+        /// </returns>
+        public async Task<GetRightsDashboardResponse> GetRightsDashboardAsync(GetRightsDashboardRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetRightsDashboardWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Retrieves the number of terminals.</para>
         /// </summary>
         /// 
@@ -2110,6 +3746,282 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetTerminalCountWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the password-free logon information of users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListBindAccountLessLoginUserRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListBindAccountLessLoginUserResponse
+        /// </returns>
+        public ListBindAccountLessLoginUserResponse ListBindAccountLessLoginUserWithOptions(ListBindAccountLessLoginUserRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientType))
+            {
+                body["ClientType"] = request.ClientType;
+            }
+            Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserIds))
+            {
+                bodyFlat["EndUserIds"] = request.EndUserIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            body = TeaConverter.merge<object>
+            (
+                body,
+                AlibabaCloud.OpenApiUtil.Client.Query(bodyFlat)
+            );
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListBindAccountLessLoginUser",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListBindAccountLessLoginUserResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the password-free logon information of users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListBindAccountLessLoginUserRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListBindAccountLessLoginUserResponse
+        /// </returns>
+        public async Task<ListBindAccountLessLoginUserResponse> ListBindAccountLessLoginUserWithOptionsAsync(ListBindAccountLessLoginUserRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientType))
+            {
+                body["ClientType"] = request.ClientType;
+            }
+            Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserIds))
+            {
+                bodyFlat["EndUserIds"] = request.EndUserIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            body = TeaConverter.merge<object>
+            (
+                body,
+                AlibabaCloud.OpenApiUtil.Client.Query(bodyFlat)
+            );
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListBindAccountLessLoginUser",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListBindAccountLessLoginUserResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the password-free logon information of users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListBindAccountLessLoginUserRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListBindAccountLessLoginUserResponse
+        /// </returns>
+        public ListBindAccountLessLoginUserResponse ListBindAccountLessLoginUser(ListBindAccountLessLoginUserRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListBindAccountLessLoginUserWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the password-free logon information of users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListBindAccountLessLoginUserRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListBindAccountLessLoginUserResponse
+        /// </returns>
+        public async Task<ListBindAccountLessLoginUserResponse> ListBindAccountLessLoginUserAsync(ListBindAccountLessLoginUserRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListBindAccountLessLoginUserWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the location of the public IP address of a terminal based on the terminal type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListIpGeolocationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListIpGeolocationResponse
+        /// </returns>
+        public ListIpGeolocationResponse ListIpGeolocationWithOptions(ListIpGeolocationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientType))
+            {
+                body["ClientType"] = request.ClientType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListIpGeolocation",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListIpGeolocationResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the location of the public IP address of a terminal based on the terminal type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListIpGeolocationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListIpGeolocationResponse
+        /// </returns>
+        public async Task<ListIpGeolocationResponse> ListIpGeolocationWithOptionsAsync(ListIpGeolocationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientType))
+            {
+                body["ClientType"] = request.ClientType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListIpGeolocation",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListIpGeolocationResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the location of the public IP address of a terminal based on the terminal type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListIpGeolocationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListIpGeolocationResponse
+        /// </returns>
+        public ListIpGeolocationResponse ListIpGeolocation(ListIpGeolocationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListIpGeolocationWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the location of the public IP address of a terminal based on the terminal type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListIpGeolocationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListIpGeolocationResponse
+        /// </returns>
+        public async Task<ListIpGeolocationResponse> ListIpGeolocationAsync(ListIpGeolocationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListIpGeolocationWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2330,6 +4242,178 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the list and count of restricted logon clients for users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListUserBindInfosRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListUserBindInfosResponse
+        /// </returns>
+        public ListUserBindInfosResponse ListUserBindInfosWithOptions(ListUserBindInfosRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AdDomain))
+            {
+                body["AdDomain"] = request.AdDomain;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientType))
+            {
+                body["ClientType"] = request.ClientType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectoryId))
+            {
+                body["DirectoryId"] = request.DirectoryId;
+            }
+            Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserIds))
+            {
+                bodyFlat["EndUserIds"] = request.EndUserIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserType))
+            {
+                body["UserType"] = request.UserType;
+            }
+            body = TeaConverter.merge<object>
+            (
+                body,
+                AlibabaCloud.OpenApiUtil.Client.Query(bodyFlat)
+            );
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListUserBindInfos",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListUserBindInfosResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list and count of restricted logon clients for users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListUserBindInfosRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListUserBindInfosResponse
+        /// </returns>
+        public async Task<ListUserBindInfosResponse> ListUserBindInfosWithOptionsAsync(ListUserBindInfosRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AdDomain))
+            {
+                body["AdDomain"] = request.AdDomain;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientType))
+            {
+                body["ClientType"] = request.ClientType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectoryId))
+            {
+                body["DirectoryId"] = request.DirectoryId;
+            }
+            Dictionary<string, object> bodyFlat = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EndUserIds))
+            {
+                bodyFlat["EndUserIds"] = request.EndUserIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UserType))
+            {
+                body["UserType"] = request.UserType;
+            }
+            body = TeaConverter.merge<object>
+            (
+                body,
+                AlibabaCloud.OpenApiUtil.Client.Query(bodyFlat)
+            );
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListUserBindInfos",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListUserBindInfosResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list and count of restricted logon clients for users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListUserBindInfosRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListUserBindInfosResponse
+        /// </returns>
+        public ListUserBindInfosResponse ListUserBindInfos(ListUserBindInfosRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListUserBindInfosWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list and count of restricted logon clients for users.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListUserBindInfosRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListUserBindInfosResponse
+        /// </returns>
+        public async Task<ListUserBindInfosResponse> ListUserBindInfosAsync(ListUserBindInfosRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListUserBindInfosWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the distribution of endpoint versions.</para>
         /// </summary>
         /// 
@@ -2478,6 +4562,150 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ListVersionDistributionWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the name of a virtual leased line in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifySdnNameRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySdnNameResponse
+        /// </returns>
+        public ModifySdnNameResponse ModifySdnNameWithOptions(ModifySdnNameRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SdnId))
+            {
+                body["SdnId"] = request.SdnId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifySdnName",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifySdnNameResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the name of a virtual leased line in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifySdnNameRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySdnNameResponse
+        /// </returns>
+        public async Task<ModifySdnNameResponse> ModifySdnNameWithOptionsAsync(ModifySdnNameRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Name))
+            {
+                body["Name"] = request.Name;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteRegion))
+            {
+                body["OfficeSiteRegion"] = request.OfficeSiteRegion;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SdnId))
+            {
+                body["SdnId"] = request.SdnId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ModifySdnName",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ModifySdnNameResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the name of a virtual leased line in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifySdnNameRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySdnNameResponse
+        /// </returns>
+        public ModifySdnNameResponse ModifySdnName(ModifySdnNameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ModifySdnNameWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the name of a virtual leased line in a specified workspace.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ModifySdnNameRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ModifySdnNameResponse
+        /// </returns>
+        public async Task<ModifySdnNameResponse> ModifySdnNameAsync(ModifySdnNameRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ModifySdnNameWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -2786,7 +5014,143 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>解绑免账号登录用户</para>
+        /// <para>Sets the office network ID for passwordless logon for a terminal group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetLoginConfigRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetLoginConfigResponse
+        /// </returns>
+        public SetLoginConfigResponse SetLoginConfigWithOptions(SetLoginConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetLoginConfig",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetLoginConfigResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the office network ID for passwordless logon for a terminal group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetLoginConfigRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetLoginConfigResponse
+        /// </returns>
+        public async Task<SetLoginConfigResponse> SetLoginConfigWithOptionsAsync(SetLoginConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MainBizType))
+            {
+                body["MainBizType"] = request.MainBizType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                body["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TerminalGroupId))
+            {
+                body["TerminalGroupId"] = request.TerminalGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetLoginConfig",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetLoginConfigResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the office network ID for passwordless logon for a terminal group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetLoginConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetLoginConfigResponse
+        /// </returns>
+        public SetLoginConfigResponse SetLoginConfig(SetLoginConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return SetLoginConfigWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the office network ID for passwordless logon for a terminal group.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetLoginConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetLoginConfigResponse
+        /// </returns>
+        public async Task<SetLoginConfigResponse> SetLoginConfigAsync(SetLoginConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await SetLoginConfigWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Dissociates an account-free logon user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2832,7 +5196,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>解绑免账号登录用户</para>
+        /// <para>Dissociates an account-free logon user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2878,7 +5242,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>解绑免账号登录用户</para>
+        /// <para>Dissociates an account-free logon user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2896,7 +5260,7 @@ namespace AlibabaCloud.SDK.Wyota20210420
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>解绑免账号登录用户</para>
+        /// <para>Dissociates an account-free logon user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3174,6 +5538,126 @@ namespace AlibabaCloud.SDK.Wyota20210420
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await UnbindPasswordFreeLoginUserWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Disassociates the specified on-premises device.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnbindSdnDeviceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindSdnDeviceResponse
+        /// </returns>
+        public UnbindSdnDeviceResponse UnbindSdnDeviceWithOptions(UnbindSdnDeviceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                body["Uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UnbindSdnDevice",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UnbindSdnDeviceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Disassociates the specified on-premises device.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnbindSdnDeviceRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindSdnDeviceResponse
+        /// </returns>
+        public async Task<UnbindSdnDeviceResponse> UnbindSdnDeviceWithOptionsAsync(UnbindSdnDeviceRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Uuid))
+            {
+                body["Uuid"] = request.Uuid;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UnbindSdnDevice",
+                Version = "2021-04-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UnbindSdnDeviceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Disassociates the specified on-premises device.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnbindSdnDeviceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindSdnDeviceResponse
+        /// </returns>
+        public UnbindSdnDeviceResponse UnbindSdnDevice(UnbindSdnDeviceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return UnbindSdnDeviceWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Disassociates the specified on-premises device.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UnbindSdnDeviceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UnbindSdnDeviceResponse
+        /// </returns>
+        public async Task<UnbindSdnDeviceResponse> UnbindSdnDeviceAsync(UnbindSdnDeviceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await UnbindSdnDeviceWithOptionsAsync(request, runtime);
         }
 
     }

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class DescribeClientsRequest : TeaModel {
         /// <summary>
-        /// <para>aliuid</para>
+        /// <para>The Alibaba Cloud account ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234567890123456</para>
@@ -41,7 +41,12 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string CustomResourceId { get; set; }
 
         /// <summary>
-        /// <para>The effective status of the custom task. Valid values: true (effective), false (invalid), and null (all).</para>
+        /// <para>The effective status of the custom task. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Effective.</description></item>
+        /// <item><description>false: Invalid.</description></item>
+        /// <item><description>null: All.</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("CustomResourceStatus")]
         [Validation(Required=false)]
@@ -98,7 +103,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The status of the software client.</para>
+        /// <para>The status of the soft client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>True</para>
@@ -108,7 +113,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public bool? OnlineStatus { get; set; }
 
         /// <summary>
-        /// <para>The platform of the software client.</para>
+        /// <para>The platform of the soft client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>linux</para>
@@ -118,7 +123,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Platform { get; set; }
 
         /// <summary>
-        /// <para>The keyword for fuzzy search. You can search by SN, alias, or IP address. This parameter is incompatible with exact search parameters.</para>
+        /// <para>The keyword for fuzzy search. Fuzzy search is supported by SN, alias, and IP address. This parameter is incompatible with exact search parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>061</para>
@@ -145,7 +150,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public List<string> Uuids { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the bound users.</para>
+        /// <para>Specifies whether to return the bound user.</para>
         /// </summary>
         [NameInMap("WithBindUser")]
         [Validation(Required=false)]

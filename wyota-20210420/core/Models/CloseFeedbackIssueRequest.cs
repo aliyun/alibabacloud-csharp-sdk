@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         /// <para>The reason for closing the feedback issue.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>The issue has been resolved</para>
+        /// <para>Issue resolved</para>
         /// </summary>
         [NameInMap("CloseReason")]
         [Validation(Required=false)]
         public string CloseReason { get; set; }
 
         /// <summary>
-        /// <para>The ID of the feedback issue to be closed.</para>
+        /// <para>The ID of the feedback issue to close.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12345</para>

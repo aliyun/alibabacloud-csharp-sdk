@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class SetLocationInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.</para>
+        /// <para>The status code that indicates the business processing result. If the call fails, you can troubleshoot the issue based on this code and the error message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PARAM_ERROR</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID used to trace the call.</para>
+        /// <para>The ID of the request, which is used to trace the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00000000-0000-4000-8000-000000000001</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. true indicates success, and false indicates failure.</para>
+        /// <para>Indicates whether the call was successful. Valid values: true: The call was successful. false: The call failed.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

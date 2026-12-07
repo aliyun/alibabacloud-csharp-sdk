@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class UnbindCustomDomainRequest : TeaModel {
         /// <summary>
-        /// <para>The custom domain name to be dissociated.</para>
+        /// <para>The custom domain name to dissociate.</para>
         /// 
         /// <b>Example:</b>
         /// <para>desktop.example.com</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string CustomDomain { get; set; }
 
         /// <summary>
-        /// <para>The business type that corresponds to the custom domain name configuration.</para>
+        /// <para>The business type associated with the custom domain name configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>enterprise</para>

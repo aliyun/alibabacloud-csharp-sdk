@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
 {
     public class DeleteCustomResourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code that indicates the business processing result. If the call fails, you can use this code along with the error message for troubleshooting.</para>
+        /// <para>The status code that indicates the business processing result. You can use this code with the error message for troubleshooting if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PARAM_ERROR</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned when the call fails.</para>
+        /// <para>The error message returned if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>parameter error</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Wyota20210420.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. A value of true indicates success, and a value of false indicates failure.</para>
+        /// <para>Indicates whether the call was successful. A value of true indicates success, and a value of false indicates failure.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
