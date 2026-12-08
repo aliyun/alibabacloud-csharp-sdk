@@ -1186,6 +1186,230 @@ namespace AlibabaCloud.SDK.Sddp20260120
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAuditRiskRulesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAuditRiskRulesResponse
+        /// </returns>
+        public ListAuditRiskRulesResponse ListAuditRiskRulesWithOptions(ListAuditRiskRulesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlarmSource))
+            {
+                query["AlarmSource"] = request.AlarmSource;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
+            {
+                query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandleEndTime))
+            {
+                query["HandleEndTime"] = request.HandleEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandleStartTime))
+            {
+                query["HandleStartTime"] = request.HandleStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandleStatus))
+            {
+                query["HandleStatus"] = request.HandleStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductCode))
+            {
+                query["ProductCode"] = request.ProductCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleCategoryId))
+            {
+                query["RuleCategoryId"] = request.RuleCategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleCategoryIds))
+            {
+                query["RuleCategoryIds"] = request.RuleCategoryIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
+            {
+                query["RuleId"] = request.RuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleName))
+            {
+                query["RuleName"] = request.RuleName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WarnLevel))
+            {
+                query["WarnLevel"] = request.WarnLevel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WarnLevelName))
+            {
+                query["WarnLevelName"] = request.WarnLevelName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAuditRiskRules",
+                Version = "2026-01-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAuditRiskRulesResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAuditRiskRulesRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAuditRiskRulesResponse
+        /// </returns>
+        public async Task<ListAuditRiskRulesResponse> ListAuditRiskRulesWithOptionsAsync(ListAuditRiskRulesRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlarmSource))
+            {
+                query["AlarmSource"] = request.AlarmSource;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CurrentPage))
+            {
+                query["CurrentPage"] = request.CurrentPage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandleEndTime))
+            {
+                query["HandleEndTime"] = request.HandleEndTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandleStartTime))
+            {
+                query["HandleStartTime"] = request.HandleStartTime;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.HandleStatus))
+            {
+                query["HandleStatus"] = request.HandleStatus;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.InstanceId))
+            {
+                query["InstanceId"] = request.InstanceId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductCode))
+            {
+                query["ProductCode"] = request.ProductCode;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleCategoryId))
+            {
+                query["RuleCategoryId"] = request.RuleCategoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleCategoryIds))
+            {
+                query["RuleCategoryIds"] = request.RuleCategoryIds;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
+            {
+                query["RuleId"] = request.RuleId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleName))
+            {
+                query["RuleName"] = request.RuleName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WarnLevel))
+            {
+                query["WarnLevel"] = request.WarnLevel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WarnLevelName))
+            {
+                query["WarnLevelName"] = request.WarnLevelName;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAuditRiskRules",
+                Version = "2026-01-20",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAuditRiskRulesResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAuditRiskRulesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAuditRiskRulesResponse
+        /// </returns>
+        public ListAuditRiskRulesResponse ListAuditRiskRules(ListAuditRiskRulesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ListAuditRiskRulesWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves audit risk rules by using paging and returns rule information, alerting statistics, and handling statuses. You can filter results by rule name, rule categorization, instance, or risk level.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAuditRiskRulesRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAuditRiskRulesResponse
+        /// </returns>
+        public async Task<ListAuditRiskRulesResponse> ListAuditRiskRulesAsync(ListAuditRiskRulesRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ListAuditRiskRulesWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries data table columns and detection results.</para>
         /// </summary>
         /// 
