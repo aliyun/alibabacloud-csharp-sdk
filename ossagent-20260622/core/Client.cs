@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "OssAgent";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("ossagent", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a streaming chat session.</para>
+        /// <para>Streams chat messages.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -58,6 +61,11 @@ namespace AlibabaCloud.SDK.OssAgent20260622
         public ChatResponse ChatWithOptions(ChatRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Env))
+            {
+                query["env"] = request.Env;
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Messages))
             {
@@ -70,6 +78,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
                 Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
@@ -89,7 +98,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a streaming chat session.</para>
+        /// <para>Streams chat messages.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -108,6 +117,11 @@ namespace AlibabaCloud.SDK.OssAgent20260622
         public async Task<ChatResponse> ChatWithOptionsAsync(ChatRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Env))
+            {
+                query["env"] = request.Env;
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Messages))
             {
@@ -120,6 +134,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
                 Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
@@ -139,7 +154,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a streaming chat session.</para>
+        /// <para>Streams chat messages.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -158,7 +173,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a streaming chat session.</para>
+        /// <para>Streams chat messages.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -177,7 +192,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a tool calling operation.</para>
+        /// <para>Confirms a tool call.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -196,6 +211,11 @@ namespace AlibabaCloud.SDK.OssAgent20260622
         public ConfirmResponse ConfirmWithOptions(ConfirmRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Env))
+            {
+                query["env"] = request.Env;
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Confirmed))
             {
@@ -220,6 +240,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
                 Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
@@ -239,7 +260,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a tool calling operation.</para>
+        /// <para>Confirms a tool call.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -258,6 +279,11 @@ namespace AlibabaCloud.SDK.OssAgent20260622
         public async Task<ConfirmResponse> ConfirmWithOptionsAsync(ConfirmRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Env))
+            {
+                query["env"] = request.Env;
+            }
             Dictionary<string, object> body = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Confirmed))
             {
@@ -282,6 +308,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
                 Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
@@ -301,7 +328,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a tool calling operation.</para>
+        /// <para>Confirms a tool call.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -320,7 +347,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a tool calling operation.</para>
+        /// <para>Confirms a tool call.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -339,7 +366,243 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a session. You can only query sessions generated by your own account.</para>
+        /// <para>Retrieves the monthly Credits usage quota configuration for the Alibaba Cloud account.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCreditsQuotaRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCreditsQuotaResponse
+        /// </returns>
+        public GetCreditsQuotaResponse GetCreditsQuotaWithOptions(GetCreditsQuotaRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCreditsQuota",
+                Version = "2026-06-22",
+                Protocol = "HTTPS",
+                Pathname = "/api/oss/agent/get_credits_quota.json",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCreditsQuotaResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the monthly Credits usage quota configuration for the Alibaba Cloud account.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCreditsQuotaRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCreditsQuotaResponse
+        /// </returns>
+        public async Task<GetCreditsQuotaResponse> GetCreditsQuotaWithOptionsAsync(GetCreditsQuotaRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCreditsQuota",
+                Version = "2026-06-22",
+                Protocol = "HTTPS",
+                Pathname = "/api/oss/agent/get_credits_quota.json",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCreditsQuotaResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the monthly Credits usage quota configuration for the Alibaba Cloud account.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCreditsQuotaRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCreditsQuotaResponse
+        /// </returns>
+        public GetCreditsQuotaResponse GetCreditsQuota(GetCreditsQuotaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetCreditsQuotaWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the monthly Credits usage quota configuration for the Alibaba Cloud account.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCreditsQuotaRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCreditsQuotaResponse
+        /// </returns>
+        public async Task<GetCreditsQuotaResponse> GetCreditsQuotaAsync(GetCreditsQuotaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetCreditsQuotaWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the monthly credits usage of OSS Agent.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCreditsUsageRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCreditsUsageResponse
+        /// </returns>
+        public GetCreditsUsageResponse GetCreditsUsageWithOptions(GetCreditsUsageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCreditsUsage",
+                Version = "2026-06-22",
+                Protocol = "HTTPS",
+                Pathname = "/api/oss/agent/get_credits_usage.json",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCreditsUsageResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the monthly credits usage of OSS Agent.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCreditsUsageRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCreditsUsageResponse
+        /// </returns>
+        public async Task<GetCreditsUsageResponse> GetCreditsUsageWithOptionsAsync(GetCreditsUsageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetCreditsUsage",
+                Version = "2026-06-22",
+                Protocol = "HTTPS",
+                Pathname = "/api/oss/agent/get_credits_usage.json",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetCreditsUsageResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the monthly credits usage of OSS Agent.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCreditsUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCreditsUsageResponse
+        /// </returns>
+        public GetCreditsUsageResponse GetCreditsUsage(GetCreditsUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetCreditsUsageWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the monthly credits usage of OSS Agent.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetCreditsUsageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetCreditsUsageResponse
+        /// </returns>
+        public async Task<GetCreditsUsageResponse> GetCreditsUsageAsync(GetCreditsUsageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetCreditsUsageWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the detailed content of a session. Only sessions generated by the current account can be queried.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -359,6 +622,10 @@ namespace AlibabaCloud.SDK.OssAgent20260622
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Env))
+            {
+                query["env"] = request.Env;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
             {
                 query["sessionId"] = request.SessionId;
@@ -385,7 +652,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a session. You can only query sessions generated by your own account.</para>
+        /// <para>Retrieves the detailed content of a session. Only sessions generated by the current account can be queried.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -405,6 +672,10 @@ namespace AlibabaCloud.SDK.OssAgent20260622
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Env))
+            {
+                query["env"] = request.Env;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
             {
                 query["sessionId"] = request.SessionId;
@@ -431,7 +702,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a session. You can only query sessions generated by your own account.</para>
+        /// <para>Retrieves the detailed content of a session. Only sessions generated by the current account can be queried.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -450,7 +721,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of a session. You can only query sessions generated by your own account.</para>
+        /// <para>Retrieves the detailed content of a session. Only sessions generated by the current account can be queried.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -488,9 +759,15 @@ namespace AlibabaCloud.SDK.OssAgent20260622
         public InterruptResponse InterruptWithOptions(string sessionId, InterruptRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Env))
+            {
+                query["env"] = request.Env;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -528,9 +805,15 @@ namespace AlibabaCloud.SDK.OssAgent20260622
         public async Task<InterruptResponse> InterruptWithOptionsAsync(string sessionId, InterruptRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Env))
+            {
+                query["env"] = request.Env;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
             };
             AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
             {
@@ -583,6 +866,136 @@ namespace AlibabaCloud.SDK.OssAgent20260622
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await InterruptWithOptionsAsync(sessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the monthly Credits usage quota for the Alibaba Cloud account.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetCreditsQuotaRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetCreditsQuotaResponse
+        /// </returns>
+        public SetCreditsQuotaResponse SetCreditsQuotaWithOptions(SetCreditsQuotaRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Quota))
+            {
+                body["quota"] = request.Quota;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetCreditsQuota",
+                Version = "2026-06-22",
+                Protocol = "HTTPS",
+                Pathname = "/api/oss/agent/set_credits_quota.json",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetCreditsQuotaResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the monthly Credits usage quota for the Alibaba Cloud account.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetCreditsQuotaRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetCreditsQuotaResponse
+        /// </returns>
+        public async Task<SetCreditsQuotaResponse> SetCreditsQuotaWithOptionsAsync(SetCreditsQuotaRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Quota))
+            {
+                body["quota"] = request.Quota;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SetCreditsQuota",
+                Version = "2026-06-22",
+                Protocol = "HTTPS",
+                Pathname = "/api/oss/agent/set_credits_quota.json",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SetCreditsQuotaResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the monthly Credits usage quota for the Alibaba Cloud account.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetCreditsQuotaRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetCreditsQuotaResponse
+        /// </returns>
+        public SetCreditsQuotaResponse SetCreditsQuota(SetCreditsQuotaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SetCreditsQuotaWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sets the monthly Credits usage quota for the Alibaba Cloud account.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SetCreditsQuotaRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SetCreditsQuotaResponse
+        /// </returns>
+        public async Task<SetCreditsQuotaResponse> SetCreditsQuotaAsync(SetCreditsQuotaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SetCreditsQuotaWithOptionsAsync(request, headers, runtime);
         }
 
     }

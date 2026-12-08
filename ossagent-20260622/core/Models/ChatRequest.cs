@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622.Models
         public List<ChatRequestMessages> Messages { get; set; }
         public class ChatRequestMessages : TeaModel {
             /// <summary>
-            /// <para>The conversation text content.</para>
+            /// <para>The text content of the conversation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Hello</para>
@@ -47,6 +47,16 @@ namespace AlibabaCloud.SDK.OssAgent20260622.Models
         [NameInMap("sessionId")]
         [Validation(Required=false)]
         public string SessionId { get; set; }
+
+        /// <summary>
+        /// <para>The name of the dedicated environment for the agent.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>poc</para>
+        /// </summary>
+        [NameInMap("env")]
+        [Validation(Required=false)]
+        public string Env { get; set; }
 
     }
 

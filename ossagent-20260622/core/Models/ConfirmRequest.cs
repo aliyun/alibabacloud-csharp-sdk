@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622.Models
 {
     public class ConfirmRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to approve the tool execution.</para>
+        /// <para>Specifies whether the tool execution is approved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622.Models
         public string Phase { get; set; }
 
         /// <summary>
-        /// <para>The reason for whether to call the tool.</para>
+        /// <para>The reason for the tool call decision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622.Models
         public string Reason { get; set; }
 
         /// <summary>
-        /// <para>The Q&amp;A session ID.</para>
+        /// <para>The ID of the Q&amp;A session.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UUID</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.OssAgent20260622.Models
         public List<ConfirmRequestToolCalls> ToolCalls { get; set; }
         public class ConfirmRequestToolCalls : TeaModel {
             /// <summary>
-            /// <para>The tool ID, returned by the Chat operation.</para>
+            /// <para>The tool ID returned by the Chat operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>call_662cc029b3444d8d923a7ea6</para>
@@ -67,7 +67,30 @@ namespace AlibabaCloud.SDK.OssAgent20260622.Models
             public string Id { get; set; }
 
             /// <summary>
-            /// <para>The command to execute for the tool calling operation, returned by the Chat operation.</para>
+            /// <para>The parameters for the tool invocation, returned by the Chat operation.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{
+            ///     &quot;region&quot;: &quot;cn-beijing&quot;,
+            ///      &quot;command&quot;: &quot;api put-bucket-acl --bucket xxx --acl private&quot;
+            /// }</para>
+            /// </summary>
+            [NameInMap("input")]
+            [Validation(Required=false)]
+            public Dictionary<string, object> Input { get; set; }
+
+            /// <summary>
+            /// <para>The type of the tool invocation, returned by the Chat operation.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>create_bucket</para>
+            /// </summary>
+            [NameInMap("inputType")]
+            [Validation(Required=false)]
+            public string InputType { get; set; }
+
+            /// <summary>
+            /// <para>The command executed during the tool invocation, returned by the Chat operation.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -89,7 +112,37 @@ namespace AlibabaCloud.SDK.OssAgent20260622.Models
             [Validation(Required=false)]
             public string Name { get; set; }
 
+            /// <summary>
+            /// <para>Specifies whether the user needs to provide the confirmed field. This value is returned by the Chat operation.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("requiresConfirmation")]
+            [Validation(Required=false)]
+            public bool? RequiresConfirmation { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether the user needs to provide modified parameters. This value is returned by the Chat operation.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("requiresParamInput")]
+            [Validation(Required=false)]
+            public bool? RequiresParamInput { get; set; }
+
         }
+
+        /// <summary>
+        /// <para>The dedicated environment name of the agent.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>poc</para>
+        /// </summary>
+        [NameInMap("env")]
+        [Validation(Required=false)]
+        public string Env { get; set; }
 
     }
 
