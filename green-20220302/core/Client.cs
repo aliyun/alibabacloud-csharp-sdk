@@ -4460,7 +4460,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the detection results of the enhanced audio moderation.</para>
+        /// <para>Retrieves the detection results of the enhanced audio moderation service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4506,7 +4506,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the detection results of the enhanced audio moderation.</para>
+        /// <para>Retrieves the detection results of the enhanced audio moderation service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4552,7 +4552,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the detection results of the enhanced audio moderation.</para>
+        /// <para>Retrieves the detection results of the enhanced audio moderation service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4570,7 +4570,7 @@ namespace AlibabaCloud.SDK.Green20220302
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the detection results of the enhanced audio moderation.</para>
+        /// <para>Retrieves the detection results of the enhanced audio moderation service.</para>
         /// </summary>
         /// 
         /// <param name="request">

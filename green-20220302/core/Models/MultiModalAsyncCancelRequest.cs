@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
 {
     public class MultiModalAsyncCancelRequest : TeaModel {
         /// <summary>
-        /// <para>The moderation service type. Valid values:
+        /// <para>The type of the moderation service. Valid values:
         /// audio_stream_security_check</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public string Service { get; set; }
 
         /// <summary>
-        /// <para>The parameter set required for the moderation service, in JSON string format.</para>
+        /// <para>The set of parameters required by the moderation service, in JSON string format.</para>
         /// <para>taskId: required. The task ID.</para>
         /// 
         /// <b>Example:</b>

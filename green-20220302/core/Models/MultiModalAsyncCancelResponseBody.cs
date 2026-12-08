@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Green20220302.Models
         public int? Code { get; set; }
 
         /// <summary>
-        /// <para>The response message for the request.</para>
+        /// <para>The response message for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
