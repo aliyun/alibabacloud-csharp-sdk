@@ -10,14 +10,17 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class ModifyInstanceConfigRequest : TeaModel {
         /// <summary>
-        /// <para>The reserved parameter.</para>
+        /// <para>A reserved parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ra-branch-123456789012abcd</para>
         /// </summary>
         [NameInMap("BranchName")]
         [Validation(Required=false)]
         public string BranchName { get; set; }
 
         /// <summary>
-        /// <para>The idempotency parameter.</para>
+        /// <para>The client token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ETnLKlblzczshOTUbOCz****</para>
@@ -27,7 +30,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The name of the configuration item to modify. This parameter must be used together with ConfigValue.</para>
+        /// <para>The name of the configuration item to be modified. This parameter must be used together with ConfigValue.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eip、nat</para>
@@ -37,7 +40,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ConfigName { get; set; }
 
         /// <summary>
-        /// <para>The value of the configuration item to modify. This parameter must be used together with ConfigName.</para>
+        /// <para>The value of the configuration item to be modified. This parameter must be used together with ConfigName.</para>
         /// 
         /// <b>Example:</b>
         /// <para>on、off</para>

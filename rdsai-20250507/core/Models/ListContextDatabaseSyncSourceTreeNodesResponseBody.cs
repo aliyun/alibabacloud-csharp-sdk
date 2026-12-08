@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example value</para>
+        /// <para>Sample value</para>
         /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
@@ -27,6 +27,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public List<ListContextDatabaseSyncSourceTreeNodesResponseBodyData> Data { get; set; }
         public class ListContextDatabaseSyncSourceTreeNodesResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The time when the most recent expansion and discovery of the direct child nodes of the node was completed. The time is in UTC and formatted as yyyy-MM-ddTHH:mm:ss.SSSZ. This field is empty if the nodes have not been expanded.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>2026-12-02T08:00:00.000Z</para>
+            /// </summary>
+            [NameInMap("ChildrenDiscoveredAt")]
+            [Validation(Required=false)]
+            public string ChildrenDiscoveredAt { get; set; }
+
+            /// <summary>
             /// <para>The discovery time.</para>
             /// 
             /// <b>Example:</b>
@@ -35,6 +45,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             [NameInMap("DiscoveredAt")]
             [Validation(Required=false)]
             public string DiscoveredAt { get; set; }
+
+            /// <summary>
+            /// <para>Indicates whether the direct child nodes of the node have been expanded and discovered. A value of true indicates that the nodes have been expanded, and you can use DiscoveryScope=children to directly read the cache for this level. A value of false indicates that the nodes have not been expanded, and you must first initiate a children discovery task. This field does not indicate whether the cache is up to date.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>true</para>
+            /// </summary>
+            [NameInMap("Expanded")]
+            [Validation(Required=false)]
+            public bool? Expanded { get; set; }
 
             /// <summary>
             /// <para>The file name extension.</para>
@@ -132,7 +152,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example value</para>
+        /// <para>Sample value</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]

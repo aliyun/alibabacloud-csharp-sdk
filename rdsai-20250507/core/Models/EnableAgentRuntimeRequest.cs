@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
     public class EnableAgentRuntimeRequest : TeaModel {
         /// <summary>
         /// <para>The reserved parameter.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ra-branch-123456789012abcd</para>
         /// </summary>
         [NameInMap("BranchName")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class GetAgentUsageEntitlementResponseBody : TeaModel {
         /// <summary>
-        /// <para>The current plan, free quota, and pay-as-you-go instances. If a subscription plan is active, the plan edition is returned. Otherwise, the free quota for the current month and available pay-as-you-go instances are returned. The credit value is returned as a string with one decimal place.</para>
+        /// <para>The active subscription plan version if a subscription is active. Otherwise, the free quota and available pay-as-you-go instances for the current month, with credits returned as a string with one decimal place.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public List<string> InstanceIds { get; set; }
 
             /// <summary>
-            /// <para>The month to which the free quota belongs, in YYYY-MM format.</para>
+            /// <para>The month to which the free quota belongs, in the YYYY-MM format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Period { get; set; }
 
             /// <summary>
-            /// <para>The edition of the currently active subscription plan. For example, PRO indicates the Professional Edition.</para>
+            /// <para>The version of the active subscription plan. For example, PRO indicates the Professional Edition.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PRO</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string RemainingCredits { get; set; }
 
             /// <summary>
-            /// <para>The date when the free quota is next reset, in YYYY-MM-DD format, calculated based on the time zone specified by Timezone.</para>
+            /// <para>The next reset date for the free quota, in the YYYY-MM-DD format, calculated based on the specified time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2027-01-01</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20B57C06-AB61-4A87-9F43-D3AD4399319F</para>

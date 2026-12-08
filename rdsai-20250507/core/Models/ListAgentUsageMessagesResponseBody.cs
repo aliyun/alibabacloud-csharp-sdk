@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class ListAgentUsageMessagesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The settled message usage for the specified conversation. The usage type can be free, postpay, included, or mixed.</para>
+        /// <para>The settled message usage of the specified conversation. The usage type can be free, postpay, included, or mixed.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public List<ListAgentUsageMessagesResponseBodyDataItems> Items { get; set; }
             public class ListAgentUsageMessagesResponseBodyDataItems : TeaModel {
                 /// <summary>
-                /// <para>The UUID of the associated instant messaging (IM) channel. This parameter can be empty if there is no associated IM channel or if the channel is invisible to the caller.</para>
+                /// <para>The UUID of the associated IM channel. This parameter is empty if there is no associated IM channel or if it is invisible to the caller.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c72ca8e4-70f7-4a2a-9a09-c3c35c4738ec</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ChannelId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the associated flow. This parameter can be empty if no visible association exists.</para>
+                /// <para>The ID of the associated connection flow. This parameter is empty if there is no visible association.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>flow-0bf1640de8714271a2d5</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public List<string> Models { get; set; }
 
                 /// <summary>
-                /// <para>The message source. A value of chat indicates a regular conversation, im indicates instant messaging, and scheduled_task indicates a scheduled task.</para>
+                /// <para>The message source. A value of chat indicates a regular conversation, im indicates an IM message, and scheduled_task indicates a scheduled task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>im</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The settled usage for the record, in credits, rounded to one decimal place.</para>
+                /// <para>The settled usage of the record in credits, rounded to one decimal place.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>48.5</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string TotalCredits { get; set; }
 
                 /// <summary>
-                /// <para>The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.</para>
+                /// <para>The usage type. A value of free indicates free quota, postpay indicates pay-as-you-go billing, included indicates usage within a plan, and mixed indicates a combination of multiple usage types.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>free</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             }
 
             /// <summary>
-            /// <para>The cursor for the next page. This parameter is empty when the end of the list is reached.</para>
+            /// <para>The cursor for the next page. This parameter is empty when the list ends.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12-02T08:15:42|7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2</para>

@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example value</para>
+        /// <para>Sample value</para>
         /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public long? Containers { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was created.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-23T10:00:00+08:00</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string Error { get; set; }
 
             /// <summary>
-            /// <para>The plug-in reference.</para>
+            /// <para>The plugin reference.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:dingtalk@1.0.0">dingtalk@1.0.0</a></para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public long? Scanned { get; set; }
 
             /// <summary>
-            /// <para>The datasource config. The structure varies depending on the plug-in.</para>
+            /// <para>The datasource config. The structure varies depending on the plugin.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;folderIds&quot;:[&quot;<a href="https://alidocs.dingtalk.com/i/p/p2N9kLmQxYz****%22%5D,%22pageSize%22:50,%22maxDepth%22:5%7D">https://alidocs.dingtalk.com/i/p/p2N9kLmQxYz****&quot;],&quot;pageSize&quot;:50,&quot;maxDepth&quot;:5}</a></para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string SourceId { get; set; }
 
             /// <summary>
-            /// <para>The discovery task status. Valid values: queued, running, succeeded, cancelled, and failed.</para>
+            /// <para>The status of the discovery task. Valid values: queued, running, succeeded, cancelled, and failed. The queued status indicates that the task is enqueued for execution. This is a normal state when concurrent discovery tasks for the same data source reach the limit. Continue polling.</para>
             /// 
             /// <b>Example:</b>
             /// <para>running</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was last updated.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-23T10:00:00+08:00</para>
@@ -159,10 +159,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public long? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example value</para>
+        /// <para>Sample value</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

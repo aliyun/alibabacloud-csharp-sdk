@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public GetAgentUsageOverviewResponseBodyData Data { get; set; }
         public class GetAgentUsageOverviewResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The grouping dimension for usage trends. Valid values: source (source), model (model), or usage_type (usage type).</para>
+            /// <para>The grouping dimension for usage trends. Valid values: source, model, and usage_type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>source</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string GroupBy { get; set; }
 
             /// <summary>
-            /// <para>The month to which the usage belongs in YYYY-MM format.</para>
+            /// <para>The month to which the usage belongs, in YYYY-MM format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-12</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public List<GetAgentUsageOverviewResponseBodyDataSeries> Series { get; set; }
             public class GetAgentUsageOverviewResponseBodyDataSeries : TeaModel {
                 /// <summary>
-                /// <para>The settled usage for the grouping item on the specified day, measured in Credits.</para>
+                /// <para>The settled daily usage for the grouping item, in Credits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>48.5</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string Credits { get; set; }
 
                 /// <summary>
-                /// <para>The date to which the usage belongs in YYYY-MM-DD format.</para>
+                /// <para>The date to which the usage belongs, in YYYY-MM-DD format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-02</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string Day { get; set; }
 
                 /// <summary>
-                /// <para>The grouping item. The value is determined by GroupBy. For example, when grouped by source, chat indicates a regular conversation.</para>
+                /// <para>The grouping item. The value is determined by the GroupBy parameter. For example, when grouped by source, chat indicates a regular conversation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>chat</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             }
 
             /// <summary>
-            /// <para>The sum of free, pay-as-you-go, and plan-included usage for the specified month, measured in Credits.</para>
+            /// <para>The sum of free, pay-as-you-go, and plan-included usage for the specified month, in Credits.</para>
             /// 
             /// <b>Example:</b>
             /// <para>248.8</para>
@@ -86,14 +86,14 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string TotalCredits { get; set; }
 
             /// <summary>
-            /// <para>The Credits aggregated by usage type for the specified month.</para>
+            /// <para>The Credit usage aggregated by usage type for the specified month.</para>
             /// </summary>
             [NameInMap("Totals")]
             [Validation(Required=false)]
             public GetAgentUsageOverviewResponseBodyDataTotals Totals { get; set; }
             public class GetAgentUsageOverviewResponseBodyDataTotals : TeaModel {
                 /// <summary>
-                /// <para>The free quota deducted for the specified month, measured in Credits.</para>
+                /// <para>The free quota deducted in the specified month, in Credits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>162.4</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string Free { get; set; }
 
                 /// <summary>
-                /// <para>The settled plan-included usage for the specified month, measured in Credits.</para>
+                /// <para>The settled plan-included usage for the specified month, in Credits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0.0</para>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string Included { get; set; }
 
                 /// <summary>
-                /// <para>The settled pay-as-you-go usage for the specified month, measured in Credits.</para>
+                /// <para>The settled pay-as-you-go usage for the specified month, in Credits.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>86.4</para>

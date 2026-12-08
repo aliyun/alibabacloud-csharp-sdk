@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>A reserved parameter. You can ignore this parameter.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>None</para>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("MaxResults")]
         [Validation(Required=false)]
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that specifies the starting position for the query. If you leave this parameter empty, the query starts from the beginning.</para>
+        /// <para>The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAc3HCuYhJi/wvpk4xOr0VLYz/NvD85HpgBeRBCusEIeVQ0dHZH9jr+NP3X9Jx0iSoql55b9nd4PIDm252/a0f+U=</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
             public string DefaultDisk { get; set; }
 
             /// <summary>
-            /// <para>The default memory size for sandboxes created by using this template, in Gi.</para>
+            /// <para>The default memory size for sandboxes created by using this template. The unit is Gi.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1Gi</para>

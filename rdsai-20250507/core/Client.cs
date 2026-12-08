@@ -3277,16 +3277,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled inspection configuration for batch instances.</para>
+        /// <para>Creates a scheduled inspection configuration for multiple instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engine</h3>
+        /// <h3>Applicable engines</h3>
         /// <para>RDS PostgreSQL</para>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before proceeding.
         /// <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </remarks>
         /// </description>
@@ -3374,16 +3374,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled inspection configuration for batch instances.</para>
+        /// <para>Creates a scheduled inspection configuration for multiple instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engine</h3>
+        /// <h3>Applicable engines</h3>
         /// <para>RDS PostgreSQL</para>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before proceeding.
         /// <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </remarks>
         /// </description>
@@ -3471,16 +3471,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled inspection configuration for batch instances.</para>
+        /// <para>Creates a scheduled inspection configuration for multiple instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engine</h3>
+        /// <h3>Applicable engines</h3>
         /// <para>RDS PostgreSQL</para>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before proceeding.
         /// <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </remarks>
         /// </description>
@@ -3500,16 +3500,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled inspection configuration for batch instances.</para>
+        /// <para>Creates a scheduled inspection configuration for multiple instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Applicable engine</h3>
+        /// <h3>Applicable engines</h3>
         /// <para>RDS PostgreSQL</para>
         /// <h3>Related feature documentation</h3>
         /// <remarks>
-        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before you perform this operation.
+        /// <para>Warning: This API operation incurs fees. Read the related feature documentation carefully before proceeding.
         /// <a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </remarks>
         /// </description>
@@ -5726,7 +5726,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <para>RDS Supabase</para>
         /// <h3>Related feature documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
@@ -5784,7 +5784,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <para>RDS Supabase</para>
         /// <h3>Related feature documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
@@ -5842,7 +5842,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <para>RDS Supabase</para>
         /// <h3>Related feature documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
@@ -5868,7 +5868,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Applicable engines</h3>
         /// <para>RDS Supabase</para>
         /// <h3>Related feature documentation</h3>
         /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
@@ -6702,10 +6702,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported engine</h3>
         /// <para>ApsaraDB RDS for PostgreSQL</para>
-        /// <h3>Related feature documentation</h3>
-        /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">ApsaraDB RDS Supabase</a></para>
+        /// <h3>Related documentation</h3>
+        /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6760,10 +6760,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported engine</h3>
         /// <para>ApsaraDB RDS for PostgreSQL</para>
-        /// <h3>Related feature documentation</h3>
-        /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">ApsaraDB RDS Supabase</a></para>
+        /// <h3>Related documentation</h3>
+        /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6818,10 +6818,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported engine</h3>
         /// <para>ApsaraDB RDS for PostgreSQL</para>
-        /// <h3>Related feature documentation</h3>
-        /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">ApsaraDB RDS Supabase</a></para>
+        /// <h3>Related documentation</h3>
+        /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6844,10 +6844,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Supported engines</h3>
+        /// <h3>Supported engine</h3>
         /// <para>ApsaraDB RDS for PostgreSQL</para>
-        /// <h3>Related feature documentation</h3>
-        /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">ApsaraDB RDS Supabase</a></para>
+        /// <h3>Related documentation</h3>
+        /// <para><a href="https://help.aliyun.com/document_detail/2938735.html">RDS Supabase</a></para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8661,7 +8661,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</para>
+        /// <para>Queries the active plan of the AI assistant, or the free quota and available pay-as-you-go instances for the current month.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8695,7 +8695,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</para>
+        /// <para>Queries the active plan of the AI assistant, or the free quota and available pay-as-you-go instances for the current month.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8729,7 +8729,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</para>
+        /// <para>Queries the active plan of the AI assistant, or the free quota and available pay-as-you-go instances for the current month.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8747,7 +8747,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the currently active plan for the AI assistant, or the free quota for the current month and available pay-as-you-go instances.</para>
+        /// <para>Queries the active plan of the AI assistant, or the free quota and available pay-as-you-go instances for the current month.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12357,7 +12357,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</para>
+        /// <para>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12419,7 +12419,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</para>
+        /// <para>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12481,7 +12481,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</para>
+        /// <para>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12499,7 +12499,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query to retrieve the settled credit usage aggregated by session. Inspection and alerting analysis are aggregated each time you execute a node. Paging is supported.</para>
+        /// <para>Queries the settled Credit usage aggregated by session with paging. Inspection and alert analysis are aggregated by each task execution.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12517,7 +12517,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the settled credit usage aggregated by message for a specified session by using paging.</para>
+        /// <para>Performs a paging query to retrieve the settled credit usage aggregated by message in a specified session.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12575,7 +12575,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the settled credit usage aggregated by message for a specified session by using paging.</para>
+        /// <para>Performs a paging query to retrieve the settled credit usage aggregated by message in a specified session.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12633,7 +12633,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the settled credit usage aggregated by message for a specified session by using paging.</para>
+        /// <para>Performs a paging query to retrieve the settled credit usage aggregated by message in a specified session.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12651,7 +12651,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the settled credit usage aggregated by message for a specified session by using paging.</para>
+        /// <para>Performs a paging query to retrieve the settled credit usage aggregated by message in a specified session.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14489,13 +14489,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the runs.</para>
+        /// <para>Lists runs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, this operation returns paginated results. The Page and PageSize parameters are optional.
-        /// The Data field in the response is returned as an array, and the Total field indicates the total number of items that meet the query conditions.</para>
+        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
+        /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14549,13 +14549,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the runs.</para>
+        /// <para>Lists runs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, this operation returns paginated results. The Page and PageSize parameters are optional.
-        /// The Data field in the response is returned as an array, and the Total field indicates the total number of items that meet the query conditions.</para>
+        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
+        /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14609,13 +14609,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the runs.</para>
+        /// <para>Lists runs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, this operation returns paginated results. The Page and PageSize parameters are optional.
-        /// The Data field in the response is returned as an array, and the Total field indicates the total number of items that meet the query conditions.</para>
+        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
+        /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14633,13 +14633,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the runs.</para>
+        /// <para>Lists runs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>By default, this operation returns paginated results. The Page and PageSize parameters are optional.
-        /// The Data field in the response is returned as an array, and the Total field indicates the total number of items that meet the query conditions.</para>
+        /// <para>The list API returns paginated results by default. Page and PageSize are optional parameters.
+        /// The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14662,7 +14662,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>List operations return paginated results by default. Page and PageSize are optional parameters. The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
+        /// <para>Reads the discovered directory nodes of a data source and returns only the nodes that have not expired in the cache (StaleAt is empty). This operation does not trigger discovery. If nodes are missing or have expired, you must first call StartContextDatabaseSyncSourceDiscovery.
+        /// If DiscoveryScope is set to full (default), a flat array of all discovered nodes in the entire data source is returned. The array is sorted by ParentKey, Title, and NodeKey. Pagination is not supported, and PageSize does not take effect.
+        /// If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are returned, sorted by Title and NodeKey. If ParentKey is omitted, the root level is queried. This parameter is ignored when DiscoveryScope is set to full. The children mode only supports PageSize (default: 200, minimum: 1, maximum: 1000). The Page parameter and cursors are not supported. If the number of nodes exceeds the limit, only the first PageSize nodes are returned.
+        /// The Data field in the response is an array and does not contain a Total field. The Expanded field of a node indicates whether its direct child nodes have been expanded and discovered. ChildrenDiscoveredAt indicates the time when the most recent expansion and discovery was completed. If Expanded is false or the cache for the level is empty, you must first initiate a discovery task with DiscoveryScope set to children, and then re-read the level after the task is completed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14679,6 +14682,18 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiscoveryScope))
+            {
+                query["DiscoveryScope"] = request.DiscoveryScope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentKey))
+            {
+                query["ParentKey"] = request.ParentKey;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceId))
             {
                 query["SourceId"] = request.SourceId;
@@ -14713,7 +14728,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>List operations return paginated results by default. Page and PageSize are optional parameters. The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
+        /// <para>Reads the discovered directory nodes of a data source and returns only the nodes that have not expired in the cache (StaleAt is empty). This operation does not trigger discovery. If nodes are missing or have expired, you must first call StartContextDatabaseSyncSourceDiscovery.
+        /// If DiscoveryScope is set to full (default), a flat array of all discovered nodes in the entire data source is returned. The array is sorted by ParentKey, Title, and NodeKey. Pagination is not supported, and PageSize does not take effect.
+        /// If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are returned, sorted by Title and NodeKey. If ParentKey is omitted, the root level is queried. This parameter is ignored when DiscoveryScope is set to full. The children mode only supports PageSize (default: 200, minimum: 1, maximum: 1000). The Page parameter and cursors are not supported. If the number of nodes exceeds the limit, only the first PageSize nodes are returned.
+        /// The Data field in the response is an array and does not contain a Total field. The Expanded field of a node indicates whether its direct child nodes have been expanded and discovered. ChildrenDiscoveredAt indicates the time when the most recent expansion and discovery was completed. If Expanded is false or the cache for the level is empty, you must first initiate a discovery task with DiscoveryScope set to children, and then re-read the level after the task is completed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14730,6 +14748,18 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiscoveryScope))
+            {
+                query["DiscoveryScope"] = request.DiscoveryScope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.PageSize))
+            {
+                query["PageSize"] = request.PageSize;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentKey))
+            {
+                query["ParentKey"] = request.ParentKey;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceId))
             {
                 query["SourceId"] = request.SourceId;
@@ -14764,7 +14794,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>List operations return paginated results by default. Page and PageSize are optional parameters. The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
+        /// <para>Reads the discovered directory nodes of a data source and returns only the nodes that have not expired in the cache (StaleAt is empty). This operation does not trigger discovery. If nodes are missing or have expired, you must first call StartContextDatabaseSyncSourceDiscovery.
+        /// If DiscoveryScope is set to full (default), a flat array of all discovered nodes in the entire data source is returned. The array is sorted by ParentKey, Title, and NodeKey. Pagination is not supported, and PageSize does not take effect.
+        /// If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are returned, sorted by Title and NodeKey. If ParentKey is omitted, the root level is queried. This parameter is ignored when DiscoveryScope is set to full. The children mode only supports PageSize (default: 200, minimum: 1, maximum: 1000). The Page parameter and cursors are not supported. If the number of nodes exceeds the limit, only the first PageSize nodes are returned.
+        /// The Data field in the response is an array and does not contain a Total field. The Expanded field of a node indicates whether its direct child nodes have been expanded and discovered. ChildrenDiscoveredAt indicates the time when the most recent expansion and discovery was completed. If Expanded is false or the cache for the level is empty, you must first initiate a discovery task with DiscoveryScope set to children, and then re-read the level after the task is completed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14787,7 +14820,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>List operations return paginated results by default. Page and PageSize are optional parameters. The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.</para>
+        /// <para>Reads the discovered directory nodes of a data source and returns only the nodes that have not expired in the cache (StaleAt is empty). This operation does not trigger discovery. If nodes are missing or have expired, you must first call StartContextDatabaseSyncSourceDiscovery.
+        /// If DiscoveryScope is set to full (default), a flat array of all discovered nodes in the entire data source is returned. The array is sorted by ParentKey, Title, and NodeKey. Pagination is not supported, and PageSize does not take effect.
+        /// If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are returned, sorted by Title and NodeKey. If ParentKey is omitted, the root level is queried. This parameter is ignored when DiscoveryScope is set to full. The children mode only supports PageSize (default: 200, minimum: 1, maximum: 1000). The Page parameter and cursors are not supported. If the number of nodes exceeds the limit, only the first PageSize nodes are returned.
+        /// The Data field in the response is an array and does not contain a Total field. The Expanded field of a node indicates whether its direct child nodes have been expanded and discovered. ChildrenDiscoveredAt indicates the time when the most recent expansion and discovery was completed. If Expanded is false or the cache for the level is empty, you must first initiate a discovery task with DiscoveryScope set to children, and then re-read the level after the task is completed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19606,7 +19642,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically.</para>
+        /// <para>You can pass a ClientToken to ensure idempotence for write operations. If not provided, the backend automatically generates one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19630,6 +19666,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
             {
                 query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Force))
+            {
+                query["Force"] = request.Force;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
@@ -19665,7 +19705,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically.</para>
+        /// <para>You can pass a ClientToken to ensure idempotence for write operations. If not provided, the backend automatically generates one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19689,6 +19729,10 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DryRun))
             {
                 query["DryRun"] = request.DryRun;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Force))
+            {
+                query["Force"] = request.Force;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
             {
@@ -19724,7 +19768,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically.</para>
+        /// <para>You can pass a ClientToken to ensure idempotence for write operations. If not provided, the backend automatically generates one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19747,7 +19791,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically.</para>
+        /// <para>You can pass a ClientToken to ensure idempotence for write operations. If not provided, the backend automatically generates one.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19765,12 +19809,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a snapshot discovery task for data selection scope configuration.</para>
+        /// <para>Initiates a snapshot discovery task for the data selection scope configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically. Discovery is an asynchronous operation. The operation returns a discovery task identifier. Poll for results to retrieve SelectedNodeKeys.</para>
+        /// <para>For write operations, you can pass ClientToken to ensure idempotency. If you do not pass this parameter, the backend automatically generates one.
+        /// Discovery is an asynchronous operation. This operation only returns a TaskId. You must call GetContextDatabaseSyncDiscoveryTask to poll the State. After the task succeeds, call ListContextDatabaseSyncSourceTreeNodes to read the corresponding directory level.
+        /// If DiscoveryScope is set to full (default), the entire data source is discovered, and the expansion depth is determined by the datasource config. If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are discovered, with a fixed depth of 1. If ParentKey is omitted, the root level is used.
+        /// Discovery tasks with overlapping scopes on the same data source are mutually exclusive. A full or root-level children task is mutually exclusive with any ongoing task. Two children tasks are also mutually exclusive if their nodes are ancestors or descendants of each other. In this case, a 409 error (ResourceAlreadyExists, resource status conflict) is returned. Non-overlapping sibling nodes can be discovered concurrently. If an ongoing children task that has not been requested for cancellation already exists for the same parent node, the TaskId of that task is reused and no new task is created.
+        /// After a task is enqueued, it is scheduled based on the concurrency limit at the data source level. If the limit is reached, the task remains in the queued state. This is a normal state. Continue polling.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19790,6 +19838,14 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiscoveryScope))
+            {
+                query["DiscoveryScope"] = request.DiscoveryScope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentKey))
+            {
+                query["ParentKey"] = request.ParentKey;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceId))
             {
@@ -19820,12 +19876,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a snapshot discovery task for data selection scope configuration.</para>
+        /// <para>Initiates a snapshot discovery task for the data selection scope configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically. Discovery is an asynchronous operation. The operation returns a discovery task identifier. Poll for results to retrieve SelectedNodeKeys.</para>
+        /// <para>For write operations, you can pass ClientToken to ensure idempotency. If you do not pass this parameter, the backend automatically generates one.
+        /// Discovery is an asynchronous operation. This operation only returns a TaskId. You must call GetContextDatabaseSyncDiscoveryTask to poll the State. After the task succeeds, call ListContextDatabaseSyncSourceTreeNodes to read the corresponding directory level.
+        /// If DiscoveryScope is set to full (default), the entire data source is discovered, and the expansion depth is determined by the datasource config. If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are discovered, with a fixed depth of 1. If ParentKey is omitted, the root level is used.
+        /// Discovery tasks with overlapping scopes on the same data source are mutually exclusive. A full or root-level children task is mutually exclusive with any ongoing task. Two children tasks are also mutually exclusive if their nodes are ancestors or descendants of each other. In this case, a 409 error (ResourceAlreadyExists, resource status conflict) is returned. Non-overlapping sibling nodes can be discovered concurrently. If an ongoing children task that has not been requested for cancellation already exists for the same parent node, the TaskId of that task is reused and no new task is created.
+        /// After a task is enqueued, it is scheduled based on the concurrency limit at the data source level. If the limit is reached, the task remains in the queued state. This is a normal state. Continue polling.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19845,6 +19905,14 @@ namespace AlibabaCloud.SDK.RdsAi20250507
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiscoveryScope))
+            {
+                query["DiscoveryScope"] = request.DiscoveryScope;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ParentKey))
+            {
+                query["ParentKey"] = request.ParentKey;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SourceId))
             {
@@ -19875,12 +19943,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a snapshot discovery task for data selection scope configuration.</para>
+        /// <para>Initiates a snapshot discovery task for the data selection scope configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically. Discovery is an asynchronous operation. The operation returns a discovery task identifier. Poll for results to retrieve SelectedNodeKeys.</para>
+        /// <para>For write operations, you can pass ClientToken to ensure idempotency. If you do not pass this parameter, the backend automatically generates one.
+        /// Discovery is an asynchronous operation. This operation only returns a TaskId. You must call GetContextDatabaseSyncDiscoveryTask to poll the State. After the task succeeds, call ListContextDatabaseSyncSourceTreeNodes to read the corresponding directory level.
+        /// If DiscoveryScope is set to full (default), the entire data source is discovered, and the expansion depth is determined by the datasource config. If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are discovered, with a fixed depth of 1. If ParentKey is omitted, the root level is used.
+        /// Discovery tasks with overlapping scopes on the same data source are mutually exclusive. A full or root-level children task is mutually exclusive with any ongoing task. Two children tasks are also mutually exclusive if their nodes are ancestors or descendants of each other. In this case, a 409 error (ResourceAlreadyExists, resource status conflict) is returned. Non-overlapping sibling nodes can be discovered concurrently. If an ongoing children task that has not been requested for cancellation already exists for the same parent node, the TaskId of that task is reused and no new task is created.
+        /// After a task is enqueued, it is scheduled based on the concurrency limit at the data source level. If the limit is reached, the task remains in the queued state. This is a normal state. Continue polling.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -19898,12 +19970,16 @@ namespace AlibabaCloud.SDK.RdsAi20250507
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Initiates a snapshot discovery task for data selection scope configuration.</para>
+        /// <para>Initiates a snapshot discovery task for the data selection scope configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Write operations support idempotence by passing a ClientToken. If no ClientToken is provided, the backend generates one automatically. Discovery is an asynchronous operation. The operation returns a discovery task identifier. Poll for results to retrieve SelectedNodeKeys.</para>
+        /// <para>For write operations, you can pass ClientToken to ensure idempotency. If you do not pass this parameter, the backend automatically generates one.
+        /// Discovery is an asynchronous operation. This operation only returns a TaskId. You must call GetContextDatabaseSyncDiscoveryTask to poll the State. After the task succeeds, call ListContextDatabaseSyncSourceTreeNodes to read the corresponding directory level.
+        /// If DiscoveryScope is set to full (default), the entire data source is discovered, and the expansion depth is determined by the datasource config. If DiscoveryScope is set to children, only the direct child nodes of the node specified by ParentKey are discovered, with a fixed depth of 1. If ParentKey is omitted, the root level is used.
+        /// Discovery tasks with overlapping scopes on the same data source are mutually exclusive. A full or root-level children task is mutually exclusive with any ongoing task. Two children tasks are also mutually exclusive if their nodes are ancestors or descendants of each other. In this case, a 409 error (ResourceAlreadyExists, resource status conflict) is returned. Non-overlapping sibling nodes can be discovered concurrently. If an ongoing children task that has not been requested for cancellation already exists for the same parent node, the TaskId of that task is reused and no new task is created.
+        /// After a task is enqueued, it is scheduled based on the concurrency limit at the data source level. If the limit is reached, the task remains in the queued state. This is a normal state. Continue polling.</para>
         /// </description>
         /// 
         /// <param name="request">

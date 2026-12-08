@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 {
     public class ListAgentUsageConversationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The settled usage. Intelligent O&amp;M usage is aggregated by TaskId, while usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.</para>
+        /// <para>The settled usage. Intelligent O&amp;M usage is aggregated by TaskId, and usage from other sources is aggregated by session. The usage type can be free, postpay, included, or mixed.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ChannelId { get; set; }
 
                 /// <summary>
-                /// <para>The type of the visible IM channel. Valid values: dingtalk for DingTalk, feishu for Lark, and wechat for WeCom. This field is empty when the type is unknown.</para>
+                /// <para>The type of the visible IM channel. Valid values: dingtalk (DingTalk), feishu (Lark), and wechat (WeCom). This field is empty if the type is unknown.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>dingtalk</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ConversationId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the associated connection flow. This field can be empty when there is no visible association.</para>
+                /// <para>The ID of the associated flow. This field can be empty if there is no visible association.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>flow-0bf1640de8714271a2d5</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public bool? IsDeleted { get; set; }
 
                 /// <summary>
-                /// <para>The execution completion time corresponding to the most recent usage settlement for the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.</para>
+                /// <para>The execution completion time corresponding to the most recent usage settlement of the record. The time is recorded in UTC, with the date and time separated by T. Fractional seconds are allowed, and the time zone suffix is omitted.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-12-02T08:15:42</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 /// <para>The session title or the display name of the inspection or alert analysis record.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Query instances in the Beijing region</para>
+                /// <para>Query instances in the China (Beijing) region</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ScheduleId { get; set; }
 
                 /// <summary>
-                /// <para>The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same primary account and application.</para>
+                /// <para>The name of the scheduled task. This field is returned only for scheduled task sessions that are associated with tasks under the same Alibaba Cloud account and application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Daily instance check</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ScheduleName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the scheduled inspection plan. You can use this ID to navigate to the inspection report list of the plan. This field is empty for manual inspections.</para>
+                /// <para>The ID of the scheduled inspection plan. You can use this ID to go to the inspection report list of the plan. This field is empty for manual inspections.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>97317830-5092-48a1-a1e2-15a7dc9fd204</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string ScheduledId { get; set; }
 
                 /// <summary>
-                /// <para>The usage source. Valid values: chat for regular conversations, im for IM, scheduled_task for scheduled tasks, and ai_post for inspection or alert analysis.</para>
+                /// <para>The usage source. Valid values: chat (normal conversation), im (IM), scheduled_task (scheduled task), and ai_post (inspection or alert analysis).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>im</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string TaskId { get; set; }
 
                 /// <summary>
-                /// <para>The settled usage for the record, in credits, rounded to one decimal place.</para>
+                /// <para>The settled usage of the record, in Credits. The value is rounded to one decimal place.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>48.5</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string TotalCredits { get; set; }
 
                 /// <summary>
-                /// <para>The usage type. Valid values: free for free quota, postpay for pay-as-you-go, included for usage within a plan, and mixed for a combination of multiple usage types.</para>
+                /// <para>The usage type. Valid values: free (free quota), postpay (pay-as-you-go), included (usage within a plan), and mixed (multiple usage types).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>free</para>

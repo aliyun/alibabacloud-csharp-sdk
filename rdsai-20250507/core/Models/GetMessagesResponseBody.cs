@@ -115,6 +115,9 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
 
                 /// <summary>
                 /// <para>The tool invocation parameters.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;query&quot;: &quot;实例磁盘使用率&quot;}</para>
                 /// </summary>
                 [NameInMap("ToolArguments")]
                 [Validation(Required=false)]

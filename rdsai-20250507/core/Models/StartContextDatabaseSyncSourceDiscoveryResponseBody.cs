@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>The error code.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example value</para>
+        /// <para>Sample value</para>
         /// </summary>
         [NameInMap("Code")]
         [Validation(Required=false)]
@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         /// <para>The message.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Example value</para>
+        /// <para>Sample value</para>
         /// </summary>
         [NameInMap("Message")]
         [Validation(Required=false)]
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

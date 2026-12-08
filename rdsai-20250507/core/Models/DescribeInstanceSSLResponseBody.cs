@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string SSLEnabled { get; set; }
 
         /// <summary>
-        /// <para>The expiration time of the custom SSL certificate. The time is in the yyyy-MM-dd HH:mm:ss format and in the UTC+8 time zone.</para>
+        /// <para>The expiration time of the custom SSL certificate. The time is in the yyyy-MM-dd HH:mm:ss format, and the time zone is UTC+8.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2027-12-31 23:59:59</para>

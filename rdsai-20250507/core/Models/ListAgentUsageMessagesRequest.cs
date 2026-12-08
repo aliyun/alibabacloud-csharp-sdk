@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string ConversationId { get; set; }
 
         /// <summary>
-        /// <para>The cursor returned by the previous query.</para>
+        /// <para>The NextCursor returned by the previous query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-12-02T08:15:42|7f4a9b2c-63de-4e81-9a27-5cb8d103e6f2</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string Cursor { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 100. Default value: 50.</para>
+        /// <para>The number of items per page. Valid values: 1 to 100. Default value: 50.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public ListContextDatabaseSyncRunsResponseBodyData Data { get; set; }
         public class ListContextDatabaseSyncRunsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The page number. Pages start from 1.</para>
+            /// <para>The page number, starting from 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -97,6 +97,13 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 public string FinishedAt { get; set; }
 
                 /// <summary>
+                /// <para>Specifies whether this run is a forced resynchronization. Runs created before the forced resynchronization feature was released return false.</para>
+                /// </summary>
+                [NameInMap("Force")]
+                [Validation(Required=false)]
+                public bool? Force { get; set; }
+
+                /// <summary>
                 /// <para>The configuration version number of the import job.</para>
                 /// 
                 /// <b>Example:</b>
@@ -140,7 +147,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                 /// <para>The latest error message.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Data source authorization has expired</para>
+                /// <para>The data source authorization has expired</para>
                 /// </summary>
                 [NameInMap("LastError")]
                 [Validation(Required=false)]
@@ -287,7 +294,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
                     public int? Unchanged { get; set; }
 
                     /// <summary>
-                    /// <para>The number of accepted uploads.</para>
+                    /// <para>The number of accepted items.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>12</para>
@@ -363,7 +370,7 @@ namespace AlibabaCloud.SDK.RdsAi20250507.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
