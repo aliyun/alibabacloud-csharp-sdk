@@ -1166,7 +1166,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of skills.</para>
+        /// <para>Queries the list of skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1228,7 +1228,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of skills.</para>
+        /// <para>Queries the list of skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1290,7 +1290,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of skills.</para>
+        /// <para>Queries the list of skills.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1308,7 +1308,7 @@ namespace AlibabaCloud.SDK.Ecd20210602
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of skills.</para>
+        /// <para>Queries the list of skills.</para>
         /// </summary>
         /// 
         /// <param name="request">

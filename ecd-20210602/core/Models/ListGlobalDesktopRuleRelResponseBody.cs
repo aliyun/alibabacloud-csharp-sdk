@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
 {
     public class ListGlobalDesktopRuleRelResponseBody : TeaModel {
         /// <summary>
-        /// <para>The execution result.</para>
+        /// <para>The result code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
             public string BindStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the cloud desktop is operable.</para>
+            /// <para>Indicates whether the cloud desktop can be operated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Ecd20210602.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of queried entries.</para>
+        /// <para>The total number of entries returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
