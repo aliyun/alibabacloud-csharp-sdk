@@ -167,8 +167,8 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <summary>
         /// <para>The status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>success</b>: Successful.</description></item>
-        /// <item><description><b>fail</b>: Failed.</description></item>
+        /// <item><description><b>success</b>: Success.</description></item>
+        /// <item><description><b>fail</b>: Failure.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The resource usage of the current query.</para>
+        /// <para>The resource usage of this query.</para>
         /// </summary>
         [NameInMap("Usage")]
         [Validation(Required=false)]

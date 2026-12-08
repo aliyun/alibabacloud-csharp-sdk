@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
 {
     public class ListInstanceExtensionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried extensions.</para>
+        /// <para>The extensions.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The extension ID.</para>
+            /// <para>The ID of the extension.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
             public string ExtensionId { get; set; }
 
             /// <summary>
-            /// <para>The names of the databases in which the extension is installed.</para>
+            /// <para>The databases where the extension is installed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
             public string InstalledDatabases { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether an instance restart is required after you install the extension for the extension to take effect.</para>
+            /// <para>Specifies whether the instance must be restarted to install the extension.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
 {
     public class UpdateDBInstancePlanRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The instance ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The execution information of the plan. Specify the parameter in the JSON format. The parameter value varies based on the values of <b>PlanType</b> and <b>PlanScheduleType</b>. The following section describes the PlanConfig parameter.</para>
+        /// <para>The detailed configuration of the execution plan. The value must be in JSON format. Adjust the content based on the values of the <b>PlanType</b> and <b>PlanScheduleType</b> parameters. For more information, see the supplementary instructions below.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;pause&quot;:{&quot;executeTime&quot;:&quot;2022-08-30T16:00:00Z&quot;}}</para>
@@ -48,15 +48,13 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string PlanDesc { get; set; }
 
         /// <summary>
-        /// <para>The end time of the plan. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss</em>Z format. The time must be in UTC. The end time must be later than the start time.</para>
+        /// <para>The end time of the plan. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>This parameter must be specified only for <b>periodically executed</b> plans.</para>
-        /// </description></item>
-        /// <item><description><para>If you do not specify this parameter, the plan stops until the plan is deleted.</para>
-        /// </description></item>
+        /// <item><description>This parameter is required only for plans that are executed <b>periodically</b>.</description></item>
+        /// <item><description>This parameter is optional. If you do not specify an end time, the periodic execution continues until the plan is deleted.</description></item>
         /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>2023-04-17T23:00Z</para>
@@ -66,9 +64,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string PlanEndDate { get; set; }
 
         /// <summary>
-        /// <para>The ID of the plan.</para>
+        /// <para>The plan ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/449398.html">DescribeDBInstancePlans</a> operation to query the details of plans, including plan IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/449398.html">DescribeDBInstancePlans</a> operation to query the details of a plan, including the plan ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -90,15 +88,13 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string PlanName { get; set; }
 
         /// <summary>
-        /// <para>The start time of the plan. Specify the time in the ISO 8601 standard in the <em>yyyy-MM-dd</em>T<em>HH:mm:ss</em>Z format. The time must be in UTC.</para>
+        /// <para>The start time of the plan. Specify the time in the <i>yyyy-MM-dd</i>T<i>HH:mm:ss</i>Z format. The time must be in UTC.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>This parameter must be specified only for <b>periodically executed</b> plans.</para>
-        /// </description></item>
-        /// <item><description><para>If you do not specify this parameter, the current time is used.</para>
-        /// </description></item>
+        /// <item><description>This parameter is required only for plans that are executed <b>periodically</b>.</description></item>
+        /// <item><description>If you do not specify this parameter, the current time is used by default.</description></item>
         /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>2022-04-17T23:00Z</para>

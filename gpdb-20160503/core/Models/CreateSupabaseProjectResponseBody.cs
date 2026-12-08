@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
 {
     public class CreateSupabaseProjectResponseBody : TeaModel {
         /// <summary>
-        /// <para>The associated order ID.</para>
+        /// <para>The ID of the associated order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>278880417310796</para>

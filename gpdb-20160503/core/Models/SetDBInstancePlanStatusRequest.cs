@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
 {
     public class SetDBInstancePlanStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The instance ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including instance IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -28,9 +28,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the plan.</para>
+        /// <para>The plan ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/449398.html">DescribeDBInstancePlans</a> operation to query the details of plans, including plan IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/449398.html">DescribeDBInstancePlans</a> operation to query the details of plans, including the plan ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -42,10 +42,10 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string PlanId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable or disable the plan. Valid values:</para>
+        /// <para>The status of the plan. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>disable</b>: disables the plan.</description></item>
-        /// <item><description><b>enable</b>: enables the plan.</description></item>
+        /// <item><description><b>disable</b>: Disables the plan.</description></item>
+        /// <item><description><b>enable</b>: Enables the plan.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

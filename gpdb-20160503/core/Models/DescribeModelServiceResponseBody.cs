@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <para>The model parameters.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>暂未开放</para>
+        /// <para>Not yet available</para>
         /// </summary>
         [NameInMap("ModelParams")]
         [Validation(Required=false)]
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of IP addresses in the IP whitelist, separated by commas.</para>
+        /// <para>The list of IP addresses in the IP whitelist group, separated by commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

@@ -15,7 +15,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <list type="bullet">
         /// <item><description>hnswflat: HNSW index without quantization compression (default).</description></item>
         /// <item><description>novam: Graph index without quantization compression, suitable for high-performance scenarios such as real-time recommendation.</description></item>
-        /// <item><description>novad: Partitioned index with rabitq quantization, suitable for large-scale, low-cost retrieval scenarios.</description></item>
+        /// <item><description>novad: Partitioned index with RaBitQ quantization, suitable for large-scale, low-cost retrieval scenarios.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,9 +26,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string Algorithm { get; set; }
 
         /// <summary>
-        /// <para>The name of the document library to create.</para>
+        /// <para>The name of the document library to be created.</para>
         /// <remarks>
-        /// <para>The name must comply with the object naming conventions of PostgreSQL.</para>
+        /// <para>The name must comply with PostgreSQL object naming limits.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string DBInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The vector dimensions. The default value is the dimension supported by the embedding algorithm.</para>
+        /// <para>The vector dimensions. The default value is the dimension supported by the vectorization algorithm.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1024</para>
@@ -64,26 +64,26 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public int? Dimension { get; set; }
 
         /// <summary>
-        /// <para>The embedding algorithm. Default value: text-embedding-v3.</para>
+        /// <para>The vectorization algorithm. Default value: text-embedding-v3.</para>
         /// <remarks>
         /// <para>Supported algorithms:</para>
         /// <list type="bullet">
-        /// <item><description>text-embedding-v3 (recommended, default): 1024, 768, or 512 dimensions</description></item>
-        /// <item><description>multimodal-embedding-v1 (recommended): 1024 dimensions, multimodal embedding algorithm</description></item>
-        /// <item><description>text-embedding-v1: 1536 dimensions</description></item>
-        /// <item><description>text-embedding-v2: 1536 dimensions</description></item>
-        /// <item><description>text2vec (not recommended): 1024 dimensions</description></item>
-        /// <item><description>m3e-base (not recommended): 768 dimensions</description></item>
-        /// <item><description>m3e-small (not recommended): 512 dimensions</description></item>
-        /// <item><description>clip-vit-b-32 (not recommended): CLIP ViT-B/32 model, 512 dimensions, image embedding algorithm</description></item>
-        /// <item><description>clip-vit-b-16 (not recommended): CLIP ViT-B/16 model, 512 dimensions, image embedding algorithm</description></item>
-        /// <item><description>clip-vit-l-14 (not recommended): CLIP ViT-L/14 model, 768 dimensions, image embedding algorithm</description></item>
-        /// <item><description>clip-vit-l-14-336px (not recommended): CLIP ViT-L/14@336px model, 768 dimensions, image embedding algorithm</description></item>
-        /// <item><description>clip-rn50 (not recommended): CLIP RN50 model, 1024 dimensions, image embedding algorithm</description></item>
-        /// <item><description>clip-rn101 (not recommended): CLIP RN101 model, 512 dimensions, image embedding algorithm</description></item>
-        /// <item><description>clip-rn50x4 (not recommended): CLIP RN50x4 model, 640 dimensions, image embedding algorithm</description></item>
-        /// <item><description>clip-rn50x16 (not recommended): CLIP RN50x16 model, 768 dimensions, image embedding algorithm</description></item>
-        /// <item><description>clip-rn50x64 (not recommended): CLIP RN50x64 model, 1024 dimensions, image embedding algorithm</description></item>
+        /// <item><description>text-embedding-v3 (recommended, default): 1024, 768, or 512 dimensions.</description></item>
+        /// <item><description>multimodal-embedding-v1 (recommended): 1024 dimensions, multimodal embedding algorithm.</description></item>
+        /// <item><description>text-embedding-v1: 1536 dimensions.</description></item>
+        /// <item><description>text-embedding-v2: 1536 dimensions.</description></item>
+        /// <item><description>text2vec (not recommended): 1024 dimensions.</description></item>
+        /// <item><description>m3e-base (not recommended): 768 dimensions.</description></item>
+        /// <item><description>m3e-small (not recommended): 512 dimensions.</description></item>
+        /// <item><description>clip-vit-b-32 (not recommended): CLIP ViT-B/32 model, 512 dimensions, image vectorization algorithm.</description></item>
+        /// <item><description>clip-vit-b-16 (not recommended): CLIP ViT-B/16 model, 512 dimensions, image vectorization algorithm.</description></item>
+        /// <item><description>clip-vit-l-14 (not recommended): CLIP ViT-L/14 model, 768 dimensions, image vectorization algorithm.</description></item>
+        /// <item><description>clip-vit-l-14-336px (not recommended): CLIP ViT-L/14@336px model, 768 dimensions, image vectorization algorithm.</description></item>
+        /// <item><description>clip-rn50 (not recommended): CLIP RN50 model, 1024 dimensions, image vectorization algorithm.</description></item>
+        /// <item><description>clip-rn101 (not recommended): CLIP RN101 model, 512 dimensions, image vectorization algorithm.</description></item>
+        /// <item><description>clip-rn50x4 (not recommended): CLIP RN50x4 model, 640 dimensions, image vectorization algorithm.</description></item>
+        /// <item><description>clip-rn50x16 (not recommended): CLIP RN50x16 model, 768 dimensions, image vectorization algorithm.</description></item>
+        /// <item><description>clip-rn50x64 (not recommended): CLIP RN50x64 model, 1024 dimensions, image vectorization algorithm.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -112,23 +112,20 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <remarks>
         /// <para>This parameter is required when knowledge graph construction is enabled.</para>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>Location</para>
         /// </summary>
         [NameInMap("EntityTypes")]
         [Validation(Required=false)]
         public List<string> EntityTypes { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use mmap to build the HNSW index. Default value: 0. If data deletion is not required and high data upload speed is needed, we recommend that you set this parameter to 1.</para>
+        /// <para>Specifies whether to use mmap to build the HNSW index. Default value: 0. If data deletion is not required and high data upload speed is required, we recommend that you set this parameter to 1.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Uses the default segment-page storage to build the index. In this mode, shared_buffer in PostgreSQL can be used for caching, and operations such as deletion and update are supported.</description></item>
-        /// <item><description>1: Uses mmap to build the index. In this mode, operations such as deletion and update are not supported.</description></item>
+        /// <item><description>0: Uses segment-page storage to build the index by default. This mode can use shared_buffer in PostgreSQL for caching and supports operations such as deletion and updates.</description></item>
+        /// <item><description>1: Uses mmap to build the index. This mode does not support operations such as deletion and updates.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Notice: The ExternalStorage parameter is supported only in V6.0. It is not supported in V7.0.</para>
+        /// <para>Notice: The ExternalStorage parameter is supported only in V6.0. It is not supported in V7.0.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -139,7 +136,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public int? ExternalStorage { get; set; }
 
         /// <summary>
-        /// <para>The fields used to retrieve data from the full-text index. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.</para>
+        /// <para>The fields used for full-text retrieval. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.</para>
         /// 
         /// <b>Example:</b>
         /// <para>title,page</para>
@@ -149,7 +146,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string FullTextRetrievalFields { get; set; }
 
         /// <summary>
-        /// <para>The size of the candidate set when building the index with the HNSW algorithm. The value must be greater than or equal to 2 × HNSW_M.</para>
+        /// <para>The size of the candidate set when the HNSW algorithm builds the index. The value must be greater than or equal to 2*HNSW_M.</para>
         /// <remarks>
         /// <para>Valid values:</para>
         /// <list type="bullet">
@@ -175,12 +172,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// </list>
         /// </remarks>
         /// <remarks>
-        /// <para>Recommended values based on vector dimensions:</para>
+        /// <para>Recommended settings based on vector dimensions:</para>
         /// <list type="bullet">
-        /// <item><description>Less than or equal to 384: 16</description></item>
-        /// <item><description>Greater than 384 and less than or equal to 768: 32</description></item>
-        /// <item><description>Greater than 768 and less than or equal to 1024: 64</description></item>
-        /// <item><description>Greater than 1024: 128</description></item>
+        /// <item><description>Less than or equal to 384: 16.</description></item>
+        /// <item><description>Greater than 384 and less than or equal to 768: 32.</description></item>
+        /// <item><description>Greater than 768 and less than or equal to 1024: 64.</description></item>
+        /// <item><description>Greater than 1024: 128.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -192,7 +189,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public int? HnswM { get; set; }
 
         /// <summary>
-        /// <para>The name of the LLM. Valid values:</para>
+        /// <para>The name of the LLM model. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>knowledge-extract-standard: Default value.</description></item>
         /// <item><description>knowledge-extract-mini<remarks>
@@ -226,9 +223,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string Language { get; set; }
 
         /// <summary>
-        /// <para>The name of the management account that has the rds_superuser permission.</para>
+        /// <para>The name of the administrator account that has the rds_superuser permission.</para>
         /// <remarks>
-        /// <para>You can create an account in the console by navigating to Account Management, or by calling the <a href="https://help.aliyun.com/document_detail/2361789.html">CreateAccount</a> operation.</para>
+        /// <para>You can create an account in the console by navigating to Account Management, or call the <a href="https://help.aliyun.com/document_detail/2361789.html">CreateAccount</a> operation.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -240,7 +237,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string ManagerAccount { get; set; }
 
         /// <summary>
-        /// <para>The password of the management account.</para>
+        /// <para>The password of the administrator account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -255,12 +252,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <remarks>
         /// <para>Supported data types:</para>
         /// <list type="bullet">
-        /// <item><description>For a list of data types, see <a href="https://help.aliyun.com/document_detail/424383.html">Data types</a>.</description></item>
+        /// <item><description>For the list of data types, see <a href="https://help.aliyun.com/document_detail/424383.html">Data types</a>.</description></item>
         /// <item><description>The money type is not supported.</description></item>
         /// </list>
         /// </remarks>
         /// <remarks>
-        /// <para>Warning: The id, vector, doc_name, content, loader_metadata, source, and to_tsvector fields are reserved and cannot be used.</para>
+        /// <para>Warning: The id, vector, doc_name, content, loader_metadata, source, and to_tsvector fields are reserved and cannot be used.</warning></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -281,7 +278,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string MetadataIndices { get; set; }
 
         /// <summary>
-        /// <para>The distance metric used when building the vector index.</para>
+        /// <para>The method used to build the vector index.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>l2</b>: Euclidean distance.</description></item>
@@ -314,7 +311,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The tokenizer used to retrieve data from the full-text index. Default value: zh_cn.</para>
+        /// <para>The tokenizer used for full-text retrieval. Default value: zh_cn.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh_cn</para>
@@ -324,10 +321,10 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string Parser { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable the Product Quantization (PQ) algorithm to accelerate index building. It is recommended to enable this feature when the data volume exceeds 500,000. Valid values:</para>
+        /// <para>Specifies whether to enable the Product Quantization (PQ) algorithm to accelerate the index. We recommend that you enable this feature when the data volume exceeds 500,000. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>0: Disable.</description></item>
-        /// <item><description>1: Enable (default).</description></item>
+        /// <item><description>0: Disabled.</description></item>
+        /// <item><description>1: Enabled (default).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -353,16 +350,13 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <remarks>
         /// <para>This parameter is required when knowledge graph construction is enabled.</para>
         /// </remarks>
-        /// 
-        /// <b>Example:</b>
-        /// <para>Occurred</para>
         /// </summary>
         [NameInMap("RelationshipTypes")]
         [Validation(Required=false)]
         public List<string> RelationshipTypes { get; set; }
 
         /// <summary>
-        /// <para>The metadata fields used to build sparse vectors. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.</para>
+        /// <para>The metadata fields used to construct sparse vectors. Separate multiple fields with commas (,). The fields must be keys defined in Metadata.</para>
         /// 
         /// <b>Example:</b>
         /// <para>title,abstract</para>
@@ -372,7 +366,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string SparseRetrievalFields { get; set; }
 
         /// <summary>
-        /// <para>The sparse vector index configuration. If this parameter is specified, a sparse vector index is created.</para>
+        /// <para>The sparse vector index configuration. If this parameter is passed, a sparse vector index is created.</para>
         /// </summary>
         [NameInMap("SparseVectorIndexConfig")]
         [Validation(Required=false)]
@@ -394,9 +388,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
             public string Algorithm { get; set; }
 
             /// <summary>
-            /// <para>The size of the candidate set when building the index with the HNSW algorithm. Valid values: 4 to 1000. Default value: 64.</para>
+            /// <para>The size of the candidate set when the HNSW algorithm builds the index. Valid values: 4 to 1000. Default value: 64.</para>
             /// <remarks>
-            /// <para>This parameter is required only for AnalyticDB for PostgreSQL V7.0 instances, and the value must be greater than or equal to 2 × HNSW_M.</para>
+            /// <para>This value is required only for AnalyticDB for PostgreSQL V7.0 instances, and the value must be greater than or equal to 2*HNSW_M.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -416,12 +410,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
             /// </list>
             /// </remarks>
             /// <remarks>
-            /// <para>Recommended values based on vector dimensions:</para>
+            /// <para>Recommended settings based on vector dimensions:</para>
             /// <list type="bullet">
-            /// <item><description>Less than or equal to 384: 16</description></item>
-            /// <item><description>Greater than 384 and less than or equal to 768: 32</description></item>
-            /// <item><description>Greater than 768 and less than or equal to 1024: 64</description></item>
-            /// <item><description>Greater than 1024: 128</description></item>
+            /// <item><description>Less than or equal to 384: 16.</description></item>
+            /// <item><description>Greater than 384 and less than or equal to 768: 32.</description></item>
+            /// <item><description>Greater than 768 and less than or equal to 1024: 64.</description></item>
+            /// <item><description>Greater than 1024: 128.</description></item>
             /// </list>
             /// </remarks>
             /// 
@@ -452,7 +446,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public CreateDocumentCollectionRequestVectorIndexConfig VectorIndexConfig { get; set; }
         public class CreateDocumentCollectionRequestVectorIndexConfig : TeaModel {
             /// <summary>
-            /// <para>The number of lists (partitions) for Novad. Valid values: [2, 1073741824]. Default value: 256.</para>
+            /// <para>The number of Novad lists (partitions). Valid values: [2, 1073741824]. Default value: 256.</para>
             /// 
             /// <b>Example:</b>
             /// <para>256</para>
@@ -462,7 +456,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
             public int? Nlist { get; set; }
 
             /// <summary>
-            /// <para>The number of compression bits for rabitq. Valid values: [1, 8]. Default value: 3.</para>
+            /// <para>The number of RaBitQ compression bits. Valid values: [1, 8]. Default value: 3.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>

@@ -1,3 +1,13 @@
+2026-12-08 Version: 3.16.3
+- Update API CreateSupabaseProject: add request parameters EnableMultiTenant.
+- Update API GetSupabaseProject: add response parameters Body.ElasticMaxCu.
+- Update API GetSupabaseProject: add response parameters Body.ElasticMinCu.
+- Update API GetSupabaseProject: add response parameters Body.EnableDynamicElastic.
+- Update API GetSupabaseProject: add response parameters Body.EnableHA.
+- Update API GetSupabaseProject: add response parameters Body.EnableMultiTenant.
+- Update API UpdateSupabaseVersion: add request parameters EnableMultiTenant.
+
+
 2026-11-26 Version: 3.16.2
 - Generated csharp 2016-05-03 for gpdb.
 

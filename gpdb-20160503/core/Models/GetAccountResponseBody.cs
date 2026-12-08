@@ -10,28 +10,28 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
 {
     public class GetAccountResponseBody : TeaModel {
         /// <summary>
-        /// <para>The modified account description. The description must meet the following requirements:</para>
+        /// <para>The modified description of the account. The description must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The description must start with a Chinese character or an English letter.</description></item>
-        /// <item><description>The description cannot start with <c>http://</c> or <c>https://</c>.</description></item>
-        /// <item><description>The description can contain Chinese characters, English characters, underscores (_), hyphens (-), and digits.</description></item>
-        /// <item><description>The description must be 2 to 256 characters in length.</description></item>
+        /// <item><description>It must start with a Chinese or English letter.</description></item>
+        /// <item><description>It cannot start with <c>http://</c> or <c>https://</c>.</description></item>
+        /// <item><description>It can contain Chinese characters, English letters, underscores (_), hyphens (-), and digits.</description></item>
+        /// <item><description>It must be 2 to 256 characters in length.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>该账号用来登录的实例为DBInstanceId。用来登录的名称为AccountName。</para>
+        /// <para>The instance used for logon is DBInstanceId. The logon name is AccountName</para>
         /// </summary>
         [NameInMap("AccountDescription")]
         [Validation(Required=false)]
         public string AccountDescription { get; set; }
 
         /// <summary>
-        /// <para>The name of the initial account. The name must meet the following requirements:</para>
+        /// <para>The initial account name. The name must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description>The name can contain lowercase letters, digits, and underscores (_).</description></item>
-        /// <item><description>The name must start with a lowercase letter and end with a lowercase letter or digit.</description></item>
-        /// <item><description>The name cannot start with gp.</description></item>
-        /// <item><description>The name must be 2 to 16 characters in length.</description></item>
+        /// <item><description>It can contain lowercase letters, digits, and underscores (_).</description></item>
+        /// <item><description>It must start with a lowercase letter and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>It cannot start with gp.</description></item>
+        /// <item><description>It must be 2 to 16 characters in length.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,9 +44,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <summary>
         /// <para>The status of the database account. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>: Being created.</description></item>
-        /// <item><description><b>1</b>: In use.</description></item>
-        /// <item><description><b>3</b>: Being deleted.</description></item>
+        /// <item><description><b>0</b>: Creating.</description></item>
+        /// <item><description><b>1</b>: Active.</description></item>
+        /// <item><description><b>3</b>: Deleting.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <item><description><b>Normal</b>: standard account.</description></item>
         /// <item><description><b>Admin</b>: administrator account.</description></item>
         /// </list>
-        /// <para>For more information about the permissions of host accounts, see <a href="https://help.aliyun.com/document_detail/176240.html">Host account permissions</a>.</para>
+        /// <para>For more information about the permissions of host accounts, see <a href="https://help.aliyun.com/document_detail/176240.html">Host permissions</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Normal</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <summary>
         /// <para>The instance ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a region, including instance IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the details of all AnalyticDB for PostgreSQL instances in a specific region, including the instance IDs.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

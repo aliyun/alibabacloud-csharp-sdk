@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public List<string> AiNodes { get; set; }
 
         /// <summary>
-        /// <para>The idempotency check. For more information, see <a href="https://help.aliyun.com/document_detail/327176.html">How to ensure idempotence</a>.</para>
+        /// <para>The client token that is used to ensure idempotence. For more information, see <a href="https://help.aliyun.com/document_detail/327176.html">Ensure idempotence</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0c593ea1-3bea-11e9-b96b-88**********</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <summary>
         /// <para>The instance ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in a region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/86911.html">DescribeDBInstances</a> operation to query the IDs of all AnalyticDB for PostgreSQL instances in a specific region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -83,17 +83,17 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string ModelName { get; set; }
 
         /// <summary>
-        /// <para>The model parameters. This parameter is not supported.</para>
+        /// <para>The model parameters. This parameter is not yet supported.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>暂未开放</para>
+        /// <para>Not yet available</para>
         /// </summary>
         [NameInMap("ModelParams")]
         [Validation(Required=false)]
         public Dictionary<string, object> ModelParams { get; set; }
 
         /// <summary>
-        /// <para>The number of model service replicas.</para>
+        /// <para>The number of replicas for the model service.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public int? Replicas { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource group to which the instance belongs. For information about how to obtain the resource group ID, see <a href="https://help.aliyun.com/document_detail/151181.html">View basic information of a resource group</a>.</para>
+        /// <para>The ID of the resource group to which the instance belongs. For more information about how to obtain the resource group ID, see <a href="https://help.aliyun.com/document_detail/151181.html">View the basic information of a resource group</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-bp67acfmxazb4p****</para>
@@ -113,8 +113,8 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The IP whitelist.</para>
-        /// <para>The value 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. After the instance is created, you can call the <a href="https://help.aliyun.com/document_detail/86928.html">ModifySecurityIps</a> operation to modify the IP whitelist.</para>
+        /// <para>The IP address whitelist.</para>
+        /// <para>A value of 127.0.0.1 indicates that no external IP addresses are allowed to access the instance. After the instance is created, you can call the <a href="https://help.aliyun.com/document_detail/86928.html">ModifySecurityIps</a> operation to modify the IP address whitelist.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>

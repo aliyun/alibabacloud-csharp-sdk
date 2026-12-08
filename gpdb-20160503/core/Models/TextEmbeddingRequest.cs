@@ -37,20 +37,17 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
 
         /// <summary>
         /// <para>The list of text content to vectorize. The list can contain up to 100 items.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>What is ADBPG?</para>
         /// </summary>
         [NameInMap("Input")]
         [Validation(Required=false)]
         public List<string> Input { get; set; }
 
         /// <summary>
-        /// <para>The embedding model. Valid values:</para>
+        /// <para>The vector model. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>text-embedding-v1: 1536 dimensions</description></item>
         /// <item><description>text-embedding-v2: 1536 dimensions</description></item>
-        /// <item><description>text-embedding-v3 (default): 1024, 768, and 512 dimensions</description></item>
+        /// <item><description>text-embedding-v3 (default): 1024, 768, or 512 dimensions</description></item>
         /// <item><description>text2vec (not recommended): 1024 dimensions</description></item>
         /// <item><description>m3e-base (not recommended): 768 dimensions</description></item>
         /// <item><description>m3e-small (not recommended): 512 dimensions</description></item>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
 {
     public class CreateSupabaseProjectRequest : TeaModel {
         /// <summary>
-        /// <para>The initial account password.</para>
+        /// <para>The initial password of the account.</para>
         /// <para>Password rules:</para>
         /// <list type="bullet">
         /// <item><description>The password must be 8 to 32 characters in length.</description></item>
@@ -37,9 +37,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public bool? AutoScale { get; set; }
 
         /// <summary>
-        /// <para>The backup set ID.</para>
+        /// <para>The ID of the backup set.</para>
         /// <remarks>
-        /// <para>You can call <a href="https://help.aliyun.com/document_detail/3064623.html">ListSupabaseDataBackups</a> to view the IDs of all backup sets under the target Supabase project.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/3064623.html">ListSupabaseDataBackups</a> operation to query the IDs of all backup sets under the target Supabase project.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string BackupId { get; set; }
 
         /// <summary>
-        /// <para>The client token. It is used to ensure idempotence and prevent duplicate requests from executing the same operation.</para>
+        /// <para>The idempotency token. It is used to ensure that repeated requests do not trigger the same operation multiple times.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426655440000</para>
@@ -85,6 +85,13 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         [NameInMap("DiskPerformanceLevel")]
         [Validation(Required=false)]
         public string DiskPerformanceLevel { get; set; }
+
+        /// <summary>
+        /// <para>Specifies whether to enable the schema multi-tenant mode. Valid values: true: enables the mode. false: disables the mode. If you do not specify this parameter, the original single-tenant creation behavior is retained.</para>
+        /// </summary>
+        [NameInMap("EnableMultiTenant")]
+        [Validation(Required=false)]
+        public bool? EnableMultiTenant { get; set; }
 
         /// <summary>
         /// <para>The DPI engine version. If you do not specify this parameter, the default value is PG15. PostgreSQL 17 and later versions support the data sandbox (branch) feature.</para>
@@ -128,11 +135,11 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>The unit of the subscription duration. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is Month.</para>
+        /// <para>The unit of the subscription duration. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is Month.</para>
         /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Month: month.</description></item>
-        /// <item><description>Year: year.</description></item>
+        /// <item><description>Month: months.</description></item>
+        /// <item><description>Year: years.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -160,7 +167,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string ProjectName { get; set; }
 
         /// <summary>
-        /// <para>The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be consistent with those available in the console.</para>
+        /// <para>The specifications of the Supabase project. The free billing method uses the free specifications. For paid billing methods, the specifications must be the same as those available in the console.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -171,7 +178,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string ProjectSpec { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
+        /// <para>The region ID. Specifies the region where the query or operation is performed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -202,7 +209,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string SrcProjectId { get; set; }
 
         /// <summary>
-        /// <para>The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1.</para>
+        /// <para>The storage capacity. Unit: GB. If you do not specify this parameter for a non-free billing method, the default value is 1 GB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -221,9 +228,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
             /// <summary>
             /// <para>The tag key. Limits:</para>
             /// <list type="bullet">
-            /// <item><description>It cannot be an empty string.</description></item>
-            /// <item><description>It can be up to 128 characters in length.</description></item>
-            /// <item><description>It cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</description></item>
+            /// <item><description>The tag key cannot be an empty string.</description></item>
+            /// <item><description>The tag key can be up to 128 characters in length.</description></item>
+            /// <item><description>The tag key cannot start with <c>aliyun</c> or <c>acs:</c>, and cannot contain <c>http://</c> or <c>https://</c>.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -234,7 +241,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value. The value can be an empty string. It can be up to 128 characters in length and cannot contain <c>http://</c> or <c>https://</c>.</para>
+            /// <para>The tag value. The tag value can be an empty string. The tag value can be up to 128 characters in length and cannot contain <c>http://</c> or <c>https://</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-value</para>
@@ -246,7 +253,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         }
 
         /// <summary>
-        /// <para>The subscription duration of the resource. This parameter takes effect only when PayType is set to Prepaid. If you do not specify this parameter, the default value is 1.</para>
+        /// <para>The subscription duration of the resource. This parameter takes effect only when PayType is set to PrePay. If you do not specify this parameter, the default value is 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -256,7 +263,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string UsedTime { get; set; }
 
         /// <summary>
-        /// <para>The vSwitch ID. This parameter is required. The zone of the vSwitch must be the same as the value of ZoneId.</para>
+        /// <para>The vSwitch ID. This parameter is required, and the zone of the vSwitch must be the same as the value of ZoneId.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

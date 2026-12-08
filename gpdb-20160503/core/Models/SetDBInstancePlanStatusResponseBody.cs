@@ -10,18 +10,18 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
 {
     public class SetDBInstancePlanStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error message returned.</para>
-        /// <para>This parameter is returned only when the operation fails.</para>
+        /// <para>The error message.</para>
+        /// <para>This parameter is returned only when the API call fails.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>Sample error message</para>
         /// </summary>
         [NameInMap("ErrorMessage")]
         [Validation(Required=false)]
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The ID of the plan.</para>
+        /// <para>The plan ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1234</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string PlanId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>34b32a0a-08ef-4a87-b6be-cdd988888888</para>
@@ -41,8 +41,8 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The state of the operation.</para>
-        /// <para>If the operation is successful, <b>success</b> is returned. If the operation fails, this parameter is not returned.</para>
+        /// <para>The execution status of the API operation.</para>
+        /// <para>If the call is successful, <b>success</b> is returned. If the call fails, this parameter is not returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

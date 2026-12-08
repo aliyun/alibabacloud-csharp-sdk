@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <summary>
         /// <para>The name of the document collection.</para>
         /// <remarks>
-        /// <para>The document collection is created by calling the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation. You can call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation to view the created document collections.</para>
+        /// <para>A document collection is created by calling the <a href="https://help.aliyun.com/document_detail/2618448.html">CreateDocumentCollection</a> operation. You can call the <a href="https://help.aliyun.com/document_detail/2618452.html">ListDocumentCollections</a> operation to view the created document collections.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -43,9 +43,6 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <para>This parameter is required when knowledge graph construction is enabled.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>Location</para>
         /// </summary>
         [NameInMap("EntityTypes")]
         [Validation(Required=false)]
@@ -56,7 +53,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <remarks>
         /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>knowledge-extract-standard: Default value.</description></item>
+        /// <item><description>knowledge-extract-standard: the default value.</description></item>
         /// <item><description>knowledge-extract-mini</description></item>
         /// </list>
         /// </remarks>
@@ -74,7 +71,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <summary>
         /// <para>The language used to construct the knowledge graph. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Simplified Chinese: Simplified Chinese. Default value.</description></item>
+        /// <item><description>Simplified Chinese: simplified Chinese. Default value.</description></item>
         /// <item><description>English: English.</description></item>
         /// </list>
         /// <remarks>
@@ -127,7 +124,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         public string Namespace { get; set; }
 
         /// <summary>
-        /// <para>The password for the namespace.</para>
+        /// <para>The password corresponding to the namespace.</para>
         /// <remarks>
         /// <para>This value is specified when you call the <a href="https://help.aliyun.com/document_detail/2401495.html">CreateNamespace</a> operation.</para>
         /// </remarks>
@@ -164,9 +161,6 @@ namespace AlibabaCloud.SDK.Gpdb20160503.Models
         /// <para>This parameter is required when knowledge graph construction is enabled.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>Occurred</para>
         /// </summary>
         [NameInMap("RelationshipTypes")]
         [Validation(Required=false)]

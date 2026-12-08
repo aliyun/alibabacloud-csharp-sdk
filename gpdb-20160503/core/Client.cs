@@ -6676,12 +6676,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model service.</para>
+        /// <para>Creates a model creation service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6775,12 +6775,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model service.</para>
+        /// <para>Creates a model creation service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -6874,12 +6874,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model service.</para>
+        /// <para>Creates a model creation service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6897,12 +6897,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a model service.</para>
+        /// <para>Creates a model creation service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you are familiar with the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8929,7 +8929,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</para>
+        /// <para>This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8969,6 +8969,10 @@ namespace AlibabaCloud.SDK.Gpdb20160503
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPerformanceLevel))
             {
                 query["DiskPerformanceLevel"] = request.DiskPerformanceLevel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableMultiTenant))
+            {
+                query["EnableMultiTenant"] = request.EnableMultiTenant;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EngineVersion))
             {
@@ -9056,7 +9060,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</para>
+        /// <para>This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9096,6 +9100,10 @@ namespace AlibabaCloud.SDK.Gpdb20160503
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DiskPerformanceLevel))
             {
                 query["DiskPerformanceLevel"] = request.DiskPerformanceLevel;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableMultiTenant))
+            {
+                query["EnableMultiTenant"] = request.EnableMultiTenant;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EngineVersion))
             {
@@ -9183,7 +9191,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</para>
+        /// <para>This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9206,7 +9214,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a Supabase project in a specified region and active zone. This operation supports the free, pay-as-you-go, and subscription billing methods. You can specify the network, specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</para>
+        /// <para>This operation creates a Supabase project in a specified region and active zone. It supports the free, pay-as-you-go, and subscription billing methods, and allows you to specify the network, project specifications, storage, access whitelist, DPI engine version, and auto-start and auto-stop configurations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -10484,7 +10492,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes chunks from a document collection.</para>
+        /// <para>Deletes document chunks.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10552,7 +10560,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes chunks from a document collection.</para>
+        /// <para>Deletes document chunks.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10620,7 +10628,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes chunks from a document collection.</para>
+        /// <para>Deletes document chunks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10638,7 +10646,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes chunks from a document collection.</para>
+        /// <para>Deletes document chunks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11312,15 +11320,8 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a plan from an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Deletes a plan for an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DeleteDBInstancePlanRequest
@@ -11369,15 +11370,8 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a plan from an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Deletes a plan for an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DeleteDBInstancePlanRequest
@@ -11426,15 +11420,8 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a plan from an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Deletes a plan for an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DeleteDBInstancePlanRequest
@@ -11451,15 +11438,8 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a plan from an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Deletes a plan for an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>If you no longer need a plan, you can call this operation to delete the plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// DeleteDBInstancePlanRequest
@@ -16907,9 +16887,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// <description>
         /// <h2>Usage notes</h2>
         /// <para>This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
-        /// &lt;props=&quot;china&quot;&gt;The QPS values in this topic are for reference only. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+        /// &lt;props=&quot;china&quot;&gt;The QPS value in this topic is only a default reference value. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16966,9 +16946,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// <description>
         /// <h2>Usage notes</h2>
         /// <para>This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
-        /// &lt;props=&quot;china&quot;&gt;The QPS values in this topic are for reference only. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+        /// &lt;props=&quot;china&quot;&gt;The QPS value in this topic is only a default reference value. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17025,9 +17005,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// <description>
         /// <h2>Usage notes</h2>
         /// <para>This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
-        /// &lt;props=&quot;china&quot;&gt;The QPS values in this topic are for reference only. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+        /// &lt;props=&quot;china&quot;&gt;The QPS value in this topic is only a default reference value. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17052,9 +17032,9 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// <description>
         /// <h2>Usage notes</h2>
         /// <para>This operation is typically used to query the specifications, network type, and instance status of an AnalyticDB for PostgreSQL instance.</para>
-        /// <h2>QPS limits</h2>
-        /// <para>The default QPS limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
-        /// &lt;props=&quot;china&quot;&gt;The QPS values in this topic are for reference only. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The default queries per second (QPS) limit per user for this operation is 1,000. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation at a reasonable frequency.
+        /// &lt;props=&quot;china&quot;&gt;The QPS value in this topic is only a default reference value. For accurate information, see <a href="https://quotas.console.aliyun.com/flow-control-products/gpdb/quotas">API rate limits</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23312,15 +23292,15 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a model service.</para>
+        /// <para>Queries the model service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>You can call this operation to query the details of a model service.</para>
-        /// <h2>Rate limit</h2>
-        /// <para>The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the details of a model service.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23366,15 +23346,15 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a model service.</para>
+        /// <para>Queries the model service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>You can call this operation to query the details of a model service.</para>
-        /// <h2>Rate limit</h2>
-        /// <para>The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the details of a model service.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23420,15 +23400,15 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a model service.</para>
+        /// <para>Queries the model service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>You can call this operation to query the details of a model service.</para>
-        /// <h2>Rate limit</h2>
-        /// <para>The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the details of a model service.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -23446,15 +23426,15 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a model service.</para>
+        /// <para>Queries the model service.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
-        /// <para>You can call this operation to query the details of a model service.</para>
-        /// <h2>Rate limit</h2>
-        /// <para>The maximum number of queries per second (QPS) per user for this operation is 1,000. If the number of calls exceeds the limit, throttling is triggered. Throttling may affect your business. Call this operation as needed.</para>
+        /// <h2>Usage notes</h2>
+        /// <para>This operation queries the details of a model service.</para>
+        /// <h2>QPS limit</h2>
+        /// <para>The default queries per second (QPS) limit for a single user calling this operation is 1,000. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28840,7 +28820,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about a specific account.</para>
+        /// <para>Queries the details of a specific account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28886,7 +28866,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about a specific account.</para>
+        /// <para>Queries the details of a specific account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28932,7 +28912,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about a specific account.</para>
+        /// <para>Queries the details of a specific account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28950,7 +28930,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about a specific account.</para>
+        /// <para>Queries the details of a specific account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -30409,7 +30389,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a Supabase instance.</para>
+        /// <para>This operation queries the details of a Supabase instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30460,7 +30440,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a Supabase instance.</para>
+        /// <para>This operation queries the details of a Supabase instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30511,7 +30491,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a Supabase instance.</para>
+        /// <para>This operation queries the details of a Supabase instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -30534,7 +30514,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the details of a Supabase instance.</para>
+        /// <para>This operation queries the details of a Supabase instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -44432,7 +44412,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves vectors and metadata from a specified document collection by using natural language.</para>
+        /// <para>Retrieves vectors and metadata from a specified document collection by using natural language queries.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -44594,7 +44574,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves vectors and metadata from a specified document collection by using natural language.</para>
+        /// <para>Retrieves vectors and metadata from a specified document collection by using natural language queries.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -44756,7 +44736,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves vectors and metadata from a specified document collection by using natural language.</para>
+        /// <para>Retrieves vectors and metadata from a specified document collection by using natural language queries.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44774,7 +44754,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves vectors and metadata from a specified document collection by using natural language.</para>
+        /// <para>Retrieves vectors and metadata from a specified document collection by using natural language queries.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -44871,7 +44851,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -44879,7 +44859,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 queryContentReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             QueryContentResponse queryContentResp = QueryContentWithOptions(queryContentReq, runtime);
@@ -44967,7 +44947,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -44975,7 +44955,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 queryContentReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             QueryContentResponse queryContentResp = await QueryContentWithOptionsAsync(queryContentReq, runtime);
@@ -47871,13 +47851,6 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// <para>Enables or disables a plan for an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// SetDBInstancePlanStatusRequest
         /// </param>
@@ -47931,13 +47904,6 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// <summary>
         /// <para>Enables or disables a plan for an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// SetDBInstancePlanStatusRequest
@@ -47993,13 +47959,6 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// <para>Enables or disables a plan for an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
         /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
-        /// </description>
-        /// 
         /// <param name="request">
         /// SetDBInstancePlanStatusRequest
         /// </param>
@@ -48017,13 +47976,6 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// <summary>
         /// <para>Enables or disables a plan for an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
-        /// 
-        /// <term><b>Description:</b></term>
-        /// <description>
-        /// <para>You can call this operation to enable or disable a specified plan. The plan management feature is supported only for AnalyticDB for PostgreSQL instances in Serverless mode.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
-        /// </description>
         /// 
         /// <param name="request">
         /// SetDBInstancePlanStatusRequest
@@ -49972,14 +49924,16 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a plan for an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Modifies a scheduled plan for AnalyticDB for PostgreSQL.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <list type="bullet">
+        /// <item><description>The instance must use the pay-as-you-go billing method.</description></item>
+        /// <item><description>Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+        /// Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -50049,14 +50003,16 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a plan for an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Modifies a scheduled plan for AnalyticDB for PostgreSQL.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <list type="bullet">
+        /// <item><description>The instance must use the pay-as-you-go billing method.</description></item>
+        /// <item><description>Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+        /// Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -50126,14 +50082,16 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a plan for an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Modifies a scheduled plan for AnalyticDB for PostgreSQL.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <list type="bullet">
+        /// <item><description>The instance must use the pay-as-you-go billing method.</description></item>
+        /// <item><description>Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+        /// Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -50151,14 +50109,16 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies a plan for an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Modifies a scheduled plan for AnalyticDB for PostgreSQL.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to modify a plan for an AnalyticDB for PostgreSQL instance in Serverless mode. For example, you can modify a plan for periodically pausing and resuming an instance or scaling an instance.</para>
-        /// <h2>Limits</h2>
-        /// <para>You can call this operation up to 1,000 times per second per account. If the number of the calls per second exceeds the limit, throttling is triggered. As a result, your business may be affected. We recommend that you take note of the limit when you call this operation.</para>
+        /// <list type="bullet">
+        /// <item><description>The instance must use the pay-as-you-go billing method.</description></item>
+        /// <item><description>Changing the instance specifications may cause transient disconnections. Schedule the execution during off-peak hours.
+        /// Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</description></item>
+        /// </list>
         /// </description>
         /// 
         /// <param name="request">
@@ -50329,7 +50289,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.</para>
+        /// <para>Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50346,6 +50306,10 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableMultiTenant))
+            {
+                query["EnableMultiTenant"] = request.EnableMultiTenant;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MinorVersion))
             {
                 query["MinorVersion"] = request.MinorVersion;
@@ -50384,7 +50348,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.</para>
+        /// <para>Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50401,6 +50365,10 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.EnableMultiTenant))
+            {
+                query["EnableMultiTenant"] = request.EnableMultiTenant;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MinorVersion))
             {
                 query["MinorVersion"] = request.MinorVersion;
@@ -50439,7 +50407,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.</para>
+        /// <para>Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50462,7 +50430,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation upgrades a specified Supabase project to a target minor version. You can query the supported target versions by calling GetSupabaseUpdateVersion.</para>
+        /// <para>Upgrades a specified Supabase project to a target minor version. You can query the target version by calling GetSupabaseUpdateVersion.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -50480,12 +50448,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the specifications of an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Modifies the specifications of an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation does not support instances in storage reservation mode.
+        /// <para>This operation does not support modifying instances in reserved storage mode.
         /// Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
         /// </description>
         /// 
@@ -50592,12 +50560,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the specifications of an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Modifies the specifications of an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation does not support instances in storage reservation mode.
+        /// <para>This operation does not support modifying instances in reserved storage mode.
         /// Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
         /// </description>
         /// 
@@ -50704,12 +50672,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the specifications of an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Modifies the specifications of an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation does not support instances in storage reservation mode.
+        /// <para>This operation does not support modifying instances in reserved storage mode.
         /// Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
         /// </description>
         /// 
@@ -50728,12 +50696,12 @@ namespace AlibabaCloud.SDK.Gpdb20160503
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the specifications of an AnalyticDB for PostgreSQL instance.</para>
+        /// <para>Modifies the specifications of an AnalyticDB for PostgreSQL instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation does not support instances in storage reservation mode.
+        /// <para>This operation does not support modifying instances in reserved storage mode.
         /// Before you call this operation, make sure that you fully understand the <a href="https://help.aliyun.com/document_detail/35406.html">billing methods</a> and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/product#/gpdb/detail/GreenplumPost">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybriddb-postgresql/pricing">pricing</a> of AnalyticDB for PostgreSQL.</para>
         /// </description>
         /// 
@@ -51499,7 +51467,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -51507,7 +51475,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 uploadDocumentAsyncReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UploadDocumentAsyncResponse uploadDocumentAsyncResp = UploadDocumentAsyncWithOptions(uploadDocumentAsyncReq, runtime);
@@ -51595,7 +51563,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -51603,7 +51571,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 uploadDocumentAsyncReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UploadDocumentAsyncResponse uploadDocumentAsyncResp = await UploadDocumentAsyncWithOptionsAsync(uploadDocumentAsyncReq, runtime);
@@ -52407,7 +52375,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -52415,7 +52383,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                _postOSSObject(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                _uploadOSSObject(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 upsertCollectionDataAsyncReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UpsertCollectionDataAsyncResponse upsertCollectionDataAsyncResp = UpsertCollectionDataAsyncWithOptions(upsertCollectionDataAsyncReq, runtime);
@@ -52503,7 +52471,7 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                 };
                 ossHeader = new Dictionary<string, object>
                 {
-                    {"host", AlibabaCloud.OpenApiUtil.Client.GetEndpoint(authResponseBody.Get("Endpoint"), useAccelerate, _endpointType)},
+                    {"host", authResponseBody.Get("Endpoint")},
                     {"OSSAccessKeyId", authResponseBody.Get("AccessKeyId")},
                     {"policy", authResponseBody.Get("EncodedPolicy")},
                     {"Signature", authResponseBody.Get("Signature")},
@@ -52511,11 +52479,35 @@ namespace AlibabaCloud.SDK.Gpdb20160503
                     {"file", fileObj},
                     {"success_action_status", "201"},
                 };
-                await _postOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, runtime);
+                await _uploadOSSObjectAsync(authResponseBody.Get("Bucket"), ossHeader, useAccelerate, runtime);
                 upsertCollectionDataAsyncReq.FileUrl = "http://" + authResponseBody.Get("Bucket") + "." + authResponseBody.Get("Endpoint") + "/" + authResponseBody.Get("ObjectKey");
             }
             UpsertCollectionDataAsyncResponse upsertCollectionDataAsyncResp = await UpsertCollectionDataAsyncWithOptionsAsync(upsertCollectionDataAsyncReq, runtime);
             return upsertCollectionDataAsyncResp;
+        }
+
+        public Dictionary<string, object> _uploadOSSObject(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return PostOSSObjectWithURL(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return _postOSSObject(bucketName, form, runtime);
+        }
+
+        public async Task<Dictionary<string, object>> _uploadOSSObjectAsync(string bucketName, Dictionary<string, object> data, bool? useAccelerate, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            string ossPrivateUrl = GetOSSPrivateUrl(runtime);
+            if (!AlibabaCloud.TeaUtil.Common.Empty(ossPrivateUrl))
+            {
+                return await PostOSSObjectWithURLAsync(ossPrivateUrl, bucketName, data, runtime);
+            }
+            Dictionary<string, object> form = AlibabaCloud.TeaUtil.Common.AssertAsMap(data);
+            form["host"] = AlibabaCloud.OpenApiUtil.Client.GetEndpoint(AlibabaCloud.TeaUtil.Common.AssertAsString(form.Get("host")), useAccelerate, _endpointType);
+            return await _postOSSObjectAsync(bucketName, form, runtime);
         }
 
     }
