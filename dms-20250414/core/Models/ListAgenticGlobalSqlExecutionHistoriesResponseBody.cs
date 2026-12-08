@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public List<ListAgenticGlobalSqlExecutionHistoriesResponseBodyData> Data { get; set; }
         public class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The ID of the executor. User IDs start with usr_, and agent IDs start with agt_.</para>
+            /// <para>The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.</para>
             /// 
             /// <b>Example:</b>
             /// <para>usr_10001</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ActorId { get; set; }
 
             /// <summary>
-            /// <para>The name of the executor.</para>
+            /// <para>The name of the actor.</para>
             /// 
             /// <b>Example:</b>
             /// <para>demo-user</para>
@@ -37,7 +37,11 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ActorName { get; set; }
 
             /// <summary>
-            /// <para>The type of the executor. Valid values: HUMAN (user) and AGENT (agent).</para>
+            /// <para>The type of the actor. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>HUMAN: User.</description></item>
+            /// <item><description>AGENT: Agent.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>HUMAN</para>
@@ -57,7 +61,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public long? AffectedRows { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user to which the agent belongs. The ID starts with usr_.</para>
+            /// <para>The ID of the user to whom the agent belongs, starting with usr_.</para>
             /// 
             /// <b>Example:</b>
             /// <para>usr_10001</para>
@@ -67,7 +71,27 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string AgentOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The Catalog UUID to which the current execution belongs.</para>
+            /// <para>The API ID of the data service.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>api-hzkp1dtxxxxxx</para>
+            /// </summary>
+            [NameInMap("ApiId")]
+            [Validation(Required=false)]
+            public string ApiId { get; set; }
+
+            /// <summary>
+            /// <para>The name of the data service API.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>user_test_api</para>
+            /// </summary>
+            [NameInMap("ApiName")]
+            [Validation(Required=false)]
+            public string ApiName { get; set; }
+
+            /// <summary>
+            /// <para>The catalog UUID to which this execution belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mc-HZ-OfjcNc2z***</para>
@@ -77,7 +101,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CatalogUuid { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the client that initiates the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.</para>
+            /// <para>The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when the IP address is not recorded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>203.0.113.10</para>
@@ -107,7 +131,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string DatabaseSearchName { get; set; }
 
             /// <summary>
-            /// <para>The Database UUID to which the current execution belongs.</para>
+            /// <para>The database UUID to which this execution belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>md-HZ-fp9K7r***</para>
@@ -117,7 +141,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string DatabaseUuid { get; set; }
 
             /// <summary>
-            /// <para>The error message when the execution fails.</para>
+            /// <para>The error message returned when the execution fails.</para>
             /// 
             /// <b>Example:</b>
             /// <para>syntax error</para>
@@ -127,7 +151,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string Error { get; set; }
 
             /// <summary>
-            /// <para>The actually executed SQL statement.</para>
+            /// <para>The actual SQL statement executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SELECT 1</para>
@@ -137,7 +161,12 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ExecutedSql { get; set; }
 
             /// <summary>
-            /// <para>The execution status. Valid values: SUCCESS, FAILED, and BLOCKED (intercepted or not actually executed).</para>
+            /// <para>The execution status. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>SUCCESS: The execution is successful.</description></item>
+            /// <item><description>FAILED: The execution fails.</description></item>
+            /// <item><description>BLOCKED: The execution is intercepted or not actually executed.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>SUCCESS</para>
@@ -157,7 +186,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string OriginalSql { get; set; }
 
             /// <summary>
-            /// <para>The query ID of the current execution.</para>
+            /// <para>The query ID of this execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>trace-10001</para>
@@ -177,7 +206,11 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public long? ReturnedRows { get; set; }
 
             /// <summary>
-            /// <para>The execution scenario. Valid values: AGENT_QUERY (the agent directly executes the SQL statement) and WORKFLOW_QUERY (the SQL statement is asynchronously executed through a workflow).</para>
+            /// <para>The execution scenario. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description>AGENT_QUERY: The agent directly executes the SQL statement.</description></item>
+            /// <item><description>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>AGENT_QUERY</para>
@@ -207,7 +240,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The workflow ID. This parameter may be empty in non-workflow scenarios.</para>
+            /// <para>The workflow ID. This field may be empty in non-workflow scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>wf-10001</para>
@@ -219,7 +252,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         }
 
         /// <summary>
-        /// <para>The error code. This parameter is empty when the request is successful.</para>
+        /// <para>The error code. This field is empty when the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INVALID_PARAMETER</para>
@@ -249,7 +282,11 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful. Valid values: true and false.</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

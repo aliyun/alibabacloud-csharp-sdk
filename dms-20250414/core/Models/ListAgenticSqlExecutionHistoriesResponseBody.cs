@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public long? AffectedRows { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user to whom the agent belongs, starting with usr_.</para>
+            /// <para>The ID of the user to which the agent belongs. The ID starts with usr_.</para>
             /// 
             /// <b>Example:</b>
             /// <para>usr_10001</para>
@@ -69,6 +69,26 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             [NameInMap("AgentOwnerId")]
             [Validation(Required=false)]
             public string AgentOwnerId { get; set; }
+
+            /// <summary>
+            /// <para>The API ID of the data service.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>api-hzkp1dtxxxxxx</para>
+            /// </summary>
+            [NameInMap("ApiId")]
+            [Validation(Required=false)]
+            public string ApiId { get; set; }
+
+            /// <summary>
+            /// <para>The name of the data service API.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>user_test_api</para>
+            /// </summary>
+            [NameInMap("ApiName")]
+            [Validation(Required=false)]
+            public string ApiName { get; set; }
 
             /// <summary>
             /// <para>The catalog UUID to which this execution belongs.</para>
@@ -81,7 +101,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string CatalogUuid { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.</para>
+            /// <para>The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>203.0.113.10</para>
@@ -189,7 +209,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             /// <para>The execution scenario. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>AGENT_QUERY: The agent directly executes the SQL statement.</description></item>
-            /// <item><description>WORKFLOW_QUERY: The SQL statement is executed asynchronously through a workflow.</description></item>
+            /// <item><description>WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -210,7 +230,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string SqlType { get; set; }
 
             /// <summary>
-            /// <para>The execution start time, in the yyyy-MM-dd HH:mm:ss format.</para>
+            /// <para>The execution start time. Format: yyyy-MM-dd HH:mm:ss.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-01 00:00:00</para>
@@ -220,7 +240,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The workflow ID. This field may be empty in non-workflow scenarios.</para>
+            /// <para>The workflow ID. This parameter may be empty in non-workflow scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>wf-10001</para>
@@ -232,7 +252,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         }
 
         /// <summary>
-        /// <para>The error code. This field is empty when the request is successful.</para>
+        /// <para>The error code. This parameter is empty when the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INVALID_PARAMETER</para>

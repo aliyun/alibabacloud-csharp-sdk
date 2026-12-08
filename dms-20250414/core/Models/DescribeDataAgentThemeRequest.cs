@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class DescribeDataAgentThemeRequest : TeaModel {
         /// <summary>
-        /// <para>The business ID of the theme.</para>
+        /// <para>The business identifier of the theme.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0f8b2c1d************9a3e5f7b1c2d</para>

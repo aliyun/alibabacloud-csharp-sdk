@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
 {
     public class ListDataAgentThemeRequest : TeaModel {
         /// <summary>
-        /// <para>The common scenario of the theme. Valid values: report, infographic, and others.</para>
+        /// <para>The common scenarios, such as report or infographic.</para>
         /// 
         /// <b>Example:</b>
         /// <para>report</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string Category { get; set; }
 
         /// <summary>
-        /// <para><b>[Not currently supported]</b> The maximum number of entries per page. Maximum value: 100.</para>
+        /// <para><b>[Not supported]</b> The page size. Maximum value: 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -30,10 +30,10 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para><b>[Not currently supported]</b> The pagination token for the next query. Valid values:</para>
+        /// <para><b>[Not supported]</b> The pagination token for the next query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>If <b>NextToken</b> is empty, no next query exists.</description></item>
-        /// <item><description>If <b>NextToken</b> has a return value, the value is the token for the next query.</description></item>
+        /// <item><description>If <b>NextToken</b> is empty, no subsequent query is available.</description></item>
+        /// <item><description>If <b>NextToken</b> returns a value, the value is the token used to start the next query.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -64,12 +64,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The source of the theme. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>system</description></item>
-        /// <item><description>custom</description></item>
-        /// <item><description>derived</description></item>
-        /// </list>
+        /// <para>The source. Valid values: system, custom, and derived.</para>
         /// 
         /// <b>Example:</b>
         /// <para>custom</para>
@@ -79,11 +74,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ThemeFrom { get; set; }
 
         /// <summary>
-        /// <para>The theme stage. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>design: The theme contains only design.md.</description></item>
-        /// <item><description>template: The theme is complete and renderable.</description></item>
-        /// </list>
+        /// <para>The theme stage. Valid values: design (design.md only) and template (complete and renderable).</para>
         /// 
         /// <b>Example:</b>
         /// <para>template</para>
@@ -93,7 +84,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ThemeType { get; set; }
 
         /// <summary>
-        /// <para>The workspace context. If this parameter is left empty or set to personal, the personal workspace is used. To query themes in a collaborative workspace, specify the workspace ID.</para>
+        /// <para>The workspace context. If this parameter is left empty or set to personal, the personal workspace is queried. To query a specific collaborative workspace, specify its ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>99fad*******6c0l4nlacu</para>

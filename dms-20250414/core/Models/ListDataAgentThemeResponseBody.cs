@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public List<ListDataAgentThemeResponseBodyData> Data { get; set; }
         public class ListDataAgentThemeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The common scenario of the theme. Valid values: report, infographic, and others.</para>
+            /// <para>The common scenarios, such as report or infographic.</para>
             /// 
             /// <b>Example:</b>
             /// <para>report</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ModifiedAt { get; set; }
 
             /// <summary>
-            /// <para>The traceability reference that points to the UUID of the source theme.</para>
+            /// <para>The tracing information, which points to the UUID of the source theme.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6d1e3f9a-<b><b>-</b></b>-****-2b8c4e6f0a1d</para>
@@ -67,12 +67,14 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ReferTo { get; set; }
 
             /// <summary>
-            /// <para>The source of the theme. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>system</description></item>
-            /// <item><description>custom</description></item>
-            /// <item><description>derived</description></item>
-            /// </list>
+            /// <para>The list of custom agents associated with the theme.</para>
+            /// </summary>
+            [NameInMap("RelatedCustomAgentIds")]
+            [Validation(Required=false)]
+            public List<string> RelatedCustomAgentIds { get; set; }
+
+            /// <summary>
+            /// <para>The source. Valid values: system, custom, and derived.</para>
             /// 
             /// <b>Example:</b>
             /// <para>custom</para>
@@ -92,7 +94,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ThemeId { get; set; }
 
             /// <summary>
-            /// <para>The display name of the theme.</para>
+            /// <para>The display name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>weekly report</para>
@@ -102,11 +104,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
             public string ThemeName { get; set; }
 
             /// <summary>
-            /// <para>The theme stage. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>design: The theme contains only design.md.</description></item>
-            /// <item><description>template: The theme is complete and renderable.</description></item>
-            /// </list>
+            /// <para>The theme stage. Valid values: design (design.md only) and template (complete and renderable).</para>
             /// 
             /// <b>Example:</b>
             /// <para>template</para>
@@ -118,7 +116,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         }
 
         /// <summary>
-        /// <para>The error code returned if the request failed.</para>
+        /// <para>The error code returned when an exception occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -128,7 +126,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The error message returned if the request failed.</para>
+        /// <para>The error message returned when the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>UnknownError</para>
@@ -138,7 +136,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string ErrorMessage { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -168,7 +166,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The page size.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -178,7 +176,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used to locate logs and troubleshoot issues.</para>
+        /// <para>The request ID. You can use this ID to locate logs and troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>67E910F2-4B62-5B0C-ACA3-7547695C****</para>
@@ -188,9 +186,9 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The request was successful.</description></item>
+        /// <item><description><b>true</b>: The request is successful.</description></item>
         /// <item><description><b>false</b>: The request failed.</description></item>
         /// </list>
         /// </summary>
@@ -199,7 +197,7 @@ namespace AlibabaCloud.SDK.Dms20250414.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
