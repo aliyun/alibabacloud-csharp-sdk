@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string AuthAction { get; set; }
 
             /// <summary>
-            /// <para>The display name of the authentication principal.</para>
+            /// <para>The name of the authentication principal.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Sample RAM user</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The type of the permission denial.</para>
+            /// <para>The type of the access denial.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public DeleteOpenSearchWhitelistGroupResponseBodyData Data { get; set; }
         public class DeleteOpenSearchWhitelistGroupResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The returned message. If the request is successful, success is returned. If the request fails, the corresponding error code is returned.</para>
+            /// <para>The returned message. success is returned if the request is successful, and the corresponding error code is returned if an error occurs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>get app list success</para>

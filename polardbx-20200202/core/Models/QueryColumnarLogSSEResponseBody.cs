@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class QueryColumnarLogSSEResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial.</para>
+        /// <para>The details of the access denied error.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
         public QueryColumnarLogSSEResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class QueryColumnarLogSSEResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>As described above.</para>
+            /// <para>The authenticated action.</para>
             /// 
             /// <b>Example:</b>
             /// <para>polardbx:QueryColumnarLogSSE</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string AuthPrincipalOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The identity type used for authentication in the request. Valid values:</para>
+            /// <para>The type of identity used for authentication in the request. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>SubUser: RAM user.</description></item>
             /// <item><description>AssumedRoleUser: RAM role.</description></item>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The type of the permission denial.</para>
+            /// <para>The type of the denied permission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>Returned only when Type is EOF. The top-level SQL LIMIT offset actually applied by the service. The value is 0 if the SQL statement does not specify an offset.</para>
+        /// <para>This field is returned only when Type is EOF. The top-level SQL LIMIT offset actually applied by the service. If no offset is specified in the SQL statement, the value is 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public long? AppliedOffset { get; set; }
 
         /// <summary>
-        /// <para>Returned only when Type is EOF. The maximum number of rows actually applied by the service after combining the top-level SQL LIMIT, MaxResultRows, and the current service policy. This value does not include the extra row used to detect HasMore.</para>
+        /// <para>This field is returned only when Type is EOF. The maximum number of rows to return that is actually applied by the service based on the top-level SQL LIMIT, MaxResultRows, and the current service policy. This value does not include the extra row used to probe HasMore.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public long? AppliedRowLimit { get; set; }
 
         /// <summary>
-        /// <para>The stable error code. This field is returned only when Type is ERROR. Handle errors based on this field instead of relying on the Message text.</para>
+        /// <para>The stable error code. This field is returned only when Type is ERROR. The caller must handle errors based on this field instead of relying on the Message text.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InternalError</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>Returned only when Type is EOF. Indicates whether the service or API row limit truncated the SQL statement submitted by the caller. A value of false when the SQL statement completes with a smaller LIMIT does not indicate that no more data exists in the underlying table.</para>
+        /// <para>This field is returned only when Type is EOF. Specifies whether the SQL statement submitted by the caller was truncated by the service or API row limit. If the smaller LIMIT in the SQL statement itself is fully executed, the value is false. This does not mean that there is no more data in the underlying table.</para>
         /// 
         /// <b>Example:</b>
         /// <para>False</para>
@@ -144,14 +144,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether at least one RECORD event was sent before the ERROR occurred. A value of true indicates that the results already received by the caller are incomplete and should not be treated as complete query results.</para>
+        /// <para>Specifies whether at least one RECORD event was sent before the ERROR occurred. A value of true indicates that the results received by the caller are incomplete and must not be used as complete query results.</para>
         /// </summary>
         [NameInMap("Partial")]
         [Validation(Required=false)]
         public bool? Partial { get; set; }
 
         /// <summary>
-        /// <para>Returned only when Type is EOF. The elapsed time in milliseconds from the start of JDBC statement execution to the completion of reading the last result row or probe row.</para>
+        /// <para>This field is returned only when Type is EOF. The time elapsed from the start of the JDBC statement execution to the reading of the last returned row or probe row, in milliseconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>125</para>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public long? QueryElapsedTimeMilliseconds { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier generated by the service for this JDBC query. All events in the same SSE stream share the same QueryId.</para>
+        /// <para>The unique identifier generated by the service for this JDBC query. All events in the same SSE stream use the same QueryId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5d3d88ea-3df0-4c2d-a8bb-2ec423b86b56</para>
@@ -171,14 +171,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string QueryId { get; set; }
 
         /// <summary>
-        /// <para>Returned only when Type is RECORD. A batch of query results carried by this event. Each row is a JSON key-value object that maps column names to text values. SQL NULL is encoded as the string null.</para>
+        /// <para>This field is returned only when Type is RECORD. A batch of query results carried by this event. Each row is a JSON key-value object that maps column names to text values. SQL NULL is strictly encoded as the string null.</para>
         /// </summary>
         [NameInMap("Records")]
         [Validation(Required=false)]
         public List<Dictionary<string, string>> Records { get; set; }
 
         /// <summary>
-        /// <para>Returned only when Type is EOF. The total UTF-8 byte size of all returned row JSON objects. This value does not include arrays, SSE frames, or fixed response fields.</para>
+        /// <para>This field is returned only when Type is EOF. The sum of the UTF-8 byte sizes of the JSON objects for all returned rows. This value does not include arrays, SSE frames, and fixed response fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8192</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public long? RecordsSizeBytes { get; set; }
 
         /// <summary>
-        /// <para>The request ID. The same ID is used across all stages of the request, including access, authentication, routing, query execution, and all SSE events, to facilitate end-to-end troubleshooting.</para>
+        /// <para>The request ID. The same ID is used for all SSE events of the same request, from access, authentication, and routing to querying, to facilitate end-to-end troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C457B28E-9CAB-4B77-B5C6-5D71B7870B6E</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the current ERROR is suitable for retry. A value of true indicates that you can retry the request based on the suggestion returned with the error. A value of false indicates that you need to modify the request or contact the service team for troubleshooting.</para>
+        /// <para>Specifies whether the current ERROR is suitable for a retry. A value of true indicates that you can retry the request based on the suggestions returned in the error. A value of false indicates that you must modify the request or let the server troubleshoot the issue first.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public bool? Retryable { get; set; }
 
         /// <summary>
-        /// <para>Returned only when Type is EOF. The total number of result rows actually returned in this SSE stream.</para>
+        /// <para>This field is returned only when Type is EOF. The total number of result rows actually returned in this SSE stream.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public long? ReturnedRowCount { get; set; }
 
         /// <summary>
-        /// <para>The sequence number of the RECORD event, starting from 1 and incrementing. This field indicates the event order and does not represent the result row offset.</para>
+        /// <para>The sequence number of the RECORD event, which increments from 1. This field indicates the event sequence, not the result row offset.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -228,7 +228,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public long? Sequence { get; set; }
 
         /// <summary>
-        /// <para>The SSE event type. RECORD carries a batch of query results. EOF indicates that the query has completed. ERROR indicates that the query ended with an exception.</para>
+        /// <para>The Server-Sent Events (SSE) event type. RECORD carries a batch of query results. EOF indicates that the query is completely finished. ERROR indicates that the query ends abnormally.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RECORD</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <para>The authentication action.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>testxxx</para>
             /// </summary>
             [NameInMap("AuthAction")]
             [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <para>The display name of the authentication principal.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>testxxx</para>
             /// </summary>
             [NameInMap("AuthPrincipalDisplayName")]
             [Validation(Required=false)]
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string AuthPrincipalType { get; set; }
 
             /// <summary>
-            /// <para>The encoded diagnostic message.</para>
+            /// <para>The diagnostic message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The type of missing permissions.</para>
+            /// <para>The no permission type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public DescribeSupabaseInstanceAttributeResponseBodyData Data { get; set; }
         public class DescribeSupabaseInstanceAttributeResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The connection endpoints.</para>
+            /// <para>The endpoints.</para>
             /// </summary>
             [NameInMap("ConnAddrs")]
             [Validation(Required=false)]
@@ -165,7 +165,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DBInstanceName { get; set; }
 
             /// <summary>
-            /// <para>The DPI engine version.</para>
+            /// <para>The database engine version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2.0</para>
@@ -185,7 +185,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public bool? Expired { get; set; }
 
             /// <summary>
-            /// <para>The latest minor engine version.</para>
+            /// <para>The latest minor version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>polardb-2.6.0_xcluster8.4.21-20260716_pxbaas-20260915</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string LockMode { get; set; }
 
             /// <summary>
-            /// <para>The minor engine version.</para>
+            /// <para>The minor version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>polardb-2.6.0_xcluster8.4.21-20260716_pxbaas-20260915</para>
@@ -364,7 +364,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The complete HTTP access URL for WebApps. This parameter is not returned if WebApps is not enabled.</para>
+            /// <para>The HTTP access URL of the app.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://example.com:8000/apps/">http://example.com:8000/apps/</a></para>
@@ -374,7 +374,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string WebAppsHttpUrl { get; set; }
 
             /// <summary>
-            /// <para>The complete HTTPS access URL for WebApps. This parameter is not returned if WebApps is not enabled.</para>
+            /// <para>The HTTPS access URL of the app.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://example.com:8443/apps/">https://example.com:8443/apps/</a></para>

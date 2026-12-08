@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public int? CNNodeCount { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can specify a unique value for each creation request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can generate a unique value for each request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>xxxxxx-xxx</para>
@@ -44,8 +44,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.</para>
-        /// <para>Local SSD specifications for Enterprise Edition:</para>
+        /// <para>The compute node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</para>
+        /// <para>Local disk specifications for Enterprise Edition:</para>
         /// <list type="bullet">
         /// <item><description><b>polarx.x4.medium.2e</b>: 2 cores, 8 GB (general-purpose)</description></item>
         /// <item><description><b>polarx.x4.large.2e</b>: 4 cores, 16 GB (general-purpose)</description></item>
@@ -86,8 +86,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string CnClass { get; set; }
 
         /// <summary>
-        /// <para>The instance type of the node. This parameter is required when you create a Standard Edition instance and is not required when you create an Enterprise Edition instance.</para>
-        /// <para>Local SSD specifications for Standard Edition:</para>
+        /// <para>The node specifications. This parameter is required when you create a Standard Edition instance and is not required for an Enterprise Edition instance.</para>
+        /// <para>Local disk specifications for Standard Edition:</para>
         /// <list type="bullet">
         /// <item><description><b>mysql.n8.small.25</b>: 1 core, 8 GB (general-purpose)</description></item>
         /// <item><description><b>mysql.n2.medium.25</b>: 2 cores, 4 GB (general-purpose)</description></item>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string DBNodeClass { get; set; }
 
         /// <summary>
-        /// <para>The number of nodes in the instance.</para>
+        /// <para>The number of nodes in the instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>Standard Edition: 1</description></item>
         /// <item><description>Enterprise Edition: &gt;=2</description></item>
@@ -193,8 +193,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required when you create a Standard Edition instance.</para>
-        /// <para>Local SSD specifications for Enterprise Edition:</para>
+        /// <para>The storage node specifications. This parameter is required when you create an Enterprise Edition instance and is not required for a Standard Edition instance.</para>
+        /// <para>Local disk specifications for Enterprise Edition:</para>
         /// <list type="bullet">
         /// <item><description><b>mysql.n2.medium.25</b>: 2 cores, 4 GB (general-purpose)</description></item>
         /// <item><description><b>mysql.n4.medium.25</b>: 2 cores, 8 GB (general-purpose)</description></item>
@@ -243,7 +243,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string DnClass { get; set; }
 
         /// <summary>
-        /// <para>The disk space size of the storage node.</para>
+        /// <para>The disk space of the storage node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1500</para>
@@ -264,7 +264,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string EngineVersion { get; set; }
 
         /// <summary>
-        /// <para>The extra parameters.</para>
+        /// <para>The additional parameters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public bool? IsReadDBInstance { get; set; }
 
         /// <summary>
-        /// <para>The network type of the instance. Only VPC is supported.</para>
+        /// <para>The network type. Only VPC is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc</para>
@@ -308,7 +308,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string NetworkType { get; set; }
 
         /// <summary>
-        /// <para>The minor engine version. This parameter is generally not required.</para>
+        /// <para>The minor version number. This parameter is generally not required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>polardb-2.4.0_standard_xcluster8.4.20-20260331</para>
@@ -333,7 +333,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>The billing cycle. Valid values: Year and Month for subscription, and Hour for pay-as-you-go.</para>
+        /// <para>The billing cycle. Valid values for subscription: Year and Month. Default value for pay-as-you-go: Hour.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Month</para>
@@ -374,7 +374,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID. This parameter is not supported and can be left empty.</para>
+        /// <para>The resource group ID. This parameter can be left empty. Resource groups are not supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -394,7 +394,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string SecondaryZone { get; set; }
 
         /// <summary>
-        /// <para>The edition of the instance. Valid values:</para>
+        /// <para>The instance edition. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>enterprise: Enterprise Edition</description></item>
         /// <item><description>standard: Standard Edition</description></item>
@@ -410,7 +410,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The storage type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>custom_local_ssd: local SSD</description></item>
+        /// <item><description>custom_local_ssd: local disk</description></item>
         /// <item><description>cloud_auto: cloud disk</description></item>
         /// </list>
         /// 
@@ -422,7 +422,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string StorageType { get; set; }
 
         /// <summary>
-        /// <para>The tertiary zone. This is the third active zone in a Three-zone deployment.</para>
+        /// <para>The third active zone in a Three-zone deployment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shenzhen-e</para>
@@ -434,8 +434,8 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <summary>
         /// <para>The topology type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>3azones</b>: Three-zone deployment</description></item>
-        /// <item><description><b>1azone</b>: single active zone</description></item>
+        /// <item><description><b>3azones</b>: Three-zone deployment (three active zones).</description></item>
+        /// <item><description><b>1azone</b>: Single-zone deployment (one active zone).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -447,7 +447,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string TopologyType { get; set; }
 
         /// <summary>
-        /// <para>The subscription duration. You can specify a duration in months or years when the billing method is set to subscription.</para>
+        /// <para>The subscription duration. This parameter is valid when the billing method is subscription.</para>
         /// <remarks>
         /// <para>If Period is set to Year, valid values are 1, 2, and 3.</para>
         /// </remarks>

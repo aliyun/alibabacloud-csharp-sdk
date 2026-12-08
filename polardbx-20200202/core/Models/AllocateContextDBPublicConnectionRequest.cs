@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string Port { get; set; }
 
         /// <summary>
-        /// <para>The region ID.</para>
+        /// <para>The region ID of the instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class DescribeMem0InfoRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the instance.</para>
+        /// <para>The instance name.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>pxc-spsil01pww4hfz</para>
+        /// <para>pxc-spsil01pwwxxxx</para>
         /// </summary>
         [NameInMap("DBInstanceName")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class ReleaseContext0PublicConnectionRequest : TeaModel {
         /// <summary>
-        /// <para>The public connection string to release. This parameter is optional. If you do not specify this parameter, the Mem0 public endpoint is automatically released.</para>
+        /// <para>The public connection string to be released. This parameter is optional. If you do not specify this parameter, the Mem0 public endpoint is automatically released.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pxc-hzjasdyuoo.polarx.rds.aliyuncs.com</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         public string DBInstanceName { get; set; }
 
         /// <summary>
-        /// <para>The type of the target node. Valid values: service, dashboard.</para>
+        /// <para>The type of the target node. Valid values: service and dashboard.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dn</para>

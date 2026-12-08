@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class ReleaseContextDBPublicConnectionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denial.</para>
+        /// <para>The detailed reason for the access denial.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <para>The authentication action.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>polardbx:ReleaseContextDBPublicConnection</para>
             /// </summary>
             [NameInMap("AuthAction")]
             [Validation(Required=false)]
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <para>The identity used for authentication in the request.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>Sample RAM user</para>
             /// </summary>
             [NameInMap("AuthPrincipalDisplayName")]
             [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The type of the permission denial.</para>
+            /// <para>The type of missing permissions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -109,14 +109,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>pxc-xxxxxxxxxx</para>
+            /// <para>123456</para>
             /// </summary>
             [NameInMap("DBInstanceId")]
             [Validation(Required=false)]
             public int? DBInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The instance ID.</para>
+            /// <para>The instance name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pxc-xxxxxxxxxx</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? NetType { get; set; }
 
             /// <summary>
-            /// <para>The query node type. Valid values:</para>
+            /// <para>The queried node type. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>service</description></item>
             /// <item><description>dashboard</description></item>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string NodeType { get; set; }
 
             /// <summary>
-            /// <para>The database endpoint before the switchover.</para>
+            /// <para>The database connection address before the switchover.</para>
             /// 
             /// <b>Example:</b>
             /// <para>***.polarxcontextdb.rds.aliyuncs.com</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string OldConnectionString { get; set; }
 
             /// <summary>
-            /// <para>The previous port value.</para>
+            /// <para>The previous port number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8080</para>

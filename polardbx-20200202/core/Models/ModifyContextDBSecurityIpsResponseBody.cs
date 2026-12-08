@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The no permission type.</para>
+            /// <para>The no-permission type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public int? TaskId { get; set; }
 
             /// <summary>
-            /// <para>The list of task IDs in the task group.</para>
+            /// <para>The list of task IDs under the task group.</para>
             /// </summary>
             [NameInMap("TaskIds")]
             [Validation(Required=false)]

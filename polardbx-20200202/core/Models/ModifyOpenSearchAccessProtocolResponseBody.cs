@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class ModifyOpenSearchAccessProtocolResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of the access denied error.</para>
+        /// <para>The access denial details.</para>
         /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
         public ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class ModifyOpenSearchAccessProtocolResponseBodyAccessDeniedDetail : TeaModel {
             /// <summary>
-            /// <para>The authentication action.</para>
+            /// <para>The authorization action.</para>
             /// 
             /// <b>Example:</b>
             /// <para>polardbx:ModifyOpenSearchAccessProtocol</para>
@@ -47,11 +47,11 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string AuthPrincipalOwnerId { get; set; }
 
             /// <summary>
-            /// <para>The type of identity used for authentication in the request. Valid values:</para>
+            /// <para>The type of the identity used for authentication in the request. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>SubUser: RAM user</description></item>
-            /// <item><description>AssumedRoleUser: RAM role</description></item>
-            /// <item><description>Federated: SSO federated identity</description></item>
+            /// <item><description>SubUser: RAM user.</description></item>
+            /// <item><description>AssumedRoleUser: RAM role.</description></item>
+            /// <item><description>Federated: SSO federated identity.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string EncodedDiagnosticMessage { get; set; }
 
             /// <summary>
-            /// <para>The permission denial type.</para>
+            /// <para>The type of the access denial.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ImplicitDeny</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>The response message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.</para>
+        /// <para>The returned message. If the request is successful, success is returned. If an error occurs, the corresponding error code is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 public long? LogicalBytes { get; set; }
 
                 /// <summary>
-                /// <para>The current number of logical files for the tenant.</para>
+                /// <para>The current number of logical files of the tenant.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1000</para>

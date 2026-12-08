@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DBInstanceName { get; set; }
 
             /// <summary>
-            /// <para>The name of the dashboard instance for the context service.</para>
+            /// <para>The name of the dashboard replica set for the context service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pxt-*********-d</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
             public string DashboardReplicaSetName { get; set; }
 
             /// <summary>
-            /// <para>The name of the service instance for the context service.</para>
+            /// <para>The name of the service replica set for the context service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pxt-*********-s</para>

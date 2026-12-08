@@ -9,34 +9,79 @@ using Tea;
 namespace AlibabaCloud.SDK.Polardbx20200202.Models
 {
     public class DescribeMem0InfoResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The authentication failure details.</para>
+        /// </summary>
         [NameInMap("AccessDeniedDetail")]
         [Validation(Required=false)]
         public DescribeMem0InfoResponseBodyAccessDeniedDetail AccessDeniedDetail { get; set; }
         public class DescribeMem0InfoResponseBodyAccessDeniedDetail : TeaModel {
+            /// <summary>
+            /// <para>The authentication action.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>drds:DescribeDrdsInstances</para>
+            /// </summary>
             [NameInMap("AuthAction")]
             [Validation(Required=false)]
             public string AuthAction { get; set; }
 
+            /// <summary>
+            /// <para>The display name of the authentication principal.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>demo-user</para>
+            /// </summary>
             [NameInMap("AuthPrincipalDisplayName")]
             [Validation(Required=false)]
             public string AuthPrincipalDisplayName { get; set; }
 
+            /// <summary>
+            /// <para>The ID of the account to which the authentication principal belongs.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890123456</para>
+            /// </summary>
             [NameInMap("AuthPrincipalOwnerId")]
             [Validation(Required=false)]
             public string AuthPrincipalOwnerId { get; set; }
 
+            /// <summary>
+            /// <para>The authentication principal type.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>SubUser</para>
+            /// </summary>
             [NameInMap("AuthPrincipalType")]
             [Validation(Required=false)]
             public string AuthPrincipalType { get; set; }
 
+            /// <summary>
+            /// <para>The encoded diagnostic message.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>ZXhhbXBsZS1kaWFnbm9zdGljLWluZm8=</para>
+            /// </summary>
             [NameInMap("EncodedDiagnosticMessage")]
             [Validation(Required=false)]
             public string EncodedDiagnosticMessage { get; set; }
 
+            /// <summary>
+            /// <para>The no-permission type: ImplicitDeny or ExplicitDeny.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>ExplicitDeny</para>
+            /// </summary>
             [NameInMap("NoPermissionType")]
             [Validation(Required=false)]
             public string NoPermissionType { get; set; }
 
+            /// <summary>
+            /// <para>The policy type.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>IdentityBasedPolicy</para>
+            /// </summary>
             [NameInMap("PolicyType")]
             [Validation(Required=false)]
             public string PolicyType { get; set; }
@@ -44,7 +89,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -78,7 +123,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     /// <para>The endpoint.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>pxc-spsil01pww4hfz.polarx.singapore.rds.aliyuncs.com</para>
+                    /// <para>pxc-spsil01pwwxxxx.polarx.singapore.rds.aliyuncs.com</para>
                     /// </summary>
                     [NameInMap("ConnectionString")]
                     [Validation(Required=false)]
@@ -108,7 +153,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     /// <para>VPC ID</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>vpc-t4n4hf9xey7ea3lp4bwwx</para>
+                    /// <para>vpc-t4n4hf9xey7ea3lp4xxxx</para>
                     /// </summary>
                     [NameInMap("VPCId")]
                     [Validation(Required=false)]
@@ -118,17 +163,17 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                     /// <para>The vSwitch ID.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>vsw-t4ny14pr37spmjsbv5dc2</para>
+                    /// <para>vsw-t4ny14pr37spmjsbvxxxx</para>
                     /// </summary>
                     [NameInMap("VSwitchId")]
                     [Validation(Required=false)]
                     public string VSwitchId { get; set; }
 
                     /// <summary>
-                    /// <para>The VPC instance ID.</para>
+                    /// <para>The VPC-connected instance ID.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>pxc-spsil01pww4hfzjayd-cn-20251013180429</para>
+                    /// <para>pxc-spsil01pww4hfxxxx-cn-20251013180429</para>
                     /// </summary>
                     [NameInMap("VpcInstanceId")]
                     [Validation(Required=false)]
@@ -150,7 +195,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 /// <para>The instance ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>pxc-spsil01pww4hfz-mem</para>
+                /// <para>pxc-spsil01pwwxxxx-mem</para>
                 /// </summary>
                 [NameInMap("InstanceId")]
                 [Validation(Required=false)]
@@ -200,7 +245,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 /// <para>VPC ID</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>vpc-t4n4hf9xey7ea3lp4bwwx</para>
+                /// <para>vpc-t4n4hf9xey7ea3lp4xxxx</para>
                 /// </summary>
                 [NameInMap("VPCId")]
                 [Validation(Required=false)]
@@ -210,7 +255,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
                 /// <para>The vSwitch ID.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>vsw-t4ny14pr37spmjsbv5dc2</para>
+                /// <para>vsw-t4ny14pr37spmjsbvxxxx</para>
                 /// </summary>
                 [NameInMap("VSwitchId")]
                 [Validation(Required=false)]
@@ -234,7 +279,7 @@ namespace AlibabaCloud.SDK.Polardbx20200202.Models
         /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>C457B28E-9CAB-4B77-B5C6-5D71B7870B6E</para>
+        /// <para>C457B28E-xxxx-xxxx-xxxx-5D71B7870B6E</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]
