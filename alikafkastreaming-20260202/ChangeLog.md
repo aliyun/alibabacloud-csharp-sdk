@@ -1,3 +1,8 @@
+2026-12-08 Version: 2.0.4
+- Update API GetComputeInstance: add response parameters Body.Data.SecurityGroupId.
+- Update API StartComputeInstance: add request parameters SecurityGroup.
+
+
 2026-11-26 Version: 2.0.3
 - Update API StopComputeJob: add request parameters StopStrategy.
 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202.Models
 {
     public class StartComputeInstanceShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the instance.</para>
+        /// <para>The instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -40,6 +40,16 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202.Models
         [NameInMap("RegionId")]
         [Validation(Required=false)]
         public string RegionId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the existing security group for the stream compute instance. The security group must belong to the selected VPC. If this parameter is not specified, the system creates a default security group for the instance.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>sg-bp1a2b3c4d5e6f7g8h9i</para>
+        /// </summary>
+        [NameInMap("SecurityGroup")]
+        [Validation(Required=false)]
+        public string SecurityGroup { get; set; }
 
         /// <summary>
         /// <para>The list of vSwitch IDs.</para>

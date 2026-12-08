@@ -2438,12 +2438,12 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the network and deploys a compute instance in the pending deployment state.</para>
+        /// <para>Configures the network and initiates deployment for a compute instance in the pending deployment state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Configures the network and deploys a compute instance in the pending deployment state.</para>
+        /// <para>Configures the network and initiates deployment for a compute instance in the pending deployment state.</para>
         /// <list type="bullet">
         /// <item><description>API version: 2026-02-02</description></item>
         /// <item><description>Action: StartComputeInstance</description></item>
@@ -2482,6 +2482,10 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityGroup))
+            {
+                query["SecurityGroup"] = request.SecurityGroup;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchIdsShrink))
             {
                 query["VSwitchIds"] = request.VSwitchIdsShrink;
@@ -2511,12 +2515,12 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the network and deploys a compute instance in the pending deployment state.</para>
+        /// <para>Configures the network and initiates deployment for a compute instance in the pending deployment state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Configures the network and deploys a compute instance in the pending deployment state.</para>
+        /// <para>Configures the network and initiates deployment for a compute instance in the pending deployment state.</para>
         /// <list type="bullet">
         /// <item><description>API version: 2026-02-02</description></item>
         /// <item><description>Action: StartComputeInstance</description></item>
@@ -2555,6 +2559,10 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
             {
                 query["RegionId"] = request.RegionId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityGroup))
+            {
+                query["SecurityGroup"] = request.SecurityGroup;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.VSwitchIdsShrink))
             {
                 query["VSwitchIds"] = request.VSwitchIdsShrink;
@@ -2584,12 +2592,12 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the network and deploys a compute instance in the pending deployment state.</para>
+        /// <para>Configures the network and initiates deployment for a compute instance in the pending deployment state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Configures the network and deploys a compute instance in the pending deployment state.</para>
+        /// <para>Configures the network and initiates deployment for a compute instance in the pending deployment state.</para>
         /// <list type="bullet">
         /// <item><description>API version: 2026-02-02</description></item>
         /// <item><description>Action: StartComputeInstance</description></item>
@@ -2611,12 +2619,12 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the network and deploys a compute instance in the pending deployment state.</para>
+        /// <para>Configures the network and initiates deployment for a compute instance in the pending deployment state.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Configures the network and deploys a compute instance in the pending deployment state.</para>
+        /// <para>Configures the network and initiates deployment for a compute instance in the pending deployment state.</para>
         /// <list type="bullet">
         /// <item><description>API version: 2026-02-02</description></item>
         /// <item><description>Action: StartComputeInstance</description></item>
@@ -3546,13 +3554,13 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.</para>
+        /// <para>Modifies the CU limit and reserved CUs of a specified computing job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified <c>InstanceId</c> and <c>JobName</c> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <c>CuLimit</c> and <c>CuReserved</c> parameters to prevent request failures caused by exceeding limits or violating business logic.</para>
+        /// <para>This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided <c>InstanceId</c> and <c>JobName</c> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <c>CuLimit</c> and <c>CuReserved</c> parameters to avoid request failures caused by exceeding limits or violating business logic.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3610,13 +3618,13 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.</para>
+        /// <para>Modifies the CU limit and reserved CUs of a specified computing job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified <c>InstanceId</c> and <c>JobName</c> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <c>CuLimit</c> and <c>CuReserved</c> parameters to prevent request failures caused by exceeding limits or violating business logic.</para>
+        /// <para>This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided <c>InstanceId</c> and <c>JobName</c> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <c>CuLimit</c> and <c>CuReserved</c> parameters to avoid request failures caused by exceeding limits or violating business logic.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3674,13 +3682,13 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.</para>
+        /// <para>Modifies the CU limit and reserved CUs of a specified computing job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified <c>InstanceId</c> and <c>JobName</c> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <c>CuLimit</c> and <c>CuReserved</c> parameters to prevent request failures caused by exceeding limits or violating business logic.</para>
+        /// <para>This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided <c>InstanceId</c> and <c>JobName</c> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <c>CuLimit</c> and <c>CuReserved</c> parameters to avoid request failures caused by exceeding limits or violating business logic.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3698,13 +3706,13 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the compute unit (CU) limit and the number of reserved CUs for a specified compute job.</para>
+        /// <para>Modifies the CU limit and reserved CUs of a specified computing job.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
-        /// <para>This operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific compute job. Before calling this operation, ensure that the specified <c>InstanceId</c> and <c>JobName</c> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <c>CuLimit</c> and <c>CuReserved</c> parameters to prevent request failures caused by exceeding limits or violating business logic.</para>
+        /// <para>This API operation allows you to modify the compute unit (CU) limit and the number of reserved CUs for a specific computing job. Before calling this operation, ensure that the provided <c>InstanceId</c> and <c>JobName</c> are correct and that the instance is in the running state. Additionally, verify the validity and reasonableness of the <c>CuLimit</c> and <c>CuReserved</c> parameters to avoid request failures caused by exceeding limits or violating business logic.</para>
         /// </description>
         /// 
         /// <param name="request">

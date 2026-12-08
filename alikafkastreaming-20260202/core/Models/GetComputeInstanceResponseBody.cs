@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202.Models
         public long? Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -127,6 +127,19 @@ namespace AlibabaCloud.SDK.AlikafkaStreaming20260202.Models
             [NameInMap("ResourceGroupId")]
             [Validation(Required=false)]
             public string ResourceGroupId { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the security group configured during the deployment of the stream compute instance.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>sg-bp1a2b3c4d5e6f7g8h9i</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("SecurityGroupId")]
+            [Validation(Required=false)]
+            public string SecurityGroupId { get; set; }
 
             /// <summary>
             /// <para>The service status of the instance.</para>
