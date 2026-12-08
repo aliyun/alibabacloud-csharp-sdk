@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>Notice: <b>[Deprecated]</b></notice></para>
+        /// <para>Notice: Deprecated.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The cluster name.</para>
         /// <remarks>
-        /// <para>Notice: <b>[Deprecated]</b></notice></para>
+        /// <para>Notice: Deprecated.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> Label { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the policy supports malicious images from the Internet. Valid values:</para>
+        /// <para>Specifies whether the policy applies to malicious images from the Internet. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Supported.</description></item>
         /// <item><description><b>false</b>: Not supported.</description></item>
@@ -85,6 +85,13 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("MaliciousImage")]
         [Validation(Required=false)]
         public bool? MaliciousImage { get; set; }
+
+        /// <summary>
+        /// <para>The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.</para>
+        /// </summary>
+        [NameInMap("RegistryScope")]
+        [Validation(Required=false)]
+        public string RegistryScopeShrink { get; set; }
 
         /// <summary>
         /// <para>The action to perform when the policy is matched. Valid values:</para>
@@ -111,7 +118,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The instance ID of the policy in the cluster.</para>
             /// <remarks>
-            /// <para>Notice: This parameter is not required during creation.</para>
+            /// <para>Notice: This parameter is not required when creating a policy.</notice></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -136,10 +143,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AllNamespace { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cluster included in the policy.</para>
-            /// <remarks>
-            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
-            /// </remarks>
+            /// <para>The ID of the cluster included in the policy. You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cc50d***015d2</para>
@@ -161,11 +165,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The policy ID.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</para>
-        /// </remarks>
-        /// <para><notice>This parameter does not take effect when you create a policy.</notice></para>
+        /// <para>The policy ID. You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</para>
+        /// <para><notice>This parameter is ignored when creating a policy.</notice></para>
         /// 
         /// <b>Example:</b>
         /// <para>16</para>
@@ -185,10 +186,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string StrategyName { get; set; }
 
         /// <summary>
-        /// <para>The policy template ID.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The policy template ID. You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>109</para>
@@ -198,7 +196,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StrategyTemplateId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the policy supports unscanned images. Valid values:</para>
+        /// <para>Specifies whether the policy applies to unscanned images. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Supported.</description></item>
         /// <item><description><b>false</b>: Not supported.</description></item>

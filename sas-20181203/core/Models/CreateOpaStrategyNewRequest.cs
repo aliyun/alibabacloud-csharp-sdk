@@ -31,10 +31,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public List<CreateOpaStrategyNewRequestAlarmDetailBaselineItem> Item { get; set; }
                 public class CreateOpaStrategyNewRequestAlarmDetailBaselineItem : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the baseline check item.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (ItemKey).</para>
-                    /// </remarks>
+                    /// <para>The ID of the baseline check item. You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (ItemKey).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>hc.image.checklist.identify.hc_exploit_couchdb_linux.item</para>
@@ -44,10 +41,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the baseline check item.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (Alias).</para>
-                    /// </remarks>
+                    /// <para>The name of the baseline check item. You can call the <a href="https://help.aliyun.com/document_detail/2539883.html">GetOpaClusterBaseLineList</a> operation to query this value (Alias).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Unauthorized access to CouchDB configuration risk</para>
@@ -82,10 +76,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public List<CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem> Item { get; set; }
                 public class CreateOpaStrategyNewRequestAlarmDetailBuildRiskItem : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the risky image build command type.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</para>
-                    /// </remarks>
+                    /// <para>The ID of the risky image build command type. You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>key</para>
@@ -95,10 +86,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the risky image build command type.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</para>
-                    /// </remarks>
+                    /// <para>The name of the risky image build command type. You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>name</para>
@@ -133,10 +121,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public List<CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem> Item { get; set; }
                 public class CreateOpaStrategyNewRequestAlarmDetailMaliciousFileItem : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the malicious sample.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</para>
-                    /// </remarks>
+                    /// <para>The ID of the malicious sample. You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>3685699</para>
@@ -146,10 +131,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the malicious sample.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</para>
-                    /// </remarks>
+                    /// <para>The name of the malicious sample. You can call the <a href="~~DescribeMatchedMaliciousNames~~">DescribeMatchedMaliciousNames</a> operation to query this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>abnormal binary file</para>
@@ -184,10 +166,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public List<CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem> Item { get; set; }
                 public class CreateOpaStrategyNewRequestAlarmDetailSensitiveFileItem : TeaModel {
                     /// <summary>
-                    /// <para>The ID of the sensitive file type.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</para>
-                    /// </remarks>
+                    /// <para>The ID of the sensitive file type. You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>key</para>
@@ -197,10 +176,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The name of the sensitive file type.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</para>
-                    /// </remarks>
+                    /// <para>The name of the sensitive file type. You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>name</para>
@@ -235,10 +211,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public List<CreateOpaStrategyNewRequestAlarmDetailVulItem> Item { get; set; }
                 public class CreateOpaStrategyNewRequestAlarmDetailVulItem : TeaModel {
                     /// <summary>
-                    /// <para>The vulnerability ID.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</para>
-                    /// </remarks>
+                    /// <para>The vulnerability ID. You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>CVE-2023-36034</para>
@@ -248,10 +221,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The vulnerability name.</para>
-                    /// <remarks>
-                    /// <para>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</para>
-                    /// </remarks>
+                    /// <para>The vulnerability name. You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>Microsoft Edge vul</para>
@@ -315,7 +285,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>Notice: <b>[Deprecated]</b></notice></para>
+        /// <para>Notice: Deprecated.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -331,7 +301,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The cluster name.</para>
         /// <remarks>
-        /// <para>Notice: <b>[Deprecated]</b></notice></para>
+        /// <para>Notice: Deprecated.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -367,7 +337,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> Label { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the policy supports malicious images from the Internet. Valid values:</para>
+        /// <para>Specifies whether the policy applies to malicious images from the Internet. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Supported.</description></item>
         /// <item><description><b>false</b>: Not supported.</description></item>
@@ -379,6 +349,93 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         [NameInMap("MaliciousImage")]
         [Validation(Required=false)]
         public bool? MaliciousImage { get; set; }
+
+        /// <summary>
+        /// <para>The list of sources included in the check. If this parameter is left empty, all sources are included. Limits the ACR image sources to which the rule applies. If this parameter is omitted, images are not filtered by source.</para>
+        /// </summary>
+        [NameInMap("RegistryScope")]
+        [Validation(Required=false)]
+        public CreateOpaStrategyNewRequestRegistryScope RegistryScope { get; set; }
+        public class CreateOpaStrategyNewRequestRegistryScope : TeaModel {
+            /// <summary>
+            /// <para>The list of excluded sources. If an image matches both an included source and an excluded source, the exclusion takes precedence.</para>
+            /// </summary>
+            [NameInMap("Exclude")]
+            [Validation(Required=false)]
+            public List<CreateOpaStrategyNewRequestRegistryScopeExclude> Exclude { get; set; }
+            public class CreateOpaStrategyNewRequestRegistryScopeExclude : TeaModel {
+                /// <summary>
+                /// <para>The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>example-team</para>
+                /// </summary>
+                [NameInMap("Namespace")]
+                [Validation(Required=false)]
+                public string Namespace { get; set; }
+
+                /// <summary>
+                /// <para>The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>registry.cn-hangzhou.aliyuncs.com</para>
+                /// </summary>
+                [NameInMap("Registry")]
+                [Validation(Required=false)]
+                public string Registry { get; set; }
+
+                /// <summary>
+                /// <para>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>order-api</para>
+                /// </summary>
+                [NameInMap("Repository")]
+                [Validation(Required=false)]
+                public string Repository { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The list of sources included in the check. If this parameter is left empty, all sources are included.</para>
+            /// </summary>
+            [NameInMap("Include")]
+            [Validation(Required=false)]
+            public List<CreateOpaStrategyNewRequestRegistryScopeInclude> Include { get; set; }
+            public class CreateOpaStrategyNewRequestRegistryScopeInclude : TeaModel {
+                /// <summary>
+                /// <para>The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>example-team</para>
+                /// </summary>
+                [NameInMap("Namespace")]
+                [Validation(Required=false)]
+                public string Namespace { get; set; }
+
+                /// <summary>
+                /// <para>The domain name of the repository in the image pull address, which can include a port. Use the domain name that is actually used when the image is pulled.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>registry.cn-hangzhou.aliyuncs.com</para>
+                /// </summary>
+                [NameInMap("Registry")]
+                [Validation(Required=false)]
+                public string Registry { get; set; }
+
+                /// <summary>
+                /// <para>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>order-api</para>
+                /// </summary>
+                [NameInMap("Repository")]
+                [Validation(Required=false)]
+                public string Repository { get; set; }
+
+            }
+
+        }
 
         /// <summary>
         /// <para>The action to perform when the policy is matched. Valid values:</para>
@@ -405,7 +462,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             /// <summary>
             /// <para>The instance ID of the policy in the cluster.</para>
             /// <remarks>
-            /// <para>Notice: This parameter is not required during creation.</para>
+            /// <para>Notice: This parameter is not required when creating a policy.</notice></para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -430,10 +487,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? AllNamespace { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cluster included in the policy.</para>
-            /// <remarks>
-            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
-            /// </remarks>
+            /// <para>The ID of the cluster included in the policy. You can call the <a href="https://help.aliyun.com/document_detail/421736.html">DescribeGroupedContainerInstances</a> operation to obtain this parameter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cc50d***015d2</para>
@@ -455,11 +509,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The policy ID.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</para>
-        /// </remarks>
-        /// <para><notice>This parameter does not take effect when you create a policy.</notice></para>
+        /// <para>The policy ID. You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</para>
+        /// <para><notice>This parameter is ignored when creating a policy.</notice></para>
         /// 
         /// <b>Example:</b>
         /// <para>16</para>
@@ -479,10 +530,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string StrategyName { get; set; }
 
         /// <summary>
-        /// <para>The policy template ID.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The policy template ID. You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</para>
         /// 
         /// <b>Example:</b>
         /// <para>109</para>
@@ -492,7 +540,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StrategyTemplateId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the policy supports unscanned images. Valid values:</para>
+        /// <para>Specifies whether the policy applies to unscanned images. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Supported.</description></item>
         /// <item><description><b>false</b>: Not supported.</description></item>

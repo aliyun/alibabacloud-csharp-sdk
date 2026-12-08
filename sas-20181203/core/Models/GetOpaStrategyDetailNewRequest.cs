@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <summary>
         /// <para>The policy ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.
-        /// This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain the value of this parameter.
+        /// This parameter is required. If it is not provided, the API returns an HTTP 400 error with the error code -101.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

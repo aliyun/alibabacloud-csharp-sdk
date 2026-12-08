@@ -612,7 +612,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds check items to the whitelist for cloud platform configuration checks.</para>
+        /// <para>Adds check items to the whitelist for cloud service configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -690,7 +690,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds check items to the whitelist for cloud platform configuration checks.</para>
+        /// <para>Adds check items to the whitelist for cloud service configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -768,7 +768,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds check items to the whitelist for cloud platform configuration checks.</para>
+        /// <para>Adds check items to the whitelist for cloud service configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -786,7 +786,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds check items to the whitelist for cloud platform configuration checks.</para>
+        /// <para>Adds check items to the whitelist for cloud service configuration checks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13688,7 +13688,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a risky image blocking policy.</para>
+        /// <para>Creates a policy to block risky images.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -13709,6 +13709,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AlarmDetail))
             {
                 request.AlarmDetailShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AlarmDetail, "AlarmDetail", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RegistryScope))
+            {
+                request.RegistryScopeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RegistryScope, "RegistryScope", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlarmDetailShrink))
@@ -13738,6 +13742,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaliciousImage))
             {
                 query["MaliciousImage"] = request.MaliciousImage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryScopeShrink))
+            {
+                query["RegistryScope"] = request.RegistryScopeShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleAction))
             {
@@ -13788,7 +13796,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a risky image blocking policy.</para>
+        /// <para>Creates a policy to block risky images.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -13809,6 +13817,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AlarmDetail))
             {
                 request.AlarmDetailShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AlarmDetail, "AlarmDetail", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RegistryScope))
+            {
+                request.RegistryScopeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RegistryScope, "RegistryScope", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlarmDetailShrink))
@@ -13838,6 +13850,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaliciousImage))
             {
                 query["MaliciousImage"] = request.MaliciousImage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryScopeShrink))
+            {
+                query["RegistryScope"] = request.RegistryScopeShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleAction))
             {
@@ -13888,7 +13904,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a risky image blocking policy.</para>
+        /// <para>Creates a policy to block risky images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13906,7 +13922,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a risky image blocking policy.</para>
+        /// <para>Creates a policy to block risky images.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -142380,7 +142396,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the blocking policy for risky images.</para>
+        /// <para>Updates the risky image blocking policy.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -142401,6 +142417,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AlarmDetail))
             {
                 request.AlarmDetailShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AlarmDetail, "AlarmDetail", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RegistryScope))
+            {
+                request.RegistryScopeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RegistryScope, "RegistryScope", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlarmDetailShrink))
@@ -142430,6 +142450,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaliciousImage))
             {
                 query["MaliciousImage"] = request.MaliciousImage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryScopeShrink))
+            {
+                query["RegistryScope"] = request.RegistryScopeShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleAction))
             {
@@ -142480,7 +142504,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the blocking policy for risky images.</para>
+        /// <para>Updates the risky image blocking policy.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -142501,6 +142525,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.AlarmDetail))
             {
                 request.AlarmDetailShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.AlarmDetail, "AlarmDetail", "json");
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(tmpReq.RegistryScope))
+            {
+                request.RegistryScopeShrink = AlibabaCloud.OpenApiUtil.Client.ArrayToStringWithSpecifiedStyle(tmpReq.RegistryScope, "RegistryScope", "json");
             }
             Dictionary<string, object> query = new Dictionary<string, object>(){};
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AlarmDetailShrink))
@@ -142530,6 +142558,10 @@ namespace AlibabaCloud.SDK.Sas20181203
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaliciousImage))
             {
                 query["MaliciousImage"] = request.MaliciousImage;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegistryScopeShrink))
+            {
+                query["RegistryScope"] = request.RegistryScopeShrink;
             }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleAction))
             {
@@ -142580,7 +142612,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the blocking policy for risky images.</para>
+        /// <para>Updates the risky image blocking policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -142598,7 +142630,7 @@ namespace AlibabaCloud.SDK.Sas20181203
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the blocking policy for risky images.</para>
+        /// <para>Updates the risky image blocking policy.</para>
         /// </summary>
         /// 
         /// <param name="request">

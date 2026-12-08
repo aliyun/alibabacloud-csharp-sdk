@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
 {
     public class GetOpaStrategyDetailNewResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result code. A value of <b>200</b> indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.</para>
+        /// <para>The result code. A value of <b>200</b> indicates success, and other values indicate failure. You can identify the cause of the failure based on this field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetOpaStrategyDetailNewResponseBodyData Data { get; set; }
         public class GetOpaStrategyDetailNewResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The policy configuration information.</para>
+            /// <para>The strategy configuration information.</para>
             /// </summary>
             [NameInMap("AlarmDetail")]
             [Validation(Required=false)]
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         /// <summary>
                         /// <para>The ID of the risky image build command type.</para>
                         /// <remarks>
-                        /// <para>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</para>
+                        /// <para>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query the value.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         /// <summary>
                         /// <para>The name of the risky image build command type.</para>
                         /// <remarks>
-                        /// <para>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query this value.</para>
+                        /// <para>You can call the <a href="~~ListImageBuildRiskItem~~">ListImageBuildRiskItem</a> operation to query the value.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public List<GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFileItem> Item { get; set; }
                     public class GetOpaStrategyDetailNewResponseBodyDataAlarmDetailMaliciousFileItem : TeaModel {
                         /// <summary>
-                        /// <para>The malicious sample ID.</para>
+                        /// <para>The ID of the malicious sample.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1811</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         public string Id { get; set; }
 
                         /// <summary>
-                        /// <para>The malicious sample name.</para>
+                        /// <para>The name of the malicious sample.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>abnormal binary file</para>
@@ -191,7 +191,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         /// <summary>
                         /// <para>The ID of the sensitive file type.</para>
                         /// <remarks>
-                        /// <para>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</para>
+                        /// <para>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query the value.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                         /// <summary>
                         /// <para>The name of the sensitive file type.</para>
                         /// <remarks>
-                        /// <para>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query this value.</para>
+                        /// <para>You can call the <a href="~~GetSensitiveDefineRuleConfig~~">GetSensitiveDefineRuleConfig</a> operation to query the value.</para>
                         /// </remarks>
                         /// 
                         /// <b>Example:</b>
@@ -330,7 +330,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string ClusterName { get; set; }
 
             /// <summary>
-            /// <para>The page number of the returned results. Default value: <b>1</b>.</para>
+            /// <para>The number of the page to return. Default value: <b>1</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -357,7 +357,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public List<string> ImageName { get; set; }
 
             /// <summary>
-            /// <para>The image tag.</para>
+            /// <para>The image label.</para>
             /// </summary>
             [NameInMap("Label")]
             [Validation(Required=false)]
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string Lang { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the policy supports malicious images from the Internet. Valid values:</para>
+            /// <para>Specifies whether the strategy supports malicious images from the Internet. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Supported.</description></item>
             /// <item><description><b>false</b>: Not supported.</description></item>
@@ -392,7 +392,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? MaliciousImage { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of entries to return on each page in a paging query.</para>
+            /// <para>The maximum number of entries to return per page in a paging query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -402,7 +402,94 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The action to perform when the policy is matched. Valid values:</para>
+            /// <para>The scope of ACR image sources configured for the rule, including the sources to be checked and the excluded sources.</para>
+            /// </summary>
+            [NameInMap("RegistryScope")]
+            [Validation(Required=false)]
+            public GetOpaStrategyDetailNewResponseBodyDataRegistryScope RegistryScope { get; set; }
+            public class GetOpaStrategyDetailNewResponseBodyDataRegistryScope : TeaModel {
+                /// <summary>
+                /// <para>The list of excluded sources. If an image matches both an included source and an excluded source, the excluded source takes precedence.</para>
+                /// </summary>
+                [NameInMap("Exclude")]
+                [Validation(Required=false)]
+                public List<GetOpaStrategyDetailNewResponseBodyDataRegistryScopeExclude> Exclude { get; set; }
+                public class GetOpaStrategyDetailNewResponseBodyDataRegistryScopeExclude : TeaModel {
+                    /// <summary>
+                    /// <para>The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>example-team</para>
+                    /// </summary>
+                    [NameInMap("Namespace")]
+                    [Validation(Required=false)]
+                    public string Namespace { get; set; }
+
+                    /// <summary>
+                    /// <para>The domain name of the repository in the image pull address, which can include a port. Use the domain name that is used when the image is actually pulled.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>registry.cn-hangzhou.aliyuncs.com</para>
+                    /// </summary>
+                    [NameInMap("Registry")]
+                    [Validation(Required=false)]
+                    public string Registry { get; set; }
+
+                    /// <summary>
+                    /// <para>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>order-api</para>
+                    /// </summary>
+                    [NameInMap("Repository")]
+                    [Validation(Required=false)]
+                    public string Repository { get; set; }
+
+                }
+
+                /// <summary>
+                /// <para>The list of sources to be checked. If this parameter is left empty, all sources are included.</para>
+                /// </summary>
+                [NameInMap("Include")]
+                [Validation(Required=false)]
+                public List<GetOpaStrategyDetailNewResponseBodyDataRegistryScopeInclude> Include { get; set; }
+                public class GetOpaStrategyDetailNewResponseBodyDataRegistryScopeInclude : TeaModel {
+                    /// <summary>
+                    /// <para>The name of the ACR namespace. If only the namespace is specified, the scope covers existing and future repositories in the namespace.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>example-team</para>
+                    /// </summary>
+                    [NameInMap("Namespace")]
+                    [Validation(Required=false)]
+                    public string Namespace { get; set; }
+
+                    /// <summary>
+                    /// <para>The domain name of the repository in the image pull address, which can include a port. Use the domain name that is used when the image is actually pulled.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>registry.cn-hangzhou.aliyuncs.com</para>
+                    /// </summary>
+                    [NameInMap("Registry")]
+                    [Validation(Required=false)]
+                    public string Registry { get; set; }
+
+                    /// <summary>
+                    /// <para>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>order-api</para>
+                    /// </summary>
+                    [NameInMap("Repository")]
+                    [Validation(Required=false)]
+                    public string Repository { get; set; }
+
+                }
+
+            }
+
+            /// <summary>
+            /// <para>The action to perform when the strategy is matched. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>1</b>: Alert.</description></item>
             /// <item><description><b>2</b>: Block.</description></item>
@@ -434,7 +521,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public string AckPolicyInstanceId { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether all namespaces are included. Valid values:</para>
+                /// <para>Specifies whether all namespaces are included. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>1</b>: Yes.</description></item>
                 /// <item><description><b>0</b>: No.</description></item>
@@ -448,7 +535,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public int? AllNamespace { get; set; }
 
                 /// <summary>
-                /// <para>The cluster ID.</para>
+                /// <para>The ID of the cluster.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>c1fdb5fd8d**7163</para>
@@ -467,7 +554,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The policy ID.</para>
+            /// <para>The strategy ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1005</para>
@@ -497,7 +584,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public long? StrategyTemplateId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the policy supports unscanned images. Valid values:</para>
+            /// <para>Specifies whether the strategy supports unscanned images. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Supported.</description></item>
             /// <item><description><b>false</b>: Not supported.</description></item>
@@ -511,7 +598,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public bool? UnScanedImage { get; set; }
 
             /// <summary>
-            /// <para>The whitelist of image tags.</para>
+            /// <para>The image label whitelist.</para>
             /// </summary>
             [NameInMap("WhiteList")]
             [Validation(Required=false)]
@@ -530,7 +617,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message returned by the API request.</para>
+        /// <para>The message returned for the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -540,7 +627,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E819FD71-D240-5E54-AA7F-20FED2ECBEB6</para>
@@ -550,10 +637,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the API call is successful. Valid values:</para>
+        /// <para>Indicates whether the call was successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The API call is successful.</description></item>
-        /// <item><description><b>false</b>: The API call fails.</description></item>
+        /// <item><description><b>true</b>: The call was successful.</description></item>
+        /// <item><description><b>false</b>: The call failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

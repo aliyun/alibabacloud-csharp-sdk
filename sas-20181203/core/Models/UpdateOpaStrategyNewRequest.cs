@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             }
 
             /// <summary>
-            /// <para>The vulnerability information.</para>
+            /// <para>The vulnerability item information.</para>
             /// </summary>
             [NameInMap("Vul")]
             [Validation(Required=false)]
@@ -235,7 +235,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                 public List<UpdateOpaStrategyNewRequestAlarmDetailVulItem> Item { get; set; }
                 public class UpdateOpaStrategyNewRequestAlarmDetailVulItem : TeaModel {
                     /// <summary>
-                    /// <para>The vulnerability ID.</para>
+                    /// <para>The ID of the vulnerability.</para>
                     /// <remarks>
                     /// <para>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</para>
                     /// </remarks>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     public string Id { get; set; }
 
                     /// <summary>
-                    /// <para>The vulnerability name.</para>
+                    /// <para>The name of the vulnerability.</para>
                     /// <remarks>
                     /// <para>You can call the <a href="https://help.aliyun.com/document_detail/471928.html">DescribeVulListPage</a> operation to query this value.</para>
                     /// </remarks>
@@ -272,8 +272,8 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
                     /// <summary>
                     /// <para>The ID of the vulnerability type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>cve</b>: system vulnerability</description></item>
-                    /// <item><description><b>app</b>: application vulnerability</description></item>
+                    /// <item><description><b>cve</b>: System vulnerability.</description></item>
+                    /// <item><description><b>app</b>: Application vulnerability.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -313,9 +313,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The cluster ID.</para>
+        /// <para>The ID of the cluster.</para>
         /// <remarks>
-        /// <para>Notice: This parameter is deprecated. Use the Scopes parameter to specify the clusters to which the policy applies.</notice></para>
+        /// <para>Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice></para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -329,7 +329,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The cluster name.</para>
+        /// <para>The name of the cluster.</para>
         /// <remarks>
         /// <para>Notice: This parameter is deprecated.</notice></para>
         /// </remarks>
@@ -343,7 +343,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string ClusterName { get; set; }
 
         /// <summary>
-        /// <para>The policy description.</para>
+        /// <para>The description of the policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4566</para>
@@ -367,7 +367,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<string> Label { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the policy supports malicious images from the Internet. Valid values:</para>
+        /// <para>Specifies whether the policy applies to malicious images from the Internet. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Supported.</description></item>
         /// <item><description><b>false</b>: Not supported.</description></item>
@@ -381,7 +381,101 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public bool? MaliciousImage { get; set; }
 
         /// <summary>
-        /// <para>The action to perform when the policy is triggered. Valid values:</para>
+        /// <para>The ACR image sources to which the restriction rules apply. If omitted during creation, no source filtering is applied. If omitted during an update, the original configuration is retained.</para>
+        /// </summary>
+        [NameInMap("RegistryScope")]
+        [Validation(Required=false)]
+        public UpdateOpaStrategyNewRequestRegistryScope RegistryScope { get; set; }
+        public class UpdateOpaStrategyNewRequestRegistryScope : TeaModel {
+            /// <summary>
+            /// <para>Specifies whether to clear the configured sources. Set to true to clear the include and exclude lists.</para>
+            /// </summary>
+            [NameInMap("Clear")]
+            [Validation(Required=false)]
+            public bool? Clear { get; set; }
+
+            /// <summary>
+            /// <para>The list of sources to exclude. If an image matches both an include item and an exclude item, the exclude item takes precedence.</para>
+            /// </summary>
+            [NameInMap("Exclude")]
+            [Validation(Required=false)]
+            public List<UpdateOpaStrategyNewRequestRegistryScopeExclude> Exclude { get; set; }
+            public class UpdateOpaStrategyNewRequestRegistryScopeExclude : TeaModel {
+                /// <summary>
+                /// <para>The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>example-team</para>
+                /// </summary>
+                [NameInMap("Namespace")]
+                [Validation(Required=false)]
+                public string Namespace { get; set; }
+
+                /// <summary>
+                /// <para>The repository domain name in the image pull address, which can include a port. Use the domain name that is actually used when pulling the image.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>registry.cn-hangzhou.aliyuncs.com</para>
+                /// </summary>
+                [NameInMap("Registry")]
+                [Validation(Required=false)]
+                public string Registry { get; set; }
+
+                /// <summary>
+                /// <para>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>order-api</para>
+                /// </summary>
+                [NameInMap("Repository")]
+                [Validation(Required=false)]
+                public string Repository { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The list of sources to include in the check. If left empty, all sources are included.</para>
+            /// </summary>
+            [NameInMap("Include")]
+            [Validation(Required=false)]
+            public List<UpdateOpaStrategyNewRequestRegistryScopeInclude> Include { get; set; }
+            public class UpdateOpaStrategyNewRequestRegistryScopeInclude : TeaModel {
+                /// <summary>
+                /// <para>The name of the ACR namespace. If only the namespace is specified, the scope covers both existing and future repositories within it.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>example-team</para>
+                /// </summary>
+                [NameInMap("Namespace")]
+                [Validation(Required=false)]
+                public string Namespace { get; set; }
+
+                /// <summary>
+                /// <para>The repository domain name in the image pull address, which can include a port. Use the domain name that is actually used when pulling the image.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>registry.cn-hangzhou.aliyuncs.com</para>
+                /// </summary>
+                [NameInMap("Registry")]
+                [Validation(Required=false)]
+                public string Registry { get; set; }
+
+                /// <summary>
+                /// <para>The name of the ACR repository. If specified, only this repository is matched. If omitted, the entire namespace is matched.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>order-api</para>
+                /// </summary>
+                [NameInMap("Repository")]
+                [Validation(Required=false)]
+                public string Repository { get; set; }
+
+            }
+
+        }
+
+        /// <summary>
+        /// <para>The action to perform when the policy is matched. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>1</b>: Alert.</description></item>
         /// <item><description><b>2</b>: Block.</description></item>
@@ -403,7 +497,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public List<UpdateOpaStrategyNewRequestScopes> Scopes { get; set; }
         public class UpdateOpaStrategyNewRequestScopes : TeaModel {
             /// <summary>
-            /// <para>The instance ID of the policy in the cluster.</para>
+            /// <para>The policy instance ID in the cluster.</para>
             /// <remarks>
             /// <para>You can invoke the <a href="~~GetOpaStrategyDetailNew~~">GetOpaStrategyDetailNew</a> operation to obtain this parameter.</para>
             /// </remarks>
@@ -416,10 +510,10 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
             public string AckPolicyInstanceId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether all namespaces are included. Valid values:</para>
+            /// <para>Specifies whether to include all namespaces. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>0</b>: no</description></item>
-            /// <item><description><b>1</b>: yes</description></item>
+            /// <item><description><b>0</b>: No.</description></item>
+            /// <item><description><b>1</b>: Yes.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -455,9 +549,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         }
 
         /// <summary>
-        /// <para>The policy ID.</para>
+        /// <para>The ID of the policy.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to query this parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2623574.html">ListOpaClusterStrategyNew</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -478,9 +572,9 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public string StrategyName { get; set; }
 
         /// <summary>
-        /// <para>The policy template ID.</para>
+        /// <para>The ID of the policy template.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to query this parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2539952.html">GetOpaStrategyTemplateSummary</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -491,7 +585,7 @@ namespace AlibabaCloud.SDK.Sas20181203.Models
         public long? StrategyTemplateId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the policy supports unscanned images. Valid values:</para>
+        /// <para>Specifies whether the policy applies to unscanned images. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: Supported.</description></item>
         /// <item><description><b>false</b>: Not supported.</description></item>
