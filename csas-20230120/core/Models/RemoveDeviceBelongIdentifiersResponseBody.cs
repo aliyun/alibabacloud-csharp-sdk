@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
 {
     public class RemoveDeviceBelongIdentifiersResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID, which can be used to locate the call.</para>
+        /// <para>The request ID. You can use this ID to locate the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7A92B549-EC82-5F79-8301-63711AFC9DCE</para>

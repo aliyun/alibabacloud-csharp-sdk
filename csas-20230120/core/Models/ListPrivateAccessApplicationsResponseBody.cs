@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public List<ListPrivateAccessApplicationsResponseBodyApplications> Applications { get; set; }
         public class ListPrivateAccessApplicationsResponseBodyApplications : TeaModel {
             /// <summary>
-            /// <para>The application address groups. This parameter is returned when ConfigMode is Precise, and is empty when ConfigMode is an empty string.</para>
+            /// <para>The application address groups. This parameter is returned when ConfigMode is set to Precise, and is empty when ConfigMode is an empty string.</para>
             /// </summary>
             [NameInMap("AddressGroups")]
             [Validation(Required=false)]
@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>Specifies whether the application is automatically created. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: Manually created.</description></item>
-            /// <item><description>1: Automatically created.</description></item>
+            /// <item><description>0: Manual creation.</description></item>
+            /// <item><description>1: Automatic creation.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -57,8 +57,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The browser access mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Enabled</b>: Enabled.</description></item>
-            /// <item><description><b>Disabled</b>: Disabled.</description></item>
+            /// <item><description><b>Enabled</b>: enabled.</description></item>
+            /// <item><description><b>Disabled</b>: disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -71,8 +71,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The configuration mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Empty string: Default mode.</description></item>
-            /// <item><description>Precise: Precise mode.</description></item>
+            /// <item><description>Empty string: default mode.</description></item>
+            /// <item><description>Precise: precise mode.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The health check configuration. This parameter contains valid configurations only when the health check mode is Continuous.</para>
+            /// <para>The health check configuration. This parameter contains valid configurations only when the health check mode is set to Continuous.</para>
             /// </summary>
             [NameInMap("HealthCheckConfig")]
             [Validation(Required=false)]
@@ -119,8 +119,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The health check mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>OnAccess: Check on access.</description></item>
-            /// <item><description>Continuous: Continuous check.</description></item>
+            /// <item><description>OnAccess: check upon access.</description></item>
+            /// <item><description>Continuous: continuous check.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string HealthCheckMode { get; set; }
 
             /// <summary>
-            /// <para>The parameter for the browser access mode: the mapped proxy domain name.</para>
+            /// <para>The mapped proxy domain name for the browser access mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app1-xxx.at.cloudssecsase.com</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string L7ProxyDomainAutomatic { get; set; }
 
             /// <summary>
-            /// <para>The parameter for the browser access mode: the custom proxy domain name.</para>
+            /// <para>The custom proxy domain name for the browser access mode.</para>
             /// 
             /// <b>Example:</b>
             /// <para>app1.example.com</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> PolicyIds { get; set; }
 
             /// <summary>
-            /// <para>The port ranges of the private access application. Multiple port ranges cannot be duplicated or overlap.</para>
+            /// <para>The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.</para>
             /// </summary>
             [NameInMap("PortRanges")]
             [Validation(Required=false)]
@@ -197,9 +197,39 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             }
 
             /// <summary>
+            /// <para>The application portal display flag.</para>
+            /// </summary>
+            [NameInMap("PortalDisplay")]
+            [Validation(Required=false)]
+            public ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay PortalDisplay { get; set; }
+            public class ListPrivateAccessApplicationsResponseBodyApplicationsPortalDisplay : TeaModel {
+                /// <summary>
+                /// <para>Specifies whether to display the application on the desktop client portal.</para>
+                /// </summary>
+                [NameInMap("Client")]
+                [Validation(Required=false)]
+                public bool? Client { get; set; }
+
+                /// <summary>
+                /// <para>Specifies whether to display the application on the mobile client portal.</para>
+                /// </summary>
+                [NameInMap("Mobile")]
+                [Validation(Required=false)]
+                public bool? Mobile { get; set; }
+
+                /// <summary>
+                /// <para>Specifies whether to display the application on the web portal.</para>
+                /// </summary>
+                [NameInMap("Web")]
+                [Validation(Required=false)]
+                public bool? Web { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The protocol of the private access application. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>All</b>: All protocols.</description></item>
+            /// <item><description><b>All</b>: all protocols.</description></item>
             /// <item><description><b>TCP</b></description></item>
             /// <item><description><b>UDP</b></description></item>
             /// </list>
@@ -214,8 +244,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The status of the private access application. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Enabled</b>: Enabled.</description></item>
-            /// <item><description><b>Disabled</b>: Disabled.</description></item>
+            /// <item><description><b>Enabled</b>: enabled</description></item>
+            /// <item><description><b>Disabled</b>: disabled</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

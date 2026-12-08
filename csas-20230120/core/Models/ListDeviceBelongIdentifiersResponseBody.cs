@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the identifier record, returned as a decimal string. You can use the ID to query or remove the record.</para>
+            /// <para>The ID of the identifier record, returned as a decimal string. You can use this ID to query or remove the record.</para>
             /// 
             /// <b>Example:</b>
             /// <para>482731</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public string IdentifierType { get; set; }
 
             /// <summary>
-            /// <para>The identifier value in the record. MAC addresses are in the lowercase colon-separated format. System serial numbers and BIOS serial numbers are returned as recorded.</para>
+            /// <para>The identifier value in the record. MAC addresses use the lowercase colon-separated format. System serial numbers and BIOS serial numbers return the recorded values.</para>
             /// 
             /// <b>Example:</b>
             /// <para>02:00:00:00:00:01</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A reserved pagination cursor. No valid value is returned in the current version.</para>
+        /// <para>A reserved pagination token. No valid value is returned in the current version.</para>
         /// 
         /// <b>Example:</b>
         /// <para>d9fbd0d1ac24be90</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID. You can use this ID to locate the call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7A92B549-EC82-5F79-8301-63711AFC9DCE</para>

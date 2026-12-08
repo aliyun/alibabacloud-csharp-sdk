@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
 {
     public class CreatePrivateAccessApplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The application address groups. This parameter is required when ConfigMode is set to Precise, and cannot be specified when ConfigMode is an empty string.</para>
+        /// <para>The application address groups. This parameter is required when ConfigMode is set to Precise. This parameter cannot be specified when ConfigMode is set to an empty string.</para>
         /// </summary>
         [NameInMap("AddressGroups")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public List<string> Addresses { get; set; }
 
         /// <summary>
-        /// <para>The browser access status of the private access application. After you enable this feature, you can access private access applications in clientless mode. Default value: <b>Disabled</b>. Valid values:</para>
+        /// <para>The browser access status of the private access application. After you enable this feature, you can access the private access application without a client. Default value: <b>Disabled</b>. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Enabled</b>: enabled.</description></item>
         /// <item><description><b>Disabled</b>: disabled.</description></item>
@@ -40,8 +40,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <summary>
         /// <para>The configuration mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Empty string: default mode.</description></item>
-        /// <item><description>Precise: precise mode.</description></item>
+        /// <item><description>Empty string: the default mode.</description></item>
+        /// <item><description>Precise: the precise mode.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The health check configuration. This parameter is required when HealthCheckMode is set to Continuous, and cannot be specified when HealthCheckMode is set to OnAccess.</para>
+        /// <para>The health check configuration. This parameter is required when HealthCheckMode is set to Continuous. This parameter cannot be specified when HealthCheckMode is set to OnAccess.</para>
         /// </summary>
         [NameInMap("HealthCheckConfig")]
         [Validation(Required=false)]
@@ -71,9 +71,9 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <summary>
         /// <para>The health check mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>OnAccess: checks upon access without proactive probing.</description></item>
-        /// <item><description>Continuous: performs continuous checks and proactive probing based on the configurations in HealthCheckConfig.
-        /// If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.</description></item>
+        /// <item><description>OnAccess: Checks upon access without proactive probing.</description></item>
+        /// <item><description>Continuous: Performs continuous checks and periodically probes based on the configurations in HealthCheckConfig.
+        /// If this parameter is left empty, the default value is OnAccess. If the application addresses include wildcard domain names or CIDR blocks, or if the number of application addresses exceeds 10, only OnAccess is supported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -149,6 +149,36 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             [NameInMap("End")]
             [Validation(Required=false)]
             public int? End { get; set; }
+
+        }
+
+        /// <summary>
+        /// <para>The display tags for the application portal by client type. If Web is selected, the application must be configured with only one address and one port.</para>
+        /// </summary>
+        [NameInMap("PortalDisplay")]
+        [Validation(Required=false)]
+        public CreatePrivateAccessApplicationRequestPortalDisplay PortalDisplay { get; set; }
+        public class CreatePrivateAccessApplicationRequestPortalDisplay : TeaModel {
+            /// <summary>
+            /// <para>Specifies whether to display the application on the desktop client portal.</para>
+            /// </summary>
+            [NameInMap("Client")]
+            [Validation(Required=false)]
+            public bool? Client { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether to display the application on the mobile client portal.</para>
+            /// </summary>
+            [NameInMap("Mobile")]
+            [Validation(Required=false)]
+            public bool? Mobile { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether to display the application on the web portal.</para>
+            /// </summary>
+            [NameInMap("Web")]
+            [Validation(Required=false)]
+            public bool? Web { get; set; }
 
         }
 

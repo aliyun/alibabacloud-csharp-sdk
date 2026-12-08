@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>Specifies whether the application is automatically created. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: Manual creation.</description></item>
-            /// <item><description>1: Automatic creation.</description></item>
+            /// <item><description>0: Manually created.</description></item>
+            /// <item><description>1: Automatically created.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -71,8 +71,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The configuration mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Empty string: Default mode.</description></item>
-            /// <item><description>Precise: Precise mode.</description></item>
+            /// <item><description>Empty string: default mode.</description></item>
+            /// <item><description>Precise: precise mode.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             /// <summary>
             /// <para>The health check mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>OnAccess: On-access check.</description></item>
+            /// <item><description>OnAccess: Check on access.</description></item>
             /// <item><description>Continuous: Continuous check.</description></item>
             /// </list>
             /// 
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> PolicyIds { get; set; }
 
             /// <summary>
-            /// <para>The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.</para>
+            /// <para>The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicated.</para>
             /// </summary>
             [NameInMap("PortRanges")]
             [Validation(Required=false)]
@@ -200,6 +200,36 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
                 [NameInMap("End")]
                 [Validation(Required=false)]
                 public int? End { get; set; }
+
+            }
+
+            /// <summary>
+            /// <para>The application portal display flag.</para>
+            /// </summary>
+            [NameInMap("PortalDisplay")]
+            [Validation(Required=false)]
+            public GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay PortalDisplay { get; set; }
+            public class GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay : TeaModel {
+                /// <summary>
+                /// <para>Specifies whether to display the application on the desktop client portal.</para>
+                /// </summary>
+                [NameInMap("Client")]
+                [Validation(Required=false)]
+                public bool? Client { get; set; }
+
+                /// <summary>
+                /// <para>Specifies whether to display the application on the mobile client portal.</para>
+                /// </summary>
+                [NameInMap("Mobile")]
+                [Validation(Required=false)]
+                public bool? Mobile { get; set; }
+
+                /// <summary>
+                /// <para>Specifies whether to display the application on the web portal.</para>
+                /// </summary>
+                [NameInMap("Web")]
+                [Validation(Required=false)]
+                public bool? Web { get; set; }
 
             }
 
@@ -240,7 +270,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
             public List<string> TagIds { get; set; }
 
             /// <summary>
-            /// <para>The configuration for unauthorized application access requests.</para>
+            /// <para>The unauthorized application access request configuration.</para>
             /// </summary>
             [NameInMap("UnauthorizedAccessConfig")]
             [Validation(Required=false)]

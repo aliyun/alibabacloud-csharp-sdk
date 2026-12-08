@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public List<string> Addresses { get; set; }
 
         /// <summary>
-        /// <para>The ID of the private access application. You can obtain the value from the following operations:</para>
+        /// <para>The ID of the private access application. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><a href="~~ListPrivateAccessApplications~~">ListPrivateAccessApplications</a>: Lists private access applications.</description></item>
+        /// <item><description><a href="~~ListPrivateAccessApplications~~">ListPrivateAccessApplications</a>: Queries private access applications.</description></item>
         /// <item><description><a href="~~CreatePrivateAccessApplication~~">CreatePrivateAccessApplication</a>: Creates a private access application.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
@@ -41,8 +41,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <summary>
         /// <para>The configuration mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Empty string: Default mode.</description></item>
-        /// <item><description>Precise: Precise mode.</description></item>
+        /// <item><description>Empty string: the default mode.</description></item>
+        /// <item><description>Precise: the precise mode.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The health check configuration. This parameter takes effect only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.</para>
+        /// <para>The health check configuration. This parameter is valid only when HealthCheckMode is set to Continuous. You cannot specify this parameter when HealthCheckMode is set to OnAccess.</para>
         /// </summary>
         [NameInMap("HealthCheckConfig")]
         [Validation(Required=false)]
@@ -75,8 +75,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <summary>
         /// <para>The health check mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>OnAccess: Checks health upon access without active probing.</description></item>
-        /// <item><description>Continuous: Performs continuous health checks and periodically probes based on the configuration in HealthCheckConfig.
+        /// <item><description>OnAccess: checks upon access without active probing.</description></item>
+        /// <item><description>Continuous: checks continuously and probes periodically based on the configurations in HealthCheckConfig.
         /// If this parameter is not specified, the default value is OnAccess. When the application addresses include wildcard domain names or CIDR blocks, or when the number of application addresses exceeds 10, only OnAccess is supported.</description></item>
         /// </list>
         /// 
@@ -88,14 +88,14 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string HealthCheckMode { get; set; }
 
         /// <summary>
-        /// <para>The Layer 7 application configuration in browser access mode.</para>
+        /// <para>The browser access mode parameter: the Layer 7 application configuration.</para>
         /// </summary>
         [NameInMap("L7Config")]
         [Validation(Required=false)]
         public PAL7Config L7Config { get; set; }
 
         /// <summary>
-        /// <para>The prefix of the mapped proxy domain name in browser access mode. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).</para>
+        /// <para>The browser access mode parameter: the prefix of the mapped proxy domain name. The prefix must be 3 to 20 characters in length, and can contain lowercase letters, digits, and hyphens (-).</para>
         /// 
         /// <b>Example:</b>
         /// <para>app1-xxx</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         public string L7ProxyDomainAutomaticPrefix { get; set; }
 
         /// <summary>
-        /// <para>The custom proxy domain name in browser access mode.</para>
+        /// <para>The browser access mode parameter: the custom proxy domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>app1.example.com</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <term><b>Obsolete</b></term>
         /// 
         /// <summary>
-        /// <para>The private proxy domain name in browser access mode.</para>
+        /// <para>The browser access mode parameter: the private proxy domain name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>app1.example.com</para>
@@ -130,8 +130,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <summary>
         /// <para>The modification type of the private access application. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Cover</b> (default): Overwrites the original addresses, port ranges, and tag IDs with the values of the <b>Addresses</b>, <b>PortRanges</b>, and <b>TagIds</b> parameters.</description></item>
-        /// <item><description><b>Append</b>: Appends the values of the <b>Addresses</b>, <b>PortRanges</b>, and <b>TagIds</b> parameters to the original addresses, port ranges, and tag IDs.</description></item>
+        /// <item><description><b>Cover</b> (default): overwrites the original addresses, port ranges, and tag IDs with the values of the <b>Addresses</b>, <b>PortRanges</b>, and <b>TagIds</b> parameters.</description></item>
+        /// <item><description><b>Append</b>: appends the values of the <b>Addresses</b>, <b>PortRanges</b>, and <b>TagIds</b> parameters to the original addresses, port ranges, and tag IDs.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -181,9 +181,39 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         }
 
         /// <summary>
+        /// <para>The display tags of the application portal by client type. If Web is selected, the application must be configured with only one address and one port.</para>
+        /// </summary>
+        [NameInMap("PortalDisplay")]
+        [Validation(Required=false)]
+        public UpdatePrivateAccessApplicationRequestPortalDisplay PortalDisplay { get; set; }
+        public class UpdatePrivateAccessApplicationRequestPortalDisplay : TeaModel {
+            /// <summary>
+            /// <para>Specifies whether to display the application on the desktop client portal.</para>
+            /// </summary>
+            [NameInMap("Client")]
+            [Validation(Required=false)]
+            public bool? Client { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether to display the application on the mobile client portal.</para>
+            /// </summary>
+            [NameInMap("Mobile")]
+            [Validation(Required=false)]
+            public bool? Mobile { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether to display the application on the web portal.</para>
+            /// </summary>
+            [NameInMap("Web")]
+            [Validation(Required=false)]
+            public bool? Web { get; set; }
+
+        }
+
+        /// <summary>
         /// <para>The protocol of the private access application. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>All</b>: All protocols.</description></item>
+        /// <item><description><b>All</b>: all protocols.</description></item>
         /// <item><description><b>TCP</b></description></item>
         /// <item><description><b>UDP</b></description></item>
         /// </list>
@@ -198,8 +228,8 @@ namespace AlibabaCloud.SDK.Csas20230120.Models
         /// <summary>
         /// <para>The status of the private access application. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Enabled</b>: Enabled.</description></item>
-        /// <item><description><b>Disabled</b>: Disabled.</description></item>
+        /// <item><description><b>Enabled</b>: enabled.</description></item>
+        /// <item><description><b>Disabled</b>: disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
