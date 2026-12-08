@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class SetUserProfilePathRulesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the desktop group.</para>
+        /// <para>The desktop group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dg-2i8qxpv6t1a03****</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The list of folder blacklists and whitelists settings.</para>
+        /// <para>The folder blacklists and whitelists configuration list.</para>
         /// </summary>
         [NameInMap("UserProfilePathRule")]
         [Validation(Required=false)]
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         }
 
         /// <summary>
-        /// <para>The directory type to configure.</para>
+        /// <para>The type of directory to configure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DesktopGroup</para>

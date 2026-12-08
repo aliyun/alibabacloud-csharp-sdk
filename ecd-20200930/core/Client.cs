@@ -1918,6 +1918,134 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>操作系统迁移</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ApproveOsMigrationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ApproveOsMigrationResponse
+        /// </returns>
+        public ApproveOsMigrationResponse ApproveOsMigrationWithOptions(ApproveOsMigrationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopId))
+            {
+                query["DesktopId"] = request.DesktopId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ApproveOsMigration",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ApproveOsMigrationResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>操作系统迁移</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ApproveOsMigrationRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ApproveOsMigrationResponse
+        /// </returns>
+        public async Task<ApproveOsMigrationResponse> ApproveOsMigrationWithOptionsAsync(ApproveOsMigrationRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopId))
+            {
+                query["DesktopId"] = request.DesktopId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ApproveOsMigration",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ApproveOsMigrationResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>操作系统迁移</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ApproveOsMigrationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ApproveOsMigrationResponse
+        /// </returns>
+        public ApproveOsMigrationResponse ApproveOsMigration(ApproveOsMigrationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ApproveOsMigrationWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>操作系统迁移</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ApproveOsMigrationRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ApproveOsMigrationResponse
+        /// </returns>
+        public async Task<ApproveOsMigrationResponse> ApproveOsMigrationAsync(ApproveOsMigrationRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ApproveOsMigrationWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>实例绑定公网IP</para>
         /// </summary>
         /// 
@@ -3582,6 +3710,254 @@ namespace AlibabaCloud.SDK.Ecd20200930
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await CancelCopyImageWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels the creation of a specified image based on the region ID and image ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelCreateImageRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelCreateImageResponse
+        /// </returns>
+        public CancelCreateImageResponse CancelCreateImageWithOptions(CancelCreateImageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ImageId))
+            {
+                query["ImageId"] = request.ImageId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelCreateImage",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelCreateImageResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels the creation of a specified image based on the region ID and image ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelCreateImageRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelCreateImageResponse
+        /// </returns>
+        public async Task<CancelCreateImageResponse> CancelCreateImageWithOptionsAsync(CancelCreateImageRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ImageId))
+            {
+                query["ImageId"] = request.ImageId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CancelCreateImage",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CancelCreateImageResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels the creation of a specified image based on the region ID and image ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelCreateImageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelCreateImageResponse
+        /// </returns>
+        public CancelCreateImageResponse CancelCreateImage(CancelCreateImageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CancelCreateImageWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Cancels the creation of a specified image based on the region ID and image ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CancelCreateImageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CancelCreateImageResponse
+        /// </returns>
+        public async Task<CancelCreateImageResponse> CancelCreateImageAsync(CancelCreateImageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CancelCreateImageWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckDcdSupportRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckDcdSupportResponse
+        /// </returns>
+        public CheckDcdSupportResponse CheckDcdSupportWithOptions(CheckDcdSupportRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CheckDcdSupport",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CheckDcdSupportResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckDcdSupportRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckDcdSupportResponse
+        /// </returns>
+        public async Task<CheckDcdSupportResponse> CheckDcdSupportWithOptionsAsync(CheckDcdSupportRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CheckDcdSupport",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CheckDcdSupportResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckDcdSupportRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckDcdSupportResponse
+        /// </returns>
+        public CheckDcdSupportResponse CheckDcdSupport(CheckDcdSupportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CheckDcdSupportWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks whether Wuying Cloud Computer in a specified region supports component disks and returns the result.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CheckDcdSupportRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CheckDcdSupportResponse
+        /// </returns>
+        public async Task<CheckDcdSupportResponse> CheckDcdSupportAsync(CheckDcdSupportRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CheckDcdSupportWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -14722,7 +15098,127 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates user tags based on the region ID and tag list.</para>
+        /// <para>Creates an Object Storage Service (OSS) path for a user and returns the path.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserOssPathRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserOssPathResponse
+        /// </returns>
+        public CreateUserOssPathResponse CreateUserOssPathWithOptions(CreateUserOssPathRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateUserOssPath",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateUserOssPathResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an Object Storage Service (OSS) path for a user and returns the path.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserOssPathRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserOssPathResponse
+        /// </returns>
+        public async Task<CreateUserOssPathResponse> CreateUserOssPathWithOptionsAsync(CreateUserOssPathRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateUserOssPath",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateUserOssPathResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an Object Storage Service (OSS) path for a user and returns the path.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserOssPathRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserOssPathResponse
+        /// </returns>
+        public CreateUserOssPathResponse CreateUserOssPath(CreateUserOssPathRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return CreateUserOssPathWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates an Object Storage Service (OSS) path for a user and returns the path.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateUserOssPathRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateUserOssPathResponse
+        /// </returns>
+        public async Task<CreateUserOssPathResponse> CreateUserOssPathAsync(CreateUserOssPathRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await CreateUserOssPathWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates user tags based on the region ID and a list of tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14768,7 +15264,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates user tags based on the region ID and tag list.</para>
+        /// <para>Creates user tags based on the region ID and a list of tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14814,7 +15310,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates user tags based on the region ID and tag list.</para>
+        /// <para>Creates user tags based on the region ID and a list of tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14832,7 +15328,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates user tags based on the region ID and tag list.</para>
+        /// <para>Creates user tags based on the region ID and a list of tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16884,6 +17380,11 @@ namespace AlibabaCloud.SDK.Ecd20200930
             return await DeleteDriveWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified Wuying Cloud Computer classroom.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DeleteEduRoomRequest
         /// </param>
@@ -16925,6 +17426,11 @@ namespace AlibabaCloud.SDK.Ecd20200930
             return TeaModel.ToObject<DeleteEduRoomResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified Wuying Cloud Computer classroom.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DeleteEduRoomRequest
         /// </param>
@@ -16966,6 +17472,11 @@ namespace AlibabaCloud.SDK.Ecd20200930
             return TeaModel.ToObject<DeleteEduRoomResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified Wuying Cloud Computer classroom.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DeleteEduRoomRequest
         /// </param>
@@ -16979,6 +17490,11 @@ namespace AlibabaCloud.SDK.Ecd20200930
             return DeleteEduRoomWithOptions(request, runtime);
         }
 
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified Wuying Cloud Computer classroom.</para>
+        /// </summary>
+        /// 
         /// <param name="request">
         /// DeleteEduRoomRequest
         /// </param>
@@ -20782,7 +21298,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.</para>
+        /// <para>Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20888,7 +21404,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.</para>
+        /// <para>Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20994,7 +21510,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.</para>
+        /// <para>Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21012,7 +21528,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the operation logs of end users, including events such as cloud computer startup, shutdown, and session disconnection.</para>
+        /// <para>Queries the operation logs of end users, including events such as starting and stopping cloud desktops, and disconnecting sessions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21710,7 +22226,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list and basic information of all personal drives in an enterprise drive.</para>
+        /// <para>Queries the list and basic information of all user personal drives in an enterprise drive.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21768,7 +22284,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list and basic information of all personal drives in an enterprise drive.</para>
+        /// <para>Queries the list and basic information of all user personal drives in an enterprise drive.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21826,7 +22342,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list and basic information of all personal drives in an enterprise drive.</para>
+        /// <para>Queries the list and basic information of all user personal drives in an enterprise drive.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21844,7 +22360,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list and basic information of all personal drives in an enterprise drive.</para>
+        /// <para>Queries the list and basic information of all user personal drives in an enterprise drive.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25886,7 +26402,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.</para>
+        /// <para>Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25928,7 +26444,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.</para>
+        /// <para>Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25970,7 +26486,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.</para>
+        /// <para>Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25988,7 +26504,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries remote assistance requests initiated by end users in a specified region, and returns the request records for cloud desktops and cloud desktop pools separately.</para>
+        /// <para>Queries the remote assistance requests initiated by end users in a specified region and returns the request records for cloud desktops and cloud desktop pools separately.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28068,8 +28584,8 @@ namespace AlibabaCloud.SDK.Ecd20200930
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.</description></item>
-        /// <item><description>You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.</description></item>
+        /// <item><description>After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.</description></item>
+        /// <item><description>You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28123,6 +28639,10 @@ namespace AlibabaCloud.SDK.Ecd20200930
             {
                 query["InvokeStatus"] = request.InvokeStatus;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 query["MaxResults"] = request.MaxResults;
@@ -28162,8 +28682,8 @@ namespace AlibabaCloud.SDK.Ecd20200930
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.</description></item>
-        /// <item><description>You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.</description></item>
+        /// <item><description>After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.</description></item>
+        /// <item><description>You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28217,6 +28737,10 @@ namespace AlibabaCloud.SDK.Ecd20200930
             {
                 query["InvokeStatus"] = request.InvokeStatus;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.JobId))
+            {
+                query["JobId"] = request.JobId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
             {
                 query["MaxResults"] = request.MaxResults;
@@ -28256,8 +28780,8 @@ namespace AlibabaCloud.SDK.Ecd20200930
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.</description></item>
-        /// <item><description>You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.</description></item>
+        /// <item><description>After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.</description></item>
+        /// <item><description>You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -28282,8 +28806,8 @@ namespace AlibabaCloud.SDK.Ecd20200930
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>After you run a command, the command is not guaranteed to succeed or produce the expected results. Check the actual execution results based on the response of this operation.</description></item>
-        /// <item><description>You can query execution information from the last two weeks. A maximum of 100,000 execution records are retained.</description></item>
+        /// <item><description>After you run a command, the command may not be successfully executed or produce the expected results. You must check the actual execution results based on the return values of the API operation. The actual output prevails.</description></item>
+        /// <item><description>You can query the execution information of the last two weeks. A maximum of 100,000 execution records are retained.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29442,6 +29966,134 @@ namespace AlibabaCloud.SDK.Ecd20200930
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await DescribeOfficeSiteBridgeInfoWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeOfficeSiteIpv6InfoRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeOfficeSiteIpv6InfoResponse
+        /// </returns>
+        public DescribeOfficeSiteIpv6InfoResponse DescribeOfficeSiteIpv6InfoWithOptions(DescribeOfficeSiteIpv6InfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                query["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeOfficeSiteIpv6Info",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeOfficeSiteIpv6InfoResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeOfficeSiteIpv6InfoRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeOfficeSiteIpv6InfoResponse
+        /// </returns>
+        public async Task<DescribeOfficeSiteIpv6InfoResponse> DescribeOfficeSiteIpv6InfoWithOptionsAsync(DescribeOfficeSiteIpv6InfoRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.OfficeSiteId))
+            {
+                query["OfficeSiteId"] = request.OfficeSiteId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeOfficeSiteIpv6Info",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeOfficeSiteIpv6InfoResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeOfficeSiteIpv6InfoRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeOfficeSiteIpv6InfoResponse
+        /// </returns>
+        public DescribeOfficeSiteIpv6InfoResponse DescribeOfficeSiteIpv6Info(DescribeOfficeSiteIpv6InfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeOfficeSiteIpv6InfoWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the IPv6 information of a specified office network based on the region ID and office network ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeOfficeSiteIpv6InfoRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeOfficeSiteIpv6InfoResponse
+        /// </returns>
+        public async Task<DescribeOfficeSiteIpv6InfoResponse> DescribeOfficeSiteIpv6InfoAsync(DescribeOfficeSiteIpv6InfoRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeOfficeSiteIpv6InfoWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -32514,13 +33166,133 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on the number of different resources by region.</para>
+        /// <para>Queries the total and used quotas of Wuying Workspace resource plans by region ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeResourcePackageQuotaRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeResourcePackageQuotaResponse
+        /// </returns>
+        public DescribeResourcePackageQuotaResponse DescribeResourcePackageQuotaWithOptions(DescribeResourcePackageQuotaRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeResourcePackageQuota",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeResourcePackageQuotaResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the total and used quotas of Wuying Workspace resource plans by region ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeResourcePackageQuotaRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeResourcePackageQuotaResponse
+        /// </returns>
+        public async Task<DescribeResourcePackageQuotaResponse> DescribeResourcePackageQuotaWithOptionsAsync(DescribeResourcePackageQuotaRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeResourcePackageQuota",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeResourcePackageQuotaResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the total and used quotas of Wuying Workspace resource plans by region ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeResourcePackageQuotaRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeResourcePackageQuotaResponse
+        /// </returns>
+        public DescribeResourcePackageQuotaResponse DescribeResourcePackageQuota(DescribeResourcePackageQuotaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeResourcePackageQuotaWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the total and used quotas of Wuying Workspace resource plans by region ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeResourcePackageQuotaRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeResourcePackageQuotaResponse
+        /// </returns>
+        public async Task<DescribeResourcePackageQuotaResponse> DescribeResourcePackageQuotaAsync(DescribeResourcePackageQuotaRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeResourcePackageQuotaWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves resource count statistics by region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation is centralized and can only be called from the Shanghai or Singapore region.</description></item>
+        /// <item><description>This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32571,13 +33343,13 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on the number of different resources by region.</para>
+        /// <para>Retrieves resource count statistics by region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation is centralized and can only be called from the Shanghai or Singapore region.</description></item>
+        /// <item><description>This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32628,13 +33400,13 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on the number of different resources by region.</para>
+        /// <para>Retrieves resource count statistics by region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation is centralized and can only be called from the Shanghai or Singapore region.</description></item>
+        /// <item><description>This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -32653,13 +33425,13 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the statistics on the number of different resources by region.</para>
+        /// <para>Retrieves resource count statistics by region.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This API operation is centralized and can only be called from the Shanghai or Singapore region.</description></item>
+        /// <item><description>This is a centralized API operation and can only be called in the China (Shanghai) or Singapore region.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -33302,7 +34074,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the snapshots and their details for a cloud desktop.</para>
+        /// <para>Queries a list of snapshots and snapshot details for a cloud desktop.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33396,7 +34168,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the snapshots and their details for a cloud desktop.</para>
+        /// <para>Queries a list of snapshots and snapshot details for a cloud desktop.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33490,7 +34262,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the snapshots and their details for a cloud desktop.</para>
+        /// <para>Queries a list of snapshots and snapshot details for a cloud desktop.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -33508,7 +34280,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the snapshots and their details for a cloud desktop.</para>
+        /// <para>Queries a list of snapshots and snapshot details for a cloud desktop.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34174,6 +34946,150 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUnusualDesktopUserRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeUnusualDesktopUserResponse
+        /// </returns>
+        public DescribeUnusualDesktopUserResponse DescribeUnusualDesktopUserWithOptions(DescribeUnusualDesktopUserRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["ResourceType"] = request.ResourceType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeUnusualDesktopUser",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeUnusualDesktopUserResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUnusualDesktopUserRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeUnusualDesktopUserResponse
+        /// </returns>
+        public async Task<DescribeUnusualDesktopUserResponse> DescribeUnusualDesktopUserWithOptionsAsync(DescribeUnusualDesktopUserRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ResourceType))
+            {
+                query["ResourceType"] = request.ResourceType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeUnusualDesktopUser",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeUnusualDesktopUserResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUnusualDesktopUserRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeUnusualDesktopUserResponse
+        /// </returns>
+        public DescribeUnusualDesktopUserResponse DescribeUnusualDesktopUser(DescribeUnusualDesktopUserRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeUnusualDesktopUserWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the information about cloud desktops or cloud desktop pools associated with unavailable Active Directory (AD) domain accounts in a specified region.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUnusualDesktopUserRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeUnusualDesktopUserResponse
+        /// </returns>
+        public async Task<DescribeUnusualDesktopUserResponse> DescribeUnusualDesktopUserAsync(DescribeUnusualDesktopUserRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeUnusualDesktopUserWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>查询超卖组中用户连接数据</para>
         /// </summary>
         /// 
@@ -34566,6 +35482,126 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the Object Storage Service (OSS) path associated with a specified user.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUserOssPathRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeUserOssPathResponse
+        /// </returns>
+        public DescribeUserOssPathResponse DescribeUserOssPathWithOptions(DescribeUserOssPathRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeUserOssPath",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeUserOssPathResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Object Storage Service (OSS) path associated with a specified user.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUserOssPathRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeUserOssPathResponse
+        /// </returns>
+        public async Task<DescribeUserOssPathResponse> DescribeUserOssPathWithOptionsAsync(DescribeUserOssPathRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DescribeUserOssPath",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DescribeUserOssPathResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Object Storage Service (OSS) path associated with a specified user.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUserOssPathRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeUserOssPathResponse
+        /// </returns>
+        public DescribeUserOssPathResponse DescribeUserOssPath(DescribeUserOssPathRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return DescribeUserOssPathWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the Object Storage Service (OSS) path associated with a specified user.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DescribeUserOssPathRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DescribeUserOssPathResponse
+        /// </returns>
+        public async Task<DescribeUserOssPathResponse> DescribeUserOssPathAsync(DescribeUserOssPathRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await DescribeUserOssPathWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries the blacklists and whitelists settings for UPM folders.</para>
         /// </summary>
         /// 
@@ -34702,7 +35738,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.</para>
+        /// <para>Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34748,7 +35784,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.</para>
+        /// <para>Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34794,7 +35830,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.</para>
+        /// <para>Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -34812,7 +35848,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the Simple Log Service (SLS) project name based on the Elastic Desktop Service region and the SLS region.</para>
+        /// <para>Queries the Simple Log Service (SLS) project names based on the Elastic Desktop Service region and the SLS region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37050,7 +38086,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the delivery configuration for user logs in Wuying Workspace.</para>
+        /// <para>Enables the delivery configuration for user logs of Elastic Desktop Service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37092,7 +38128,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the delivery configuration for user logs in Wuying Workspace.</para>
+        /// <para>Enables the delivery configuration for user logs of Elastic Desktop Service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37134,7 +38170,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the delivery configuration for user logs in Wuying Workspace.</para>
+        /// <para>Enables the delivery configuration for user logs of Elastic Desktop Service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -37152,7 +38188,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the delivery configuration for user logs in Wuying Workspace.</para>
+        /// <para>Enables the delivery configuration for user logs of Elastic Desktop Service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -38814,6 +39850,126 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Queries the export status and result URL of file transfer records based on the export task ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetExportTransferFileRecordsResultRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetExportTransferFileRecordsResultResponse
+        /// </returns>
+        public GetExportTransferFileRecordsResultResponse GetExportTransferFileRecordsResultWithOptions(GetExportTransferFileRecordsResultRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetExportTransferFileRecordsResult",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetExportTransferFileRecordsResultResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the export status and result URL of file transfer records based on the export task ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetExportTransferFileRecordsResultRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetExportTransferFileRecordsResultResponse
+        /// </returns>
+        public async Task<GetExportTransferFileRecordsResultResponse> GetExportTransferFileRecordsResultWithOptionsAsync(GetExportTransferFileRecordsResultRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.TaskId))
+            {
+                query["TaskId"] = request.TaskId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetExportTransferFileRecordsResult",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetExportTransferFileRecordsResultResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the export status and result URL of file transfer records based on the export task ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetExportTransferFileRecordsResultRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetExportTransferFileRecordsResultResponse
+        /// </returns>
+        public GetExportTransferFileRecordsResultResponse GetExportTransferFileRecordsResult(GetExportTransferFileRecordsResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetExportTransferFileRecordsResultWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the export status and result URL of file transfer records based on the export task ID.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetExportTransferFileRecordsResultRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetExportTransferFileRecordsResultResponse
+        /// </returns>
+        public async Task<GetExportTransferFileRecordsResultResponse> GetExportTransferFileRecordsResultAsync(GetExportTransferFileRecordsResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetExportTransferFileRecordsResultWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Queries whether single sign-on (SSO) is enabled for an office network.</para>
         /// </summary>
         /// 
@@ -38938,6 +40094,254 @@ namespace AlibabaCloud.SDK.Ecd20200930
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetOfficeSiteSsoStatusWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the enabling status of peripheral drivers based on the driver ownership type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPeripheralDriverSwitchStatusRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPeripheralDriverSwitchStatusResponse
+        /// </returns>
+        public GetPeripheralDriverSwitchStatusResponse GetPeripheralDriverSwitchStatusWithOptions(GetPeripheralDriverSwitchStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DriverOwnerType))
+            {
+                query["DriverOwnerType"] = request.DriverOwnerType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPeripheralDriverSwitchStatus",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPeripheralDriverSwitchStatusResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the enabling status of peripheral drivers based on the driver ownership type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPeripheralDriverSwitchStatusRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPeripheralDriverSwitchStatusResponse
+        /// </returns>
+        public async Task<GetPeripheralDriverSwitchStatusResponse> GetPeripheralDriverSwitchStatusWithOptionsAsync(GetPeripheralDriverSwitchStatusRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DriverOwnerType))
+            {
+                query["DriverOwnerType"] = request.DriverOwnerType;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetPeripheralDriverSwitchStatus",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetPeripheralDriverSwitchStatusResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the enabling status of peripheral drivers based on the driver ownership type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPeripheralDriverSwitchStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPeripheralDriverSwitchStatusResponse
+        /// </returns>
+        public GetPeripheralDriverSwitchStatusResponse GetPeripheralDriverSwitchStatus(GetPeripheralDriverSwitchStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetPeripheralDriverSwitchStatusWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the enabling status of peripheral drivers based on the driver ownership type.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetPeripheralDriverSwitchStatusRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetPeripheralDriverSwitchStatusResponse
+        /// </returns>
+        public async Task<GetPeripheralDriverSwitchStatusResponse> GetPeripheralDriverSwitchStatusAsync(GetPeripheralDriverSwitchStatusRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetPeripheralDriverSwitchStatusWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SAML IdP metadata in the configuration.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSamlIdpMetadataRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSamlIdpMetadataResponse
+        /// </returns>
+        public GetSamlIdpMetadataResponse GetSamlIdpMetadataWithOptions(GetSamlIdpMetadataRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectoryId))
+            {
+                query["DirectoryId"] = request.DirectoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSamlIdpMetadata",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSamlIdpMetadataResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SAML IdP metadata in the configuration.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSamlIdpMetadataRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSamlIdpMetadataResponse
+        /// </returns>
+        public async Task<GetSamlIdpMetadataResponse> GetSamlIdpMetadataWithOptionsAsync(GetSamlIdpMetadataRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DirectoryId))
+            {
+                query["DirectoryId"] = request.DirectoryId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetSamlIdpMetadata",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetSamlIdpMetadataResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SAML IdP metadata in the configuration.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSamlIdpMetadataRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSamlIdpMetadataResponse
+        /// </returns>
+        public GetSamlIdpMetadataResponse GetSamlIdpMetadata(GetSamlIdpMetadataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetSamlIdpMetadataWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the SAML IdP metadata in the configuration.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetSamlIdpMetadataRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetSamlIdpMetadataResponse
+        /// </returns>
+        public async Task<GetSamlIdpMetadataResponse> GetSamlIdpMetadataAsync(GetSamlIdpMetadataRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetSamlIdpMetadataWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -39074,6 +40478,134 @@ namespace AlibabaCloud.SDK.Ecd20200930
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await GetSpMetadataWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the URL for uploading blind watermark files.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUploadBlindWatermarkLinkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUploadBlindWatermarkLinkResponse
+        /// </returns>
+        public GetUploadBlindWatermarkLinkResponse GetUploadBlindWatermarkLinkWithOptions(GetUploadBlindWatermarkLinkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetUploadBlindWatermarkLink",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetUploadBlindWatermarkLinkResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the URL for uploading blind watermark files.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUploadBlindWatermarkLinkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUploadBlindWatermarkLinkResponse
+        /// </returns>
+        public async Task<GetUploadBlindWatermarkLinkResponse> GetUploadBlindWatermarkLinkWithOptionsAsync(GetUploadBlindWatermarkLinkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FileName))
+            {
+                query["FileName"] = request.FileName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RegionId))
+            {
+                query["RegionId"] = request.RegionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetUploadBlindWatermarkLink",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetUploadBlindWatermarkLinkResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the URL for uploading blind watermark files.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUploadBlindWatermarkLinkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUploadBlindWatermarkLinkResponse
+        /// </returns>
+        public GetUploadBlindWatermarkLinkResponse GetUploadBlindWatermarkLink(GetUploadBlindWatermarkLinkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return GetUploadBlindWatermarkLinkWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Retrieves the URL for uploading blind watermark files.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetUploadBlindWatermarkLinkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetUploadBlindWatermarkLinkResponse
+        /// </returns>
+        public async Task<GetUploadBlindWatermarkLinkResponse> GetUploadBlindWatermarkLinkAsync(GetUploadBlindWatermarkLinkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await GetUploadBlindWatermarkLinkWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -48210,7 +49742,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the bandwidth of an Internet access package (to be deprecated).</para>
+        /// <para>Modifies the bandwidth of an Internet access package (to be deprecated).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48260,7 +49792,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the bandwidth of an Internet access package (to be deprecated).</para>
+        /// <para>Modifies the bandwidth of an Internet access package (to be deprecated).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48310,7 +49842,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the bandwidth of an Internet access package (to be deprecated).</para>
+        /// <para>Modifies the bandwidth of an Internet access package (to be deprecated).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -48328,7 +49860,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the bandwidth of an Internet access package (to be deprecated).</para>
+        /// <para>Modifies the bandwidth of an Internet access package (to be deprecated).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49618,7 +51150,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the Network Security Protection Settings for an office network.</para>
+        /// <para>Modifies the Network Security Protection Settings for office networks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49664,7 +51196,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the Network Security Protection Settings for an office network.</para>
+        /// <para>Modifies the Network Security Protection Settings for office networks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49710,7 +51242,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the Network Security Protection Settings for an office network.</para>
+        /// <para>Modifies the Network Security Protection Settings for office networks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -49728,7 +51260,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the Network Security Protection Settings for an office network.</para>
+        /// <para>Modifies the Network Security Protection Settings for office networks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -54078,7 +55610,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.</para>
+        /// <para>Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -54124,7 +55656,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.</para>
+        /// <para>Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -54170,7 +55702,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.</para>
+        /// <para>Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -54188,7 +55720,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts the cloud computers in a cloud computer pool based on the region ID and the cloud computer pool ID.</para>
+        /// <para>Restarts the cloud desktops in a cloud desktop group based on the region ID and the cloud desktop group ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -54538,6 +56070,134 @@ namespace AlibabaCloud.SDK.Ecd20200930
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return await ReleaseIpAddressWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveDesktopGroupConfigRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveDesktopGroupConfigResponse
+        /// </returns>
+        public RemoveDesktopGroupConfigResponse RemoveDesktopGroupConfigWithOptions(RemoveDesktopGroupConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConfigName))
+            {
+                query["ConfigName"] = request.ConfigName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopGroupId))
+            {
+                query["DesktopGroupId"] = request.DesktopGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveDesktopGroupConfig",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveDesktopGroupConfigResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveDesktopGroupConfigRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveDesktopGroupConfigResponse
+        /// </returns>
+        public async Task<RemoveDesktopGroupConfigResponse> RemoveDesktopGroupConfigWithOptionsAsync(RemoveDesktopGroupConfigRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ConfigName))
+            {
+                query["ConfigName"] = request.ConfigName;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DesktopGroupId))
+            {
+                query["DesktopGroupId"] = request.DesktopGroupId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "RemoveDesktopGroupConfig",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<RemoveDesktopGroupConfigResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveDesktopGroupConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveDesktopGroupConfigResponse
+        /// </returns>
+        public RemoveDesktopGroupConfigResponse RemoveDesktopGroupConfig(RemoveDesktopGroupConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return RemoveDesktopGroupConfigWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Removes a specified configuration from a cloud desktop group based on the cloud desktop group ID and the configuration name.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// RemoveDesktopGroupConfigRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// RemoveDesktopGroupConfigResponse
+        /// </returns>
+        public async Task<RemoveDesktopGroupConfigResponse> RemoveDesktopGroupConfigAsync(RemoveDesktopGroupConfigRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await RemoveDesktopGroupConfigWithOptionsAsync(request, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -58122,7 +59782,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the folder blacklists and whitelists settings for the UPM feature.</para>
+        /// <para>Configures the directory blacklists and whitelists for the UPM feature.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -58182,7 +59842,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the folder blacklists and whitelists settings for the UPM feature.</para>
+        /// <para>Configures the directory blacklists and whitelists for the UPM feature.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -58242,7 +59902,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the folder blacklists and whitelists settings for the UPM feature.</para>
+        /// <para>Configures the directory blacklists and whitelists for the UPM feature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -58260,7 +59920,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures the folder blacklists and whitelists settings for the UPM feature.</para>
+        /// <para>Configures the directory blacklists and whitelists for the UPM feature.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -58734,7 +60394,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops cloud computers in a specified cloud computer pool within a specified region in batches.</para>
+        /// <para>Stops multiple cloud computers in a specified cloud computer pool in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -58780,7 +60440,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops cloud computers in a specified cloud computer pool within a specified region in batches.</para>
+        /// <para>Stops multiple cloud computers in a specified cloud computer pool in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -58826,7 +60486,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops cloud computers in a specified cloud computer pool within a specified region in batches.</para>
+        /// <para>Stops multiple cloud computers in a specified cloud computer pool in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -58844,7 +60504,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops cloud computers in a specified cloud computer pool within a specified region in batches.</para>
+        /// <para>Stops multiple cloud computers in a specified cloud computer pool in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -59018,7 +60678,111 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</para>
+        /// <para>Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StopPostTransferLogToSlsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// StopPostTransferLogToSlsResponse
+        /// </returns>
+        public StopPostTransferLogToSlsResponse StopPostTransferLogToSlsWithOptions(StopPostTransferLogToSlsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "StopPostTransferLogToSls",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<StopPostTransferLogToSlsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StopPostTransferLogToSlsRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// StopPostTransferLogToSlsResponse
+        /// </returns>
+        public async Task<StopPostTransferLogToSlsResponse> StopPostTransferLogToSlsWithOptionsAsync(StopPostTransferLogToSlsRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest();
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "StopPostTransferLogToSls",
+                Version = "2020-09-30",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<StopPostTransferLogToSlsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StopPostTransferLogToSlsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// StopPostTransferLogToSlsResponse
+        /// </returns>
+        public StopPostTransferLogToSlsResponse StopPostTransferLogToSls(StopPostTransferLogToSlsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return StopPostTransferLogToSlsWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops log delivery of file transfer logs from Wuying Workspace to Simple Log Service (SLS).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StopPostTransferLogToSlsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// StopPostTransferLogToSlsResponse
+        /// </returns>
+        public async Task<StopPostTransferLogToSlsResponse> StopPostTransferLogToSlsAsync(StopPostTransferLogToSlsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await StopPostTransferLogToSlsWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -59060,7 +60824,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</para>
+        /// <para>Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -59102,7 +60866,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</para>
+        /// <para>Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -59120,7 +60884,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</para>
+        /// <para>Stops the log delivery of Wuying Workspace user audit logs to Simple Log Service (SLS).</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60186,7 +61950,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the enabling status of peripheral drivers for a specified driver ownership type.</para>
+        /// <para>Sets the peripheral driver switch status for a specified driver ownership type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60232,7 +61996,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the enabling status of peripheral drivers for a specified driver ownership type.</para>
+        /// <para>Sets the peripheral driver switch status for a specified driver ownership type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60278,7 +62042,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the enabling status of peripheral drivers for a specified driver ownership type.</para>
+        /// <para>Sets the peripheral driver switch status for a specified driver ownership type.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -60296,7 +62060,7 @@ namespace AlibabaCloud.SDK.Ecd20200930
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sets the enabling status of peripheral drivers for a specified driver ownership type.</para>
+        /// <para>Sets the peripheral driver switch status for a specified driver ownership type.</para>
         /// </summary>
         /// 
         /// <param name="request">

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class UpdatePeripheralDriverSwitchStatusRequest : TeaModel {
         /// <summary>
-        /// <para>The driver ownership type for which to set the peripheral driver enabling status.</para>
+        /// <para>The driver ownership type for which to set the peripheral driver switch status.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string DriverOwnerType { get; set; }
 
         /// <summary>
-        /// <para>The enabling status of the peripheral driver. Valid values:</para>
+        /// <para>The peripheral driver switch status to set. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>ENABLED: Enabled.</description></item>
         /// <item><description>DISABLED: Disabled.</description></item>

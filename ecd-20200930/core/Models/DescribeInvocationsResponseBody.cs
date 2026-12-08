@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public List<DescribeInvocationsResponseBodyInvocations> Invocations { get; set; }
         public class DescribeInvocationsResponseBodyInvocations : TeaModel {
             /// <summary>
-            /// <para>The script content, transmitted in Base64 encoding.</para>
+            /// <para>The script content, which is encoded in Base64 before transmission.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cnBtIC1xYSB8IGdyZXAgdnNm****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string CommandType { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</para>
+            /// <para>The time when the task was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-19T09:15:46Z</para>
@@ -49,8 +49,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             /// <summary>
             /// <para>The cloud desktop scenario. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Classic: Classic cloud desktop scenario.</description></item>
-            /// <item><description>JvsClaw: JVS Claw cloud desktop scenario.</description></item>
+            /// <item><description>Classic: The classic cloud desktop scenario.</description></item>
+            /// <item><description>JvsClaw: The JVS Claw cloud desktop scenario.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DesktopScenario { get; set; }
 
             /// <summary>
-            /// <para>The end user ID.</para>
+            /// <para>The ID of the end user.</para>
             /// 
             /// <b>Example:</b>
             /// <para>User1</para>
@@ -71,26 +71,26 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string EndUserId { get; set; }
 
             /// <summary>
-            /// <para>The overall execution status of the script. The overall execution status is determined by the combined execution status of all cloud desktops in this invocation. Valid values:</para>
+            /// <para>The overall execution status of the script. The overall execution status depends on the combined execution status of all cloud desktops in the current invocation. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Pending: The system is validating or sending the command. The overall execution status is Pending if at least one cloud desktop has a script execution status of Pending.</description></item>
-            /// <item><description>Running: The command is running on the cloud desktop. The overall execution status is Running if at least one cloud desktop has a script execution status of Running.</description></item>
-            /// <item><description>Success: The overall execution status is Success if the script execution status on each cloud desktop is Stopped or Success, and at least one cloud desktop has a script execution status of Success.</description></item>
-            /// <item><description>Failed: The overall execution status is Failed if the script execution status on each cloud desktop is Stopped or Failed. The return value is Failed if one or more of the following statuses occur on a cloud desktop:<list type="bullet">
-            /// <item><description>Command validation failed (Invalid).</description></item>
-            /// <item><description>Command delivery failed (Aborted).</description></item>
-            /// <item><description>Command execution completed but the exit code is non-zero (Failed).</description></item>
-            /// <item><description>Command execution timed out (Timeout).</description></item>
-            /// <item><description>Command execution encountered an exception (Error).</description></item>
+            /// <item><description>Pending: The system is verifying or sending the command. If the script execution status of at least one cloud desktop is Pending, the overall execution status is Pending.</description></item>
+            /// <item><description>Running: The command is running on the cloud desktops. If the script execution status of at least one cloud desktop is Running, the overall execution status is Running.</description></item>
+            /// <item><description>Success: The script execution status on all cloud desktops is Stopped or Success, and the script execution status on at least one cloud desktop is Success. In this case, the overall execution status is Success.</description></item>
+            /// <item><description>Failed: The script execution status on all cloud desktops is Stopped or Failed. In this case, the overall execution status is Failed. If the script execution status on a cloud desktop is one of the following, the returned value is Failed:<list type="bullet">
+            /// <item><description>Invalid: Command verification failed.</description></item>
+            /// <item><description>Aborted: Command sending failed.</description></item>
+            /// <item><description>Failed: Command execution completed but the exit code is not 0.</description></item>
+            /// <item><description>Timeout: Command execution timed out.</description></item>
+            /// <item><description>Error: An exception occurred during command execution.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>Stopping: The task is being stopped. The overall execution status is Stopping if at least one instance has a script execution status of Stopping.</description></item>
-            /// <item><description>Stopped: The task is stopped. The overall execution status is Stopped if the script execution status on all instances is Stopped. The return value is Stopped if the script execution status on an instance is one of the following:<list type="bullet">
-            /// <item><description>Task cancelled (Cancelled).</description></item>
-            /// <item><description>Task terminated (Terminated).</description></item>
+            /// <item><description>Stopping: The task is being stopped. If the script execution status of at least one instance is Stopping, the overall execution status is Stopping.</description></item>
+            /// <item><description>Stopped: The task is stopped. If the script execution status of all instances is Stopped, the overall execution status is Stopped. If the script execution status on an instance is one of the following, the returned value is Stopped:<list type="bullet">
+            /// <item><description>Cancelled: The task is canceled.</description></item>
+            /// <item><description>Terminated: The task is terminated.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description>PartialFailed: The overall execution status is PartialFailed if some instances succeeded and some instances failed. The script execution status on each instance is Success, Failed, or Stopped.</description></item>
+            /// <item><description>PartialFailed: The execution succeeded on some instances and failed on others. If the script execution status of all instances is Success, Failed, or Stopped, the overall execution status is PartialFailed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string InvocationStatus { get; set; }
 
             /// <summary>
-            /// <para>The total number of cloud desktops on which the script was executed.</para>
+            /// <para>The total number of cloud desktops on which the script is executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public int? InvokeDesktopCount { get; set; }
 
             /// <summary>
-            /// <para>The total number of cloud desktops on which the script was executed successfully.</para>
+            /// <para>The total number of cloud desktops on which the script is successfully executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public List<DescribeInvocationsResponseBodyInvocationsInvokeDesktops> InvokeDesktops { get; set; }
             public class DescribeInvocationsResponseBodyInvocationsInvokeDesktops : TeaModel {
                 /// <summary>
-                /// <para>The time when the script process was created. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</para>
+                /// <para>The time when the script process was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-12-20T06:15:54Z</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string CreationTime { get; set; }
 
                 /// <summary>
-                /// <para>The cloud desktop ID.</para>
+                /// <para>The ID of the cloud desktop.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ecd-7w78ozhjcwa3u****</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string DesktopId { get; set; }
 
                 /// <summary>
-                /// <para>The cloud desktop name.</para>
+                /// <para>The name of the cloud desktop.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>demo1234</para>
@@ -158,7 +158,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string DesktopName { get; set; }
 
                 /// <summary>
-                /// <para>The length of the truncated and discarded text after the text length in the Output field exceeds 24 KB.</para>
+                /// <para>The length of the truncated and discarded text when the text length in the Output field exceeds 24 KB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -168,22 +168,22 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public int? Dropped { get; set; }
 
                 /// <summary>
-                /// <para>The error code that indicates the reason for a command delivery failure or execution failure. Valid values:</para>
+                /// <para>The error code for the failure to deliver or execute the command. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Empty: The command ran normally.</description></item>
+                /// <item><description>Empty: The command runs normally.</description></item>
                 /// <item><description>InstanceNotExists: The specified cloud desktop does not exist or has been released.</description></item>
-                /// <item><description>InstanceReleased: The cloud desktop was released during task execution.</description></item>
+                /// <item><description>InstanceReleased: The cloud desktop was released during the task execution.</description></item>
                 /// <item><description>InstanceNotRunning: The cloud desktop was not running when the task was created.</description></item>
                 /// <item><description>CommandNotApplicable: The command is not applicable to the specified cloud desktop.</description></item>
                 /// <item><description>ClientNotRunning: The Cloud Assistant client is not running.</description></item>
                 /// <item><description>ClientNotResponse: The Cloud Assistant client is not responding.</description></item>
                 /// <item><description>ClientIsUpgrading: The Cloud Assistant client is being upgraded.</description></item>
                 /// <item><description>ClientNeedUpgrade: The Cloud Assistant client needs to be upgraded.</description></item>
-                /// <item><description>DeliveryTimeout: Command delivery timed out.</description></item>
-                /// <item><description>ExecutionTimeout: Command execution timed out.</description></item>
+                /// <item><description>DeliveryTimeout: The command delivery timed out.</description></item>
+                /// <item><description>ExecutionTimeout: The command execution timed out.</description></item>
                 /// <item><description>ExecutionException: An exception occurred during command execution.</description></item>
-                /// <item><description>ExecutionInterrupted: Command execution was interrupted.</description></item>
-                /// <item><description>ExitCodeNonzero: Command execution completed with a non-zero exit code.</description></item>
+                /// <item><description>ExecutionInterrupted: The command execution task was interrupted.</description></item>
+                /// <item><description>ExitCodeNonzero: The command execution completed, but the exit code is not 0.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -194,22 +194,22 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The detailed information about the reason for a command delivery failure or execution failure. Valid values:</para>
+                /// <para>The details about the failure to deliver or execute the command. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Empty: The command ran normally.</description></item>
+                /// <item><description>Empty: The command runs normally.</description></item>
                 /// <item><description>the specified instance does not exists: The specified cloud desktop does not exist or has been released.</description></item>
-                /// <item><description>the instance has released when create task: The cloud desktop was released during task execution.</description></item>
+                /// <item><description>the instance has released when create task: The cloud desktop was released during the task execution.</description></item>
                 /// <item><description>the instance is not running when create task: The cloud desktop was not running when the task was created.</description></item>
                 /// <item><description>the command is not applicable: The command is not applicable to the specified cloud desktop.</description></item>
                 /// <item><description>the aliyun service is not running on the instance: The Cloud Assistant client is not running.</description></item>
                 /// <item><description>the aliyun service in the instance does not response: The Cloud Assistant client is not responding.</description></item>
                 /// <item><description>the aliyun service in the instance is upgrading now: The Cloud Assistant client is being upgraded.</description></item>
                 /// <item><description>the aliyun service in the instance need upgrade: The Cloud Assistant client needs to be upgraded.</description></item>
-                /// <item><description>the command delivery has been timeout: Command delivery timed out.</description></item>
-                /// <item><description>the command execution has been timeout: Command execution timed out.</description></item>
+                /// <item><description>the command delivery has been timeout: The command delivery timed out.</description></item>
+                /// <item><description>the command execution has been timeout: The command execution timed out.</description></item>
                 /// <item><description>the command execution got an exception: An exception occurred during command execution.</description></item>
-                /// <item><description>the command execution has been interrupted: Command execution was interrupted.</description></item>
-                /// <item><description>the command execution exit code is not zero: Command execution completed with a non-zero exit code.</description></item>
+                /// <item><description>the command execution has been interrupted: The command execution task was interrupted.</description></item>
+                /// <item><description>the command execution exit code is not zero: The command execution completed, but the exit code is not 0.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -230,7 +230,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public long? ExitCode { get; set; }
 
                 /// <summary>
-                /// <para>The time when the script process ended. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</para>
+                /// <para>The end time of the script process. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-12-20T06:15:56Z</para>
@@ -240,7 +240,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string FinishTime { get; set; }
 
                 /// <summary>
-                /// <para>The script execution status on a single cloud desktop.</para>
+                /// <para>The script execution status of a single cloud desktop.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Success</para>
@@ -250,7 +250,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string InvocationStatus { get; set; }
 
                 /// <summary>
-                /// <para>jvs agent id。</para>
+                /// <para>The JVS agent ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>jvs-7xjos2l****</para>
@@ -260,10 +260,10 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string JvsAgentId { get; set; }
 
                 /// <summary>
-                /// <para>The output of the script process.</para>
+                /// <para>The output information of the script process.</para>
                 /// <list type="bullet">
-                /// <item><description>If the request parameter IncludeOutput is set to false, Output is not returned.</description></item>
-                /// <item><description>If the request parameter ContentEncoding is set to Base64, Output is the Base64-encoded output.</description></item>
+                /// <item><description>If the <c>IncludeOutput</c> request parameter is set to false, Output is not returned.</description></item>
+                /// <item><description>If the <c>ContentEncoding</c> request parameter is set to Base64, Output is the output information encoded in Base64.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public int? Repeats { get; set; }
 
                 /// <summary>
-                /// <para>The time when the script process started running on the cloud desktop. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</para>
+                /// <para>The time when the script process started to execute on the cloud desktop. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-12-20T06:15:55Z</para>
@@ -294,7 +294,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string StartTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the execution was stopped, if StopInvocation was called. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</para>
+                /// <para>The time when the execution was stopped if the StopInvocation operation was called. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-12-25T09:15:47Z</para>
@@ -304,7 +304,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public string StopTime { get; set; }
 
                 /// <summary>
-                /// <para>The time when the task status was last updated. The time follows the ISO 8601 standard in UTC: yyyy-MM-ddTHH:mm:ssZ.</para>
+                /// <para>The time when the task status was updated. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2020-12-25T06:15:56Z</para>
@@ -325,10 +325,21 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             [Validation(Required=false)]
             public string InvokeId { get; set; }
 
+            /// <summary>
+            /// <para>The ID of the command task, which starts with ct-.
+            /// The ID of the first task in the invocation record.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>ct-0bf5d87fmqqmgxxxx</para>
+            /// </summary>
+            [NameInMap("JobId")]
+            [Validation(Required=false)]
+            public string JobId { get; set; }
+
         }
 
         /// <summary>
-        /// <para>The pagination token returned in this call.</para>
+        /// <para>The pagination token returned by the current call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</para>

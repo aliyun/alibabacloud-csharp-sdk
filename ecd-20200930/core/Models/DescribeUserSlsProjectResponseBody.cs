@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class DescribeUserSlsProjectResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of Simple Log Service project names that match the conditions.</para>
+        /// <para>The list of Simple Log Service (SLS) project names that match the specified conditions.</para>
         /// </summary>
         [NameInMap("ProjectName")]
         [Validation(Required=false)]

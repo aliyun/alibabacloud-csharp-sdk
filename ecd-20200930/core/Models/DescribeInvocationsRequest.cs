@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string CommandType { get; set; }
 
         /// <summary>
-        /// <para>The encoding method of the returned data.</para>
+        /// <para>The encoding format of the returned data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PlainText</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string ContentEncoding { get; set; }
 
         /// <summary>
-        /// <para>The cloud desktop ID. If you specify a cloud desktop, all script execution records for that cloud desktop are queried.</para>
+        /// <para>The ID of the cloud desktop. If a cloud desktop is specified, all script execution records of the cloud desktop are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecd-7w78ozhjcwa3u****</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <summary>
         /// <para>The list of cloud desktop IDs.</para>
         /// <remarks>
-        /// <para>The DesktopId parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.</para>
+        /// <para>The <c>DesktopId</c> parameter will be deprecated. Use this parameter to pass the list of cloud desktop IDs.</para>
         /// </remarks>
         /// </summary>
         [NameInMap("DesktopIds")]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public bool? IncludeInvokeDesktops { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to return the output of the script execution in the results.</para>
+        /// <para>Specifies whether to return the output information of the script execution in the result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public bool? IncludeOutput { get; set; }
 
         /// <summary>
-        /// <para>The execution ID of the script process. Obtained from the response of <a href="~~RunCommand~~">RunCommand</a>.</para>
+        /// <para>The execution ID of the script process. This value is obtained from the response parameter of the <a href="~~RunCommand~~">RunCommand</a> operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>t-hz0jdfwd9f****</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string InvokeId { get; set; }
 
         /// <summary>
-        /// <para>The overall execution status of the script. The overall execution status is determined by the combined execution status of one or more cloud desktops in the invocation.</para>
+        /// <para>The overall execution status of the script. The overall execution status depends on the combined execution status of one or more cloud desktops in the execution task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Finished</para>
@@ -97,7 +97,17 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string InvokeStatus { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for a paged query.    </para>
+        /// <para>The ID of the command task, which starts with ct-.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>ct-0bf5d87fmqqmgxxxx</para>
+        /// </summary>
+        [NameInMap("JobId")]
+        [Validation(Required=false)]
+        public string JobId { get; set; }
+
+        /// <summary>
+        /// <para>The number of entries per page for a paging query.    </para>
         /// <list type="bullet">
         /// <item><description>Maximum value: 50.</description></item>
         /// <item><description>Default value: 10.</description></item>
@@ -111,7 +121,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. Set this parameter to the NextToken value returned in the previous API call.</para>
+        /// <para>The pagination token. The value is the NextToken parameter value returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</para>
@@ -121,7 +131,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The region ID. Call <a href="~~DescribeRegions~~">DescribeRegions</a> to query the regions supported by Elastic Desktop Service.</para>
+        /// <para>The region ID. You can call the <a href="~~DescribeRegions~~">DescribeRegions</a> operation to query the list of regions supported by cloud desktops.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

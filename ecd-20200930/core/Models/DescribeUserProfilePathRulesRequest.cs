@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The rule type for directory settings.</para>
+        /// <para>The rule type for the directory settings.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DesktopGroup</para>

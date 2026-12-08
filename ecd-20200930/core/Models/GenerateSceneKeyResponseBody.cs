@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class GenerateSceneKeyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The Agent Gateway endpoint, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.</para>
+        /// <para>The Agent Gateway access address, which includes the cluster offset mapping port. This parameter is returned only for desktop scenarios.</para>
         /// 
         /// <b>Example:</b>
         /// <para>gw-agent-cn-hangzhou.wuyinggw.com:18008</para>

@@ -1,3 +1,8 @@
+2026-12-08 Version: 5.3.9
+- Update API DescribeClientEvents: add response parameters Body.Events.$.City.
+- Update API DescribeClientEvents: add response parameters Body.Events.$.CityEn.
+
+
 2026-12-03 Version: 5.3.8
 - Generated csharp 2020-09-30 for ecd.
 

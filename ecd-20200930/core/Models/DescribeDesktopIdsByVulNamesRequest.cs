@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <summary>
         /// <para>The necessity level for vulnerability remediation, which indicates the urgency of the vulnerability. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>asap: high</description></item>
-        /// <item><description>later: medium</description></item>
-        /// <item><description>nntf: low</description></item>
+        /// <item><description>asap: High.</description></item>
+        /// <item><description>later: Medium.</description></item>
+        /// <item><description>nntf: Low.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -49,8 +49,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         /// <summary>
         /// <para>The vulnerability type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cve: Linux software vulnerability</description></item>
-        /// <item><description>sys: Windows system vulnerability</description></item>
+        /// <item><description>cve: Linux software vulnerability.</description></item>
+        /// <item><description>sys: Windows system vulnerability.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public long? ConnectedEndUserCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of cloud computers in the current region.</para>
+                /// <para>The number of cloud desktops in the current region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
                 public long? NetworkPackageCount { get; set; }
 
                 /// <summary>
-                /// <para>The number of policies in the current region.</para>
+                /// <para>The number of policy groups in the current region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>

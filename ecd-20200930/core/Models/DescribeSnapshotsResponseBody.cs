@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class DescribeSnapshotsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The token for the next query. An empty NextToken indicates that no more results are available.</para>
+        /// <para>The token for the next query. If NextToken is empty, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAV3MpHK1AP0pfERHZN5pu6nmB7qrRFJ8vmttjxPL****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>51592A88-0F2C-55E6-AD2C-2AD9C10D****</para>
@@ -30,14 +30,15 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of snapshots.</para>
+        /// <para>The snapshot list.</para>
         /// </summary>
         [NameInMap("Snapshots")]
         [Validation(Required=false)]
         public List<DescribeSnapshotsResponseBodySnapshots> Snapshots { get; set; }
         public class DescribeSnapshotsResponseBodySnapshots : TeaModel {
             /// <summary>
-            /// <para>The time when the snapshot was created. The time is displayed in the <c>yyyy-mm-ddthh:mm:ssz</c> format based on the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in UTC.</para>
+            /// <para>The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the <c>yyyy-mm-ddthh:mm:ssz</c> format.
+            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-20T14:52:28Z</para>
@@ -57,7 +58,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string Creator { get; set; }
 
             /// <summary>
-            /// <para>The time when the snapshot was created. The time is displayed in the <c>yyyy-mm-ddthh:mm:ssz</c> format based on the <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a> standard in UTC.</para>
+            /// <para>The time when the snapshot was created. The time is displayed in UTC and follows the ISO 8601 standard in the <c>yyyy-mm-ddthh:mm:ssz</c> format.
+            /// <a href="https://help.aliyun.com/document_detail/25696.html">ISO 8601</a></para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-12-20T14:52:28Z</para>
@@ -107,7 +109,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DesktopStatus { get; set; }
 
             /// <summary>
-            /// <para>The status of the disk to which the snapshot belongs.</para>
+            /// <para>The status of the cloud disk to which the snapshot belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Available</para>
@@ -117,6 +119,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string DiskStatus { get; set; }
 
             /// <summary>
+            /// <para>The environment ID. This parameter is not publicly available.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>pmxgcnb</para>
             /// </summary>
@@ -125,6 +129,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string EnvId { get; set; }
 
             /// <summary>
+            /// <para>The environment type. This parameter is not publicly available.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>default</para>
             /// </summary>
@@ -132,6 +138,12 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             [Validation(Required=false)]
             public string EnvType { get; set; }
 
+            /// <summary>
+            /// <para>The ID of the cloud desktop.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>jvs-8kunwolqj6bwc****</para>
+            /// </summary>
             [NameInMap("JvsId")]
             [Validation(Required=false)]
             public string JvsId { get; set; }
@@ -147,7 +159,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string OsType { get; set; }
 
             /// <summary>
-            /// <para>The progress of snapshot creation. Unit: %.</para>
+            /// <para>The snapshot creation progress. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100%</para>
@@ -169,7 +181,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             /// <summary>
             /// <para>The remaining time required to create the snapshot. Unit: seconds.</para>
             /// <remarks>
-            /// <para>If <c>Status</c> is <c>PROGRESSING</c>, a <c>RemainTime</c> value of <c>-1</c> indicates that the remaining time is being calculated.</para>
+            /// <para>If <c>Status</c> is <c>PROGRESSING</c>, a value of <c>-1</c> for <c>RemainTime</c> indicates that the remaining time is being calculated.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -180,7 +192,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public int? RemainTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the restore point.</para>
+            /// <para>The restore point ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rp-btgmaa20wkcju****</para>
@@ -190,7 +202,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string RestorePointId { get; set; }
 
             /// <summary>
-            /// <para>The name of the restore point.</para>
+            /// <para>The restore point name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Data cloud disk backup</para>
@@ -220,7 +232,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string SnapshotName { get; set; }
 
             /// <summary>
-            /// <para>The snapshot type.</para>
+            /// <para>The snapshot creation type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>USER</para>
@@ -230,7 +242,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string SnapshotType { get; set; }
 
             /// <summary>
-            /// <para>The size of the source disk. Unit: GiB.</para>
+            /// <para>The size of the source cloud disk. Unit: GiB.</para>
             /// 
             /// <b>Example:</b>
             /// <para>150</para>
@@ -240,7 +252,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string SourceDiskSize { get; set; }
 
             /// <summary>
-            /// <para>The source disk type.</para>
+            /// <para>The source cloud disk type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SYSTEM</para>
@@ -260,7 +272,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether disk encryption is enabled.</para>
+            /// <para>Indicates whether cloud disk encryption is enabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -270,7 +282,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public bool? VolumeEncryptionEnabled { get; set; }
 
             /// <summary>
-            /// <para>The ID of the KMS key used when disk encryption is enabled. You can obtain the key ID by calling the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation.</para>
+            /// <para>The ID of the Key Management Service (KMS) key used when cloud disk encryption is enabled. You can call the <a href="https://help.aliyun.com/document_detail/28951.html">ListKeys</a> operation to obtain the key ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>08c33a6f-4e0a-4a1b-a3fa-7ddfa1d4****</para>

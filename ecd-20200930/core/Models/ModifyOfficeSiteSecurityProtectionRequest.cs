@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public List<string> OfficeSiteIds { get; set; }
 
         /// <summary>
-        /// <para>The Network Security Protection Settings for an office network.</para>
+        /// <para>The Network Security Protection Settings for the office network.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

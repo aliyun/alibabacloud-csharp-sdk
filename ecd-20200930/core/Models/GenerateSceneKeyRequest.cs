@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class GenerateSceneKeyRequest : TeaModel {
         /// <summary>
-        /// <para>The Cloud Desktop ID.</para>
+        /// <para>The cloud desktop ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string DesktopId { get; set; }
 
         /// <summary>
-        /// <para>The validity period of the key, in hours. A value of 0 indicates that the key never expires. If this parameter is not specified, the default value on the server is used.</para>
+        /// <para>The validity period of the key, in hours. A value of 0 indicates that the key does not expire. If this parameter is not specified, the default server value is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6</para>

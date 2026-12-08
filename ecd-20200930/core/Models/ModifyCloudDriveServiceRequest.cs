@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class ModifyCloudDriveServiceRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to allow logon to the cloud disk through a software client.</para>
+        /// <para>Specifies whether to allow users to log on to the cloud disk by using a software client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ON</para>

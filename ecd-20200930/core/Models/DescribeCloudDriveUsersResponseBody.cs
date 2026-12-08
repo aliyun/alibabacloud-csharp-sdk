@@ -37,6 +37,16 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public string EndUserId { get; set; }
 
             /// <summary>
+            /// <para>The employee ID of the user.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>12345</para>
+            /// </summary>
+            [NameInMap("JobNumber")]
+            [Validation(Required=false)]
+            public string JobNumber { get; set; }
+
+            /// <summary>
             /// <para>The status of the user personal drive.</para>
             /// 
             /// <b>Example:</b>
@@ -57,7 +67,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public long? TotalSize { get; set; }
 
             /// <summary>
-            /// <para>The size of the used storage space. Unit: bytes.</para>
+            /// <para>The used storage space. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10485760</para>
@@ -89,7 +99,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         }
 
         /// <summary>
-        /// <para>The pagination token for the next query. If <c>NextToken</c> is empty, no more results are available.</para>
+        /// <para>The pagination token for the next query. If NextToken is empty, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>aGN4YzAxQGNuLWhhbmd6aG91LjExNzU5NTMyNjgzMTQ1****</para>

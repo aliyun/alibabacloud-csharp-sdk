@@ -10,7 +10,8 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class ModifyNetworkPackageRequest : TeaModel {
         /// <summary>
-        /// <para>The peak Internet bandwidth. Unit: Mbps. If the type is PayByTraffic, the valid values are 10 to 200. If the type is PayByBandwidth, the valid values are 10 to 1000.</para>
+        /// <para>The peak public network bandwidth. Unit: Mbit/s.<br>If the type is PayByTraffic, Internet bandwidth range is 10 to 200.
+        /// If the type is PayByBandwidth, Internet bandwidth range is 10 to 1000.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

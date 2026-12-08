@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class RebootDesktopsInGroupRequest : TeaModel {
         /// <summary>
-        /// <para>The cloud computer pool ID.</para>
+        /// <para>The cloud desktop group ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dg-2i8qxpv6t1a03****</para>

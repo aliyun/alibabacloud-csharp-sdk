@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The desktop status.</para>
+        /// <para>The cloud desktop status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Running</para>

@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
 {
     public class DescribeEndUserApplyCoordinateResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of remote assistance requests from desktop users.</para>
+        /// <para>The list of remote assistance requests from cloud desktop users.</para>
         /// </summary>
         [NameInMap("DesktopApplyCoordinateModels")]
         [Validation(Required=false)]
         public List<DescribeEndUserApplyCoordinateResponseBodyDesktopApplyCoordinateModels> DesktopApplyCoordinateModels { get; set; }
         public class DescribeEndUserApplyCoordinateResponseBodyDesktopApplyCoordinateModels : TeaModel {
             /// <summary>
-            /// <para>The time when the desktop user requested administrator assistance.</para>
+            /// <para>The time when the cloud desktop user requested administrator assistance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1678794261000</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public long? ApplyCoordinateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cloud desktop.</para>
+            /// <para>The cloud desktop ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecd-0q4zkk8c4fn2ivvu9</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Ecd20200930.Models
             public long? ApplyCoordinateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cloud desktop.</para>
+            /// <para>The cloud desktop ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecd-4gb23xig4bg5smuyd</para>
