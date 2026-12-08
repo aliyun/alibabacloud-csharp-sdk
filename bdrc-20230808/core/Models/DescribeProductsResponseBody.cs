@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public int? ProtectionScore { get; set; }
 
                 /// <summary>
-                /// <para>The distribution of resources across different score ranges.</para>
+                /// <para>The distribution of resource counts by score range.</para>
                 /// </summary>
                 [NameInMap("ProtectionScoreDistribution")]
                 [Validation(Required=false)]
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The position from which the current call starts reading. An empty value indicates that all data has been read.</para>
+            /// <para>The token that marks the position from which the current call starts reading. An empty value indicates that all data has been read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>b4fd3cffcacafd65e3818a0b9b2ff9a2</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.</para>
+            /// <para>The total number of records that match the request conditions. This parameter is optional and may not be returned by default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>50</para>

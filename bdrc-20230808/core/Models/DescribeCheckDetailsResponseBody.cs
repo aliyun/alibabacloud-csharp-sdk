@@ -10,21 +10,28 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class DescribeCheckDetailsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeCheckDetailsResponseBodyData Data { get; set; }
         public class DescribeCheckDetailsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The collection of records returned by this request.</para>
+            /// <para>The collection of records returned by the current request.</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
             public List<DescribeCheckDetailsResponseBodyDataContent> Content { get; set; }
             public class DescribeCheckDetailsResponseBodyDataContent : TeaModel {
                 /// <summary>
-                /// <para>The check status. Valid values: NOT_CHECKED, PASSED, FAILED, CHECKING, and CHECK_FAILED.</para>
+                /// <para>The check status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>NOT_CHECKED: not checked</description></item>
+                /// <item><description>PASSED: passed</description></item>
+                /// <item><description>FAILED: failed</description></item>
+                /// <item><description>CHECKING: checking</description></item>
+                /// <item><description>CHECK_FAILED: check failed</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PASSED</para>
@@ -34,7 +41,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string CheckStatus { get; set; }
 
                 /// <summary>
-                /// <para>The time when the check was performed.</para>
+                /// <para>The check time, in the format of a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1701725715</para>
@@ -64,7 +71,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ProductType { get; set; }
 
                 /// <summary>
-                /// <para>The globally unique Alibaba Cloud Resource Name (ARN) of the resource.</para>
+                /// <para>The ARN of the resource, which is globally unique.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acs:ecs:123<em><b>890:cn-shanghai:instance/i-001</b></em>90</para>
@@ -74,7 +81,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceArn { get; set; }
 
                 /// <summary>
-                /// <para>The unique ID of the resource.</para>
+                /// <para>The unique identifier of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-xxxxxxxx</para>
@@ -114,7 +121,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The unique ID of the rule.</para>
+                /// <para>The unique identifier of the rule.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rule-xxxxxxxx</para>
@@ -136,7 +143,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of entries returned in this response.</para>
+            /// <para>The maximum number of records returned by the current request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -146,7 +153,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The token that is used to retrieve the next page of results. If this parameter is empty, it indicates that all data has been retrieved.</para>
+            /// <para>The token that indicates the position from which the current call returns data. An empty value indicates that all data has been read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAOTzWWYAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM4NzA3NTcwMzY2MjMwNzY2ODcyMzAzMTY2Nzg3ODY5MzY=</para>
@@ -156,7 +163,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries that meet the query conditions. This parameter is optional and is not returned by default.</para>
+            /// <para>The total number of records that meet the request conditions. This parameter is optional and is not returned by default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -168,7 +175,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>92793A50-0B97-59F1-BAEA-EAED83BA1998</para>

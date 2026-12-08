@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class ListProtectionPolicyApplicationsRequest : TeaModel {
         /// <summary>
-        /// <para>The application status.</para>
+        /// <para>The application status. Valid values:</para>
         /// 
         /// <b>Example:</b>
         /// <para>FAILED</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ApplyStatus { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return in a single page.</para>
+        /// <para>The maximum number of records to return in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. The response returns a <c>NextToken</c> value only when more results are available. To retrieve the next page, include the <c>NextToken</c> from the previous response in your request. If the response does not include a <c>NextToken</c> value, all results have been retrieved.</para>
+        /// <para>The pagination token. If there is a next page, this field has a return value. If this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to retrieve the next page of data until the return value is Null, which indicates that all data has been retrieved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cae**********699</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The resource type.</para>
+        /// <para>The resource type. Valid values:</para>
         /// 
         /// <b>Example:</b>
         /// <para>ACS::ECS::Instance</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The sub-protection policy type.</para>
+        /// <para>The type of the sub-protection policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ECS_AUTO_SNAPSHOT_POLICY</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string SubProtectionPolicyType { get; set; }
 
         /// <summary>
-        /// <para>The task ID. You can call the DescribeTasks operation to query task IDs.</para>
+        /// <para>The task ID. You can call DescribeTasks to query the task ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

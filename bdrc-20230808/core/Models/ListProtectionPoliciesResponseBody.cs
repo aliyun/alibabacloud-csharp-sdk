@@ -10,35 +10,35 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class ListProtectionPoliciesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ListProtectionPoliciesResponseBodyData Data { get; set; }
         public class ListProtectionPoliciesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The response parameters.</para>
+            /// <para>The response content.</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
             public List<ListProtectionPoliciesResponseBodyDataContent> Content { get; set; }
             public class ListProtectionPoliciesResponseBodyDataContent : TeaModel {
                 /// <summary>
-                /// <para>The attached resource category IDs.</para>
+                /// <para>The IDs of the bound resource categories.</para>
                 /// </summary>
                 [NameInMap("BoundResourceCategoryIds")]
                 [Validation(Required=false)]
                 public List<string> BoundResourceCategoryIds { get; set; }
 
                 /// <summary>
-                /// <para>The summary of the latest application result.</para>
+                /// <para>The summary of the most recent application result.</para>
                 /// </summary>
                 [NameInMap("LatestApplySummary")]
                 [Validation(Required=false)]
                 public ListProtectionPoliciesResponseBodyDataContentLatestApplySummary LatestApplySummary { get; set; }
                 public class ListProtectionPoliciesResponseBodyDataContentLatestApplySummary : TeaModel {
                     /// <summary>
-                    /// <para>The count statistics of application status.</para>
+                    /// <para>The count of application statuses.</para>
                     /// </summary>
                     [NameInMap("ApplyStatusCount")]
                     [Validation(Required=false)]
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                         public string ApplyStatus { get; set; }
 
                         /// <summary>
-                        /// <para>The count of resources by type.</para>
+                        /// <para>The resource count by type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>3</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                     }
 
                     /// <summary>
-                    /// <para>The time when the task was completed. Unix timestamp format, in seconds.</para>
+                    /// <para>The time when the task was completed. This value is a UNIX timestamp in seconds.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1742167218</para>
@@ -77,14 +77,14 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                     public long? CompleteTime { get; set; }
 
                     /// <summary>
-                    /// <para>The count of resources by type.</para>
+                    /// <para>The resource count by type.</para>
                     /// </summary>
                     [NameInMap("ResourceCount")]
                     [Validation(Required=false)]
                     public List<ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCount> ResourceCount { get; set; }
                     public class ListProtectionPoliciesResponseBodyDataContentLatestApplySummaryResourceCount : TeaModel {
                         /// <summary>
-                        /// <para>The count of resources by type.</para>
+                        /// <para>The resource count by type.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>1</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 }
 
                 /// <summary>
-                /// <para>The time when the policy was last applied.</para>
+                /// <para>The most recent time when the policy was applied. This value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1742167218</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? LatestApplyTime { get; set; }
 
                 /// <summary>
-                /// <para>The task ID of the latest policy application.</para>
+                /// <para>The task ID of the most recent policy application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>t-123***7890</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string LatestTaskId { get; set; }
 
                 /// <summary>
-                /// <para>The protection policy ID.</para>
+                /// <para>The ID of the protection policy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>p-123***7890</para>
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ProtectionPolicyId { get; set; }
 
                 /// <summary>
-                /// <para>The protection policy name.</para>
+                /// <para>The name of the protection policy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MyProtectionPolicy</para>
@@ -165,17 +165,17 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public List<ListProtectionPoliciesResponseBodyDataContentSubProtectionPolicies> SubProtectionPolicies { get; set; }
                 public class ListProtectionPoliciesResponseBodyDataContentSubProtectionPolicies : TeaModel {
                     /// <summary>
-                    /// <para>The sub-protection policy configuration.</para>
+                    /// <para>The configuration of the sub-protection policy.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>{\&quot;autoSnapshotPolicyId\&quot;:\&quot;sp-123***7890\&quot;}</para>
+                    /// <para>{&quot;autoSnapshotPolicyId&quot;:&quot;sp-123***7890&quot;}</para>
                     /// </summary>
                     [NameInMap("Config")]
                     [Validation(Required=false)]
                     public string Config { get; set; }
 
                     /// <summary>
-                    /// <para>The sub-protection policy type.</para>
+                    /// <para>The type of the sub-protection policy.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>ECS_AUTO_SNAPSHOT_POLICY</para>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The paging token.</para>
+            /// <para>The pagination token.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CAESGgoSChAKDGNvbXBsZXRlVGltZRABCgQiAggAGAAiQAoJAOTzWWYAAAAACjMDLgAAADFTNzMyZDMwMzAzMDM4NzA3NTcwMzY2MjMwNzY2ODcyMzAzMTY2Nzg3ODY5MzY=</para>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5B2F09BF-CEBD-5A7E-AC01-E7F86169A5E5</para>

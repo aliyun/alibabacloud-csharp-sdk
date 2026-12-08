@@ -10,20 +10,22 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class DescribeRegionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>Response parameters</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeRegionsResponseBodyData Data { get; set; }
         public class DescribeRegionsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Regions</para>
+            /// <para>The list of regions.</para>
             /// </summary>
             [NameInMap("Regions")]
             [Validation(Required=false)]
             public List<DescribeRegionsResponseBodyDataRegions> Regions { get; set; }
             public class DescribeRegionsResponseBodyDataRegions : TeaModel {
                 /// <summary>
+                /// <para>The region name.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>China (Hangzhou)</para>
                 /// </summary>

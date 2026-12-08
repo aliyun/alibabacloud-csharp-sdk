@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class DescribeTopRiskyResourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned in the response.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeTopRiskyResourcesResponseBodyData Data { get; set; }
         public class DescribeTopRiskyResourcesResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>A list of resource objects.</para>
+            /// <para>The collection of records returned in this request.</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
             public List<DescribeTopRiskyResourcesResponseBodyDataContent> Content { get; set; }
             public class DescribeTopRiskyResourcesResponseBodyDataContent : TeaModel {
                 /// <summary>
-                /// <para>The size of data in the Archive storage class, in bytes.</para>
+                /// <para>The data volume of the archive storage type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? ArchiveDataSize { get; set; }
 
                 /// <summary>
-                /// <para>The number of checks that failed.</para>
+                /// <para>The number of failed check items.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? CheckFailedCount { get; set; }
 
                 /// <summary>
-                /// <para>The size of data in the Cold Archive storage class, in bytes.</para>
+                /// <para>The data volume of the cold archive storage type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? ColdArchiveDataSize { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp indicating when the resource was created.</para>
+                /// <para>The creation time of the resource. This value is a UNIX timestamp. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1697798340</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The data redundancy type. For example, \&quot;LRS\&quot; (locally redundant storage).</para>
+                /// <para>The data redundancy type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>LRS</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public bool? EnableCheck { get; set; }
 
                 /// <summary>
-                /// <para>The size of data in the Infrequent Access (IA) storage class, in bytes.</para>
+                /// <para>The data volume of the infrequent access storage type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? IaDataSize { get; set; }
 
                 /// <summary>
-                /// <para>The product type.</para>
+                /// <para>The cloud product type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ecs</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ProductType { get; set; }
 
                 /// <summary>
-                /// <para>The data protection score of the resource.</para>
+                /// <para>The resource protection score.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>90</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public int? ProtectionScore { get; set; }
 
                 /// <summary>
-                /// <para>The timestamp when the protection score was last updated.</para>
+                /// <para>The time when the protection score was last updated. This value is a UNIX timestamp. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1726036498</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? ProtectionScoreUpdatedTime { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the region.</para>
+                /// <para>The region.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string RegionId { get; set; }
 
                 /// <summary>
-                /// <para>The Alibaba Cloud Resource Name (ARN) of the resource.</para>
+                /// <para>The resource ARN (globally unique).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acs:ecs:cn-hangzhou:xxxxxxxx:instance/xxxxx</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceArn { get; set; }
 
                 /// <summary>
-                /// <para>The resource ID.</para>
+                /// <para>The unique identifier of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-xxxxxxxx</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceName { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the Alibaba Cloud account that owns the resource.</para>
+                /// <para>The resource owner ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123***7890</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The number of identified risks.</para>
+                /// <para>The number of check items with risks.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -194,7 +194,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? RiskCount { get; set; }
 
                 /// <summary>
-                /// <para>The size of data in the Standard storage class, in bytes.</para>
+                /// <para>The data volume of the standard storage type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -204,7 +204,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? StandardDataSize { get; set; }
 
                 /// <summary>
-                /// <para>The status of the resource.</para>
+                /// <para>The resource status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Running</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The storage class of the data. For example, \&quot;Standard\&quot;.</para>
+                /// <para>The data storage class.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>STANDARD</para>
@@ -224,7 +224,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string StorageClass { get; set; }
 
                 /// <summary>
-                /// <para>The total data size, in bytes.</para>
+                /// <para>The data volume.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string VpcId { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the zone.</para>
+                /// <para>The zone.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou-j</para>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of entries to return on each page.</para>
+            /// <para>The maximum number of records returned in this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>A pagination token. It can be used in the next request to retrieve a new page of results. If this parameter is not returned, it indicates that all results have been returned.</para>
+            /// <para>The position from which the current call starts reading. An empty value indicates that all data has been read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>e557bc9a65fe22cb5e2a3b240f06b0de</para>
@@ -286,7 +286,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The total number of matching entries. This parameter is optional and might not be returned in the response.</para>
+            /// <para>The total number of records that match the request conditions. This parameter is optional and may not be returned by default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -298,7 +298,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>34081B20-C4C0-514F-93F6-8EEC3D1A587E</para>

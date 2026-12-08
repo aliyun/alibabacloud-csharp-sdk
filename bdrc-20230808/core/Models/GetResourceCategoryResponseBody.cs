@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class GetResourceCategoryResponseBody : TeaModel {
         /// <summary>
-        /// <para>The returned data.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetResourceCategoryResponseBodyData Data { get; set; }
         public class GetResourceCategoryResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Applicable product type. If empty, matches all products.</para>
+            /// <para>The applicable product type. An empty value indicates that all products are matched.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ecs</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string ProductType { get; set; }
 
             /// <summary>
-            /// <para>Resource category ID, globally unique.</para>
+            /// <para>The globally unique ID of the resource category.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rc-123***7890</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string ResourceCategoryId { get; set; }
 
             /// <summary>
-            /// <para>Resource name, unique within the namespace.</para>
+            /// <para>The name of the resource category. The name is unique within a namespace.</para>
             /// 
             /// <b>Example:</b>
             /// <para>My***ResourceCategory</para>
@@ -47,12 +47,10 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string ResourceCategoryName { get; set; }
 
             /// <summary>
-            /// <para>Resource category type. Valid values:</para>
+            /// <para>The type of the resource category. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>DEFAULT: default group, created by the system, cannot be deleted.</para>
-            /// </description></item>
-            /// <item><description><para>CUSTOM: custom group, can be deleted.</para>
-            /// </description></item>
+            /// <item><description>DEFAULT: The default group. It is created by the system and cannot be deleted.</description></item>
+            /// <item><description>CUSTOM: The custom group. It can be deleted.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -63,14 +61,14 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string ResourceCategoryType { get; set; }
 
             /// <summary>
-            /// <para>Number of resources by type.</para>
+            /// <para>The resource count of each type.</para>
             /// </summary>
             [NameInMap("ResourceCount")]
             [Validation(Required=false)]
             public List<GetResourceCategoryResponseBodyDataResourceCount> ResourceCount { get; set; }
             public class GetResourceCategoryResponseBodyDataResourceCount : TeaModel {
                 /// <summary>
-                /// <para>Number of resources by type.</para>
+                /// <para>The resource count of each type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -80,7 +78,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? Count { get; set; }
 
                 /// <summary>
-                /// <para>Resource type.</para>
+                /// <para>The type of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ACS::ECS::Instance</para>
@@ -92,17 +90,17 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             }
 
             /// <summary>
-            /// <para>Resource matcher. If empty, no resources are matched.</para>
+            /// <para>The resource matcher. An empty value indicates that no resources are matched.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;type\&quot;:\&quot;BOOL\&quot;,\&quot;operator\&quot;:\&quot;AND\&quot;,\&quot;values\&quot;:[{\&quot;type\&quot;:\&quot;TAG\&quot;,\&quot;key\&quot;:\&quot;createdBy\&quot;,\&quot;operator\&quot;:\&quot;EQUAL\&quot;,\&quot;values\&quot;:[\&quot;me\&quot;]}]}</para>
+            /// <para>{&quot;type&quot;:&quot;BOOL&quot;,&quot;operator&quot;:&quot;AND&quot;,&quot;values&quot;:[{&quot;type&quot;:&quot;TAG&quot;,&quot;key&quot;:&quot;createdBy&quot;,&quot;operator&quot;:&quot;EQUAL&quot;,&quot;values&quot;:[&quot;me&quot;]}]}</para>
             /// </summary>
             [NameInMap("ResourceMatcher")]
             [Validation(Required=false)]
             public string ResourceMatcher { get; set; }
 
             /// <summary>
-            /// <para>Applicable resource type. If empty, matches all resources.</para>
+            /// <para>The applicable resource type. An empty value indicates that all resources are matched.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ACS::ECS::Instance</para>

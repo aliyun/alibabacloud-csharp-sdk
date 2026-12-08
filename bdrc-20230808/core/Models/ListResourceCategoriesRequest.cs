@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. If more entries are to be returned on the next page, a pagination token is returned. Note: If this parameter returns data, it indicates there is a next page. You can use the returned NextToken as a request parameter to obtain the next page of data until it returns Null, indicating all data has been retrieved.</para>
+        /// <para>The pagination token. If there is a next page, this field has a return value. As long as this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to retrieve the next page of data until the return value is Null, which indicates that all data has been retrieved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cae**********699</para>
@@ -30,6 +30,8 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string NextToken { get; set; }
 
         /// <summary>
+        /// <para>The resource category ID. Optional. If specified, only the specified resource category is queried. If not specified, all resource categories are queried.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>rc-123****7890</para>
         /// </summary>

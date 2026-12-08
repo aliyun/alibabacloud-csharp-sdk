@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class UpdateResourceCategoryRequest : TeaModel {
         /// <summary>
-        /// <para>Resource category ID.</para>
+        /// <para>The resource categorization ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceCategoryId { get; set; }
 
         /// <summary>
-        /// <para>Resource category name.</para>
+        /// <para>The resource categorization name. Optional. If this parameter is not specified, the resource categorization name is not modified. The name of the default resource categorization cannot be modified.</para>
         /// 
         /// <b>Example:</b>
         /// <para>My***ResourceCategory</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceCategoryName { get; set; }
 
         /// <summary>
-        /// <para>Resource matcher.</para>
+        /// <para>The resource matcher. Optional. If this parameter is not specified, the matching rule is not modified. The format is the same as the ResourceMatcher parameter of the CreateResourceCategory operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{

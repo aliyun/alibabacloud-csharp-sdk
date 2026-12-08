@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public List<ListResourceCategoriesResponseBodyDataContent> Content { get; set; }
             public class ListResourceCategoriesResponseBodyDataContent : TeaModel {
                 /// <summary>
-                /// <para>The applicable product type. If this parameter is empty, all products are matched.</para>
+                /// <para>The applicable product type. If empty, all products are matched.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ecs</para>
@@ -56,10 +56,8 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 /// <summary>
                 /// <para>The resource category type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>DEFAULT: default group created by the system, cannot be deleted.</para>
-                /// </description></item>
-                /// <item><description><para>CUSTOM: custom group, can be deleted.</para>
-                /// </description></item>
+                /// <item><description>DEFAULT: a default group that is created by the system and cannot be deleted.</description></item>
+                /// <item><description>CUSTOM: a custom group that can be deleted.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -70,14 +68,14 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceCategoryType { get; set; }
 
                 /// <summary>
-                /// <para>The number of resources of each type.</para>
+                /// <para>The resource count for each resource type.</para>
                 /// </summary>
                 [NameInMap("ResourceCount")]
                 [Validation(Required=false)]
                 public List<ListResourceCategoriesResponseBodyDataContentResourceCount> ResourceCount { get; set; }
                 public class ListResourceCategoriesResponseBodyDataContentResourceCount : TeaModel {
                     /// <summary>
-                    /// <para>The number of resources of each type.</para>
+                    /// <para>The resource count for each resource type.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -99,17 +97,17 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 }
 
                 /// <summary>
-                /// <para>The resource matcher. If this parameter is empty, no resources are matched.</para>
+                /// <para>The resource matcher. If empty, no resources are matched.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;type\&quot;:\&quot;BOOL\&quot;,\&quot;operator\&quot;:\&quot;AND\&quot;,\&quot;values\&quot;:[{\&quot;type\&quot;:\&quot;TAG\&quot;,\&quot;key\&quot;:\&quot;createdBy\&quot;,\&quot;operator\&quot;:\&quot;EQUAL\&quot;,\&quot;values\&quot;:[\&quot;me\&quot;]}]}</para>
+                /// <para>{&quot;type&quot;:&quot;BOOL&quot;,&quot;operator&quot;:&quot;AND&quot;,&quot;values&quot;:[{&quot;type&quot;:&quot;TAG&quot;,&quot;key&quot;:&quot;createdBy&quot;,&quot;operator&quot;:&quot;EQUAL&quot;,&quot;values&quot;:[&quot;me&quot;]}]}</para>
                 /// </summary>
                 [NameInMap("ResourceMatcher")]
                 [Validation(Required=false)]
                 public string ResourceMatcher { get; set; }
 
                 /// <summary>
-                /// <para>The applicable resource type. If this parameter is empty, all resources are matched.</para>
+                /// <para>The applicable resource type. If empty, all resources are matched.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ACS::ECS::Instance</para>
@@ -121,7 +119,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of records returned in this request.</para>
+            /// <para>The maximum number of records to return in this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -131,7 +129,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>Indicates the position where the current call returns data from. An empty value indicates that all data has been read.</para>
+            /// <para>The position to which the current call has read. An empty value indicates that all data has been read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>eKDyCM0zFQ5op7jVMWmNNA==</para>
@@ -141,7 +139,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The total number of data entries under the current request conditions. This parameter is optional and can be left unspecified by default.</para>
+            /// <para>The total number of records that match the request criteria. This parameter is optional and may not be returned by default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -153,7 +151,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AE43C4CB-8074-5EBD-9806-8CA6D12800B1</para>

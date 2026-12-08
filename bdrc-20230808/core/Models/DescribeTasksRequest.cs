@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class DescribeTasksRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries to return per page. The valid range is 10 to 500. If this parameter is omitted or its value is less than 10, a default value of 10 is used. Values greater than 500 are treated as 500.</para>
+        /// <para>The maximum number of entries to return. Valid values: 10 to 500. Default value: If this parameter is not specified or is set to a value less than 10, the default value is 10. If the value is greater than 500, the default value is 500.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>A pagination token. To retrieve the next page of results, set this parameter to the <c>NextToken</c> value from the response of the previous API call. For more information, see the API description above.</para>
+        /// <para>The pagination token. Set this parameter to the value of NextToken that is returned from the previous API call. For more information about how to view the returned data, see the operation description above.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cae**********699</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies the status of tasks to query. If this parameter is omitted, the API returns tasks in all states. Valid values: <c>CREATED</c>, <c>RUNNING</c>, <c>COMPLETE</c>, <c>FAILED</c>, <c>EXPIRED</c>, and <c>CANCELED</c>.</para>
+        /// <para>The task status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUNNING</para>
@@ -40,6 +40,8 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string TaskStatus { get; set; }
 
         /// <summary>
+        /// <para>The task type. You can specify multiple task types separated by commas (,).</para>
+        /// 
         /// <b>Example:</b>
         /// <para>UPDATE_RESOURCES</para>
         /// </summary>

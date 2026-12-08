@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class DescribeProductsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>Filters by the product type of the resource. If this parameter is not specified, all types are queried.</para>
+        /// <para>The product to which the resource belongs. Filters the resource calculation results by the specified product. If this parameter is not specified, no filtering is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ProductType { get; set; }
 
         /// <summary>
-        /// <para>The resource category ID.</para>
+        /// <para>The resource category ID. Filters the resource calculation results by the specified resource category. If this parameter is not specified, no filtering is applied. Separate multiple resource category IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>rc-000***123</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceCategoryId { get; set; }
 
         /// <summary>
-        /// <para>The list of resource owner IDs. This parameter is used in cross-account scenarios. If this parameter is left empty, data of the current account is returned by default.</para>
+        /// <para>The list of resource owner IDs, used in cross-account unified management. Filters the resource calculation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[123***7890]</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceOwnerIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>Filters by the region where the resource resides. If this parameter is not specified, all regions are queried.</para>
+        /// <para>The region ID where the resource resides. Filters the resource calculation results by the specified region. If this parameter is not specified, no filtering is applied. Separate multiple region IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>

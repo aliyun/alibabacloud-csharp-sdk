@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class ListMessagesRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of records to return in this request.</para>
+        /// <para>The maximum number of records returned in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string MessageLevel { get; set; }
 
         /// <summary>
-        /// <para>Filters messages with a time earlier than the specified value.</para>
+        /// <para>Filters messages with a time earlier than the specified value. UNIX timestamp. Unit: seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1740019610</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public long? MessageTimeEarlierThan { get; set; }
 
         /// <summary>
-        /// <para>Filters messages with a time later than the specified value.</para>
+        /// <para>Filters messages with a time later than the specified value. UNIX timestamp. Unit: seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1740019609</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string MessageType { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. If there is a next page, this field has a return value. This parameter indicates that there is a next page as long as data is returned. You can use the returned NextToken as a request parameter to obtain the next page of data until Null is returned, which indicates that all data has been retrieved.</para>
+        /// <para>The pagination token. If there is a next page, this field has a return value. As long as this parameter returns data, there is a next page. You can use the returned NextToken as a request parameter to obtain the next page of data until the return value is Null, which indicates that all data has been retrieved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cae***********99</para>

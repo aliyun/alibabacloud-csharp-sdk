@@ -17,14 +17,14 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public DescribeTasksResponseBodyData Data { get; set; }
         public class DescribeTasksResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of tasks.</para>
+            /// <para>The collection of records returned in this request.</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
             public List<DescribeTasksResponseBodyDataContent> Content { get; set; }
             public class DescribeTasksResponseBodyDataContent : TeaModel {
                 /// <summary>
-                /// <para>The task\&quot;s completion time, represented as a Unix timestamp in seconds.</para>
+                /// <para>The task completion time in UNIX timestamp format. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1724983927</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? CompleteTime { get; set; }
 
                 /// <summary>
-                /// <para>The error message returned if the task fails.</para>
+                /// <para>The error message returned when the call fails.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>device not online</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ErrorMessage { get; set; }
 
                 /// <summary>
-                /// <para>The execution ID. This parameter is currently unused and returns an empty string.</para>
+                /// <para>The execution ID. This field is not currently used and returns an empty value.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>empty</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ExecutionId { get; set; }
 
                 /// <summary>
-                /// <para>The task\&quot;s expiration time, represented as a Unix timestamp in seconds.</para>
+                /// <para>The expiration time in UNIX timestamp format. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1724983927</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? ExpireTime { get; set; }
 
                 /// <summary>
-                /// <para>The progress of the task, ranging from 0 to 10,000.</para>
+                /// <para>The progress (0 to 10000).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>100</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string RequestId { get; set; }
 
                 /// <summary>
-                /// <para>The task\&quot;s start time, represented as a Unix timestamp in seconds.</para>
+                /// <para>The start time in UNIX timestamp format. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1724983927</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string TaskName { get; set; }
 
                 /// <summary>
-                /// <para>The task priority. Valid values: <c>HIGH</c> (high-priority, for user-initiated tasks) and <c>LOW</c> (low-priority, for background tasks).</para>
+                /// <para>The task priority.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HIGH</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string TaskPriority { get; set; }
 
                 /// <summary>
-                /// <para>The result of the task.</para>
+                /// <para>The task execution result.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;resourceCounts&quot;:[{&quot;resourceType&quot;:&quot;ACS::OSS::Bucket&quot;,&quot;count&quot;:2},{&quot;resourceType&quot;:&quot;ACS::NAS::FileSystem&quot;,&quot;count&quot;:3}]}</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string TaskResult { get; set; }
 
                 /// <summary>
-                /// <para>The task status. Valid values: <c>CREATED</c>, <c>RUNNING</c>, <c>COMPLETE</c>, <c>FAILED</c>, <c>EXPIRED</c>, and <c>CANCELED</c>.</para>
+                /// <para>The task status.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RUNNING</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string TaskStatus { get; set; }
 
                 /// <summary>
-                /// <para>The task type. Valid values: <c>TEST</c>, <c>UPDATE_RESOURCES</c>, and <c>CHECK_RULES</c>.</para>
+                /// <para>The task type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>UPDATE_RESOURCES</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of entries returned per page.</para>
+            /// <para>The maximum number of records returned in this request.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The pagination token used to retrieve the next page of results. If this parameter is empty, no more results are available.</para>
+            /// <para>The position to which the current call has read. An empty value indicates that all data has been read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>f4b8c2504545a3b41af5e75147d17d12e3818a0b9b2ff9a2</para>
@@ -196,7 +196,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries matching the request criteria. This parameter is optional and is not returned by default.</para>
+            /// <para>The total number of records that match the request conditions. This is an optional parameter and may not be returned by default.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -208,7 +208,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AE43C4CB-8074-5EBD-9806-8CA6D12800B1</para>

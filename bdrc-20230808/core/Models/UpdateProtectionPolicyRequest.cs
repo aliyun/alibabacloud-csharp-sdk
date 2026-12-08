@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class UpdateProtectionPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The list of associated resource category IDs.</para>
+        /// <para>The IDs of the associated resource categories.</para>
         /// </summary>
         [NameInMap("BoundResourceCategoryIds")]
         [Validation(Required=false)]
         public List<string> BoundResourceCategoryIds { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters. If you do not specify this parameter, the system automatically uses the request ID as the client token. The request ID may be different for each request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can generate the value from your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters. Note: If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.</para>
         /// 
         /// <b>Example:</b>
         /// <para>a1b2c3d4-<b><b>-</b></b>-****-a1b2c3d4f5e6</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The protection policy name.</para>
+        /// <para>The name of the protection policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>My***Policy</para>
@@ -37,24 +37,24 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ProtectionPolicyName { get; set; }
 
         /// <summary>
-        /// <para>The list of enabled sub-protection policies.</para>
+        /// <para>The enabled sub-protection policies.</para>
         /// </summary>
         [NameInMap("SubProtectionPolicies")]
         [Validation(Required=false)]
         public List<UpdateProtectionPolicyRequestSubProtectionPolicies> SubProtectionPolicies { get; set; }
         public class UpdateProtectionPolicyRequestSubProtectionPolicies : TeaModel {
             /// <summary>
-            /// <para>The sub-protection policy configuration.</para>
+            /// <para>The configuration of the sub-protection policy.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;autoSnapshotPolicyId\&quot;:\&quot;sp-123***7890\&quot;}</para>
+            /// <para>{&quot;autoSnapshotPolicyId&quot;:&quot;sp-123***7890&quot;}</para>
             /// </summary>
             [NameInMap("Config")]
             [Validation(Required=false)]
             public string Config { get; set; }
 
             /// <summary>
-            /// <para>The sub-protection policy type.</para>
+            /// <para>The type of the sub-protection policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ECS_AUTO_SNAPSHOT_POLICY</para>

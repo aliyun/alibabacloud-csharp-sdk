@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string MessageSourceType { get; set; }
 
                 /// <summary>
-                /// <para>The message time.</para>
+                /// <para>The message time. UNIX timestamp. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1740019609</para>

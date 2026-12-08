@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class GetProtectionPolicyResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public List<string> BoundResourceCategoryIds { get; set; }
 
             /// <summary>
-            /// <para>The time when the policy was last applied.</para>
+            /// <para>The most recent application time. This value is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1742167218</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public long? LatestApplyTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the latest application task.</para>
+            /// <para>The ID of the most recent application task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>t-123***7890</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string ProtectionPolicyId { get; set; }
 
             /// <summary>
-            /// <para>The protection policy name.</para>
+            /// <para>The name of the protection policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MyProtectionPolicy</para>
@@ -81,17 +81,17 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public List<GetProtectionPolicyResponseBodyDataSubProtectionPolicies> SubProtectionPolicies { get; set; }
             public class GetProtectionPolicyResponseBodyDataSubProtectionPolicies : TeaModel {
                 /// <summary>
-                /// <para>The sub-protection policy configuration.</para>
+                /// <para>The configuration of the sub-protection policy.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;autoSnapshotPolicyId\&quot;:\&quot;sp-123***7890\&quot;}</para>
+                /// <para>{&quot;autoSnapshotPolicyId&quot;:&quot;sp-123***7890&quot;}</para>
                 /// </summary>
                 [NameInMap("Config")]
                 [Validation(Required=false)]
                 public string Config { get; set; }
 
                 /// <summary>
-                /// <para>The sub-protection policy type.</para>
+                /// <para>The type of the sub-protection policy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ECS_AUTO_SNAPSHOT_POLICY</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AE43C4CB-8074-5EBD-9806-8CA6D12800B1</para>

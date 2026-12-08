@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class GetMessageResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data returned.</para>
+        /// <para>The response data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public GetMessageResponseBodyData Data { get; set; }
         public class GetMessageResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>Message content.</para>
+            /// <para>The message content.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{********}</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string MessageContent { get; set; }
 
             /// <summary>
-            /// <para>Message ID.</para>
+            /// <para>The message ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>m-123***7890</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string MessageId { get; set; }
 
             /// <summary>
-            /// <para>Message level.</para>
+            /// <para>The message level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WARNING</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string MessageLevel { get; set; }
 
             /// <summary>
-            /// <para>Message name.</para>
+            /// <para>The message name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>MyMessage</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string MessageName { get; set; }
 
             /// <summary>
-            /// <para>Message source ID.</para>
+            /// <para>The message source ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>p-123***7890</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string MessageSourceId { get; set; }
 
             /// <summary>
-            /// <para>Message source region ID.</para>
+            /// <para>The message source region ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string MessageSourceRegionId { get; set; }
 
             /// <summary>
-            /// <para>Message source type.</para>
+            /// <para>The message source type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PROTECTION_POLICY</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string MessageSourceType { get; set; }
 
             /// <summary>
-            /// <para>Message time.</para>
+            /// <para>The message time. This value is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1740019609</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public long? MessageTime { get; set; }
 
             /// <summary>
-            /// <para>Message type.</para>
+            /// <para>The message type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SUB_PROTECTION_POLICY_MODIFIED</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         }
 
         /// <summary>
-        /// <para>The unique ID of the request.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8724BC18-904D-5A0D-BFF4-F0554F0037E7</para>

@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The paging token.</para>
+        /// <para>The pagination token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cae**********699</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The protection policy ID.</para>
+        /// <para>The ID of the protection policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>p-123***7890</para>

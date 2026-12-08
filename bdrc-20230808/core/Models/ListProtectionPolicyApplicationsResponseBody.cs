@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public List<ListProtectionPolicyApplicationsResponseBodyDataContent> Content { get; set; }
             public class ListProtectionPolicyApplicationsResponseBodyDataContent : TeaModel {
                 /// <summary>
-                /// <para>The error details, returned when the application fails.</para>
+                /// <para>The error message.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;errorCode&quot;:&quot;HbrPolicyNotFound&quot;,&quot;errorMessage&quot;:&quot;po-123***7890&quot;}</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ApplyDetail { get; set; }
 
                 /// <summary>
-                /// <para>The policy application status.</para>
+                /// <para>The status of the policy application.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FAILED</para>
@@ -44,17 +44,17 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ApplyStatus { get; set; }
 
                 /// <summary>
-                /// <para>The time the policy was applied.</para>
+                /// <para>The time when the policy was applied. This value is a UNIX timestamp. Unit: seconds.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>2024-11-19T02:19:06Z</para>
+                /// <para>1731982746</para>
                 /// </summary>
                 [NameInMap("ApplyTime")]
                 [Validation(Required=false)]
                 public long? ApplyTime { get; set; }
 
                 /// <summary>
-                /// <para>The product type.</para>
+                /// <para>The type of the product.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ecs</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ProductType { get; set; }
 
                 /// <summary>
-                /// <para>The protection policy ID.</para>
+                /// <para>The ID of the protection policy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>p-123***7890</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ProtectionPolicyId { get; set; }
 
                 /// <summary>
-                /// <para>The resource ARN.</para>
+                /// <para>The Alibaba Cloud Resource Name (ARN) of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>acs:ecs:123<em><b>890:cn-shanghai:instance/i-001</b></em>90</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceArn { get; set; }
 
                 /// <summary>
-                /// <para>The resource ID.</para>
+                /// <para>The ID of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-xxxxxxxx</para>
@@ -94,6 +94,8 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceId { get; set; }
 
                 /// <summary>
+                /// <para>The owner of the resource.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>123***7890</para>
                 /// </summary>
@@ -102,7 +104,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? ResourceOwnerId { get; set; }
 
                 /// <summary>
-                /// <para>The resource type.</para>
+                /// <para>The type of the resource.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ACS::ECS::Instance</para>
@@ -112,7 +114,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The sub-protection policy type.</para>
+                /// <para>The type of the sub-protection policy.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ECS_AUTO_SNAPSHOT_POLICY</para>
@@ -122,7 +124,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string SubProtectionPolicyType { get; set; }
 
                 /// <summary>
-                /// <para>The task ID.</para>
+                /// <para>The ID of the task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>t-0000e4w0u1v592zdf6s7</para>
@@ -134,7 +136,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             }
 
             /// <summary>
-            /// <para>The maximum number of results to return.</para>
+            /// <para>The maximum number of results requested.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -144,7 +146,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The pagination token for retrieving the next page of results. If this parameter is empty, all results have been returned.</para>
+            /// <para>The pagination token.</para>
             /// 
             /// <b>Example:</b>
             /// <para>fb836242f4225fa0f0e0257362dfc6dd</para>
@@ -154,7 +156,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public string NextToken { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries.</para>
+            /// <para>The total number of results.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -166,7 +168,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>34081B20-C4C0-514F-93F6-8EEC3D1A587E</para>

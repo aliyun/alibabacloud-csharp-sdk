@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class DescribeProductDataRedundancyTypeStatResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response data.</para>
+        /// <para>The returned data.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public DescribeProductDataRedundancyTypeStatResponseBodyData Data { get; set; }
         public class DescribeProductDataRedundancyTypeStatResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The list of records returned by the request.</para>
+            /// <para>The collection of records returned in this request.</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? ResourceCount { get; set; }
 
                 /// <summary>
-                /// <para>The storage class.</para>
+                /// <para>The data storage type.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>STANDARD</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         }
 
         /// <summary>
-        /// <para>The unique request ID.</para>
+        /// <para>The unique identifier of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5748C531-80B1-5C31-8421-63A1830B9E48</para>

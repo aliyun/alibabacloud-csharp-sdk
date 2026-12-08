@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public List<DescribeRulesResponseBodyDataContent> Content { get; set; }
             public class DescribeRulesResponseBodyDataContent : TeaModel {
                 /// <summary>
-                /// <para>The number of resources for which the check failed.</para>
+                /// <para>The number of resources that failed the check.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -34,14 +34,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public long? CheckFailedResourceCount { get; set; }
 
                 /// <summary>
-                /// <para>The check status. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>NOT_CHECKED: not checked.</description></item>
-                /// <item><description>PASSED: check passed.</description></item>
-                /// <item><description>FAILED: check failed.</description></item>
-                /// <item><description>CHECKING: checking in progress.</description></item>
-                /// <item><description>CHECK_FAILED: check execution failed.</description></item>
-                /// </list>
+                /// <para>The check status. Valid values: NOT_CHECKED: not checked. PASSED: passed. FAILED: failed. CHECKING: checking. CHECK_FAILED: check failed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PASSED</para>
@@ -51,7 +44,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string CheckStatus { get; set; }
 
                 /// <summary>
-                /// <para>The check time.</para>
+                /// <para>The check time. This value is a UNIX timestamp in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1704157635</para>
@@ -81,7 +74,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
                 public string ResourceType { get; set; }
 
                 /// <summary>
-                /// <para>The number of resources with risks.</para>
+                /// <para>The number of risky resources.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -133,7 +126,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
             public int? MaxResults { get; set; }
 
             /// <summary>
-            /// <para>The position from which the current call starts reading. An empty value indicates that all data has been read.</para>
+            /// <para>The position from which the current call starts to read. An empty value indicates that all data has been read.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0975951c75d7b41464c8d08ae17043ca</para>

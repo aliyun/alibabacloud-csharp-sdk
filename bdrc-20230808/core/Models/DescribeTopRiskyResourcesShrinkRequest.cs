@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class DescribeTopRiskyResourcesShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the resource category.</para>
+        /// <para>The resource category ID. Filters the computation results by the specified resource category. If this parameter is not specified, no filtering is applied. You can specify multiple resource category IDs separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>rc-000***123</para>
@@ -19,6 +19,9 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         [Validation(Required=false)]
         public string ResourceCategoryId { get; set; }
 
+        /// <summary>
+        /// <para>The list of resource owner IDs, used in cross-account unified management. Filters the computation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.</para>
+        /// </summary>
         [NameInMap("ResourceOwnerIds")]
         [Validation(Required=false)]
         public string ResourceOwnerIdsShrink { get; set; }

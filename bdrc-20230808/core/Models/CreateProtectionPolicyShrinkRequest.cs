@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class CreateProtectionPolicyShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The IDs of associated resource categories.</para>
+        /// <para>The IDs of the associated resource categories.</para>
         /// </summary>
         [NameInMap("BoundResourceCategoryIds")]
         [Validation(Required=false)]
         public string BoundResourceCategoryIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The client token used to ensure the idempotence of the request.</para>
-        /// <para>You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
+        /// <para>You can generate the value from your client to ensure that the value is unique among different requests. The ClientToken parameter supports only ASCII characters.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> as the <b>ClientToken</b>. The <b>RequestId</b> may be different for each API request.</para>
+        /// <para>If you do not specify this parameter, the system automatically uses the <b>RequestId</b> of the API request as the <b>ClientToken</b>. The <b>RequestId</b> of each API request may be different.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

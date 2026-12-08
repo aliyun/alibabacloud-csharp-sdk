@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string DataRedundancyType { get; set; }
 
         /// <summary>
-        /// <para>A filter for rules that failed the scoring.</para>
+        /// <para>The filter for rules with failed scores.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rule-000c***yc9</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string FailedRuleTemplate { get; set; }
 
         /// <summary>
-        /// <para>The page size. Default: 10. Maximum: 100. Values less than 10 are set to 10, and values greater than 100 are set to 100.</para>
+        /// <para>The number of entries per page for a paged query. Maximum value: 100. Default value: If the value is not set or is less than 10, the default value is 10. If the value is greater than 100, the default value is 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token. The service returns a token if the response is truncated. To retrieve the next page of results, include this token in your next request. If no token is returned, all results have been retrieved.</para>
+        /// <para>The pagination token. If there is a next page, this field has a return value. If this parameter returns data, a next page exists. Use the returned NextToken as a request parameter to obtain the next page of data. Repeat until the return value is Null, which indicates that all data has been retrieved.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cae**********699</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The Resource ARN.</para>
+        /// <para>The resource ARN. You can specify multiple resource ARNs separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>acs:ecs:cn-hangzhou:123<em><b>7890:instance/i-123</b></em>7890</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceArn { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource category.</para>
+        /// <para>The resource category ID. You can specify multiple resource category IDs separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>rc-000***123</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceCategoryId { get; set; }
 
         /// <summary>
-        /// <para>The resource ID. For example, for an instance, this is the instance ID.</para>
+        /// <para>The resource ID. For example, if the resource to query is an instance, this parameter can be understood as the InstanceId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-0003***110</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// <para>A list of resource owner IDs. Use this parameter for cross-account scenarios. If you omit this parameter, the service returns data for the current account by default.</para>
+        /// <para>The list of resource owner IDs. This parameter is used in cross-account scenarios. If left empty, data of the current account is retrieved by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[123***7890]</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The sort key.</para>
+        /// <para>The sort field.</para>
         /// 
         /// <b>Example:</b>
         /// <para>protectionScore</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The sort order.</para>
+        /// <para>The sort order. Valid values: ASC (ascending) and DESC (descending).</para>
         /// 
         /// <b>Example:</b>
         /// <para>ASC</para>

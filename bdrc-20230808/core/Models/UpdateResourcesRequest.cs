@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class UpdateResourcesRequest : TeaModel {
         /// <summary>
-        /// <para>The resource type. If this parameter is not specified, all types of resources are updated.</para>
+        /// <para>The resource type. If left empty, all types are updated. You can specify multiple resource types separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>ACS::ECS::Instance</para>

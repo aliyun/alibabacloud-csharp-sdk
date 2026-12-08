@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class DescribeCheckDetailsRequest : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries to return on each page. The default value is 10.</para>
+        /// <para>The maximum number of entries to return on each page in a paged query. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token that is used to retrieve the next page of results. Set this parameter to the value of NextToken that is returned from the last API call. For more information about how to set this parameter, see the API description.</para>
+        /// <para>The query token. The value is the NextToken parameter value returned by the previous API call. For more information about how to configure the returned data for this operation, see the operation description above.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cae**********699</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string ResourceArn { get; set; }
 
         /// <summary>
-        /// <para>The unique ID of the data protection rule.</para>
+        /// <para>The unique identifier of the data protection rule. This parameter is optional. If you do not specify this parameter, the results are not filtered by rule.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rule-000***dav</para>

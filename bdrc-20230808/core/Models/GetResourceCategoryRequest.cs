@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
 {
     public class GetResourceCategoryRequest : TeaModel {
         /// <summary>
-        /// <para>Resource category ID.</para>
+        /// <para>The ID of the resource category.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

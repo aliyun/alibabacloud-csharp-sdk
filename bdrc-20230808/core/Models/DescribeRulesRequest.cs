@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether a next query token exists. Valid values: If NextToken is empty, no more results exist. If NextToken is returned, the value indicates the token for the next query.</para>
+        /// <para>The pagination token. Valid values: If NextToken is empty, no next query exists. If NextToken is returned, the value indicates the token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cae**********699</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The resource category ID.</para>
+        /// <para>The resource category ID. Filters the resource calculation results by the specified resource category. If this parameter is not specified, no filtering is applied. You can specify multiple resource category IDs separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>rc-000***123</para>
@@ -39,12 +39,15 @@ namespace AlibabaCloud.SDK.BDRC20230808.Models
         [Validation(Required=false)]
         public string ResourceCategoryId { get; set; }
 
+        /// <summary>
+        /// <para>The list of resource owner IDs, used in cross-account unified management. Filters the resource calculation results by the specified accounts. If this parameter is not specified, data of the current logon account is returned.</para>
+        /// </summary>
         [NameInMap("ResourceOwnerIds")]
         [Validation(Required=false)]
         public List<long?> ResourceOwnerIds { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the resource.</para>
+        /// <para>The region ID of the resource. Filters the resource calculation results by the specified region. If this parameter is not specified, no filtering is applied. You can specify multiple region IDs separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>

@@ -18,13 +18,10 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "BDRC";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
-            this._endpointMap = new Dictionary<string, string>
-            {
-                {"cn-shanghai-finance-1", "bdrc.cn-shanghai-finance-1.aliyuncs.com"},
-                {"cn-shanghai", "bdrc.cn-shanghai.aliyuncs.com"},
-                {"ap-southeast-1", "bdrc.ap-southeast-1.aliyuncs.com"},
-            };
             CheckConfig(config);
             this._endpoint = GetEndpoint("bdrc", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
         }
@@ -45,7 +42,125 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.</para>
+        /// <para>Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ArchiveAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ArchiveAgentSessionResponse
+        /// </returns>
+        public ArchiveAgentSessionResponse ArchiveAgentSessionWithOptions(string SessionId, ArchiveAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ArchiveAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/archive",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ArchiveAgentSessionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ArchiveAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ArchiveAgentSessionResponse
+        /// </returns>
+        public async Task<ArchiveAgentSessionResponse> ArchiveAgentSessionWithOptionsAsync(string SessionId, ArchiveAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ArchiveAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/archive",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ArchiveAgentSessionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ArchiveAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ArchiveAgentSessionResponse
+        /// </returns>
+        public ArchiveAgentSessionResponse ArchiveAgentSession(string SessionId, ArchiveAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ArchiveAgentSessionWithOptions(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Archives a specified session. After the session is archived, it becomes read-only. You can view historical events but cannot send messages or make modifications.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ArchiveAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ArchiveAgentSessionResponse
+        /// </returns>
+        public async Task<ArchiveAgentSessionResponse> ArchiveAgentSessionAsync(string SessionId, ArchiveAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ArchiveAgentSessionWithOptionsAsync(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -95,7 +210,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.</para>
+        /// <para>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -145,7 +260,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.</para>
+        /// <para>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -164,7 +279,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the data protection scoring requirements.</para>
+        /// <para>Checks data protection scoring rules. Calling this operation triggers an asynchronous task to check whether your resources meet the requirements of data protection scoring.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -183,7 +298,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shuts down the Backup and Disaster Recovery Center.</para>
+        /// <para>Closes the data disaster recovery center.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -219,7 +334,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shuts down the Backup and Disaster Recovery Center.</para>
+        /// <para>Closes the data disaster recovery center.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -255,7 +370,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shuts down the Backup and Disaster Recovery Center.</para>
+        /// <para>Closes the data disaster recovery center.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -270,7 +385,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shuts down the Backup and Disaster Recovery Center.</para>
+        /// <para>Closes the data disaster recovery center.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -281,6 +396,144 @@ namespace AlibabaCloud.SDK.BDRC20230808
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             Dictionary<string, string> headers = new Dictionary<string, string>(){};
             return await CloseBdrcServiceWithOptionsAsync(headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentSessionResponse
+        /// </returns>
+        public CreateAgentSessionResponse CreateAgentSessionWithOptions(CreateAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAgentSessionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentSessionResponse
+        /// </returns>
+        public async Task<CreateAgentSessionResponse> CreateAgentSessionWithOptionsAsync(CreateAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "CreateAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<CreateAgentSessionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentSessionResponse
+        /// </returns>
+        public CreateAgentSessionResponse CreateAgentSession(CreateAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return CreateAgentSessionWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Creates a Data Protection Expert agent session and returns the session ID. After the session is created, you can call SendAgentMessage to send messages.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// CreateAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// CreateAgentSessionResponse
+        /// </returns>
+        public async Task<CreateAgentSessionResponse> CreateAgentSessionAsync(CreateAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await CreateAgentSessionWithOptionsAsync(request, headers, runtime);
         }
 
         /// <term><b>Summary:</b></term>
@@ -613,6 +866,124 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>Deletes a specified session and its associated events and file resources. This operation is irreversible.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAgentSessionResponse
+        /// </returns>
+        public DeleteAgentSessionResponse DeleteAgentSessionWithOptions(string SessionId, DeleteAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAgentSessionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified session and its associated events and file resources. This operation is irreversible.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAgentSessionResponse
+        /// </returns>
+        public async Task<DeleteAgentSessionResponse> DeleteAgentSessionWithOptionsAsync(string SessionId, DeleteAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "DeleteAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId),
+                Method = "DELETE",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<DeleteAgentSessionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified session and its associated events and file resources. This operation is irreversible.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAgentSessionResponse
+        /// </returns>
+        public DeleteAgentSessionResponse DeleteAgentSession(string SessionId, DeleteAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return DeleteAgentSessionWithOptions(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Deletes a specified session and its associated events and file resources. This operation is irreversible.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// DeleteAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// DeleteAgentSessionResponse
+        /// </returns>
+        public async Task<DeleteAgentSessionResponse> DeleteAgentSessionAsync(string SessionId, DeleteAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await DeleteAgentSessionWithOptionsAsync(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Deletes a protection policy.</para>
         /// </summary>
         /// 
@@ -861,7 +1232,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the check results for data protection rules.</para>
+        /// <para>Queries the check results of data protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -919,7 +1290,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the check results for data protection rules.</para>
+        /// <para>Queries the check results of data protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -977,7 +1348,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the check results for data protection rules.</para>
+        /// <para>Queries the check results of data protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -996,7 +1367,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the check results for data protection rules.</para>
+        /// <para>Queries the check results of data protection rules.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1015,7 +1386,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on data redundancy types for a cloud service.</para>
+        /// <para>Queries statistics information on data redundancy types for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1075,7 +1446,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on data redundancy types for a cloud service.</para>
+        /// <para>Queries statistics information on data redundancy types for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1135,7 +1506,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on data redundancy types for a cloud service.</para>
+        /// <para>Queries statistics information on data redundancy types for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1154,7 +1525,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries statistics on data redundancy types for a cloud service.</para>
+        /// <para>Queries statistics information on data redundancy types for cloud services.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1339,12 +1710,12 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available regions.</para>
+        /// <para>Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。</para>
+        /// <para>BDRC is a centralized service. This operation is used for features that are related to specific regions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1384,12 +1755,12 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available regions.</para>
+        /// <para>Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。</para>
+        /// <para>BDRC is a centralized service. This operation is used for features that are related to specific regions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1429,12 +1800,12 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available regions.</para>
+        /// <para>Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。</para>
+        /// <para>BDRC is a centralized service. This operation is used for features that are related to specific regions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1453,12 +1824,12 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available regions.</para>
+        /// <para>Queries the list of regions. BDRC is a centralized service. This operation is used for features that are related to specific regions.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>BDRC本身是中心化的产品，接口用于部分与Region相关的功能使用。</para>
+        /// <para>BDRC is a centralized service. This operation is used for features that are related to specific regions.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1477,7 +1848,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query resources</para>
+        /// <para>Queries a list of resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1577,7 +1948,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query resources</para>
+        /// <para>Queries a list of resources.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1677,7 +2048,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query resources</para>
+        /// <para>Queries a list of resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1696,7 +2067,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Query resources</para>
+        /// <para>Queries a list of resources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1897,7 +2268,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an asynchronous task.</para>
+        /// <para>Queries the details of an asynchronous task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -1933,7 +2304,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an asynchronous task.</para>
+        /// <para>Queries the details of an asynchronous task.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -1969,7 +2340,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an asynchronous task.</para>
+        /// <para>Queries the details of an asynchronous task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -1984,7 +2355,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the details of an asynchronous task.</para>
+        /// <para>Queries the details of an asynchronous task.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -1999,7 +2370,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves asynchronous tasks.</para>
+        /// <para>Queries the list of asynchronous tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2057,7 +2428,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves asynchronous tasks.</para>
+        /// <para>Queries the list of asynchronous tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2115,7 +2486,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves asynchronous tasks.</para>
+        /// <para>Queries the list of asynchronous tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2134,7 +2505,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves asynchronous tasks.</para>
+        /// <para>Queries the list of asynchronous tasks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2153,7 +2524,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the most threatened resources.</para>
+        /// <para>Queries the list of resources with the most risks.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2213,7 +2584,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the most threatened resources.</para>
+        /// <para>Queries the list of resources with the most risks.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -2273,7 +2644,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the most threatened resources.</para>
+        /// <para>Queries the list of resources with the most risks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2292,7 +2663,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists the most threatened resources.</para>
+        /// <para>Queries the list of resources with the most risks.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2311,7 +2682,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the data protection score for a cloud service.</para>
+        /// <para>Disables the data protection scoring for a cloud service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2357,7 +2728,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the data protection score for a cloud service.</para>
+        /// <para>Disables the data protection scoring for a cloud service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2403,7 +2774,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the data protection score for a cloud service.</para>
+        /// <para>Disables the data protection scoring for a cloud service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2422,7 +2793,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the data protection score for a cloud service.</para>
+        /// <para>Disables the data protection scoring for a cloud service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2441,7 +2812,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the data protection score for a resource.</para>
+        /// <para>Disables the data protection scoring for a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2487,7 +2858,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the data protection score for a resource.</para>
+        /// <para>Disables the data protection scoring for a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2533,7 +2904,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the data protection score for a resource.</para>
+        /// <para>Disables the data protection scoring for a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2552,7 +2923,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the data protection score for a resource.</para>
+        /// <para>Disables the data protection scoring for a resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2571,7 +2942,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables data protection scoring for an Alibaba Cloud service.</para>
+        /// <para>Enables the data protection scoring for an Alibaba Cloud service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2617,7 +2988,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables data protection scoring for an Alibaba Cloud service.</para>
+        /// <para>Enables the data protection scoring for an Alibaba Cloud service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2663,7 +3034,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables data protection scoring for an Alibaba Cloud service.</para>
+        /// <para>Enables the data protection scoring for an Alibaba Cloud service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2682,7 +3053,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables data protection scoring for an Alibaba Cloud service.</para>
+        /// <para>Enables the data protection scoring for an Alibaba Cloud service.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2701,7 +3072,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables data protection scoring for a single resource.</para>
+        /// <para>Enables the data protection score for a single resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2747,7 +3118,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables data protection scoring for a single resource.</para>
+        /// <para>Enables the data protection score for a single resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2793,7 +3164,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables data protection scoring for a single resource.</para>
+        /// <para>Enables the data protection score for a single resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2812,7 +3183,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables data protection scoring for a single resource.</para>
+        /// <para>Enables the data protection score for a single resource.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2831,7 +3202,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>开启跨账号管理</para>
+        /// <para>Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2871,7 +3242,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>开启跨账号管理</para>
+        /// <para>Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2911,7 +3282,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>开启跨账号管理</para>
+        /// <para>Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2930,7 +3301,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>开启跨账号管理</para>
+        /// <para>Enables cross-account management. Only a BDRC delegated administrator can call this operation. This operation starts the trusted service on the resource directory side.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2949,7 +3320,373 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of the Backup and Disaster Recovery Center.</para>
+        /// <para>Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GenerateAgentFileDownloadLinkRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateAgentFileDownloadLinkResponse
+        /// </returns>
+        public GenerateAgentFileDownloadLinkResponse GenerateAgentFileDownloadLinkWithOptions(string FileId, GenerateAgentFileDownloadLinkRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
+            {
+                query["SessionId"] = request.SessionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GenerateAgentFileDownloadLink",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/files/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(FileId) + "/generate-download-link",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GenerateAgentFileDownloadLinkResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GenerateAgentFileDownloadLinkRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateAgentFileDownloadLinkResponse
+        /// </returns>
+        public async Task<GenerateAgentFileDownloadLinkResponse> GenerateAgentFileDownloadLinkWithOptionsAsync(string FileId, GenerateAgentFileDownloadLinkRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SessionId))
+            {
+                query["SessionId"] = request.SessionId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GenerateAgentFileDownloadLink",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/files/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(FileId) + "/generate-download-link",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GenerateAgentFileDownloadLinkResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GenerateAgentFileDownloadLinkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateAgentFileDownloadLinkResponse
+        /// </returns>
+        public GenerateAgentFileDownloadLinkResponse GenerateAgentFileDownloadLink(string FileId, GenerateAgentFileDownloadLinkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GenerateAgentFileDownloadLinkWithOptions(FileId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Generates a temporary download URL for a file generated in a session. You must regenerate the URL after it expires.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GenerateAgentFileDownloadLinkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GenerateAgentFileDownloadLinkResponse
+        /// </returns>
+        public async Task<GenerateAgentFileDownloadLinkResponse> GenerateAgentFileDownloadLinkAsync(string FileId, GenerateAgentFileDownloadLinkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GenerateAgentFileDownloadLinkWithOptionsAsync(FileId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentSessionResponse
+        /// </returns>
+        public GetAgentSessionResponse GetAgentSessionWithOptions(string SessionId, GetAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentSessionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentSessionResponse
+        /// </returns>
+        public async Task<GetAgentSessionResponse> GetAgentSessionWithOptionsAsync(string SessionId, GetAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId),
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetAgentSessionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentSessionResponse
+        /// </returns>
+        public GetAgentSessionResponse GetAgentSession(string SessionId, GetAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetAgentSessionWithOptions(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the details of a specified session, including the session title, creation time, last message time, and archiving time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetAgentSessionResponse
+        /// </returns>
+        public async Task<GetAgentSessionResponse> GetAgentSessionAsync(string SessionId, GetAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetAgentSessionWithOptionsAsync(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetBdrcAgentServiceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetBdrcAgentServiceResponse
+        /// </returns>
+        public GetBdrcAgentServiceResponse GetBdrcAgentServiceWithOptions(GetBdrcAgentServiceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetBdrcAgentService",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/service",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetBdrcAgentServiceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetBdrcAgentServiceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetBdrcAgentServiceResponse
+        /// </returns>
+        public async Task<GetBdrcAgentServiceResponse> GetBdrcAgentServiceWithOptionsAsync(GetBdrcAgentServiceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "GetBdrcAgentService",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/service",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<GetBdrcAgentServiceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetBdrcAgentServiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetBdrcAgentServiceResponse
+        /// </returns>
+        public GetBdrcAgentServiceResponse GetBdrcAgentService(GetBdrcAgentServiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return GetBdrcAgentServiceWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the activation status and activation time of the Data Protection Expert Agent service. If the service is not activated or is closed, the AgentServiceNotOpened error code is returned.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// GetBdrcAgentServiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// GetBdrcAgentServiceResponse
+        /// </returns>
+        public async Task<GetBdrcAgentServiceResponse> GetBdrcAgentServiceAsync(GetBdrcAgentServiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await GetBdrcAgentServiceWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status of the Data Disaster Recovery center.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -2985,7 +3722,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of the Backup and Disaster Recovery Center.</para>
+        /// <para>Queries the status of the Data Disaster Recovery center.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -3021,7 +3758,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of the Backup and Disaster Recovery Center.</para>
+        /// <para>Queries the status of the Data Disaster Recovery center.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3036,7 +3773,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of the Backup and Disaster Recovery Center.</para>
+        /// <para>Queries the status of the Data Disaster Recovery center.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -3417,7 +4154,547 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建跨账号纳管关系</para>
+        /// <para>Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// InterruptAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// InterruptAgentSessionResponse
+        /// </returns>
+        public InterruptAgentSessionResponse InterruptAgentSessionWithOptions(string SessionId, InterruptAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "InterruptAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/interrupt",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<InterruptAgentSessionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// InterruptAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// InterruptAgentSessionResponse
+        /// </returns>
+        public async Task<InterruptAgentSessionResponse> InterruptAgentSessionWithOptionsAsync(string SessionId, InterruptAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "InterruptAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/interrupt",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<InterruptAgentSessionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// InterruptAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// InterruptAgentSessionResponse
+        /// </returns>
+        public InterruptAgentSessionResponse InterruptAgentSession(string SessionId, InterruptAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return InterruptAgentSessionWithOptions(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Interrupts the task running in a specified session and returns the session to the idle state. Archived sessions cannot be interrupted.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// InterruptAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// InterruptAgentSessionResponse
+        /// </returns>
+        public async Task<InterruptAgentSessionResponse> InterruptAgentSessionAsync(string SessionId, InterruptAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await InterruptAgentSessionWithOptionsAsync(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentEventsResponse
+        /// </returns>
+        public ListAgentEventsResponse ListAgentEventsWithOptions(string SessionId, ListAgentEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Order))
+            {
+                query["Order"] = request.Order;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentEvents",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/events",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentEventsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentEventsResponse
+        /// </returns>
+        public async Task<ListAgentEventsResponse> ListAgentEventsWithOptionsAsync(string SessionId, ListAgentEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Order))
+            {
+                query["Order"] = request.Order;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentEvents",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/events",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentEventsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentEventsResponse
+        /// </returns>
+        public ListAgentEventsResponse ListAgentEvents(string SessionId, ListAgentEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListAgentEventsWithOptions(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the events of a specified session. By default, events are returned in ascending order of processing time. You can use the Order parameter to specify the sort order.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentEventsResponse
+        /// </returns>
+        public async Task<ListAgentEventsResponse> ListAgentEventsAsync(string SessionId, ListAgentEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListAgentEventsWithOptionsAsync(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentSessionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentSessionsResponse
+        /// </returns>
+        public ListAgentSessionsResponse ListAgentSessionsWithOptions(ListAgentSessionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentSessions",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentSessionsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentSessionsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentSessionsResponse
+        /// </returns>
+        public async Task<ListAgentSessionsResponse> ListAgentSessionsWithOptionsAsync(ListAgentSessionsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentSessions",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentSessionsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentSessionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentSessionsResponse
+        /// </returns>
+        public ListAgentSessionsResponse ListAgentSessions(ListAgentSessionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListAgentSessionsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to list the sessions created by the current caller, sorted in descending order by creation time.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentSessionsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentSessionsResponse
+        /// </returns>
+        public async Task<ListAgentSessionsResponse> ListAgentSessionsAsync(ListAgentSessionsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListAgentSessionsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentSkillsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentSkillsResponse
+        /// </returns>
+        public ListAgentSkillsResponse ListAgentSkillsWithOptions(ListAgentSkillsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentSkills",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/skills",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentSkillsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentSkillsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentSkillsResponse
+        /// </returns>
+        public async Task<ListAgentSkillsResponse> ListAgentSkillsWithOptionsAsync(ListAgentSkillsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.MaxResults))
+            {
+                query["MaxResults"] = request.MaxResults;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NextToken))
+            {
+                query["NextToken"] = request.NextToken;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ListAgentSkills",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/skills",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ListAgentSkillsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentSkillsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentSkillsResponse
+        /// </returns>
+        public ListAgentSkillsResponse ListAgentSkills(ListAgentSkillsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return ListAgentSkillsWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Performs a paging query to retrieve the list of available skills for the Data Protection Expert agent.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// ListAgentSkillsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ListAgentSkillsResponse
+        /// </returns>
+        public async Task<ListAgentSkillsResponse> ListAgentSkillsAsync(ListAgentSkillsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await ListAgentSkillsWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the list of cross-account management relationships.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3483,7 +4760,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建跨账号纳管关系</para>
+        /// <para>Queries the list of cross-account management relationships.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3549,7 +4826,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建跨账号纳管关系</para>
+        /// <para>Queries the list of cross-account management relationships.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3568,7 +4845,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建跨账号纳管关系</para>
+        /// <para>Queries the list of cross-account management relationships.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3911,7 +5188,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the application history of the protection policy.</para>
+        /// <para>Retrieves the application history of a protection policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3977,7 +5254,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the application history of the protection policy.</para>
+        /// <para>Retrieves the application history of a protection policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4043,7 +5320,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the application history of the protection policy.</para>
+        /// <para>Retrieves the application history of a protection policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4062,7 +5339,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the application history of the protection policy.</para>
+        /// <para>Retrieves the application history of a protection policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4081,7 +5358,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of resource categories.</para>
+        /// <para>Retrieves the list of resource categories.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4135,7 +5412,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of resource categories.</para>
+        /// <para>Retrieves the list of resource categories.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4189,7 +5466,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of resource categories.</para>
+        /// <para>Retrieves the list of resource categories.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4208,7 +5485,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of resource categories.</para>
+        /// <para>Retrieves the list of resource categories.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4227,7 +5504,125 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the Backup and Disaster Recovery Center.</para>
+        /// <para>Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OpenBdrcAgentServiceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OpenBdrcAgentServiceResponse
+        /// </returns>
+        public OpenBdrcAgentServiceResponse OpenBdrcAgentServiceWithOptions(OpenBdrcAgentServiceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OpenBdrcAgentService",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/service/open",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OpenBdrcAgentServiceResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OpenBdrcAgentServiceRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// OpenBdrcAgentServiceResponse
+        /// </returns>
+        public async Task<OpenBdrcAgentServiceResponse> OpenBdrcAgentServiceWithOptionsAsync(OpenBdrcAgentServiceRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "OpenBdrcAgentService",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/service/open",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<OpenBdrcAgentServiceResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OpenBdrcAgentServiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OpenBdrcAgentServiceResponse
+        /// </returns>
+        public OpenBdrcAgentServiceResponse OpenBdrcAgentService(OpenBdrcAgentServiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return OpenBdrcAgentServiceWithOptions(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Activates the Data Protection Expert Agent service. The service is activated directly without placing an order. If the service is already activated, repeated calls still return a success response to ensure idempotence.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// OpenBdrcAgentServiceRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// OpenBdrcAgentServiceResponse
+        /// </returns>
+        public async Task<OpenBdrcAgentServiceResponse> OpenBdrcAgentServiceAsync(OpenBdrcAgentServiceRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await OpenBdrcAgentServiceWithOptionsAsync(request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Enables the data disaster recovery center.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4263,7 +5658,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the Backup and Disaster Recovery Center.</para>
+        /// <para>Enables the data disaster recovery center.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -4299,7 +5694,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the Backup and Disaster Recovery Center.</para>
+        /// <para>Enables the data disaster recovery center.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4314,7 +5709,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables the Backup and Disaster Recovery Center.</para>
+        /// <para>Enables the data disaster recovery center.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -4329,7 +5724,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>预检查资源数量</para>
+        /// <para>Prechecks the resource count.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4385,7 +5780,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>预检查资源数量</para>
+        /// <para>Prechecks the resource count.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4441,7 +5836,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>预检查资源数量</para>
+        /// <para>Prechecks the resource count.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4460,7 +5855,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>预检查资源数量</para>
+        /// <para>Prechecks the resource count.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4479,7 +5874,551 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新跨账号纳管关系</para>
+        /// <para>Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendAgentMessageRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendAgentMessageResponse
+        /// </returns>
+        public SendAgentMessageResponse SendAgentMessageWithOptions(string SessionId, SendAgentMessageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Message))
+            {
+                body["Message"] = request.Message;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SendAgentMessage",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/send-message",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SendAgentMessageResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendAgentMessageRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendAgentMessageResponse
+        /// </returns>
+        public async Task<SendAgentMessageResponse> SendAgentMessageWithOptionsAsync(string SessionId, SendAgentMessageRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Message))
+            {
+                body["Message"] = request.Message;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SendAgentMessage",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/send-message",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SendAgentMessageResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendAgentMessageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendAgentMessageResponse
+        /// </returns>
+        public SendAgentMessageResponse SendAgentMessage(string SessionId, SendAgentMessageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SendAgentMessageWithOptions(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Sends a user message to a specified session, triggers asynchronous processing by the agent, and returns the event ID of the user message. You can receive agent replies in real time by calling StreamAgentEvents or query them by calling ListAgentEvents.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SendAgentMessageRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SendAgentMessageResponse
+        /// </returns>
+        public async Task<SendAgentMessageResponse> SendAgentMessageAsync(string SessionId, SendAgentMessageRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SendAgentMessageWithOptionsAsync(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StreamAgentEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// StreamAgentEventsResponse
+        /// </returns>
+        public StreamAgentEventsResponse StreamAgentEventsWithOptions(string SessionId, StreamAgentEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastEventId))
+            {
+                query["LastEventId"] = request.LastEventId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "StreamAgentEvents",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/events/stream",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<StreamAgentEventsResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StreamAgentEventsRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// StreamAgentEventsResponse
+        /// </returns>
+        public async Task<StreamAgentEventsResponse> StreamAgentEventsWithOptionsAsync(string SessionId, StreamAgentEventsRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.LastEventId))
+            {
+                query["LastEventId"] = request.LastEventId;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "StreamAgentEvents",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/events/stream",
+                Method = "GET",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "json",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<StreamAgentEventsResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StreamAgentEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// StreamAgentEventsResponse
+        /// </returns>
+        public StreamAgentEventsResponse StreamAgentEvents(string SessionId, StreamAgentEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return StreamAgentEventsWithOptions(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Receives events for a specified session in real time over Server-Sent Events (SSE) (text/event-stream). If the connection is interrupted, you can resume the stream from the breakpoint by recalling the operation with the ID of the last received event (LastEventId).</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// StreamAgentEventsRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// StreamAgentEventsResponse
+        /// </returns>
+        public async Task<StreamAgentEventsResponse> StreamAgentEventsAsync(string SessionId, StreamAgentEventsRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await StreamAgentEventsWithOptionsAsync(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitAgentToolResultRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitAgentToolResultResponse
+        /// </returns>
+        public SubmitAgentToolResultResponse SubmitAgentToolResultWithOptions(string SessionId, SubmitAgentToolResultRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                body["Content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomToolUseId))
+            {
+                body["CustomToolUseId"] = request.CustomToolUseId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsError))
+            {
+                body["IsError"] = request.IsError;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitAgentToolResult",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/submit-tool-result",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitAgentToolResultResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitAgentToolResultRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitAgentToolResultResponse
+        /// </returns>
+        public async Task<SubmitAgentToolResultResponse> SubmitAgentToolResultWithOptionsAsync(string SessionId, SubmitAgentToolResultRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                body["Content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.CustomToolUseId))
+            {
+                body["CustomToolUseId"] = request.CustomToolUseId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsError))
+            {
+                body["IsError"] = request.IsError;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "SubmitAgentToolResult",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId) + "/submit-tool-result",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<SubmitAgentToolResultResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitAgentToolResultRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitAgentToolResultResponse
+        /// </returns>
+        public SubmitAgentToolResultResponse SubmitAgentToolResult(string SessionId, SubmitAgentToolResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return SubmitAgentToolResultWithOptions(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Submits the execute result of a custom tool (such as a follow-up card) to recover a session that is waiting for a response. The corresponding tool calling invoke must still be waiting for a response. Otherwise, a fault is returned.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// SubmitAgentToolResultRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// SubmitAgentToolResultResponse
+        /// </returns>
+        public async Task<SubmitAgentToolResultResponse> SubmitAgentToolResultAsync(string SessionId, SubmitAgentToolResultRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await SubmitAgentToolResultWithOptionsAsync(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAgentSessionResponse
+        /// </returns>
+        public UpdateAgentSessionResponse UpdateAgentSessionWithOptions(string SessionId, UpdateAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId),
+                Method = "PATCH",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAgentSessionResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAgentSessionRequest
+        /// </param>
+        /// <param name="headers">
+        /// map
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAgentSessionResponse
+        /// </returns>
+        public async Task<UpdateAgentSessionResponse> UpdateAgentSessionWithOptionsAsync(string SessionId, UpdateAgentSessionRequest request, Dictionary<string, string> headers, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
+            {
+                body["ClientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Title))
+            {
+                body["Title"] = request.Title;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Headers = headers,
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "UpdateAgentSession",
+                Version = "2023-08-08",
+                Protocol = "HTTPS",
+                Pathname = "/api/v1/agent/sessions/" + AlibabaCloud.OpenApiUtil.Client.GetEncodeParam(SessionId),
+                Method = "PATCH",
+                AuthType = "AK",
+                Style = "ROA",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<UpdateAgentSessionResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAgentSessionResponse
+        /// </returns>
+        public UpdateAgentSessionResponse UpdateAgentSession(string SessionId, UpdateAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return UpdateAgentSessionWithOptions(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Modifies the title of a specified session. The title can be up to 128 characters in length. Archived sessions are read-only and cannot be modified.</para>
+        /// </summary>
+        /// 
+        /// <param name="request">
+        /// UpdateAgentSessionRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// UpdateAgentSessionResponse
+        /// </returns>
+        public async Task<UpdateAgentSessionResponse> UpdateAgentSessionAsync(string SessionId, UpdateAgentSessionRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            Dictionary<string, string> headers = new Dictionary<string, string>(){};
+            return await UpdateAgentSessionWithOptionsAsync(SessionId, request, headers, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4539,7 +6478,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新跨账号纳管关系</para>
+        /// <para>Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4599,7 +6538,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新跨账号纳管关系</para>
+        /// <para>Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4618,7 +6557,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>更新跨账号纳管关系</para>
+        /// <para>Incrementally updates cross-account management relationships. Only BDRC delegated administrators can call this operation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4811,7 +6750,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a resource category.</para>
+        /// <para>Updates a resource categorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4865,7 +6804,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a resource category.</para>
+        /// <para>Updates a resource categorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4919,7 +6858,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a resource category.</para>
+        /// <para>Updates a resource categorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4938,7 +6877,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a resource category.</para>
+        /// <para>Updates a resource categorization.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4957,7 +6896,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.</para>
+        /// <para>Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5003,7 +6942,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.</para>
+        /// <para>Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5049,7 +6988,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.</para>
+        /// <para>Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5068,7 +7007,7 @@ namespace AlibabaCloud.SDK.BDRC20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the resource list. When you call this operation, an asynchronous task is triggered to update your resource list and data protection score.</para>
+        /// <para>Updates the resources. After you call this operation, an asynchronous task is triggered to update your resources and data protection score.</para>
         /// </summary>
         /// 
         /// <param name="request">
