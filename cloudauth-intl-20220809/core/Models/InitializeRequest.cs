@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <list type="bullet">
         /// <item><description><para>N: Not required. This is the default value.</para>
         /// </description></item>
-        /// <item><description><para>Y: A video of the user\&quot;s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.</para>
+        /// <item><description><para>Y: A video of the user&quot;s face scanning process (a 1 to 2-second video file) is captured during the authentication process and returned through the query API.</para>
         /// </description></item>
         /// </list>
         /// <remarks>
@@ -420,7 +420,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <para>The MetaInfo environment parameter, which must be obtained through the client SDK.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;bioMetaInfo\&quot;:\&quot;4.1.0:2916352,0\&quot;,\&quot;deviceType\&quot;:\&quot;web\&quot;,\&quot;ua\&quot;:\&quot;Mozilla/5.0 (Macintosh</para>
+        /// <para>{&quot;bioMetaInfo&quot;:&quot;4.1.0:2916352,0&quot;,&quot;deviceType&quot;:&quot;web&quot;,&quot;ua&quot;:&quot;Mozilla/5.0 (Macintosh</para>
         /// </summary>
         [NameInMap("MetaInfo")]
         [Validation(Required=false)]

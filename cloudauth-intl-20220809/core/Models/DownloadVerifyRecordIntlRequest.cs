@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// <para>The parameters for the export and download query task.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;productCode\&quot;:\&quot;FACE_LIVENESS\&quot;,\&quot;startDs\&quot;:\&quot;20251121\&quot;,\&quot;endDs\&quot;:\&quot;20251128\&quot;,\&quot;language\&quot;:\&quot;en\&quot;}</para>
+        /// <para>{&quot;productCode&quot;:&quot;FACE_LIVENESS&quot;,&quot;startDs&quot;:&quot;20251121&quot;,&quot;endDs&quot;:&quot;20251128&quot;,&quot;language&quot;:&quot;en&quot;}</para>
         /// </summary>
         [NameInMap("Param")]
         [Validation(Required=false)]

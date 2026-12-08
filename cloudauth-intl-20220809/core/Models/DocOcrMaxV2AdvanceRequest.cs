@@ -17,8 +17,8 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809.Models
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><b>Applicable ID document types</b>: Chinese resident identity card (CHN01001) and Chinese mainland driver\&quot;s license (CHN02001).</description></item>
-        /// <item><description><b>Data transmission statement</b>: Enabling this parameter indicates that you agree to transmit the user\&quot;s name and ID document number to an authoritative data source in the Chinese mainland for consistency verification.</description></item>
+        /// <item><description><b>Applicable ID document types</b>: Chinese resident identity card (CHN01001) and Chinese mainland driver&quot;s license (CHN02001).</description></item>
+        /// <item><description><b>Data transmission statement</b>: Enabling this parameter indicates that you agree to transmit the user&quot;s name and ID document number to an authoritative data source in the Chinese mainland for consistency verification.</description></item>
         /// <item><description><b>Performance impact</b>: After this parameter is enabled, the API response time increases by about 1 to 2 seconds. Adjust the timeout settings accordingly.</description></item>
         /// </list>
         /// </remarks>
