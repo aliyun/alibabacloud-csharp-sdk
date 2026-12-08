@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public DescribePlaybooksResponseBodyPage Page { get; set; }
         public class DescribePlaybooksResponseBodyPage : TeaModel {
             /// <summary>
-            /// <para>The page number of the returned page.</para>
+            /// <para>The page number of the current page in a paginated query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per page.</para>
+            /// <para>The number of entries per page in a paginated query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries that match the query.</para>
+            /// <para>The total number of entries returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -58,9 +58,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             /// <summary>
             /// <para>The status of the playbook. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>1</b>: The playbook is enabled.</para>
+            /// <item><description><para><b>1</b>: Enabled.</para>
             /// </description></item>
-            /// <item><description><para><b>0</b>: The playbook is disabled.</para>
+            /// <item><description><para><b>0</b>: Disabled.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The time when the playbook was created. This value is a 13-digit timestamp.</para>
+            /// <para>The creation time of the playbook. Format: 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683526277415</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public long? GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The time when the playbook was modified.</para>
+            /// <para>The modification time of the playbook.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1681396398000</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string GmtModified { get; set; }
 
             /// <summary>
-            /// <para>The last time the playbook was run. This value is a 13-digit timestamp.</para>
+            /// <para>The last execution time of the playbook. Format: 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1683526277415</para>
@@ -124,10 +124,8 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             /// <summary>
             /// <para>The type of the playbook. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>preset</b>: predefined playbook.</para>
-            /// </description></item>
-            /// <item><description><para><b>user</b>: custom playbook.</para>
-            /// </description></item>
+            /// <item><description><b>preset</b>: predefined playbook.</description></item>
+            /// <item><description><b>user</b>: custom playbook.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -138,24 +136,16 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string OwnType { get; set; }
 
             /// <summary>
-            /// <para>The trigger type of the playbook. Valid values:</para>
+            /// <para>The playbook trigger type. Default value: <b>query all</b>. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>template-incident</b>: security event.</para>
-            /// </description></item>
-            /// <item><description><para><b>template-ip</b>: IP entity.</para>
-            /// </description></item>
-            /// <item><description><para><b>template-file</b>: file entity.</para>
-            /// </description></item>
-            /// <item><description><para><b>template-process</b>: process entity.</para>
-            /// </description></item>
-            /// <item><description><para><b>template-alert</b>: security alert.</para>
-            /// </description></item>
-            /// <item><description><para><b>template-domain</b>: domain name entity.</para>
-            /// </description></item>
-            /// <item><description><para><b>template-container</b>: container entity.</para>
-            /// </description></item>
-            /// <item><description><para><b>template-host</b>: host entity.</para>
-            /// </description></item>
+            /// <item><description><b>template-incident</b>: security incident.</description></item>
+            /// <item><description><b>template-ip</b>: IP entity.</description></item>
+            /// <item><description><b>template-file</b>: file entity.</description></item>
+            /// <item><description><b>template-process</b>: process entity.</description></item>
+            /// <item><description><b>template-alert</b>: security alert.</description></item>
+            /// <item><description><b>template-domain</b>: domain entity.</description></item>
+            /// <item><description><b>template-container</b>: container entity.</description></item>
+            /// <item><description><b>template-host</b>: host entity.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -176,7 +166,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string PlaybookUuid { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user to which the playbook belongs.</para>
+            /// <para>The ID of the user to whom the playbook belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123456</para>
@@ -188,7 +178,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         }
 
         /// <summary>
-        /// <para>The request ID. This ID is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
+        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use it to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>138B5AB7-<b><b>-5814-87A3-E3E</b></b>F207E</para>

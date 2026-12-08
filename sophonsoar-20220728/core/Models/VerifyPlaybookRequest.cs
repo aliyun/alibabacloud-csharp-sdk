@@ -12,7 +12,8 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The UUID of the playbook.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</para>
+        /// <para>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.
+        /// Note: You must specify at least one of PlaybookUuid and TaskFlow. You can call the DescribePlaybooks operation to obtain a valid PlaybookUuid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

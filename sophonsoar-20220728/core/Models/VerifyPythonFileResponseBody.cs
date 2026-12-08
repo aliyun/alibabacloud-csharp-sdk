@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             /// <para>The error message for the code.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>undefined name \&quot;ab\&quot;</para>
+            /// <para>undefined name &quot;ab&quot;</para>
             /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]

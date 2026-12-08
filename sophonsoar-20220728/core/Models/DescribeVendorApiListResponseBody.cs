@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class DescribeVendorApiListResponseBody : TeaModel {
         /// <summary>
-        /// <para>Product information.</para>
+        /// <para>The product information.</para>
         /// </summary>
         [NameInMap("ApiList")]
         [Validation(Required=false)]
         public List<DescribeVendorApiListResponseBodyApiList> ApiList { get; set; }
         public class DescribeVendorApiListResponseBodyApiList : TeaModel {
             /// <summary>
-            /// <para>Advanced configuration for the API.</para>
+            /// <para>The advanced configuration of the API.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string AdvanceConfig { get; set; }
 
             /// <summary>
-            /// <para>The name of the vendor\&quot;s API.</para>
+            /// <para>The API name of the vendor.</para>
             /// 
             /// <b>Example:</b>
             /// <para>VerifyMobile</para>
@@ -39,7 +39,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string ApiName { get; set; }
 
             /// <summary>
-            /// <para>The version number of the API.</para>
+            /// <para>The API version.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-08-01</para>
@@ -49,12 +49,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string ApiVersion { get; set; }
 
             /// <summary>
-            /// <para>Request methods: </para>
+            /// <para>The request method. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>POST</b>: POST request method. </description></item>
-            /// <item><description><b>GET</b>: GET request method. </description></item>
-            /// <item><description><b>PUT</b>: PUT request method. </description></item>
-            /// <item><description><b>DELETE</b>: DELETE request method.</description></item>
+            /// <item><description><b>POST</b>: POST.</description></item>
+            /// <item><description><b>GET</b>: GET.</description></item>
+            /// <item><description><b>PUT</b>: PUT.</description></item>
+            /// <item><description><b>DELETE</b>: DELETE.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string Method { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether advanced configuration is included.</para>
+            /// <para>Indicates whether advanced configuration is included. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public bool? NeedAdvanceConfig { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether pagination is needed.</para>
+            /// <para>Indicates whether pagination is required. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Yes.</description></item>
             /// <item><description><b>false</b>: No.</description></item>
@@ -93,17 +93,17 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public bool? NeedPageInfo { get; set; }
 
             /// <summary>
-            /// <para>Information displayed on the page.</para>
+            /// <para>The page display information.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;Count\&quot;: 10, \&quot;TotalCount\&quot;: 23, \&quot;PageSize\&quot;: 10, \&quot;CurrentPage\&quot;: 1}</para>
+            /// <para>{&quot;Count&quot;: 10, &quot;TotalCount&quot;: 23, &quot;PageSize&quot;: 10, &quot;CurrentPage&quot;: 1}</para>
             /// </summary>
             [NameInMap("PageInfo")]
             [Validation(Required=false)]
             public string PageInfo { get; set; }
 
             /// <summary>
-            /// <para>Interface request parameter configuration information.</para>
+            /// <para>The request parameter configuration of the API.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[
@@ -121,9 +121,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string Parameter { get; set; }
 
             /// <summary>
-            /// <para>Vendor\&quot;s product identifier:</para>
+            /// <para>The product code of the vendor. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>waf</b>: Web Application Firewall.</description></item>
+            /// <item><description><b>waf</b>: Web Application Firewall (WAF).</description></item>
             /// <item><description><b>cfw</b>: Cloud Firewall.</description></item>
             /// </list>
             /// 
@@ -135,7 +135,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string ProductCode { get; set; }
 
             /// <summary>
-            /// <para>Default domain of the product.</para>
+            /// <para>The default domain name of the product.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cfw.xxx.com</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string ProductDomain { get; set; }
 
             /// <summary>
-            /// <para>Product name.</para>
+            /// <para>The product name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>waf</para>
@@ -155,10 +155,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string ProductName { get; set; }
 
             /// <summary>
-            /// <para>Request protocol. Values:</para>
+            /// <para>The request protocol. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>http</b>: HTTP request protocol.</description></item>
-            /// <item><description><b>https</b>: HTTPS request protocol.</description></item>
+            /// <item><description><b>http</b>: HTTP.</description></item>
+            /// <item><description><b>https</b>: HTTPS.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -169,10 +169,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string Protocol { get; set; }
 
             /// <summary>
-            /// <para>Vendor code:</para>
+            /// <para>The vendor code. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>Tencent</b>: Tencent.</description></item>
-            /// <item><description><b>HUAWEICLOUD</b>: Huawei.</description></item>
+            /// <item><description><b>HUAWEICLOUD:</b> Huawei.</description></item>
             /// <item><description><b>Azure</b>: Microsoft Azure.</description></item>
             /// <item><description><b>AWS</b>: Amazon Web Services.</description></item>
             /// <item><description><b>Chaitin</b>: Chaitin.</description></item>
@@ -188,14 +188,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         }
 
         /// <summary>
-        /// <para>Pagination query information.</para>
+        /// <para>The pagination information.</para>
         /// </summary>
         [NameInMap("Page")]
         [Validation(Required=false)]
         public DescribeVendorApiListResponseBodyPage Page { get; set; }
         public class DescribeVendorApiListResponseBodyPage : TeaModel {
             /// <summary>
-            /// <para>The current page number in the pagination query.</para>
+            /// <para>The page number of the current page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public long? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of items displayed per page in the pagination query.</para>
+            /// <para>The number of entries per page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>Total number of items.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         }
 
         /// <summary>
-        /// <para>The ID of this call request, which is a unique identifier generated by Alibaba Cloud for the request, and can be used to troubleshoot and locate issues.</para>
+        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E7698CFB-****-5840-8EC9-691B86729E94</para>

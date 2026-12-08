@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class TriggerSophonPlaybookRequest : TeaModel {
         /// <summary>
-        /// <para>The idempotency token.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-426614174000</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The name of the command that you want to trigger.</para>
+        /// <para>The name of the command to trigger.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeSophonCommands~~">DescribeSophonCommands</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeSophonCommands~~">DescribeSophonCommands</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string InputParams { get; set; }
 
         /// <summary>
-        /// <para>The custom ID of the task. If you do not specify this parameter when triggering a playbook, a random ID is generated. This ID is used for troubleshooting.</para>
+        /// <para>The custom ID of the business. If you do not specify this parameter when triggering a playbook, a random ID is generated for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>f916b93e-e814-459f-9662-xxxxxxxxxx</para>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The UUID of the playbook.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain the value of this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

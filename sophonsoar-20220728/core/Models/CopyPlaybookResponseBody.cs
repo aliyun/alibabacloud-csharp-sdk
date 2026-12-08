@@ -10,17 +10,20 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class CopyPlaybookResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response parameters.</para>
+        /// <para>The returned result information.
+        /// In actual calls, the Data object typically returns only the PlaybookUuid field. The other fields (DisplayName, OwnType, Active, LastRuntime, Permission, GmtCreate, GmtModified, HistoryMd5, SuccNum, FailNum, FailRate, InputParams, OutputParams, Description, LogicReleaseTaskflowMd5, PlaybookStatus, TenantId) may not be returned.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public CopyPlaybookResponseBodyData Data { get; set; }
         public class CopyPlaybookResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The status of the playbook. Valid values:</para>
+            /// <para>The enabled status of the playbook. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: enabled.</description></item>
-            /// <item><description>0: disabled.</description></item>
+            /// <item><description><para>1: The playbook is enabled.</para>
+            /// </description></item>
+            /// <item><description><para>0: The playbook is disabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +44,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The name of the new playbook.</para>
+            /// <para>The name of the copied playbook.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11111</para>
@@ -51,7 +54,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string DisplayName { get; set; }
 
             /// <summary>
-            /// <para>The number of playbook execution failures.</para>
+            /// <para>The number of failed executions of the playbook.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -61,7 +64,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? FailNum { get; set; }
 
             /// <summary>
-            /// <para>The failure rate of playbook execution.</para>
+            /// <para>The execution failure rate of the playbook.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.5</para>
@@ -71,7 +74,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public double? FailRate { get; set; }
 
             /// <summary>
-            /// <para>The time when the playbook was created. The value is a 13-digit timestamp.</para>
+            /// <para>The creation time of the playbook. Format: 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1655951601000</para>
@@ -81,7 +84,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public long? GmtCreate { get; set; }
 
             /// <summary>
-            /// <para>The time when the playbook was modified. The value is a 13-digit timestamp.</para>
+            /// <para>The modification time of the playbook. Format: 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1638270967000</para>
@@ -104,14 +107,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             /// <para>The input parameters of the playbook.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[{\&quot;name\&quot;:\&quot;1\&quot;,\&quot;dataType\&quot;:\&quot;String\&quot;,\&quot;required\&quot;:false,\&quot;isArray\&quot;:false,\&quot;example\&quot;:\&quot;\&quot;,\&quot;description\&quot;:\&quot;\&quot;,\&quot;id\&quot;:0,\&quot;typeName\&quot;:\&quot;String\&quot;,\&quot;dataClass\&quot;:\&quot;normal\&quot;}]</para>
+            /// <para>[{&quot;name&quot;:&quot;1&quot;,&quot;dataType&quot;:&quot;String&quot;,&quot;required&quot;:false,&quot;isArray&quot;:false,&quot;example&quot;:&quot;&quot;,&quot;description&quot;:&quot;&quot;,&quot;id&quot;:0,&quot;typeName&quot;:&quot;String&quot;,&quot;dataClass&quot;:&quot;normal&quot;}]</para>
             /// </summary>
             [NameInMap("InputParams")]
             [Validation(Required=false)]
             public string InputParams { get; set; }
 
             /// <summary>
-            /// <para>The time when the playbook was last run. The value is a 13-digit timestamp.</para>
+            /// <para>The last execution time of the playbook. Format: 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1725258397847</para>
@@ -121,7 +124,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public long? LastRuntime { get; set; }
 
             /// <summary>
-            /// <para>The online version MD5 of the playbook.</para>
+            /// <para>The MD5 hash of the published version of the playbook.</para>
             /// 
             /// <b>Example:</b>
             /// <para>037046****1b00c4717963818ccbf2xx</para>
@@ -143,8 +146,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             /// <summary>
             /// <para>The type of the playbook. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>preset: predefined playbook.</description></item>
-            /// <item><description>user: custom playbook.</description></item>
+            /// <item><description><para>preset: predefined playbook.</para>
+            /// </description></item>
+            /// <item><description><para>user: custom playbook.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -155,10 +160,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string OwnType { get; set; }
 
             /// <summary>
-            /// <para>The permission to operate the playbook. Valid values:</para>
+            /// <para>The operation permission of the playbook. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: view.</description></item>
-            /// <item><description>2: edit.</description></item>
+            /// <item><description><para>1: not editable, view only.</para>
+            /// </description></item>
+            /// <item><description><para>2: editable.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -179,7 +186,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? PlaybookStatus { get; set; }
 
             /// <summary>
-            /// <para>The UUID of the new playbook.</para>
+            /// <para>The UUID of the copied playbook.</para>
             /// 
             /// <b>Example:</b>
             /// <para>9e38111e-9794-4784-9ca8-xxxxxxx</para>
@@ -189,7 +196,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string PlaybookUuid { get; set; }
 
             /// <summary>
-            /// <para>The number of successful playbook executions.</para>
+            /// <para>The number of successful executions of the playbook.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -199,7 +206,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? SuccNum { get; set; }
 
             /// <summary>
-            /// <para>The ID of the user to which the playbook belongs.</para>
+            /// <para>The user ID to which the playbook belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>13760*****8718726</para>
@@ -218,7 +225,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public CopyPlaybookResponseBodyPage Page { get; set; }
         public class CopyPlaybookResponseBodyPage : TeaModel {
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the current page in a paginated query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -228,7 +235,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of entries per page in a paginated query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -238,7 +245,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -250,7 +257,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use it to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2EC05B06-<b><b>-5F3E-</b></b>-3B1FAD76087A</para>

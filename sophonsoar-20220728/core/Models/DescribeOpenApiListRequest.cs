@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class DescribeOpenApiListRequest : TeaModel {
         /// <summary>
-        /// <para>The API name.</para>
+        /// <para>The name of the API.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DescribePopApiItemList</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ApiName { get; set; }
 
         /// <summary>
-        /// <para>The API version number.</para>
+        /// <para>The version number of the API.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> API to get this parameter.</para>
+        /// <para>Call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -34,12 +34,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ApiVersion { get; set; }
 
         /// <summary>
-        /// <para>The language type for requests and responses. The default value is <b>zh</b>. Values:</para>
+        /// <para>The language type for requests and responses. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,7 +48,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The POP CODE of the Alibaba Cloud product API.</para>
+        /// <para>The POP code of the Alibaba Cloud product API.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +59,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string PopCode { get; set; }
 
         /// <summary>
-        /// <para>The user ID of the member whose perspective the administrator switches to.</para>
+        /// <para>The user ID used when an administrator switches to the perspective of another member.</para>
         /// 
         /// <b>Example:</b>
         /// <para>137602xxx8718726</para>
@@ -71,12 +69,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? RoleFor { get; set; }
 
         /// <summary>
-        /// <para>The view type. The default is 0. Values:</para>
+        /// <para>The view type. Default value: 0. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: Current Alibaba Cloud account view.</para>
-        /// </description></item>
-        /// <item><description><para>1: View of all accounts under the enterprise.</para>
-        /// </description></item>
+        /// <item><description>0: the view of the current Alibaba Cloud account.</description></item>
+        /// <item><description>1: the view of all accounts within the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

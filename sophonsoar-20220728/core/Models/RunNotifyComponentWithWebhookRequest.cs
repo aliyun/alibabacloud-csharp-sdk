@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class RunNotifyComponentWithWebhookRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the playbook action.</para>
+        /// <para>The action name of the playbook.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ActionName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the resource. This parameter is deprecated and no longer used.</para>
+        /// <para>The resource instance ID. This parameter is deprecated and no longer used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string AssetId { get; set; }
 
         /// <summary>
-        /// <para>The name of the playbook component.</para>
+        /// <para>The component name of the playbook.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ComponentName { get; set; }
 
         /// <summary>
-        /// <para>The content of the message sent by the webhook of the DingTalk group robot.</para>
+        /// <para>The message body sent by the DingTalk group robot webhook.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -67,12 +67,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Valid values:</para>
+        /// <para>The language type for the request and response messages. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b> (default): Chinese.</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English.</para>
-        /// </description></item>
+        /// <item><description><b>zh</b> (default): Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -83,14 +81,11 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The message type of the webhook. Valid values:</para>
+        /// <para>The webhook message type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>text</para>
-        /// </description></item>
-        /// <item><description><para>markdown</para>
-        /// </description></item>
-        /// <item><description><para>actionCard</para>
-        /// </description></item>
+        /// <item><description>text</description></item>
+        /// <item><description>markdown</description></item>
+        /// <item><description>actionCard</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -102,7 +97,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string MsgType { get; set; }
 
         /// <summary>
-        /// <para>The name of the playbook node.</para>
+        /// <para>The node name of the playbook.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -115,7 +110,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The UUID of the playbook.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/3000306.html">DescribePlaybooks</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/3000306.html">DescribePlaybooks</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -127,7 +122,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string PlaybookUuid { get; set; }
 
         /// <summary>
-        /// <para>The UID of the member that the administrator wants to switch to.</para>
+        /// <para>The user ID of the member whose perspective the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>126339xxxx805497</para>
@@ -139,10 +134,8 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0 (default): the view of the current Alibaba Cloud account.</para>
-        /// </description></item>
-        /// <item><description><para>1: the view of all accounts that belong to the enterprise.</para>
-        /// </description></item>
+        /// <item><description>0 (default): the view of the current Alibaba Cloud account.</description></item>
+        /// <item><description>1: the view of all accounts within the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -153,7 +146,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string RoleType { get; set; }
 
         /// <summary>
-        /// <para>The secret key for the webhook of the DingTalk group robot. This parameter is deprecated and no longer used.</para>
+        /// <para>The DingTalk group robot webhook message secret. This parameter is deprecated and no longer used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SECc1<em><b><b>e157b32b380f</b></b></em>***bb8c70e1a67a22072</para>
@@ -163,11 +156,11 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Secret { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the DingTalk robots. Obtain the IDs on the robot management page in Message Center.</para>
+        /// <para>The collection of robot IDs configured on the Message Center - Robot Receiving Management page. Currently, only DingTalk robot type is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;10651\&quot;]</para>
+        /// <para>[&quot;10651&quot;]</para>
         /// </summary>
         [NameInMap("Webhook")]
         [Validation(Required=false)]

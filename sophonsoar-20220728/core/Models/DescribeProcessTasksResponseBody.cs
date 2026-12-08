@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class DescribeProcessTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The pagination information.</para>
+        /// <para>The information displayed on the page.</para>
         /// </summary>
         [NameInMap("Page")]
         [Validation(Required=false)]
         public DescribeProcessTasksResponseBodyPage Page { get; set; }
         public class DescribeProcessTasksResponseBodyPage : TeaModel {
             /// <summary>
-            /// <para>The current page number in the paging query.</para>
+            /// <para>The current page number for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries returned per page in the paging query.</para>
+            /// <para>The number of entries per page for paging in a paged query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of queried entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -49,14 +49,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         }
 
         /// <summary>
-        /// <para>The list of disposal tasks.</para>
+        /// <para>The list of remediation tasks.</para>
         /// </summary>
         [NameInMap("ProcessTasks")]
         [Validation(Required=false)]
         public List<DescribeProcessTasksResponseBodyProcessTasks> ProcessTasks { get; set; }
         public class DescribeProcessTasksResponseBodyProcessTasks : TeaModel {
             /// <summary>
-            /// <para>The Alibaba Cloud account ID that submitted the disposal task.</para>
+            /// <para>The ID of the Alibaba Cloud account that submitted the remediation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123xxxx355</para>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string Creator { get; set; }
 
             /// <summary>
-            /// <para>The name of the disposed entity.</para>
+            /// <para>The name of the remediated entity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.1.1.x</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string EntityName { get; set; }
 
             /// <summary>
-            /// <para>The type of the disposed entity.</para>
+            /// <para>The type of the remediated entity.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ip</para>
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string ErrMsg { get; set; }
 
             /// <summary>
-            /// <para>The error tip.</para>
+            /// <para>The error hint.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Verify that the input parameters of the components are correct</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string EventUuid { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the disposal task. Format: 13-digit timestamp.</para>
+            /// <para>The creation time of the remediation task. The value is a 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1700031183572</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public long? GmtCreateMillis { get; set; }
 
             /// <summary>
-            /// <para>The modification time of the disposal task. Format: 13-digit timestamp.</para>
+            /// <para>The modification time of the remediation task. The value is a 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1700031183572</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public long? GmtModifiedMillis { get; set; }
 
             /// <summary>
-            /// <para>The input parameters of the disposal task.</para>
+            /// <para>The input parameters of the remediation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;groupuuid&quot;:&quot;c6a9b1df-f4ac-4078-bef4-99xxxxxx&quot;}</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string InputParams { get; set; }
 
             /// <summary>
-            /// <para>The ID of the associated strategy.</para>
+            /// <para>The ID of the associated policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>92af3c79-1754-4646-9366-9ddbd1e45536_****</para>
@@ -176,7 +176,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string ProcessStrategyUuid { get; set; }
 
             /// <summary>
-            /// <para>The time when the disposal task was dispatched. Format: 13-digit timestamp.</para>
+            /// <para>The dispatch time of the remediation task. The value is a 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1700031183572</para>
@@ -186,7 +186,20 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public long? ProcessTime { get; set; }
 
             /// <summary>
-            /// <para>The unblocking time of the disposal task. Format: 13-digit timestamp.</para>
+            /// <para>The registered protection configuration for the current disposal task. The value is a JSON object string. After parsing, the corresponding location field is retrieved based on the Type. This field is empty if no registered location information is available.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;Type&quot;:&quot;WAF_RULE&quot;,&quot;RuleId&quot;:&quot;24676384&quot;}</para>
+            /// 
+            /// <b>if can be null:</b>
+            /// <c>true</c>
+            /// </summary>
+            [NameInMap("ProtectionConfig")]
+            [Validation(Required=false)]
+            public string ProtectionConfig { get; set; }
+
+            /// <summary>
+            /// <para>The unblocking time of the remediation task. The value is a 13-digit timestamp.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1700031183572</para>
@@ -206,7 +219,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string ReqUuid { get; set; }
 
             /// <summary>
-            /// <para>The scene code of the disposal task.</para>
+            /// <para>The code of the scenario for the remediation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>event_xxx_whole_process</para>
@@ -216,7 +229,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string SceneCode { get; set; }
 
             /// <summary>
-            /// <para>The scene name of the disposal task.</para>
+            /// <para>The name of the scenario for the remediation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>waf_whole_process</para>
@@ -226,7 +239,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string SceneName { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud account ID for the disposal.</para>
+            /// <para>The ID of the Alibaba Cloud account for the response task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123xxxxx234</para>
@@ -236,7 +249,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string Scope { get; set; }
 
             /// <summary>
-            /// <para>The submission source of the disposal task.</para>
+            /// <para>The submission source of the remediation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>system</para>
@@ -246,7 +259,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the disposal task.</para>
+            /// <para>The unique identifier of the remediation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>150xxxxxxxxx95066</para>
@@ -256,7 +269,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string TaskId { get; set; }
 
             /// <summary>
-            /// <para>The status of the disposal task.</para>
+            /// <para>The status of the remediation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11</para>
@@ -266,13 +279,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? TaskStatus { get; set; }
 
             /// <summary>
-            /// <para>The trigger source of the disposal task. Valid values:</para>
+            /// <para>The trigger source of the response task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>system</b>: Triggered by manual event disposal.</description></item>
-            /// <item><description><b>custom</b>: Triggered by an automatic response rule based on an event.</description></item>
-            /// <item><description><b>custom_alert</b>: Triggered by an automatic response rule based on an alert.</description></item>
-            /// <item><description><b>soar-manual</b>: Triggered by manually invoking a SOAR playbook.</description></item>
-            /// <item><description><b>soar-mdr</b>: Triggered by the Managed Security Service.</description></item>
+            /// <item><description><b>system</b>: Triggered by manual event response.</description></item>
+            /// <item><description><b>custom</b>: Triggered by an event based on an automatic response rule.</description></item>
+            /// <item><description><b>custom_alert</b>: Triggered by an alert based on an automatic response rule.</description></item>
+            /// <item><description><b>soar-manual</b>: Triggered by manually calling a playbook in SOAR.</description></item>
+            /// <item><description><b>soar-mdr</b>: Triggered by Managed Security Service.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -283,7 +296,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string TriggerSource { get; set; }
 
             /// <summary>
-            /// <para>The code of the cloud product associated with the disposal task.</para>
+            /// <para>The code of the cloud service associated with the remediation task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>WAF</para>
@@ -295,7 +308,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         }
 
         /// <summary>
-        /// <para>The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.</para>
+        /// <para>The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E7698CFB-4E1C-5840-8EC9-691B86729E94</para>

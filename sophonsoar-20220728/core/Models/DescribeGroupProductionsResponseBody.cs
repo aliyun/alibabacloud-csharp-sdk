@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class DescribeGroupProductionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the groups.</para>
+        /// <para>The result dataset returned.</para>
         /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public List<DescribeGroupProductionsResponseBodyData> Data { get; set; }
         public class DescribeGroupProductionsResponseBodyData : TeaModel {
             /// <summary>
-            /// <para>The name of the cloud service.</para>
+            /// <para>The cloud product name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Database</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The information about the cloud services.</para>
+            /// <para>The collection of product information.</para>
             /// </summary>
             [NameInMap("Productions")]
             [Validation(Required=false)]
             public List<DescribeGroupProductionsResponseBodyDataProductions> Productions { get; set; }
             public class DescribeGroupProductionsResponseBodyDataProductions : TeaModel {
                 /// <summary>
-                /// <para>The code of the cloud service.</para>
+                /// <para>The cloud product code.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Rds</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
                 public string Code { get; set; }
 
                 /// <summary>
-                /// <para>The default requested domain name.</para>
+                /// <para>The default request domain name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rds.aliyuncs.com</para>
@@ -64,34 +64,34 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
                 public string DefaultVersion { get; set; }
 
                 /// <summary>
-                /// <para>The description of the cloud service.</para>
+                /// <para>The description of the cloud product.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>ApsaraDB</para>
+                /// <para>Cloud Database</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
-                /// <para>The requested domain names.</para>
+                /// <para>All domain names.</para>
                 /// </summary>
                 [NameInMap("FullDomains")]
                 [Validation(Required=false)]
                 public List<string> FullDomains { get; set; }
 
                 /// <summary>
-                /// <para>The name of the group.</para>
+                /// <para>The group name.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>ApsaraDB</para>
+                /// <para>Cloud Database</para>
                 /// </summary>
                 [NameInMap("Group")]
                 [Validation(Required=false)]
                 public string Group { get; set; }
 
                 /// <summary>
-                /// <para>The name of the cloud service.</para>
+                /// <para>The cloud product name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ApsaraDB RDS</para>
@@ -101,14 +101,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The RAM policies of the cloud service.</para>
+                /// <para>The RAM policy collection of the product.</para>
                 /// </summary>
                 [NameInMap("PolicyList")]
                 [Validation(Required=false)]
                 public List<DescribeGroupProductionsResponseBodyDataProductionsPolicyList> PolicyList { get; set; }
                 public class DescribeGroupProductionsResponseBodyDataProductionsPolicyList : TeaModel {
                     /// <summary>
-                    /// <para>The name of the RAM policy.</para>
+                    /// <para>The RAM policy name.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AliyunRAMReadOnlyAccess</para>
@@ -118,14 +118,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
                     public string PolicyName { get; set; }
 
                     /// <summary>
-                    /// <para>The type of the RAM policy. Valid values:</para>
+                    /// <para>The RAM policy type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>All</b>: permissions.</description></item>
-                    /// <item><description><b>Read-only</b>: permissions.</description></item>
+                    /// <item><description>Full permissions</description></item>
+                    /// <item><description>Read-only permissions</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>Read-only permission</para>
+                    /// <para>Read-only permissions</para>
                     /// </summary>
                     [NameInMap("Type")]
                     [Validation(Required=false)]
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
                 }
 
                 /// <summary>
-                /// <para>The Resource Access Management (RAM) code of the POP to which the resource belongs.</para>
+                /// <para>The RAM code of the POP service to which the resource belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>rds</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
                 public string RamCode { get; set; }
 
                 /// <summary>
-                /// <para>The short name of the cloud service.</para>
+                /// <para>The short name of the cloud product.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>RDS</para>
@@ -154,7 +154,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
                 public string ShortName { get; set; }
 
                 /// <summary>
-                /// <para>The information source of the cloud service.</para>
+                /// <para>The information source of the product.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>next</para>
@@ -164,7 +164,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
                 public string Source { get; set; }
 
                 /// <summary>
-                /// <para>The API versions.</para>
+                /// <para>The collection of API versions.</para>
                 /// </summary>
                 [NameInMap("Versions")]
                 [Validation(Required=false)]
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public DescribeGroupProductionsResponseBodyPage Page { get; set; }
         public class DescribeGroupProductionsResponseBodyPage : TeaModel {
             /// <summary>
-            /// <para>The page number.</para>
+            /// <para>The page number of the current page in a paginated query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -192,7 +192,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             public int? PageNumber { get; set; }
 
             /// <summary>
-            /// <para>The number of entries per page.</para>
+            /// <para>The number of entries per page in a paginated query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -214,7 +214,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The request ID generated by Alibaba Cloud for this request. You can use it to troubleshoot and locate issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>358E012F-B516-599D-9Exxx-A1A361CDE615</para>

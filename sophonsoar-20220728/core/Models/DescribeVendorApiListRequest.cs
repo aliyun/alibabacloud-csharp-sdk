@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class DescribeVendorApiListRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the Alibaba Cloud product interface, supporting fuzzy search.</para>
+        /// <para>The name of the Alibaba Cloud product API. Fuzzy search is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AddAssetCleanConfig</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ApiName { get; set; }
 
         /// <summary>
-        /// <para>Keyword.</para>
+        /// <para>The keyword.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Create</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string KeyWord { get; set; }
 
         /// <summary>
-        /// <para>The current page number for pagination. The default value is 1.</para>
+        /// <para>The page number of the current page. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of items per page when displaying paginated results. The default is 10.</para>
+        /// <para>The number of entries per page. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -50,9 +50,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? PageSize { get; set; }
 
         /// <summary>
-        /// <para>Vendor\&quot;s product identifier:</para>
+        /// <para>The product code of the vendor. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>waf</b>: Web Application Firewall.</description></item>
+        /// <item><description><b>waf</b>: Web Application Firewall (WAF).</description></item>
         /// <item><description><b>cfw</b>: Cloud Firewall.</description></item>
         /// </list>
         /// 
@@ -64,10 +64,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ProductCode { get; set; }
 
         /// <summary>
-        /// <para>Vendor code:</para>
+        /// <para>The vendor code. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Tencent</b>: Tencent.</description></item>
-        /// <item><description><b>HUAWEICLOUD</b>: Huawei.</description></item>
+        /// <item><description><b>HUAWEICLOUD:</b> Huawei.</description></item>
         /// <item><description><b>Azure</b>: Microsoft Azure.</description></item>
         /// <item><description><b>AWS</b>: Amazon Web Services.</description></item>
         /// <item><description><b>Chaitin</b>: Chaitin.</description></item>

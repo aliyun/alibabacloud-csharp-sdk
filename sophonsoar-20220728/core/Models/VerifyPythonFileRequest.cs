@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <para>import logging
         /// def execute (params):
         ///   success=True
-        ///   message=\&quot;OK\&quot;
+        ///   message=&quot;OK&quot;
         ///   data=[]
         ///   return (success,message,data)</para>
         /// </summary>

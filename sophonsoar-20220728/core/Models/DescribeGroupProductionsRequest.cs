@@ -10,10 +10,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class DescribeGroupProductionsRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the content within the response. Valid values:</para>
+        /// <para>The language type of the received message. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b> (default)</description></item>
-        /// <item><description><b>en</b></description></item>
+        /// <item><description><b>zh</b> (default): Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who switches from the current view to the destination view by using the management account.</para>
+        /// <para>The user ID used when an administrator switches to the perspective of another member.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11824150xxx50980</para>
@@ -34,10 +34,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? RoleFor { get; set; }
 
         /// <summary>
-        /// <para>The type of the view. Valid values:</para>
+        /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b>  (default): the view of the current Alibaba Cloud account.</description></item>
-        /// <item><description><b>1</b>: the view of all accounts for the enterprise.</description></item>
+        /// <item><description>0 (default): the view of the current Alibaba Cloud account.</description></item>
+        /// <item><description>1: the view of all accounts within the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

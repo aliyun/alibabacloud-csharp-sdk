@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The status of the playbook. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>1</b>: The playbook is enabled.</para>
-        /// </description></item>
-        /// <item><description><para><b>0</b>: The playbook is disabled.</para>
-        /// </description></item>
+        /// <item><description><b>1</b>: Enabled.</description></item>
+        /// <item><description><b>0</b>: Disabled.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,7 +24,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public int? Active { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. This value is a 13-digit timestamp.</para>
+        /// <para>The end time of the query. Format: 13-digit timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1683858064361</para>
@@ -36,12 +34,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? EndMillis { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and response. Default value: <b>zh</b>. Valid values:</para>
+        /// <para>The language type of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese.</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English.</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -64,10 +60,8 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The sort order. Default value: <b>desc</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>desc</b>: descending.</para>
-        /// </description></item>
-        /// <item><description><para><b>asc</b>: ascending.</para>
-        /// </description></item>
+        /// <item><description><b>desc</b>: descending order.</description></item>
+        /// <item><description><b>asc</b>: ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -80,10 +74,8 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The type of the playbook. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>preset</b>: predefined playbook.</para>
-        /// </description></item>
-        /// <item><description><para><b>user</b>: custom playbook.</para>
-        /// </description></item>
+        /// <item><description><b>preset</b>: predefined playbook.</description></item>
+        /// <item><description><b>user</b>: custom playbook.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -94,7 +86,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string OwnType { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. Default value: 1.</para>
+        /// <para>The page number from which to start displaying query results. Default value: 1, which indicates that results are displayed starting from page 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -104,9 +96,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: 20. If you leave this parameter empty, 10 entries are returned by default.</para>
+        /// <para>The maximum number of entries per page in a paginated query. The default number of entries per page is 20. If the PageSize parameter is left empty, 10 entries are returned by default.</para>
         /// <remarks>
-        /// <para>Specify a value for this parameter.</para>
+        /// <para>Do not leave PageSize empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -117,26 +109,17 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The trigger type of the playbook. If you do not specify this parameter, playbooks of all trigger types are queried. Valid values:</para>
+        /// <para>The playbook trigger type. Default value: <b>query all</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>template-incident</b>: security event.</para>
-        /// </description></item>
-        /// <item><description><para><b>template-ip</b>: IP entity.</para>
-        /// </description></item>
-        /// <item><description><para><b>template-file</b>: file entity.</para>
-        /// </description></item>
-        /// <item><description><para><b>template-process</b>: process entity.</para>
-        /// </description></item>
-        /// <item><description><para><b>template-alert</b>: security alert.</para>
-        /// </description></item>
-        /// <item><description><para><b>template-domain</b>: domain name entity.</para>
-        /// </description></item>
-        /// <item><description><para><b>template-container</b>: container entity.</para>
-        /// </description></item>
-        /// <item><description><para><b>template-host</b>: host entity.</para>
-        /// </description></item>
-        /// <item><description><para><b>template-custom</b>: custom.</para>
-        /// </description></item>
+        /// <item><description><b>template-incident</b>: security incident.</description></item>
+        /// <item><description><b>template-ip</b>: IP entity.</description></item>
+        /// <item><description><b>template-file</b>: file entity.</description></item>
+        /// <item><description><b>template-process</b>: process entity.</description></item>
+        /// <item><description><b>template-alert</b>: security alert.</description></item>
+        /// <item><description><b>template-domain</b>: domain entity.</description></item>
+        /// <item><description><b>template-container</b>: container entity.</description></item>
+        /// <item><description><b>template-host</b>: host entity.</description></item>
+        /// <item><description><b>template-custom</b>: custom.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -149,7 +132,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The UUID of the playbook.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~CreatePlaybook~~">CreatePlaybook</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~CreatePlaybook~~">CreatePlaybook</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -160,7 +143,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string PlaybookUuid { get; set; }
 
         /// <summary>
-        /// <para>A comma-separated list of playbook UUIDs. You can specify up to 100 UUIDs.</para>
+        /// <para>The collection of playbook UUIDs. A maximum of 100 UUIDs are supported. Separate multiple UUIDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>8baa6cff-319e-4ede-97bc-1xxxxxx,8rrt6cff-319e-4ede-97bc-1xxxxxx</para>
@@ -170,12 +153,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string PlaybookUuids { get; set; }
 
         /// <summary>
-        /// <para>The field to sort by. Default value: <b>1</b>. Valid values:</para>
+        /// <para>The sorting basis. Default value: <b>1</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>1</b>: last modification time.</para>
-        /// </description></item>
-        /// <item><description><para><b>2</b>: last running time.</para>
-        /// </description></item>
+        /// <item><description><b>1</b>: last modified time.</description></item>
+        /// <item><description><b>2</b>: last execution time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -186,7 +167,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public int? Sort { get; set; }
 
         /// <summary>
-        /// <para>The start of the time range to query. This value is a 13-digit timestamp.</para>
+        /// <para>The start time of the query. Format: 13-digit timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1683526277415</para>

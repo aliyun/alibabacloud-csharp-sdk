@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class RunNotifyComponentWithMessageCenterRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the playbook action.</para>
+        /// <para>The action name of the playbook.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ActionName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who receives the message.</para>
+        /// <para>The user ID of the message recipient.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Aliuid { get; set; }
 
         /// <summary>
-        /// <para>The ID of the asset. This parameter is deprecated.</para>
+        /// <para><b>[Deprecated]</b> The resource instance ID. This parameter is deprecated and no longer used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -42,14 +42,14 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string AssetId { get; set; }
 
         /// <summary>
-        /// <para>A collection of channel types. If you do not specify this parameter, messages are sent through all channels by default.</para>
+        /// <para>The list of channel types. If this parameter is not specified, messages are sent through all channels configured for the message event. By default, this parameter is left empty.</para>
         /// </summary>
         [NameInMap("ChannelTypeList")]
         [Validation(Required=false)]
         public List<string> ChannelTypeList { get; set; }
 
         /// <summary>
-        /// <para>The name of the playbook component.</para>
+        /// <para>The component name of the playbook.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -60,14 +60,11 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ComponentName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the message event in Message Center. Valid values:</para>
+        /// <para>The message event ID. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>yundun_soar_incident_generate: An event is generated.</para>
-        /// </description></item>
-        /// <item><description><para>yundun_soar_alert_generate: An alert is generated.</para>
-        /// </description></item>
-        /// <item><description><para>yundun_soar_incident_update: An event is updated.</para>
-        /// </description></item>
+        /// <item><description>yundun_soar_incident_generate: incident generation</description></item>
+        /// <item><description>yundun_soar_alert_generate: alert generation</description></item>
+        /// <item><description>yundun_soar_incident_update: incident update</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -79,12 +76,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string EventId { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. Valid values:</para>
+        /// <para>The language type for the request and response messages. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b> (default): Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b> (default): Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -95,7 +90,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The name of the playbook node.</para>
+        /// <para>The node name of the playbook.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -106,14 +101,11 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string NodeName { get; set; }
 
         /// <summary>
-        /// <para>The template parameters for the message event.</para>
+        /// <para>The template parameters of the message event.</para>
         /// <list type="bullet">
-        /// <item><description><para>Event generation: aliyunUID, incidentName, incidentID, startTime</para>
-        /// </description></item>
-        /// <item><description><para>Alert generation: aliyunUID, alertName, alertID, startTime</para>
-        /// </description></item>
-        /// <item><description><para>Event update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level</para>
-        /// </description></item>
+        /// <item><description>Incident generation: aliyunUID, incidentName, incidentID, startTime</description></item>
+        /// <item><description>Alert generation: aliyunUID, alertName, alertID, startTime</description></item>
+        /// <item><description>Incident update: aliyunUID, incidentName, incidentID, startTime, endTime, status, level</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -126,7 +118,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The UUID of the playbook.</para>
         /// <remarks>
-        /// <para>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain the value of this parameter.</para>
+        /// <para>You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -138,7 +130,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string PlaybookUuid { get; set; }
 
         /// <summary>
-        /// <para>The user ID of the member. This parameter is used when an administrator calls the operation on behalf of a member.</para>
+        /// <para>The user ID of the member to which the administrator switches the view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1467894xxx733152</para>
@@ -150,10 +142,8 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <summary>
         /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0 (default): The view of the current Alibaba Cloud account.</para>
-        /// </description></item>
-        /// <item><description><para>1: The view of all accounts that belong to the enterprise.</para>
-        /// </description></item>
+        /// <item><description>0 (default): the view of the current Alibaba Cloud account.</description></item>
+        /// <item><description>1: the view of all accounts within the enterprise.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

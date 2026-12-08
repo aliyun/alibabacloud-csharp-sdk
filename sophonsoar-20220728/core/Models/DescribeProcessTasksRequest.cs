@@ -9,12 +9,18 @@ using Tea;
 namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class DescribeProcessTasksRequest : TeaModel {
+        /// <summary>
+        /// <para>The alert ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>48091706570****</para>
+        /// </summary>
         [NameInMap("AlertId")]
         [Validation(Required=false)]
         public string AlertId { get; set; }
 
         /// <summary>
-        /// <para>The sort direction. Valid values:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>desc</b>: Descending (default).</description></item>
         /// <item><description><b>asc</b>: Ascending.</description></item>
@@ -28,7 +34,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Direction { get; set; }
 
         /// <summary>
-        /// <para>The name of the entity to be disposed.</para>
+        /// <para>The name of the entity.</para>
         /// 
         /// <b>Example:</b>
         /// <para>127.0.0.1</para>
@@ -38,11 +44,11 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string EntityName { get; set; }
 
         /// <summary>
-        /// <para>The type of the entity to be disposed. Valid values:</para>
+        /// <para>The type of the entity. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ip</b>: IP address entity.</description></item>
-        /// <item><description><b>file</b>: File entity.</description></item>
-        /// <item><description><b>process</b>: Process entity.</description></item>
+        /// <item><description><b>ip</b>: IP address.</description></item>
+        /// <item><description><b>file</b>: File.</description></item>
+        /// <item><description><b>process</b>: Process.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -72,14 +78,20 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         [Validation(Required=false)]
         public string EventUuid { get; set; }
 
+        /// <summary>
+        /// <para>The UUID of the workflow task execution record.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>550e8400-e29b-41d4-a716-4466***0000</para>
+        /// </summary>
         [NameInMap("ExecuteUuid")]
         [Validation(Required=false)]
         public string ExecuteUuid { get; set; }
 
         /// <summary>
-        /// <para>The field used to sort the results.</para>
+        /// <para>The field by which to sort the results.</para>
         /// <remarks>
-        /// <para>You can obtain the sort field from the response of this operation.</para>
+        /// <para>You can obtain the field name from the response of the relevant operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -90,7 +102,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string OrderField { get; set; }
 
         /// <summary>
-        /// <para>The page number of the page to return. Default value: 1, which indicates the first page.</para>
+        /// <para>The page number of the page to return. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -100,9 +112,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return on each page for paging queries. Default value: 20. If the PageSize parameter is left empty, 10 entries are returned by default.</para>
+        /// <para>The maximum number of entries to return on each page in a paged query. The default number of entries per page is 20. If this parameter is left empty, 10 entries are returned by default during paging.</para>
         /// <remarks>
-        /// <para>Do not leave PageSize empty.</para>
+        /// <para>Do not leave this parameter empty.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -113,7 +125,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The fuzzy match content. This parameter queries the entity, disposal scene, and disposal parameter fields.</para>
+        /// <para>Specifies the keyword for fuzzy match. The system searches entities, response scenarios, and response parameter fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>12.x.x.x</para>
@@ -123,7 +135,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ParamContent { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query range for the disposal time. Format: 13-digit timestamp.</para>
+        /// <para>The end time of the query for the response time. The value is a 13-digit timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1700031183572</para>
@@ -133,7 +145,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? ProcessActionEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query range for the disposal time. Format: 13-digit timestamp.</para>
+        /// <para>The start time of the query for the response time. The value is a 13-digit timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1700031183572</para>
@@ -143,7 +155,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? ProcessActionStart { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query range for the unblocking time. Format: 13-digit timestamp.</para>
+        /// <para>The end time of the query for the unblocking time. The value is a 13-digit timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1700031183572</para>
@@ -153,7 +165,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? ProcessRemoveEnd { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query range for the unblocking time. Format: 13-digit timestamp.</para>
+        /// <para>The start time of the query for the unblocking time. The value is a 13-digit timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1700031183572</para>
@@ -163,9 +175,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? ProcessRemoveStart { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the disposal strategy.</para>
+        /// <para>The UUID of the response strategy.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2584440.html">ListDisposeStrategy</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/2584440.html">ListDisposeStrategy</a> operation to query this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -176,7 +188,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ProcessStrategyUuid { get; set; }
 
         /// <summary>
-        /// <para>The trigger ID of the playbook.</para>
+        /// <para>The ID of the playbook trigger.</para>
         /// 
         /// <b>Example:</b>
         /// <para>b73d0b08-f1bd-4e8f-967a-8e2982c9****</para>
@@ -185,14 +197,20 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         [Validation(Required=false)]
         public string ReqUuid { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the response rule.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>my-test-rule</para>
+        /// </summary>
         [NameInMap("ResponseRuleId")]
         [Validation(Required=false)]
         public string ResponseRuleId { get; set; }
 
         /// <summary>
-        /// <para>The scene code of the disposal task.</para>
+        /// <para>The scenario code of the response task.</para>
         /// <remarks>
-        /// <para>You can call the <a href="~~DescribeEnumItems~~">DescribeEnumItems</a> operation to obtain this parameter.</para>
+        /// <para>You can call the <a href="~~DescribeEnumItems~~">DescribeEnumItems</a> operation to query this parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -203,7 +221,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string SceneCode { get; set; }
 
         /// <summary>
-        /// <para>The Alibaba Cloud account ID for the disposal.</para>
+        /// <para>The ID of the Alibaba Cloud account for the response task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>125xxxxx9870</para>
@@ -213,13 +231,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Scope { get; set; }
 
         /// <summary>
-        /// <para>The trigger source of the disposal task, in array string format. Valid values:</para>
+        /// <para>The trigger sources of the response tasks. The value is a string array. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>system</b>: Triggered by manual event disposal.</description></item>
-        /// <item><description><b>custom</b>: Triggered by an automatic response rule based on an event.</description></item>
-        /// <item><description><b>custom_alert</b>: Triggered by an automatic response rule based on an alert.</description></item>
-        /// <item><description><b>soar-manual</b>: Triggered by manually invoking a SOAR playbook.</description></item>
-        /// <item><description><b>soar-mdr</b>: Triggered by the Managed Security Service.</description></item>
+        /// <item><description><b>system</b>: Triggered by manual event response.</description></item>
+        /// <item><description><b>custom</b>: Triggered by an event based on an automatic response rule.</description></item>
+        /// <item><description><b>custom_alert</b>: Triggered by an alert based on an automatic response rule.</description></item>
+        /// <item><description><b>soar-manual</b>: Triggered by manually calling a playbook in SOAR.</description></item>
+        /// <item><description><b>soar-mdr</b>: Triggered by Managed Security Service.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -230,9 +248,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The unique identifier of the disposal task.</para>
+        /// <para>The unique identifier of the response task.</para>
         /// <remarks>
-        /// <para>This parameter is used to query a specific task. You can obtain the value from the response of this operation.</para>
+        /// <para>This parameter is used to query a specific task. You can obtain the value from the response of the relevant operation.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -243,17 +261,17 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string TaskId { get; set; }
 
         /// <summary>
-        /// <para>The status list of the disposal task, in data string format. Valid values:</para>
+        /// <para>The statuses of the response tasks. The value is a string. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>11</b>: Disposing.</description></item>
+        /// <item><description><b>11</b>: Processing.</description></item>
         /// <item><description><b>21</b>: Blocking.</description></item>
         /// <item><description><b>22</b>: Isolating.</description></item>
-        /// <item><description><b>23</b>: Ended.</description></item>
+        /// <item><description><b>23</b>: Completed.</description></item>
         /// <item><description><b>24</b>: Whitelisted.</description></item>
-        /// <item><description><b>20</b>: Succeeded.</description></item>
+        /// <item><description><b>20</b>: Successful.</description></item>
         /// <item><description><b>90</b>: Failed.</description></item>
         /// <item><description><b>91</b>: Unblocking failed.</description></item>
-        /// <item><description><b>92</b>: Unisolation failed.</description></item>
+        /// <item><description><b>92</b>: De-isolation failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -264,13 +282,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string TaskStatus { get; set; }
 
         /// <summary>
-        /// <para>The trigger source of the disposal task. Valid values:</para>
+        /// <para>The trigger source of the response task. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>system</b>: Triggered by manual event disposal.</description></item>
-        /// <item><description><b>custom</b>: Triggered by an automatic response rule based on an event.</description></item>
-        /// <item><description><b>custom_alert</b>: Triggered by an automatic response rule based on an alert.</description></item>
-        /// <item><description><b>soar-manual</b>: Triggered by manually invoking a SOAR playbook.</description></item>
-        /// <item><description><b>soar-mdr</b>: Triggered by the Managed Security Service.</description></item>
+        /// <item><description><b>system</b>: Triggered by manual event response.</description></item>
+        /// <item><description><b>custom</b>: Triggered by an event based on an automatic response rule.</description></item>
+        /// <item><description><b>custom_alert</b>: Triggered by an alert based on an automatic response rule.</description></item>
+        /// <item><description><b>soar-manual</b>: Triggered by manually calling a playbook in SOAR.</description></item>
+        /// <item><description><b>soar-mdr</b>: Triggered by Managed Security Service.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -281,9 +299,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string TriggerSource { get; set; }
 
         /// <summary>
-        /// <para>The cloud product associated with the disposal task, in data string format. Valid values:</para>
+        /// <para>The cloud service associated with the response tasks. The value is a string. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>WAF</b>: Web Application Firewall.</description></item>
+        /// <item><description><b>WAF</b>: Web Application Firewall (WAF).</description></item>
         /// <item><description><b>CFW</b>: Cloud Firewall.</description></item>
         /// <item><description><b>Aegis</b>: Security Center.</description></item>
         /// </list>

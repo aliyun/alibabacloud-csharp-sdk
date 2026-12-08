@@ -26,10 +26,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the playbook.</para>
-        /// <remarks>
-        /// <para>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The UUID of the playbook. You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -53,10 +50,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Record { get; set; }
 
         /// <summary>
-        /// <para>The XML configuration of the playbook.</para>
-        /// <remarks>
-        /// <para>Call the <a href="~~DescribePlaybook~~">DescribePlaybook</a> operation to obtain this configuration.</para>
-        /// </remarks>
+        /// <para>The XML configuration of the playbook. You can call the <a href="~~DescribePlaybook~~">DescribePlaybook</a> operation to obtain this configuration.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

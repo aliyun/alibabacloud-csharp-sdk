@@ -31,10 +31,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The language of the content within the request and the response. Valid values:</para>
+        /// <para>The language type for the request and response messages. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese (default).</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><para><b>zh</b> (default): Chinese.</para>
+        /// </description></item>
+        /// <item><description><para><b>en</b>: English.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,10 +47,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The release version of the playbook that you want to copy. Default value: 0. Valid values:</para>
+        /// <para>The release version of the playbook to copy. Default value: 0. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>\-1: The version that is being edited.</description></item>
-        /// <item><description>0: The latest online version of the current playbook.</description></item>
+        /// <item><description><para>-1: the version currently being edited.</para>
+        /// </description></item>
+        /// <item><description><para>0: the latest published version of the playbook.
+        /// When SourcePlaybookUuid points to a preset-type playbook (which you can verify by checking the OwnType field returned by DescribePlaybooks), use ReleaseVersion=0. Preset playbooks do not have editable draft versions. Setting ReleaseVersion=-1 causes the request to fail.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -59,7 +64,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string ReleaseVersion { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user who switches from the current view to the destination view by using the management account.</para>
+        /// <para>The user ID of the member to which the administrator switches the view.</para>
         /// 
         /// <b>Example:</b>
         /// <para>137602*****718726</para>
@@ -69,10 +74,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public long? RoleFor { get; set; }
 
         /// <summary>
-        /// <para>The type of the view. Valid values:</para>
+        /// <para>The view type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b> (default): the view of the current account.</description></item>
-        /// <item><description><b>1</b>: the view of the global account.</description></item>
+        /// <item><description><para><b>0</b> (default): the current account view.</para>
+        /// </description></item>
+        /// <item><description><para><b>1</b>: the global account view.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -83,9 +90,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string RoleType { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the playbook that you want to copy.</para>
+        /// <para>The UUID of the playbook to copy.</para>
         /// <remarks>
-        /// <para> You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to query the UUIDs of playbooks.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/3000306.html">DescribePlaybooks</a> operation to obtain this parameter.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class DescribeFieldRequest : TeaModel {
         /// <summary>
-        /// <para>The language of the request and response messages. Valid values:</para>
+        /// <para>The language of the request and response. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para><b>zh</b> (default): Chinese.</para>
         /// </description></item>
@@ -26,9 +26,9 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The key of the global configuration. Valid value:</para>
+        /// <para>The key of the global configuration. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>soar_filed_tags</b>: Obtains the input field template for a playbook.</description></item>
+        /// <item><description><b>soar_filed_tags</b>: retrieves the input template for playbooks.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

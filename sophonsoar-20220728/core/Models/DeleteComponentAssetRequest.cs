@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>12x</para>
+        /// <para>10</para>
         /// </summary>
         [NameInMap("AssetId")]
         [Validation(Required=false)]

@@ -26,10 +26,8 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The UUID of the component playbook.</para>
-        /// <remarks>
-        /// <para>Call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to obtain this parameter.</para>
-        /// </remarks>
+        /// <para>The UUID of the playbook.
+        /// You can call the <a href="~~DescribePlaybooks~~">DescribePlaybooks</a> operation to retrieve this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

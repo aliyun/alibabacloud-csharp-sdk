@@ -18,10 +18,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "sophonsoar";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
-                {"ap-southeast-1", "sophonsoar.ap-southeast-1.aliyuncs.com"},
                 {"public", "sophonsoar.aliyuncs.com"},
             };
             CheckConfig(config);
@@ -44,7 +46,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Compares the configurations of two published playbook versions.</para>
+        /// <para>Compares the configuration information of two published versions of a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -98,7 +100,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Compares the configurations of two published playbook versions.</para>
+        /// <para>Compares the configuration information of two published versions of a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -152,7 +154,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Compares the configurations of two published playbook versions.</para>
+        /// <para>Compares the configuration information of two published versions of a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -170,7 +172,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Compares the configurations of two published playbook versions.</para>
+        /// <para>Compares the configuration information of two published versions of a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -188,12 +190,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Convert XML configuration.</para>
+        /// <para>Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the orchestration product before using this interface.</para>
+        /// <para>Before you use this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -249,12 +251,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Convert XML configuration.</para>
+        /// <para>Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the orchestration product before using this interface.</para>
+        /// <para>Before you use this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -310,12 +312,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Convert XML configuration.</para>
+        /// <para>Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the orchestration product before using this interface.</para>
+        /// <para>Before you use this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -333,12 +335,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Convert XML configuration.</para>
+        /// <para>Converts the playbook flowchart configuration format from XML to X6. This operation is used for backward compatibility with historical data. Earlier versions used the XML format for playbook configuration, which was later changed to the X6 format.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the orchestration product before using this interface.</para>
+        /// <para>Before you use this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the Security Orchestration Automation Response (SOAR) product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -361,7 +363,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -434,7 +436,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -507,7 +509,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -530,7 +532,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -548,7 +550,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new playbook.</para>
+        /// <para>Creates an initialized playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -610,7 +612,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new playbook.</para>
+        /// <para>Creates an initialized playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -672,7 +674,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new playbook.</para>
+        /// <para>Creates an initialized playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -690,7 +692,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new playbook.</para>
+        /// <para>Creates an initialized playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -852,7 +854,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a component asset.</para>
+        /// <para>Deletes the asset information of a component configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -898,7 +900,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a component asset.</para>
+        /// <para>Deletes the asset information of a component configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -944,7 +946,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a component asset.</para>
+        /// <para>Deletes the asset information of a component configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -962,7 +964,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a component asset.</para>
+        /// <para>Deletes the asset information of a component configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1108,8 +1110,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the metadata for a component asset, which defines the fields that constitute the asset.</para>
+        /// <para>Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeComponentAssetFormRequest
@@ -1146,8 +1153,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the metadata for a component asset, which defines the fields that constitute the asset.</para>
+        /// <para>Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeComponentAssetFormRequest
@@ -1184,8 +1196,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the metadata for a component asset, which defines the fields that constitute the asset.</para>
+        /// <para>Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeComponentAssetFormRequest
@@ -1202,8 +1219,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the metadata for a component asset, which defines the fields that constitute the asset.</para>
+        /// <para>Retrieves the asset metadata of a component, which specifies the fields that constitute the asset information.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Before you call this operation, you must activate the Cloud Threat Detection and Response (CTDR) service in Security Center. You can obtain the component name by calling the DescribeComponentList operation. When you call this operation, you must provide the PlaybookUuid of the playbook.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeComponentAssetFormRequest
@@ -1220,7 +1242,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the asset list for a component.</para>
+        /// <para>Retrieves the list of assets for a specified component.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1258,7 +1280,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the asset list for a component.</para>
+        /// <para>Retrieves the list of assets for a specified component.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1296,7 +1318,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the asset list for a component.</para>
+        /// <para>Retrieves the list of assets for a specified component.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1314,7 +1336,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the asset list for a component.</para>
+        /// <para>Retrieves the list of assets for a specified component.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1332,7 +1354,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of standard components that you can use.</para>
+        /// <para>Retrieves the list of common components available to the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1370,7 +1392,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of standard components that you can use.</para>
+        /// <para>Retrieves the list of common components available to the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1408,7 +1430,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of standard components that you can use.</para>
+        /// <para>Retrieves the list of common components available to the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1426,7 +1448,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of standard components that you can use.</para>
+        /// <para>Retrieves the list of common components available to the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1444,7 +1466,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of predefined components.</para>
+        /// <para>Retrieves the list of predefined components available to the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1482,7 +1504,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of predefined components.</para>
+        /// <para>Retrieves the list of predefined components available to the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1520,7 +1542,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of predefined components.</para>
+        /// <para>Retrieves the list of predefined components available to the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1538,7 +1560,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of predefined components.</para>
+        /// <para>Retrieves the list of predefined components available to the user.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1556,8 +1578,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the JavaScript (JS) file that a component uses to render the page.</para>
+        /// <para>Retrieves the JavaScript file of a component for page rendering.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of <b>0</b> indicates the current Alibaba Cloud account view, and <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeComponentsJsRequest
@@ -1594,8 +1621,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the JavaScript (JS) file that a component uses to render the page.</para>
+        /// <para>Retrieves the JavaScript file of a component for page rendering.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of <b>0</b> indicates the current Alibaba Cloud account view, and <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeComponentsJsRequest
@@ -1632,8 +1664,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the JavaScript (JS) file that a component uses to render the page.</para>
+        /// <para>Retrieves the JavaScript file of a component for page rendering.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of <b>0</b> indicates the current Alibaba Cloud account view, and <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeComponentsJsRequest
@@ -1650,8 +1687,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains the JavaScript (JS) file that a component uses to render the page.</para>
+        /// <para>Retrieves the JavaScript file of a component for page rendering.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, include the view type parameter RoleType in the request to specify the account scope of the query. A value of <b>0</b> indicates the current Alibaba Cloud account view, and <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the values described above.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeComponentsJsRequest
@@ -1668,8 +1710,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of distinct playbook releases.</para>
+        /// <para>Retrieves a list of deduplicated published playbook versions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: <b>0</b> indicates the current Alibaba Cloud account view, and <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDistinctReleasesRequest
@@ -1706,8 +1753,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of distinct playbook releases.</para>
+        /// <para>Retrieves a list of deduplicated published playbook versions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: <b>0</b> indicates the current Alibaba Cloud account view, and <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDistinctReleasesRequest
@@ -1744,8 +1796,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of distinct playbook releases.</para>
+        /// <para>Retrieves a list of deduplicated published playbook versions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: <b>0</b> indicates the current Alibaba Cloud account view, and <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDistinctReleasesRequest
@@ -1762,8 +1819,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of distinct playbook releases.</para>
+        /// <para>Retrieves a list of deduplicated published playbook versions.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope for the query: <b>0</b> indicates the current Alibaba Cloud account view, and <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with one of the preceding values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeDistinctReleasesRequest
@@ -1780,7 +1842,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the enumeration information for a product.</para>
+        /// <para>Retrieves the enumeration information required by the product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1818,7 +1880,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the enumeration information for a product.</para>
+        /// <para>Retrieves the enumeration information required by the product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1856,7 +1918,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the enumeration information for a product.</para>
+        /// <para>Retrieves the enumeration information required by the product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1874,7 +1936,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the enumeration information for a product.</para>
+        /// <para>Retrieves the enumeration information required by the product.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1892,7 +1954,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of executable playbooks that are used to configure automated response plans.</para>
+        /// <para>Retrieves a list of executable playbooks for configuring an automatic response plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1930,7 +1992,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of executable playbooks that are used to configure automated response plans.</para>
+        /// <para>Retrieves a list of executable playbooks for configuring an automatic response plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1968,7 +2030,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of executable playbooks that are used to configure automated response plans.</para>
+        /// <para>Retrieves a list of executable playbooks for configuring an automatic response plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1986,7 +2048,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of executable playbooks that are used to configure automated response plans.</para>
+        /// <para>Retrieves a list of executable playbooks for configuring an automatic response plan.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2004,8 +2066,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves global configuration information for the product.</para>
+        /// <para>Retrieves the global and general configuration information for the service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of <b>0</b> indicates the view of the current Alibaba Cloud account, and a value of <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeFieldRequest
@@ -2042,8 +2109,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves global configuration information for the product.</para>
+        /// <para>Retrieves the global and general configuration information for the service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of <b>0</b> indicates the view of the current Alibaba Cloud account, and a value of <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeFieldRequest
@@ -2080,8 +2152,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves global configuration information for the product.</para>
+        /// <para>Retrieves the global and general configuration information for the service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of <b>0</b> indicates the view of the current Alibaba Cloud account, and a value of <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeFieldRequest
@@ -2098,8 +2175,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves global configuration information for the product.</para>
+        /// <para>Retrieves the global and general configuration information for the service.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope covered by the query. A value of <b>0</b> indicates the view of the current Alibaba Cloud account, and a value of <b>1</b> indicates the view of all accounts in the enterprise. This parameter is not listed separately in the request parameter list. Explicitly pass this parameter with the preceding values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeFieldRequest
@@ -2116,12 +2198,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries groups of Alibaba Cloud services.</para>
+        /// <para>Retrieves the group list of Alibaba Cloud products.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2159,12 +2241,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries groups of Alibaba Cloud services.</para>
+        /// <para>Retrieves the group list of Alibaba Cloud products.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2202,12 +2284,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries groups of Alibaba Cloud services.</para>
+        /// <para>Retrieves the group list of Alibaba Cloud products.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2225,12 +2307,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries groups of Alibaba Cloud services.</para>
+        /// <para>Retrieves the group list of Alibaba Cloud products.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2248,7 +2330,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the output structure of each node in a playbook based on the latest execution record.</para>
+        /// <para>Dynamically generates the output schema information for each node of a playbook based on the latest execution record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2286,7 +2368,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the output structure of each node in a playbook based on the latest execution record.</para>
+        /// <para>Dynamically generates the output schema information for each node of a playbook based on the latest execution record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2324,7 +2406,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the output structure of each node in a playbook based on the latest execution record.</para>
+        /// <para>Dynamically generates the output schema information for each node of a playbook based on the latest execution record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2342,7 +2424,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Describes the output structure of each node in a playbook based on the latest execution record.</para>
+        /// <para>Dynamically generates the output schema information for each node of a playbook based on the latest execution record.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2472,12 +2554,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries notification templates.</para>
+        /// <para>Queries the list of notification message templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2515,12 +2597,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries notification templates.</para>
+        /// <para>Queries the list of notification message templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2558,12 +2640,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries notification templates.</para>
+        /// <para>Queries the list of notification message templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2581,12 +2663,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries notification templates.</para>
+        /// <para>Queries the list of notification message templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR). For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2604,12 +2686,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an API operation.</para>
+        /// <para>Retrieves the details of a product API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2647,12 +2729,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an API operation.</para>
+        /// <para>Retrieves the details of a product API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2690,12 +2772,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an API operation.</para>
+        /// <para>Retrieves the details of a product API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2713,12 +2795,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of an API operation.</para>
+        /// <para>Retrieves the details of a product API.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing method and pricing of Security Orchestration Automation Response (SOAR) or pricing for the log data added to the Cloud Threat Detection and Response (CTDR) feature. For more information, see <a href="https://www.aliyun.com/price/product#/sas/detail/sas">Pricing</a>.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2736,12 +2818,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the API list for a product.</para>
+        /// <para>Retrieves the list of API operations for a product.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, review the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2779,12 +2861,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the API list for a product.</para>
+        /// <para>Retrieves the list of API operations for a product.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, review the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2822,12 +2904,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the API list for a product.</para>
+        /// <para>Retrieves the list of API operations for a product.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, review the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2845,12 +2927,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the API list for a product.</para>
+        /// <para>Retrieves the list of API operations for a product.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you use this API, review the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for the orchestration product, which supports threat analysis, response, log access, and traffic monitoring.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2868,7 +2950,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the XML configuration of a playbook.</para>
+        /// <para>Retrieves the XML configuration information of a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2906,7 +2988,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the XML configuration of a playbook.</para>
+        /// <para>Retrieves the XML configuration information of a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2944,7 +3026,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the XML configuration of a playbook.</para>
+        /// <para>Retrieves the XML configuration information of a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2962,7 +3044,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the XML configuration of a playbook.</para>
+        /// <para>Retrieves the XML configuration information of a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2980,7 +3062,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the input and output parameter configurations for a playbook.</para>
+        /// <para>Retrieves the configuration information of the input and output parameters for a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3018,7 +3100,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the input and output parameter configurations for a playbook.</para>
+        /// <para>Retrieves the configuration information of the input and output parameters for a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3056,7 +3138,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the input and output parameter configurations for a playbook.</para>
+        /// <para>Retrieves the configuration information of the input and output parameters for a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3074,7 +3156,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the input and output parameter configurations for a playbook.</para>
+        /// <para>Retrieves the configuration information of the input and output parameters for a playbook.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3540,12 +3622,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of playbooks.</para>
+        /// <para>Retrieves a list of playbooks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration, Automation, and Response (SOAR).</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3583,12 +3665,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of playbooks.</para>
+        /// <para>Retrieves a list of playbooks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration, Automation, and Response (SOAR).</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3626,12 +3708,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of playbooks.</para>
+        /// <para>Retrieves a list of playbooks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration, Automation, and Response (SOAR).</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3649,12 +3731,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of playbooks.</para>
+        /// <para>Retrieves a list of playbooks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration, Automation, and Response (SOAR).</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3813,7 +3895,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3856,7 +3938,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3899,7 +3981,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3922,7 +4004,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Cloud Threat Detection and Response (CTDR) log traffic) before you call this operation.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4052,12 +4134,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of disposal tasks.</para>
+        /// <para>Queries the list of response tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4195,12 +4277,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of disposal tasks.</para>
+        /// <para>Queries the list of response tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4338,12 +4420,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of disposal tasks.</para>
+        /// <para>Queries the list of response tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4361,12 +4443,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves a list of disposal tasks.</para>
+        /// <para>Queries the list of response tasks.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration feature (the log traffic of Cloud Threat Detection and Response (CTDR)) before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration service (specifically, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4952,12 +5034,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the API operations of a cloud service provider.</para>
+        /// <para>Queries the list of OpenAPIs from cloud vendors.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5019,12 +5101,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the API operations of a cloud service provider.</para>
+        /// <para>Queries the list of OpenAPIs from cloud vendors.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5086,12 +5168,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the API operations of a cloud service provider.</para>
+        /// <para>Queries the list of OpenAPIs from cloud vendors.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5109,12 +5191,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the API operations of a cloud service provider.</para>
+        /// <para>Queries the list of OpenAPIs from cloud vendors.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Please ensure that you fully understand the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (i.e., threat analysis and response log access traffic) before using this interface.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5815,6 +5897,11 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// <para>Retrieves a list of all playbooks.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of <b>0</b> specifies the current Alibaba Cloud account view, and <b>1</b> specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// QueryTreeDataRequest
         /// </param>
@@ -5852,6 +5939,11 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// <summary>
         /// <para>Retrieves a list of all playbooks.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of <b>0</b> specifies the current Alibaba Cloud account view, and <b>1</b> specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// QueryTreeDataRequest
@@ -5891,6 +5983,11 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// <para>Retrieves a list of all playbooks.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of <b>0</b> specifies the current Alibaba Cloud account view, and <b>1</b> specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// QueryTreeDataRequest
         /// </param>
@@ -5909,6 +6006,11 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// <para>Retrieves a list of all playbooks.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>When you call this operation, the request must include the RoleType parameter to specify the account scope of the query. A value of <b>0</b> specifies the current Alibaba Cloud account view, and <b>1</b> specifies the view of all accounts in the enterprise. This parameter is not listed in the request parameters. Explicitly pass this parameter with the specified values.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// QueryTreeDataRequest
         /// </param>
@@ -5924,8 +6026,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.</para>
+        /// <para>Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RevertPlaybookReleaseRequest
@@ -5974,8 +6081,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.</para>
+        /// <para>Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RevertPlaybookReleaseRequest
@@ -6024,8 +6136,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.</para>
+        /// <para>Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RevertPlaybookReleaseRequest
@@ -6042,8 +6159,13 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Rolls back a playbook to a specified version. You can also specify whether to publish that version after the rollback.</para>
+        /// <para>Rolls back a playbook to a specified version. You can also specify whether to publish the version during the rollback.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>This operation is valid only for user-defined (user) playbooks. System preset (preset) playbooks do not support rollback operations.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// RevertPlaybookReleaseRequest
@@ -6060,12 +6182,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Runs the notification component to send an email message.</para>
+        /// <para>Sends a message by using the email notification component.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6147,12 +6269,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Runs the notification component to send an email message.</para>
+        /// <para>Sends a message by using the email notification component.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6234,12 +6356,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Runs the notification component to send an email message.</para>
+        /// <para>Sends a message by using the email notification component.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6257,12 +6379,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Runs the notification component to send an email message.</para>
+        /// <para>Sends a message by using the email notification component.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> for Security Orchestration Application Response (SOAR). SOAR is billed based on the log traffic added to the service.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6280,12 +6402,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message using the notification component in Message Center.</para>
+        /// <para>Executes the notification component to send a message through Message Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Threat Analysis and Response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6371,12 +6493,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message using the notification component in Message Center.</para>
+        /// <para>Executes the notification component to send a message through Message Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Threat Analysis and Response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6462,12 +6584,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message using the notification component in Message Center.</para>
+        /// <para>Executes the notification component to send a message through Message Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Threat Analysis and Response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6485,12 +6607,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message using the notification component in Message Center.</para>
+        /// <para>Executes the notification component to send a message through Message Center.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR). The service is billed based on the log traffic for threat analysis and response.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (Threat Analysis and Response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6508,12 +6630,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message from a notification component using a webhook.</para>
+        /// <para>Sends a message by using the notification component webhook.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of response orchestration. This feature is billed based on the log traffic for threat analysis and response.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6599,12 +6721,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message from a notification component using a webhook.</para>
+        /// <para>Sends a message by using the notification component webhook.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of response orchestration. This feature is billed based on the log traffic for threat analysis and response.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6690,12 +6812,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message from a notification component using a webhook.</para>
+        /// <para>Sends a message by using the notification component webhook.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of response orchestration. This feature is billed based on the log traffic for threat analysis and response.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6713,12 +6835,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Sends a message from a notification component using a webhook.</para>
+        /// <para>Sends a message by using the notification component webhook.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of response orchestration. This feature is billed based on the log traffic for threat analysis and response.</para>
+        /// <para>Before using this operation, make sure that you fully understand the billing method &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product (threat analysis and response log ingestion traffic).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6736,12 +6858,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes a Python 3 code snippet for data processing.</para>
+        /// <para>Submits and executes a Python 3 code snippet for data processing only.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6801,12 +6923,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes a Python 3 code snippet for data processing.</para>
+        /// <para>Submits and executes a Python 3 code snippet for data processing only.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6866,12 +6988,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes a Python 3 code snippet for data processing.</para>
+        /// <para>Submits and executes a Python 3 code snippet for data processing only.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6889,12 +7011,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Executes a Python 3 code snippet for data processing.</para>
+        /// <para>Submits and executes a Python 3 code snippet for data processing only.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of the response orchestration product.</para>
+        /// <para>Before you call this operation, make sure that you fully understand the billing methods of the response orchestration feature (that is, the log ingestion traffic of Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6917,7 +7039,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Response Orchestration.</para>
+        /// <para>Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6968,7 +7090,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Response Orchestration.</para>
+        /// <para>Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7019,7 +7141,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Response Orchestration.</para>
+        /// <para>Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7042,7 +7164,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Response Orchestration.</para>
+        /// <para>Make sure that you fully understand the billing methods of the response orchestration feature (the traffic for log ingestion in Cloud Threat Detection and Response) &lt;props=&quot;china&quot;&gt;and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7192,12 +7314,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a playbook or a response command.</para>
+        /// <para>Triggers the execution of a playbook or a response command.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR) before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7259,12 +7381,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a playbook or a response command.</para>
+        /// <para>Triggers the execution of a playbook or a response command.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR) before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7326,12 +7448,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a playbook or a response command.</para>
+        /// <para>Triggers the execution of a playbook or a response command.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR) before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7349,12 +7471,12 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Triggers a playbook or a response command.</para>
+        /// <para>Triggers the execution of a playbook or a response command.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Make sure that you are familiar with the billing method and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a> of Security Orchestration Automation Response (SOAR) before you call this operation.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the billing methods of the response orchestration feature (log ingestion traffic for Cloud Threat Detection and Response)&lt;props=&quot;china&quot;&gt; and <a href="https://www.aliyun.com/price/product#/sas/detail/sas">pricing</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7372,7 +7494,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Verifies that a playbook configuration is correct and its orchestration logic is valid.</para>
+        /// <para>Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7418,7 +7540,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Verifies that a playbook configuration is correct and its orchestration logic is valid.</para>
+        /// <para>Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7464,7 +7586,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Verifies that a playbook configuration is correct and its orchestration logic is valid.</para>
+        /// <para>Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7482,7 +7604,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Verifies that a playbook configuration is correct and its orchestration logic is valid.</para>
+        /// <para>Validates whether the playbook configuration is correct and whether the orchestration logic is reasonable.</para>
         /// </summary>
         /// 
         /// <param name="request">

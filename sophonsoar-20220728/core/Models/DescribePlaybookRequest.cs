@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
 {
     public class DescribePlaybookRequest : TeaModel {
         /// <summary>
-        /// <para>A flag that indicates whether the version is a published version or a debug version. Valid values:</para>
+        /// <para>Specifies whether to retrieve the online version or the debug version. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>1</b>: retrieves the debug version.</para>
-        /// </description></item>
-        /// <item><description><para><b>0</b>: retrieves the published version.</para>
-        /// </description></item>
+        /// <item><description><b>1</b>: debug version</description></item>
+        /// <item><description><b>0</b>: online release version</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -26,12 +24,10 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public int? DebugFlag { get; set; }
 
         /// <summary>
-        /// <para>The language of the request and response. The default value is <b>zh</b>. Valid values:</para>
+        /// <para>Specifies the language type of the request and response messages. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: Chinese</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -56,7 +52,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
         public string PlaybookUuid { get; set; }
 
         /// <summary>
-        /// <para>The MD5 value of the playbook configuration.</para>
+        /// <para>The MD5 hash value of the playbook configuration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7a8f608dc64c242632aa578xxxxx</para>

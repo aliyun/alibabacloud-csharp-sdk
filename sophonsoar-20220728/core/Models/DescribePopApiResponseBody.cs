@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             /// <summary>
             /// <para>The serialization method for an array parameter. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>repeatList</b>: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&amp;\&amp;Instance.2=i-instance2.</para>
+            /// <item><description><para><b>repeatList</b>: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&amp;&amp;Instance.2=i-instance2.</para>
             /// </description></item>
             /// <item><description><para><b>simple</b>: An array is serialized as a comma-separated string. Example: i-instance1,i-instance2.</para>
             /// </description></item>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Sophonsoar20220728.Models
             /// </description></item>
             /// <item><description><para><b>json</b>: An array is serialized in JSON format. Example: [&quot;i-instance1&quot;,&quot;i-instance2&quot;].</para>
             /// </description></item>
-            /// <item><description><para><b>flat</b>: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1\&amp;Instance.2=i-instance2.</para>
+            /// <item><description><para><b>flat</b>: An array is serialized in the XXX.N format. Example: Instance.1=i-instance1&amp;Instance.2=i-instance2.</para>
             /// </description></item>
             /// </list>
             /// 
