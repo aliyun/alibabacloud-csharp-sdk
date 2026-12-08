@@ -42,16 +42,16 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a batch C2PA trusted signing task for a specified OSS bucket.</para>
+        /// <para>Stops the batch C2PA trusted signing task for a specified OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.</description></item>
-        /// <item><description>When the returned Status is <c>CANCELING</c>, the task is completing the stop process. Repeated requests may return the completed <c>CANCELED</c> status.</description></item>
-        /// <item><description>Call GetC2paSignResult to query the task status and final result.</description></item>
+        /// <item><description>This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.</description></item>
+        /// <item><description>If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.</description></item>
+        /// <item><description>You can call GetC2paSignResult to query the task status and final result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -94,16 +94,16 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a batch C2PA trusted signing task for a specified OSS bucket.</para>
+        /// <para>Stops the batch C2PA trusted signing task for a specified OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.</description></item>
-        /// <item><description>When the returned Status is <c>CANCELING</c>, the task is completing the stop process. Repeated requests may return the completed <c>CANCELED</c> status.</description></item>
-        /// <item><description>Call GetC2paSignResult to query the task status and final result.</description></item>
+        /// <item><description>This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.</description></item>
+        /// <item><description>If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.</description></item>
+        /// <item><description>You can call GetC2paSignResult to query the task status and final result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -146,16 +146,16 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a batch C2PA trusted signing task for a specified OSS bucket.</para>
+        /// <para>Stops the batch C2PA trusted signing task for a specified OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.</description></item>
-        /// <item><description>When the returned Status is <c>CANCELING</c>, the task is completing the stop process. Repeated requests may return the completed <c>CANCELED</c> status.</description></item>
-        /// <item><description>Call GetC2paSignResult to query the task status and final result.</description></item>
+        /// <item><description>This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.</description></item>
+        /// <item><description>If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.</description></item>
+        /// <item><description>You can call GetC2paSignResult to query the task status and final result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -174,16 +174,16 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops a batch C2PA trusted signing task for a specified OSS bucket.</para>
+        /// <para>Stops the batch C2PA trusted signing task for a specified OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation stops a batch trusted signing task for a bucket owned by the currently authenticated account. TaskId is the parent task ID of the bucket returned by CreateC2paBucketSignTask.</description></item>
-        /// <item><description>When the returned Status is <c>CANCELING</c>, the task is completing the stop process. Repeated requests may return the completed <c>CANCELED</c> status.</description></item>
-        /// <item><description>Call GetC2paSignResult to query the task status and final result.</description></item>
+        /// <item><description>This operation stops the batch trusted signing task for a bucket owned by the current authenticated account. TaskId is the parent bucket task ID returned by CreateC2paBucketSignTask.</description></item>
+        /// <item><description>If the returned Status is CANCELING, the task is being canceled. Repeated requests may return the completed CANCELED status.</description></item>
+        /// <item><description>You can call GetC2paSignResult to query the task status and final result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -207,10 +207,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
-        /// Before you call this operation, make sure that the <c>AliyunServiceRoleForAIDeepSign</c> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> are optional parameters. The values specified during creation are applied to each file in the batch.
-        /// A successful creation only indicates that the task has been accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the status and statistics. You can use <c>PauseC2paBucketSignTask</c>, <c>ResumeC2paBucketSignTask</c>, and <c>CancelC2paBucketSignTask</c> to control the task.
-        /// The signature files are written to <c>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</c> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <c>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</c>.
+        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+        /// Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+        /// A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+        /// The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
         /// This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.</para>
         /// </description>
         /// 
@@ -278,10 +278,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
-        /// Before you call this operation, make sure that the <c>AliyunServiceRoleForAIDeepSign</c> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> are optional parameters. The values specified during creation are applied to each file in the batch.
-        /// A successful creation only indicates that the task has been accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the status and statistics. You can use <c>PauseC2paBucketSignTask</c>, <c>ResumeC2paBucketSignTask</c>, and <c>CancelC2paBucketSignTask</c> to control the task.
-        /// The signature files are written to <c>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</c> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <c>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</c>.
+        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+        /// Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+        /// A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+        /// The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
         /// This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.</para>
         /// </description>
         /// 
@@ -349,10 +349,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
-        /// Before you call this operation, make sure that the <c>AliyunServiceRoleForAIDeepSign</c> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> are optional parameters. The values specified during creation are applied to each file in the batch.
-        /// A successful creation only indicates that the task has been accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the status and statistics. You can use <c>PauseC2paBucketSignTask</c>, <c>ResumeC2paBucketSignTask</c>, and <c>CancelC2paBucketSignTask</c> to control the task.
-        /// The signature files are written to <c>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</c> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <c>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</c>.
+        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+        /// Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+        /// A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+        /// The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
         /// This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.</para>
         /// </description>
         /// 
@@ -376,10 +376,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under <c>SourcePrefix</c> and supports JPEG/JPG, PNG, and MP4, as well as FLAC, M4A, MP3, and WAV audio files. By default, a single task includes up to 20,000 non-directory objects, and the size of a single file cannot exceed 800 MiB.
-        /// Before you call this operation, make sure that the <c>AliyunServiceRoleForAIDeepSign</c> service-linked role has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> are optional parameters. The values specified during creation are applied to each file in the batch.
-        /// A successful creation only indicates that the task has been accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the status and statistics. You can use <c>PauseC2paBucketSignTask</c>, <c>ResumeC2paBucketSignTask</c>, and <c>CancelC2paBucketSignTask</c> to control the task.
-        /// The signature files are written to <c>ai-deepsign-signed/&lt;TaskId&gt;/&lt;folder of the object relative to SourcePrefix&gt;/&lt;original file name&gt;_signed.&lt;extension&gt;</c> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as <c>ai-deepsign-signed/&lt;TaskId&gt;/c2pa_report.json</c>.
+        /// <para>Creates a batch standard C2PA content credential signing task for an OSS bucket. The service recursively scans non-directory objects under SourcePrefix and supports JPEG/JPG, PNG, MP4, as well as FLAC, M4A, MP3, and WAV audio formats. A single task includes up to 20,000 non-directory objects by default, and the size of a single file cannot exceed 800 MiB.
+        /// Before you call this operation, make sure that AliyunServiceRoleForAIDeepSign has been granted the OSS List and Get permissions on the source prefix, and the Get and Put permissions on the output prefix. SourceType, SoftwareAgent, and CustomAssertions are optional parameters. The values specified during creation are applied to each file in the batch.
+        /// A successful creation only indicates that the task has been accepted. Save the returned TaskId to query the status and statistics by using GetC2paSignResult. You can use PauseC2paBucketSignTask, ResumeC2paBucketSignTask, and CancelC2paBucketSignTask to control the task.
+        /// The signature files are written to ai-deepsign-signed/<TaskId>/<folder of the object relative to SourcePrefix>/<original file name>_signed.<extension> in the same bucket, preserving the relative subdirectory and source file extensions. The final JSON report is saved as ai-deepsign-signed/<TaskId>/c2pa_report.json.
         /// This operation is metered based on the number of successfully signed files. The same account can create multiple tasks for the same bucket and prefix, and each task uses an independent output directory. Duplicate creations may result in duplicate signing and metering.</para>
         /// </description>
         /// 
@@ -403,10 +403,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
-        /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
-        /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
+        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <c>TaskId</c> for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// You can declare the content source, software name, and custom business data by using the optional <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> parameters. This information is written into the content credentials of the signature file.
+        /// A successful creation only indicates that the request is accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the final status and signing result.
+        /// This operation is independent of the synchronous <c>SignUserImage</c> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -497,10 +497,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
-        /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
-        /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
+        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <c>TaskId</c> for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// You can declare the content source, software name, and custom business data by using the optional <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> parameters. This information is written into the content credentials of the signature file.
+        /// A successful creation only indicates that the request is accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the final status and signing result.
+        /// This operation is independent of the synchronous <c>SignUserImage</c> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -591,10 +591,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
-        /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
-        /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
+        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <c>TaskId</c> for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// You can declare the content source, software name, and custom business data by using the optional <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> parameters. This information is written into the content credentials of the signature file.
+        /// A successful creation only indicates that the request is accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the final status and signing result.
+        /// This operation is independent of the synchronous <c>SignUserImage</c> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -617,10 +617,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a TaskId for querying the result. The size of a single file cannot exceed 800 MiB.
-        /// Supports declaring the content source, software name, and custom business data through the optional SourceType, SoftwareAgent, and CustomAssertions parameters. This information is written into the content credentials of the signature file.
-        /// A successful creation only indicates that the request has been accepted. Save the returned TaskId and call GetC2paSignResult to query the final status and signing result.
-        /// This operation is independent of the synchronous SignUserImage operation. It only supports creating tasks through file URLs and does not accept file content, buckets, object keys, caller-specified TaskIds, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
+        /// <para>Adds standard C2PA content credentials to a single JPEG, JPG, PNG, MP4, FLAC, M4A, MP3, or WAV file. The operation receives an accessible absolute HTTP or HTTPS file URL, asynchronously retrieves and signs the file, and returns a <c>TaskId</c> for querying the result. The size of a single file cannot exceed 800 MiB.
+        /// You can declare the content source, software name, and custom business data by using the optional <c>SourceType</c>, <c>SoftwareAgent</c>, and <c>CustomAssertions</c> parameters. This information is written into the content credentials of the signature file.
+        /// A successful creation only indicates that the request is accepted. Save the returned <c>TaskId</c> and call <c>GetC2paSignResult</c> to query the final status and signing result.
+        /// This operation is independent of the synchronous <c>SignUserImage</c> operation. It only supports creating tasks by using file URLs and does not accept file content, buckets, object keys, caller-specified task IDs, or idempotency keys. This operation is metered based on the number of successfully signed files. Repeated calls create different tasks. Do not create tasks repeatedly before confirming the task result to avoid duplicate signing and metering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1575,7 +1575,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <list type="bullet">
         /// <item><description>This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.</description></item>
         /// <item><description>By default, the generated video is automatically embedded with a C2PA digital signature.</description></item>
-        /// <item><description>After creating the task, use the <c>TaskId</c> to call the <c>GetVideoTaskResult</c> operation to query the generation result.</description></item>
+        /// <item><description>After the task is created, call the <c>GetVideoTaskResult</c> operation with the <c>TaskId</c> to query the generation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1667,7 +1667,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <list type="bullet">
         /// <item><description>This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.</description></item>
         /// <item><description>By default, the generated video is automatically embedded with a C2PA digital signature.</description></item>
-        /// <item><description>After creating the task, use the <c>TaskId</c> to call the <c>GetVideoTaskResult</c> operation to query the generation result.</description></item>
+        /// <item><description>After the task is created, call the <c>GetVideoTaskResult</c> operation with the <c>TaskId</c> to query the generation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1759,7 +1759,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <list type="bullet">
         /// <item><description>This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.</description></item>
         /// <item><description>By default, the generated video is automatically embedded with a C2PA digital signature.</description></item>
-        /// <item><description>After creating the task, use the <c>TaskId</c> to call the <c>GetVideoTaskResult</c> operation to query the generation result.</description></item>
+        /// <item><description>After the task is created, call the <c>GetVideoTaskResult</c> operation with the <c>TaskId</c> to query the generation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1787,7 +1787,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// <list type="bullet">
         /// <item><description>This operation creates an AI video generation task. The system generates a video based on the positive prompt provided by the user.</description></item>
         /// <item><description>By default, the generated video is automatically embedded with a C2PA digital signature.</description></item>
-        /// <item><description>After creating the task, use the <c>TaskId</c> to call the <c>GetVideoTaskResult</c> operation to query the generation result.</description></item>
+        /// <item><description>After the task is created, call the <c>GetVideoTaskResult</c> operation with the <c>TaskId</c> to query the generation result.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2419,7 +2419,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2514,7 +2514,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2609,7 +2609,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2632,7 +2632,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. The service first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
+        /// <para>Completes invisible watermark embedding and official C2PA signing in a single call. It first embeds an invisible watermark into an image, video, or audio file, and then applies an official DigiCert C2PA signature to the result. You only need to upload and download the file once.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2994,17 +2994,825 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.</para>
+        /// <para>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.</description></item>
-        /// <item><description>You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.</description></item>
-        /// <item><description>For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.</description></item>
-        /// <item><description>You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.</description></item>
+        /// <item><description>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</description></item>
+        /// <item><description>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
+        /// <item><description>The prompt channel participates only in the embedding process and is not returned in the response.</description></item>
+        /// <item><description>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</description></item>
+        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedMultiChannelTextWatermarkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedMultiChannelTextWatermarkResponse
+        /// </returns>
+        public EmbedMultiChannelTextWatermarkResponse EmbedMultiChannelTextWatermarkWithOptions(EmbedMultiChannelTextWatermarkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                query["Content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Prompt))
+            {
+                query["Prompt"] = request.Prompt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReasoningContent))
+            {
+                query["ReasoningContent"] = request.ReasoningContent;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EmbedMultiChannelTextWatermark",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EmbedMultiChannelTextWatermarkResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</description></item>
+        /// <item><description>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
+        /// <item><description>The prompt channel participates only in the embedding process and is not returned in the response.</description></item>
+        /// <item><description>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</description></item>
+        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedMultiChannelTextWatermarkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedMultiChannelTextWatermarkResponse
+        /// </returns>
+        public async Task<EmbedMultiChannelTextWatermarkResponse> EmbedMultiChannelTextWatermarkWithOptionsAsync(EmbedMultiChannelTextWatermarkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                query["Content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Prompt))
+            {
+                query["Prompt"] = request.Prompt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReasoningContent))
+            {
+                query["ReasoningContent"] = request.ReasoningContent;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EmbedMultiChannelTextWatermark",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EmbedMultiChannelTextWatermarkResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</description></item>
+        /// <item><description>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
+        /// <item><description>The prompt channel participates only in the embedding process and is not returned in the response.</description></item>
+        /// <item><description>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</description></item>
+        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedMultiChannelTextWatermarkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedMultiChannelTextWatermarkResponse
+        /// </returns>
+        public EmbedMultiChannelTextWatermarkResponse EmbedMultiChannelTextWatermark(EmbedMultiChannelTextWatermarkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return EmbedMultiChannelTextWatermarkWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Embeds invisible watermarks synchronously into the content, prompt, and reasoning text channels of large language model outputs.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation supports synchronous invisible watermark embedding for text across three different channels (content, prompt, and reasoning). Each channel must be Base64-encoded UTF-8 text.</description></item>
+        /// <item><description>You must provide at least one non-empty text channel, and the total decoded byte size across all channels must not exceed 64 KiB.</description></item>
+        /// <item><description>If the decoded length of a single channel is less than 256 bytes, it may be returned as-is due to insufficient embedding positions and marked with Watermarked=false. This does not indicate a request failure.</description></item>
+        /// <item><description>Chinese and English are supported. Other languages will result in a TextWatermarkUnsupportedLanguage error.</description></item>
+        /// <item><description>The prompt channel participates only in the embedding process and is not returned in the response.</description></item>
+        /// <item><description>For longer text (≤256 KiB), use the EmbedStreamingTextWatermark operation.</description></item>
+        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>All inputs and outputs must be passed in Base64 encoding, and the server validates the UTF-8 validity after decoding.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedMultiChannelTextWatermarkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedMultiChannelTextWatermarkResponse
+        /// </returns>
+        public async Task<EmbedMultiChannelTextWatermarkResponse> EmbedMultiChannelTextWatermarkAsync(EmbedMultiChannelTextWatermarkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await EmbedMultiChannelTextWatermarkWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Embeds invisible watermarks frame by frame into streaming output text.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</description></item>
+        /// <item><description>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame synchronously returns the cumulative watermarked full text up to the current point.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages are not supported.</description></item>
+        /// <item><description>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>Output parameters are Base64-encoded text and must be decoded before publishing.</description></item>
+        /// <item><description>The <c>Content</c> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</description></item>
+        /// <item><description>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</description></item>
+        /// <item><description>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedStreamingTextWatermarkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedStreamingTextWatermarkResponse
+        /// </returns>
+        public EmbedStreamingTextWatermarkResponse EmbedStreamingTextWatermarkWithOptions(EmbedStreamingTextWatermarkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                query["Content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContentCommittedBytes))
+            {
+                query["ContentCommittedBytes"] = request.ContentCommittedBytes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsFinal))
+            {
+                query["IsFinal"] = request.IsFinal;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Prompt))
+            {
+                query["Prompt"] = request.Prompt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReasoningClosed))
+            {
+                query["ReasoningClosed"] = request.ReasoningClosed;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReasoningCommittedBytes))
+            {
+                query["ReasoningCommittedBytes"] = request.ReasoningCommittedBytes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReasoningContent))
+            {
+                query["ReasoningContent"] = request.ReasoningContent;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WatermarkedContent))
+            {
+                query["WatermarkedContent"] = request.WatermarkedContent;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WatermarkedReasoningContent))
+            {
+                query["WatermarkedReasoningContent"] = request.WatermarkedReasoningContent;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EmbedStreamingTextWatermark",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EmbedStreamingTextWatermarkResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Embeds invisible watermarks frame by frame into streaming output text.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</description></item>
+        /// <item><description>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame synchronously returns the cumulative watermarked full text up to the current point.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages are not supported.</description></item>
+        /// <item><description>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>Output parameters are Base64-encoded text and must be decoded before publishing.</description></item>
+        /// <item><description>The <c>Content</c> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</description></item>
+        /// <item><description>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</description></item>
+        /// <item><description>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedStreamingTextWatermarkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedStreamingTextWatermarkResponse
+        /// </returns>
+        public async Task<EmbedStreamingTextWatermarkResponse> EmbedStreamingTextWatermarkWithOptionsAsync(EmbedStreamingTextWatermarkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                query["Content"] = request.Content;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ContentCommittedBytes))
+            {
+                query["ContentCommittedBytes"] = request.ContentCommittedBytes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IsFinal))
+            {
+                query["IsFinal"] = request.IsFinal;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Prompt))
+            {
+                query["Prompt"] = request.Prompt;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReasoningClosed))
+            {
+                query["ReasoningClosed"] = request.ReasoningClosed;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReasoningCommittedBytes))
+            {
+                query["ReasoningCommittedBytes"] = request.ReasoningCommittedBytes;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ReasoningContent))
+            {
+                query["ReasoningContent"] = request.ReasoningContent;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WatermarkedContent))
+            {
+                query["WatermarkedContent"] = request.WatermarkedContent;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.WatermarkedReasoningContent))
+            {
+                query["WatermarkedReasoningContent"] = request.WatermarkedReasoningContent;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EmbedStreamingTextWatermark",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EmbedStreamingTextWatermarkResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Embeds invisible watermarks frame by frame into streaming output text.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</description></item>
+        /// <item><description>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame synchronously returns the cumulative watermarked full text up to the current point.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages are not supported.</description></item>
+        /// <item><description>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>Output parameters are Base64-encoded text and must be decoded before publishing.</description></item>
+        /// <item><description>The <c>Content</c> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</description></item>
+        /// <item><description>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</description></item>
+        /// <item><description>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedStreamingTextWatermarkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedStreamingTextWatermarkResponse
+        /// </returns>
+        public EmbedStreamingTextWatermarkResponse EmbedStreamingTextWatermark(EmbedStreamingTextWatermarkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return EmbedStreamingTextWatermarkWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Embeds invisible watermarks frame by frame into streaming output text.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation embeds invisible watermarks frame by frame into streaming output text, ensuring that the reading experience and semantic content remain unchanged.</description></item>
+        /// <item><description>The server is stateless: no task_id exists. The caller must store and pass back the historical output and cursors required for frame concatenation in each frame. Any request can be routed to any instance.</description></item>
+        /// <item><description>Each frame synchronously returns the cumulative watermarked full text up to the current point.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages are not supported.</description></item>
+        /// <item><description>All text input parameters must be Base64-encoded UTF-8 text. The server explicitly validates UTF-8 compliance after decoding.</description></item>
+        /// <item><description>Output parameters are Base64-encoded text and must be decoded before publishing.</description></item>
+        /// <item><description>The <c>Content</c> field in the response is the cumulative watermarked full text. Replace the published text entirely with this content. Do not append it, as appending causes exponential bloat.</description></item>
+        /// <item><description>The watermark payload is a fixed tracing identifier on the server side. Custom watermark content is not accepted.</description></item>
+        /// <item><description>Extraction: After streaming ends, pass the final cumulative watermarked output entirely to ExtractTextWatermark (up to 260 KiB, linked to the streaming limit). Streaming extraction is not required.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedStreamingTextWatermarkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedStreamingTextWatermarkResponse
+        /// </returns>
+        public async Task<EmbedStreamingTextWatermarkResponse> EmbedStreamingTextWatermarkAsync(EmbedStreamingTextWatermarkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await EmbedStreamingTextWatermarkWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request instructions</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
+        /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked=false</c>.</description></item>
+        /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
+        /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedTextWatermarkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedTextWatermarkResponse
+        /// </returns>
+        public EmbedTextWatermarkResponse EmbedTextWatermarkWithOptions(EmbedTextWatermarkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                query["Content"] = request.Content;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EmbedTextWatermark",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EmbedTextWatermarkResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request instructions</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
+        /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked=false</c>.</description></item>
+        /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
+        /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedTextWatermarkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedTextWatermarkResponse
+        /// </returns>
+        public async Task<EmbedTextWatermarkResponse> EmbedTextWatermarkWithOptionsAsync(EmbedTextWatermarkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Content))
+            {
+                query["Content"] = request.Content;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "EmbedTextWatermark",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<EmbedTextWatermarkResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request instructions</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
+        /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked=false</c>.</description></item>
+        /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
+        /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedTextWatermarkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedTextWatermarkResponse
+        /// </returns>
+        public EmbedTextWatermarkResponse EmbedTextWatermark(EmbedTextWatermarkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return EmbedTextWatermarkWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously embeds an invisible watermark into Chinese or English text while preserving semantics and readability.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request instructions</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation supports synchronously embedding an invisible watermark into a piece of Chinese or English text, ensuring that the reading experience and the semantics of the original content remain unchanged.</description></item>
+        /// <item><description>The text must be passed in Base64 encoding. The maximum size of the decoded UTF-8 bytes is 64 KiB.</description></item>
+        /// <item><description>If the text length is less than 256 bytes, it may be returned as-is due to insufficient embedding positions. In this case, <c>Watermarked=false</c>.</description></item>
+        /// <item><description>Custom watermark content is not accepted. The watermark payload is a fixed tracing identifier on the server side.</description></item>
+        /// <item><description>Only Chinese and English are supported. Other languages will result in a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>All inputs and outputs are Base64-encoded UTF-8 text, and the server validates UTF-8 validity.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// EmbedTextWatermarkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// EmbedTextWatermarkResponse
+        /// </returns>
+        public async Task<EmbedTextWatermarkResponse> EmbedTextWatermarkAsync(EmbedTextWatermarkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await EmbedTextWatermarkWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
+        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
+        /// <item><description>If <c>Detected</c> is <c>false</c> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. The default value is <c>false</c>. The <c>IncludePoints</c> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExtractTextWatermarkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExtractTextWatermarkResponse
+        /// </returns>
+        public ExtractTextWatermarkResponse ExtractTextWatermarkWithOptions(ExtractTextWatermarkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromStart))
+            {
+                query["FromStart"] = request.FromStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludePoints))
+            {
+                query["IncludePoints"] = request.IncludePoints;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Text))
+            {
+                query["Text"] = request.Text;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ExtractTextWatermark",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ExtractTextWatermarkResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
+        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
+        /// <item><description>If <c>Detected</c> is <c>false</c> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. The default value is <c>false</c>. The <c>IncludePoints</c> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExtractTextWatermarkRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExtractTextWatermarkResponse
+        /// </returns>
+        public async Task<ExtractTextWatermarkResponse> ExtractTextWatermarkWithOptionsAsync(ExtractTextWatermarkRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.FromStart))
+            {
+                query["FromStart"] = request.FromStart;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.IncludePoints))
+            {
+                query["IncludePoints"] = request.IncludePoints;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Text))
+            {
+                query["Text"] = request.Text;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Query = AlibabaCloud.OpenApiUtil.Client.Query(query),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "ExtractTextWatermark",
+                Version = "2026-05-11",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<ExtractTextWatermarkResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
+        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
+        /// <item><description>If <c>Detected</c> is <c>false</c> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. The default value is <c>false</c>. The <c>IncludePoints</c> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExtractTextWatermarkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExtractTextWatermarkResponse
+        /// </returns>
+        public ExtractTextWatermarkResponse ExtractTextWatermark(ExtractTextWatermarkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return ExtractTextWatermarkWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Synchronously detects whether text contains an invisible text watermark for a specified account and provides hit details.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation synchronously detects whether a piece of text contains an invisible text watermark embedded by this service and provides detailed hierarchical hit information.</description></item>
+        /// <item><description>Supported languages are Chinese and English. Other languages return a <c>TextWatermarkUnsupportedLanguage</c> error.</description></item>
+        /// <item><description>All text input parameters must be submitted in Base64-encoded UTF-8 format, and the decoded raw byte size must not exceed 260 KiB.</description></item>
+        /// <item><description>The watermark content is generated by the server and cannot be customized.</description></item>
+        /// <item><description>The extraction process may take a long time, especially for large texts close to the size limit. Set a reasonable timeout period for the client.</description></item>
+        /// <item><description>If <c>Detected</c> is <c>false</c> and the request is successful, no watermark is detected. This differs from a failure caused by a service exception.</description></item>
+        /// <item><description>The optional parameter <c>FromStart</c> specifies whether to start scanning from the beginning of the text. The default value is <c>false</c>. The <c>IncludePoints</c> parameter specifies whether to return specific hit point details. By default, hit point details are not returned.</description></item>
+        /// </list>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// ExtractTextWatermarkRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// ExtractTextWatermarkResponse
+        /// </returns>
+        public async Task<ExtractTextWatermarkResponse> ExtractTextWatermarkAsync(ExtractTextWatermarkRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await ExtractTextWatermarkWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>Queries the status and results of a single-file or OSS bucket batch C2PA signing task.</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h2>Request description</h2>
+        /// <list type="bullet">
+        /// <item><description>This operation queries the status and final results of a node created by calling <c>CreateC2paSignTask</c> or <c>CreateC2paBucketSignTask</c>.</description></item>
+        /// <item><description>It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.</description></item>
+        /// <item><description>For <c>BUCKET</c> nodes, intermediate statistics information is not provided when the node is in the <c>PROCESSING</c>, <c>PAUSING</c>, <c>PAUSED</c>, or <c>CANCELING</c> state. Complete statistics information and the report location are returned only after the node enters the <c>SUCCEEDED</c> or <c>CANCELED</c> state.</description></item>
+        /// <item><description>A valid <c>TaskId</c> must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3047,17 +3855,17 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.</para>
+        /// <para>Queries the status and results of a single-file or OSS bucket batch C2PA signing task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.</description></item>
-        /// <item><description>You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.</description></item>
-        /// <item><description>For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.</description></item>
-        /// <item><description>You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.</description></item>
+        /// <item><description>This operation queries the status and final results of a node created by calling <c>CreateC2paSignTask</c> or <c>CreateC2paBucketSignTask</c>.</description></item>
+        /// <item><description>It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.</description></item>
+        /// <item><description>For <c>BUCKET</c> nodes, intermediate statistics information is not provided when the node is in the <c>PROCESSING</c>, <c>PAUSING</c>, <c>PAUSED</c>, or <c>CANCELING</c> state. Complete statistics information and the report location are returned only after the node enters the <c>SUCCEEDED</c> or <c>CANCELED</c> state.</description></item>
+        /// <item><description>A valid <c>TaskId</c> must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3100,17 +3908,17 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.</para>
+        /// <para>Queries the status and results of a single-file or OSS bucket batch C2PA signing task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.</description></item>
-        /// <item><description>You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.</description></item>
-        /// <item><description>For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.</description></item>
-        /// <item><description>You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.</description></item>
+        /// <item><description>This operation queries the status and final results of a node created by calling <c>CreateC2paSignTask</c> or <c>CreateC2paBucketSignTask</c>.</description></item>
+        /// <item><description>It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.</description></item>
+        /// <item><description>For <c>BUCKET</c> nodes, intermediate statistics information is not provided when the node is in the <c>PROCESSING</c>, <c>PAUSING</c>, <c>PAUSED</c>, or <c>CANCELING</c> state. Complete statistics information and the report location are returned only after the node enters the <c>SUCCEEDED</c> or <c>CANCELED</c> state.</description></item>
+        /// <item><description>A valid <c>TaskId</c> must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3129,17 +3937,17 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status and results of a single-file or OSS Bucket batch C2PA signing task.</para>
+        /// <para>Queries the status and results of a single-file or OSS bucket batch C2PA signing task.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation queries the status and final results of tasks created by invoking CreateC2paSignTask or CreateC2paBucketSignTask.</description></item>
-        /// <item><description>You can query signing tasks for images, videos, and various audio formats such as FLAC, M4A, MP3, and WAV.</description></item>
-        /// <item><description>For BUCKET tasks, intermediate statistics information is not provided when the task is in the PROCESSING, PAUSING, PAUSED, or CANCELING state. Complete statistics information and the report location are returned only after the task enters the SUCCEEDED or CANCELED state.</description></item>
-        /// <item><description>You must provide a valid TaskId when querying. The ID must be the value returned when the task was created. Standard UUID formats are supported and compatible with legacy decimal task IDs.</description></item>
+        /// <item><description>This operation queries the status and final results of a node created by calling <c>CreateC2paSignTask</c> or <c>CreateC2paBucketSignTask</c>.</description></item>
+        /// <item><description>It supports querying signing nodes for images, videos, and multiple audio formats such as FLAC, M4A, MP3, and WAV.</description></item>
+        /// <item><description>For <c>BUCKET</c> nodes, intermediate statistics information is not provided when the node is in the <c>PROCESSING</c>, <c>PAUSING</c>, <c>PAUSED</c>, or <c>CANCELING</c> state. Complete statistics information and the report location are returned only after the node enters the <c>SUCCEEDED</c> or <c>CANCELED</c> state.</description></item>
+        /// <item><description>A valid <c>TaskId</c> must be provided for the query. This ID must be the value returned when the node was created. Standard UUID formats and node IDs compatible with legacy decimal formats are supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4019,10 +4827,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>You can call this operation to query the execution status and result of an asynchronous video generation task created by calling <c>CreateVideoTask</c>.</description></item>
-        /// <item><description>Poll the task at an interval of 2 to 5 seconds until the task status changes to <c>succeeded</c> or <c>failed</c>.</description></item>
+        /// <item><description>Poll the task status at an interval of 2 to 5 seconds until the task status changes to <c>succeeded</c> or <c>failed</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4070,10 +4878,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>You can call this operation to query the execution status and result of an asynchronous video generation task created by calling <c>CreateVideoTask</c>.</description></item>
-        /// <item><description>Poll the task at an interval of 2 to 5 seconds until the task status changes to <c>succeeded</c> or <c>failed</c>.</description></item>
+        /// <item><description>Poll the task status at an interval of 2 to 5 seconds until the task status changes to <c>succeeded</c> or <c>failed</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4121,10 +4929,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>You can call this operation to query the execution status and result of an asynchronous video generation task created by calling <c>CreateVideoTask</c>.</description></item>
-        /// <item><description>Poll the task at an interval of 2 to 5 seconds until the task status changes to <c>succeeded</c> or <c>failed</c>.</description></item>
+        /// <item><description>Poll the task status at an interval of 2 to 5 seconds until the task status changes to <c>succeeded</c> or <c>failed</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4148,10 +4956,10 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
         /// <item><description>You can call this operation to query the execution status and result of an asynchronous video generation task created by calling <c>CreateVideoTask</c>.</description></item>
-        /// <item><description>Poll the task at an interval of 2 to 5 seconds until the task status changes to <c>succeeded</c> or <c>failed</c>.</description></item>
+        /// <item><description>Poll the task status at an interval of 2 to 5 seconds until the task status changes to <c>succeeded</c> or <c>failed</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4514,12 +5322,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</para>
+        /// <para>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4565,12 +5373,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</para>
+        /// <para>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4616,12 +5424,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</para>
+        /// <para>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4639,12 +5447,12 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the task result of the merged node for invisible watermark embedding and C2PA signing.</para>
+        /// <para>Queries the task result of a merged node for invisible watermark embedding and C2PA signing.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the status and result of a merged task submitted by the CreateWatermarkSignTask operation. Returns the current processing stage, such as watermark embedding or C2PA signing, and the URL of the final output.</para>
+        /// <para>Queries the status and result of a merged task submitted by CreateWatermarkSignTask, and returns the current processing stage (watermark embedding or C2PA signing) and the URL of the final output.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4662,18 +5470,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a batch C2PA trusted signing task for a specified OSS bucket.</para>
+        /// <para>Pauses the batch C2PA trusted signing task for a specified OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.</description></item>
-        /// <item><description>The paused state is persisted to the database and remains effective after a service restart.</description></item>
-        /// <item><description>If no files have been submitted to the trusted signing service, the task directly enters the <c>PAUSED</c> state. If submitted files exist, the task first enters the <c>PAUSING</c> state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the <c>PAUSED</c> state.</description></item>
-        /// <item><description>Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.</description></item>
-        /// <item><description>Invoking this operation repeatedly on a task that is already in the <c>PAUSING</c> or <c>PAUSED</c> state is idempotent and succeeds.</description></item>
+        /// <item><description>This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.</description></item>
+        /// <item><description>The paused state is persisted to the database and remains valid after a service restart.</description></item>
+        /// <item><description>If no files have been submitted to the trusted signing service, the task directly enters the <c>PAUSED</c> state. If files have been submitted, the task first enters the <c>PAUSING</c> state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the <c>PAUSED</c> state.</description></item>
+        /// <item><description>Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.</description></item>
+        /// <item><description>If you invoke this operation repeatedly for a task that is already in the <c>PAUSING</c> or <c>PAUSED</c> state, the operation is idempotent and succeeds.</description></item>
         /// <item><description>Tasks in the <c>SUCCEEDED</c>, <c>FAILED</c>, <c>CANCELING</c>, or <c>CANCELED</c> state cannot be paused.</description></item>
         /// </list>
         /// </description>
@@ -4717,18 +5525,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a batch C2PA trusted signing task for a specified OSS bucket.</para>
+        /// <para>Pauses the batch C2PA trusted signing task for a specified OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.</description></item>
-        /// <item><description>The paused state is persisted to the database and remains effective after a service restart.</description></item>
-        /// <item><description>If no files have been submitted to the trusted signing service, the task directly enters the <c>PAUSED</c> state. If submitted files exist, the task first enters the <c>PAUSING</c> state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the <c>PAUSED</c> state.</description></item>
-        /// <item><description>Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.</description></item>
-        /// <item><description>Invoking this operation repeatedly on a task that is already in the <c>PAUSING</c> or <c>PAUSED</c> state is idempotent and succeeds.</description></item>
+        /// <item><description>This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.</description></item>
+        /// <item><description>The paused state is persisted to the database and remains valid after a service restart.</description></item>
+        /// <item><description>If no files have been submitted to the trusted signing service, the task directly enters the <c>PAUSED</c> state. If files have been submitted, the task first enters the <c>PAUSING</c> state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the <c>PAUSED</c> state.</description></item>
+        /// <item><description>Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.</description></item>
+        /// <item><description>If you invoke this operation repeatedly for a task that is already in the <c>PAUSING</c> or <c>PAUSED</c> state, the operation is idempotent and succeeds.</description></item>
         /// <item><description>Tasks in the <c>SUCCEEDED</c>, <c>FAILED</c>, <c>CANCELING</c>, or <c>CANCELED</c> state cannot be paused.</description></item>
         /// </list>
         /// </description>
@@ -4772,18 +5580,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a batch C2PA trusted signing task for a specified OSS bucket.</para>
+        /// <para>Pauses the batch C2PA trusted signing task for a specified OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.</description></item>
-        /// <item><description>The paused state is persisted to the database and remains effective after a service restart.</description></item>
-        /// <item><description>If no files have been submitted to the trusted signing service, the task directly enters the <c>PAUSED</c> state. If submitted files exist, the task first enters the <c>PAUSING</c> state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the <c>PAUSED</c> state.</description></item>
-        /// <item><description>Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.</description></item>
-        /// <item><description>Invoking this operation repeatedly on a task that is already in the <c>PAUSING</c> or <c>PAUSED</c> state is idempotent and succeeds.</description></item>
+        /// <item><description>This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.</description></item>
+        /// <item><description>The paused state is persisted to the database and remains valid after a service restart.</description></item>
+        /// <item><description>If no files have been submitted to the trusted signing service, the task directly enters the <c>PAUSED</c> state. If files have been submitted, the task first enters the <c>PAUSING</c> state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the <c>PAUSED</c> state.</description></item>
+        /// <item><description>Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.</description></item>
+        /// <item><description>If you invoke this operation repeatedly for a task that is already in the <c>PAUSING</c> or <c>PAUSED</c> state, the operation is idempotent and succeeds.</description></item>
         /// <item><description>Tasks in the <c>SUCCEEDED</c>, <c>FAILED</c>, <c>CANCELING</c>, or <c>CANCELED</c> state cannot be paused.</description></item>
         /// </list>
         /// </description>
@@ -4803,18 +5611,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pauses a batch C2PA trusted signing task for a specified OSS bucket.</para>
+        /// <para>Pauses the batch C2PA trusted signing task for a specified OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation pauses a batch trusted signing parent task for a bucket that is owned and still controllable by the currently authenticated account.</description></item>
-        /// <item><description>The paused state is persisted to the database and remains effective after a service restart.</description></item>
-        /// <item><description>If no files have been submitted to the trusted signing service, the task directly enters the <c>PAUSED</c> state. If submitted files exist, the task first enters the <c>PAUSING</c> state, stops scanning and new submissions, and continues to query the actual results of those files. After all results converge, the task enters the <c>PAUSED</c> state.</description></item>
-        /// <item><description>Pausing does not interrupt an in-progress individual OSS or trusted signing service invoke, nor does it revoke signatures or metering that have already been completed.</description></item>
-        /// <item><description>Invoking this operation repeatedly on a task that is already in the <c>PAUSING</c> or <c>PAUSED</c> state is idempotent and succeeds.</description></item>
+        /// <item><description>This operation pauses the parent batch trusted signing task for a bucket that is owned and controlled by the current authenticated account.</description></item>
+        /// <item><description>The paused state is persisted to the database and remains valid after a service restart.</description></item>
+        /// <item><description>If no files have been submitted to the trusted signing service, the task directly enters the <c>PAUSED</c> state. If files have been submitted, the task first enters the <c>PAUSING</c> state, stops scanning and submitting new files, and continues to query the actual results of these files. After all queries converge, the task enters the <c>PAUSED</c> state.</description></item>
+        /// <item><description>Pausing the task does not interrupt ongoing individual OSS or trusted signing service invocations, nor does it revoke completed signatures or metering.</description></item>
+        /// <item><description>If you invoke this operation repeatedly for a task that is already in the <c>PAUSING</c> or <c>PAUSED</c> state, the operation is idempotent and succeeds.</description></item>
         /// <item><description>Tasks in the <c>SUCCEEDED</c>, <c>FAILED</c>, <c>CANCELING</c>, or <c>CANCELED</c> state cannot be paused.</description></item>
         /// </list>
         /// </description>
@@ -4834,18 +5642,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.</para>
+        /// <para>Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.</description></item>
-        /// <item><description>After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.</description></item>
-        /// <item><description>This operation supports resuming from the <c>PAUSED</c> or <c>PAUSING</c> state. For tasks already in the <c>PROCESSING</c> state, repeated calls are idempotent and succeed.</description></item>
-        /// <item><description>If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the <c>PAUSING</c> or <c>PAUSED</c> state again with a new reason recorded.</description></item>
-        /// <item><description>Before resuming a task that was paused due to permission issues, restore the OSS permissions of <c>AliyunServiceRoleForAIDeepSign</c> for the source prefix and output prefix. Otherwise, the task will be auto-paused again.</description></item>
+        /// <item><description>This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.</description></item>
+        /// <item><description>After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.</description></item>
+        /// <item><description>This operation supports resumption from the <c>PAUSED</c> or <c>PAUSING</c> state. Repeated calls for tasks already in the <c>PROCESSING</c> state are idempotent and succeed.</description></item>
+        /// <item><description>If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the <c>PAUSING</c> or <c>PAUSED</c> state and record a new cause.</description></item>
+        /// <item><description>Before resuming a task paused due to permission issues, restore the OSS permissions of <c>AliyunServiceRoleForAIDeepSign</c> for the source and output prefixes. Otherwise, the task will be auto-paused again.</description></item>
         /// <item><description>Tasks in the <c>SUCCEEDED</c>, <c>FAILED</c>, <c>CANCELING</c>, or <c>CANCELED</c> state cannot be resumed.</description></item>
         /// </list>
         /// </description>
@@ -4889,18 +5697,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.</para>
+        /// <para>Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.</description></item>
-        /// <item><description>After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.</description></item>
-        /// <item><description>This operation supports resuming from the <c>PAUSED</c> or <c>PAUSING</c> state. For tasks already in the <c>PROCESSING</c> state, repeated calls are idempotent and succeed.</description></item>
-        /// <item><description>If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the <c>PAUSING</c> or <c>PAUSED</c> state again with a new reason recorded.</description></item>
-        /// <item><description>Before resuming a task that was paused due to permission issues, restore the OSS permissions of <c>AliyunServiceRoleForAIDeepSign</c> for the source prefix and output prefix. Otherwise, the task will be auto-paused again.</description></item>
+        /// <item><description>This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.</description></item>
+        /// <item><description>After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.</description></item>
+        /// <item><description>This operation supports resumption from the <c>PAUSED</c> or <c>PAUSING</c> state. Repeated calls for tasks already in the <c>PROCESSING</c> state are idempotent and succeed.</description></item>
+        /// <item><description>If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the <c>PAUSING</c> or <c>PAUSED</c> state and record a new cause.</description></item>
+        /// <item><description>Before resuming a task paused due to permission issues, restore the OSS permissions of <c>AliyunServiceRoleForAIDeepSign</c> for the source and output prefixes. Otherwise, the task will be auto-paused again.</description></item>
         /// <item><description>Tasks in the <c>SUCCEEDED</c>, <c>FAILED</c>, <c>CANCELING</c>, or <c>CANCELED</c> state cannot be resumed.</description></item>
         /// </list>
         /// </description>
@@ -4944,18 +5752,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.</para>
+        /// <para>Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.</description></item>
-        /// <item><description>After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.</description></item>
-        /// <item><description>This operation supports resuming from the <c>PAUSED</c> or <c>PAUSING</c> state. For tasks already in the <c>PROCESSING</c> state, repeated calls are idempotent and succeed.</description></item>
-        /// <item><description>If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the <c>PAUSING</c> or <c>PAUSED</c> state again with a new reason recorded.</description></item>
-        /// <item><description>Before resuming a task that was paused due to permission issues, restore the OSS permissions of <c>AliyunServiceRoleForAIDeepSign</c> for the source prefix and output prefix. Otherwise, the task will be auto-paused again.</description></item>
+        /// <item><description>This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.</description></item>
+        /// <item><description>After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.</description></item>
+        /// <item><description>This operation supports resumption from the <c>PAUSED</c> or <c>PAUSING</c> state. Repeated calls for tasks already in the <c>PROCESSING</c> state are idempotent and succeed.</description></item>
+        /// <item><description>If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the <c>PAUSING</c> or <c>PAUSED</c> state and record a new cause.</description></item>
+        /// <item><description>Before resuming a task paused due to permission issues, restore the OSS permissions of <c>AliyunServiceRoleForAIDeepSign</c> for the source and output prefixes. Otherwise, the task will be auto-paused again.</description></item>
         /// <item><description>Tasks in the <c>SUCCEEDED</c>, <c>FAILED</c>, <c>CANCELING</c>, or <c>CANCELED</c> state cannot be resumed.</description></item>
         /// </list>
         /// </description>
@@ -4975,18 +5783,18 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a paused or pausing OSS Bucket batch C2PA trusted signing task.</para>
+        /// <para>Resumes a paused or pausing batch C2PA trusted signing task for an OSS bucket.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Operation description</h2>
+        /// <h2>Request description</h2>
         /// <list type="bullet">
-        /// <item><description>This operation resumes a Bucket batch trusted signing parent task owned by the currently authenticated account.</description></item>
-        /// <item><description>After resumption, the task continues execution from the saved scan cursor and per-file stage. It does not rebuild the object list or resubmit trusted signing service tasks that have already been persisted.</description></item>
-        /// <item><description>This operation supports resuming from the <c>PAUSED</c> or <c>PAUSING</c> state. For tasks already in the <c>PROCESSING</c> state, repeated calls are idempotent and succeed.</description></item>
-        /// <item><description>If the task was previously auto-paused due to failures in shared dependencies such as user OSS, internal OSS, or the trusted signing service, the pause error recorded on the parent task is cleared upon resumption. If the dependencies have not yet recovered, the task may enter the <c>PAUSING</c> or <c>PAUSED</c> state again with a new reason recorded.</description></item>
-        /// <item><description>Before resuming a task that was paused due to permission issues, restore the OSS permissions of <c>AliyunServiceRoleForAIDeepSign</c> for the source prefix and output prefix. Otherwise, the task will be auto-paused again.</description></item>
+        /// <item><description>This operation resumes a batch trusted signing parent task for a bucket owned by the current authenticated account.</description></item>
+        /// <item><description>After resumption, the task continues from the saved scan cursor and file-by-file stage. It does not rebuild the object inventory or resubmit persisted trusted signing service tasks.</description></item>
+        /// <item><description>This operation supports resumption from the <c>PAUSED</c> or <c>PAUSING</c> state. Repeated calls for tasks already in the <c>PROCESSING</c> state are idempotent and succeed.</description></item>
+        /// <item><description>If the task was previously auto-paused due to shared dependency failures such as user OSS, internal OSS, or the trusted signing service, the pause errors recorded on the parent task are cleared upon resumption. If the dependencies remain unresolved, the task may re-enter the <c>PAUSING</c> or <c>PAUSED</c> state and record a new cause.</description></item>
+        /// <item><description>Before resuming a task paused due to permission issues, restore the OSS permissions of <c>AliyunServiceRoleForAIDeepSign</c> for the source and output prefixes. Otherwise, the task will be auto-paused again.</description></item>
         /// <item><description>Tasks in the <c>SUCCEEDED</c>, <c>FAILED</c>, <c>CANCELING</c>, or <c>CANCELED</c> state cannot be resumed.</description></item>
         /// </list>
         /// </description>

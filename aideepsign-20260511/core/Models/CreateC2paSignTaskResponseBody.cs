@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class CreateC2paSignTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business error code. If the request is successful, OK is returned.</para>
+        /// <para>The business error code. If the request is successful, <c>OK</c> is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The additional information. If the request is successful, success is returned.</para>
+        /// <para>The additional information. If the request is successful, <c>success</c> is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID generated when you invoke this OpenAPI.</para>
+        /// <para>The request ID of the current OpenAPI invoke.</para>
         /// 
         /// <b>Example:</b>
         /// <para>A1B2C3D4-E5F6-7890-ABCD-EF1234567890</para>

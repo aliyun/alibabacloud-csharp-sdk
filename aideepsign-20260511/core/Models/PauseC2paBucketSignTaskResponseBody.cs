@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The pause processing status. PAUSING is returned if submitted files exist. Otherwise, PAUSED is returned.</para>
+        /// <para>The pause processing status. The value is PAUSING if files have been submitted, or PAUSED otherwise.</para>
         /// 
         /// <b>Example:</b>
         /// <para>PAUSING</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

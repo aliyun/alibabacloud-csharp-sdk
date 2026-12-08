@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The returned message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The stop processing status. CANCELING indicates that the stop process is being finalized. Repeated requests may return the completed CANCELED status.</para>
+        /// <para>The cancellation status. A value of CANCELING indicates that the task is being canceled. Repeated requests may return the completed CANCELED status.</para>
         /// 
         /// <b>Example:</b>
         /// <para>CANCELING</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The ID of the bucket batch signing task.</para>
+        /// <para>The ID of the batch bucket signing task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>047b8305-9572-4eed-b7fb-8588b989b6e5</para>

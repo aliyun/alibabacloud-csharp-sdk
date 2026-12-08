@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class CancelC2paBucketSignTaskRequest : TeaModel {
         /// <summary>
-        /// <para>The parent task ID of the bucket returned by CreateC2paBucketSignTask.</para>
+        /// <para>The parent bucket task ID returned by CreateC2paBucketSignTask.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

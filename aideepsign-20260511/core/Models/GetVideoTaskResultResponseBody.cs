@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
 {
     public class GetVideoTaskResultResponseBody : TeaModel {
         /// <summary>
-        /// <para><b>Business error code.</b> Returns &quot;OK&quot; if the request succeeds.</para>
+        /// <para><b>The business error code.</b> &quot;OK&quot; is returned if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>OK</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The cause of the failure. This parameter is returned only when the task status is failed.</para>
+        /// <para>The reason for the failure. This parameter is returned only when the task status is failed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The task status. Valid values: <c>running</c>, <c>succeeded</c>, and <c>failed</c>. Set the polling interval to at least 5 seconds.</para>
+        /// <para>The node status. Valid values: running, succeeded, and failed. Poll the node status at a polling interval of no less than 5 seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>succeeded</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public List<GetVideoTaskResultResponseBodyVideos> Videos { get; set; }
         public class GetVideoTaskResultResponseBodyVideos : TeaModel {
             /// <summary>
-            /// <para>The OSS key of the output object.</para>
+            /// <para>The OSS object key of the generated video.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ai_deep_sign/1192853035118460/image-generation/2026/06/25/024d6974-1b14-4741-8919-9d02b7e3901b.mp4</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
             public string ObjectKey { get; set; }
 
             /// <summary>
-            /// <para>The presigned download URL of the C2PA-signed object stored in OSS.</para>
+            /// <para>The presigned download URL for the video stored in OSS after C2PA signing.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="http://duguang-database-public.oss-cn-hangzhou.aliyuncs.com/cosmetic_plicense_init/024d6974-1b14-4741-8919-9d02b7e3901b.mp4">http://duguang-database-public.oss-cn-hangzhou.aliyuncs.com/cosmetic_plicense_init/024d6974-1b14-4741-8919-9d02b7e3901b.mp4</a></para>

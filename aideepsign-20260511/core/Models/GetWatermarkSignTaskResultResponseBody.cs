@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The task error code. This parameter is returned when Status is FAILED.</para>
+        /// <para>The error code of the task. This parameter is returned when Status is FAILED.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C2PA_CERTIFICATE_SERVICE_UNAVAILABLE</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The task error message. The return condition is the same as that of ErrorCode.</para>
+        /// <para>The error message of the task. The return condition is the same as that of ErrorCode.</para>
         /// 
         /// <b>Example:</b>
         /// <para>the certificate service is temporarily unavailable</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.AIDeepSign20260511.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The destination object key returned when the signing result is written to the user bucket. This parameter is returned only when the task succeeds.</para>
+        /// <para>The destination object key returned when the signing result is written to the user&quot;s bucket. This parameter is returned only when the task succeeds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ai-deepsign-signed/example_signed.png</para>

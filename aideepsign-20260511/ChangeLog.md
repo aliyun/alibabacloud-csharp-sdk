@@ -1,3 +1,10 @@
+2026-12-08 Version: 2.2.0
+- Support API EmbedMultiChannelTextWatermark.
+- Support API EmbedStreamingTextWatermark.
+- Support API EmbedTextWatermark.
+- Support API ExtractTextWatermark.
+
+
 2026-12-01 Version: 2.1.1
 - Update API CreateC2paSignTask: add request parameters CawgCredentialId.
 
