@@ -34,11 +34,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public string AllocationSpec { get; set; }
 
                 /// <summary>
-                /// <para>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>General: general-purpose.</description></item>
-                /// <item><description>Performance: compute-optimized.</description></item>
-                /// </list>
+                /// <para>The computing power level. This parameter takes effect only when the resource type is economy. Valid values: General (general-purpose) and Performance (compute-optimized).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>General</para>
@@ -55,7 +51,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork Network { get; set; }
                 public class CreateJobTemplateRequestJobTemplateConfigDeploymentPolicyNetwork : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to assign a public IP address to the job. Default value: false.</para>
+                    /// <para>Specifies whether to create a public IP address for the job. Default value: false.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -78,7 +74,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     /// <para>The array of vSwitches.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>vsw-xxxx</para>
+                    /// <para>[&quot;vsw-xxx&quot;]</para>
                     /// </summary>
                     [NameInMap("Vswitch")]
                     [Validation(Required=false)]
@@ -97,7 +93,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public string Pool { get; set; }
 
                 /// <summary>
-                /// <para>The priority of the job. A larger value indicates a higher scheduling priority for the job.</para>
+                /// <para>The priority of the job. A larger value indicates a higher scheduling priority.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -181,7 +177,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy FireWallPolicy { get; set; }
                 public class CreateJobTemplateRequestJobTemplateConfigSecurityPolicyFireWallPolicy : TeaModel {
                     /// <summary>
-                    /// <para>The firewall policy array.</para>
+                    /// <para>The array of firewall policy IDs.</para>
                     /// </summary>
                     [NameInMap("FirewallPolicyIds")]
                     [Validation(Required=false)]
@@ -200,7 +196,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     /// <para>The array of security group IDs.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>sg-xxxx</para>
+                    /// <para>[&quot;sg-xxx&quot;]</para>
                     /// </summary>
                     [NameInMap("SecurityGroupIds")]
                     [Validation(Required=false)]
@@ -211,7 +207,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
             }
 
             /// <summary>
-            /// <para>The list of tasks. A maximum of 5 tasks are supported.</para>
+            /// <para>The task list. Up to 5 tasks are supported.</para>
             /// </summary>
             [NameInMap("Tasks")]
             [Validation(Required=false)]
@@ -232,7 +228,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     public CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec ArraySpec { get; set; }
                     public class CreateJobTemplateRequestJobTemplateConfigTasksExecutorPolicyArraySpec : TeaModel {
                         /// <summary>
-                        /// <para>The end value of the array job index. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.</para>
+                        /// <para>The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9</para>
@@ -242,7 +238,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public int? IndexEnd { get; set; }
 
                         /// <summary>
-                        /// <para>The start value of the array job index. Valid values: 0 to 4999.</para>
+                        /// <para>The start index of the array job. Valid values: 0 to 4999.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>0</para>
@@ -300,7 +296,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     public CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource Resource { get; set; }
                     public class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecResource : TeaModel {
                         /// <summary>
-                        /// <para>The number of CPUs in the runtime environment.</para>
+                        /// <para>The number of CPU cores in the runtime environment.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>2</para>
@@ -359,10 +355,10 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public string HostNamePrefix { get; set; }
 
                         /// <summary>
-                        /// <para>The instance type of the runtime environment.</para>
+                        /// <para>The instance types of the runtime environment.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>ecs.c7a.8xlarge</para>
+                        /// <para>[&quot;ecs.c7.2xlarge&quot;]</para>
                         /// </summary>
                         [NameInMap("InstanceTypes")]
                         [Validation(Required=false)]
@@ -395,11 +391,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public List<CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions> ExitCodeActions { get; set; }
                         public class CreateJobTemplateRequestJobTemplateConfigTasksTaskSpecRetryPolicyExitCodeActions : TeaModel {
                             /// <summary>
-                            /// <para>The next action for the task. Valid values:</para>
-                            /// <list type="bullet">
-                            /// <item><description>Retry: Retries the task.</description></item>
-                            /// <item><description>Exit: Exits the task.</description></item>
-                            /// </list>
+                            /// <para>The next action for the task. Valid values: Retry: Retries the task. Exit: Exits the task.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>Retry</para>
@@ -409,7 +401,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public string Action { get; set; }
 
                             /// <summary>
-                            /// <para>The exit code of the task. This parameter is used together with Action to form the retry rules for the job. Valid values: 0 to 255.</para>
+                            /// <para>The exit code of the task. This code is used with the Action parameter to define job retry rules. Valid values: 0 to 255.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -460,7 +452,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             /// <para>The arguments for the container startup command.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>60s</para>
+                            /// <para>[&quot;60s&quot;]</para>
                             /// </summary>
                             [NameInMap("Arg")]
                             [Validation(Required=false)]
@@ -470,7 +462,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             /// <para>The list of container startup commands.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>sleep</para>
+                            /// <para>[&quot;sleep&quot;]</para>
                             /// </summary>
                             [NameInMap("Command")]
                             [Validation(Required=false)]
@@ -526,7 +518,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public string Image { get; set; }
 
                             /// <summary>
-                            /// <para>The list of mount parameters for the self-managed image repository. The parameters are in key-value pair format and passed in JSON.</para>
+                            /// <para>The list of mount parameters for the custom image registry. The parameters are in key-value pair format and passed in JSON.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>{}</para>
@@ -619,7 +611,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     }
 
                     /// <summary>
-                    /// <para>The list of data volumes mounted to the task. A maximum of 10 data volumes are supported.</para>
+                    /// <para>The list of data volumes mounted to the task. Up to 10 data volumes are supported.</para>
                     /// </summary>
                     [NameInMap("VolumeMount")]
                     [Validation(Required=false)]
@@ -670,12 +662,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 }
 
                 /// <summary>
-                /// <para>Specifies whether the job is a long-running job. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>true: The job is a background service job.</description></item>
-                /// <item><description>false: The job is a batch job.
-                /// Default value: false.</description></item>
-                /// </list>
+                /// <para>Specifies whether the job is a long-running job. Valid values: true: The job is a background service job. false: The job is a batch job. Default value: false.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>

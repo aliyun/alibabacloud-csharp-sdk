@@ -44,7 +44,11 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public string AllocationSpec { get; set; }
 
                 /// <summary>
-                /// <para>The computing power level. This parameter is valid only when the resource type is economy. Valid values: General: general-purpose. Performance: high-performance.</para>
+                /// <para>The computing power level. This parameter is valid only when the resource type is economy. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>General: general-purpose.</description></item>
+                /// <item><description>Performance: compute-optimized.</description></item>
+                /// </list>
                 /// 
                 /// <b>Example:</b>
                 /// <para>General</para>
@@ -61,7 +65,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                 public GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork Network { get; set; }
                 public class GetJobTemplateResponseBodyJobTemplateConfigDeploymentPolicyNetwork : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to assign a public IP address to the job. Default value: false.</para>
+                    /// <para>Specifies whether to create a public IP address for the job. Default value: false.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -84,7 +88,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     /// <para>The vSwitches.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>vsw-xxxx</para>
+                    /// <para>[&quot;vsw-xxx&quot;]</para>
                     /// </summary>
                     [NameInMap("Vswitch")]
                     [Validation(Required=false)]
@@ -207,7 +211,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     /// <para>The security group IDs.</para>
                     /// 
                     /// <b>Example:</b>
-                    /// <para>sg-xxxx</para>
+                    /// <para>[&quot;sg-xxx&quot;]</para>
                     /// </summary>
                     [NameInMap("SecurityGroupIds")]
                     [Validation(Required=false)]
@@ -239,7 +243,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                     public GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicyArraySpec ArraySpec { get; set; }
                     public class GetJobTemplateResponseBodyJobTemplateConfigTasksExecutorPolicyArraySpec : TeaModel {
                         /// <summary>
-                        /// <para>The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to the value of IndexStart.</para>
+                        /// <para>The end index of the array job. Valid values: 0 to 4999. The value must be greater than or equal to IndexStart.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>9</para>
@@ -317,14 +321,14 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public float? Cores { get; set; }
 
                         /// <summary>
-                        /// <para>The array of cloud disks.</para>
+                        /// <para>The cloud disk array.</para>
                         /// </summary>
                         [NameInMap("Disks")]
                         [Validation(Required=false)]
                         public List<GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDisks> Disks { get; set; }
                         public class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecResourceDisks : TeaModel {
                             /// <summary>
-                            /// <para>The size of the cloud disk. Unit: GiB.</para>
+                            /// <para>The cloud disk size. Unit: GiB.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>40</para>
@@ -334,7 +338,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public int? Size { get; set; }
 
                             /// <summary>
-                            /// <para>The type of the cloud disk.</para>
+                            /// <para>The cloud disk type.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>System</para>
@@ -369,7 +373,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         /// <para>The instance types of the runtime environment.</para>
                         /// 
                         /// <b>Example:</b>
-                        /// <para>ecs.c7a.8xlarge</para>
+                        /// <para>[&quot;ecs.c7.2xlarge&quot;]</para>
                         /// </summary>
                         [NameInMap("InstanceTypes")]
                         [Validation(Required=false)]
@@ -416,7 +420,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public string Action { get; set; }
 
                             /// <summary>
-                            /// <para>The exit code of the task. This code is used together with the Action parameter to form a job retry rule. Valid values: 0 to 255.</para>
+                            /// <para>The task exit code. This code is used together with Action to form the job retry rule. Valid values: 0 to 255.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>1</para>
@@ -454,7 +458,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContainer Container { get; set; }
                         public class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorContainer : TeaModel {
                             /// <summary>
-                            /// <para>The container application ID.</para>
+                            /// <para>The ID of the container application.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>ci-vm-32k6LXAi3cOG</para>
@@ -464,20 +468,20 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                             public string AppId { get; set; }
 
                             /// <summary>
-                            /// <para>The arguments for the container startup commands.</para>
+                            /// <para>The arguments for the startup commands of the container.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>60s</para>
+                            /// <para>[&quot;60s&quot;]</para>
                             /// </summary>
                             [NameInMap("Arg")]
                             [Validation(Required=false)]
                             public List<string> Arg { get; set; }
 
                             /// <summary>
-                            /// <para>The container startup commands.</para>
+                            /// <para>The startup commands of the container.</para>
                             /// 
                             /// <b>Example:</b>
-                            /// <para>sleep</para>
+                            /// <para>[&quot;sleep&quot;]</para>
                             /// </summary>
                             [NameInMap("Command")]
                             [Validation(Required=false)]
@@ -572,7 +576,7 @@ namespace AlibabaCloud.SDK.EhpcInstant20230701.Models
                         public GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM VM { get; set; }
                         public class GetJobTemplateResponseBodyJobTemplateConfigTasksTaskSpecTaskExecutorVM : TeaModel {
                             /// <summary>
-                            /// <para>The virtual machine application ID.</para>
+                            /// <para>The ID of the virtual machine application.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>ci-vm-9jc58Pm5Leky</para>
