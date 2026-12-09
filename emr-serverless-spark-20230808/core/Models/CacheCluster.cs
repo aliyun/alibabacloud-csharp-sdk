@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class CacheCluster : TeaModel {
         /// <summary>
-        /// <para>The associated workspaces.</para>
+        /// <para>The bound workspaces.</para>
         /// </summary>
         [NameInMap("bindedWorkspaces")]
         [Validation(Required=false)]
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string CacheClusterName { get; set; }
 
         /// <summary>
-        /// <para>The list of cache sets associated with the cache cluster.</para>
+        /// <para>The list of cachesets associated with the cache cluster.</para>
         /// </summary>
         [NameInMap("cachesets")]
         [Validation(Required=false)]
         public List<CacheClusterCachesets> Cachesets { get; set; }
         public class CacheClusterCachesets : TeaModel {
             /// <summary>
-            /// <para>The name of the cache set.</para>
+            /// <para>The cacheset name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cache1</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The path of the cache set.</para>
+            /// <para>The cacheset path.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/path1</para>
@@ -76,6 +76,8 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string ClusterId { get; set; }
 
         /// <summary>
+        /// <para>The cacheset configuration, represented as a JSON string.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>[{&quot;name&quot;:&quot;cache1&quot;,&quot;path&quot;:&quot;/path1&quot;}]</para>
         /// </summary>
@@ -157,7 +159,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public long? GmtModified { get; set; }
 
         /// <summary>
-        /// <para>The modifier UID.</para>
+        /// <para>The updater UID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123456</para>
@@ -341,7 +343,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         }
 
         /// <summary>
-        /// <para>The resource specifications used by the cache cluster.</para>
+        /// <para>The used resource specifications of the cache cluster.</para>
         /// </summary>
         [NameInMap("usedResourceSpec")]
         [Validation(Required=false)]
@@ -349,6 +351,9 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public class CacheClusterUsedResourceSpec : TeaModel {
             /// <summary>
             /// <para>The used bandwidth.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
             /// </summary>
             [NameInMap("bandWidth")]
             [Validation(Required=false)]
@@ -356,6 +361,9 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 
             /// <summary>
             /// <para>The used storage capacity.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>0</para>
             /// </summary>
             [NameInMap("storage")]
             [Validation(Required=false)]

@@ -3171,6 +3171,11 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
         /// <para>Creates a workspace queue.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateWorkspaceQueueRequest
         /// </param>
@@ -3254,6 +3259,11 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
         /// <summary>
         /// <para>Creates a workspace queue.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateWorkspaceQueueRequest
@@ -3339,6 +3349,11 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
         /// <para>Creates a workspace queue.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// CreateWorkspaceQueueRequest
         /// </param>
@@ -3357,6 +3372,11 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
         /// <summary>
         /// <para>Creates a workspace queue.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Creates a queue in a specified workspace. You can use resourceSpec.exclusive and resourceSpec.minCu to declare exclusivity and reserved capacity for a CPU sub-queue.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// CreateWorkspaceQueueRequest
@@ -4219,6 +4239,11 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
         /// <para>Modifies a workspace queue.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// EditWorkspaceQueueRequest
         /// </param>
@@ -4294,6 +4319,11 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
         /// <summary>
         /// <para>Modifies a workspace queue.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// EditWorkspaceQueueRequest
@@ -4371,6 +4401,11 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
         /// <para>Modifies a workspace queue.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// EditWorkspaceQueueRequest
         /// </param>
@@ -4389,6 +4424,11 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
         /// <summary>
         /// <para>Modifies a workspace queue.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Modifies the queue of a specified workspace. Submit only the fields that need to be changed. Unsubmitted exclusive-related fields retain their original values.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// EditWorkspaceQueueRequest
@@ -10470,8 +10510,13 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the queues in a workspace.</para>
+        /// <para>Queries the list of queues in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspaceQueuesRequest
@@ -10520,8 +10565,13 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the queues in a workspace.</para>
+        /// <para>Queries the list of queues in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspaceQueuesRequest
@@ -10570,8 +10620,13 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the queues in a workspace.</para>
+        /// <para>Queries the list of queues in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspaceQueuesRequest
@@ -10589,8 +10644,13 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the queues in a workspace.</para>
+        /// <para>Queries the list of queues in a workspace.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Queries the list of queues in a specified workspace and returns the exclusive flag and resource specifications of the queues.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// ListWorkspaceQueuesRequest

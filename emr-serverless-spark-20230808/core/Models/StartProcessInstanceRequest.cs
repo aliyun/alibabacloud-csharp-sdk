@@ -9,14 +9,32 @@ using Tea;
 namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class StartProcessInstanceRequest : TeaModel {
+        /// <summary>
+        /// <para>The trigger method of the workflow.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>BACKFILL</para>
+        /// </summary>
         [NameInMap("action")]
         [Validation(Required=false)]
         public string Action { get; set; }
 
+        /// <summary>
+        /// <para>The remarks.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>back fill test</para>
+        /// </summary>
         [NameInMap("comments")]
         [Validation(Required=false)]
         public string Comments { get; set; }
 
+        /// <summary>
+        /// <para>The email address for receiving alert notifications.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para><a href="mailto:ops@example.com">ops@example.com</a></para>
+        /// </summary>
         [NameInMap("email")]
         [Validation(Required=false)]
         public string Email { get; set; }
@@ -31,6 +49,12 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         [Validation(Required=false)]
         public int? ExpectedParallelismNumber { get; set; }
 
+        /// <summary>
+        /// <para>The business time range for data backfill.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>2026-12-01 00:00:00,2026-12-03 23:59:59</para>
+        /// </summary>
         [NameInMap("interval")]
         [Validation(Required=false)]
         public string Interval { get; set; }
@@ -78,7 +102,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The execution policy.</para>
+        /// <para>The execution strategy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RUN_MODE_PARALLEL</para>

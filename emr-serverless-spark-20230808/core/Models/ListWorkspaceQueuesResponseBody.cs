@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
 {
     public class ListWorkspaceQueuesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of records to return per request.</para>
+        /// <para>The maximum number of records returned per request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 public string ActionArn { get; set; }
 
                 /// <summary>
-                /// <para>The permission name.</para>
+                /// <para>The name of the permission.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>view</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 /// <para>The description of the action.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Directory traversal and file browsing</para>
+                /// <para>File directory traversal and file browsing</para>
                 /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
                 /// <para>The display name of the permission.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Directory traversal and file browsing</para>
+                /// <para>File directory traversal and file browsing</para>
                 /// </summary>
                 [NameInMap("displayName")]
                 [Validation(Required=false)]
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The UID of the creator.</para>
+            /// <para>The UID of the user who created the queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>237109</para>
@@ -131,6 +131,13 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             [NameInMap("environments")]
             [Validation(Required=false)]
             public List<string> Environments { get; set; }
+
+            /// <summary>
+            /// <para>Specifies whether the queue is exclusive. The value is true if the user has declared exclusivity and minResource.cpu is greater than or equal to 1. Otherwise, the value is false. Existing queues created before version 1.23.1 do not have exclusivity declarations and always return false. The actual reserved capacity is subject to minResource.cpu.</para>
+            /// </summary>
+            [NameInMap("exclusive")]
+            [Validation(Required=false)]
+            public bool? Exclusive { get; set; }
 
             /// <summary>
             /// <para>The number of GPU machines.</para>
@@ -204,7 +211,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public bool? Preheat { get; set; }
 
             /// <summary>
-            /// <para>The queue label.</para>
+            /// <para>The labels of the queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dev_queue</para>
@@ -214,7 +221,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string Properties { get; set; }
 
             /// <summary>
-            /// <para>The queue category, such as CPU or GPU.</para>
+            /// <para>The category of the queue, such as CPU or GPU.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CPU</para>
@@ -224,7 +231,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string QueueCategory { get; set; }
 
             /// <summary>
-            /// <para>The queue name.</para>
+            /// <para>The name of the queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dev_queue</para>
@@ -234,7 +241,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string QueueName { get; set; }
 
             /// <summary>
-            /// <para>The queue architecture.</para>
+            /// <para>The architecture of the queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;arch&quot;: &quot;x86&quot;}</para>
@@ -244,7 +251,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string QueueScope { get; set; }
 
             /// <summary>
-            /// <para>The queue status.</para>
+            /// <para>The status of the queue.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RUNNING</para>
@@ -254,7 +261,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
             public string QueueStatus { get; set; }
 
             /// <summary>
-            /// <para>The queue type. Valid values:</para>
+            /// <para>The type of the queue. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>instance: single task type</description></item>
             /// <item><description>instanceChildren: parent task type</description></item>
@@ -300,7 +307,7 @@ namespace AlibabaCloud.SDK.Emr_serverless_spark20230808.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DD6B1B2A-5837-5237-ABE4-FF0C8944****</para>
