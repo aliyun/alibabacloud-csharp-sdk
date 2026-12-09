@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeDataSourcesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 indicates success.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The data sources.</para>
+        /// <para>The list of data sources.</para>
         /// </summary>
         [NameInMap("DataSources")]
         [Validation(Required=false)]
         public List<DescribeDataSourcesResponseBodyDataSources> DataSources { get; set; }
         public class DescribeDataSourcesResponseBodyDataSources : TeaModel {
             /// <summary>
-            /// <para>The client group ID used to access the data source.</para>
+            /// <para>The ID of the client group used to access the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cl-0003jyv******fsku5m</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string ConnectionInfo { get; set; }
 
             /// <summary>
-            /// <para>The time when the data source was created. UNIX timestamp in seconds.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1770257653</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? CreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The data source ID.</para>
+            /// <para>The ID of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ds-000******2nqeo</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string DataSourceId { get; set; }
 
             /// <summary>
-            /// <para>The data source name.</para>
+            /// <para>The name of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMMON_NAS</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string DataSourceName { get; set; }
 
             /// <summary>
-            /// <para>The data source type.</para>
+            /// <para>The type of the data source.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMMON_NAS</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string DataSourceType { get; set; }
 
             /// <summary>
-            /// <para>The paths excluded from analysis. Archiving feature only.</para>
+            /// <para>The filter that specifies the files to exclude. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Exclude { get; set; }
 
             /// <summary>
-            /// <para>The paths included in the analysis. Archiving feature only.</para>
+            /// <para>The filter that specifies the files to include. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Include { get; set; }
 
             /// <summary>
-            /// <para>Whether the index is available. Archiving feature only.</para>
+            /// <para>Indicates whether the index is available. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -134,12 +134,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The index level. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>OFF: No index is created.</para>
-            /// </description></item>
-            /// <item><description><para>META: A metadata index is created.</para>
-            /// </description></item>
-            /// <item><description><para>ALL: A full-text index is created. This value is deprecated.</para>
-            /// </description></item>
+            /// <item><description>OFF: No index is created.</description></item>
+            /// <item><description>META: Metadata index.</description></item>
+            /// <item><description>ALL: Full-text index. <b>[Deprecated]</b></description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -150,7 +147,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string IndexLevel { get; set; }
 
             /// <summary>
-            /// <para>The time when the index was last updated. UNIX timestamp in seconds. Archiving feature only.</para>
+            /// <para>The index update time. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1745454604</para>
@@ -160,7 +157,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public bool? IndexUpdateTime { get; set; }
 
             /// <summary>
-            /// <para>Whether an index is being built. Archiving feature only.</para>
+            /// <para>Indicates whether an index is being created. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -170,7 +167,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public bool? Indexing { get; set; }
 
             /// <summary>
-            /// <para>The analysis options. Archiving feature only.</para>
+            /// <para>The data source analysis options. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -180,14 +177,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Options { get; set; }
 
             /// <summary>
-            /// <para>The analysis paths. Archiving feature only.</para>
+            /// <para>The list of paths for data source analysis. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</para>
             /// </summary>
             [NameInMap("Paths")]
             [Validation(Required=false)]
             public List<string> Paths { get; set; }
 
             /// <summary>
-            /// <para>The analysis plan ID. Archiving feature only.</para>
+            /// <para>The ID of the analysis plan. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>plan-123***7890</para>
@@ -197,7 +194,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string PlanId { get; set; }
 
             /// <summary>
-            /// <para>The analysis schedule. Archiving feature only. Format: <c>I|{startTime}|{interval}</c>. <c>{startTime}</c> is the start time as a UNIX timestamp in seconds. <c>{interval}</c> is the execution interval in ISO 8601 format. Example: PT1H for one hour, P1D for one day.</para>
+            /// <para>The execution cycle. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios. Format: I{startTime}{interval}. This indicates that a task is executed every {interval} starting from {startTime}. startTime: the start time, which is a UNIX timestamp in seconds. interval: an ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>I|1729493847|P1D</para>
@@ -207,7 +204,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Schedule { get; set; }
 
             /// <summary>
-            /// <para>The rate limit configuration. Archiving feature only.</para>
+            /// <para>The throttling limit. This parameter is used only for data source analysis in the archiving feature. Do not use it in other scenarios.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6:21:10240</para>
@@ -217,7 +214,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string SpeedLimit { get; set; }
 
             /// <summary>
-            /// <para>The time when the data source was last updated. UNIX timestamp in seconds.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1745454604</para>
@@ -229,7 +226,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The response message. The value is &quot;successful&quot; if the request was successful, or an error message if the request failed.</para>
+        /// <para>The message returned. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -239,7 +236,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -249,7 +246,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The page size. Valid values: 1 to 99. Default value: 10.</para>
+        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -259,7 +256,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>36A5CD24-<b><b>-</b></b>-****-5F30C3F1753F</para>
@@ -269,12 +266,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The request was successful.</para>
-        /// </description></item>
-        /// <item><description><para>false: The request failed.</para>
-        /// </description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -285,7 +280,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of returned data sources.</para>
+        /// <para>The total number of data sources.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

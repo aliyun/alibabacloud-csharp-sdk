@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? CompleteTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return for a paged query. Default value: 10. The value must be greater than 1.</para>
+        /// <para>The maximum number of entries to return for a paged query. Default value: 10. The value must be greater than 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the backup plan. This is an optional filter. If you specify this parameter, only the backup points under the specified backup plan are returned.</para>
+        /// <para>The plan ID. This is an optional filter. If you specify this parameter, only the backup points under the specified backup plan are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>po-0000****123</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? Skip { get; set; }
 
         /// <summary>
-        /// <para>The data source type. It must be the same as the data source type of the protected resource specified by ProtectedResourceId. Valid values:</para>
+        /// <para>The data source type. The value must be the same as the data source type of the protected resource specified by ProtectedResourceId. The supported data source types are described in the valid values.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the vault. This is an optional filter. If you specify this parameter, only the backup points in the specified vault are returned.</para>
+        /// <para>The vault ID. This is an optional filter. If you specify this parameter, only the backup points in the specified vault are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v-00030j3c******sn</para>

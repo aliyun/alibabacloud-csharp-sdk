@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message. The value &quot;successful&quot; is returned on success. An error message is returned on failure.</para>
+        /// <para>The return message. successful is returned for a successful request, and an error message is returned for a failed request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Specifies whether the request is successful.</para>
         /// <list type="bullet">
-        /// <item><description>true: The request was successful.</description></item>
+        /// <item><description>true: The request is successful.</description></item>
         /// <item><description>false: The request failed.</description></item>
         /// </list>
         /// </summary>
@@ -58,14 +58,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public GetTrialInfoResponseBodyTrialInfo TrialInfo { get; set; }
         public class GetTrialInfoResponseBodyTrialInfo : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the service is converted to pay-as-you-go after the free trial expires.</para>
+            /// <para>Specifies whether to switch to the pay-as-you-go billing method after the free trial ends.</para>
             /// </summary>
             [NameInMap("KeepAfterTrialExpiration")]
             [Validation(Required=false)]
             public bool? KeepAfterTrialExpiration { get; set; }
 
             /// <summary>
-            /// <para>The remaining number of free trial backup plans that can be created. The value 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, the value 0 is returned.</para>
+            /// <para>The number of free trial backup plans that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup plan has been created. Otherwise, 0 is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -75,7 +75,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? TrialBackupPlanQuota { get; set; }
 
             /// <summary>
-            /// <para>The expiration time of the free trial. UNIX timestamp, in seconds.</para>
+            /// <para>The expiration time of the free trial. The time is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1584597600</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? TrialExpireTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the free trial. UNIX timestamp, in seconds.</para>
+            /// <para>The start time of the free trial. The time is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1579413159</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? TrialStartTime { get; set; }
 
             /// <summary>
-            /// <para>The remaining number of free trial backup vaults that can be created. The value 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, the value 0 is returned.</para>
+            /// <para>The number of free trial backup vaults that can be created. A value of 1 is returned if the free trial has not expired and no free trial backup vault has been created. Otherwise, 0 is returned.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? TrialVaultQuota { get; set; }
 
             /// <summary>
-            /// <para>The release time of the free trial backup vault. UNIX timestamp, in seconds.</para>
+            /// <para>The release time of the free trial backup vault. The time is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1594965600</para>

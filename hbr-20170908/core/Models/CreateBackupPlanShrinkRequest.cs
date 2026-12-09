@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <para>The details of the destination data source. This parameter is required only for data synchronization.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;prefix\&quot;:\&quot;/\&quot;}</para>
+        /// <para>{&quot;prefix&quot;:&quot;/&quot;}</para>
         /// </summary>
         [NameInMap("DestDataSourceDetail")]
         [Validation(Required=false)]
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;EnableFsFreeze\&quot;:true,\&quot;appConsistent\&quot;:false,\&quot;postScriptPath\&quot;:\&quot;\&quot;,\&quot;preScriptPath\&quot;:\&quot;\&quot;,\&quot;snapshotGroup\&quot;:true,\&quot;timeoutInSeconds\&quot;:60}</para>
+        /// <para>{&quot;EnableFsFreeze&quot;:true,&quot;appConsistent&quot;:false,&quot;postScriptPath&quot;:&quot;&quot;,&quot;preScriptPath&quot;:&quot;&quot;,&quot;snapshotGroup&quot;:true,&quot;timeoutInSeconds&quot;:60}</para>
         /// </summary>
         [NameInMap("Detail")]
         [Validation(Required=false)]

@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CreateHanaInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The alert settings. Valid value: INHERITED, which indicates that the Cloud Backup client sends alert notifications by using the same method configured for the backup vault.</para>
+        /// <para>The alert settings. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>INHERITED: Uses the same alert method as the backup vault.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>INHERITED</para>
@@ -20,7 +23,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string AlertSetting { get; set; }
 
         /// <summary>
-        /// <para>The name of the Resource Access Management (RAM) role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</para>
+        /// <para>The name of the RAM role created in the source account for cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hbrcrossrole</para>
@@ -30,10 +33,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountRoleName { get; set; }
 
         /// <summary>
-        /// <para>The backup type. Valid values:</para>
+        /// <para>The cross-account backup type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>SELF_ACCOUNT</b>: Data is backed up within the same Alibaba Cloud account.</description></item>
-        /// <item><description><b>CROSS_ACCOUNT</b>: Data is backed up across Alibaba Cloud accounts.</description></item>
+        /// <item><description><b>SELF_ACCOUNT</b>: Backs up resources within the current account.</description></item>
+        /// <item><description><b>CROSS_ACCOUNT</b>: Backs up resources across accounts.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -44,7 +47,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</para>
+        /// <para>The ID of the source account for cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>158975xxxxx4625</para>
@@ -54,10 +57,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? CrossAccountUserId { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the ECS instances that host the SAP HANA instance to be registered. Cloud Backup installs backup clients on the specified ECS instances.</para>
+        /// <para>The instance IDs of all nodes of the HANA system to be registered. Cloud Backup installs backup clients on these nodes.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;i-uf6ir9y******hvisj\&quot;]</para>
+        /// <para>[&quot;i-uf6ir9y******hvisj&quot;]</para>
         /// </summary>
         [NameInMap("EcsInstanceId")]
         [Validation(Required=false)]
@@ -74,7 +77,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string HanaName { get; set; }
 
         /// <summary>
-        /// <para>The private or internal IP address of the host where the primary node of the SAP HANA instance resides.</para>
+        /// <para>The private or internal IP address of the primary node of the SAP HANA instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>47.100.XX.XX</para>
@@ -84,7 +87,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Host { get; set; }
 
         /// <summary>
-        /// <para>The instance number of the SAP HANA system.</para>
+        /// <para>The instance number specified when SAP HANA is installed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>00</para>
@@ -94,7 +97,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? InstanceNumber { get; set; }
 
         /// <summary>
-        /// <para>The password that is used to connect with the SAP HANA database.</para>
+        /// <para>The password used to connect to the SAP HANA instance.</para>
         /// 
         /// <b>Example:</b>
         /// <hr>
@@ -114,7 +117,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The security identifier (SID) of the SAP HANA database. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?spm=a2c4g.11186623.0.0.55c34b4ftZeXNK">How to find sid user and instance number of HANA db?</a>.</para>
+        /// <para>The system ID (SID) of the SAP HANA database. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?spm=a2c4g.11186623.0.0.55c34b4ftZeXNK">How to find SID</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HXE</para>
@@ -124,7 +127,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Sid { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL).</para>
+        /// <para>Specifies whether to enable SSL connections to securely connect to the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -144,7 +147,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string UserName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to verify the SSL certificate of the SAP HANA database.</para>
+        /// <para>Specifies whether to validate the SSL certificate of the database server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

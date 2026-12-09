@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeRestoreJobs2Request : TeaModel {
         /// <summary>
-        /// <para>The edition. Valid values: <c>BASIC</c> and <c>STANDARD</c>. Default value: <c>STANDARD</c>.</para>
+        /// <para>The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STANDARD</para>
@@ -20,33 +20,24 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Edition { get; set; }
 
         /// <summary>
-        /// <para>The filter conditions.</para>
+        /// <para>The key-value pairs in the query filter.</para>
         /// </summary>
         [NameInMap("Filters")]
         [Validation(Required=false)]
         public List<DescribeRestoreJobs2RequestFilters> Filters { get; set; }
         public class DescribeRestoreJobs2RequestFilters : TeaModel {
             /// <summary>
-            /// <para>The filter key. Valid values:</para>
+            /// <para>The key in the query filter. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>RegionId</b>: region ID</para>
-            /// </description></item>
-            /// <item><description><para><b>PlanId</b>: backup plan ID</para>
-            /// </description></item>
-            /// <item><description><para><b>JobId</b>: backup job ID</para>
-            /// </description></item>
-            /// <item><description><para><b>VaultId</b>: vault ID</para>
-            /// </description></item>
-            /// <item><description><para><b>InstanceId</b>: ECS instance ID</para>
-            /// </description></item>
-            /// <item><description><para><b>Bucket</b>: OSS bucket name</para>
-            /// </description></item>
-            /// <item><description><para><b>FileSystemId</b>: file system ID</para>
-            /// </description></item>
-            /// <item><description><para><b>Status</b>: job status</para>
-            /// </description></item>
-            /// <item><description><para><b>CompleteTime</b>: completion time</para>
-            /// </description></item>
+            /// <item><description><b>RegionId</b>: The region ID.</description></item>
+            /// <item><description><b>PlanId</b>: Instance ID of the backup plan.</description></item>
+            /// <item><description><b>JobId</b>: Instance ID of the backup job.</description></item>
+            /// <item><description><b>VaultId</b>: Instance ID of the backup vault.</description></item>
+            /// <item><description><b>InstanceId</b>: Instance ID of the ECS instance.</description></item>
+            /// <item><description><b>Bucket</b>: The name of the OSS bucket.</description></item>
+            /// <item><description><b>FileSystemId</b>: Instance ID of the file system.</description></item>
+            /// <item><description><b>Status</b>: The status of the job.</description></item>
+            /// <item><description><b>CompleteTime</b>: The end time of the job.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -57,27 +48,19 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The matching method. The default value is IN. Valid values:</para>
+            /// <para>The matching operator. Default value: IN. This parameter specifies the matching operator for the key and value in the filter. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>EQUAL</b>: Equal to</para>
-            /// </description></item>
-            /// <item><description><para><b>NOT_EQUAL</b>: Not equal to</para>
-            /// </description></item>
-            /// <item><description><para><b>GREATER_THAN</b>: Greater than</para>
-            /// </description></item>
-            /// <item><description><para><b>GREATER_THAN_OR_EQUAL</b>: Greater than or equal to</para>
-            /// </description></item>
-            /// <item><description><para><b>LESS_THAN</b>: Less than</para>
-            /// </description></item>
-            /// <item><description><para><b>LESS_THAN_OR_EQUAL</b>: Less than or equal to</para>
-            /// </description></item>
-            /// <item><description><para><b>BETWEEN</b>: The value is within a specified range. The <c>Values</c> parameter must be a JSON array in the <c>[min, max]</c> format.</para>
-            /// </description></item>
-            /// <item><description><para><b>IN</b>: The value is in a specified set. The <c>Values</c> parameter must be an array.</para>
-            /// </description></item>
+            /// <item><description><b>EQUAL</b>: Equal to.</description></item>
+            /// <item><description><b>NOT_EQUAL</b>: Not equal to.</description></item>
+            /// <item><description><b>GREATER_THAN</b>: Greater than.</description></item>
+            /// <item><description><b>GREATER_THAN_OR_EQUAL</b>: Greater than or equal to.</description></item>
+            /// <item><description><b>LESS_THAN</b>: Less than.</description></item>
+            /// <item><description><b>LESS_THAN_OR_EQUAL</b>: Less than or equal to.</description></item>
+            /// <item><description><b>BETWEEN</b>: Between. The value is a JSON array in the format of <c>[lower_bound,upper_bound]</c>.</description></item>
+            /// <item><description><b>IN</b>: In. The value is an array.</description></item>
             /// </list>
             /// <remarks>
-            /// <para>The IN operator is not supported when <c>Key</c> is <b>CompleteTime</b>.</para>
+            /// <para>When you use <b>CompleteTime</b> as the key, the IN operator is not supported.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -88,7 +71,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Operator { get; set; }
 
             /// <summary>
-            /// <para>An array of values for the specified filter key.</para>
+            /// <para>The values to match in the query filter.</para>
             /// </summary>
             [NameInMap("Values")]
             [Validation(Required=false)]
@@ -107,7 +90,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.</para>
+        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -117,20 +100,15 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The data source type. Valid values:</para>
+        /// <para>The type of the restore job. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ECS_FILE</b>: Restores ECS files.</para>
-        /// </description></item>
-        /// <item><description><para><b>OSS</b>: Restores OSS objects.</para>
-        /// </description></item>
-        /// <item><description><para><b>NAS</b>: Restores NAS files.</para>
-        /// </description></item>
-        /// <item><description><para><b>COMMON_FILE_SYSTEM</b>: Restores data to a CPFS file system.</para>
-        /// </description></item>
-        /// <item><description><para><b>OTS_TABLE</b>: Restores an OTS table.</para>
-        /// </description></item>
-        /// <item><description><para><b>UDM_ECS_ROLLBACK</b>: Restores an entire ECS instance.</para>
-        /// </description></item>
+        /// <item><description><b>ECS_FILE</b>: Restores data to ECS files.</description></item>
+        /// <item><description><b>OSS</b>: Restores data to Alibaba Cloud OSS.</description></item>
+        /// <item><description><b>NAS</b>: Restores data to Alibaba Cloud NAS.</description></item>
+        /// <item><description><b>COMMON_FILE_SYSTEM</b>: Restores data to Cloud Paralleled File System (CPFS) with an agent.</description></item>
+        /// <item><description><b>OTS_TABLE</b>: Restores data to Alibaba Cloud Tablestore.</description></item>
+        /// <item><description><b>UDM_ECS_ROLLBACK</b>: Restores data to an Alibaba Cloud ECS instance.</description></item>
+        /// <item><description><b>CPFS</b>: Restores data to CPFS agentless.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

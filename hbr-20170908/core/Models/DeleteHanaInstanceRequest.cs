@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DeleteHanaInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the SAP HANA instance.</para>
+        /// <para>The SAP HANA instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The security identifier (SID) of the SAP HANA database. You must specify a valid SID. The SID must be three characters in length and start with a letter. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find sid user and instance number of HANA db?</a></para>
+        /// <para>The SID of the SAP HANA database. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find SID</a>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class UpdateHanaBackupSettingRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration file for catalog backup.</para>
+        /// <para>The catalog backup configuration file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CatalogBackupParameterFile { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use Backint to back up catalogs. Valid values:</para>
+        /// <para>Specifies whether to use Backint for catalog backup.</para>
         /// <list type="bullet">
-        /// <item><description>true: Backint is used to back up catalogs.</description></item>
-        /// <item><description>false: Backint is not used to back up catalogs.</description></item>
+        /// <item><description>true: uses Backint for catalog backup.</description></item>
+        /// <item><description>false: does not use Backint for catalog backup.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? CatalogBackupUsingBackint { get; set; }
 
         /// <summary>
-        /// <para>The ID of the SAP HANA instance.</para>
+        /// <para>The SAP HANA instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The configuration file for data backup.</para>
+        /// <para>The data backup configuration file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable automatic log backup. Valid values:</para>
+        /// <para>Specifies whether to enable automatic log backup.</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: enables automatic log backup.</description></item>
         /// <item><description><b>false</b>: disables automatic log backup.</description></item>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? EnableAutoLogBackup { get; set; }
 
         /// <summary>
-        /// <para>The configuration file for log backup.</para>
+        /// <para>The log backup configuration file.</para>
         /// 
         /// <b>Example:</b>
         /// <para>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string LogBackupParameterFile { get; set; }
 
         /// <summary>
-        /// <para>The interval at which logs are backed up. Unit: seconds.</para>
+        /// <para>The log backup interval, in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>900</para>
@@ -102,10 +102,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? LogBackupTimeout { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use Backint to back up logs. Valid values:</para>
+        /// <para>Specifies whether to back up logs to Backint.</para>
         /// <list type="bullet">
-        /// <item><description>true: Backint is used to back up logs.</description></item>
-        /// <item><description>false: Backint is not used to back up logs.</description></item>
+        /// <item><description>true: backs up logs to Backint.</description></item>
+        /// <item><description>false: does not back up logs to Backint.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

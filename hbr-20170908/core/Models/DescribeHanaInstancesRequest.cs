@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeHanaInstancesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the SAP HANA instance.</para>
+        /// <para>The instance ID of the SAP HANA instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cl-0001zfc******50pr3</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The tags of the SAP HANA instance.</para>
+        /// <para>The instance tag labels of the SAP HANA instance.</para>
         /// </summary>
         [NameInMap("Tag")]
         [Validation(Required=false)]

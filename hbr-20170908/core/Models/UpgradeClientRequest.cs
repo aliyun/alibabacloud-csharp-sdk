@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class UpgradeClientRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Cloud Backup client.</para>
+        /// <para>The ID of the backup client.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c-000boklw******63a9</para>

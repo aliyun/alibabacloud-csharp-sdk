@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The identifier of the container cluster. For a Container Service for Kubernetes (ACK) cluster, specify the cluster ID.</para>
+        /// <para>The identity of the container cluster. For an Alibaba Cloud container service for Kubernetes cluster, this parameter specifies the ID of the Kubernetes cluster.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cca***************************87a</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Identifier { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Valid values: 1 to 99. Default value: 10.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

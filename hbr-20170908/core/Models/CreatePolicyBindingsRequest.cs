@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CreatePolicyBindingsRequest : TeaModel {
         /// <summary>
-        /// <para>The list of policy bindings.</para>
+        /// <para>The policy binding list.</para>
         /// </summary>
         [NameInMap("PolicyBindingList")]
         [Validation(Required=false)]
@@ -43,8 +43,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     /// <summary>
                     /// <para>Specifies whether to switch to a full backup when an incremental backup fails. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>true</b>: Switch to a full backup on failure.</description></item>
-                    /// <item><description><b>false</b>: Do not switch to a full backup on failure.</description></item>
+                    /// <item><description><b>true</b>: switches to a full backup upon failure.</description></item>
+                    /// <item><description><b>false</b>: does not switch to a full backup upon failure.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsCommonNasDetail CommonNasDetail { get; set; }
                 public class CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsCommonNasDetail : TeaModel {
                     /// <summary>
-                    /// <para>The backup client group ID. On-premises NAS backup selects a client from the backup client group to perform the backup.</para>
+                    /// <para>The ID of the backup client group. For on-premises NAS backup, a client is selected from the backup client group to perform the backup.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cl-000**************ggu</para>
@@ -86,8 +86,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     /// <summary>
                     /// <para>Specifies whether to switch to a full backup when an incremental backup fails. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>true</b>: Switch to a full backup on failure.</description></item>
-                    /// <item><description><b>false</b>: Do not switch to a full backup on failure.</description></item>
+                    /// <item><description><b>true</b>: switches to a full backup upon failure.</description></item>
+                    /// <item><description><b>false</b>: does not switch to a full backup upon failure.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -107,10 +107,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsFileDetail FileDetail { get; set; }
                 public class CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsFileDetail : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to use an advanced policy. Valid values:</para>
+                    /// <para>Specifies whether to use the advanced policy. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>true</b>: Use.</description></item>
-                    /// <item><description><b>false</b>: Do not use.</description></item>
+                    /// <item><description><b>true</b>: used.</description></item>
+                    /// <item><description><b>false</b>: not used.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -121,10 +121,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public bool? AdvPolicy { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to enable the Volume Shadow Copy Service (VSS) feature (Windows). Valid values:</para>
+                    /// <para>Specifies whether to enable the Volume Shadow Copy Service (VSS) feature for Windows. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>true</b>: Enabled.</description></item>
-                    /// <item><description><b>false</b>: Disabled.</description></item>
+                    /// <item><description><b>true</b>: enabled.</description></item>
+                    /// <item><description><b>false</b>: disabled.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsOssDetail OssDetail { get; set; }
                 public class CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsOssDetail : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to exclude archive objects from job statistics and failed file lists.</para>
+                    /// <para>Specifies whether to ignore archived objects in task statistics and failed file lists.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -154,11 +154,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public bool? IgnoreArchiveObject { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to delete inventory files after backup. This parameter takes effect only when OSS inventory is used. Valid values:</para>
+                    /// <para>Specifies whether to delete the inventory files after backup. This parameter takes effect only when an OSS inventory is used. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>NO_CLEANUP</b>: Do not delete.</description></item>
-                    /// <item><description><b>DELETE_CURRENT</b>: Delete the current file.</description></item>
-                    /// <item><description><b>DELETE_CURRENT_AND_PREVIOUS</b>: Delete all files.</description></item>
+                    /// <item><description><b>NO_CLEANUP</b>: does not delete the files.</description></item>
+                    /// <item><description><b>DELETE_CURRENT</b>: deletes the current file.</description></item>
+                    /// <item><description><b>DELETE_CURRENT_AND_PREVIOUS</b>: deletes all files.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -169,10 +169,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public string InventoryCleanupPolicy { get; set; }
 
                     /// <summary>
-                    /// <para>The OSS inventory name. When this value is not empty, the OSS inventory is used for performance optimization.</para>
+                    /// <para>The name of the OSS inventory. If this value is not empty, the OSS inventory is used for performance tuning.</para>
                     /// <list type="bullet">
-                    /// <item><description>Using an inventory is recommended for backing up more than 100 million OSS objects to improve incremental performance. Storage fees generated by inventory files are charged separately by OSS.</description></item>
-                    /// <item><description>OSS inventory files take time to generate. Backup jobs may fail before the inventory files are generated. Wait for the next backup cycle.</description></item>
+                    /// <item><description>Use an inventory to improve incremental backup performance when backing up more than 100 million OSS objects. Storage fees generated by the inventory files are charged separately by OSS.</description></item>
+                    /// <item><description>Generating OSS inventory files takes time. Backups may fail before the generation is complete. Wait for the next backup cycle.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -185,14 +185,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 }
 
                 /// <summary>
-                /// <para>The advanced options for ECS full server backup.</para>
+                /// <para>The advanced options for ECS instance backup.</para>
                 /// </summary>
                 [NameInMap("UdmDetail")]
                 [Validation(Required=false)]
                 public CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsUdmDetail UdmDetail { get; set; }
                 public class CreatePolicyBindingsRequestPolicyBindingListAdvancedOptionsUdmDetail : TeaModel {
                     /// <summary>
-                    /// <para>Specifies whether to create an application-consistent snapshot. Application-consistent snapshots are supported only when all cloud disk types are ESSD.</para>
+                    /// <para>Specifies whether to enable application consistency. Application-consistent snapshots can be created only when all cloud disks are ESSDs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -202,14 +202,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public bool? AppConsistent { get; set; }
 
                     /// <summary>
-                    /// <para>The list of cloud disk IDs that need to be protected. Leave this value empty to protect all cloud disks.</para>
+                    /// <para>The list of cloud disk IDs to be protected. This value is empty when all cloud disks are protected.</para>
                     /// </summary>
                     [NameInMap("DiskIdList")]
                     [Validation(Required=false)]
                     public List<string> DiskIdList { get; set; }
 
                     /// <summary>
-                    /// <para>This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. Specifies whether to use the Linux FsFreeze mechanism to ensure the file system is in read consistency before creating an application-consistent snapshot. Default value: true.</para>
+                    /// <para>Specifies whether to use the Linux FsFreeze mechanism to ensure read consistency of the file system before creating an application-consistent snapshot. This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. Default value: true.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -219,10 +219,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public bool? EnableFsFreeze { get; set; }
 
                     /// <summary>
-                    /// <para>This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. Specifies whether to create an application-consistent snapshot:</para>
+                    /// <para>Specifies whether to enable application-consistent snapshots. This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>true: Creates an application-consistent snapshot.</description></item>
-                    /// <item><description>false: Creates a file system-consistent snapshot.</description></item>
+                    /// <item><description>true: creates application-consistent snapshots.</description></item>
+                    /// <item><description>false: creates file system-consistent snapshots.</description></item>
                     /// </list>
                     /// <para>Default value: true.</para>
                     /// 
@@ -241,7 +241,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public List<string> ExcludeDiskIdList { get; set; }
 
                     /// <summary>
-                    /// <para>This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. The path of the post-thaw script to run after creating an application-consistent snapshot.</para>
+                    /// <para>The path of the post-thaw script to be executed after creating an application-consistent snapshot. This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>/tmp/postscript.sh</para>
@@ -251,7 +251,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public string PostScriptPath { get; set; }
 
                     /// <summary>
-                    /// <para>This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. The path of the pre-freeze script to run before creating an application-consistent snapshot.</para>
+                    /// <para>The path of the pre-freeze script to be executed before creating an application-consistent snapshot. This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>/tmp/prescript.sh</para>
@@ -261,7 +261,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public string PreScriptPath { get; set; }
 
                     /// <summary>
-                    /// <para>This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. The RAM role name required for creating application-consistent snapshots.</para>
+                    /// <para>The name of the RAM role configured for creating application-consistent snapshots. This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>AliyunECSInstanceForHbrRole</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public string RamRoleName { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to create a snapshot-consistent group. Snapshot-consistent groups are supported only when all cloud disk types are ESSD.</para>
+                    /// <para>Specifies whether to create a snapshot-consistent group. A snapshot-consistent group can be created only when all cloud disks are ESSDs.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>true</para>
@@ -281,7 +281,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                     public bool? SnapshotGroup { get; set; }
 
                     /// <summary>
-                    /// <para>This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. The I/O freeze timeout period, in seconds. Default value: 30.</para>
+                    /// <para>The I/O freeze timeout period, in seconds. This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. Default value: 30.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>30</para>
@@ -295,7 +295,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             }
 
             /// <summary>
-            /// <para>The RAM role name created in the source account for cross-account backup.</para>
+            /// <para>The name of the RAM role created in the source account for cross-account backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hbrcrossrole</para>
@@ -307,8 +307,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The cross-account backup type. Default value: SELF_ACCOUNT. Valid values: </para>
             /// <list type="bullet">
-            /// <item><description><b>SELF_ACCOUNT</b>: Backup within the same account.</description></item>
-            /// <item><description><b>CROSS_ACCOUNT</b>: Cross-account backup.</description></item>
+            /// <item><description><b>SELF_ACCOUNT</b>: current account backup.</description></item>
+            /// <item><description><b>CROSS_ACCOUNT</b>: cross-account backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -319,7 +319,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string CrossAccountType { get; set; }
 
             /// <summary>
-            /// <para>The Alibaba Cloud UID of the source account for cross-account backup.</para>
+            /// <para>The Alibaba Cloud UID of the source account used for cross-account backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>144**********732</para>
@@ -329,15 +329,16 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? CrossAccountUserId { get; set; }
 
             /// <summary>
-            /// <para>The data source ID. The value has different meanings depending on the <b>SourceType</b> field:</para>
+            /// <para>The data source ID. The meaning varies based on the <b>SourceType</b> field:</para>
             /// <list type="bullet">
-            /// <item><description><b>UDM_ECS</b>: The ECS instance ID.</description></item>
-            /// <item><description><b>OSS</b>: The OSS bucket name.</description></item>
-            /// <item><description><b>NAS</b>: The Alibaba Cloud NAS file system ID.</description></item>
-            /// <item><description><b>COMMON_NAS</b>: The on-premises NAS instance ID.</description></item>
-            /// <item><description><b>ECS_FILE</b>: The ECS instance ID.</description></item>
-            /// <item><description><b>File</b>: The Cloud Backup client ID.</description></item>
-            /// <item><description><b>COMMON_FILE_SYSTEM</b>: The CPFS backup data source ID.</description></item>
+            /// <item><description><b>UDM_ECS</b>: the ECS instance ID.</description></item>
+            /// <item><description><b>OSS</b>: the OSS bucket name.</description></item>
+            /// <item><description><b>NAS</b>: the NAS file system ID.</description></item>
+            /// <item><description><b>COMMON_NAS</b>: the on-premises NAS instance ID.</description></item>
+            /// <item><description><b>ECS_FILE</b>: the ECS instance ID.</description></item>
+            /// <item><description><b>File</b>: the Cloud Backup client ID.</description></item>
+            /// <item><description><b>COMMON_FILE_SYSTEM</b>: the data source ID of Cloud Paralleled File System (CPFS) with agent-based backup.</description></item>
+            /// <item><description><b>CPFS</b>: the file system ID of CPFS with agentless backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -348,7 +349,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string DataSourceId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the policy is suspended for this data source.</para>
+            /// <para>Specifies whether the policy is suspended for the data source. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>true: Suspended.</description></item>
             /// <item><description>false: Not suspended.</description></item>
@@ -362,20 +363,20 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Disabled { get; set; }
 
             /// <summary>
-            /// <para>This parameter can be configured when <b>SourceType</b> is set to <b>ECS_FILE</b>, <b>File</b>, <b>NAS</b>, <b>COMMON_NAS</b>, or <b>COMMON_FILE_SYSTEM</b>. Specifies the file types to exclude from the backup. All files of these types are not backed up. The value can be up to 255 characters in length.</para>
+            /// <para>The file types to exclude from backup. This parameter can be configured when <b>SourceType</b> is set to <b>ECS_FILE</b>, <b>File</b>, <b>NAS</b>, <b>COMMON_NAS</b>, <b>COMMON_FILE_SYSTEM</b>, or <b>CPFS</b>. No files of the specified types are backed up. The value can be up to 255 characters in length.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;<em>.doc\&quot;,\&quot;</em>.xltm\&quot;]</para>
+            /// <para>[&quot;<em>.doc&quot;,&quot;</em>.xltm&quot;]</para>
             /// </summary>
             [NameInMap("Exclude")]
             [Validation(Required=false)]
             public string Exclude { get; set; }
 
             /// <summary>
-            /// <para>This parameter can be configured when <b>SourceType</b> is set to <b>ECS_FILE</b>, <b>File</b>, <b>NAS</b>, <b>COMMON_NAS</b>, or <b>COMMON_FILE_SYSTEM</b>. Specifies the file types to include in the backup. All files of these types are backed up. The value can be up to 255 characters in length.</para>
+            /// <para>The file types to back up. This parameter can be configured when <b>SourceType</b> is set to <b>ECS_FILE</b>, <b>File</b>, <b>NAS</b>, <b>COMMON_NAS</b>, <b>COMMON_FILE_SYSTEM</b>, or <b>CPFS</b>. All files of the specified types are backed up. The value can be up to 255 characters in length.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;<em>.doc\&quot;,\&quot;</em>.xltm\&quot;]</para>
+            /// <para>[&quot;<em>.doc&quot;,&quot;</em>.xltm&quot;]</para>
             /// </summary>
             [NameInMap("Include")]
             [Validation(Required=false)]
@@ -392,18 +393,20 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string PolicyBindingDescription { get; set; }
 
             /// <summary>
-            /// <para>The value has different meanings depending on the SourceType value:</para>
+            /// <para>The source path or object. The meaning varies based on the <b>SourceType</b> value:</para>
             /// <list type="bullet">
-            /// <item><description><b>OSS</b>: The prefix to back up. If not specified, the entire bucket root directory is backed up. Only a single prefix is supported. To back up /backup, specify /backup.</description></item>
-            /// <item><description><b>ECS_FILE</b>: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files under /a and /b, specify [&quot;/a&quot;, &quot;/b&quot;].</description></item>
-            /// <item><description><b>File</b>: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files under /a and /b, specify [&quot;/a&quot;, &quot;/b&quot;].</description></item>
-            /// <item><description><b>COMMON_FILE_SYSTEM</b>: Required. The source paths to back up. Multiple paths are supported. To back up /a and /b, specify [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, specify [&quot;/&quot;].</description></item>
-            /// <item><description><b>COMMON_NAS</b>: Required. The source path to back up. Only a single path is supported. To back up /a, specify [&quot;/a&quot;]. To back up the root path, specify [&quot;/&quot;].</description></item>
-            /// <item><description><b>OTS</b>: The list of data tables to back up. If not specified, all data tables are backed up. Multiple data tables are supported. To back up tables a and b, specify [&quot;a&quot;, &quot;b&quot;].</description></item>
+            /// <item><description><b>OSS</b>: the prefix to back up. If not specified, the root directory of the entire bucket is backed up. Only a single prefix is supported. To back up objects starting with the data prefix, enter data instead of /data.</description></item>
+            /// <item><description><b>ECS_FILE</b>: the file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b paths, enter [&quot;/a&quot;, &quot;/b&quot;].</description></item>
+            /// <item><description><b>File</b>: the file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter [&quot;/a&quot;, &quot;/b&quot;].</description></item>
+            /// <item><description><b>COMMON_FILE_SYSTEM</b>: required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, enter [&quot;/&quot;].</description></item>
+            /// <item><description><b>COMMON_NAS</b>: required. The backup path. Only a single path is supported. To back up the /a path, enter [&quot;/a&quot;]. To back up the root path, enter [&quot;/&quot;].</description></item>
+            /// <item><description><b>NAS</b>: required. The backup path. Only a single path is supported. To back up the /a path, enter /a. To back up the root path, enter /.</description></item>
+            /// <item><description><b>OTS</b>: the list of data tables to back up. If not specified, all data tables are backed up. Multiple data tables can be specified at the same time. To back up data table a and data table b, enter [&quot;a&quot;, &quot;b&quot;].</description></item>
+            /// <item><description><b>CPFS</b>: required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, enter [&quot;/&quot;].</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>backup/</para>
+            /// <para>/src</para>
             /// </summary>
             [NameInMap("Source")]
             [Validation(Required=false)]
@@ -412,14 +415,15 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The data source type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>UDM_ECS</b>: ECS full server backup.</description></item>
+            /// <item><description><b>UDM_ECS</b>: ECS instance backup.</description></item>
             /// <item><description><b>OSS</b>: OSS backup.</description></item>
-            /// <item><description><b>NAS</b>: Alibaba Cloud NAS backup.</description></item>
-            /// <item><description><b>COMMON_NAS</b>: On-premises NAS backup.</description></item>
-            /// <item><description><b>ECS_FILE</b>: ECS File Backup Essential Edition.</description></item>
-            /// <item><description><b>File</b>: On-premises file backup.</description></item>
-            /// <item><description><b>COMMON_FILE_SYSTEM</b>: CPFS backup.</description></item>
+            /// <item><description><b>NAS</b>: NAS backup.</description></item>
+            /// <item><description><b>COMMON_NAS</b>: on-premises NAS backup.</description></item>
+            /// <item><description><b>ECS_FILE</b>: ECS File Backup Standard Edition.</description></item>
+            /// <item><description><b>File</b>: on-premises file backup.</description></item>
+            /// <item><description><b>COMMON_FILE_SYSTEM</b>: CPFS agent-based backup.</description></item>
             /// <item><description><b>OTS</b>: Tablestore backup.</description></item>
+            /// <item><description><b>CPFS</b>: CPFS agentless backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -430,11 +434,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string SourceType { get; set; }
 
             /// <summary>
-            /// <para>This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b> or <b>File</b>. Specifies the backup traffic control. The format is <c>{start}{end}{bandwidth}</c>. Multiple traffic control configurations are separated by delimiters, and the time ranges must not overlap.</para>
+            /// <para>The backup traffic throttling. This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b> or <b>File</b>. The format is <c>{start}{end}{bandwidth}</c>. Multiple throttling configurations are separated, and the configured time periods must not overlap.</para>
             /// <list type="bullet">
-            /// <item><description><b>start</b>: The start hour.</description></item>
-            /// <item><description><b>end</b>: The end hour.</description></item>
-            /// <item><description><b>bandwidth</b>: The rate limit, in KB/s.</description></item>
+            /// <item><description><b>start</b>: the start hour.</description></item>
+            /// <item><description><b>end</b>: the end hour.</description></item>
+            /// <item><description><b>bandwidth</b>: the bandwidth limit, in KB/s.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

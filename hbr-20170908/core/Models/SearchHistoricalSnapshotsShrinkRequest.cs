@@ -20,8 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Edition { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return for this query.
-        /// If you only want to obtain the row count without actual data, set <c>limit=0</c> to return no rows.</para>
+        /// <para>The maximum number of entries to return for this query. If you only want to obtain the total number of entries without retrieving specific data, set Limit to 0. In this case, no entries are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -31,7 +30,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? Limit { get; set; }
 
         /// <summary>
-        /// <para>The token required to retrieve the next page of snapshots.</para>
+        /// <para>The token that is used to retrieve the next page of snapshots.</para>
         /// 
         /// <b>Example:</b>
         /// <para>caeba0bbb2be03f84eb48b699f0a****</para>
@@ -41,7 +40,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The sort order. Default value: ASC.</para>
+        /// <para>The sort order. Default value: ASC. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>ASC: ascending order.</description></item>
         /// <item><description>DESC: descending order.</description></item>
@@ -55,7 +54,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The query conditions. Example of Query:</para>
+        /// <para>The query conditions. The following code provides an example of the Query parameter:</para>
         /// <pre><c>[
         ///   {
         ///     &quot;field&quot;: &quot;VaultId&quot;,
@@ -83,11 +82,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <item><description><para>Supported fields:</para>
         /// <list type="bullet">
         /// <item><description>VaultId: required. The vault ID.</description></item>
-        /// <item><description>InstanceId: required only when SourceType=ECS_FILE. The ECS instance ID.</description></item>
-        /// <item><description>Bucket: required only when SourceType=OSS. The OSS bucket name.</description></item>
-        /// <item><description>FileSystemId: required only when SourceType=NAS. The NAS file system ID.</description></item>
-        /// <item><description>CreateTime: required only when SourceType=NAS. The creation time of the NAS file system.</description></item>
-        /// <item><description>CompleteTime: the time when the snapshot is completed.</description></item>
+        /// <item><description>InstanceId: required only when SourceType is set to ECS_FILE. The ECS instance ID.</description></item>
+        /// <item><description>Bucket: required only when SourceType is set to OSS. The OSS bucket name.</description></item>
+        /// <item><description>FileSystemId: required only when SourceType is set to NAS. The NAS file system ID.</description></item>
+        /// <item><description>CreateTime: required only when SourceType is set to NAS. The time when the NAS file system was created.</description></item>
+        /// <item><description>CompleteTime: the time when the snapshot was completed.</description></item>
         /// <item><description>PlanId: the backup plan ID.</description></item>
         /// </list>
         /// </description></item>
@@ -98,9 +97,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <item><description>GREATER_THAN_OR_EQUAL: greater than or equal to.</description></item>
         /// <item><description>LESS_THAN: less than.</description></item>
         /// <item><description>LESS_THAN_OR_EQUAL: less than or equal to.</description></item>
-        /// <item><description>BETWEEN: range. The value is a JSON array <c>[lower bound, upper bound]</c>.</description></item>
-        /// <item><description>IN: in the set. The value is an array.</description></item>
-        /// <item><description>NOT_IN: not in the set. The value is an array.</description></item>
+        /// <item><description>BETWEEN: range. The value is a JSON array in the format of <c>[lower bound, upper bound]</c>.</description></item>
+        /// <item><description>IN: in a set. The value is an array.</description></item>
+        /// <item><description>NOT_IN: not in a set. The value is an array.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -123,11 +122,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SortBy { get; set; }
 
         /// <summary>
-        /// <para>The type of the data source. Valid values:</para>
+        /// <para>The data source type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS_FILE</b>: backup snapshots of ECS files.</description></item>
-        /// <item><description><b>OSS</b>: backup snapshots of Alibaba Cloud OSS.</description></item>
-        /// <item><description><b>NAS</b>: backup snapshots of Alibaba Cloud NAS.</description></item>
+        /// <item><description><b>ECS_FILE</b>: ECS file backup snapshots.</description></item>
+        /// <item><description><b>OSS</b>: Alibaba Cloud OSS backup snapshots.</description></item>
+        /// <item><description><b>NAS</b>: Alibaba Cloud NAS backup snapshots.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

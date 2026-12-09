@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CreateTempFileUploadUrlRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the file to be uploaded.</para>
+        /// <para>The name of the file to upload.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

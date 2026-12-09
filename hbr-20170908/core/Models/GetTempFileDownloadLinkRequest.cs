@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class GetTempFileDownloadLinkRequest : TeaModel {
         /// <summary>
-        /// <para>The key that is used to download a file.</para>
+        /// <para>The key of the file to download.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

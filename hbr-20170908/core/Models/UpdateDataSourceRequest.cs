@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// }</para>
         /// </description></item>
         /// <item><description><para>Intelligent Computing CPFS data source:
-        /// {&quot;vpcMountTarget&quot;:&quot;cpfs-010wn\<em>\</em>\<em>wy-vpc-ta\</em>\*\*8.cn-shanghai.cpfs.aliyuncs.com&quot;,&quot;sharePath&quot;:&quot;/&quot;}</para>
+        /// {&quot;vpcMountTarget&quot;:&quot;cpfs-010wn***wy-vpc-ta***8.cn-shanghai.cpfs.aliyuncs.com&quot;,&quot;sharePath&quot;:&quot;/&quot;}</para>
         /// </description></item>
         /// <item><description><para>Other large-scale file system data sources:
         /// {&quot;path&quot;:&quot;/mnt&quot;}</para>
@@ -65,14 +65,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <list type="bullet">
         /// <item><description><para>On-premises NAS data source (SMB protocol):
         /// {
-        /// &quot;mountUsername&quot;: &quot;\<em>\</em>\<em>\</em>\<em>&quot;,
-        /// &quot;mountPassword&quot;: &quot;\</em>\<em>\</em>\<em>\</em>&quot;
+        /// &quot;mountUsername&quot;: &quot;*****&quot;,
+        /// &quot;mountPassword&quot;: &quot;*****&quot;
         /// }</para>
         /// </description></item>
         /// <item><description><para>OSS protocol-compatible data source/S3 protocol-compatible data source:
         /// {
-        /// &quot;accessKeyId&quot;: &quot;\<em>\</em>\<em>\</em>\<em>&quot;,
-        /// &quot;accessKeySecret&quot;: &quot;\</em>\<em>\</em>\<em>\</em>&quot;
+        /// &quot;accessKeyId&quot;: &quot;*****&quot;,
+        /// &quot;accessKeySecret&quot;: &quot;*****&quot;
         /// }</para>
         /// </description></item>
         /// </list>

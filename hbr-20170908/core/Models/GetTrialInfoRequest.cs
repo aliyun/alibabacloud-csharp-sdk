@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Bucket { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required only when <b>SourceType</b> is set to <b>NAS</b>. The time when the file system was created. UNIX timestamp, in seconds.</para>
+        /// <para>This parameter is required only when <b>SourceType</b> is set to <b>NAS</b>. The creation time of the file system. The time is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1607436917</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string FileSystemId { get; set; }
 
         /// <summary>
-        /// <para>The data source type. Only free trial information of OSS backup and NAS backup can be queried.</para>
+        /// <para>The data source type. Only free trial information for OSS backups and NAS backups is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

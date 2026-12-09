@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class UninstallBackupClientsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code. The status code 200 indicates that the request is successful.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,18 +20,18 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The status of the ECS instance.</para>
+        /// <para>The ECS instance statuses.</para>
         /// </summary>
         [NameInMap("InstanceStatuses")]
         [Validation(Required=false)]
         public List<UninstallBackupClientsResponseBodyInstanceStatuses> InstanceStatuses { get; set; }
         public class UninstallBackupClientsResponseBodyInstanceStatuses : TeaModel {
             /// <summary>
-            /// <para>The error code. Valid values:</para>
+            /// <para>The returned error code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>If the value is empty, the request is successful.</description></item>
+            /// <item><description>Empty: The request is successful.</description></item>
             /// <item><description><b>InstanceNotExists</b>: The ECS instance does not exist.</description></item>
-            /// <item><description><b>InstanceNotRunning</b>: The ECS instance is not running.</description></item>
+            /// <item><description><b>InstanceNotRunning</b>: The ECS instance is not in the Running state.</description></item>
             /// <item><description><b>CloudAssistNotRunningOnInstance</b>: Cloud Assistant is unavailable.</description></item>
             /// </list>
             /// 
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The ID of the ECS instance.</para>
+            /// <para>The ECS instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>i-0xi5w***v3j3bh2gj5</para>
@@ -53,10 +53,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether a backup client can be installed on the ECS instance.</para>
+            /// <para>Indicates whether the backup client can be installed on the ECS instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: A backup client can be installed on the ECS instance.</description></item>
-            /// <item><description>false: A backup client cannot be installed on the ECS instance.</description></item>
+            /// <item><description>true: The backup client can be installed.</description></item>
+            /// <item><description>false: The backup client cannot be installed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The message that is returned. If the request is successful, a value of successful is returned. If the request fails, an error message is returned.</para>
+        /// <para>The returned message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request is successful.</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: The request is successful.</description></item>
         /// <item><description>false: The request fails.</description></item>
@@ -103,7 +103,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The ID of the asynchronous job. You can call the DescribeTask operation to query the execution result of the asynchronous job.</para>
+        /// <para>The ID of the asynchronous task. You can call the DescribeTask operation to obtain the task result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>t-*********************</para>

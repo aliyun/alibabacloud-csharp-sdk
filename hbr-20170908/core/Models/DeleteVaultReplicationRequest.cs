@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DeleteVaultReplicationRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the source region. If you leave this parameter empty, the region where you call the API is used.</para>
+        /// <para>The region ID of the replication source. If this parameter is not specified, the default value is the region where the API operation is called.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ReplicationSourceRegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source backup vault.</para>
+        /// <para>The ID of the replication source vault.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ReplicationSourceVaultId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the destination backup vault.</para>
+        /// <para>The ID of the replication target vault.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

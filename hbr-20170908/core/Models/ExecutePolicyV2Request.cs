@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class ExecutePolicyV2Request : TeaModel {
         /// <summary>
-        /// <para>Data source ID.</para>
+        /// <para>Specifies whether to execute the backup for all data sources associated with the policy. This parameter is valid only when DataSourceId is empty.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>false</para>
+        /// </summary>
+        [NameInMap("All")]
+        [Validation(Required=false)]
+        public bool? All { get; set; }
+
+        /// <summary>
+        /// <para>The data source ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp1************dtv</para>
@@ -20,7 +30,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string DataSourceId { get; set; }
 
         /// <summary>
-        /// <para>Policy ID.</para>
+        /// <para>The policy ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +41,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string PolicyId { get; set; }
 
         /// <summary>
-        /// <para>Rule ID, limited to executing rules of <b>RuleType</b> <b>BACKUP</b>.</para>
+        /// <para>The rule ID. Only rules with a <b>RuleType</b> of <b>BACKUP</b> can be executed.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,9 +52,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RuleId { get; set; }
 
         /// <summary>
-        /// <para>Data source type, with the value range as follows:</para>
+        /// <para>The data source type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>UDM_ECS</b>: Represents ECS full machine backup.</description></item>
+        /// <item><description><b>UDM_ECS</b>: ECS full backup.</description></item>
+        /// <item><description><b>CPFS</b>: CPFS agentless backup.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

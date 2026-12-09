@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <para>The policy description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Back up once every day at 10:00 AM, with cross-region backup to Shanghai.</para>
+        /// <para>Perform a backup once every day at 10:00 AM, and configure a cross-region backup to Shanghai.</para>
         /// </summary>
         [NameInMap("PolicyDescription")]
         [Validation(Required=false)]
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <para>The policy name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Daily backup + geo-redundancy</para>
+        /// <para>Daily backup + cross-region backup</para>
         /// </summary>
         [NameInMap("PolicyName")]
         [Validation(Required=false)]

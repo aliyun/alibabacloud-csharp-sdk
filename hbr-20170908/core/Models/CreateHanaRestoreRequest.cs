@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string BackupPrefix { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to validate the differential backup and log backup. Valid values: true and false. If you set the value to true, HBR checks whether the required differential backup and log backup are available before the restore job starts. If the differential backup or log backup is unavailable, HBR does not start the restore job.</para>
+        /// <para>Specifies whether to check the availability of differential and log backups. If you enable this option, the system checks whether the required differential and log backups are available at the beginning of the restore job. If a differential or log backup is missing, the restore job stops before any data is changed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? CheckAccess { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to delete all log entries from the log area after the log entries are restored. Valid values: true and false. If you set the value to false, all log entries are deleted from the log area after the log entries are restored.</para>
+        /// <para>Specifies whether to initialize the log area. If you do not want to restore the log segments that reside in the log area, set this parameter to false. After the restore job is complete, log entries are deleted from the log area.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? ClearLog { get; set; }
 
         /// <summary>
-        /// <para>The ID of the SAP HANA instance that you want to restore.</para>
+        /// <para>The instance ID of the SAP HANA instance to be recovered.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The name of the database that you want to restore.</para>
+        /// <para>The name of the database to be restored.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The log position to which you want to restore the database. This parameter is valid only if you set the Mode parameter to <b>RECOVERY_TO_LOG_POSITION</b>.</para>
+        /// <para>The log position. This parameter is valid only when the Mode parameter is set to <b>RECOVERY_TO_LOG_POSITION</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? LogPosition { get; set; }
 
         /// <summary>
-        /// <para>The ID of the client where the primary node of the SAP HANA resides.</para>
+        /// <para>The client ID of the primary HANA node.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c-000ii8tzv**********</para>
@@ -93,12 +93,12 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string MasterClientId { get; set; }
 
         /// <summary>
-        /// <para>The recovery mode. Valid values:</para>
+        /// <para>The restore mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>RECOVERY_TO_MOST_RECENT</b>: restores the database to the recently available state to which the database has been backed up.</description></item>
-        /// <item><description><b>RECOVERY_TO_POINT_IN_TIME</b>: restores the database to a specified point in time.</description></item>
-        /// <item><description><b>RECOVERY_TO_SPECIFIC_BACKUP</b>: restores the database to a specified backup.</description></item>
-        /// <item><description><b>RECOVERY_TO_LOG_POSITION</b>: restores the database to a specified log position.</description></item>
+        /// <item><description><b>RECOVERY_TO_MOST_RECENT</b>: Most recent time. Restores the database to the most recent available state from backups.</description></item>
+        /// <item><description><b>RECOVERY_TO_POINT_IN_TIME</b>: Point in time. Restores the database to a specific point in time.</description></item>
+        /// <item><description><b>RECOVERY_TO_SPECIFIC_BACKUP</b>: Specific backup. Restores the database to a specific database backup.</description></item>
+        /// <item><description><b>RECOVERY_TO_LOG_POSITION</b>: Log position. Restores the database to a specific log position.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The point in time to which you want to restore the database. This parameter is valid only if you set the Mode parameter to <b>RECOVERY_TO_POINT_IN_TIME</b>. HBR restores the database to a state closest to the specified point in time.</para>
+        /// <para>The point in time to which you want to restore the database. This parameter is valid only when the Mode parameter is set to <b>RECOVERY_TO_POINT_IN_TIME</b>. The system restores the database to the state closest to this time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1635315505</para>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? RecoveryPointInTime { get; set; }
 
         /// <summary>
-        /// <para>The SID admin account that is created by SAP HANA.</para>
+        /// <para>The SIDAdmin account, which is a system account created by SAP HANA.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DB</para>
@@ -130,7 +130,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SidAdmin { get; set; }
 
         /// <summary>
-        /// <para>The name of the source system. This parameter specifies the name of the source database that you want to restore. You must set the parameter in the <c>&lt;Source database name&gt;@SID</c> format.</para>
+        /// <para>The name of the source system. This parameter specifies the name of the source database to be restored. The format is <c>Source database name@SID</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>HNP@HNP</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source SAP HANA instance.</para>
+        /// <para>The source SAP HANA instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cl-000ii8tzv******xm0t</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SourceClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to restore the database to a different instance.</para>
+        /// <para>Specifies whether to perform a cross-instance restore.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? SystemCopy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use a catalog backup to restore the database. This parameter is required only if you set the Mode parameter to <b>RECOVERY_TO_SPECIFIC_BACKUP</b>. If you turn off Use Catalog, you must specify the prefix of a backup file. Then, Cloud Backup finds the backup file based on the specified prefix and restores the backup file.</para>
+        /// <para>Specifies whether to search for backups from the catalog. This parameter is valid only when the Mode parameter is set to <b>RECOVERY_TO_SPECIFIC_BACKUP</b>. If you do not use the catalog, you must specify a backup prefix. Cloud Backup restores the database based on the backup prefix.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? UseCatalog { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use a differential backup or an incremental backup to restore the database. Valid values: true and false. If you want to use a differential backup or an incremental backup to restore the database, set the value to true. If you set the value to false, HBR uses a log backup to restore the database.</para>
+        /// <para>Specifies whether to use differential backups. Select this option if you want to use differential or incremental backups for the restore job. If you choose to perform the restore job without using differential or incremental backups, log backups are used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -190,7 +190,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string VaultId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the volume that you want to restore. This parameter is valid only if you set the Mode parameter to <b>RECOVERY_TO_LOG_POSITION</b>.</para>
+        /// <para>The ID of the volume to be restored. This parameter is valid only when the Mode parameter is set to <b>RECOVERY_TO_LOG_POSITION</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

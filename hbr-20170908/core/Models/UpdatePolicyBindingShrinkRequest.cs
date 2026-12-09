@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string DataSourceId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the policy is suspended for the data source.</para>
+        /// <para>Specifies whether the policy is suspended for the data source. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Suspended.</description></item>
         /// <item><description>false: Not suspended.</description></item>
@@ -42,20 +42,20 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Disabled { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when <b>SourceType</b> is set to <b>ECS_FILE</b>, <b>File</b>, <b>NAS</b>, <b>COMMON_NAS</b>, or <b>COMMON_FILE_SYSTEM</b>. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.</para>
+        /// <para>The file types to back up. This parameter is available when <b>SourceType</b> is set to <b>ECS_FILE</b>, <b>File</b>, <b>NAS</b>, <b>COMMON_NAS</b>, <b>COMMON_FILE_SYSTEM</b>, or <b>CPFS</b>. All files of the specified types are backed up. The value can be up to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;<em>.doc\&quot;,\&quot;</em>.xltm\&quot;]</para>
+        /// <para>[&quot;<em>.doc&quot;,&quot;</em>.xltm&quot;]</para>
         /// </summary>
         [NameInMap("Exclude")]
         [Validation(Required=false)]
         public string Exclude { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when <b>SourceType</b> is set to <b>ECS_FILE</b>, <b>File</b>, <b>NAS</b>, <b>COMMON_NAS</b>, or <b>COMMON_FILE_SYSTEM</b>. Specifies the file types to back up. All files of these types are backed up. The value can be up to 255 characters in length.</para>
+        /// <para>The file types to back up. This parameter is available when <b>SourceType</b> is set to <b>ECS_FILE</b>, <b>File</b>, <b>NAS</b>, <b>COMMON_NAS</b>, <b>COMMON_FILE_SYSTEM</b>, or <b>CPFS</b>. All files of the specified types are backed up. The value can be up to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;<em>.doc\&quot;,\&quot;</em>.xltm\&quot;]</para>
+        /// <para>[&quot;<em>.doc&quot;,&quot;</em>.xltm&quot;]</para>
         /// </summary>
         [NameInMap("Include")]
         [Validation(Required=false)]
@@ -83,18 +83,20 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string PolicyId { get; set; }
 
         /// <summary>
-        /// <para>The meaning varies depending on the SourceType value:</para>
+        /// <para>The source path or object to back up. The meaning varies based on the value of SourceType.</para>
         /// <list type="bullet">
-        /// <item><description><b>OSS</b>: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up /backup, set this parameter to /backup.</description></item>
-        /// <item><description><b>ECS_FILE</b>: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to [&quot;/a&quot;, &quot;/b&quot;].</description></item>
-        /// <item><description><b>File</b>: The file directories to back up. If not specified, all directories are backed up. Multiple directories are supported. To back up files in /a and /b, set this parameter to [&quot;/a&quot;, &quot;/b&quot;].</description></item>
-        /// <item><description><b>COMMON_FILE_SYSTEM</b>: Required. The source paths to back up. Multiple paths are supported. To back up /a and /b, set this parameter to [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, set this parameter to [&quot;/&quot;].</description></item>
-        /// <item><description><b>COMMON_NAS</b>: Required. The source path to back up. Only a single path is supported. To back up /a, set this parameter to [&quot;/a&quot;]. To back up the root path, set this parameter to [&quot;/&quot;].</description></item>
-        /// <item><description><b>OTS</b>: The list of data tables to back up. If not specified, all data tables are backed up. Multiple data tables are supported. To back up data tables a and b, set this parameter to [&quot;a&quot;, &quot;b&quot;].</description></item>
+        /// <item><description><b>OSS</b>: The prefix to back up. If not specified, the entire root directory of the bucket is backed up. Only a single prefix is supported. To back up objects with the data prefix, enter data instead of /data.</description></item>
+        /// <item><description><b>ECS_FILE</b>: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter [&quot;/a&quot;, &quot;/b&quot;].</description></item>
+        /// <item><description><b>File</b>: The file directories to back up. If not specified, all directories are backed up. Multiple directories can be specified at the same time. To back up files in the /a and /b directories, enter [&quot;/a&quot;, &quot;/b&quot;].</description></item>
+        /// <item><description><b>COMMON_FILE_SYSTEM</b>: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, enter [&quot;/&quot;].</description></item>
+        /// <item><description><b>COMMON_NAS</b>: Required. The backup path. Only a single path is supported. To back up the /a path, enter [&quot;/a&quot;]. To back up the root path, enter [&quot;/&quot;].</description></item>
+        /// <item><description><b>NAS</b>: Required. The backup path. Only a single path is supported. To back up the /a path, enter /a. To back up the root path, enter /.</description></item>
+        /// <item><description><b>OTS</b>: The data tables to back up. If not specified, all data tables are backed up. Multiple data tables can be specified at the same time. To back up data table a and data table b, enter [&quot;a&quot;, &quot;b&quot;].</description></item>
+        /// <item><description><b>CPFS</b>: Required. The backup paths. Multiple paths can be specified at the same time. To back up the /a and /b paths, enter [&quot;/a&quot;, &quot;/b&quot;]. To back up the root path, enter [&quot;/&quot;].</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>backup/</para>
+        /// <para>/src</para>
         /// </summary>
         [NameInMap("Source")]
         [Validation(Required=false)]
@@ -107,10 +109,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <item><description><b>OSS</b>: OSS backup.</description></item>
         /// <item><description><b>NAS</b>: Alibaba Cloud NAS backup.</description></item>
         /// <item><description><b>COMMON_NAS</b>: On-premises NAS backup.</description></item>
-        /// <item><description><b>ECS_FILE</b>: ECS File Backup Essential Edition.</description></item>
+        /// <item><description><b>ECS_FILE</b>: ECS File Backup Standard Edition.</description></item>
         /// <item><description><b>File</b>: On-premises file backup.</description></item>
-        /// <item><description><b>COMMON_FILE_SYSTEM</b>: CPFS backup.</description></item>
+        /// <item><description><b>COMMON_FILE_SYSTEM</b>: CPFS agent-based backup.</description></item>
         /// <item><description><b>OTS</b>: Tablestore backup.</description></item>
+        /// <item><description><b>CPFS</b>: CPFS agentless backup.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -122,11 +125,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b> or <b>File</b>. Specifies the backup traffic control. The format is <c>{start}{end}{bandwidth}</c>. Multiple traffic control configurations are separated by delimiters, and the time ranges cannot overlap.</para>
+        /// <para>The backup traffic throttling. This parameter is required when <b>SourceType</b> is set to <b>ECS_FILE</b> or <b>File</b>. The format is <c>{start}{end}{bandwidth}</c>. Multiple traffic throttling configurations are separated by commas, and the configured time periods cannot overlap.</para>
         /// <list type="bullet">
         /// <item><description><b>start</b>: The start hour.</description></item>
         /// <item><description><b>end</b>: The end hour.</description></item>
-        /// <item><description><b>bandwidth</b>: The rate limit, in KB/s.</description></item>
+        /// <item><description><b>bandwidth</b>: The bandwidth limit. Unit: KB/s.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CreateClientsRequest : TeaModel {
         /// <summary>
-        /// <para>The alert settings. Valid value: INHERITED, which indicates that the HBR client sends alert notifications by using the same method configured for the backup vault.</para>
+        /// <para>The alert settings. A value of INHERITED specifies that the alerting method is the same as that of the backup vault.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INHERITED</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string AlertSetting { get; set; }
 
         /// <summary>
-        /// <para>The installation information of the HBR clients.</para>
+        /// <para>The client installation information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[  {    &quot;instanceId&quot;: &quot;i-bp116lr<b><b><b>te9q2&quot;,    &quot;accessKeyId&quot;: &quot;&quot;,    &quot;accessKeySecret&quot;: &quot;&quot;,    &quot;clusterId&quot;: &quot;cl-000csy09q</b></b></b>9rfz9&quot;,    &quot;sourceTypes&quot;: [      &quot;HANA&quot;    ]  },  {    &quot;instanceId&quot;: &quot;i-bp116lrux******hte9q4&quot;,    &quot;accessKeyId&quot;: &quot;&quot;,    &quot;accessKeySecret&quot;: &quot;&quot;,    &quot;clusterId&quot;: &quot;cl-000csy09q5094vw9rfz9&quot;,    &quot;sourceTypes&quot;: [      &quot;HANA&quot;    ]  }]</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClientInfo { get; set; }
 
         /// <summary>
-        /// <para>The name of the Resource Access Management (RAM) role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</para>
+        /// <para>The name of the RAM role created in the source account for cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hbrcrossrole</para>
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountRoleName { get; set; }
 
         /// <summary>
-        /// <para>The backup type. Valid values:</para>
+        /// <para>The cross-account backup type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>SELF_ACCOUNT</b>: Data is backed up within the same Alibaba Cloud account.</description></item>
-        /// <item><description><b>CROSS_ACCOUNT</b>: Data is backed up across Alibaba Cloud accounts.</description></item>
+        /// <item><description><b>SELF_ACCOUNT</b>: Backs up data within the current account.</description></item>
+        /// <item><description><b>CROSS_ACCOUNT</b>: Backs up data across accounts.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</para>
+        /// <para>The ID of the source account for cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>158975xxxxx4625</para>
@@ -74,10 +74,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to transmit data over HTTPS. Valid values:</para>
+        /// <para>Specifies whether to use HTTPS to transmit data. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: transmits data over HTTPS.</description></item>
-        /// <item><description>false: transmits data over HTTP.</description></item>
+        /// <item><description>true: Uses HTTPS.</description></item>
+        /// <item><description>false: Uses HTTP.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

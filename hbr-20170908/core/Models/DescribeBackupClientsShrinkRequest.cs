@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeBackupClientsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The list of backup client IDs.</para>
+        /// <para>The IDs of the backup clients.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;c-*********************&quot;]</para>
@@ -22,9 +22,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The type of the backup client. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS_CLIENT</b>: ECS File Backup client.</description></item>
+        /// <item><description><b>ECS_CLIENT</b>: ECS file backup client.</description></item>
         /// <item><description><b>CONTAINER_CLIENT</b>: container backup client.</description></item>
-        /// <item><description><b>LOCAL_CLIENT</b>: local NAS backup, CPFS backup, archive, or data synchronization client.</description></item>
+        /// <item><description><b>LOCAL_CLIENT</b>: local NAS backup, CPFS backup, archiving, or data synchronization client.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -56,9 +56,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountRoleName { get; set; }
 
         /// <summary>
-        /// <para>The type of cross-account backup. Valid values: </para>
+        /// <para>The cross-account backup type. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>SELF_ACCOUNT: backup within the current account. </description></item>
+        /// <item><description>SELF_ACCOUNT: same-account backup. </description></item>
         /// <item><description>CROSS_ACCOUNT: cross-account backup.</description></item>
         /// </list>
         /// 
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public List<DescribeBackupClientsShrinkRequestFilters> Filters { get; set; }
         public class DescribeBackupClientsShrinkRequestFilters : TeaModel {
             /// <summary>
-            /// <para>The key of the query filter.</para>
+            /// <para>The key in the query filter.</para>
             /// 
             /// <b>Example:</b>
             /// <para>InstanceId</para>
@@ -106,7 +106,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The list of ECS instance IDs.</para>
+        /// <para>The ECS instance IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;i-*********************&quot;]</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The tag information to return.</para>
+        /// <para>The tag information.</para>
         /// 
         /// <b>Example:</b>
         /// <para>33738719#</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public List<DescribeBackupClientsShrinkRequestTag> Tag { get; set; }
         public class DescribeBackupClientsShrinkRequestTag : TeaModel {
             /// <summary>
-            /// <para>The tag key of the backup vault. Valid values of N: 1 to 20.</para>
+            /// <para>The tag key of the vault. Valid values of N: 1 to 20.</para>
             /// <list type="bullet">
             /// <item><description>The tag key cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
             /// <item><description>The tag key cannot contain <c>http://</c> or <c>https://</c>.</description></item>
@@ -161,7 +161,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The tag value of the backup vault. Valid values of N: 1 to 20.</para>
+            /// <para>The tag value of the vault. Valid values of N: 1 to 20.</para>
             /// <list type="bullet">
             /// <item><description>The tag value cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
             /// <item><description>The tag value cannot contain <c>http://</c> or <c>https://</c>.</description></item>

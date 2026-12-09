@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The returned message. If the request is successful, \<c>successful\\</c> is returned. If the request fails, an error message is returned.</para>
+        /// <para>The returned message. successful is returned for successful requests, and the corresponding error message is returned for failed requests.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -50,12 +50,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: successful</para>
-        /// </description></item>
-        /// <item><description><para>false: failed</para>
-        /// </description></item>
+        /// <item><description>true: successful</description></item>
+        /// <item><description>false: failed</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

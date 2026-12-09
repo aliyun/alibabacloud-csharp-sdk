@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeHanaBackupSettingRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the SAP HANA instance.</para>
+        /// <para>The SAP HANA instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class UpdateHanaRetentionSettingRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the SAP HANA instance.</para>
+        /// <para>The SAP HANA instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -32,10 +32,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to permanently retain the backup. Valid values:</para>
+        /// <para>Specifies whether backups are permanently retained.</para>
         /// <list type="bullet">
-        /// <item><description>true: The backup is permanently retained.</description></item>
-        /// <item><description>false: The backup is retained for the specified number of days.</description></item>
+        /// <item><description>true: Backups are permanently retained.</description></item>
+        /// <item><description>false: Backups are not permanently retained and are retained for the number of days specified by RetentionDays.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Disabled { get; set; }
 
         /// <summary>
-        /// <para>The retention period of the backup data. Unit: days. If you set the Disabled parameter to false, the backup is retained for the number of days specified by this parameter.</para>
+        /// <para>The number of days for which backups are retained. If Disabled is set to false, backups are retained for the number of days specified by this parameter.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -58,10 +58,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? RetentionDays { get; set; }
 
         /// <summary>
-        /// <para>The policy to update the retention period. Format: <c>I|{startTime}|{interval}</c>. The retention period is updated at an interval of {interval} starting from {startTime}.</para>
+        /// <para>The policy for updating the retention period. Valid format: <c>I|{startTime}|{interval}</c>. This indicates that the retention period is updated at an interval of {interval} starting from {startTime}.</para>
         /// <list type="bullet">
-        /// <item><description>startTime: the time at which the system starts to run a backup job. The time follows the UNIX time format. Unit: seconds.</description></item>
-        /// <item><description>interval: the interval at which the system runs a backup job. The interval follows the ISO 8601 standard. For example, PT1H indicates an interval of 1 hour, and P1D indicates an interval of one day.</description></item>
+        /// <item><description>startTime: the start time of the backup, which is a UNIX timestamp in seconds.</description></item>
+        /// <item><description>interval: the ISO 8601 time interval. For example, PT1H indicates an interval of one hour, and P1D indicates an interval of one day.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class AddContainerClusterRequest : TeaModel {
         /// <summary>
-        /// <para>The type of the cluster. Only Container Service for Kubernetes (ACK) clusters are supported.</para>
+        /// <para>The cluster type. Only ACK is supported, which indicates Container Service for Kubernetes.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClusterType { get; set; }
 
         /// <summary>
-        /// <para>The description of the cluster.</para>
+        /// <para>The description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>description ack pv backup</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster that you want to register.</para>
+        /// <para>The cluster ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Identifier { get; set; }
 
         /// <summary>
-        /// <para>The name of the cluster.</para>
+        /// <para>The cluster name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ack_pv_backup_location</para>
@@ -52,10 +52,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The network type of the cluster. Valid values:</para>
+        /// <para>The network type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>CLASSIC</b>: the classic network</description></item>
-        /// <item><description><b>VPC</b>: a virtual private cloud (VPC)</description></item>
+        /// <item><description><b>CLASSIC</b>: classic network.</description></item>
+        /// <item><description><b>VPC</b>: VPC.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

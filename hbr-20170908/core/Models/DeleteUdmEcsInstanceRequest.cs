@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DeleteUdmEcsInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the ECS instance.</para>
+        /// <para>The ECS instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

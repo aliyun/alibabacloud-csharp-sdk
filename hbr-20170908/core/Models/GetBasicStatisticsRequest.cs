@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class GetBasicStatisticsRequest : TeaModel {
         /// <summary>
-        /// <para>The data source type. The valid value is:</para>
+        /// <para>The backup type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS_FILE</b>: ECS File Backup.</description></item>
+        /// <item><description><b>ECS_FILE</b>: ECS file backup.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

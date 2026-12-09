@@ -10,20 +10,20 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeBackupClientsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of backup clients.</para>
+        /// <para>The backup clients.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;Client\&quot;: []}</para>
+        /// <para>{&quot;Client&quot;: []}</para>
         /// </summary>
         [NameInMap("Clients")]
         [Validation(Required=false)]
         public List<DescribeBackupClientsResponseBodyClients> Clients { get; set; }
         public class DescribeBackupClientsResponseBodyClients : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the client is a hardware monitoring appliance client.</para>
+            /// <para>Indicates whether the client is a hardware monitoring all-in-one client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: The client is a hardware monitoring appliance client.</description></item>
-            /// <item><description>false: The client is not a hardware monitoring appliance client.</description></item>
+            /// <item><description>true: The client is a hardware monitoring all-in-one client.</description></item>
+            /// <item><description>false: The client is not a hardware monitoring all-in-one client.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public bool? Appliance { get; set; }
 
             /// <summary>
-            /// <para>This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>. The system architecture of the backup client. Valid values:</para>
+            /// <para>The system architecture of the backup client. This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>amd64</b></description></item>
             /// <item><description><b>386</b></description></item>
@@ -50,8 +50,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The protection status of the backup client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>UNPROTECTED</b>: The server is not protected.</description></item>
-            /// <item><description><b>PROTECTED</b>: The server is protected.</description></item>
+            /// <item><description><b>UNPROTECTED</b>: unprotected</description></item>
+            /// <item><description><b>PROTECTED</b>: protected</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string ClientId { get; set; }
 
             /// <summary>
-            /// <para>The type of the backup client. The value <b>ECS_CLIENT</b> indicates an ECS File Backup client.</para>
+            /// <para>The type of the backup client. A value of <b>ECS_CLIENT</b> indicates an ECS file backup client.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ECS_CLIENT</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string ClientVersion { get; set; }
 
             /// <summary>
-            /// <para>The time when the backup client was created. This value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The time when the backup client was created. The time is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1554347313</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? CreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The hostname of the backup client.</para>
+            /// <para>The hostname of the host where the backup client resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hostname</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The instance ID.</para>
             /// <list type="bullet">
-            /// <item><description>If the client type is ECS File Backup client, this parameter indicates the ECS instance ID.</description></item>
+            /// <item><description>If the client type is ECS file backup client, this parameter indicates the ECS instance ID.</description></item>
             /// <item><description>If the client type is local file backup client, this parameter indicates the hardware fingerprint generated based on system information.</description></item>
             /// </list>
             /// 
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string InstanceId { get; set; }
 
             /// <summary>
-            /// <para>This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>. The name of the ECS instance.</para>
+            /// <para>The name of the ECS instance. This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>instancename</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The time of the last heartbeat of the backup client. This value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The last heartbeat time of the backup client. The time is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1554347313</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string MaxClientVersion { get; set; }
 
             /// <summary>
-            /// <para>This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>. The operating system type of the client. Valid values:</para>
+            /// <para>The operating system type of the client. This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>windows</b></description></item>
             /// <item><description><b>linux</b></description></item>
@@ -170,7 +170,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string OsType { get; set; }
 
             /// <summary>
-            /// <para>This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>. The internal IP address of the ECS instance.</para>
+            /// <para>The internal IP address of the ECS instance. This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.1.1</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public DescribeBackupClientsResponseBodyClientsSettings Settings { get; set; }
             public class DescribeBackupClientsResponseBodyClientsSettings : TeaModel {
                 /// <summary>
-                /// <para>Specifies whether to send alerts for partially completed jobs. This setting applies only to File Backup and ECS File Backup Essential Edition.</para>
+                /// <para>Indicates whether to trigger an alert for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -197,11 +197,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public bool? AlertOnPartialComplete { get; set; }
 
                 /// <summary>
-                /// <para>The type of the data plane endpoint. Valid values:</para>
+                /// <para>The type of the data plane access point. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>PUBLIC</b>: public network.</description></item>
-                /// <item><description><b>VPC</b>: VPC network.</description></item>
-                /// <item><description><b>CLASSIC</b>: classic network.</description></item>
+                /// <item><description><b>PUBLIC</b>: public network</description></item>
+                /// <item><description><b>VPC</b>: VPC</description></item>
+                /// <item><description><b>CLASSIC</b>: classic network</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -212,11 +212,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string DataNetworkType { get; set; }
 
                 /// <summary>
-                /// <para>The data plane proxy setting. Valid values:</para>
+                /// <para>The data plane proxy settings. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>DISABLE</b>: No proxy is used.</description></item>
-                /// <item><description><b>USE_CONTROL_PROXY</b> (default): The same configuration as the control plane is used.</description></item>
-                /// <item><description><b>CUSTOM</b>: A custom configuration is used (HTTP protocol).</description></item>
+                /// <item><description><b>DISABLE</b>: no proxy</description></item>
+                /// <item><description><b>USE_CONTROL_PROXY</b> (default): same as the control plane configuration</description></item>
+                /// <item><description><b>CUSTOM</b>: custom configuration (HTTP protocol)</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -237,7 +237,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string MaxCpuCore { get; set; }
 
                 /// <summary>
-                /// <para>The maximum memory that the client can use. Unit: bytes. Only versions 2.13.0 and later are supported.</para>
+                /// <para>The maximum memory that the client can use. Unit: bytes. This parameter is supported only in version 2.13.0 and later.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>
@@ -297,10 +297,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string ProxyUser { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether HTTPS is used to transmit data plane data.</para>
+                /// <para>Indicates whether to use HTTPS to transmit data plane data. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: HTTPS is used for transmission.</description></item>
-                /// <item><description>false: HTTP is used for transmission.</description></item>
+                /// <item><description>true: HTTPS is used.</description></item>
+                /// <item><description>false: HTTP is used.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -315,18 +315,18 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The status of the backup client. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>REGISTERED</b>: The client is registered.</description></item>
-            /// <item><description><b>ACTIVATED</b>: The client is activated.</description></item>
-            /// <item><description><b>DEACTIVATED</b>: The client activation has expired.</description></item>
-            /// <item><description><b>INSTALLING</b>: The client is being installed.</description></item>
-            /// <item><description><b>INSTALL_FAILED</b>: The client installation failed.</description></item>
-            /// <item><description><b>NOT_INSTALLED</b>: The client is not installed.</description></item>
-            /// <item><description><b>UPGRADING</b>: The client is being upgraded.</description></item>
-            /// <item><description><b>UPGRADE_FAILED</b>: The client upgrade failed.</description></item>
-            /// <item><description><b>UNINSTALLING</b>: The client is being uninstalled.</description></item>
-            /// <item><description><b>UNINSTALL_FAILED</b>: The client uninstallation failed.</description></item>
-            /// <item><description><b>STOPPED</b>: The client service is stopped.</description></item>
-            /// <item><description><b>UNKNOWN</b>: The client is disconnected.</description></item>
+            /// <item><description><b>REGISTERED</b>: registered</description></item>
+            /// <item><description><b>ACTIVATED</b>: activated</description></item>
+            /// <item><description><b>DEACTIVATED</b>: deactivated</description></item>
+            /// <item><description><b>INSTALLING</b>: installing</description></item>
+            /// <item><description><b>INSTALL_FAILED</b>: installation failed</description></item>
+            /// <item><description><b>NOT_INSTALLED</b>: not installed</description></item>
+            /// <item><description><b>UPGRADING</b>: upgrading</description></item>
+            /// <item><description><b>UPGRADE_FAILED</b>: upgrade failed</description></item>
+            /// <item><description><b>UNINSTALLING</b>: uninstalling</description></item>
+            /// <item><description><b>UNINSTALL_FAILED</b>: uninstallation failed</description></item>
+            /// <item><description><b>STOPPED</b>: client service stopped</description></item>
+            /// <item><description><b>UNKNOWN</b>: client disconnected</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -344,7 +344,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public List<DescribeBackupClientsResponseBodyClientsTags> Tags { get; set; }
             public class DescribeBackupClientsResponseBodyClientsTags : TeaModel {
                 /// <summary>
-                /// <para>The tag key of the backup vault. Valid values of N: 1 to 20.</para>
+                /// <para>The tag key of the vault. Valid values of N: 1 to 20.</para>
                 /// <list type="bullet">
                 /// <item><description>The tag key cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
                 /// <item><description>The tag key cannot contain <c>http://</c> or <c>https://</c>.</description></item>
@@ -359,7 +359,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string Key { get; set; }
 
                 /// <summary>
-                /// <para>The tag value of the backup vault. Valid values of N: 1 to 20.</para>
+                /// <para>The tag value of the vault. Valid values of N: 1 to 20.</para>
                 /// <list type="bullet">
                 /// <item><description>The tag value cannot start with <c>aliyun</c> or <c>acs:</c>. </description></item>
                 /// <item><description>The tag value cannot contain <c>http://</c> or <c>https://</c>.</description></item>
@@ -376,7 +376,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             }
 
             /// <summary>
-            /// <para>The time when the backup client was last updated. This value is a UNIX timestamp. Unit: seconds.</para>
+            /// <para>The time when the backup client was updated. The time is a UNIX timestamp. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1554347313</para>
@@ -386,7 +386,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? UpdatedTime { get; set; }
 
             /// <summary>
-            /// <para>This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>. The zone ID.</para>
+            /// <para>The region. This parameter is valid only when <b>ClientType</b> is set to <b>ECS_CLIENT</b>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-f</para>
@@ -398,7 +398,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The response code. 200 indicates success.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -408,7 +408,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message. The value &quot;successful&quot; is returned for successful requests. An error message is returned for failed requests.</para>
+        /// <para>The return message. If the request is successful, &quot;successful&quot; is returned. If the request fails, an error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -428,7 +428,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -448,10 +448,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request was successful.</description></item>
-        /// <item><description>false: The request failed.</description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -462,7 +462,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of backup clients that meet the specified conditions.</para>
+        /// <para>The total number of backup clients that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>

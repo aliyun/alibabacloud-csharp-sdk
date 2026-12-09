@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The return message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</para>
+        /// <para>The response message. successful is returned for a successful request. If an error occurs, the corresponding error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page. If NextToken is empty, no next page exists.</para>
+        /// <para>The pagination token for the next page. If NextToken is empty, no more pages are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJJ************MX0=</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The protected data volume, in bytes. This parameter is supported only for ECS File Backup Essential Edition.</para>
             /// <list type="bullet">
-            /// <item><description><b>SourceType=ECS_FILE</b>: the storage capacity of the backed-up block storage.</description></item>
+            /// <item><description><b>SourceType=ECS_FILE</b>: the backed-up block storage capacity.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string ProtectedResourceId { get; set; }
 
             /// <summary>
-            /// <para>The resource ID. The meaning of this parameter varies based on the value of SourceType:</para>
+            /// <para>The resource ID.</para>
             /// <list type="bullet">
             /// <item><description><b>SourceType=ECS_FILE</b>: the ECS instance ID.</description></item>
             /// <item><description><b>SourceType=COMMON_FILE_SYSTEM</b>: the CPFS data source ID.</description></item>
@@ -113,6 +113,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <item><description><b>SourceType=File</b>: the on-premises server client ID.</description></item>
             /// <item><description><b>SourceType=NAS</b>: the Alibaba Cloud NAS file system ID.</description></item>
             /// <item><description><b>SourceType=OSS</b>: the OSS bucket.</description></item>
+            /// <item><description><b>SourceType=CPFS</b>: the CPFS file system ID.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -156,11 +157,12 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <para>The type of backup feature. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>ECS_FILE</b>: ECS file backup.</description></item>
-            /// <item><description><b>COMMON_FILE_SYSTEM</b>: CPFS backup.</description></item>
+            /// <item><description><b>COMMON_FILE_SYSTEM</b>: CPFS backup with agent.</description></item>
             /// <item><description><b>COMMON_NAS</b>: On-premises NAS backup.</description></item>
             /// <item><description><b>File</b>: On-premises file backup.</description></item>
             /// <item><description><b>NAS</b>: Alibaba Cloud NAS backup.</description></item>
             /// <item><description><b>OSS</b>: OSS backup.</description></item>
+            /// <item><description><b>CPFS</b>: CPFS agentless backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

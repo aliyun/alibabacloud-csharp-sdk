@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CreateRestoreJobShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the RAM role created in the source account for cross-account backup managed by the current account.</para>
+        /// <para>The name of the RAM role created in the original account for the cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BackupRole</para>
@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The cross-account backup type. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>SELF_ACCOUNT: backup within the current account.</description></item>
-        /// <item><description>CROSS_ACCOUNT: cross-account backup.</description></item>
+        /// <item><description>SELF_ACCOUNT: current account backup</description></item>
+        /// <item><description>CROSS_ACCOUNT: cross-account backup</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source account for cross-account backup managed by the current account.</para>
+        /// <para>The ID of the original account for the cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>158975xxxxx4625</para>
@@ -44,10 +44,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? CrossAccountUserId { get; set; }
 
         /// <summary>
-        /// <para>The Cloud Backup feature edition. Valid values:</para>
+        /// <para>The edition of Cloud Backup. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>STANDARD</b>: Standard Edition. This is the default value.</description></item>
-        /// <item><description><b>BASIC</b>: Essential Edition. Currently, only ECS File Backup Essential Edition is supported.</description></item>
+        /// <item><description><b>BASIC</b>: Basic Edition. Only ECS File Backup Essential Edition is supported.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Edition { get; set; }
 
         /// <summary>
-        /// <para>The path to exclude from restoration. All files under this path are not restored. Maximum length: 255 characters.</para>
+        /// <para>The paths to exclude from the restoration. All files in the specified paths are not restored. The value can be up to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;/var&quot;, &quot;/proc&quot;]</para>
@@ -68,14 +68,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Exclude { get; set; }
 
         /// <summary>
-        /// <para>The details of the restoration to the local host.</para>
+        /// <para>The details of the restoration to the on-premises environment.</para>
         /// </summary>
         [NameInMap("FailbackDetail")]
         [Validation(Required=false)]
         public string FailbackDetailShrink { get; set; }
 
         /// <summary>
-        /// <para>The path to restore. All files under this path are restored. Maximum length: 255 characters.</para>
+        /// <para>The paths to restore. All files in the specified paths are restored. The value can be up to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;/home/alice/<em>.pdf&quot;, &quot;/home/bob/</em>.txt&quot;]</para>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Include { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the operation is invoked by Container Service. Default value: false.</para>
+        /// <para>Specifies whether the service invocation is invoked by Container Service. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -95,10 +95,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? InitiatedByAck { get; set; }
 
         /// <summary>
-        /// <para>The restore job parameters.</para>
+        /// <para>The parameters of the restore job.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;includes\&quot;:[],\&quot;excludes\&quot;:[],\&quot;conflictPolicy\&quot;:\&quot;OVERWRITE_EXISTING\&quot;}</para>
+        /// <para>{&quot;includes&quot;:[],&quot;excludes&quot;:[],&quot;conflictPolicy&quot;:&quot;OVERWRITE_EXISTING&quot;}</para>
         /// </summary>
         [NameInMap("Options")]
         [Validation(Required=false)]
@@ -114,12 +114,13 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The data source type of the restore destination. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS_FILE</b>: restores to an ECS file.</description></item>
-        /// <item><description><b>OSS</b>: restores to Alibaba Cloud OSS.</description></item>
-        /// <item><description><b>NAS</b>: restores to Alibaba Cloud NAS.</description></item>
-        /// <item><description><b>COMMON_FILE_SYSTEM</b>: restores to CPFS.</description></item>
-        /// <item><description><b>OTS_TABLE</b>: restores to Alibaba Cloud OTS.</description></item>
-        /// <item><description><b>UDM_ECS_ROLLBACK</b>: restores to an Alibaba Cloud ECS instance (full-copy migration).</description></item>
+        /// <item><description><b>ECS_FILE</b>: Restores data to ECS files.</description></item>
+        /// <item><description><b>OSS</b>: Restores data to Alibaba Cloud OSS.</description></item>
+        /// <item><description><b>NAS</b>: Restores data to Alibaba Cloud NAS.</description></item>
+        /// <item><description><b>COMMON_FILE_SYSTEM</b>: Restores data to CPFS.</description></item>
+        /// <item><description><b>OTS_TABLE</b>: Restores data to Alibaba Cloud Tablestore.</description></item>
+        /// <item><description><b>UDM_ECS_ROLLBACK</b>: Restores data to an entire Alibaba Cloud ECS instance.</description></item>
+        /// <item><description><b>CPFS</b>: Restores data to CPFS (agentless).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -153,12 +154,13 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The data source type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS_FILE</b>: restores ECS files.</description></item>
-        /// <item><description><b>OSS</b>: restores Alibaba Cloud OSS.</description></item>
-        /// <item><description><b>NAS</b>: restores Alibaba Cloud NAS.</description></item>
-        /// <item><description><b>COMMON_FILE_SYSTEM</b>: restores to CPFS.</description></item>
-        /// <item><description><b>OTS_TABLE</b>: restores to Alibaba Cloud OTS.</description></item>
-        /// <item><description><b>UDM_ECS</b>: restores to an Alibaba Cloud ECS instance (full-copy migration).</description></item>
+        /// <item><description><b>ECS_FILE</b>: Restores ECS files.</description></item>
+        /// <item><description><b>OSS</b>: Restores data from Alibaba Cloud OSS.</description></item>
+        /// <item><description><b>NAS</b>: Restores data from Alibaba Cloud NAS.</description></item>
+        /// <item><description><b>COMMON_FILE_SYSTEM</b>: Restores data from CPFS with agent-based backup.</description></item>
+        /// <item><description><b>OTS_TABLE</b>: Restores data from Alibaba Cloud Tablestore.</description></item>
+        /// <item><description><b>UDM_ECS</b>: Restores data from an entire Alibaba Cloud ECS instance.</description></item>
+        /// <item><description><b>CPFS</b>: Restores data from CPFS with agentless backup.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -170,7 +172,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when <b>RestoreType</b> is set to <b>OSS</b>. The name of the destination OSS bucket.</para>
+        /// <para>The name of the OSS bucket at the restore destination. This parameter is valid only when <b>RestoreType</b> is set to <b>OSS</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hbr-backup-oss</para>
@@ -180,17 +182,17 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string TargetBucket { get; set; }
 
         /// <summary>
-        /// <para>The details of the target container for restoration.</para>
+        /// <para>The details of the destination container for the restoration.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;host\&quot;:\&quot;k8s-node1\&quot;,\&quot;hostPrefix\&quot;:\&quot;/var/lib/kubelet/pods/4acb31fe-8577-40ff-bc8c-eccabd835f73/volumes/kubernetes.io~csi/pvc-b050b00e-ef17-4792-aab1-1642355cf1f4/mount\&quot;,\&quot;pvPath\&quot;:\&quot;/\&quot;}</para>
+        /// <para>{&quot;host&quot;:&quot;k8s-node1&quot;,&quot;hostPrefix&quot;:&quot;/var/lib/kubelet/pods/4acb31fe-8577-40ff-bc8c-eccabd835f73/volumes/kubernetes.io~csi/pvc-b050b00e-ef17-4792-aab1-1642355cf1f4/mount&quot;,&quot;pvPath&quot;:&quot;/&quot;}</para>
         /// </summary>
         [NameInMap("TargetContainer")]
         [Validation(Required=false)]
         public string TargetContainer { get; set; }
 
         /// <summary>
-        /// <para>The ID of the target container cluster for restoration.</para>
+        /// <para>The ID of the destination container cluster for the restoration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cc-000amjsc7o1h9506oob7</para>
@@ -200,7 +202,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string TargetContainerClusterId { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when <b>RestoreType</b> is set to <b>NAS</b>. The creation time of the destination file system. This value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The creation time of the file system at the restore destination. This parameter is valid only when <b>RestoreType</b> is set to <b>NAS</b>. The value is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1554347313</para>
@@ -210,7 +212,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? TargetCreateTime { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when <b>RestoreType</b> is set to <b>NAS</b>. The file system ID of the restore destination.</para>
+        /// <para>The ID of the file system at the restore destination. This parameter is valid only when <b>RestoreType</b> is set to <b>NAS</b> or <b>CPFS</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>005494</para>
@@ -220,7 +222,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string TargetFileSystemId { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when <b>RestoreType</b> is set to <b>ECS_FILE</b>. The ECS instance ID of the restore destination.</para>
+        /// <para>The instance ID of the ECS instance at the recover destination. This parameter is valid only when <b>RestoreType</b> is set to <b>ECS_FILE</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-*********************</para>
@@ -230,7 +232,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string TargetInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The name of the target Tablestore instance for restoration.</para>
+        /// <para>The name of the destination Tablestore instance for the restoration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>instancename</para>
@@ -240,7 +242,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string TargetInstanceName { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when <b>RestoreType</b> is set to <b>ECS_FILE</b>. The file path of the restore destination.</para>
+        /// <para>The file path at the restore destination. This parameter is valid only when <b>RestoreType</b> is set to <b>ECS_FILE</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>C:\</para>
@@ -250,7 +252,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string TargetPath { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when <b>RestoreType</b> is set to <b>OSS</b>. The object prefix of the restore destination.</para>
+        /// <para>The object prefix at the restore destination. This parameter is valid only when <b>RestoreType</b> is set to <b>OSS</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hbr</para>
@@ -260,7 +262,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string TargetPrefix { get; set; }
 
         /// <summary>
-        /// <para>The name of the target data table in Tablestore for restoration.</para>
+        /// <para>The name of the destination Tablestore table for the restoration.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tablename</para>
@@ -270,7 +272,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string TargetTableName { get; set; }
 
         /// <summary>
-        /// <para>The point in time to which the Tablestore data is restored. This value is a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The point in time to which Tablestore data is restored. The value is a UNIX timestamp in seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1642496881</para>
@@ -280,50 +282,50 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? TargetTime { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when SourceType is set to UDM_ECS. The details of the full-copy migration backup. This parameter is a JSON string. The details vary depending on the value of RestoreType:</para>
+        /// <para>The details of the full-copy backup. This parameter is valid only when SourceType is set to UDM_ECS. The value is a JSON string. The details to be passed vary based on the value of RestoreType:</para>
         /// <list type="bullet">
-        /// <item><description><b>UDM_ECS_DISK</b>: ECS cloud disk clone.<list type="bullet">
-        /// <item><description><b>targetInstanceId</b>: string type, required. Instance ID of the target ECS instance to which the cloned cloud disk is attached.</description></item>
-        /// <item><description><b>diskCategory</b>: string type, required. The type of the target cloud disk.</description></item>
-        /// <item><description><b>diskPerformanceLevel</b>: string type. If diskCategory is set to essd, this parameter specifies the performance level (PL) of the cloud disk. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.</description></item>
+        /// <item><description><b>UDM_ECS_DISK</b>: ECS cloud disk cloning.<list type="bullet">
+        /// <item><description><b>targetInstanceId</b>: string. Required. Instance ID of the destination ECS instance to which the cloned cloud disk is to be mounted.</description></item>
+        /// <item><description><b>diskCategory</b>: string. Required. The type of the destination cloud disk.</description></item>
+        /// <item><description><b>diskPerformanceLevel</b>: string. The performance level of the cloud disk. This parameter is valid when diskCategory is set to essd. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.</description></item>
         /// </list>
         /// </description></item>
         /// <item><description><b>UDM_ECS_DISK_ROLLBACK</b>: ECS cloud disk restoration.<list type="bullet">
-        /// <item><description><b>sourceInstanceId</b>: string type, required. Instance ID of the source ECS instance.</description></item>
-        /// <item><description><b>foreceRestore</b>: bool type. Default value: false. Specifies whether to forcibly restore. If foreceRestore is set to true, the restore job still restores the cloud disk even if the backed-up cloud disk has been unmounted from the original ECS instance or attached to a new ECS instance. Proceed with caution.</description></item>
-        /// <item><description><b>bootAfterRestore</b>: bool type. Default value: false. Specifies whether to start the ECS instance after restoration.</description></item>
+        /// <item><description><b>sourceInstanceId</b>: string. Required. Instance ID of the source ECS instance.</description></item>
+        /// <item><description><b>foreceRestore</b>: bool. Default value: false. Specifies whether to force the restoration. If foreceRestore is set to true and the backed-up cloud disk has been unmounted from the original ECS instance or mounted to a new ECS instance, the restore job still restores the cloud disk. Proceed with caution.</description></item>
+        /// <item><description><b>bootAfterRestore</b>: bool. Default value: false. Specifies whether to start the ECS instance after the restoration.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>UDM_ECS</b>: ECS full-copy clone.<list type="bullet">
-        /// <item><description><b>bootAfterRestore</b>: bool type. Default value: false. Specifies whether to start the ECS instance after restoration.</description></item>
-        /// <item><description><b>diskCategory</b>: string type, required. The type of the target cloud disk.</description></item>
-        /// <item><description><b>diskPerformanceLevel</b>: string type. If diskCategory is set to essd, this parameter specifies the performance level (PL) of the cloud disk. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.</description></item>
-        /// <item><description><b>instanceType</b>: string type, required. The instance type of the target ECS instance.</description></item>
-        /// <item><description><b>restoredNetwork</b>: string type, required. The vSwitch ID of the target ECS instance.</description></item>
-        /// <item><description><b>securityGroup</b>: string type, required. The security group ID of the target ECS instance.</description></item>
-        /// <item><description><b>restoredName</b>: string type, required. The instance name of the target ECS instance.</description></item>
-        /// <item><description><b>restoredHostName</b>: string type, required. The hostname of the target ECS instance.</description></item>
-        /// <item><description><b>allocatePublicIp</b>: bool type. Default value: false. Specifies whether to assign a public IP address to the target ECS instance.</description></item>
-        /// <item><description><b>privateIpAddress</b>: string type. The internal IP address of the target ECS instance. If this parameter is not specified, DHCP is used to randomly assign an IP address.</description></item>
+        /// <item><description><b>UDM_ECS</b>: Entire ECS instance cloning.<list type="bullet">
+        /// <item><description><b>bootAfterRestore</b>: bool. Default value: false. Specifies whether to start the ECS instance after the restoration.</description></item>
+        /// <item><description><b>diskCategory</b>: string. Required. The type of the destination cloud disk.</description></item>
+        /// <item><description><b>diskPerformanceLevel</b>: string. The performance level of the cloud disk. This parameter is valid when diskCategory is set to essd. Valid values: PL0, PL1, PL2, and PL3. Default value: PL1.</description></item>
+        /// <item><description><b>instanceType</b>: string. Required. The instance type of the destination ECS instance.</description></item>
+        /// <item><description><b>restoredNetwork</b>: string. Required. The vSwitch ID of the destination ECS instance.</description></item>
+        /// <item><description><b>securityGroup</b>: string. Required. The security group ID of the destination ECS instance.</description></item>
+        /// <item><description><b>restoredName</b>: string. Required. The name of the destination ECS instance.</description></item>
+        /// <item><description><b>restoredHostName</b>: string. Required. The hostname of the destination ECS instance.</description></item>
+        /// <item><description><b>allocatePublicIp</b>: bool. Default value: false. Specifies whether to assign a public IP address to the destination ECS instance.</description></item>
+        /// <item><description><b>privateIpAddress</b>: string. The internal IP address of the destination ECS instance. If this parameter is not specified, an IP address is randomly assigned by using DHCP.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><b>UDM_ECS_ROLLBACK</b>: ECS full-copy restoration.<list type="bullet">
-        /// <item><description><b>sourceInstanceId</b>: string type, required. Instance ID of the source ECS instance.</description></item>
-        /// <item><description><b>forceRestore</b>: bool type. Default value: false. Specifies whether to forcibly restore. If foreceRestore is set to true, the restore job still restores the cloud disk even if the backed-up cloud disk has been unmounted from the original ECS instance or attached to a new ECS instance. Proceed with caution.</description></item>
-        /// <item><description><b>bootAfterRestore</b>: bool type. Default value: false. Specifies whether to start the ECS instance after restoration.</description></item>
+        /// <item><description><b>UDM_ECS_ROLLBACK</b>: Entire ECS instance restoration.<list type="bullet">
+        /// <item><description><b>sourceInstanceId</b>: string. Required. Instance ID of the source ECS instance.</description></item>
+        /// <item><description><b>forceRestore</b>: bool. Default value: false. Specifies whether to force the restoration. If forceRestore is set to true and the backed-up cloud disk has been unmounted from the original ECS instance or mounted to a new ECS instance, the restore job still restores the cloud disk. Proceed with caution.</description></item>
+        /// <item><description><b>bootAfterRestore</b>: bool. Default value: false. Specifies whether to start the ECS instance after the restoration.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;sourceInstanceId\&quot;:\&quot;i-uf62te6pm3iwsyxyz66q\&quot;,\&quot;bootAfterRestore\&quot;:false}</para>
+        /// <para>{&quot;sourceInstanceId&quot;:&quot;i-uf62te6pm3iwsyxyz66q&quot;,&quot;bootAfterRestore&quot;:false}</para>
         /// </summary>
         [NameInMap("UdmDetail")]
         [Validation(Required=false)]
         public string UdmDetailShrink { get; set; }
 
         /// <summary>
-        /// <para>This parameter is valid only when <b>SourceType</b> is set to <b>UDM_ECS</b>. The destination region for restoration.</para>
+        /// <para>The destination region for the restoration. This parameter is valid only when <b>SourceType</b> is set to <b>UDM_ECS</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>

@@ -10,25 +10,25 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class GenerateRamPolicyRequest : TeaModel {
         /// <summary>
-        /// <para>The type of policy that you want to generate. Valid values:</para>
+        /// <para>The type of access policy Settings. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>BACKUP: the permission to back up data to a backup vault</description></item>
-        /// <item><description>RESTORE: the permission to restore data from a backup vault</description></item>
+        /// <item><description>BACKUP: The permissions to back up data to a backup vault.</description></item>
+        /// <item><description>RESTORE: The permissions to recover data from a backup vault.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>system</para>
+        /// <para>BACKUP</para>
         /// </summary>
         [NameInMap("ActionType")]
         [Validation(Required=false)]
         public string ActionType { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to generate the policy based on an existing instance-specific rule. Valid values:</para>
+        /// <para>Specifies whether the policy is based on existing instance rules. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true</description></item>
-        /// <item><description>false</description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

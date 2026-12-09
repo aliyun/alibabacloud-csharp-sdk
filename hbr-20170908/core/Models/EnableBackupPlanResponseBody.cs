@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message. If the call is successful, \<c>successful\\</c> is returned. If the call fails, an error message is returned.</para>
+        /// <para>The response message. If the call is successful, `successful` is returned. If the call fails, an error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>

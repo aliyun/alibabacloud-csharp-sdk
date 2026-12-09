@@ -52,9 +52,6 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 
         /// <summary>
         /// <para>The list of snapshot IDs.</para>
-        /// 
-        /// <b>Example:</b>
-        /// <para>[\&quot;s-000e3vhhu62xsm6v92r0\&quot;]</para>
         /// </summary>
         [NameInMap("SnapshotIds")]
         [Validation(Required=false)]

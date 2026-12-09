@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeRecoverableOtsInstancesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. The status code 200 indicates that the request was successful.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message. If the request was successful, &quot;successful&quot; is returned. If the request failed, an error message is returned.</para>
+        /// <para>The return message. A value of successful indicates success, and an error message is returned when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The list of Tablestore instances that can be restored and the tables in the instances.</para>
+        /// <para>The list of recoverable Tablestore instances and tables.</para>
         /// </summary>
         [NameInMap("OtsInstances")]
         [Validation(Required=false)]
         public List<DescribeRecoverableOtsInstancesResponseBodyOtsInstances> OtsInstances { get; set; }
         public class DescribeRecoverableOtsInstancesResponseBodyOtsInstances : TeaModel {
             /// <summary>
-            /// <para>The name of the Tablestore instance that can be restored.</para>
+            /// <para>The name of the recoverable Tablestore instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>instancename</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The names of the tables in the Tablestore instance.</para>
+            /// <para>The list of recoverable Tablestore tables.</para>
             /// </summary>
             [NameInMap("TableNames")]
             [Validation(Required=false)]
@@ -66,10 +66,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true</description></item>
-        /// <item><description>false</description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

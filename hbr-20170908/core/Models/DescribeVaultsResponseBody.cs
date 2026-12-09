@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeVaultsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. 200 indicates success.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The returned message. &quot;successful&quot; is returned for a successful request, and the corresponding error message is returned if an error occurs.</para>
+        /// <para>The response message. &quot;successful&quot; is returned if the request is successful, and the corresponding error message is returned if an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of backup vaults returned.</para>
+        /// <para>The total number of backup vaults.</para>
         /// 
         /// <b>Example:</b>
         /// <para>8</para>
@@ -83,10 +83,6 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         [Validation(Required=false)]
         public int? TotalCount { get; set; }
 
-        /// <summary>
-        /// <b>Example:</b>
-        /// <para>{\&quot;Vault\&quot;: []}</para>
-        /// </summary>
         [NameInMap("Vaults")]
         [Validation(Required=false)]
         public DescribeVaultsResponseBodyVaults Vaults { get; set; }

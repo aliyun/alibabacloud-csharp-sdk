@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class UpdateClientSettingsRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to trigger an alert for partially completed jobs. This parameter takes effect only for local File Backup and ECS File Backup Essential Edition.</para>
+        /// <para>Specifies whether to send alerts for partially completed jobs. This parameter takes effect only for local file backup and ECS File Backup Standard Edition.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? AlertOnPartialComplete { get; set; }
 
         /// <summary>
-        /// <para>The backup client ID.</para>
+        /// <para>The ID of the backup client.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,10 +31,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClientId { get; set; }
 
         /// <summary>
-        /// <para>The data plane access point type. Valid values:</para>
+        /// <para>The type of the data plane access point. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>PUBLIC</b>: public network</description></item>
-        /// <item><description><b>VPC</b>: VPC network</description></item>
+        /// <item><description><b>VPC</b>: VPC</description></item>
         /// <item><description><b>CLASSIC</b>: classic network</description></item>
         /// </list>
         /// 
@@ -46,11 +46,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string DataNetworkType { get; set; }
 
         /// <summary>
-        /// <para>The data plane proxy setting. Valid values:</para>
+        /// <para>The data plane proxy settings. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>DISABLE</b>: does not use a proxy.</description></item>
-        /// <item><description><b>USE_CONTROL_PROXY</b> (default): uses the same configuration as the control plane.</description></item>
-        /// <item><description><b>CUSTOM</b>: uses a custom configuration (HTTP protocol).</description></item>
+        /// <item><description><b>DISABLE</b>: Disables the proxy.</description></item>
+        /// <item><description><b>USE_CONTROL_PROXY</b> (default): Uses the same configuration as the control plane.</description></item>
+        /// <item><description><b>CUSTOM</b>: Uses a custom configuration (HTTP protocol).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? MaxCpuCore { get; set; }
 
         /// <summary>
-        /// <para>The maximum memory that the client can use, in bytes. Only version 2.13.0 and later are supported.</para>
+        /// <para>The maximum memory that the client can use, in bytes. This parameter is supported only in version 2.13.0 and later.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4096</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? MaxWorker { get; set; }
 
         /// <summary>
-        /// <para>The IP address of the custom data plane proxy server host.</para>
+        /// <para>The IP address of the custom data plane proxy server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.11.100</para>
@@ -104,14 +104,14 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <para>The password of the custom data plane proxy server.</para>
         /// 
         /// <b>Example:</b>
-        /// <hr>
+        /// <para>Abc******xyz</para>
         /// </summary>
         [NameInMap("ProxyPassword")]
         [Validation(Required=false)]
         public string ProxyPassword { get; set; }
 
         /// <summary>
-        /// <para>The port of the custom data plane proxy server host.</para>
+        /// <para>The port of the custom data plane proxy server.</para>
         /// 
         /// <b>Example:</b>
         /// <para>3128</para>
@@ -131,7 +131,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ProxyUser { get; set; }
 
         /// <summary>
-        /// <para>The resource group ID.</para>
+        /// <para>The ID of the resource group.</para>
         /// 
         /// <b>Example:</b>
         /// <para>rg-*********************</para>
@@ -141,7 +141,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use HTTPS to transmit data plane data.</para>
+        /// <para>Specifies whether to use HTTPS to transmit data plane data. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: Uses HTTPS for transmission.</description></item>
         /// <item><description>false: Uses HTTP for transmission.</description></item>
@@ -155,7 +155,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? UseHttps { get; set; }
 
         /// <summary>
-        /// <para>The backup vault ID. This parameter is required for legacy clients.</para>
+        /// <para>The ID of the backup vault. This parameter is required for legacy clients.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v-*********************</para>

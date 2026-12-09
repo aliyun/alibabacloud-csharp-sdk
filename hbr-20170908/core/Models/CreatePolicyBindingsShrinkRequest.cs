@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CreatePolicyBindingsShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>The list of policy bindings.</para>
+        /// <para>The policy binding list.</para>
         /// </summary>
         [NameInMap("PolicyBindingList")]
         [Validation(Required=false)]

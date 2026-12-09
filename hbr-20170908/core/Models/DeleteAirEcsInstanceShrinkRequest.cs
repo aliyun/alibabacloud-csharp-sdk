@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string EcsInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The list of data sources for which the client needs to be uninstalled.</para>
+        /// <para>The list of data sources from which to uninstall the client.</para>
         /// </summary>
         [NameInMap("UninstallClientSourceTypes")]
         [Validation(Required=false)]

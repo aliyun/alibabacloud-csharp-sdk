@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "hbr";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -73,7 +76,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers a Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Registers a container cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -131,7 +134,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers a Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Registers a container cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -189,7 +192,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers a Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Registers a container cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -207,7 +210,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Registers a Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Registers a container cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -225,7 +228,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a cross-account management relationship.</para>
+        /// <para>Adds a cross-account management relationship.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -279,7 +282,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a cross-account management relationship.</para>
+        /// <para>Adds a cross-account management relationship.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -333,7 +336,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a cross-account management relationship.</para>
+        /// <para>Adds a cross-account management relationship.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -351,7 +354,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a cross-account management relationship.</para>
+        /// <para>Adds a cross-account management relationship.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -375,9 +378,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The local NAS backup feature supports the local NAS (<c>COMMON_NAS</c>) data source type.</description></item>
-        /// <item><description>The CPFS backup feature supports the following data source types: CPFS (<c>CPFS</c>), CPFS AI-Computing Edition (<c>BMCPFS</c>), and other large-scale file system (<c>COMMON_FILE_SYSTEM</c>).</description></item>
-        /// <item><description>The archive feature supports the following data source types: local NAS (<c>COMMON_NAS</c>), HDFS (<c>HDFS</c>), and S3 (<c>S3</c>).</description></item>
+        /// <item><description>For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).</description></item>
+        /// <item><description>For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).</description></item>
+        /// <item><description>For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -470,9 +473,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The local NAS backup feature supports the local NAS (<c>COMMON_NAS</c>) data source type.</description></item>
-        /// <item><description>The CPFS backup feature supports the following data source types: CPFS (<c>CPFS</c>), CPFS AI-Computing Edition (<c>BMCPFS</c>), and other large-scale file system (<c>COMMON_FILE_SYSTEM</c>).</description></item>
-        /// <item><description>The archive feature supports the following data source types: local NAS (<c>COMMON_NAS</c>), HDFS (<c>HDFS</c>), and S3 (<c>S3</c>).</description></item>
+        /// <item><description>For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).</description></item>
+        /// <item><description>For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).</description></item>
+        /// <item><description>For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -565,9 +568,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The local NAS backup feature supports the local NAS (<c>COMMON_NAS</c>) data source type.</description></item>
-        /// <item><description>The CPFS backup feature supports the following data source types: CPFS (<c>CPFS</c>), CPFS AI-Computing Edition (<c>BMCPFS</c>), and other large-scale file system (<c>COMMON_FILE_SYSTEM</c>).</description></item>
-        /// <item><description>The archive feature supports the following data source types: local NAS (<c>COMMON_NAS</c>), HDFS (<c>HDFS</c>), and S3 (<c>S3</c>).</description></item>
+        /// <item><description>For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).</description></item>
+        /// <item><description>For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).</description></item>
+        /// <item><description>For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -592,9 +595,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>The local NAS backup feature supports the local NAS (<c>COMMON_NAS</c>) data source type.</description></item>
-        /// <item><description>The CPFS backup feature supports the following data source types: CPFS (<c>CPFS</c>), CPFS AI-Computing Edition (<c>BMCPFS</c>), and other large-scale file system (<c>COMMON_FILE_SYSTEM</c>).</description></item>
-        /// <item><description>The archive feature supports the following data source types: local NAS (<c>COMMON_NAS</c>), HDFS (<c>HDFS</c>), and S3 (<c>S3</c>).</description></item>
+        /// <item><description>For the on-premises NAS backup feature, the supported data source type is on-premises NAS (COMMON_NAS).</description></item>
+        /// <item><description>For the CPFS backup feature, the supported data source types are Cloud Parallel File Storage (CPFS), CPFS for AI (BMCPFS), and other large-scale file systems (COMMON_FILE_SYSTEM).</description></item>
+        /// <item><description>For the archiving feature, the supported data source types are on-premises NAS (COMMON_NAS), HDFS (HDFS), and S3 (S3).</description></item>
         /// </list>
         /// </description>
         /// 
@@ -613,7 +616,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Browses the list of backup files in a specified backup snapshot.</para>
+        /// <para>Browses the backup file list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -707,7 +710,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Browses the list of backup files in a specified backup snapshot.</para>
+        /// <para>Browses the backup file list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -801,7 +804,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Browses the list of backup files in a specified backup snapshot.</para>
+        /// <para>Browses the backup file list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -819,7 +822,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Browses the list of backup files in a specified backup snapshot.</para>
+        /// <para>Browses the backup file list.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1109,15 +1112,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group to which an instance belongs.</para>
+        /// <para>Modifies the resource group of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.</para>
         /// <list type="bullet">
-        /// <item><description>A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.</description></item>
-        /// <item><description>You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.</description></item>
+        /// <item><description>In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.</description></item>
+        /// <item><description>A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.</description></item>
+        /// <item><description>A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1168,15 +1171,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group to which an instance belongs.</para>
+        /// <para>Modifies the resource group of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.</para>
         /// <list type="bullet">
-        /// <item><description>A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.</description></item>
-        /// <item><description>You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.</description></item>
+        /// <item><description>In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.</description></item>
+        /// <item><description>A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.</description></item>
+        /// <item><description>A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1227,15 +1230,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group to which an instance belongs.</para>
+        /// <para>Modifies the resource group of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.</para>
         /// <list type="bullet">
-        /// <item><description>A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.</description></item>
-        /// <item><description>You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.</description></item>
+        /// <item><description>In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.</description></item>
+        /// <item><description>A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.</description></item>
+        /// <item><description>A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1254,15 +1257,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the resource group to which an instance belongs.</para>
+        /// <para>Modifies the resource group of an instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  In the Cloud Backup console, you can use resource groups to manage resources such as backup vaults, Cloud Backup clients, and SAP HANA instances.</para>
         /// <list type="bullet">
-        /// <item><description>A resource is a cloud service entity that you create on Alibaba Cloud, such as an Elastic Compute Service (ECS) instance, a backup vault, or an SAP HANA instance.</description></item>
-        /// <item><description>You can sort resources owned by your Alibaba Cloud account into various resource groups. Resource groups facilitate resource management among multiple projects or applications within your Alibaba Cloud account and simplify permission management.</description></item>
+        /// <item><description>In Cloud Backup, you can use resource groups to conveniently manage resources such as backup vaults, backup clients, and SAP HANA instances.</description></item>
+        /// <item><description>A resource is a cloud service entity that you create in Alibaba Cloud, such as an ECS instance, a backup vault, or an SAP HANA instance.</description></item>
+        /// <item><description>A resource group is a mechanism for grouping and managing resources within an Alibaba Cloud account. Resource groups help you resolve the complexities of grouping resources for multiple projects or applications and managing user authorizations within a single cloud account.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1281,7 +1284,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the current user has permissions to access a specific resource or page.</para>
+        /// <para>Checks whether the user has permissions to access the current resource or page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1331,7 +1334,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the current user has permissions to access a specific resource or page.</para>
+        /// <para>Checks whether the user has permissions to access the current resource or page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1381,7 +1384,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the current user has permissions to access a specific resource or page.</para>
+        /// <para>Checks whether the user has permissions to access the current resource or page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1399,7 +1402,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether the current user has permissions to access a specific resource or page.</para>
+        /// <para>Checks whether the user has permissions to access the current resource or page.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1417,7 +1420,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup job.</para>
+        /// <para>Creates a manual backup job.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1533,7 +1536,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup job.</para>
+        /// <para>Creates a manual backup job.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1649,7 +1652,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup job.</para>
+        /// <para>Creates a manual backup job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1667,7 +1670,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup job.</para>
+        /// <para>Creates a manual backup job.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2157,12 +2160,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs one or more Cloud Backup clients on specified instances.</para>
+        /// <para>Installs one or more Cloud Backup clients on a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billing methods and billable items</a>.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billable methods and billable items</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2232,12 +2235,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs one or more Cloud Backup clients on specified instances.</para>
+        /// <para>Installs one or more Cloud Backup clients on a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billing methods and billable items</a>.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billable methods and billable items</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2307,12 +2310,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs one or more Cloud Backup clients on specified instances.</para>
+        /// <para>Installs one or more Cloud Backup clients on a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billing methods and billable items</a>.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billable methods and billable items</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2330,12 +2333,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs one or more Cloud Backup clients on specified instances.</para>
+        /// <para>Installs one or more Cloud Backup clients on a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation, make sure that you fully understand the billing methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billing methods and billable items</a>.</para>
+        /// <para>Before calling this operation, make sure that you fully understand the Billable methods and pricing of Cloud Backup. For more information, see <a href="https://help.aliyun.com/document_detail/89062.html">Billable methods and billable items</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2353,16 +2356,16 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup plan for an SAP HANA instance.</para>
+        /// <para>Creates an SAP HANA backup plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one type of data source in a backup plan.</description></item>
-        /// <item><description>You can specify only one interval as a backup cycle in a backup plan.</description></item>
-        /// <item><description>Each backup plan allows you to back up data to only one backup vault.</description></item>
+        /// <item><description>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</description></item>
+        /// <item><description>A backup plan supports only one data source.</description></item>
+        /// <item><description>A backup plan supports only a single backup cycle policy with a fixed time interval.</description></item>
+        /// <item><description>A backup plan can back up data to only one backup vault.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2433,16 +2436,16 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup plan for an SAP HANA instance.</para>
+        /// <para>Creates an SAP HANA backup plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one type of data source in a backup plan.</description></item>
-        /// <item><description>You can specify only one interval as a backup cycle in a backup plan.</description></item>
-        /// <item><description>Each backup plan allows you to back up data to only one backup vault.</description></item>
+        /// <item><description>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</description></item>
+        /// <item><description>A backup plan supports only one data source.</description></item>
+        /// <item><description>A backup plan supports only a single backup cycle policy with a fixed time interval.</description></item>
+        /// <item><description>A backup plan can back up data to only one backup vault.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2513,16 +2516,16 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup plan for an SAP HANA instance.</para>
+        /// <para>Creates an SAP HANA backup plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one type of data source in a backup plan.</description></item>
-        /// <item><description>You can specify only one interval as a backup cycle in a backup plan.</description></item>
-        /// <item><description>Each backup plan allows you to back up data to only one backup vault.</description></item>
+        /// <item><description>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</description></item>
+        /// <item><description>A backup plan supports only one data source.</description></item>
+        /// <item><description>A backup plan supports only a single backup cycle policy with a fixed time interval.</description></item>
+        /// <item><description>A backup plan can back up data to only one backup vault.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2541,16 +2544,16 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a backup plan for an SAP HANA instance.</para>
+        /// <para>Creates an SAP HANA backup plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one type of data source in a backup plan.</description></item>
-        /// <item><description>You can specify only one interval as a backup cycle in a backup plan.</description></item>
-        /// <item><description>Each backup plan allows you to back up data to only one backup vault.</description></item>
+        /// <item><description>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</description></item>
+        /// <item><description>A backup plan supports only one data source.</description></item>
+        /// <item><description>A backup plan supports only a single backup cycle policy with a fixed time interval.</description></item>
+        /// <item><description>A backup plan can back up data to only one backup vault.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2574,7 +2577,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.</para>
+        /// <para>Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2677,7 +2680,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.</para>
+        /// <para>Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2780,7 +2783,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.</para>
+        /// <para>Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2803,7 +2806,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To register an SAP HANA instance, you must configure the SAP HANA connection information. After the SAP HANA instance is registered, Cloud Backup installs a backup client on the node of the SAP HANA instance.</para>
+        /// <para>Registering an SAP HANA instance requires configuring the SAP HANA connection information. After the instance is registered, Cloud Backup installs a backup client on the nodes of the SAP HANA instance.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2826,7 +2829,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore databases to an SAP HANA instance</a>.</para>
+        /// <para>Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore SAP HANA</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2941,7 +2944,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore databases to an SAP HANA instance</a>.</para>
+        /// <para>Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore SAP HANA</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3056,7 +3059,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore databases to an SAP HANA instance</a>.</para>
+        /// <para>Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore SAP HANA</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3079,7 +3082,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation to restore a database, the database is restored to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore databases to an SAP HANA instance</a>.</para>
+        /// <para>Calls CreateHanaRestore to restore a specified database to a specified state. Proceed with caution. For more information, see <a href="https://help.aliyun.com/document_detail/101178.html">Restore SAP HANA</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3103,8 +3106,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each call supports binding only data sources of the same type to a single policy.</description></item>
-        /// <item><description>ECS instances (full server backup) can be bound to only one policy.</description></item>
+        /// <item><description>Each call supports binding only data sources of the same type to the same policy.</description></item>
+        /// <item><description>An ECS instance can be bound to only one policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3165,8 +3168,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each call supports binding only data sources of the same type to a single policy.</description></item>
-        /// <item><description>ECS instances (full server backup) can be bound to only one policy.</description></item>
+        /// <item><description>Each call supports binding only data sources of the same type to the same policy.</description></item>
+        /// <item><description>An ECS instance can be bound to only one policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3227,8 +3230,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each call supports binding only data sources of the same type to a single policy.</description></item>
-        /// <item><description>ECS instances (full server backup) can be bound to only one policy.</description></item>
+        /// <item><description>Each call supports binding only data sources of the same type to the same policy.</description></item>
+        /// <item><description>An ECS instance can be bound to only one policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3253,8 +3256,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each call supports binding only data sources of the same type to a single policy.</description></item>
-        /// <item><description>ECS instances (full server backup) can be bound to only one policy.</description></item>
+        /// <item><description>Each call supports binding only data sources of the same type to the same policy.</description></item>
+        /// <item><description>An ECS instance can be bound to only one policy.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3278,9 +3281,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</para>
+        /// <para>A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.</description></item>
+        /// <item><description>A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.</description></item>
         /// <item><description>A backup policy supports only a single backup cycle policy with a fixed interval.</description></item>
         /// <item><description>A backup policy can back up data to only one backup vault.</description></item>
         /// </list>
@@ -3348,9 +3351,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</para>
+        /// <para>A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.</description></item>
+        /// <item><description>A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.</description></item>
         /// <item><description>A backup policy supports only a single backup cycle policy with a fixed interval.</description></item>
         /// <item><description>A backup policy can back up data to only one backup vault.</description></item>
         /// </list>
@@ -3418,9 +3421,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</para>
+        /// <para>A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.</description></item>
+        /// <item><description>A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.</description></item>
         /// <item><description>A backup policy supports only a single backup cycle policy with a fixed interval.</description></item>
         /// <item><description>A backup policy can back up data to only one backup vault.</description></item>
         /// </list>
@@ -3446,9 +3449,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>A backup policy records the information required for backup. After a backup policy is executed, a backup job is generated to record the backup progress and result. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</para>
+        /// <para>A backup policy records the information required for backups. After a backup policy is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>A backup policy supports multiple data source types, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Essential Edition, local file backup, Tablestore backup, and CPFS backup.</description></item>
+        /// <item><description>A backup policy supports multiple data sources, including NAS backup, OSS backup, ECS instance backup, ECS File Backup Standard Edition, local file backup, Tablestore backup, and CPFS backup.</description></item>
         /// <item><description>A backup policy supports only a single backup cycle policy with a fixed interval.</description></item>
         /// <item><description>A backup policy can back up data to only one backup vault.</description></item>
         /// </list>
@@ -3469,13 +3472,13 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.</para>
+        /// <para><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-        /// Call this operation in the region where the replication target vault resides (VaultRegionId).</para>
+        /// Call this operation in the region where the replication target vault is located (VaultRegionId).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3549,13 +3552,13 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.</para>
+        /// <para><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-        /// Call this operation in the region where the replication target vault resides (VaultRegionId).</para>
+        /// Call this operation in the region where the replication target vault is located (VaultRegionId).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3629,13 +3632,13 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.</para>
+        /// <para><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-        /// Call this operation in the region where the replication target vault resides (VaultRegionId).</para>
+        /// Call this operation in the region where the replication target vault is located (VaultRegionId).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3653,13 +3656,13 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication instead for full capabilities.</para>
+        /// <para><em>[Deprecated]</em>* Creates a replication target vault and configures cross-region replication. This API operation does not support cross-account replication and is deprecated. Use CreateVault and CreateVaultReplication to access full capabilities.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>After the backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the vault status changes to CREATED.
-        /// Call this operation in the region where the replication target vault resides (VaultRegionId).</para>
+        /// Call this operation in the region where the replication target vault is located (VaultRegionId).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3684,7 +3687,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>Creates a restore job based on the selected snapshot and restore destination.</description></item>
-        /// <item><description>The data source type and the restore destination data source type must be the same.</description></item>
+        /// <item><description>The data source type must match the data source type of the restore destination.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3858,7 +3861,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>Creates a restore job based on the selected snapshot and restore destination.</description></item>
-        /// <item><description>The data source type and the restore destination data source type must be the same.</description></item>
+        /// <item><description>The data source type must match the data source type of the restore destination.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4032,7 +4035,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>Creates a restore job based on the selected snapshot and restore destination.</description></item>
-        /// <item><description>The data source type and the restore destination data source type must be the same.</description></item>
+        /// <item><description>The data source type must match the data source type of the restore destination.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4058,7 +4061,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <description>
         /// <list type="bullet">
         /// <item><description>Creates a restore job based on the selected snapshot and restore destination.</description></item>
-        /// <item><description>The data source type and the restore destination data source type must be the same.</description></item>
+        /// <item><description>The data source type must match the data source type of the restore destination.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4083,9 +4086,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.</description></item>
-        /// <item><description>For more information about how to upload a file to OSS by using a form, see OSS documentation.</description></item>
-        /// <item><description>The system periodically deletes files that are uploaded to OSS.</description></item>
+        /// <item><description>You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. </description></item>
+        /// <item><description>For more information about how to upload files to OSS by using a form, refer to the OSS documentation.</description></item>
+        /// <item><description>The service periodically purges files uploaded to OSS.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -4134,9 +4137,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.</description></item>
-        /// <item><description>For more information about how to upload a file to OSS by using a form, see OSS documentation.</description></item>
-        /// <item><description>The system periodically deletes files that are uploaded to OSS.</description></item>
+        /// <item><description>You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. </description></item>
+        /// <item><description>For more information about how to upload files to OSS by using a form, refer to the OSS documentation.</description></item>
+        /// <item><description>The service periodically purges files uploaded to OSS.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -4185,9 +4188,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.</description></item>
-        /// <item><description>For more information about how to upload a file to OSS by using a form, see OSS documentation.</description></item>
-        /// <item><description>The system periodically deletes files that are uploaded to OSS.</description></item>
+        /// <item><description>You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. </description></item>
+        /// <item><description>For more information about how to upload files to OSS by using a form, refer to the OSS documentation.</description></item>
+        /// <item><description>The service periodically purges files uploaded to OSS.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -4212,9 +4215,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>You can directly upload a file to Object Storage Service (OSS) by using a form based on the returned value of this operation.</description></item>
-        /// <item><description>For more information about how to upload a file to OSS by using a form, see OSS documentation.</description></item>
-        /// <item><description>The system periodically deletes files that are uploaded to OSS.</description></item>
+        /// <item><description>You can use the return values of this operation to upload files directly to the Object Storage Service (OSS) bucket of the service by using a form. </description></item>
+        /// <item><description>For more information about how to upload files to OSS by using a form, refer to the OSS documentation.</description></item>
+        /// <item><description>The service periodically purges files uploaded to OSS.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -4239,10 +4242,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each Alibaba Cloud account can create a maximum of 100 backup vaults.</description></item>
-        /// <item><description>After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.<remarks>
-        /// <para>Notice: 
-        /// Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/detail/hbr?">pricing</a> of Cloud Backup.</para>
+        /// <item><description>Each Alibaba Cloud account can create up to 100 backup vaults.</description></item>
+        /// <item><description>After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.<remarks>
+        /// <para>Notice: Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/detail/hbr?">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?">pricing</a> of Cloud Backup.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4325,10 +4327,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each Alibaba Cloud account can create a maximum of 100 backup vaults.</description></item>
-        /// <item><description>After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.<remarks>
-        /// <para>Notice: 
-        /// Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/detail/hbr?">pricing</a> of Cloud Backup.</para>
+        /// <item><description>Each Alibaba Cloud account can create up to 100 backup vaults.</description></item>
+        /// <item><description>After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.<remarks>
+        /// <para>Notice: Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/detail/hbr?">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?">pricing</a> of Cloud Backup.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4411,10 +4412,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each Alibaba Cloud account can create a maximum of 100 backup vaults.</description></item>
-        /// <item><description>After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.<remarks>
-        /// <para>Notice: 
-        /// Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/detail/hbr?">pricing</a> of Cloud Backup.</para>
+        /// <item><description>Each Alibaba Cloud account can create up to 100 backup vaults.</description></item>
+        /// <item><description>After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.<remarks>
+        /// <para>Notice: Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/detail/hbr?">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?">pricing</a> of Cloud Backup.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4441,10 +4441,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Each Alibaba Cloud account can create a maximum of 100 backup vaults.</description></item>
-        /// <item><description>After a backup vault is created, its status is INITIALIZING and an initialization task automatically starts. After the task is successfully completed, the status changes to CREATED. The backup vault can be used for backup jobs only when its status is CREATED.<remarks>
-        /// <para>Notice: 
-        /// Before you call this operation, make sure that you understand the billing methods and <a href="https://www.aliyun.com/price/detail/hbr?">pricing</a> of Cloud Backup.</para>
+        /// <item><description>Each Alibaba Cloud account can create up to 100 backup vaults.</description></item>
+        /// <item><description>After a backup vault is created, its status is INITIALIZING, and an initialization task is automatically initiated. After the task succeeds, the status of the backup vault changes to CREATED. Only then can the vault be used for backup jobs.<remarks>
+        /// <para>Notice: Before you call this operation, make sure that you fully understand the billing methods and &lt;props=&quot;china&quot;&gt;<a href="https://www.aliyun.com/price/detail/hbr?">pricing</a>&lt;props=&quot;intl&quot;&gt;<a href="https://www.alibabacloud.com/zh/product/hybrid-backup-recovery/pricing?">pricing</a> of Cloud Backup.</notice></para>
         /// </remarks>
         /// </description></item>
         /// </list>
@@ -4470,7 +4469,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.</para>
+        /// <para>Call this operation in the region where the replication target vault is located.
+        /// Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4525,7 +4525,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.</para>
+        /// <para>Call this operation in the region where the replication target vault is located.
+        /// Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4580,7 +4581,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.</para>
+        /// <para>Call this operation in the region where the replication target vault is located.
+        /// Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4603,7 +4605,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Call this method in the region where the destination backup vault is located. Before you use this API, review the billing methods and pricing of Cloud Backup.</para>
+        /// <para>Call this operation in the region where the replication target vault is located.
+        /// Make sure that you fully understand the billing methods and pricing of Cloud Backup before you call this operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4785,14 +4788,14 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Cloud Backup client.</para>
+        /// <para>Deletes a backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.</description></item>
-        /// <item><description>When you perform this operation, resources that are associated with the client are also deleted, including:<list type="bullet">
+        /// <item><description>You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.</description></item>
+        /// <item><description>This operation cascade deletes resources associated with the client, including:<list type="bullet">
         /// <item><description>Backup plans</description></item>
         /// <item><description>Backup jobs</description></item>
         /// <item><description>Snapshots</description></item>
@@ -4840,14 +4843,14 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Cloud Backup client.</para>
+        /// <para>Deletes a backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.</description></item>
-        /// <item><description>When you perform this operation, resources that are associated with the client are also deleted, including:<list type="bullet">
+        /// <item><description>You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.</description></item>
+        /// <item><description>This operation cascade deletes resources associated with the client, including:<list type="bullet">
         /// <item><description>Backup plans</description></item>
         /// <item><description>Backup jobs</description></item>
         /// <item><description>Snapshots</description></item>
@@ -4895,14 +4898,14 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Cloud Backup client.</para>
+        /// <para>Deletes a backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.</description></item>
-        /// <item><description>When you perform this operation, resources that are associated with the client are also deleted, including:<list type="bullet">
+        /// <item><description>You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.</description></item>
+        /// <item><description>This operation cascade deletes resources associated with the client, including:<list type="bullet">
         /// <item><description>Backup plans</description></item>
         /// <item><description>Backup jobs</description></item>
         /// <item><description>Snapshots</description></item>
@@ -4926,14 +4929,14 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a Cloud Backup client.</para>
+        /// <para>Deletes a backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>You cannot delete the active Cloud Backup clients that receive heartbeat packets within 1 hour. You can call the UninstallBackupClients operation to uninstall a Cloud Backup client. Then, the client becomes inactive.</description></item>
-        /// <item><description>When you perform this operation, resources that are associated with the client are also deleted, including:<list type="bullet">
+        /// <item><description>You cannot delete an active client that has received a heartbeat within the past hour. Use UninstallBackupClients to uninstall the client and change its state to inactive.</description></item>
+        /// <item><description>This operation cascade deletes resources associated with the client, including:<list type="bullet">
         /// <item><description>Backup plans</description></item>
         /// <item><description>Backup jobs</description></item>
         /// <item><description>Snapshots</description></item>
@@ -4957,12 +4960,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the resources of a backup client.</para>
+        /// <para>Deletes the resources associated with a backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.</para>
+        /// <para>Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5010,12 +5013,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the resources of a backup client.</para>
+        /// <para>Deletes the resources associated with a backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.</para>
+        /// <para>Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -5063,12 +5066,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the resources of a backup client.</para>
+        /// <para>Deletes the resources associated with a backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.</para>
+        /// <para>Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5086,12 +5089,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the resources of a backup client.</para>
+        /// <para>Deletes the resources associated with a backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation does not delete the backup client. It only deletes the resources of the backup client, such as backup plans, backup jobs, and snapshots.</para>
+        /// <para>Deletes only the resources associated with a backup client, including backup plans, backup jobs, and snapshots, without deleting the backup client itself.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5115,8 +5118,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Deleting a backup plan also deletes the associated backup jobs.</description></item>
-        /// <item><description>Deleting a backup plan does not delete existing snapshots.</description></item>
+        /// <item><description>Deleting a backup plan performs a cascade delete on the associated backup jobs.</description></item>
+        /// <item><description>Deleting a backup plan does not delete existing snapshot files.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5181,8 +5184,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Deleting a backup plan also deletes the associated backup jobs.</description></item>
-        /// <item><description>Deleting a backup plan does not delete existing snapshots.</description></item>
+        /// <item><description>Deleting a backup plan performs a cascade delete on the associated backup jobs.</description></item>
+        /// <item><description>Deleting a backup plan does not delete existing snapshot files.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5247,8 +5250,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Deleting a backup plan also deletes the associated backup jobs.</description></item>
-        /// <item><description>Deleting a backup plan does not delete existing snapshots.</description></item>
+        /// <item><description>Deleting a backup plan performs a cascade delete on the associated backup jobs.</description></item>
+        /// <item><description>Deleting a backup plan does not delete existing snapshot files.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5273,8 +5276,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Deleting a backup plan also deletes the associated backup jobs.</description></item>
-        /// <item><description>Deleting a backup plan does not delete existing snapshots.</description></item>
+        /// <item><description>Deleting a backup plan performs a cascade delete on the associated backup jobs.</description></item>
+        /// <item><description>Deleting a backup plan does not delete existing snapshot files.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -5429,7 +5432,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.</para>
+        /// <para>Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5475,7 +5478,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.</para>
+        /// <para>Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5521,7 +5524,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.</para>
+        /// <para>Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5539,7 +5542,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Unregisters a container cluster record in Cloud Backup. After you unregister the cluster, you cannot recover backups of the cluster.</para>
+        /// <para>Unregisters a container cluster record in Cloud Backup container backup. After the cluster is unregistered, backups under this container cluster cannot be restored.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5696,6 +5699,11 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <para>Deletes an SAP HANA backup plan.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteHanaBackupPlanRequest
         /// </param>
@@ -5749,6 +5757,11 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <summary>
         /// <para>Deletes an SAP HANA backup plan.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteHanaBackupPlanRequest
@@ -5804,6 +5817,11 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <para>Deletes an SAP HANA backup plan.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。</para>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DeleteHanaBackupPlanRequest
         /// </param>
@@ -5821,6 +5839,11 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <summary>
         /// <para>Deletes an SAP HANA backup plan.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>备份计划关联了数据源与备份策略以及其他备份所需的信息。备份计划执行后会产生备份任务，记载备份进度与备份结果。如果备份任务成功，会产生一个备份快照。可以使用备份快照创建恢复任务。 一个备份计划仅支持一种数据源。 一个备份计划仅支持单个固定时间间隔的备份周期策略。 一个备份计划仅能向一个备份仓库进行备份。</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// DeleteHanaBackupPlanRequest
@@ -5842,7 +5865,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find sid user and instance number of HANA db?</a></para>
+        /// <para>Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find SID</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5901,7 +5924,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find sid user and instance number of HANA db?</a></para>
+        /// <para>Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find SID</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5960,7 +5983,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find sid user and instance number of HANA db?</a></para>
+        /// <para>Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find SID</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5983,7 +6006,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you delete an SAP HANA instance, the existing backup data is also deleted and the running backup and restore jobs fail to be completed. Before you delete the SAP HANA instance, make sure that you no longer need the backup data of the instance and no backup or restore jobs are running for the instance. To delete an SAP HANA instance, you must specify the security identifier (SID) of the instance. The SID is three characters in length and starts with a letter. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find sid user and instance number of HANA db?</a></para>
+        /// <para>Deleting an instance deletes existing backup data and causes running backup and restore jobs to fail. Before you delete an instance, make sure that you no longer need the backup data of the instance and that no backup or restore jobs are running on the instance. In addition, you must enter the SID to confirm the deletion. The SID must match the HANA instance, start with a letter, and be exactly 3 characters in length. For more information, see <a href="https://answers.sap.com/questions/555192/how-to-find-sid-user-and-instance-number-of-hana-d.html?">How to find SID</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6158,7 +6181,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you delete a policy, it is detached from all associated data sources. Proceed with caution.</para>
+        /// <para>Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6205,7 +6228,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you delete a policy, it is detached from all associated data sources. Proceed with caution.</para>
+        /// <para>Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6252,7 +6275,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you delete a policy, it is detached from all associated data sources. Proceed with caution.</para>
+        /// <para>Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6275,7 +6298,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you delete a policy, it is detached from all associated data sources. Proceed with caution.</para>
+        /// <para>Deletes a policy and disassociates it from all data sources bound to the policy. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6581,7 +6604,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops protection for Elastic Compute Service (ECS) instance backup.</para>
+        /// <para>Cancels protection for an ECS instance backup.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6623,7 +6646,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops protection for Elastic Compute Service (ECS) instance backup.</para>
+        /// <para>Cancels protection for an ECS instance backup.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6665,7 +6688,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops protection for Elastic Compute Service (ECS) instance backup.</para>
+        /// <para>Cancels protection for an ECS instance backup.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6683,7 +6706,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Stops protection for Elastic Compute Service (ECS) instance backup.</para>
+        /// <para>Cancels protection for an ECS instance backup.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6706,9 +6729,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.</description></item>
+        /// <item><description>You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.</description></item>
+        /// <item><description>Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6764,9 +6787,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.</description></item>
+        /// <item><description>You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.</description></item>
+        /// <item><description>Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6822,9 +6845,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.</description></item>
+        /// <item><description>You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.</description></item>
+        /// <item><description>Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6848,9 +6871,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You cannot delete a backup vault within 2 hours after the backup vault is created or a backup vault that is in the INITIALIZING state.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete a backup vault, all resources that are associated with the backup vault are deleted. The resources include the Cloud Backup client of the old version, backup plans, backup jobs, snapshots, and restore jobs.</description></item>
+        /// <item><description>You cannot delete a vault that was created within the last 2 hours and is in the INITIALIZING state.</description></item>
+        /// <item><description>Resources associated with the backup vault are also deleted, including legacy file clients, backup plans, backup jobs, snapshots, and restore jobs.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -6874,7 +6897,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this method in the region of the destination backup vault.</para>
+        /// <para>Call this operation in the region where the replication target vault is located.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6929,7 +6952,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this method in the region of the destination backup vault.</para>
+        /// <para>Call this operation in the region where the replication target vault is located.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6984,7 +7007,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this method in the region of the destination backup vault.</para>
+        /// <para>Call this operation in the region where the replication target vault is located.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7007,7 +7030,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this method in the region of the destination backup vault.</para>
+        /// <para>Call this operation in the region where the replication target vault is located.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7025,7 +7048,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about one or more backup clients that meet the specified conditions.</para>
+        /// <para>Queries the details of one or more backup clients that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7119,7 +7142,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about one or more backup clients that meet the specified conditions.</para>
+        /// <para>Queries the details of one or more backup clients that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7213,7 +7236,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about one or more backup clients that meet the specified conditions.</para>
+        /// <para>Queries the details of one or more backup clients that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7231,7 +7254,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves information about one or more backup clients that meet the specified conditions.</para>
+        /// <para>Queries the details of one or more backup clients that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7249,7 +7272,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries backup jobs that meet the specified criteria.</para>
+        /// <para>Queries one or more backup jobs that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7311,7 +7334,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries backup jobs that meet the specified criteria.</para>
+        /// <para>Queries one or more backup jobs that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7373,7 +7396,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries backup jobs that meet the specified criteria.</para>
+        /// <para>Queries one or more backup jobs that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7391,7 +7414,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries backup jobs that meet the specified criteria.</para>
+        /// <para>Queries one or more backup jobs that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7409,7 +7432,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves one or more backup plans that meet the specified conditions.</para>
+        /// <para>Queries one or more backup plans that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7467,7 +7490,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves one or more backup plans that meet the specified conditions.</para>
+        /// <para>Queries one or more backup plans that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7525,7 +7548,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves one or more backup plans that meet the specified conditions.</para>
+        /// <para>Queries one or more backup plans that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7543,7 +7566,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves one or more backup plans that meet the specified conditions.</para>
+        /// <para>Queries one or more backup plans that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7762,7 +7785,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Supported only for Container Service for Kubernetes (ACK) integration.</para>
+        /// <para>Used only for integration with Container Service for Kubernetes (ACK).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7821,7 +7844,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Supported only for Container Service for Kubernetes (ACK) integration.</para>
+        /// <para>Used only for integration with Container Service for Kubernetes (ACK).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7880,7 +7903,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Supported only for Container Service for Kubernetes (ACK) integration.</para>
+        /// <para>Used only for integration with Container Service for Kubernetes (ACK).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7903,7 +7926,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Supported only for Container Service for Kubernetes (ACK) integration.</para>
+        /// <para>Used only for integration with Container Service for Kubernetes (ACK).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -7921,7 +7944,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of container cluster resources.</para>
+        /// <para>Queries the resources in a container cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7979,7 +8002,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of container cluster resources.</para>
+        /// <para>Queries the resources in a container cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8037,7 +8060,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of container cluster resources.</para>
+        /// <para>Queries the resources in a container cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8055,7 +8078,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of container cluster resources.</para>
+        /// <para>Queries the resources in a container cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8201,7 +8224,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.</para>
+        /// <para>Queries the list of data sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8263,7 +8286,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.</para>
+        /// <para>Queries the list of data sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8325,7 +8348,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.</para>
+        /// <para>Queries the list of data sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8343,7 +8366,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of data sources. Filter results by data source type, data source ID, data source name, or client group ID.</para>
+        /// <para>Queries the list of data sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8361,7 +8384,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.</para>
+        /// <para>Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8403,7 +8426,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.</para>
+        /// <para>Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8445,7 +8468,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.</para>
+        /// <para>Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8463,7 +8486,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the free trial activation status and expiration time of a specified feature. Currently, only the free trial information of Tablestore backup can be queried.</para>
+        /// <para>Queries the free trial activation status and expiration time of a specified feature. Currently, only free trial information for Tablestore backup is supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8646,7 +8669,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.</para>
+        /// <para>To query the backup retention period of a database, call DescribeHanaRetentionSetting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8701,7 +8724,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.</para>
+        /// <para>To query the backup retention period of a database, call DescribeHanaRetentionSetting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8756,7 +8779,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.</para>
+        /// <para>To query the backup retention period of a database, call DescribeHanaRetentionSetting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8779,7 +8802,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you want to query the backup retention period of a database, you can call the DescribeHanaRetentionSetting operation.</para>
+        /// <para>To query the backup retention period of a database, call DescribeHanaRetentionSetting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8802,7 +8825,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</para>
+        /// <para>After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8913,7 +8936,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</para>
+        /// <para>After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9024,7 +9047,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</para>
+        /// <para>After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9047,7 +9070,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you call the DescribeHanaBackupsAsync operation to query the SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</para>
+        /// <para>After you call DescribeHanaBackupsAsync to query SAP HANA backups that meet the specified conditions, call the DescribeTask operation to query the final result.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9065,12 +9088,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about SAP HANA databases.</para>
+        /// <para>Queries SAP HANA database information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.</para>
+        /// <para>After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9128,12 +9151,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about SAP HANA databases.</para>
+        /// <para>Queries SAP HANA database information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.</para>
+        /// <para>After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9191,12 +9214,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about SAP HANA databases.</para>
+        /// <para>Queries SAP HANA database information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.</para>
+        /// <para>After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9214,12 +9237,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about SAP HANA databases.</para>
+        /// <para>Queries SAP HANA database information.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>After you register an SAP HANA instance and install a Cloud Backup client on the instance, you can call this operation to query the information about SAP HANA databases. You can call the StartHanaDatabaseAsync operation to start a database and call the StopHanaDatabaseAsync operation to stop a database.</para>
+        /// <para>After you register an SAP HANA instance and install a backup client, you can call this operation to query SAP HANA database information. To start or stop a database, call the StartHanaDatabaseAsync or StopHanaDatabaseAsync operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9401,7 +9424,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries one or more SAP HANA restore jobs that meet the specified conditions.</para>
+        /// <para>Queries SAP HANA restore jobs that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9475,7 +9498,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries one or more SAP HANA restore jobs that meet the specified conditions.</para>
+        /// <para>Queries SAP HANA restore jobs that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9549,7 +9572,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries one or more SAP HANA restore jobs that meet the specified conditions.</para>
+        /// <para>Queries SAP HANA restore jobs that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9567,7 +9590,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries one or more SAP HANA restore jobs that meet the specified conditions.</para>
+        /// <para>Queries SAP HANA restore jobs that meet the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9585,14 +9608,14 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the backup retention period of an SAP HANA database.</para>
+        /// <para>Queries the retention period of a database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</description></item>
+        /// <item><description>To query the backup parameters of a database, call DescribeHanaBackupSetting.</description></item>
+        /// <item><description>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9643,14 +9666,14 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the backup retention period of an SAP HANA database.</para>
+        /// <para>Queries the retention period of a database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</description></item>
+        /// <item><description>To query the backup parameters of a database, call DescribeHanaBackupSetting.</description></item>
+        /// <item><description>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9701,14 +9724,14 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the backup retention period of an SAP HANA database.</para>
+        /// <para>Queries the retention period of a database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</description></item>
+        /// <item><description>To query the backup parameters of a database, call DescribeHanaBackupSetting.</description></item>
+        /// <item><description>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9727,14 +9750,14 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the backup retention period of an SAP HANA database.</para>
+        /// <para>Queries the retention period of a database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  If you want to query the backup parameters of a database, you can call the DescribeHanaBackupSetting operation.</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</description></item>
+        /// <item><description>To query the backup parameters of a database, call DescribeHanaBackupSetting.</description></item>
+        /// <item><description>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Configure the backup retention period based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10301,7 +10324,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tables of a restorable Tablestore instance.</para>
+        /// <para>Queries the tables of recoverable Tablestore instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10351,7 +10374,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tables of a restorable Tablestore instance.</para>
+        /// <para>Queries the tables of recoverable Tablestore instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10401,7 +10424,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tables of a restorable Tablestore instance.</para>
+        /// <para>Queries the tables of recoverable Tablestore instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10419,7 +10442,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tables of a restorable Tablestore instance.</para>
+        /// <para>Queries the tables of recoverable Tablestore instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10437,7 +10460,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available regions.</para>
+        /// <para>Queries the available regions.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -10467,7 +10490,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available regions.</para>
+        /// <para>Queries the available regions.</para>
         /// </summary>
         /// 
         /// <param name="runtime">
@@ -10497,7 +10520,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available regions.</para>
+        /// <para>Queries the available regions.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -10511,7 +10534,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries available regions.</para>
+        /// <para>Queries the available regions.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -10525,7 +10548,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries restore jobs that match specified criteria.</para>
+        /// <para>Queries one or more restore jobs that match the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10583,7 +10606,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries restore jobs that match specified criteria.</para>
+        /// <para>Queries one or more restore jobs that match the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10641,7 +10664,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries restore jobs that match specified criteria.</para>
+        /// <para>Queries one or more restore jobs that match the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10659,7 +10682,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries restore jobs that match specified criteria.</para>
+        /// <para>Queries one or more restore jobs that match the specified conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11005,7 +11028,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support cross-region replication.</para>
+        /// <para>Queries the regions available for cross-region replication of a backup vault.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11051,7 +11074,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support cross-region replication.</para>
+        /// <para>Queries the regions available for cross-region replication of a backup vault.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11097,7 +11120,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support cross-region replication.</para>
+        /// <para>Queries the regions available for cross-region replication of a backup vault.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11115,7 +11138,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the regions that support cross-region replication.</para>
+        /// <para>Queries the regions available for cross-region replication of a backup vault.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11133,7 +11156,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more backup vaults that meet the specified conditions.</para>
+        /// <para>Queries the details of one or more backup vaults that meet specific conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11217,7 +11240,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more backup vaults that meet the specified conditions.</para>
+        /// <para>Queries the details of one or more backup vaults that meet specific conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11301,7 +11324,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more backup vaults that meet the specified conditions.</para>
+        /// <para>Queries the details of one or more backup vaults that meet specific conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11319,7 +11342,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information of one or more backup vaults that meet the specified conditions.</para>
+        /// <para>Queries the details of one or more backup vaults that meet specific conditions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11335,16 +11358,20 @@ namespace AlibabaCloud.SDK.Hbr20170908
             return await DescribeVaultsWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI DetachNasFileSystem is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an internal mount target created by Cloud Backup.</para>
+        /// <para>Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the request is successful, the mount target is deleted.</description></item>
-        /// <item><description>After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the <b>Status</b> column of the mount target of the NAS file system, the following information is displayed: <b>This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR</b>.</description></item>
+        /// <item><description>A successful response indicates that the internal mount point has been deleted.</description></item>
+        /// <item><description>After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the <b>Status</b> of this mount point is displayed as <b>This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11358,6 +11385,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <returns>
         /// DetachNasFileSystemResponse
         /// </returns>
+        [Obsolete("OpenAPI DetachNasFileSystem is deprecated")]
+        // Deprecated
         public DetachNasFileSystemResponse DetachNasFileSystemWithOptions(DetachNasFileSystemRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -11401,16 +11430,20 @@ namespace AlibabaCloud.SDK.Hbr20170908
             return TeaModel.ToObject<DetachNasFileSystemResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI DetachNasFileSystem is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an internal mount target created by Cloud Backup.</para>
+        /// <para>Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the request is successful, the mount target is deleted.</description></item>
-        /// <item><description>After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the <b>Status</b> column of the mount target of the NAS file system, the following information is displayed: <b>This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR</b>.</description></item>
+        /// <item><description>A successful response indicates that the internal mount point has been deleted.</description></item>
+        /// <item><description>After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the <b>Status</b> of this mount point is displayed as <b>This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11424,6 +11457,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <returns>
         /// DetachNasFileSystemResponse
         /// </returns>
+        [Obsolete("OpenAPI DetachNasFileSystem is deprecated")]
+        // Deprecated
         public async Task<DetachNasFileSystemResponse> DetachNasFileSystemWithOptionsAsync(DetachNasFileSystemRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -11467,16 +11502,20 @@ namespace AlibabaCloud.SDK.Hbr20170908
             return TeaModel.ToObject<DetachNasFileSystemResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI DetachNasFileSystem is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an internal mount target created by Cloud Backup.</para>
+        /// <para>Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the request is successful, the mount target is deleted.</description></item>
-        /// <item><description>After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the <b>Status</b> column of the mount target of the NAS file system, the following information is displayed: <b>This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR</b>.</description></item>
+        /// <item><description>A successful response indicates that the internal mount point has been deleted.</description></item>
+        /// <item><description>After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the <b>Status</b> of this mount point is displayed as <b>This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11487,22 +11526,28 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <returns>
         /// DetachNasFileSystemResponse
         /// </returns>
+        [Obsolete("OpenAPI DetachNasFileSystem is deprecated")]
+        // Deprecated
         public DetachNasFileSystemResponse DetachNasFileSystem(DetachNasFileSystemRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return DetachNasFileSystemWithOptions(request, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI DetachNasFileSystem is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an internal mount target created by Cloud Backup.</para>
+        /// <para>Deletes an internal mount target of an Apsara File Storage NAS file system created by Cloud Backup.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>If the request is successful, the mount target is deleted.</description></item>
-        /// <item><description>After you create a backup plan for an Apsara File Storage NAS file system, HBR automatically creates a mount target for the file system. Call this operation to delete the mount target. In the <b>Status</b> column of the mount target of the NAS file system, the following information is displayed: <b>This mount target is created by an Alibaba Cloud internal service and cannot be operated. Service name: HBR</b>.</description></item>
+        /// <item><description>A successful response indicates that the internal mount point has been deleted.</description></item>
+        /// <item><description>After you create a backup plan for an Alibaba Cloud NAS file system, Cloud Backup automatically creates an internal mount point for the file system. You must call this operation to delete the mount point. In the NAS file system, the <b>Status</b> of this mount point is displayed as <b>This mount point is created by an internal Alibaba Cloud service and cannot be managed at this time. Service name: Cloud Backup</b>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -11513,6 +11558,8 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <returns>
         /// DetachNasFileSystemResponse
         /// </returns>
+        [Obsolete("OpenAPI DetachNasFileSystem is deprecated")]
+        // Deprecated
         public async Task<DetachNasFileSystemResponse> DetachNasFileSystemAsync(DetachNasFileSystemRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
@@ -12013,12 +12060,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables an SAP HANA backup plan.</para>
+        /// <para>Starts the specified SAP HANA backup plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To disable the backup plan again, call the DisableHanaBackupPlan operation.</para>
+        /// <para>To pause a backup plan, call DisableHanaBackupPlan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12072,12 +12119,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables an SAP HANA backup plan.</para>
+        /// <para>Starts the specified SAP HANA backup plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To disable the backup plan again, call the DisableHanaBackupPlan operation.</para>
+        /// <para>To pause a backup plan, call DisableHanaBackupPlan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12131,12 +12178,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables an SAP HANA backup plan.</para>
+        /// <para>Starts the specified SAP HANA backup plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To disable the backup plan again, call the DisableHanaBackupPlan operation.</para>
+        /// <para>To pause a backup plan, call DisableHanaBackupPlan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12154,12 +12201,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables an SAP HANA backup plan.</para>
+        /// <para>Starts the specified SAP HANA backup plan.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To disable the backup plan again, call the DisableHanaBackupPlan operation.</para>
+        /// <para>To pause a backup plan, call DisableHanaBackupPlan.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12329,7 +12376,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Execute a policy for one or all bound data sources.</para>
+        /// <para>Executes a policy for one or all associated data sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12346,6 +12393,10 @@ namespace AlibabaCloud.SDK.Hbr20170908
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.All))
+            {
+                query["All"] = request.All;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
             {
                 query["RuleId"] = request.RuleId;
@@ -12385,7 +12436,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Execute a policy for one or all bound data sources.</para>
+        /// <para>Executes a policy for one or all associated data sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12402,6 +12453,10 @@ namespace AlibabaCloud.SDK.Hbr20170908
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> query = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.All))
+            {
+                query["All"] = request.All;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.RuleId))
             {
                 query["RuleId"] = request.RuleId;
@@ -12441,7 +12496,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Execute a policy for one or all bound data sources.</para>
+        /// <para>Executes a policy for one or all associated data sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12459,7 +12514,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Execute a policy for one or all bound data sources.</para>
+        /// <para>Executes a policy for one or all associated data sources.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12477,7 +12532,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a Resource Access Management (RAM) policy.</para>
+        /// <para>Generates a RAM policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12531,7 +12586,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a Resource Access Management (RAM) policy.</para>
+        /// <para>Generates a RAM policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12585,7 +12640,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a Resource Access Management (RAM) policy.</para>
+        /// <para>Generates a RAM policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12603,7 +12658,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Generates a Resource Access Management (RAM) policy.</para>
+        /// <para>Generates a RAM policy.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12621,7 +12676,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves basic statistics for Backup.</para>
+        /// <para>Retrieves statistics for Backup Essential Edition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12663,7 +12718,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves basic statistics for Backup.</para>
+        /// <para>Retrieves statistics for Backup Essential Edition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12705,7 +12760,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves basic statistics for Backup.</para>
+        /// <para>Retrieves statistics for Backup Essential Edition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12723,7 +12778,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves basic statistics for Backup.</para>
+        /// <para>Retrieves statistics for Backup Essential Edition.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12741,7 +12796,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains download links of files such as job reports.</para>
+        /// <para>Retrieves the download links for files such as task reports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12783,7 +12838,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains download links of files such as job reports.</para>
+        /// <para>Retrieves the download links for files such as task reports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12825,7 +12880,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains download links of files such as job reports.</para>
+        /// <para>Retrieves the download links for files such as task reports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12843,7 +12898,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Obtains download links of files such as job reports.</para>
+        /// <para>Retrieves the download links for files such as task reports.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13005,15 +13060,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs backup clients on one or more ECS instances.</para>
+        /// <para>Installs the backup client on one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.</description></item>
-        /// <item><description>Call the <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> operation to get the task result.</description></item>
-        /// <item><description>The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</description></item>
+        /// <item><description>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13074,15 +13129,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs backup clients on one or more ECS instances.</para>
+        /// <para>Installs the backup client on one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.</description></item>
-        /// <item><description>Call the <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> operation to get the task result.</description></item>
-        /// <item><description>The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</description></item>
+        /// <item><description>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13143,15 +13198,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs backup clients on one or more ECS instances.</para>
+        /// <para>Installs the backup client on one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.</description></item>
-        /// <item><description>Call the <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> operation to get the task result.</description></item>
-        /// <item><description>The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</description></item>
+        /// <item><description>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13170,15 +13225,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs backup clients on one or more ECS instances.</para>
+        /// <para>Installs the backup client on one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>This operation creates a background asynchronous task. The task uses Cloud Assistant to install backup clients on ECS instances.</description></item>
-        /// <item><description>Call the <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> operation to get the task result.</description></item>
-        /// <item><description>The task timeout is 15 minutes. After the task is created, wait 60 seconds before making the first query. Then, query the result every 30 seconds.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to install the backup client on the ECS instances.</description></item>
+        /// <item><description>You can call <a href="https://help.aliyun.com/document_detail/431265.html">DescribeTask</a> to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 60 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -13643,8 +13698,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: 
-        /// Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.</para>
+        /// <para>Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -13693,8 +13747,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: 
-        /// Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.</para>
+        /// <para>Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -13743,8 +13796,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: 
-        /// Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.</para>
+        /// <para>Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -13769,8 +13821,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Warning: 
-        /// Deleting a data source can cause data loss or render related data unqueryable. Before you delete the data source, ensure that you have removed all associated backup data and backup plans.</para>
+        /// <para>Warning: Deleting a data source may result in data loss or make the data unqueryable. Make sure that all backup data and backup plans associated with the data source are completely cleaned up before you delete the data source.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -13969,12 +14020,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an SAP HANA database.</para>
+        /// <para>Starts the database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To stop the database again, call the StopHanaDatabaseAsync operation.</para>
+        /// <para>To stop the database, call StopHanaDatabaseAsync.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14024,12 +14075,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an SAP HANA database.</para>
+        /// <para>Starts the database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To stop the database again, call the StopHanaDatabaseAsync operation.</para>
+        /// <para>To stop the database, call StopHanaDatabaseAsync.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14079,12 +14130,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an SAP HANA database.</para>
+        /// <para>Starts the database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To stop the database again, call the StopHanaDatabaseAsync operation.</para>
+        /// <para>To stop the database, call StopHanaDatabaseAsync.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14102,12 +14153,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Starts an SAP HANA database.</para>
+        /// <para>Starts the database.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To stop the database again, call the StopHanaDatabaseAsync operation.</para>
+        /// <para>To stop the database, call StopHanaDatabaseAsync.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14130,7 +14181,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To start the database again, call the StartHanaDatabaseAsync operation.</para>
+        /// <para>To start the database, call StartHanaDatabaseAsync.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14185,7 +14236,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To start the database again, call the StartHanaDatabaseAsync operation.</para>
+        /// <para>To start the database, call StartHanaDatabaseAsync.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14240,7 +14291,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To start the database again, call the StartHanaDatabaseAsync operation.</para>
+        /// <para>To start the database, call StartHanaDatabaseAsync.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14263,7 +14314,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>To start the database again, call the StartHanaDatabaseAsync operation.</para>
+        /// <para>To start the database, call StartHanaDatabaseAsync.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14281,15 +14332,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.</para>
+        /// <para>Uninstalls the backup client from one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.</para>
         /// <list type="bullet">
-        /// <item><description>You can call the DescribeTask operation to query the execution result of an asynchronous job.</description></item>
-        /// <item><description>The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</description></item>
+        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14358,15 +14409,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.</para>
+        /// <para>Uninstalls the backup client from one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.</para>
         /// <list type="bullet">
-        /// <item><description>You can call the DescribeTask operation to query the execution result of an asynchronous job.</description></item>
-        /// <item><description>The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</description></item>
+        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14435,15 +14486,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.</para>
+        /// <para>Uninstalls the backup client from one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.</para>
         /// <list type="bullet">
-        /// <item><description>You can call the DescribeTask operation to query the execution result of an asynchronous job.</description></item>
-        /// <item><description>The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</description></item>
+        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14462,15 +14513,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls a Cloud Backup client from one or more Elastic Compute Service (ECS) instance.</para>
+        /// <para>Uninstalls the backup client from one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to uninstall a backup client from an ECS instance.</para>
         /// <list type="bullet">
-        /// <item><description>You can call the DescribeTask operation to query the execution result of an asynchronous job.</description></item>
-        /// <item><description>The timeout period of an asynchronous job is 15 minutes. We recommend that you call the DescribeTask operation to run the first query 30 seconds after you call the UninstallBackupClients operation to uninstall backup clients. Then, run the next queries at an interval of 30 seconds.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to uninstall the backup client from the ECS instances.</description></item>
+        /// <item><description>You can call the DescribeTask operation to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes. Query the task result for the first time 30 seconds after the task is created, and then query the result every 30 seconds.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -14489,12 +14540,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls an HBR client.</para>
+        /// <para>Uninstalls an HBR backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.</para>
+        /// <para>Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14544,12 +14595,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls an HBR client.</para>
+        /// <para>Uninstalls an HBR backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.</para>
+        /// <para>Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14599,12 +14650,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls an HBR client.</para>
+        /// <para>Uninstalls an HBR backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.</para>
+        /// <para>Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14622,12 +14673,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls an HBR client.</para>
+        /// <para>Uninstalls an HBR backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>If you call this operation, the specified HBR client is uninstalled. To reinstall the HBR client, call the CreateClients operation.</para>
+        /// <para>Uninstalls a specified HBR backup client. To reinstall the client, call the CreateClients operation.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -14938,7 +14989,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Applies to updating both legacy and new clients.</para>
+        /// <para>Applies to both legacy and new clients.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15037,7 +15088,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Applies to updating both legacy and new clients.</para>
+        /// <para>Applies to both legacy and new clients.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15136,7 +15187,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Applies to updating both legacy and new clients.</para>
+        /// <para>Applies to both legacy and new clients.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15159,7 +15210,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Applies to updating both legacy and new clients.</para>
+        /// <para>Applies to both legacy and new clients.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15542,11 +15593,11 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one type of data source in a backup plan.</description></item>
-        /// <item><description>You can specify only one interval as a backup cycle in a backup plan.</description></item>
-        /// <item><description>Each backup plan allows you to back up data to only one backup vault.</description></item>
+        /// <item><description>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. </description></item>
+        /// <item><description>A backup plan supports only one data source. </description></item>
+        /// <item><description>A backup plan supports only a single backup cycle policy with a fixed interval.</description></item>
+        /// <item><description>A backup plan can back up data to only one backup vault.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15618,11 +15669,11 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one type of data source in a backup plan.</description></item>
-        /// <item><description>You can specify only one interval as a backup cycle in a backup plan.</description></item>
-        /// <item><description>Each backup plan allows you to back up data to only one backup vault.</description></item>
+        /// <item><description>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. </description></item>
+        /// <item><description>A backup plan supports only one data source. </description></item>
+        /// <item><description>A backup plan supports only a single backup cycle policy with a fixed interval.</description></item>
+        /// <item><description>A backup plan can back up data to only one backup vault.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15694,11 +15745,11 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one type of data source in a backup plan.</description></item>
-        /// <item><description>You can specify only one interval as a backup cycle in a backup plan.</description></item>
-        /// <item><description>Each backup plan allows you to back up data to only one backup vault.</description></item>
+        /// <item><description>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. </description></item>
+        /// <item><description>A backup plan supports only one data source. </description></item>
+        /// <item><description>A backup plan supports only a single backup cycle policy with a fixed interval.</description></item>
+        /// <item><description>A backup plan can back up data to only one backup vault.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15722,11 +15773,11 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  A backup plan defines the data source, backup policy, and other configurations. After you execute a backup plan, a backup job is generated to record the backup progress and the backup result. If a backup job is completed, a backup snapshot is generated. You can use a backup snapshot to create a restore job.</para>
         /// <list type="bullet">
-        /// <item><description>You can specify only one type of data source in a backup plan.</description></item>
-        /// <item><description>You can specify only one interval as a backup cycle in a backup plan.</description></item>
-        /// <item><description>Each backup plan allows you to back up data to only one backup vault.</description></item>
+        /// <item><description>A backup plan associates a data source with a backup policy and other information required for backups. After a backup plan is executed, a backup job is generated to record the backup progress and results. If the backup job succeeds, a backup snapshot is generated. You can use the backup snapshot to create a restore job. </description></item>
+        /// <item><description>A backup plan supports only one data source. </description></item>
+        /// <item><description>A backup plan supports only a single backup cycle policy with a fixed interval.</description></item>
+        /// <item><description>A backup plan can back up data to only one backup vault.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15750,7 +15801,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.</para>
+        /// <para>To update the retention period for database backups, call UpdateHanaRetentionSetting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15833,7 +15884,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.</para>
+        /// <para>To update the retention period for database backups, call UpdateHanaRetentionSetting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15916,7 +15967,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.</para>
+        /// <para>To update the retention period for database backups, call UpdateHanaRetentionSetting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15939,7 +15990,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call the UpdateHanaRetentionSetting operation to update the backup retention period of a database.</para>
+        /// <para>To update the retention period for database backups, call UpdateHanaRetentionSetting.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -16162,9 +16213,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</description></item>
+        /// <item><description>To update the backup parameters of a database, call UpdateHanaBackupSetting.</description></item>
+        /// <item><description>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16232,9 +16283,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</description></item>
+        /// <item><description>To update the backup parameters of a database, call UpdateHanaBackupSetting.</description></item>
+        /// <item><description>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16302,9 +16353,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</description></item>
+        /// <item><description>To update the backup parameters of a database, call UpdateHanaBackupSetting.</description></item>
+        /// <item><description>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16328,9 +16379,9 @@ namespace AlibabaCloud.SDK.Hbr20170908
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  If you want to update the backup parameters of a database, you can call the UpdateHanaBackupSetting operation.</para>
         /// <list type="bullet">
-        /// <item><description>Cloud Backup deletes the expired catalogs and data that are related to Backint and file backup. The deleted catalogs and data cannot be restored. We recommend that you set the retention period based on your business requirements.</description></item>
+        /// <item><description>To update the backup parameters of a database, call UpdateHanaBackupSetting.</description></item>
+        /// <item><description>After the backup retention period of SAP HANA expires, Cloud Backup automatically clears expired BACKINT backups, catalog records related to file backups, and data. The cleared data cannot be recovered. Carefully configure the backup retention period based on your business requirements.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16733,7 +16784,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration information about the backup vault.</para>
+        /// <para>Updates the configurations of a backup vault.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16791,7 +16842,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration information about the backup vault.</para>
+        /// <para>Updates the configurations of a backup vault.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16849,7 +16900,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration information about the backup vault.</para>
+        /// <para>Updates the configurations of a backup vault.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16867,7 +16918,7 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the configuration information about the backup vault.</para>
+        /// <para>Updates the configurations of a backup vault.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16885,15 +16936,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.</para>
+        /// <para>Upgrades the backup client for one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.</para>
         /// <list type="bullet">
-        /// <item><description>You can call the DescribeTask operation to query the execution result of an asynchronous job.</description></item>
-        /// <item><description>The timeout period of an asynchronous job is 15 minutes.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</description></item>
+        /// <item><description>You can call DescribeTask to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -16962,15 +17013,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.</para>
+        /// <para>Upgrades the backup client for one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.</para>
         /// <list type="bullet">
-        /// <item><description>You can call the DescribeTask operation to query the execution result of an asynchronous job.</description></item>
-        /// <item><description>The timeout period of an asynchronous job is 15 minutes.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</description></item>
+        /// <item><description>You can call DescribeTask to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17039,15 +17090,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.</para>
+        /// <para>Upgrades the backup client for one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.</para>
         /// <list type="bullet">
-        /// <item><description>You can call the DescribeTask operation to query the execution result of an asynchronous job.</description></item>
-        /// <item><description>The timeout period of an asynchronous job is 15 minutes.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</description></item>
+        /// <item><description>You can call DescribeTask to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17066,15 +17117,15 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades an HBR client on one or more Elastic Compute Service (ECS) instances.</para>
+        /// <para>Upgrades the backup client for one or more ECS instances.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  This operation creates an asynchronous job at the backend and calls Cloud Assistant to upgrade an HBR client that is installed on an ECS instance.</para>
         /// <list type="bullet">
-        /// <item><description>You can call the DescribeTask operation to query the execution result of an asynchronous job.</description></item>
-        /// <item><description>The timeout period of an asynchronous job is 15 minutes.</description></item>
+        /// <item><description>This operation creates a background asynchronous task that calls Cloud Assistant to upgrade the backup client on the ECS instances.</description></item>
+        /// <item><description>You can call DescribeTask to obtain the task result.</description></item>
+        /// <item><description>The task timeout period is 15 minutes.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -17093,12 +17144,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the Cloud Backup client.</para>
+        /// <para>Upgrades an HBR backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.</para>
+        /// <para>This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17148,12 +17199,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the Cloud Backup client.</para>
+        /// <para>Upgrades an HBR backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.</para>
+        /// <para>This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17203,12 +17254,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the Cloud Backup client.</para>
+        /// <para>Upgrades an HBR backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.</para>
+        /// <para>This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17226,12 +17277,12 @@ namespace AlibabaCloud.SDK.Hbr20170908
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the Cloud Backup client.</para>
+        /// <para>Upgrades an HBR backup client.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Upgrades a Cloud Backup client to the latest version. After the upgrade succeeds, the client version cannot be rolled back.</para>
+        /// <para>This operation upgrades the backup client to the latest version. Once the upgrade succeeds, you cannot roll back the version of the backup client.</para>
         /// </description>
         /// 
         /// <param name="request">

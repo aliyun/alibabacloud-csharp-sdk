@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeHanaRestoresRequest : TeaModel {
         /// <summary>
-        /// <para>The backup ID.</para>
+        /// <para>The ID of the backup.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1632754800158</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? BackupId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the SAP HANA instance.</para>
+        /// <para>The instance ID of the SAP HANA instance.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SYSTEMDB</para>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.\`</para>
+        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -83,12 +83,12 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The status of the restore job. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>RUNNING</b>: The job is running.</description></item>
-        /// <item><description><b>COMPLETE</b>: The job is completed.</description></item>
-        /// <item><description><b>PARTIAL_COMPLETE</b>: The job is partially completed.</description></item>
-        /// <item><description><b>FAILED</b>: The job failed.</description></item>
-        /// <item><description><b>CANCELED</b>: The job is canceled.</description></item>
-        /// <item><description><b>EXPIRED</b>: The job timed out.</description></item>
+        /// <item><description><b>RUNNING</b>: The restore job is running.</description></item>
+        /// <item><description><b>COMPLETE</b>: The restore job is successful.</description></item>
+        /// <item><description><b>PARTIAL_COMPLETE</b>: The restore job is partially successful.</description></item>
+        /// <item><description><b>FAILED</b>: The restore job failed.</description></item>
+        /// <item><description><b>CANCELED</b>: The restore job is canceled.</description></item>
+        /// <item><description><b>EXPIRED</b>: The restore job has expired.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

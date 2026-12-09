@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeHanaBackupsAsyncRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the SAP HANA instance.</para>
+        /// <para>The SAP HANA instance ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The database name.</para>
+        /// <para>The name of the database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BPD</para>
@@ -31,10 +31,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string DatabaseName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include differential backups in the query results. Valid values:</para>
+        /// <para>Specifies whether to include differential backups. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: includes differential backups.</description></item>
-        /// <item><description>false: excludes differential backups.</description></item>
+        /// <item><description>true: Includes differential backups.</description></item>
+        /// <item><description>false: Does not include differential backups.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -45,10 +45,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? IncludeDifferential { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include incremental backups in the query results. Valid values:</para>
+        /// <para>Specifies whether to include incremental backups. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: includes incremental backups.</description></item>
-        /// <item><description>false: excludes incremental backups.</description></item>
+        /// <item><description>true: Includes incremental backups.</description></item>
+        /// <item><description>false: Does not include incremental backups.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -59,10 +59,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? IncludeIncremental { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to include log backups in the query results. Valid values:</para>
+        /// <para>Specifies whether to include log backups. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: includes log backups.</description></item>
-        /// <item><description>false: excludes log backups.</description></item>
+        /// <item><description>true: Includes log backups.</description></item>
+        /// <item><description>false: Does not include log backups.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -73,7 +73,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? IncludeLog { get; set; }
 
         /// <summary>
-        /// <para>The log position to which you want to restore the database. This parameter is valid only if you set the Mode parameter to <b>RECOVERY_TO_LOG_POSITION</b>.</para>
+        /// <para>The log position. This parameter is valid only when the Mode parameter is set to <b>RECOVERY_TO_LOG_POSITION</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -85,10 +85,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The recovery mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>RECOVERY_TO_MOST_RECENT</b>: restores the database to the recently available state to which the database has been backed up.</description></item>
-        /// <item><description><b>RECOVERY_TO_POINT_IN_TIME</b>: restores the database to a specified point in time.</description></item>
-        /// <item><description><b>RECOVERY_TO_SPECIFIC_BACKUP</b>: restores the database to a specified backup.</description></item>
-        /// <item><description><b>RECOVERY_TO_LOG_POSITION</b>: restores the database to a specified log position.</description></item>
+        /// <item><description><b>RECOVERY_TO_MOST_RECENT</b>: Most recent time. Restores the database to the most recent available state from backups.</description></item>
+        /// <item><description><b>RECOVERY_TO_POINT_IN_TIME</b>: Point in time. Restores the database to a specific point in time.</description></item>
+        /// <item><description><b>RECOVERY_TO_SPECIFIC_BACKUP</b>: Specific backup. Restores the database to a specified database backup.</description></item>
+        /// <item><description><b>RECOVERY_TO_LOG_POSITION</b>: Log position. Restores the database to a specified log position.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -99,7 +99,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Mode { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.</para>
+        /// <para>The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The point in time to which you want to restore the database. This parameter is valid only if you set the Mode parameter to <b>RECOVERY_TO_POINT_IN_TIME</b>. Cloud Backup restores the database to a state closest to the specified point in time.</para>
+        /// <para>The point in time to which you want to restore the database. This parameter is valid only when the Mode parameter is set to <b>RECOVERY_TO_POINT_IN_TIME</b>. The system restores the database to the state closest to this point in time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1649851200</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The name of the source system. This parameter specifies the name of the source database that you want to restore. You must set the parameter in the <c>&lt;Source database name&gt;@SID</c> format.</para>
+        /// <para>The name of the source system. This parameter specifies the name of the source database to restore. Format: <c>Source database name@SID</c>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>P01@HP1</para>
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source SAP HANA instance.</para>
+        /// <para>The source SAP HANA instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cl-0000g3m******5cj</para>
@@ -159,10 +159,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SourceClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to restore the database to a different instance.</para>
+        /// <para>Specifies whether to perform cross-instance recovery. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: restores the database to a different instance.</description></item>
-        /// <item><description>false: restores the database within the same instance.</description></item>
+        /// <item><description>true: Performs cross-instance recovery.</description></item>
+        /// <item><description>false: Does not perform cross-instance recovery.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -173,10 +173,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? SystemCopy { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether Backint is used. Valid values:</para>
+        /// <para>Specifies whether to use Backint. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Backint is used.</description></item>
-        /// <item><description>false: Backint is not used.</description></item>
+        /// <item><description>true: Uses Backint.</description></item>
+        /// <item><description>false: Does not use Backint.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string VaultId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the volume that you want to restore. This parameter is valid only if you set the Mode parameter to <b>RECOVERY_TO_LOG_POSITION</b>.</para>
+        /// <para>The ID of the volume to restore. This parameter is valid only when the Mode parameter is set to <b>RECOVERY_TO_LOG_POSITION</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>

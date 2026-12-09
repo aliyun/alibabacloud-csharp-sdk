@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DeleteBackupClientRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the Cloud Backup client.</para>
+        /// <para>The client ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

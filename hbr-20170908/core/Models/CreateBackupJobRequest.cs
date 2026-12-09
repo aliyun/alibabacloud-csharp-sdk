@@ -10,50 +10,50 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CreateBackupJobRequest : TeaModel {
         /// <summary>
-        /// <para>The backup type. This parameter is required only if you set the SourceType parameter to UDM_ECS.</para>
+        /// <para>The backup type. This parameter is required when SourceType is set to UDM_ECS. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>COMPLETE</b>: full backup</description></item>
+        /// <item><description><b>COMPLETE</b>: full backup.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>INCREMENTAL</para>
+        /// <para>COMPLETE</para>
         /// </summary>
         [NameInMap("BackupType")]
         [Validation(Required=false)]
         public string BackupType { get; set; }
 
         /// <summary>
-        /// <para>You do not need to specify this parameter.</para>
+        /// <para>Not required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>cl-00068btz******oku</para>
+        /// <para>&quot;&quot;</para>
         /// </summary>
         [NameInMap("ClusterId")]
         [Validation(Required=false)]
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>You do not need to specify this parameter.</para>
+        /// <para>Not required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>cc-000xxxxxxxxxxxxxxi00</para>
+        /// <para>&quot;&quot;</para>
         /// </summary>
         [NameInMap("ContainerClusterId")]
         [Validation(Required=false)]
         public string ContainerClusterId { get; set; }
 
         /// <summary>
-        /// <para>You do not need to specify this parameter.</para>
+        /// <para>Not required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[{\&quot;resourceType\&quot;:\&quot;PV\&quot;,\&quot;backupMethod\&quot;:\&quot;FILE\&quot;,\&quot;resourceId\&quot;:\&quot;674dac6d-74cd-47e9-a675-09e2f10d2c45\&quot;,\&quot;resourceInfo\&quot;:\&quot;{\\\&quot;pv_name\\\&quot;:\\\&quot;nas-650dac6d-74cd-47e9-a675-09e2f10d2c45\\\&quot;,\\\&quot;pv_size\\\&quot;:\\\&quot;8Gi\\\&quot;,\\\&quot;storage_class\\\&quot;:\\\&quot;alibabacloud-cnfs-nas\\\&quot;,\\\&quot;pvc_name\\\&quot;:\\\&quot;data-postgresql-default-0\\\&quot;,\\\&quot;namespace\\\&quot;:\\\&quot;database\\\&quot;}\&quot;,\&quot;host\&quot;:\&quot;cn-huhehaote.192.168.13.133\&quot;,\&quot;hostPrefix\&quot;:\&quot;6f5e758e-8d35-4584-b9ce-8333adfc7547/volumes/kubernetes.io~csi/nas-670dac6d-74cd-47e9-a675-09e2f10d2c45/mount\&quot;,\&quot;pvPath\&quot;:\&quot;/\&quot;}]</para>
+        /// <para>&quot;&quot;</para>
         /// </summary>
         [NameInMap("ContainerResources")]
         [Validation(Required=false)]
         public string ContainerResources { get; set; }
 
         /// <summary>
-        /// <para>The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</para>
+        /// <para>The name of the RAM role created in the original account for the cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BackupRole</para>
@@ -63,10 +63,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountRoleName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether data is backed up within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:</para>
+        /// <para>The cross-account backup type. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description>SELF_ACCOUNT: Data is backed up within the same Alibaba Cloud account.</description></item>
-        /// <item><description>CROSS_ACCOUNT: Data is backed up across Alibaba Cloud accounts.</description></item>
+        /// <item><description>SELF_ACCOUNT: backup within the current account.</description></item>
+        /// <item><description>CROSS_ACCOUNT: cross-account backup.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up data across Alibaba Cloud accounts.</para>
+        /// <para>The ID of the original account for the cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>158975xxxxxx4625</para>
@@ -87,34 +87,24 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? CrossAccountUserId { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required only if you set the <b>SourceType</b> parameter to <b>UDM_ECS</b>. The value is a JSON string. Valid values:</para>
+        /// <para>The details of the backup job. This parameter is required when <b>SourceType</b> is set to <b>UDM_ECS</b>.
+        /// The value is a JSON character string.</para>
         /// <list type="bullet">
-        /// <item><description><para>doCopy: specifies whether to enable remote replication.</para>
-        /// </description></item>
-        /// <item><description><para>destinationRegionId: the destination region for remote replication.</para>
-        /// </description></item>
-        /// <item><description><para>destinationRetention: the retention period of the backup point for remote replication.</para>
-        /// </description></item>
-        /// <item><description><para>diskIdList: the IDs of the disks that are to be backed up. If this parameter is left empty, all disks are backed up.</para>
-        /// </description></item>
-        /// <item><description><para>snapshotGroup: specifies whether to use a snapshot-consistent group. This parameter is valid only if all disks of the ECS instance are Enterprise SSDs (ESSDs).</para>
-        /// </description></item>
-        /// <item><description><para>appConsistent: specifies whether to use the application-consistent backup feature. This parameter must be used with the preScriptPath and postScriptPath parameters.</para>
-        /// </description></item>
-        /// <item><description><para>preScriptPath: the path to the pre-freeze scripts.</para>
-        /// </description></item>
-        /// <item><description><para>postScriptPath: the path to the post-thaw scripts.</para>
-        /// </description></item>
-        /// <item><description><para>enableWriters: This parameter is required only if you set the <b>AppConsistent</b> parameter to <b>true</b>. This parameter specifies whether to create application-consistent snapshots.</para>
-        /// <list type="bullet">
-        /// <item><description>true: creates application-consistent snapshots.</description></item>
-        /// <item><description>false: creates file system-consistent snapshots.</description></item>
+        /// <item><description>doCopy: Specifies whether to enable cross-region replication.</description></item>
+        /// <item><description>destinationRegionId: The destination region for cross-region replication.</description></item>
+        /// <item><description>destinationRetention: The retention period of copy backup points for cross-region replication.</description></item>
+        /// <item><description>diskIdList: The IDs of the cloud disks to be backed up. If this parameter is left empty, all cloud disks are backed up.</description></item>
+        /// <item><description>snapshotGroup: Specifies whether to use a consistent snapshot group. This takes effect only when all cloud disks of the instance are ESSDs.</description></item>
+        /// <item><description>appConsistent: Specifies whether to enable application consistency. This parameter must be used together with the preScriptPath and postScriptPath parameters.</description></item>
+        /// <item><description>preScriptPath: The path of the pre-freeze script.</description></item>
+        /// <item><description>postScriptPath: The path of the post-thaw script.</description></item>
+        /// <item><description>enableWriters: This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. Specifies whether to configure the Settings for application-consistent snapshots. Default value: true.<list type="bullet">
+        /// <item><description>true: creates an application-consistent snapshot.</description></item>
+        /// <item><description>false: creates a file system-consistent snapshot.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para>enableFsFreeze: This parameter is required only if you set the <b>AppConsistent</b> parameter to <b>true</b>. This parameter specifies whether to enable Linux fsfreeze to put file systems into the read-only state before application-consistent snapshots are created. Default value: true.</para>
-        /// </description></item>
-        /// <item><description><para>timeoutSeconds: This parameter is required only if you set the <b>AppConsistent</b> parameter to <b>true</b>. This parameter specifies the I/O freeze timeout period. Default value: 30. Unit: seconds.</para>
-        /// </description></item>
+        /// <item><description>enableFsFreeze: This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. Specifies whether to use the FsFreeze mechanism of Linux to ensure read consistency of the file system before an application-consistent snapshot is created. Default value: true.</description></item>
+        /// <item><description>timeoutSeconds: This parameter is required only when <b>AppConsistent</b> is set to <b>true</b>. The I/O freeze timeout period. Default value: 30. Unit: seconds.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -137,7 +127,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public Dictionary<string, object> Detail { get; set; }
 
         /// <summary>
-        /// <para>This parameter does not take effect if you set the <b>SourceType</b> parameter to <b>UDM_ECS</b>. This parameter specifies the paths to the files that are excluded from the backup job. The value can be up to 255 characters in length.</para>
+        /// <para>The paths to be excluded from the backup. All files in the specified paths are not backed up. This parameter does not take effect when <b>SourceType</b> is set to <b>UDM_ECS</b>. The value can be up to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;/var&quot;, &quot;/proc&quot;]</para>
@@ -147,7 +137,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Exclude { get; set; }
 
         /// <summary>
-        /// <para>This parameter does not take effect if you set the <b>SourceType</b> parameter to <b>UDM_ECS</b>. This parameter specifies the paths to the files that are backed up. The value can be up to 255 characters in length.</para>
+        /// <para>The paths to be backed up. All files in the specified paths are backed up. This parameter does not take effect when <b>SourceType</b> is set to <b>UDM_ECS</b>. The value can be up to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;/home/alice/<em>.pdf&quot;, &quot;/home/bob/</em>.txt&quot;]</para>
@@ -157,7 +147,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Include { get; set; }
 
         /// <summary>
-        /// <para>false or left empty</para>
+        /// <para>Set this parameter to false or leave it empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -167,7 +157,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? InitiatedByAck { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required only if you set the <b>SourceType</b> parameter to <b>UDM_ECS</b>. This parameter specifies the ID of the ECS instance.</para>
+        /// <para>The ECS instance ID. This parameter is required when <b>SourceType</b> is set to <b>UDM_ECS</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-bp1xxxxxxxxxxxxxxysm</para>
@@ -187,17 +177,17 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string JobName { get; set; }
 
         /// <summary>
-        /// <para>You do not need to specify this parameter.</para>
+        /// <para>Not required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{&quot;UseVSS&quot;:false}</para>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("Options")]
         [Validation(Required=false)]
         public string Options { get; set; }
 
         /// <summary>
-        /// <para>The retention period of the backup data. Unit: days.</para>
+        /// <para>The retention period of the backup. Unit: days. Valid values: 1 to 364635, which is approximately 999 years. A value of -1 indicates that the backup never expires. If you set this parameter to 0 or other invalid values, the request is rejected and a BadRequest error is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>
@@ -209,34 +199,35 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The type of the data source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>UDM_ECS</b>: Elastic Compute Service (ECS) instance</description></item>
+        /// <item><description><b>UDM_ECS</b>: full backup of an ECS instance.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>CONTAINER</para>
+        /// <para>UDM_ECS</para>
         /// </summary>
         [NameInMap("SourceType")]
         [Validation(Required=false)]
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>This parameter does not take effect if you set the <b>SourceType</b> parameter to <b>UDM_ECS</b>. This parameter specifies the throttling rules. Format: <c>{start}|{end}|{bandwidth}</c>. Separate multiple throttling rules with vertical bars (|). A specified time range cannot overlap with another time range.</para>
+        /// <para>The throttling for backup traffic. This parameter does not take effect when <b>SourceType</b> is set to <b>UDM_ECS</b>. The format is <c>{start}|{end}|{bandwidth}</c>. Separate multiple throttling configurations with vertical bars (|). The time periods of different configurations cannot overlap.</para>
         /// <list type="bullet">
-        /// <item><description><b>start</b>: the start hour.</description></item>
-        /// <item><description><b>end</b>: the end hour.</description></item>
-        /// <item><description><b>bandwidth</b>: the bandwidth. Unit: KB/s.</description></item>
+        /// <item><description><b>start</b>: The start hour.</description></item>
+        /// <item><description><b>end</b>: The end hour.</description></item>
+        /// <item><description><b>bandwidth</b>: The bandwidth limit. Unit: KB/s.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>0:24:NaN</para>
+        /// <para>0|24|1024</para>
         /// </summary>
         [NameInMap("SpeedLimit")]
         [Validation(Required=false)]
         public string SpeedLimit { get; set; }
 
         /// <summary>
-        /// <para>The ID of the backup vault. This parameter is not required if you set the SourceType parameter to UDM_ECS.</para>
+        /// <para>The ID of the backup vault.
+        /// This parameter is not required when SourceType is set to UDM_ECS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v-000xxxxxxxxxxxxxxy1v</para>

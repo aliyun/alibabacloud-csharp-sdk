@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CreateVaultRequest : TeaModel {
         /// <summary>
-        /// <para>The description of the backup vault. The description can be 0 to 255 characters in length.</para>
+        /// <para>The description of the backup vault. The description must be 0 to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>description</para>
@@ -20,12 +20,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Description { get; set; }
 
         /// <summary>
-        /// <para>The encryption type of the source data. This parameter is valid only if you set VaultType to STANDARD or OTS_BACKUP. Valid values:</para>
+        /// <para>The encryption type of the source. This parameter is valid only when VaultType is set to STANDARD or OTS_BACKUP. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>HBR_PRIVATE</b>: The backup vault is encrypted using the built-in encryption method of Cloud Backup.</para>
-        /// </description></item>
-        /// <item><description><para><b>KMS</b>: The backup vault is encrypted using a customer master key (CMK) from Key Management Service (KMS).</para>
-        /// </description></item>
+        /// <item><description><b>HBR_PRIVATE</b>: fully managed by HBR, using the built-in encryption method of the backup service</description></item>
+        /// <item><description><b>KMS</b>: custom secret key encryption by using Alibaba Cloud KMS</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -36,7 +34,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string EncryptType { get; set; }
 
         /// <summary>
-        /// <para>The ID or alias of the KMS key. This parameter is required only if you set EncryptType to KMS.</para>
+        /// <para>The ID or alias of the custom key in Alibaba Cloud KMS. This parameter is required only when EncryptType is set to KMS.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alias/yzs-hhht</para>
@@ -46,7 +44,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string KmsKeyId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to create a replication vault.</para>
+        /// <para>Specifies whether to create a replication target vault.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -78,16 +76,12 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string VaultRegionId { get; set; }
 
         /// <summary>
-        /// <para>The storage class of the backup vault.</para>
+        /// <para>The storage class of the backup vault. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>STANDARD</b>: Standard.</para>
-        /// </description></item>
-        /// <item><description><para><b>ARCHIVE</b>: This value is deprecated.</para>
-        /// </description></item>
-        /// <item><description><para><b>COLD_ARCHIVE</b>: This value is deprecated.</para>
-        /// </description></item>
-        /// <item><description><para><b>IA</b>: This value is deprecated.</para>
-        /// </description></item>
+        /// <item><description><b>STANDARD</b>: Standard storage</description></item>
+        /// <item><description><b>ARCHIVE</b>: deprecated</description></item>
+        /// <item><description><b>COLD_ARCHIVE</b>: deprecated</description></item>
+        /// <item><description><b>IA</b>: deprecated</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -100,10 +94,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The type of the backup vault. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>STANDARD</b>: a standard backup vault.</para>
-        /// </description></item>
-        /// <item><description><para><b>OTS_BACKUP</b>: a Tablestore backup vault.</para>
-        /// </description></item>
+        /// <item><description><b>STANDARD</b>: general vault</description></item>
+        /// <item><description><b>OTS_BACKUP</b>: OTS backup vault</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

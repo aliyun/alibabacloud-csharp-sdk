@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DeleteSnapshotRequest : TeaModel {
         /// <summary>
-        /// <para>The client ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or <b>InstanceId</b>.</para>
+        /// <para>The client ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or <b>InstanceId</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>c-*********************</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? Force { get; set; }
 
         /// <summary>
-        /// <para>The ECS instance ID. When deleting a backup snapshot of ECS File Backup Essential Edition, you must specify either this parameter or <b>ClientId</b>.</para>
+        /// <para>The ECS instance ID. When you delete a snapshot of ECS File Backup Standard Edition, you must specify either this parameter or <b>ClientId</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>i-*********************</para>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string InstanceId { get; set; }
 
         /// <summary>
-        /// <para>The backup snapshot ID.</para>
+        /// <para>The ID of the backup snapshot.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -56,10 +56,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The backup source type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS_FILE</b>: backup snapshot of ECS File Backup Essential Edition.</description></item>
-        /// <item><description><b>OSS</b>: backup snapshot of Alibaba Cloud OSS.</description></item>
-        /// <item><description><b>NAS</b>: backup snapshot of Alibaba Cloud NAS.</description></item>
-        /// <item><description><b>UDM_ECS</b>: backup snapshot of an entire ECS instance.</description></item>
+        /// <item><description><b>ECS_FILE</b>: backup snapshots of ECS File Backup Standard Edition.</description></item>
+        /// <item><description><b>OSS</b>: backup snapshots of Alibaba Cloud OSS.</description></item>
+        /// <item><description><b>NAS</b>: backup snapshots of Alibaba Cloud NAS.</description></item>
+        /// <item><description><b>UDM_ECS</b>: backup snapshots of entire ECS instances.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>The token for the deletion.</para>
+        /// <para>The deletion token.</para>
         /// 
         /// <b>Example:</b>
         /// <para>02WJDOE7</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Token { get; set; }
 
         /// <summary>
-        /// <para>The backup vault ID.</para>
+        /// <para>The ID of the backup vault.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v-*********************</para>

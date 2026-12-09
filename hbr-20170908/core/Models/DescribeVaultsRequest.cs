@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeVaultsRequest : TeaModel {
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
+        /// <para>The number of entries per page. Valid values: 1 to 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -52,10 +52,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The status of the backup vault. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>UNKNOWN</b>: unknown</description></item>
-        /// <item><description><b>INITIALIZING</b>: initializing</description></item>
-        /// <item><description><b>CREATED</b>: created</description></item>
-        /// <item><description><b>ERROR</b>: error</description></item>
+        /// <item><description><b>UNKNOWN</b>: Unknown.</description></item>
+        /// <item><description><b>INITIALIZING</b>: Initializing.</description></item>
+        /// <item><description><b>CREATED</b>: Created.</description></item>
+        /// <item><description><b>ERROR</b>: Error.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -66,7 +66,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Status { get; set; }
 
         /// <summary>
-        /// <para>The tag information. A maximum of 20 tags are supported.</para>
+        /// <para>The tags. You can specify up to 20 tags.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6a745bceffb042959b3b5206d6f12ad1</para>
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public List<DescribeVaultsRequestTag> Tag { get; set; }
         public class DescribeVaultsRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag.</para>
+            /// <para>The tag key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>key1</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag.</para>
+            /// <para>The tag value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>value1</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string VaultName { get; set; }
 
         /// <summary>
-        /// <para>The ID of the account to which the backup vault belongs.</para>
+        /// <para>The ID of the Alibaba Cloud account to which the backup vault belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>144******732</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? VaultOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the region to which the backup vault belongs.</para>
+        /// <para>The ID of the region where the backup vault resides.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cn-shanghai</para>
@@ -140,8 +140,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The type of the backup vault. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>STANDARD</b>: A standard vault. It can be used for ECS File Backup Standard Edition, OSS backup, and NAS backup.</description></item>
-        /// <item><description><b>OTS_BACKUP</b>: A Tablestore vault. It can only be used for Tablestore backup. Tablestore requires this type of vault.</description></item>
+        /// <item><description><b>STANDARD</b>: standard vault, which can be used for ECS File Backup Standard Edition, OSS backup, and NAS backup.</description></item>
+        /// <item><description><b>OTS_BACKUP</b>: Tablestore vault, which can only be used for Tablestore backup. Tablestore requires this type of vault.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

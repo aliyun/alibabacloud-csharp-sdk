@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <para>The policy description.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Back up once every day at 10:00 AM, with cross-region backup to Shanghai.</para>
+        /// <para>Perform a backup once every day at 10:00 AM, and configure a cross-region backup to Shanghai.</para>
         /// </summary>
         [NameInMap("PolicyDescription")]
         [Validation(Required=false)]
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <para>The policy name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Daily backup + geo-redundancy</para>
+        /// <para>Daily backup + cross-region backup</para>
         /// </summary>
         [NameInMap("PolicyName")]
         [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public List<UpdatePolicyV2RequestRules> Rules { get; set; }
         public class UpdatePolicyV2RequestRules : TeaModel {
             /// <summary>
-            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>TRANSITION</b>. The number of days after which the backup is converted to archive storage. Unit: days.</para>
+            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>TRANSITION</b>. The number of days after which backups are transitioned to archive storage. Unit: days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>90</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? ArchiveDays { get; set; }
 
             /// <summary>
-            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>BACKUP</b>. The backup type. Set the value to <b>COMPLETE</b>, which indicates full backup.</para>
+            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>BACKUP</b>. The backup type. A value of <b>COMPLETE</b> indicates a full backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETE</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string BackupType { get; set; }
 
             /// <summary>
-            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>TRANSITION</b>. The number of days after which the backup is converted to cold archive storage. Unit: days.</para>
+            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>TRANSITION</b>. The number of days after which backups are transitioned to cold archive storage. Unit: days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>365</para>
@@ -77,28 +77,55 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? ColdArchiveDays { get; set; }
 
             /// <summary>
-            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>TAG</b>. The data source filter rules.</para>
+            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>TAG</b>. The data source filtering rules.</para>
             /// </summary>
             [NameInMap("DataSourceFilters")]
             [Validation(Required=false)]
             public List<UpdatePolicyV2RequestRulesDataSourceFilters> DataSourceFilters { get; set; }
             public class UpdatePolicyV2RequestRulesDataSourceFilters : TeaModel {
+                /// <summary>
+                /// <para>The account scope to which the policy applies.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>SPECIFIED_ACCOUNT</para>
+                /// </summary>
                 [NameInMap("AccountScope")]
                 [Validation(Required=false)]
                 public string AccountScope { get; set; }
 
+                /// <summary>
+                /// <para>The list of account information in the data source filtering conditions.</para>
+                /// </summary>
                 [NameInMap("Accounts")]
                 [Validation(Required=false)]
                 public List<UpdatePolicyV2RequestRulesDataSourceFiltersAccounts> Accounts { get; set; }
                 public class UpdatePolicyV2RequestRulesDataSourceFiltersAccounts : TeaModel {
+                    /// <summary>
+                    /// <para>The name of the RAM role created in the account that owns the resources to be backed up.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>hbrcrossrole</para>
+                    /// </summary>
                     [NameInMap("CrossAccountRoleName")]
                     [Validation(Required=false)]
                     public string CrossAccountRoleName { get; set; }
 
+                    /// <summary>
+                    /// <para>The account association type, which is used to distinguish between the current account and cross-account scenarios.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>CROSS_ACCOUNT_BY_RD</para>
+                    /// </summary>
                     [NameInMap("CrossAccountType")]
                     [Validation(Required=false)]
                     public string CrossAccountType { get; set; }
 
+                    /// <summary>
+                    /// <para>The Alibaba Cloud account ID of the account that owns the resources to be backed up.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1234567890123456</para>
+                    /// </summary>
                     [NameInMap("CrossAccountUserId")]
                     [Validation(Required=false)]
                     public long? CrossAccountUserId { get; set; }
@@ -108,7 +135,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 /// <term><b>Obsolete</b></term>
                 /// 
                 /// <summary>
-                /// <para>Deprecated.</para>
+                /// <para><b>[Deprecated]</b></para>
                 /// </summary>
                 [NameInMap("DataSourceIds")]
                 [Validation(Required=false)]
@@ -121,8 +148,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 /// <item><description><b>UDM_ECS</b>: ECS instance backup. This data source type is supported only when <b>RuleType</b> is set to <b>UDM_ECS_ONLY</b>.</description></item>
                 /// <item><description><b>OSS</b>: OSS backup. This data source type is supported only when <b>RuleType</b> is set to <b>STANDARD</b>.</description></item>
                 /// <item><description><b>NAS</b>: Alibaba Cloud NAS backup. This data source type is supported only when <b>RuleType</b> is set to <b>STANDARD</b>.</description></item>
-                /// <item><description><b>ECS_FILE</b>: ECS File Backup Essential Edition. This data source type is supported only when <b>RuleType</b> is set to <b>STANDARD</b>.</description></item>
+                /// <item><description><b>ECS_FILE</b>: ECS File Backup Standard Edition. This data source type is supported only when <b>RuleType</b> is set to <b>STANDARD</b>.</description></item>
                 /// <item><description><b>OTS</b>: Tablestore backup. This data source type is supported only when <b>RuleType</b> is set to <b>STANDARD</b>.</description></item>
+                /// <item><description><b>CPFS</b>: agentless CPFS backup. This data source type is supported only when <b>RuleType</b> is set to <b>STANDARD</b>.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -171,8 +199,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>This parameter is required only when <b>RuleType</b> is set to <b>TRANSITION</b> or <b>REPLICATION</b>.</para>
             /// <list type="bullet">
-            /// <item><description>If <b>RuleType</b> is set to <b>TRANSITION</b>: the retention period of the backup. Minimum value: 1. Unit: days.</description></item>
-            /// <item><description>If <b>RuleType</b> is set to <b>REPLICATION</b>: the retention period of the cross-region backup. Minimum value: 1. Unit: days.</description></item>
+            /// <item><description>If <b>RuleType</b> is set to <b>TRANSITION</b>: the retention period of backups. The minimum value is 1. Unit: days.</description></item>
+            /// <item><description>If <b>RuleType</b> is set to <b>REPLICATION</b>: the retention period for cross-region backups. The minimum value is 1. Unit: days.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -190,7 +218,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public List<UpdatePolicyV2RequestRulesRetentionRules> RetentionRules { get; set; }
             public class UpdatePolicyV2RequestRulesRetentionRules : TeaModel {
                 /// <summary>
-                /// <para>The type of the special retention rule. Valid values:</para>
+                /// <para>The special retention rule type. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><b>WEEKLY</b>: weekly backup.</description></item>
                 /// <item><description><b>MONTHLY</b>: monthly backup.</description></item>
@@ -205,7 +233,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public string AdvancedRetentionType { get; set; }
 
                 /// <summary>
-                /// <para>The special retention period of the backup. Minimum value: 1. Unit: days.</para>
+                /// <para>The special retention period for the backup. The minimum value is 1. Unit: days.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>365</para>
@@ -215,7 +243,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 public long? Retention { get; set; }
 
                 /// <summary>
-                /// <para>The backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.</para>
+                /// <para>The sequence number of the backup to which the rule applies. Currently, only the first backup is supported. Set the value to 1.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -237,7 +265,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string RuleId { get; set; }
 
             /// <summary>
-            /// <para>The rule type. Each policy must have at least one <b>BACKUP</b> rule and exactly one <b>TRANSITION</b> rule. Valid values:</para>
+            /// <para>The rule type. Each policy must contain at least one <b>BACKUP</b> rule and exactly one <b>TRANSITION</b> rule. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>BACKUP</b>: backup rule.</description></item>
             /// <item><description><b>TRANSITION</b>: lifecycle rule.</description></item>
@@ -252,22 +280,22 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string RuleType { get; set; }
 
             /// <summary>
-            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>BACKUP</b>. The backup schedule settings. Supported formats:</para>
+            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>BACKUP</b>. The backup schedule. Valid formats:</para>
             /// <list type="bullet">
-            /// <item><description><para><c>I|{startTime}|{interval}</c>: specifies that a backup job is run at the {interval} from the {startTime}. Example: <c>I|1631685600|P1D</c> specifies that a backup job is run once a day starting from 2021-09-15 14:00:00.</para>
+            /// <item><description><para><c>I|{startTime}|{interval}</c>: executes a backup job at an interval of {interval} starting from {startTime}. For example, <c>I|1631685600|P1D</c> indicates that a backup is executed every day starting from 14:00:00 on September 15, 2021.</para>
             /// <list type="bullet">
-            /// <item><description>startTime: the start time of the backup. This value is a UNIX timestamp. Unit: seconds.</description></item>
-            /// <item><description>interval: the ISO 8601 time interval. Example: <c>PT1H</c> specifies an interval of one hour. <c>P1D</c> specifies an interval of one day.</description></item>
+            /// <item><description>startTime: the start time of the backup. It is a UNIX timestamp in seconds.</description></item>
+            /// <item><description>interval: the ISO 8601 time interval. For example, <c>PT1H</c> indicates an interval of one hour, and <c>P1D</c> indicates an interval of one day.</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para><c>C|{startTime}|{crontab}</c>: specifies that a backup job is run based on the {crontab} expression from the {startTime}. Example: <c>C|1631685600|0 0 2 ? * 3,5,7</c> specifies that a backup job is run at 02:00:00 every Tuesday, Thursday, and Saturday starting from 2021-09-15 14:00:00.</para>
+            /// <item><description><para><c>C|{startTime}|{crontab}</c>: executes a backup job based on the {crontab} expression starting from {startTime}. For example, <c>C|1631685600|0 0 2 ? * 3,5,7</c> indicates that a backup is executed at 02:00:00 every Tuesday, Thursday, and Saturday starting from 14:00:00 on September 15, 2021.</para>
             /// <list type="bullet">
-            /// <item><description>startTime: the start time of the backup. This value is a UNIX timestamp. Unit: seconds.</description></item>
-            /// <item><description>crontab: the crontab expression. Example: <c>0 0 2 ? * 3,5,7</c> specifies every Tuesday, Thursday, and Saturday at 02:00:00.</description></item>
+            /// <item><description>startTime: the start time of the backup. It is a UNIX timestamp in seconds.</description></item>
+            /// <item><description>crontab: the crontab expression. For example, <c>0 0 2 ? * 3,5,7</c> indicates 02:00:00 every Tuesday, Thursday, and Saturday.</description></item>
             /// </list>
             /// </description></item>
             /// </list>
-            /// <para>Backup jobs for elapsed time periods are not compensated. If the previous backup job is not completed, the next backup job is not triggered.</para>
+            /// <para>Missed backup jobs are not compensated. If the previous backup job is not completed, the next backup job is not triggered.</para>
             /// 
             /// <b>Example:</b>
             /// <para>I|1648647166|P1D</para>
@@ -277,7 +305,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Schedule { get; set; }
 
             /// <summary>
-            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>TAG</b>. The resource tag filter rules.</para>
+            /// <para>This parameter is required only when <b>RuleType</b> is set to <b>TAG</b>. The resource tag filtering rules.</para>
             /// </summary>
             [NameInMap("TagFilters")]
             [Validation(Required=false)]
@@ -296,7 +324,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
                 /// <summary>
                 /// <para>The tag matching rule. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>EQUAL</b>: matches both the tag key and tag value.</description></item>
+                /// <item><description><b>EQUAL</b>: matches both the tag key and the tag value.</description></item>
                 /// <item><description><b>NOT</b>: matches the tag key but not the tag value.</description></item>
                 /// </list>
                 /// 

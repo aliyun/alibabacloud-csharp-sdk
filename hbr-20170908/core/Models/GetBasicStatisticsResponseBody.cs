@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class GetBasicStatisticsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 indicates that the request was successful.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,16 +20,16 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The Backup statistics for all regions.</para>
+        /// <para>The backup statistics across all regions.</para>
         /// </summary>
         [NameInMap("GlobalStatistics")]
         [Validation(Required=false)]
         public GetBasicStatisticsResponseBodyGlobalStatistics GlobalStatistics { get; set; }
         public class GetBasicStatisticsResponseBodyGlobalStatistics : TeaModel {
             /// <summary>
-            /// <para>The backed-up data size, in bytes.</para>
+            /// <para>The size of backed-up data. Unit: bytes.</para>
             /// <list type="bullet">
-            /// <item><description>When <c>SourceType</c> is set to <c>ECS_FILE</c>, this parameter represents the total capacity of backed-up Cloud Disks.</description></item>
+            /// <item><description>If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -40,9 +40,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? ProtectedDataSize { get; set; }
 
             /// <summary>
-            /// <para>The number of backed-up resources.</para>
+            /// <para>The backup resource count.</para>
             /// <list type="bullet">
-            /// <item><description>When <c>SourceType</c> is set to <c>ECS_FILE</c>, this parameter represents the number of backed-up ECS instances.</description></item>
+            /// <item><description>If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The response message. If the request is successful, <c>successful</c> is returned. If the request fails, an error message is returned.</para>
+        /// <para>The return message. successful is returned if the request is successful. If an error occurs, the corresponding error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -65,16 +65,16 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The Backup statistics for each region.</para>
+        /// <para>The backup statistics for each region.</para>
         /// </summary>
         [NameInMap("RegionStatistics")]
         [Validation(Required=false)]
         public List<GetBasicStatisticsResponseBodyRegionStatistics> RegionStatistics { get; set; }
         public class GetBasicStatisticsResponseBodyRegionStatistics : TeaModel {
             /// <summary>
-            /// <para>The backed-up data size, in bytes.</para>
+            /// <para>The size of backed-up data. Unit: bytes.</para>
             /// <list type="bullet">
-            /// <item><description>When <c>SourceType</c> is set to <c>ECS_FILE</c>, this parameter represents the total capacity of backed-up Cloud Disks.</description></item>
+            /// <item><description>If SourceType is set to ECS_FILE, this parameter indicates the capacity of backed-up cloud disks.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -85,9 +85,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? ProtectedDataSize { get; set; }
 
             /// <summary>
-            /// <para>The number of backed-up resources.</para>
+            /// <para>The backup resource count.</para>
             /// <list type="bullet">
-            /// <item><description>When <c>SourceType</c> is set to <c>ECS_FILE</c>, this parameter represents the number of backed-up ECS instances.</description></item>
+            /// <item><description>If SourceType is set to ECS_FILE, this parameter indicates the number of backup ECS instances.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public int? ProtectedResourceCount { get; set; }
 
             /// <summary>
-            /// <para>The Region ID.</para>
+            /// <para>The region ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shenzhen</para>
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The Request ID.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>EB526A5D-1FE2-51C1-B790-1732C1DBA969</para>
@@ -120,9 +120,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The data source type. The valid value is:</para>
+        /// <para>The backup type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>ECS_FILE</b>: ECS File Backup.</description></item>
+        /// <item><description><b>ECS_FILE</b>: ECS file backup.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -133,12 +133,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful.</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The request was successful.</para>
-        /// </description></item>
-        /// <item><description><para>false: The request failed.</para>
-        /// </description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

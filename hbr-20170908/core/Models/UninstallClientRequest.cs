@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class UninstallClientRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the HBR client.</para>
+        /// <para>The ID of the backup client.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeFeatureTrialInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The feature type. Currently, only the free trial information of Tablestore backup can be queried.</para>
+        /// <para>The feature type. Currently, only free trial information for Tablestore backup is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

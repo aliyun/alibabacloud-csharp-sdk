@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class UpdateBackupPlanRequest : TeaModel {
         /// <summary>
-        /// <para>The configuration for the incremental file synchronization list. (This parameter is required only for file synchronization.)</para>
+        /// <para>The configuration of the incremental file synchronization list. This parameter is required only for synchronization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;dataSourceId&quot;: &quot;ds-123456789&quot;, &quot;path&quot;: &quot;/changelist&quot;}</para>
@@ -20,27 +20,23 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ChangeListPath { get; set; }
 
         /// <summary>
-        /// <para>The details of the ECS instance backup. This is a JSON string.</para>
+        /// <para>The details of the ECS instance backup. The value is a JSON string.</para>
         /// <list type="bullet">
-        /// <item><description><para>snapshotGroup: Specifies whether to use a snapshot-consistent group. This feature is available only when all disks of the instance are Enhanced Solid-State Drives (ESSDs).</para>
-        /// </description></item>
-        /// <item><description><para>appConsistent: Specifies whether to enable application consistency. You must also configure the preScriptPath and postScriptPath parameters.</para>
-        /// </description></item>
-        /// <item><description><para>preScriptPath: The path to the pre-freeze script.</para>
-        /// </description></item>
-        /// <item><description><para>postScriptPath: The path to the post-thaw script.</para>
-        /// </description></item>
+        /// <item><description>snapshotGroup: Specifies whether to use a consistent snapshot group. This is valid only when all cloud disks of the instance are ESSDs.</description></item>
+        /// <item><description>appConsistent: Specifies whether to use application consistency. This parameter must be used together with the preScriptPath and postScriptPath parameters.</description></item>
+        /// <item><description>preScriptPath: The path of the pre-freeze script.</description></item>
+        /// <item><description>postScriptPath: The path of the post-thaw script.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;EnableFsFreeze\&quot;:true,\&quot;appConsistent\&quot;:false,\&quot;postScriptPath\&quot;:\&quot;\&quot;,\&quot;preScriptPath\&quot;:\&quot;\&quot;,\&quot;snapshotGroup\&quot;:true,\&quot;timeoutInSeconds\&quot;:60}</para>
+        /// <para>{&quot;EnableFsFreeze&quot;:true,&quot;appConsistent&quot;:false,&quot;postScriptPath&quot;:&quot;&quot;,&quot;preScriptPath&quot;:&quot;&quot;,&quot;snapshotGroup&quot;:true,&quot;timeoutInSeconds&quot;:60}</para>
         /// </summary>
         [NameInMap("Detail")]
         [Validation(Required=false)]
         public Dictionary<string, object> Detail { get; set; }
 
         /// <summary>
-        /// <para>The edition. Valid values are BASIC and STANDARD. The default value is STANDARD.</para>
+        /// <para>The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STANDARD</para>
@@ -50,7 +46,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Edition { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b>. This parameter specifies the paths to the files to exclude from the backup. All files in the specified paths are not backed up. The value can be up to 255 characters in length.</para>
+        /// <para>The paths to be excluded from backup. All files in the specified paths are not backed up. This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b>. The value can be up to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;/var&quot;, &quot;/proc&quot;]</para>
@@ -60,7 +56,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Exclude { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b>. This parameter specifies the paths to the files to back up. All files in the specified paths are backed up. The value can be up to 255 characters in length.</para>
+        /// <para>The paths to be backed up. All files in the specified paths are backed up. This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b>. The value can be up to 255 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;/home/alice/<em>.pdf&quot;, &quot;/home/bob/</em>.txt&quot;]</para>
@@ -70,12 +66,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Include { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to permanently retain the latest backup version.</para>
+        /// <para>Specifies whether to retain at least one backup version. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>0: No</para>
-        /// </description></item>
-        /// <item><description><para>1: Yes</para>
-        /// </description></item>
+        /// <item><description>0: does not retain.</description></item>
+        /// <item><description>1: retains.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -86,14 +80,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public long? KeepLatestSnapshots { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b>. This parameter specifies whether to use Volume Shadow Copy Service (VSS) to define the backup path.</para>
+        /// <para>Specifies whether to use Volume Shadow Copy Service (VSS) to define backup paths for Windows. This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b>.</para>
         /// <list type="bullet">
-        /// <item><description><para>This feature is available only for Windows ECS instances.</para>
-        /// </description></item>
-        /// <item><description><para>If data changes occur in the backup source, set this parameter to <c>[&quot;UseVSS&quot;:true]</c> to ensure data consistency.</para>
-        /// </description></item>
-        /// <item><description><para>If you enable VSS, you cannot back up multiple file directories at the same time.</para>
-        /// </description></item>
+        /// <item><description>This feature is supported only for Windows ECS instances.</description></item>
+        /// <item><description>If data in the backup source changes and you need to ensure consistency between the backup data and the source data, set this parameter to <c>[&quot;UseVSS&quot;:true]</c>.</description></item>
+        /// <item><description>If you use VSS, you cannot back up multiple file folders at the same time.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -111,7 +102,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public OtsDetail OtsDetail { get; set; }
 
         /// <summary>
-        /// <para>The backup paths.</para>
+        /// <para>The backup path.</para>
         /// </summary>
         [NameInMap("Path")]
         [Validation(Required=false)]
@@ -139,7 +130,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string PlanName { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required only when <b>SourceType</b> is set to <b>OSS</b>. This parameter specifies the prefix of objects to back up. After you specify a prefix, only objects that match the prefix are backed up.</para>
+        /// <para>The backup prefix. This parameter is required only when <b>SourceType</b> is set to <b>OSS</b>. After this parameter is specified, only objects whose names match the prefix are backed up.</para>
         /// 
         /// <b>Example:</b>
         /// <para>oss-prefix</para>
@@ -149,7 +140,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Prefix { get; set; }
 
         /// <summary>
-        /// <para>The number of days to retain backups. The minimum value is 1.</para>
+        /// <para>The retention period of backups in days. The minimum value is 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>7</para>
@@ -166,7 +157,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public List<UpdateBackupPlanRequestRule> Rule { get; set; }
         public class UpdateBackupPlanRequestRule : TeaModel {
             /// <summary>
-            /// <para>The backup type. Set the value to <b>COMPLETE</b>. This indicates a full backup.</para>
+            /// <para>The backup type. Valid value: <b>COMPLETE</b>, which specifies a full backup.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETE</para>
@@ -176,7 +167,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string BackupType { get; set; }
 
             /// <summary>
-            /// <para>The ID of the destination region for the geo-redundant backup.</para>
+            /// <para>The ID of the destination region for geo-redundant backups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-shanghai</para>
@@ -186,7 +177,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string DestinationRegionId { get; set; }
 
             /// <summary>
-            /// <para>The number of days to retain the geo-redundant backup.</para>
+            /// <para>The retention period of geo-redundant backups in days.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -196,7 +187,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? DestinationRetention { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to disable the policy.</para>
+            /// <para>Specifies whether the policy is disabled.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -206,7 +197,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public bool? Disabled { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to enable geo-redundant replication.</para>
+            /// <para>Specifies whether to enable cross-region replication.</para>
             /// 
             /// <b>Example:</b>
             /// <para>false</para>
@@ -216,7 +207,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public bool? DoCopy { get; set; }
 
             /// <summary>
-            /// <para>The number of days to retain backups. The minimum value is 1.</para>
+            /// <para>The retention period of backups in days. The minimum value is 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7</para>
@@ -226,7 +217,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? Retention { get; set; }
 
             /// <summary>
-            /// <para>The name of the policy.</para>
+            /// <para>The policy name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rule-test-name</para>
@@ -236,8 +227,8 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string RuleName { get; set; }
 
             /// <summary>
-            /// <para>The backup policy. Use the I|{startTime}|{interval} format. This specifies that a backup job runs at a recurring interval. The {startTime} is when the backup starts. The {interval} is the time between jobs. HBR does not run overdue backup jobs. If the previous backup job is not finished, the next one does not start. For example, I|1631685600|P1D means the backup runs once a day, starting at 14:00:00 on September 15, 2021.</para>
-            /// <para>startTime: The start time of the backup. This is a UNIX timestamp in seconds. interval: The time interval. Use the ISO 8601 standard. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.</para>
+            /// <para>The backup policy. Valid format: I|{startTime}|{interval}. This format specifies that a backup job is executed at an interval of {interval} starting from {startTime}. Backup jobs for past time are not executed. If the previous backup job is not completed, the next backup job is not triggered. For example, I|1631685600|P1D specifies that a backup is performed every day starting from 2021-09-15 14:00:00.</para>
+            /// <para>startTime: The start time of the backup. The value is a UNIX timestamp in seconds. interval: The ISO 8601 time interval. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>I|1631685600|P1D</para>
@@ -249,12 +240,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The backup policy. Use the <c>I|{startTime}|{interval}</c> format. This specifies that a backup job runs at a recurring interval. The <c>{startTime}</c> is when the backup starts. The <c>{interval}</c> is the time between jobs. HBR does not run overdue backup jobs. If the previous backup job is not finished, the next one does not start. For example, <c>I|1631685600|P1D</c> means the backup runs once a day, starting at 14:00:00 on September 15, 2021.</para>
+        /// <para>The backup policy. Valid format: <c>I|{startTime}|{interval}</c>. This format specifies that a backup job is executed at an interval of <c>{interval}</c> starting from <c>{startTime}</c>. Backup jobs for past time are not compensated. If the previous backup job is not completed, the next backup job is not triggered. For example, <c>I|1631685600|P1D</c> specifies that a backup is performed every day starting from 2021-09-15 14:00:00.</para>
         /// <list type="bullet">
-        /// <item><description><para><b>startTime</b>: The start time of the backup. This is a UNIX timestamp in seconds.</para>
-        /// </description></item>
-        /// <item><description><para><b>interval</b>: The time interval. Use the ISO 8601 standard. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.</para>
-        /// </description></item>
+        /// <item><description><b>startTime</b>: The start time of the backup. The value is a UNIX timestamp in seconds.</description></item>
+        /// <item><description><b>interval</b>: The ISO 8601 time interval. For example, PT1H specifies an interval of one hour. P1D specifies an interval of one day.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -267,16 +256,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The type of the data source. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ECS_FILE</b>: Backs up ECS files.</para>
-        /// </description></item>
-        /// <item><description><para><b>OSS</b>: Backs up Alibaba Cloud OSS.</para>
-        /// </description></item>
-        /// <item><description><para><b>NAS</b>: Backs up Alibaba Cloud NAS.</para>
-        /// </description></item>
-        /// <item><description><para><b>OTS</b>: Backs up Alibaba Cloud Tablestore.</para>
-        /// </description></item>
-        /// <item><description><para><b>UDM_ECS</b>: Backs up an entire ECS instance.</para>
-        /// </description></item>
+        /// <item><description><b>ECS_FILE</b>: ECS files.</description></item>
+        /// <item><description><b>OSS</b>: Alibaba Cloud OSS.</description></item>
+        /// <item><description><b>NAS</b>: Alibaba Cloud NAS.</description></item>
+        /// <item><description><b>OTS</b>: Alibaba Cloud Tablestore.</description></item>
+        /// <item><description><b>UDM_ECS</b>: ECS instances.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -287,14 +271,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SourceType { get; set; }
 
         /// <summary>
-        /// <para>This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b>. This parameter specifies traffic shaping for backups. Traffic shaping helps you control backup traffic during peak business hours to avoid affecting your services. The format is <c>{start}|{end}|{bandwidth}</c>. You can specify multiple traffic shaping rules. Separate them with vertical bars (|). The time ranges of the rules cannot overlap.</para>
+        /// <para>The throttling for backup traffic. This parameter is required only when <b>SourceType</b> is set to <b>ECS_FILE</b>. Throttling helps you control the traffic of backup files during peak hours to prevent impacts on normal business. The format is <c>{start}|{end}|{bandwidth}</c>. Multiple throttling configurations are separated by vertical bars (|), and the configured time periods cannot overlap.</para>
         /// <list type="bullet">
-        /// <item><description><para><b>start</b>: The start hour.</para>
-        /// </description></item>
-        /// <item><description><para><b>end</b>: The end hour.</para>
-        /// </description></item>
-        /// <item><description><para><b>bandwidth</b>: The maximum speed. Unit: KB/s.</para>
-        /// </description></item>
+        /// <item><description><b>start</b>: The start hour.</description></item>
+        /// <item><description><b>end</b>: The end hour.</description></item>
+        /// <item><description><b>bandwidth</b>: The bandwidth limit in KB/s.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -305,12 +286,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string SpeedLimit { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to update the backup paths if the Path parameter is empty.</para>
+        /// <para>Specifies whether to update the source paths when the source paths are empty. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Updates the backup paths based on the paths specified in this call.</para>
-        /// </description></item>
-        /// <item><description><para>false: Does not update the backup paths. The backup paths that were configured when the backup plan was created are used.</para>
-        /// </description></item>
+        /// <item><description>true: updates the source paths based on the paths defined in this operation.</description></item>
+        /// <item><description>false: does not update the source paths. The backup continues based on the paths specified when the backup plan was created.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -321,7 +300,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public bool? UpdatePaths { get; set; }
 
         /// <summary>
-        /// <para>The ID of the backup repository.</para>
+        /// <para>The ID of the backup vault.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v-0006******q</para>

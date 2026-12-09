@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The returned message. A value of successful indicates success. If an error occurs, the corresponding error message is returned.</para>
+        /// <para>The returned message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? ActualItems { get; set; }
 
             /// <summary>
-            /// <para>The archive time.</para>
+            /// <para>The time when the data is archived.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1640334062</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string BackupType { get; set; }
 
             /// <summary>
-            /// <para>The amount of backed up data, in bytes.</para>
+            /// <para>The amount of data backed up, in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>800</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? CompleteTime { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the backup point, in seconds.</para>
+            /// <para>The time when the backup point was created, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1607436917</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The backup creation time.</para>
+            /// <para>The time when the backup was created.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1642496679</para>
@@ -180,7 +180,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <para>The source paths excluded from the backup job.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;/test/example_cn-hangzhou_7.txt\&quot;, \&quot;/test/example_cn-hangzhou_1.txt\&quot;, \&quot;/test/example_cn-hangzhou_3.txt\&quot;, \&quot;/test/example_cn-hangzhou_9.txt\&quot;, \&quot;/test/example_cn-hangzhou_6.txt\&quot;]</para>
+            /// <para>[&quot;/test/example_cn-hangzhou_7.txt&quot;, &quot;/test/example_cn-hangzhou_1.txt&quot;, &quot;/test/example_cn-hangzhou_3.txt&quot;, &quot;/test/example_cn-hangzhou_9.txt&quot;, &quot;/test/example_cn-hangzhou_6.txt&quot;]</para>
             /// </summary>
             [NameInMap("Exclude")]
             [Validation(Required=false)]
@@ -200,7 +200,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <para>The source paths included in the backup job.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[\&quot;/test/example_cn-huhehaote_3.txt\&quot;, \&quot;/test/example_cn-huhehaote_9.txt\&quot;, \&quot;/test/example_cn-huhehaote_5.txt\&quot;, \&quot;/test/example_cn-huhehaote_1.txt\&quot;, \&quot;/test/example_cn-huhehaote_7.txt\&quot;]</para>
+            /// <para>[&quot;/test/example_cn-huhehaote_3.txt&quot;, &quot;/test/example_cn-huhehaote_9.txt&quot;, &quot;/test/example_cn-huhehaote_5.txt&quot;, &quot;/test/example_cn-huhehaote_1.txt&quot;, &quot;/test/example_cn-huhehaote_7.txt&quot;]</para>
             /// </summary>
             [NameInMap("Include")]
             [Validation(Required=false)]
@@ -227,7 +227,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The number of backed up items.</para>
+            /// <para>The number of items backed up.</para>
             /// 
             /// <b>Example:</b>
             /// <para>8</para>
@@ -284,7 +284,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string PlanId { get; set; }
 
             /// <summary>
-            /// <para>The size of the protected source data, in bytes. When the value of SourceType is ECS_FILE, this parameter indicates the capacity of the protected cloud disk.</para>
+            /// <para>The size of the protected source data, in bytes. When SourceType is set to ECS_FILE, this parameter indicates the capacity of the protected cloud disk.</para>
             /// 
             /// <b>Example:</b>
             /// <para>42949672960</para>
@@ -346,14 +346,15 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <summary>
             /// <para>The data source type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>ECS_FILE</b>: ECS file backup</description></item>
-            /// <item><description><b>File</b>: on-premises file backup</description></item>
-            /// <item><description><b>OSS</b>: OSS backup</description></item>
-            /// <item><description><b>NAS</b>: Alibaba Cloud NAS backup</description></item>
-            /// <item><description><b>COMMON_NAS</b>: on-premises NAS backup</description></item>
-            /// <item><description><b>CONTAINER</b>: container backup</description></item>
-            /// <item><description><b>OTS_TABLE</b>: Tablestore backup</description></item>
-            /// <item><description><b>COMMON_FILE_SYSTEM</b>: CPFS backup</description></item>
+            /// <item><description><b>ECS_FILE</b>: ECS file backup.</description></item>
+            /// <item><description><b>File</b>: On-premises file backup.</description></item>
+            /// <item><description><b>OSS</b>: OSS backup.</description></item>
+            /// <item><description><b>NAS</b>: Alibaba Cloud NAS backup.</description></item>
+            /// <item><description><b>COMMON_NAS</b>: On-premises NAS backup.</description></item>
+            /// <item><description><b>CONTAINER</b>: Container backup.</description></item>
+            /// <item><description><b>OTS_TABLE</b>: Tablestore backup.</description></item>
+            /// <item><description><b>COMMON_FILE_SYSTEM</b>: Agent-based CPFS backup.</description></item>
+            /// <item><description><b>CPFS</b>: Agentless CPFS backup.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -364,7 +365,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string SourceType { get; set; }
 
             /// <summary>
-            /// <para>The status of the backup point. Valid values:</para>
+            /// <para>The status of the backup point.</para>
             /// 
             /// <b>Example:</b>
             /// <para>COMPLETE</para>
@@ -374,7 +375,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The storage class. Valid values:</para>
+            /// <para>The storage class.</para>
             /// 
             /// <b>Example:</b>
             /// <para>STANDARD</para>

@@ -28,6 +28,15 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public class DescribeBackupPlansRequestFilters : TeaModel {
             /// <summary>
             /// <para>The key of the query filter. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><b>regionId</b>: The region ID.</description></item>
+            /// <item><description><b>planId</b>: The plan ID.</description></item>
+            /// <item><description><b>sourceType</b>: The backup source type.</description></item>
+            /// <item><description><b>vaultId</b>: The vault ID.</description></item>
+            /// <item><description><b>instanceName</b>: The instance name.</description></item>
+            /// <item><description><b>instanceId</b>: The instance ID.</description></item>
+            /// <item><description><b>planName</b>: The plan name.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>vaultId</para>
@@ -49,7 +58,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The page number. Pages start from 1. Default value: 1.</para>
+        /// <para>The number of the page to return. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -59,7 +68,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
+        /// <para>The number of entries to return on each page. Minimum value: 1. Maximum value: 99. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -69,7 +78,15 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The type of the data source. Valid values:</para>
+        /// <para>The data source type. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><b>ECS_FILE</b>: ECS files.</description></item>
+        /// <item><description><b>OSS</b>: Alibaba Cloud OSS.</description></item>
+        /// <item><description><b>NAS</b>: Alibaba Cloud NAS.</description></item>
+        /// <item><description><b>OTS</b>: Alibaba Cloud Tablestore.</description></item>
+        /// <item><description><b>UDM_ECS</b>: Alibaba Cloud ECS instances.</description></item>
+        /// <item><description><b>SYNC</b>: Data synchronization.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>ECS_FILE</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CancelBackupJobRequest : TeaModel {
         /// <summary>
-        /// <para>The edition type. Valid values are BASIC and STANDARD. The default value is STANDARD.</para>
+        /// <para>The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STANDARD</para>
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the backup repository.</para>
+        /// <para>The ID of the backup vault.</para>
         /// 
         /// <b>Example:</b>
         /// <para>v-*****************************</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class CreateRestoreJobResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response code. The value 200 indicates success.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The response message. The value &quot;successful&quot; is returned for a success. An error message is returned for a failure.</para>
+        /// <para>The return message. &quot;successful&quot; is returned if the request is successful. An error message is returned if the request fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -50,10 +50,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RestoreId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the request was successful.</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The request was successful.</description></item>
-        /// <item><description>false: The request failed.</description></item>
+        /// <item><description>true: The request is successful.</description></item>
+        /// <item><description>false: The request fails.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

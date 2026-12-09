@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class UpdateHanaInstanceRequest : TeaModel {
         /// <summary>
-        /// <para>The alert settings. Valid value: INHERITED, which indicates that the Cloud Backup client sends alert notifications by using the same method configured for the backup vault.</para>
+        /// <para>The alert settings. Set the value to INHERITED to use the same alert method as the backup vault.</para>
         /// 
         /// <b>Example:</b>
         /// <para>INHERITED</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string AlertSetting { get; set; }
 
         /// <summary>
-        /// <para>The ID of the SAP HANA instance.</para>
+        /// <para>The SAP HANA instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>cl-000axjt******c6j8</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string HanaName { get; set; }
 
         /// <summary>
-        /// <para>The private or internal IP address of the host where the primary node of the SAP HANA instance resides.</para>
+        /// <para>The private or internal IP address of the primary node of the SAP HANA instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>47.100.XX.XX</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string Host { get; set; }
 
         /// <summary>
-        /// <para>The instance number of the SAP HANA system.</para>
+        /// <para>The instance number specified when SAP HANA is installed.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public int? InstanceNumber { get; set; }
 
         /// <summary>
-        /// <para>The password that is used to connect with the SAP HANA database.</para>
+        /// <para>The password used to connect to the SAP HANA instance.</para>
         /// 
         /// <b>Example:</b>
         /// <hr>
@@ -81,10 +81,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to connect with the SAP HANA database over Secure Sockets Layer (SSL). Valid values:</para>
+        /// <para>Specifies whether to enable SSL connections. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The SAP HANA database is connected over SSL.</description></item>
-        /// <item><description>false: The SAP HANA database is not connected over SSL.</description></item>
+        /// <item><description>true: Enables SSL connections and uses SSL to connect to the database.</description></item>
+        /// <item><description>false: Disables SSL connections and uses a standard connection to the database.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -106,10 +106,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string UserName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to verify the SSL certificate of the SAP HANA database. Valid values:</para>
+        /// <para>Specifies whether to verify the SSL certificate of the database server. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The SSL certificate of the SAP HANA database is verified.</description></item>
-        /// <item><description>false: The SSL certificate of the SAP HANA database is not verified.</description></item>
+        /// <item><description>true: Verifies the certificate.</description></item>
+        /// <item><description>false: Does not verify the certificate.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

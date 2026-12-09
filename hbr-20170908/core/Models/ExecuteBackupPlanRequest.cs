@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class ExecuteBackupPlanRequest : TeaModel {
         /// <summary>
-        /// <para>The edition. Valid values: BASIC and STANDARD. Default value: STANDARD.</para>
+        /// <para>The edition type. Valid values: BASIC and STANDARD. Default value: STANDARD.</para>
         /// 
         /// <b>Example:</b>
         /// <para>STANDARD</para>
@@ -41,14 +41,11 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RuleId { get; set; }
 
         /// <summary>
-        /// <para>The type of the data source. Valid values:</para>
+        /// <para>The data source type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>ECS_FILE</b>: Backs up ECS files.</para>
-        /// </description></item>
-        /// <item><description><para><b>OSS</b>: Backs up Alibaba Cloud OSS.</para>
-        /// </description></item>
-        /// <item><description><para><b>NAS</b>: Backs up Alibaba Cloud NAS.</para>
-        /// </description></item>
+        /// <item><description><b>ECS_FILE</b>: Backs up ECS files.</description></item>
+        /// <item><description><b>OSS</b>: Backs up Alibaba Cloud OSS.</description></item>
+        /// <item><description><b>NAS</b>: Backs up Alibaba Cloud NAS.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

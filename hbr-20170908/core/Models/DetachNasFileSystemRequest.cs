@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DetachNasFileSystemRequest : TeaModel {
         /// <summary>
-        /// <para>The time when the file system was created. The value must be a UNIX timestamp. Unit: seconds.</para>
+        /// <para>The time when the file system was created. The value is a UNIX timestamp in seconds.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CreateTime { get; set; }
 
         /// <summary>
-        /// <para>The name of the RAM role that is created within the source Alibaba Cloud account and assigned to the current Alibaba Cloud account to authorize the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.</para>
+        /// <para>The name of the RAM role created in the source account for cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BackupRole</para>
@@ -31,12 +31,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountRoleName { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether data is backed up and restored within the same Alibaba Cloud account or across Alibaba Cloud accounts. Valid values:</para>
+        /// <para>The cross-account backup type. Valid values: </para>
         /// <list type="bullet">
-        /// <item><description><para>SELF_ACCOUNT: Data is backed up and restored within the same Alibaba Cloud account.</para>
-        /// </description></item>
-        /// <item><description><para>CROSS_ACCOUNT: Data is backed up and restored across Alibaba Cloud accounts.</para>
-        /// </description></item>
+        /// <item><description>SELF_ACCOUNT: current account backup. </description></item>
+        /// <item><description>CROSS_ACCOUNT: cross-account backup.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -47,7 +45,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source Alibaba Cloud account that authorizes the current Alibaba Cloud account to back up and restore data across Alibaba Cloud accounts.</para>
+        /// <para>The ID of the source account for cross-account backup managed by the current account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>158975xxxxx4625</para>

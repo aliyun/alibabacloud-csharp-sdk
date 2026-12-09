@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DescribeHanaBackupSettingResponseBody : TeaModel {
         /// <summary>
-        /// <para>The HTTP status code. The status code 200 indicates that the call is successful.</para>
+        /// <para>The return code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public DescribeHanaBackupSettingResponseBodyHanaBackupSetting HanaBackupSetting { get; set; }
         public class DescribeHanaBackupSettingResponseBodyHanaBackupSetting : TeaModel {
             /// <summary>
-            /// <para>The configuration file for catalog backup.</para>
+            /// <para>The configuration file for catalog backups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string CatalogBackupParameterFile { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether Backint is used to back up catalogs. Valid values:</para>
+            /// <para>Indicates whether Backint is used for catalog backups. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Backint is used to back up catalogs.</description></item>
-            /// <item><description>false: Backint is not used to back up catalogs.</description></item>
+            /// <item><description>true: Backint is used.</description></item>
+            /// <item><description>false: Backint is not used.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public bool? CatalogBackupUsingBackint { get; set; }
 
             /// <summary>
-            /// <para>The configuration file for data backup.</para>
+            /// <para>The configuration file for data backups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             /// <para>Indicates whether automatic log backup is enabled. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><b>true</b>: Automatic log backup is enabled.</description></item>
-            /// <item><description><b>false</b>: Automatic log backup is disabled.</description></item>
+            /// <item><description><b>false</b>: Automatic log backup is not enabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public bool? EnableAutoLogBackup { get; set; }
 
             /// <summary>
-            /// <para>The configuration file for log backup.</para>
+            /// <para>The configuration file for log backups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>/usr/sap/SID/SYS/global/hdb/opt/hdbconfig/param</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public string LogBackupParameterFile { get; set; }
 
             /// <summary>
-            /// <para>The interval at which logs are backed up. Unit: seconds.</para>
+            /// <para>The log backup time interval, in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>900</para>
@@ -105,10 +105,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
             public long? LogBackupTimeout { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether Backint is used to back up logs. Valid values:</para>
+            /// <para>Indicates whether log backups are stored in Backint. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Backint is used to back up logs.</description></item>
-            /// <item><description>false: Backint is not used to back up logs.</description></item>
+            /// <item><description>true: Log backups are stored in Backint.</description></item>
+            /// <item><description>false: Log backups are not stored in Backint.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         }
 
         /// <summary>
-        /// <para>The message that is returned. If the call is successful, &quot;successful&quot; is returned. If the call fails, an error message is returned.</para>
+        /// <para>The returned message. If the request is successful, &quot;successful&quot; is returned. If an error occurs, the corresponding error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -141,10 +141,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. Valid values:</para>
+        /// <para>Indicates whether the request is successful. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The call is successful.</description></item>
-        /// <item><description>false: The call fails.</description></item>
+        /// <item><description>true: Successful.</description></item>
+        /// <item><description>false: Failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

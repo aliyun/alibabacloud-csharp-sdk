@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
 {
     public class DeleteCrossAccountRequest : TeaModel {
         /// <summary>
-        /// <para>The name of the RAM role of the account to back up. This parameter is required when you configure cross-account backup by assuming a RAM role.</para>
+        /// <para>Specifies the name of the RAM role for the account to be backed up when cross-account backup is configured based on RAM role assumption.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,12 +21,10 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountRoleName { get; set; }
 
         /// <summary>
-        /// <para>The type of cross-account backup. Valid values:</para>
+        /// <para>The cross-account backup type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>CROSS_ACCOUNT</b>: Cross-account backup is configured by assuming a RAM role.</para>
-        /// </description></item>
-        /// <item><description><para><b>CROSS_ACCOUNT_BY_RD</b>: Cross-account backup is configured based on a resource directory.</para>
-        /// </description></item>
+        /// <item><description><b>CROSS_ACCOUNT</b>: cross-account backup based on RAM role assumption</description></item>
+        /// <item><description><b>CROSS_ACCOUNT_BY_RD</b>: cross-account backup based on a resource directory</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -37,7 +35,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string CrossAccountType { get; set; }
 
         /// <summary>
-        /// <para>The UID of the account to back up.</para>
+        /// <para>The UID of the account to be backed up.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

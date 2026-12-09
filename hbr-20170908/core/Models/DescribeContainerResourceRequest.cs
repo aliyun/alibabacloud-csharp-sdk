@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ClusterId { get; set; }
 
         /// <summary>
-        /// <para>The page number for paged queries. Pages start from 1. Default value: 1.</para>
+        /// <para>The page number. Pages start from 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         /// <summary>
         /// <para>The resource ID.</para>
         /// <list type="bullet">
-        /// <item><description><b>ResourceType=PV</b>: The persistent volume ID.</description></item>
+        /// <item><description>If <b>ResourceType</b> is set to <b>PV</b>, the value indicates the persistent volume ID.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -53,9 +53,9 @@ namespace AlibabaCloud.SDK.Hbr20170908.Models
         public string ResourceId { get; set; }
 
         /// <summary>
-        /// <para>The resource type. Valid value:</para>
+        /// <para>The resource type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>PV</b>: persistent volume (PV).</description></item>
+        /// <item><description><b>PV</b>: persistent volume.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
