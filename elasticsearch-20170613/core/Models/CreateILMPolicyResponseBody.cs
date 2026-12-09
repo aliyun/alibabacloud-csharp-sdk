@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The name of the created lifecycle policy returned in the response.</para>
+        /// <para>The name of the created index lifecycle policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>my-policy</para>

@@ -29,8 +29,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>Indicates whether dedicated master nodes are included. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Included.</description></item>
-            /// <item><description>false: Not included.</description></item>
+            /// <item><description><para>true: Included.</para>
+            /// </description></item>
+            /// <item><description><para>false: Not included.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -60,7 +62,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The AliWS dictionary configurations.</para>
+            /// <para>The Alibaba Cloud tokenizer dictionary configurations.</para>
             /// </summary>
             [NameInMap("aliwsDicts")]
             [Validation(Required=false)]
@@ -89,7 +91,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The source type of the dictionary file. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.</description></item>
+                /// <item><description>OSS: OSS. Make sure the OSS bucket is publicly readable.</description></item>
                 /// <item><description>ORIGIN: Open-source Elasticsearch.</description></item>
                 /// <item><description>UPLOAD: Uploaded file.</description></item>
                 /// </list>
@@ -104,10 +106,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The type of the dictionary file. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>STOP: Stopword dictionary.</description></item>
+                /// <item><description>STOP: Stopwords.</description></item>
                 /// <item><description>MAIN: Main dictionary.</description></item>
                 /// <item><description>SYNONYMS: Synonym dictionary.</description></item>
-                /// <item><description>ALI_WS: AliWS dictionary.</description></item>
+                /// <item><description>ALI_WS: Alibaba Cloud dictionary.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -161,7 +163,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Disk { get; set; }
 
                 /// <summary>
-                /// <para>The storage type of the node. Only ultra disks (cloud_efficiency) are supported.</para>
+                /// <para>The node storage type. Only cloud_efficiency (ultra disk) is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cloud_efficiency</para>
@@ -171,7 +173,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string DiskType { get; set; }
 
                 /// <summary>
-                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</para>
+                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>elasticsearch.n4.small</para>
@@ -252,7 +254,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The source type of the dictionary file. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>OSS: Object Storage Service (OSS). Make sure that the OSS bucket is publicly readable.</description></item>
+                /// <item><description>OSS: OSS. Make sure the OSS bucket is publicly readable.</description></item>
                 /// <item><description>ORIGIN: Open-source Elasticsearch.</description></item>
                 /// <item><description>UPLOAD: Uploaded file.</description></item>
                 /// </list>
@@ -267,10 +269,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The type of the dictionary file. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>STOP: Stopword dictionary.</description></item>
+                /// <item><description>STOP: Stopwords.</description></item>
                 /// <item><description>MAIN: Main dictionary.</description></item>
                 /// <item><description>SYNONYMS: Synonym dictionary.</description></item>
-                /// <item><description>ALI_WS: AliWS dictionary.</description></item>
+                /// <item><description>ALI_WS: Alibaba Cloud dictionary.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -320,10 +322,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Disk { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether cloud disk encryption is enabled for the node. Valid values:</para>
+                /// <para>Specifies whether to enable cloud disk encryption for the node. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Enabled.</description></item>
-                /// <item><description>false: Disabled.</description></item>
+                /// <item><description><para>true: Enabled.</para>
+                /// </description></item>
+                /// <item><description><para>false: Disabled.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -334,11 +338,11 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public bool? DiskEncryption { get; set; }
 
                 /// <summary>
-                /// <para>The storage type of the node. Valid values:</para>
+                /// <para>The node storage type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>cloud_ssd: Standard SSD.</description></item>
+                /// <item><description>cloud_ssd: standard SSD.</description></item>
                 /// <item><description>cloud_essd: ESSD.</description></item>
-                /// <item><description>cloud_efficiency: Ultra disk.</description></item>
+                /// <item><description>cloud_efficiency: ultra disk.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -349,7 +353,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string DiskType { get; set; }
 
                 /// <summary>
-                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</para>
+                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>elasticsearch.sn2ne.large</para>
@@ -373,8 +377,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>Indicates whether private network access to Kibana is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Enabled.</description></item>
-            /// <item><description>false: Disabled.</description></item>
+            /// <item><description><para>true: Enabled.</para>
+            /// </description></item>
+            /// <item><description><para>false: Disabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -387,8 +393,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>Indicates whether public network access to Kibana is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Enabled.</description></item>
-            /// <item><description>false: Disabled.</description></item>
+            /// <item><description><para>true: Enabled.</para>
+            /// </description></item>
+            /// <item><description><para>false: Disabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -401,8 +409,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>Indicates whether the public endpoint of the instance is enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Enabled.</description></item>
-            /// <item><description>false: Disabled.</description></item>
+            /// <item><description><para>true: Enabled.</para>
+            /// </description></item>
+            /// <item><description><para>false: Disabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -423,7 +433,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The private domain names for each zone of an HP_ALILB multi-zone instance.</para>
+            /// <para>The private domain names for each zone in a multi-zone HP_ALILB instance.</para>
             /// </summary>
             [NameInMap("endpoints")]
             [Validation(Required=false)]
@@ -440,7 +450,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string Endpoint { get; set; }
 
                 /// <summary>
-                /// <para>vswitchId</para>
+                /// <para>The vSwitch ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-xxx</para>
@@ -462,7 +472,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The YML file configuration of the instance.</para>
+            /// <para>The YML file configuration information of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;http.cors.allow-credentials&quot;:&quot;false&quot;}</para>
@@ -505,8 +515,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>Indicates whether client nodes are included. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Included.</description></item>
-            /// <item><description>false: Not included.</description></item>
+            /// <item><description><para>true: Included.</para>
+            /// </description></item>
+            /// <item><description><para>false: Not included.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -519,8 +531,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>Indicates whether Kibana nodes are included. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Included.</description></item>
-            /// <item><description>false: Not included.</description></item>
+            /// <item><description><para>true: Included.</para>
+            /// </description></item>
+            /// <item><description><para>false: Not included.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -531,7 +545,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public bool? HaveKibana { get; set; }
 
             /// <summary>
-            /// <para>The IK dictionary hot update configurations.</para>
+            /// <para>The IK dictionary hot update configuration.</para>
             /// </summary>
             [NameInMap("ikHotDicts")]
             [Validation(Required=false)]
@@ -548,7 +562,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? FileSize { get; set; }
 
                 /// <summary>
-                /// <para>The name of the dictionary file.</para>
+                /// <para>The dictionary file name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>deploy_0.dic</para>
@@ -560,8 +574,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The source type of the dictionary file. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>OSS: OSS.</description></item>
-                /// <item><description>ORIGIN: Previously uploaded dictionary.</description></item>
+                /// <item><description>OSS: Object Storage Service (OSS).</description></item>
+                /// <item><description>ORIGIN: Previously uploaded dictionaries.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -575,7 +589,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The type of the dictionary to be updated. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>MAIN: IK main dictionary.</description></item>
-                /// <item><description>STOP: IK stopword dictionary.</description></item>
+                /// <item><description>STOP: IK stop word dictionary.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -588,7 +602,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The index node information. This parameter is supported only by AI engine instances.</para>
+            /// <para>The index node information. This parameter is only supported by AI engine instances.</para>
             /// </summary>
             [NameInMap("indexNodeConfiguration")]
             [Validation(Required=false)]
@@ -602,7 +616,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public bool? Inited { get; set; }
 
             /// <summary>
-            /// <para>The edition type of the instance. Valid values:</para>
+            /// <para>The instance edition. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>x-pack: Commercial Edition.</description></item>
             /// <item><description>advanced/IS: Advanced Edition.</description></item>
@@ -654,7 +668,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Amount { get; set; }
 
                 /// <summary>
-                /// <para>The storage space of a single node. Unit: GB.</para>
+                /// <para>The storage space per node. Unit: GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -664,7 +678,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Disk { get; set; }
 
                 /// <summary>
-                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</para>
+                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>elasticsearch.n4.small</para>
@@ -696,14 +710,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string KibanaDomain { get; set; }
 
             /// <summary>
-            /// <para>The public network access whitelist for Kibana.</para>
+            /// <para>The Kibana public endpoint access whitelist.</para>
             /// </summary>
             [NameInMap("kibanaIPWhitelist")]
             [Validation(Required=false)]
             public List<string> KibanaIPWhitelist { get; set; }
 
             /// <summary>
-            /// <para>The access port for Kibana.</para>
+            /// <para>The access port of Kibana.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5601</para>
@@ -713,7 +727,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public int? KibanaPort { get; set; }
 
             /// <summary>
-            /// <para>The private endpoint for Kibana.</para>
+            /// <para>The private endpoint of Kibana.</para>
             /// 
             /// <b>Example:</b>
             /// <para>es-cn-x0r3*********.elasticsearch.aliyuncs.com</para>
@@ -723,14 +737,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string KibanaPrivateDomain { get; set; }
 
             /// <summary>
-            /// <para>The private network access whitelist for Kibana.</para>
+            /// <para>The Kibana private endpoint access whitelist.</para>
             /// </summary>
             [NameInMap("kibanaPrivateIPWhitelist")]
             [Validation(Required=false)]
             public List<string> KibanaPrivateIPWhitelist { get; set; }
 
             /// <summary>
-            /// <para>The private network port for Kibana.</para>
+            /// <para>The private port of Kibana.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5601</para>
@@ -767,7 +781,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Disk { get; set; }
 
                 /// <summary>
-                /// <para>The storage type of the dedicated master node. Only cloud_ssd (standard SSD) is supported.</para>
+                /// <para>The node storage type. Only cloud_ssd (standard SSD) is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cloud_ssd</para>
@@ -777,7 +791,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string DiskType { get; set; }
 
                 /// <summary>
-                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</para>
+                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>elasticsearch.n4.small</para>
@@ -799,14 +813,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The network configuration.</para>
+            /// <para>The network configurations.</para>
             /// </summary>
             [NameInMap("networkConfig")]
             [Validation(Required=false)]
             public DescribeInstanceResponseBodyResultNetworkConfig NetworkConfig { get; set; }
             public class DescribeInstanceResponseBodyResultNetworkConfig : TeaModel {
                 /// <summary>
-                /// <para>The network type. Only VPC (Virtual Private Cloud) is supported.</para>
+                /// <para>The network type. Only VPC is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc</para>
@@ -846,7 +860,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string VswitchId { get; set; }
 
                 /// <summary>
-                /// <para>The list of whitelist groups.</para>
+                /// <para>The whitelist groups.</para>
                 /// </summary>
                 [NameInMap("whiteIpGroupList")]
                 [Validation(Required=false)]
@@ -872,10 +886,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                     /// <summary>
                     /// <para>The whitelist type. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>PRIVATE_ES: Private network of Elasticsearch.</description></item>
-                    /// <item><description>PUBLIC_ES: Public network of Elasticsearch.</description></item>
-                    /// <item><description>PRIVATE_KIBANA: Private network of Kibana.</description></item>
-                    /// <item><description>PUBLIC_KIBANA: Public network of Kibana.</description></item>
+                    /// <item><description><para>PRIVATE_ES: Elasticsearch private network.</para>
+                    /// </description></item>
+                    /// <item><description><para>PUBLIC_ES: Elasticsearch public network.</para>
+                    /// </description></item>
+                    /// <item><description><para>PRIVATE_KIBANA: Kibana private network.</para>
+                    /// </description></item>
+                    /// <item><description><para>PUBLIC_KIBANA: Kibana public network.</para>
+                    /// </description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -900,7 +918,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public int? NodeAmount { get; set; }
 
             /// <summary>
-            /// <para>The configuration of the data nodes.</para>
+            /// <para>The data node configurations.</para>
             /// </summary>
             [NameInMap("nodeSpec")]
             [Validation(Required=false)]
@@ -917,7 +935,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Disk { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether cloud disk encryption is enabled. Valid values:</para>
+                /// <para>Indicates whether cloud disk encryption is enabled. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>true: Enabled.</description></item>
                 /// <item><description>false: Disabled.</description></item>
@@ -931,11 +949,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public bool? DiskEncryption { get; set; }
 
                 /// <summary>
-                /// <para>The storage preference. Default value: high_availability. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>high_availability: High availability.</description></item>
-                /// <item><description>high_cost_performance: High cost-effectiveness.</description></item>
-                /// </list>
+                /// <para>The storage preference. Default value: high_availability
+                /// high_availability (High availability)
+                /// high_cost_performance (High cost-performance)</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>high_availability</para>
@@ -969,7 +985,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string PerformanceLevel { get; set; }
 
                 /// <summary>
-                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</para>
+                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>elasticsearch.n4.small</para>
@@ -991,10 +1007,67 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
+            /// <para>The node spread status information.</para>
+            /// </summary>
+            [NameInMap("nodeSpread")]
+            [Validation(Required=false)]
+            public List<DescribeInstanceResponseBodyResultNodeSpread> NodeSpread { get; set; }
+            public class DescribeInstanceResponseBodyResultNodeSpread : TeaModel {
+                /// <summary>
+                /// <para>The number of nodes for the role.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>3</para>
+                /// </summary>
+                [NameInMap("nodeCount")]
+                [Validation(Required=false)]
+                public int? NodeCount { get; set; }
+
+                /// <summary>
+                /// <para>The node role. The value is in lowercase, such as master, worker, worker_warm, or coordinating. This is different from the uppercase nodeType values returned by ListAllNode.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>worker</para>
+                /// </summary>
+                [NameInMap("role")]
+                [Validation(Required=false)]
+                public string Role { get; set; }
+
+                /// <summary>
+                /// <para>The number of spread nodes for the role. The value can be 0.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>3</para>
+                /// </summary>
+                [NameInMap("spreadCount")]
+                [Validation(Required=false)]
+                public int? SpreadCount { get; set; }
+
+                /// <summary>
+                /// <para>The spread status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>spread: Spread.</description></item>
+                /// <item><description>notSpread: Not fully spread (including not configured for spread).</description></item>
+                /// <item><description>notInvolved: Spread not supported.
+                /// This parameter is not returned when the status is unknown.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>spread</para>
+                /// </summary>
+                [NameInMap("state")]
+                [Validation(Required=false)]
+                public string State { get; set; }
+
+            }
+
+            /// <summary>
             /// <para>The billing method of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>prepaid: Subscription.</description></item>
-            /// <item><description>postpaid: Pay-as-you-go.</description></item>
+            /// <item><description><para>prepaid: Subscription.</para>
+            /// </description></item>
+            /// <item><description><para>postpaid: Pay-as-you-go.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1017,9 +1090,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The status of the pay-as-you-go service added to a subscription instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>active: Normal.</description></item>
-            /// <item><description>closed: Disabled.</description></item>
-            /// <item><description>indebt: Frozen due to an overdue payment.</description></item>
+            /// <item><description><para>active: Normal.</para>
+            /// </description></item>
+            /// <item><description><para>closed: Disabled.</para>
+            /// </description></item>
+            /// <item><description><para>indebt: Frozen due to an overdue payment.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1030,7 +1106,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string PostpaidServiceStatus { get; set; }
 
             /// <summary>
-            /// <para>The private network IP address whitelist of the instance.</para>
+            /// <para>The private endpoint access whitelist of the instance.</para>
             /// </summary>
             [NameInMap("privateNetworkIpWhiteList")]
             [Validation(Required=false)]
@@ -1057,7 +1133,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string PublicDomain { get; set; }
 
             /// <summary>
-            /// <para>The public network IP address whitelist of the instance.</para>
+            /// <para>The public endpoint access whitelist of the instance.</para>
             /// </summary>
             [NameInMap("publicIpWhitelist")]
             [Validation(Required=false)]
@@ -1084,14 +1160,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string ResourceGroupId { get; set; }
 
             /// <summary>
-            /// <para>The search node configuration. This feature is only supported by instances with the AI engine.</para>
+            /// <para>The search node information. This parameter is only supported by AI engine instances.</para>
             /// </summary>
             [NameInMap("searchNodeConfiguration")]
             [Validation(Required=false)]
             public SearchNodeConfiguration SearchNodeConfiguration { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether the VPC is a service VPC.</para>
+            /// <para>Indicates whether the VPC is a service VPC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -1103,11 +1179,16 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The status of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>active: Normal.</description></item>
-            /// <item><description>activating: Activating.</description></item>
-            /// <item><description>inactive: Frozen.</description></item>
-            /// <item><description>invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.</description></item>
-            /// <item><description>unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing in the response.</description></item>
+            /// <item><description><para>active: Normal.</para>
+            /// </description></item>
+            /// <item><description><para>activating: Activating.</para>
+            /// </description></item>
+            /// <item><description><para>inactive: Frozen.</para>
+            /// </description></item>
+            /// <item><description><para>invalid: Invalid. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.</para>
+            /// </description></item>
+            /// <item><description><para>unknown: Unknown. The cluster does not exist or is inaccessible. In this case, some fields such as domain and kibanaDomain may be missing from the response.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1118,7 +1199,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The synonym dictionary configuration.</para>
+            /// <para>The synonym dictionary configurations.</para>
             /// </summary>
             [NameInMap("synonymsDicts")]
             [Validation(Required=false)]
@@ -1157,10 +1238,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The dictionary type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>STOP: Stopword dictionary.</description></item>
-                /// <item><description>MAIN: Main dictionary.</description></item>
-                /// <item><description>SYNONYMS: Synonym dictionary.</description></item>
-                /// <item><description>ALI_WS: Alibaba Cloud dictionary.</description></item>
+                /// <item><description><para>STOP: Stopwords.</para>
+                /// </description></item>
+                /// <item><description><para>MAIN: Main dictionary.</para>
+                /// </description></item>
+                /// <item><description><para>SYNONYMS: Synonym dictionary.</para>
+                /// </description></item>
+                /// <item><description><para>ALI_WS: Alibaba Cloud dictionary.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1222,10 +1307,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string VpcInstanceId { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether warm data nodes are enabled. Valid values:</para>
+            /// <para>Indicates whether warm data nodes are enabled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Enabled.</description></item>
-            /// <item><description>false: Disabled.</description></item>
+            /// <item><description><para>true: Enabled.</para>
+            /// </description></item>
+            /// <item><description><para>false: Disabled.</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -1236,7 +1323,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public bool? WarmNode { get; set; }
 
             /// <summary>
-            /// <para>The configuration of the warm data nodes.</para>
+            /// <para>The warm data node configuration.</para>
             /// </summary>
             [NameInMap("warmNodeConfiguration")]
             [Validation(Required=false)]
@@ -1263,10 +1350,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Disk { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether cloud disk encryption is enabled. Valid values:</para>
+                /// <para>Specifies whether to enable cloud disk encryption. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Enabled.</description></item>
-                /// <item><description>false: Disabled.</description></item>
+                /// <item><description><para>true: Enabled.</para>
+                /// </description></item>
+                /// <item><description><para>false: Disabled.</para>
+                /// </description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -1277,7 +1366,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public bool? DiskEncryption { get; set; }
 
                 /// <summary>
-                /// <para>The storage type of the node. Only cloud_efficiency (ultra disk) is supported.</para>
+                /// <para>The storage preference. Default value: high_availability
+                /// high_availability (High availability)
+                /// high_cost_performance (High cost-performance)</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>high_availability</para>
+                /// </summary>
+                [NameInMap("diskPreference")]
+                [Validation(Required=false)]
+                public string DiskPreference { get; set; }
+
+                /// <summary>
+                /// <para>The node storage type. Only cloud_efficiency (ultra disk) is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cloud_efficiency</para>
@@ -1287,7 +1388,17 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string DiskType { get; set; }
 
                 /// <summary>
-                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</para>
+                /// <para>The performance level (PL) of the ESSD.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>PL0</para>
+                /// </summary>
+                [NameInMap("performanceLevel")]
+                [Validation(Required=false)]
+                public string PerformanceLevel { get; set; }
+
+                /// <summary>
+                /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>elasticsearch.n4.small</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class InvokeEsRequestRequest : TeaModel {
         /// <summary>
-        /// <para>The request body passed through to ES. Set this parameter based on the requirements of the target ES API. This parameter is not required for calls such as GET that do not have a request body.</para>
+        /// <para>The request body passed through to Elasticsearch. Specify this parameter based on the requirements of the destination Elasticsearch API operation. This parameter is not required for API operations that do not have a request body, such as GET.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;query&quot;:{&quot;match_all&quot;:{}}}</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string CredentialId { get; set; }
 
         /// <summary>
-        /// <para>The HTTP method used to access ES. Default value: GET.</para>
+        /// <para>The HTTP method used to access Elasticsearch. Default value: GET.</para>
         /// 
         /// <b>Example:</b>
         /// <para>GET</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Method { get; set; }
 
         /// <summary>
-        /// <para>The ES path to access. This parameter is required. The leading / can be omitted.</para>
+        /// <para>The Elasticsearch path to access. This parameter is required. The leading slash (/) can be omitted.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Path { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to use the Alibaba Cloud ES system credential. Default value: false.</para>
+        /// <para>Specifies whether to use the Alibaba Cloud Elasticsearch system credential. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

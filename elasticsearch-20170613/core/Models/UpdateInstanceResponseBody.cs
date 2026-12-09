@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class UpdateInstanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. This parameter is returned only when an exception occurs.</para>
+        /// <para>The error code. Returned only when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InstanceNotFound</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is returned only when an exception occurs.</para>
+        /// <para>The error message. Returned only when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The specified cluster does not exist. Check the cluster status and try again.</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public UpdateInstanceResponseBodyResult Result { get; set; }
         public class UpdateInstanceResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The time when the instance was created. The time is displayed in UTC and formatted in accordance with the ISO 8601 standard.</para>
+            /// <para>The time when the instance was created. The time is in UTC and formatted in accordance with the ISO 8601 standard.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-07-13T03:58:07.253Z</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The internal-facing access domain name of the instance on the private network.</para>
+            /// <para>The domain name for internal-facing access to the instance over a private network.</para>
             /// 
             /// <b>Example:</b>
             /// <para>es-cn-abc.elasticsearch.aliyuncs.com</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Domain { get; set; }
 
             /// <summary>
-            /// <para>The instance version.</para>
+            /// <para>The version of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5.5.3_with_X-Pack</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string EsVersion { get; set; }
 
             /// <summary>
-            /// <para>The index node configuration. This parameter is supported only by AI engine instances.</para>
+            /// <para>The index node configuration. This configuration is supported only by AI engine instances.</para>
             /// </summary>
             [NameInMap("indexNodeConfiguration")]
             [Validation(Required=false)]
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Disk { get; set; }
 
                 /// <summary>
-                /// <para>The disk type, such as cloud_essd.</para>
+                /// <para>The cloud disk type, such as cloud_essd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cloud_essd</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string DiskType { get; set; }
 
                 /// <summary>
-                /// <para>The disk performance level (PL), such as PL0.</para>
+                /// <para>The cloud disk performance level (PL), such as PL0.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PL0</para>
@@ -173,7 +173,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Amount { get; set; }
 
                 /// <summary>
-                /// <para>The storage space size of the node.</para>
+                /// <para>The storage capacity of the node.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The master node configuration.</para>
+            /// <para>The dedicated master node configuration.</para>
             /// </summary>
             [NameInMap("masterConfiguration")]
             [Validation(Required=false)]
@@ -222,7 +222,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Amount { get; set; }
 
                 /// <summary>
-                /// <para>The storage space size of the node. Unit: GB.</para>
+                /// <para>The storage capacity of the node. Unit: GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -271,7 +271,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public UpdateInstanceResponseBodyResultNodeSpec NodeSpec { get; set; }
             public class UpdateInstanceResponseBodyResultNodeSpec : TeaModel {
                 /// <summary>
-                /// <para>The storage space size of the node. Unit: GB.</para>
+                /// <para>The storage capacity of the node. Unit: GB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>40</para>
@@ -321,7 +321,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string PaymentType { get; set; }
 
             /// <summary>
-            /// <para>The search node configuration. This parameter is supported only by AI engine instances.</para>
+            /// <para>The search node configuration. This configuration is supported only by AI engine instances.</para>
             /// </summary>
             [NameInMap("searchNodeConfiguration")]
             [Validation(Required=false)]
@@ -348,7 +348,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Disk { get; set; }
 
                 /// <summary>
-                /// <para>The disk type, such as cloud_essd.</para>
+                /// <para>The cloud disk type, such as cloud_essd.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cloud_essd</para>
@@ -358,7 +358,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string DiskType { get; set; }
 
                 /// <summary>
-                /// <para>The disk performance level (PL), such as PL0.</para>
+                /// <para>The cloud disk performance level (PL), such as PL0.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PL0</para>
@@ -380,12 +380,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The status of the instance. Valid values:</para>
+            /// <para>The instance status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>active: Normal.</description></item>
-            /// <item><description>activating: Activating.</description></item>
-            /// <item><description>inactive: Inactive.</description></item>
-            /// <item><description>invalid: Invalid.</description></item>
+            /// <item><description>active: normal.</description></item>
+            /// <item><description>activating: activating.</description></item>
+            /// <item><description>inactive: frozen.</description></item>
+            /// <item><description>invalid: invalid.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

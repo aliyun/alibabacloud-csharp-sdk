@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListActionRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>Filters records by the name of the change operation. Separate multiple names with commas.</para>
+        /// <para>Filters records by the names of change operations. Separate multiple names with commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>RestartInstance</para>
@@ -20,7 +20,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string ActionNames { get; set; }
 
         /// <summary>
-        /// <para>The upper bound of the query range for the change start time. The value is a UNIX timestamp in milliseconds. If you do not specify this parameter, the current time is used.</para>
+        /// <para>The upper bound of the change start time for the query. The value is a UNIX timestamp in milliseconds. If you do not specify this parameter, the current time is used.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1767312000000</para>
         /// </summary>
         [NameInMap("endTime")]
         [Validation(Required=false)]
@@ -37,7 +40,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Filter { get; set; }
 
         /// <summary>
-        /// <para>The page number of the returned results.</para>
+        /// <para>The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -67,7 +70,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public int? Size { get; set; }
 
         /// <summary>
-        /// <para>The lower bound of the query range for the change start time. The value is a UNIX timestamp in milliseconds.</para>
+        /// <para>The lower bound of the change start time for the query. The value is a UNIX timestamp in milliseconds.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1767225600000</para>
         /// </summary>
         [NameInMap("startTime")]
         [Validation(Required=false)]

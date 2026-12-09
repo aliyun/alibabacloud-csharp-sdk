@@ -23,7 +23,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <para>The returned result. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: The reference repository is deleted.</description></item>
-        /// <item><description>false: The reference repository failed to be deleted.</description></item>
+        /// <item><description>false: The reference repository fails to be deleted.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

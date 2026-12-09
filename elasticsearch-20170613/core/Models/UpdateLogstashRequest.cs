@@ -39,8 +39,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The disk type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>cloud_efficiency: ultra cloud disk</description></item>
-            /// <item><description>cloud_ssd: SSD cloud disk</description></item>
+            /// <item><description>cloud_efficiency: ultra disk</description></item>
+            /// <item><description>cloud_ssd: standard SSD</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -22,9 +22,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>The returned result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The rollover was successful.</para>
+        /// <item><description><para>true: The roll-over succeeded.</para>
         /// </description></item>
-        /// <item><description><para>false: The rollover failed.</para>
+        /// <item><description><para>false: The roll-over failed.</para>
         /// </description></item>
         /// </list>
         /// 

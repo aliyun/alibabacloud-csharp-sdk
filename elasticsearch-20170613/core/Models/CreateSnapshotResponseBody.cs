@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned result. Valid values:</para>
+        /// <para>Indicates whether the manual snapshot backup succeeded. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: The manual snapshot backup succeeded.</description></item>
         /// <item><description>false: The manual snapshot backup failed.</description></item>

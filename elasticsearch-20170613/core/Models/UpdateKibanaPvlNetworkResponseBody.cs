@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result. Valid values:</para>
+        /// <para>The execution result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The operation is successful.</description></item>
-        /// <item><description>false: The operation failed.</description></item>
+        /// <item><description>true: The execution was successful.</description></item>
+        /// <item><description>false: The execution failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

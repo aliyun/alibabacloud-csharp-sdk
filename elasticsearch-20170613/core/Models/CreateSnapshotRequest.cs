@@ -21,7 +21,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>No request body is required. This operation creates a snapshot by using the instance ID in the path.</para>
+        /// <para>This operation creates a snapshot based on the instance ID in the path and does not require a request body.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>None</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

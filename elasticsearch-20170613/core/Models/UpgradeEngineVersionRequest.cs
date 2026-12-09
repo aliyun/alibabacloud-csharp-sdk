@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class UpgradeEngineVersionRequest : TeaModel {
         /// <summary>
-        /// <para>The list of plug-in configurations to install or uninstall during the version upgrade.</para>
+        /// <para>The list of plug-in configurations to be installed or uninstalled during the version upgrade.</para>
         /// </summary>
         [NameInMap("plugins")]
         [Validation(Required=false)]
         public List<UpgradeEngineVersionRequestPlugins> Plugins { get; set; }
         public class UpgradeEngineVersionRequestPlugins : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to install or uninstall the plug-in. Valid values:</para>
+            /// <para>Specifies whether to install the plug-in. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Installs the plug-in.</description></item>
-            /// <item><description>false: Uninstalls the plug-in.</description></item>
+            /// <item><description>true: installs the plug-in.</description></item>
+            /// <item><description>false: uninstalls the plug-in.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -32,6 +32,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
             /// <summary>
             /// <para>The file version of the plug-in. For more information, see the response of ListUserPlugin.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CAEQaRiBgIDI2tie6hkiIGIwM2I3MjZmNjk3YzR***</para>
             /// </summary>
             [NameInMap("fileVersion")]
             [Validation(Required=false)]
@@ -39,6 +42,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
             /// <summary>
             /// <para>The name of the plug-in.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>dynamic-name</para>
             /// </summary>
             [NameInMap("name")]
             [Validation(Required=false)]
@@ -57,10 +63,20 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         }
 
         /// <summary>
+        /// <para>Specifies whether to skip the snapshot backup check. This parameter takes effect only for the current upgrade.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>true</para>
+        /// </summary>
+        [NameInMap("skipSnapshotCheck")]
+        [Validation(Required=false)]
+        public bool? SkipSnapshotCheck { get; set; }
+
+        /// <summary>
         /// <para>The upgrade type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>engineVersion: Major engine version upgrade. This is the default value.</description></item>
-        /// <item><description>aliVersion: Kernel version upgrade.</description></item>
+        /// <item><description>engineVersion: major engine version upgrade. This is the default value.</description></item>
+        /// <item><description>aliVersion: kernel version upgrade.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -81,7 +97,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Version { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can generate the token on the client side. The token must be unique across different requests and can be up to 64 ASCII characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5A2CFF0E-5718-45B5-9D4D-70B3FF****</para>
@@ -93,11 +109,11 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>Specifies whether to perform a pre-upgrade check. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Performs the check.</description></item>
-        /// <item><description>false: Does not perform the check. This is the default value.</description></item>
+        /// <item><description>true: performs a check.</description></item>
+        /// <item><description>false: does not perform a check. This is the default value.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Warning:  The version upgrade check includes checks on the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to prevent upgrade issues.</para>
+        /// <para>Warning:  A version upgrade check involves the cluster YML file, plug-in configurations, cluster status, indexes, and resources. Perform a pre-upgrade check before the upgrade to avoid upgrade issues.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -110,9 +126,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>The update strategy. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>blue_green: Blue-green deployment.</description></item>
-        /// <item><description>normal: In-place update.</description></item>
-        /// <item><description>intelligent: Intelligent update.</description></item>
+        /// <item><description>blue_green: blue-green deployment.</description></item>
+        /// <item><description>normal: in-place update.</description></item>
+        /// <item><description>intelligent: intelligent update.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

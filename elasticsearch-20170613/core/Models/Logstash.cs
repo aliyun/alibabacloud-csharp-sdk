@@ -11,6 +11,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
     public class Logstash : TeaModel {
         /// <summary>
         /// <para>The instance configuration.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;slowlog.threshold.warn&quot;:&quot;2s&quot;,&quot;slowlog.threshold.info&quot;:&quot;1s&quot;,&quot;slowlog.threshold.debug&quot;:&quot;500ms&quot;,&quot;slowlog.threshold.trace&quot;:&quot;100ms&quot;}</para>
         /// </summary>
         [NameInMap("config")]
         [Validation(Required=false)]
@@ -27,7 +30,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string CreatedAt { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable data nodes. This parameter must be set to true.</para>
+        /// <para>Specifies whether the data node is enabled. This parameter must be set to true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -113,7 +116,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public LogstashNetworkConfig NetworkConfig { get; set; }
         public class LogstashNetworkConfig : TeaModel {
             /// <summary>
-            /// <para>The network type. Currently, only Virtual Private Cloud (VPC) is supported.</para>
+            /// <para>The network type. Only VPC is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc</para>
@@ -133,7 +136,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The zone in which the instance resides.</para>
+            /// <para>The zone where the instance is deployed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-*</para>
@@ -207,7 +210,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <para>The billing method of the instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>prepaid: subscription</description></item>
-        /// <item><description>postpaid: pay-as-you-go.</description></item>
+        /// <item><description>postpaid: pay-as-you-go</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -241,7 +244,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <para>The zone status. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>ISOLATION: offline</description></item>
-        /// <item><description>NORMAL: Normal.</description></item>
+        /// <item><description>NORMAL: normal</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -294,7 +297,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <para>The instance version. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>6.7.0_with_X-Pack</description></item>
-        /// <item><description>7.4.0_with_X-Pack.</description></item>
+        /// <item><description>7.4.0_with_X-Pack</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -325,7 +328,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <para>The zone status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>ISOLATION: offline</description></item>
-            /// <item><description>NORMAL: Normal.</description></item>
+            /// <item><description>NORMAL: normal</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

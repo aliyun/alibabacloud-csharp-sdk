@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class UpdateSnapshotSettingRequest : TeaModel {
         /// <summary>
-        /// <para>The data backup configuration, including the automatic backup start time and the scheduled backup switch.</para>
+        /// <para>The data backup configuration, including the start time for automatic backups and the scheduled backup toggle.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class RecommendTemplatesRequest : TeaModel {
         /// <summary>
-        /// <para>The scenario-specific templatetype used by the cluster. Valid values:</para>
+        /// <para>The scenario-specific template type used by the cluster. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>general: general-purpose scenario</description></item>
         /// <item><description>analysisVisualization: data analytics scenario</description></item>

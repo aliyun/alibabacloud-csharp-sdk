@@ -65,10 +65,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to verify and update the collector. Valid values:</para>
+            /// <para>Specifies whether to perform a dry run. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: only verifies the request without updating the collector.</description></item>
-            /// <item><description>false: verifies and updates the collector.</description></item>
+            /// <item><description>true: Performs only a check and does not update the collector.</description></item>
+            /// <item><description>false: Performs a check and updates the collector.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -101,10 +101,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string ConfigType { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable monitoring. This parameter is displayed when <b>configType</b> is set to <b>collectorTargetInstance</b> and <b>instanceType</b> is set to <b>elasticsearch</b>. Valid values:</para>
+                /// <para>Specifies whether to enable Monitoring. This parameter is displayed when <b>configType</b> is set to <b>collectorTargetInstance</b> and <b>instanceType</b> is set to <b>elasticsearch</b>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: enables monitoring.</description></item>
-                /// <item><description>false: disables monitoring.</description></item>
+                /// <item><description>true: Enables Monitoring.</description></item>
+                /// <item><description>false: Disables Monitoring.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -125,7 +125,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string GroupId { get; set; }
 
                 /// <summary>
-                /// <para>The internal-facing access address of Kibana on the private network after Kibana Dashboard is enabled. This parameter is displayed when <b>configType</b> is set to <b>collectorElasticsearchForKibana</b>.</para>
+                /// <para>The address for internal-facing access to Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when <b>configType</b> is set to <b>collectorElasticsearchForKibana</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>es-cn-4591jumei000u****-kibana.internal.elasticsearch.aliyuncs.com:5601</para>
@@ -162,7 +162,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string InstanceType { get; set; }
 
                 /// <summary>
-                /// <para>The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when <b>configType</b> is set to <b>collectorElasticsearchForKibana</b>.</para>
+                /// <para>The address for public network access to Kibana after Kibana Dashboard is enabled. This parameter is displayed when <b>configType</b> is set to <b>collectorElasticsearchForKibana</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://es-cn-4591jumei000u****.kibana.elasticsearch.aliyuncs.com:5601">https://es-cn-4591jumei000u****.kibana.elasticsearch.aliyuncs.com:5601</a></para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public List<UpdateCollectorNameResponseBodyResultExtendConfigsMachines> Machines { get; set; }
                 public class UpdateCollectorNameResponseBodyResultExtendConfigsMachines : TeaModel {
                     /// <summary>
-                    /// <para>The status of each collector on the ECS instance. Valid values: <b>heartOk</b> (heartbeat normal), <b>heartLost</b> (heartbeat abnormal), <b>uninstalled</b> (not installed), and <b>failed</b> (installation failed).</para>
+                    /// <para>The status of each collector on the ECS instance. Valid values: <b>heartOk</b> (normal heartbeat), <b>heartLost</b> (abnormal heartbeat), <b>uninstalled</b> (not installed), and <b>failed</b> (installation failed).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>heartOk</para>
@@ -234,7 +234,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The type of the machine where the collector is deployed. This parameter is displayed when <b>configType</b> is set to <b>collectorDeployMachine</b>. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>ECSInstanceId: ECS instance</description></item>
-                /// <item><description>ACKCluster: Container Service for Kubernetes (ACK) cluster</description></item>
+                /// <item><description>ACKCluster: ACK cluster</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -257,7 +257,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The time when the collector was created. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.</para>
+            /// <para>The time when the collector was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-06-20T07:26:47.000+0000</para>
@@ -267,7 +267,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string GmtCreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the collector was updated. The time is in the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.</para>
+            /// <para>The time when the collector was updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSS+HHMM format, where the suffix indicates the time zone offset.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-06-20T07:26:47.000+0000</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string ResType { get; set; }
 
             /// <summary>
-            /// <para>The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed. Valid values:</para>
+            /// <para>The version of the collector. The supported versions vary based on the type of the machine where the collector is deployed:</para>
             /// <list type="bullet">
             /// <item><description>ECS: 6.8.5_with_community</description></item>
             /// <item><description>ACK: 6.8.13_with_community</description></item>
@@ -331,7 +331,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string ResVersion { get; set; }
 
             /// <summary>
-            /// <para>The status of the collector. Valid values: activing (activating) and active (activated).</para>
+            /// <para>The status of the collector. Valid values: activing (taking effect) and active (effective).</para>
             /// 
             /// <b>Example:</b>
             /// <para>active</para>

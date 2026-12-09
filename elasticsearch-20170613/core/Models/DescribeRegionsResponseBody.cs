@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public List<DescribeRegionsResponseBodyResult> Result { get; set; }
         public class DescribeRegionsResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The endpoint of the region exposed in the console.</para>
+            /// <para>The endpoint exposed in the console for the region.</para>
             /// 
             /// <b>Example:</b>
             /// <para><a href="https://elasticsearch-cn-hangzhou.console.aliyun.com">https://elasticsearch-cn-hangzhou.console.aliyun.com</a></para>

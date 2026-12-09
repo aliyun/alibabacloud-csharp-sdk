@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>The action type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>CLOSE: disable.</description></item>
-        /// <item><description>OPEN: enable.</description></item>
+        /// <item><description>CLOSE: disable</description></item>
+        /// <item><description>OPEN: enable</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -27,8 +27,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>The network type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>PUBLIC: public network.</description></item>
-        /// <item><description>PRIVATE: private network.</description></item>
+        /// <item><description>PUBLIC: public network</description></item>
+        /// <item><description>PRIVATE: private network</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -40,10 +40,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string NetworkType { get; set; }
 
         /// <summary>
-        /// <para>The instance type. Valid values:</para>
+        /// <para>The node type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>KIBANA: Kibana cluster.</description></item>
-        /// <item><description>WORKER: Elasticsearch cluster.</description></item>
+        /// <item><description>KIBANA: Kibana cluster</description></item>
+        /// <item><description>WORKER: Elasticsearch cluster</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string NodeType { get; set; }
 
         /// <summary>
-        /// <para>A unique token used to ensure idempotence of the request. The client generates this value. The value must be unique among different requests and cannot exceed 64 ASCII characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>407d02b74c49beb5bfdac7ec8bde2488</para>

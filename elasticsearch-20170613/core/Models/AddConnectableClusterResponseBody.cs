@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class AddConnectableClusterResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5A5D8E74-565C-43DC-B031-29289FA****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result. Valid values:</para>
+        /// <para>The returned result. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: The configuration succeeded.</description></item>
         /// <item><description>false: The configuration failed.</description></item>

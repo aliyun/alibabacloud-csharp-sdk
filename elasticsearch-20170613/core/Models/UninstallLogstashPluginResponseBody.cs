@@ -10,7 +10,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class UninstallLogstashPluginResponseBody : TeaModel {
         /// <summary>
-        /// <para>The response headers of this call.</para>
+        /// <para>The response headers for this call.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{}</para>
         /// </summary>
         [NameInMap("Headers")]
         [Validation(Required=false)]
@@ -27,7 +30,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The names of the Logstash plugins uninstalled by this request.</para>
+        /// <para>The list of names of the Logstash plugins uninstalled in this request.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]

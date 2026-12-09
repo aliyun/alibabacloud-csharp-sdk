@@ -112,9 +112,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                     /// <summary>
                     /// <para>The type of the diagnostic result. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>TEXT: text description</description></item>
-                    /// <item><description>CONSOLE_API: triggered by the console</description></item>
-                    /// <item><description>ES_API: triggered by the API</description></item>
+                    /// <item><description>TEXT: Text description.</description></item>
+                    /// <item><description>CONSOLE_API: Triggered by the console.</description></item>
+                    /// <item><description>ES_API: Triggered by the API.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -197,6 +197,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
                 /// <summary>
                 /// <para>The diagnostic details. This field is empty if details are not requested.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;result&quot;:&quot;Everything is normal&quot;,&quot;name&quot;:&quot;Cluster health&quot;,&quot;suggest&quot;:&quot;&quot;,&quot;type&quot;:&quot;TEXT&quot;,&quot;desc&quot;:&quot;Check the cluster health status.&quot;,&quot;score&quot;:100,&quot;state&quot;:&quot;GREEN&quot;}</para>
                 /// </summary>
                 [NameInMap("detail")]
                 [Validation(Required=false)]
@@ -265,11 +268,11 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The trigger method for health diagnostics. Valid values:</para>
+            /// <para>The trigger method for the health diagnosis. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>SYSTEM: automatically triggered by the system</description></item>
-            /// <item><description>INNER: internally triggered</description></item>
-            /// <item><description>USER: manually triggered by the user</description></item>
+            /// <item><description>SYSTEM: Automatically triggered by the system.</description></item>
+            /// <item><description>INNER: Internally triggered.</description></item>
+            /// <item><description>USER: Manually triggered by the user.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

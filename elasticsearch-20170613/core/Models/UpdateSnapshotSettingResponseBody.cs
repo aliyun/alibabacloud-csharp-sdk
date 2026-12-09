@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public List<string> Indices { get; set; }
 
             /// <summary>
-            /// <para>The automatic backup start time.</para>
+            /// <para>The start time for automatic backups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0 0 01 ? * * *</para>

@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListAllNodeRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to return monitoring information for nodes. Valid values:</para>
+        /// <para>Specifies whether to return the monitoring information of the nodes. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true (default): Returns monitoring information.</para>
+        /// <item><description><para>true: Returns the monitoring information. This is the default value.</para>
         /// </description></item>
-        /// <item><description><para>false: Does not return monitoring information.</para>
+        /// <item><description><para>false: Does not return the monitoring information.</para>
         /// </description></item>
         /// </list>
         /// 

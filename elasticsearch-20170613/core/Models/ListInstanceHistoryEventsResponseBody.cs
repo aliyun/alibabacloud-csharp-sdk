@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>D1A6830A-F59B-4E05-BFAC-9496C21DBBA7</para>
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned results.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -76,7 +76,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string EcsId { get; set; }
 
             /// <summary>
-            /// <para>The creation time of the event. The time is displayed in UTC and follows the ISO 8601 standard.</para>
+            /// <para>The event creation time in ISO 8601 format and UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-12-07T00:00:00Z</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string EventCycleStatus { get; set; }
 
             /// <summary>
-            /// <para>The execution time of the event. The time is displayed in UTC and follows the ISO 8601 standard.</para>
+            /// <para>The event execution time in ISO 8601 format and UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-12-07T00:00:00Z</para>
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string EventExecuteTime { get; set; }
 
             /// <summary>
-            /// <para>The completion time of the event. The time is displayed in UTC and follows the ISO 8601 standard.</para>
+            /// <para>The event completion time in ISO 8601 format and UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2017-12-07T00:00:00Z</para>
@@ -138,12 +138,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The event type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>ECS:AUTO_RESTART: The ECS node is automatically restarted.</description></item>
-            /// <item><description>Instance:InstanceFailure.Reboot:Executed: The restart of the ECS instance is complete due to an instance error.</description></item>
-            /// <item><description>Instance:InstanceFailure.Reboot:Executing: The restart of the ECS instance starts due to an instance error.</description></item>
-            /// <item><description>Instance:SystemFailure.Reboot:Executed: The restart of the ECS instance is complete due to a system error.</description></item>
-            /// <item><description>Instance:SystemFailure.Reboot:Executing: The restart of the ECS instance starts due to a system error.</description></item>
-            /// <item><description>Instance:SystemFailure.Reboot:Failed: The restart of the ECS instance fails due to a system error.</description></item>
+            /// <item><description>ECS:AUTO_RESTART: automatic restart of an ECS node</description></item>
+            /// <item><description>Instance:InstanceFailure.Reboot:Executed: ECS instance restart completed (instance error)</description></item>
+            /// <item><description>Instance:InstanceFailure.Reboot:Executing: ECS instance restart started (instance error)</description></item>
+            /// <item><description>Instance:SystemFailure.Reboot:Executed: ECS instance restart completed (system error)</description></item>
+            /// <item><description>Instance:SystemFailure.Reboot:Executing: ECS instance restart started (system error)</description></item>
+            /// <item><description>Instance:SystemFailure.Reboot:Failed: ECS instance restart failed (system error)</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

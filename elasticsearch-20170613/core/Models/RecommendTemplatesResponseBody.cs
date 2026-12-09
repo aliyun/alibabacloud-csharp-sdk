@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <para>The template configuration content.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\n\t\&quot;persistent\&quot;: {\n\t\t\&quot;search\&quot;: {\n\t\t\t\&quot;max_buckets\&quot;: \&quot;10000\&quot;\n\t\t}\n\t}\n}</para>
+            /// <para>{\n\t&quot;persistent&quot;: {\n\t\t&quot;search&quot;: {\n\t\t\t&quot;max_buckets&quot;: &quot;10000&quot;\n\t\t}\n\t}\n}</para>
             /// </summary>
             [NameInMap("content")]
             [Validation(Required=false)]

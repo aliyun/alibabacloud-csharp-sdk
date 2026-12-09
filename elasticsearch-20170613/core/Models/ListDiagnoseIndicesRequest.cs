@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListDiagnoseIndicesRequest : TeaModel {
         /// <summary>
-        /// <para>The language configuration. Default value: browser language. Valid values:</para>
+        /// <para>The language configuration. Default value: the browser language. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>en: English</description></item>
         /// <item><description>zh: Simplified Chinese</description></item>

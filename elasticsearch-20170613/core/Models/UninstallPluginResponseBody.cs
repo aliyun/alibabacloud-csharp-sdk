@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class UninstallPluginResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>F99407AB-2FA9-489E-A259-40CF6DCC****</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The names of the Elasticsearch plug-ins uninstalled by this request.</para>
+        /// <para>The names of the Elasticsearch plugins uninstalled in the current request.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]

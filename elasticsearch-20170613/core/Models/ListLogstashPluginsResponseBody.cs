@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string SpecificationUrl { get; set; }
 
             /// <summary>
-            /// <para>Creation status of the plugin. Valid values:</para>
+            /// <para>The plugin status. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>INSTALLED: Installed.</description></item>
             /// <item><description>UNINSTALLED: Not installed.</description></item>

@@ -27,17 +27,17 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public List<string> SecurityGroups { get; set; }
 
         /// <summary>
-        /// <para>A client token that is used to ensure the idempotence of the request.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>12345678-1234-4321-8765-123456789abc</para>
         /// </summary>
         [NameInMap("clientToken")]
         [Validation(Required=false)]
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The Kibana private network connection ID.</para>
+        /// <para>The Kibana private link ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>es-cn-vo93ngti8000a****-kibana-internal-internal</para>

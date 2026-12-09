@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string ConfigType { get; set; }
 
                 /// <summary>
-                /// <para>The disk size, in GiB.</para>
+                /// <para>The disk size. Unit: GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2048</para>
@@ -74,12 +74,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The edition type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>advanced: Advanced Edition.</para>
-            /// </description></item>
-            /// <item><description><para>x-pack: Commercial Edition.</para>
-            /// </description></item>
-            /// <item><description><para>community: Community Edition.</para>
-            /// </description></item>
+            /// <item><description>advanced: Advanced Edition.</description></item>
+            /// <item><description>x-pack: Commercial Edition.</description></item>
+            /// <item><description>community: Community Edition.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -117,7 +114,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public long? Cpu { get; set; }
 
                 /// <summary>
-                /// <para>The disk size, in GiB.</para>
+                /// <para>The disk size. Unit: GiB.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>20</para>
@@ -129,16 +126,11 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The disk type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>cloud_essd: ESSD.</para>
-                /// </description></item>
-                /// <item><description><para>cloud_ssd: standard SSD.</para>
-                /// </description></item>
-                /// <item><description><para>cloud_efficiency: ultra cloud disk.</para>
-                /// </description></item>
-                /// <item><description><para>local_ssd: local SSD.</para>
-                /// </description></item>
-                /// <item><description><para>local_efficiency: local ultra disk.</para>
-                /// </description></item>
+                /// <item><description>cloud_essd: ESSD.</description></item>
+                /// <item><description>cloud_ssd: standard SSD.</description></item>
+                /// <item><description>cloud_efficiency: ultra disk.</description></item>
+                /// <item><description>local_ssd: local SSD.</description></item>
+                /// <item><description>local_efficiency: local ultra disk.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -149,7 +141,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string DiskType { get; set; }
 
                 /// <summary>
-                /// <para>The memory size of the specification for the current node role.</para>
+                /// <para>The memory size for the current node role.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2</para>
@@ -161,18 +153,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The node type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>WORKER: data node.</para>
-                /// </description></item>
-                /// <item><description><para>WORKER_WARM: warm node.</para>
-                /// </description></item>
-                /// <item><description><para>MASTER: dedicated master node.</para>
-                /// </description></item>
-                /// <item><description><para>KIBANA: Kibana node.</para>
-                /// </description></item>
-                /// <item><description><para>COORDINATING: client node.</para>
-                /// </description></item>
-                /// <item><description><para>ELASTIC_WORKER: elastic node.</para>
-                /// </description></item>
+                /// <item><description>WORKER: data node.</description></item>
+                /// <item><description>WORKER_WARM: warm node.</description></item>
+                /// <item><description>MASTER: dedicated master node.</description></item>
+                /// <item><description>KIBANA: Kibana node.</description></item>
+                /// <item><description>COORDINATING: client node.</description></item>
+                /// <item><description>ELASTIC_WORKER: elastic node.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -185,12 +171,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The result calculated based on capacity planning. No default value is available. Valid values:</para>
+            /// <para>The result calculated based on capacity planning. No default value is provided. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>true: The cluster is oversized. The number of data nodes calculated by capacity planning exceeds the threshold of 50.</para>
-            /// </description></item>
-            /// <item><description><para>false: The number of data nodes calculated by capacity planning is within 50.</para>
-            /// </description></item>
+            /// <item><description>true: indicates an oversized cluster, which means the number of data nodes calculated by capacity planning exceeds the threshold of 50.</description></item>
+            /// <item><description>false: indicates that the number of data nodes calculated by capacity planning is 50 or less.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

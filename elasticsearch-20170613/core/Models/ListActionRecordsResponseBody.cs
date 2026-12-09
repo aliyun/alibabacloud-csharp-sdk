@@ -38,24 +38,33 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
             /// <summary>
             /// <para>The parameters used for the change.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;force&quot;:&quot;true&quot;}</para>
             /// </summary>
             [NameInMap("actionParams")]
             [Validation(Required=false)]
             public Dictionary<string, object> ActionParams { get; set; }
 
+            /// <summary>
+            /// <para>The list of internal processing paths used to obtain the final status of the change.</para>
+            /// </summary>
             [NameInMap("actionResultAccessList")]
             [Validation(Required=false)]
             public List<string> ActionResultAccessList { get; set; }
 
             /// <summary>
             /// <para>The end time of the change. The value is a UNIX timestamp in milliseconds.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1767225660000</para>
             /// </summary>
             [NameInMap("endTime")]
             [Validation(Required=false)]
             public long? EndTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the Elasticsearch instance that was changed.</para>
+            /// <para>The ID of the Elasticsearch instance where the change occurred.</para>
             /// 
             /// <b>Example:</b>
             /// <para>es-cn-nif24adwc0082****</para>
@@ -66,6 +75,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
             /// <summary>
             /// <para>The instance information after the change, represented as a JSON string.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[&quot;192.0.2.1&quot;,&quot;198.51.100.2&quot;,&quot;203.0.113.3&quot;]</para>
             /// </summary>
             [NameInMap("metaNow")]
             [Validation(Required=false)]
@@ -73,6 +85,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
             /// <summary>
             /// <para>The instance information before the change, represented as a JSON string.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>[&quot;192.0.2.1/32&quot;,&quot;198.51.100.2/32&quot;,&quot;203.0.113.3/32&quot;]</para>
             /// </summary>
             [NameInMap("metaOld")]
             [Validation(Required=false)]
@@ -80,6 +95,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
             /// <summary>
             /// <para>The ID of the Alibaba Cloud account to which the account that triggered the change belongs.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1234567890123456</para>
             /// </summary>
             [NameInMap("ownerId")]
             [Validation(Required=false)]
@@ -97,11 +115,17 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
             /// <summary>
             /// <para>The field differences before and after the change.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;nodeAmount&quot;:{&quot;old&quot;:&quot;2&quot;,&quot;now&quot;:&quot;3&quot;}}</para>
             /// </summary>
             [NameInMap("recordDiff")]
             [Validation(Required=false)]
             public Dictionary<string, object> RecordDiff { get; set; }
 
+            /// <summary>
+            /// <para>The list of associated asynchronous task or change order IDs for internal processing pipelines.</para>
+            /// </summary>
             [NameInMap("recordIds")]
             [Validation(Required=false)]
             public List<string> RecordIds { get; set; }
@@ -118,13 +142,16 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
             /// <summary>
             /// <para>The start time of the change. The value is a UNIX timestamp in milliseconds.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>1767225600000</para>
             /// </summary>
             [NameInMap("startTime")]
             [Validation(Required=false)]
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The current state of the change.</para>
+            /// <para>The current status of the change.</para>
             /// 
             /// <b>Example:</b>
             /// <para>FINISHED</para>
@@ -152,13 +179,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
                 /// <summary>
                 /// <para>The end time of the phase. The value is a UNIX timestamp in milliseconds.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1767225660000</para>
                 /// </summary>
                 [NameInMap("endTime")]
                 [Validation(Required=false)]
                 public long? EndTime { get; set; }
 
                 /// <summary>
-                /// <para>The exception information for the phase.</para>
+                /// <para>The exception information that occurred in the phase.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>Task execution timed out.</para>
                 /// </summary>
                 [NameInMap("exception")]
                 [Validation(Required=false)]
@@ -196,13 +229,16 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
                 /// <summary>
                 /// <para>The start time of the phase. The value is a UNIX timestamp in milliseconds.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>1767225600000</para>
                 /// </summary>
                 [NameInMap("startTime")]
                 [Validation(Required=false)]
                 public long? StartTime { get; set; }
 
                 /// <summary>
-                /// <para>The current state of the phase.</para>
+                /// <para>The current change status of the phase.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>FINISHED</para>
@@ -240,13 +276,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
                     /// <summary>
                     /// <para>The end time of the sub-phase. The value is a UNIX timestamp in milliseconds.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1767225650000</para>
                     /// </summary>
                     [NameInMap("endTime")]
                     [Validation(Required=false)]
                     public long? EndTime { get; set; }
 
                     /// <summary>
-                    /// <para>The exception information for the sub-phase.</para>
+                    /// <para>The exception information that occurred in the sub-phase.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>Task execution timed out.</para>
                     /// </summary>
                     [NameInMap("exception")]
                     [Validation(Required=false)]
@@ -284,13 +326,16 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
                     /// <summary>
                     /// <para>The start time of the sub-phase. The value is a UNIX timestamp in milliseconds.</para>
+                    /// 
+                    /// <b>Example:</b>
+                    /// <para>1767225610000</para>
                     /// </summary>
                     [NameInMap("startTime")]
                     [Validation(Required=false)]
                     public long? StartTime { get; set; }
 
                     /// <summary>
-                    /// <para>The current state of the sub-phase.</para>
+                    /// <para>The current change status of the sub-phase.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>FINISHED</para>
@@ -323,6 +368,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             [Validation(Required=false)]
             public string UserId { get; set; }
 
+            /// <summary>
+            /// <para>The additional user information for internal calls, represented as a JSON string.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>{&quot;innerapi&quot;:true}</para>
+            /// </summary>
             [NameInMap("userInfo")]
             [Validation(Required=false)]
             public string UserInfo { get; set; }

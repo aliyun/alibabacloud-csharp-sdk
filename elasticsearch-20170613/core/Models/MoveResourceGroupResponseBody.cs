@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
         public MoveResourceGroupResponseBodyResult Result { get; set; }
         public class MoveResourceGroupResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.</para>
+            /// <para>The time when the instance was created. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-07-06T10:18:48.662Z</para>
@@ -90,9 +90,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The dictionary type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>STOP: Stopword dictionary.</description></item>
-                /// <item><description>MAIN: Main dictionary.</description></item>
-                /// <item><description>SYNONYMS: Synonym dictionary.</description></item>
+                /// <item><description>STOP: stopword dictionary.</description></item>
+                /// <item><description>MAIN: main dictionary.</description></item>
+                /// <item><description>SYNONYMS: synonym dictionary.</description></item>
                 /// <item><description>ALI_WS: Alibaba Cloud dictionary.</description></item>
                 /// </list>
                 /// 
@@ -313,7 +313,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public int? NodeAmount { get; set; }
 
             /// <summary>
-            /// <para>The data node configurations.</para>
+            /// <para>The configurations of data nodes.</para>
             /// </summary>
             [NameInMap("nodeSpec")]
             [Validation(Required=false)]
@@ -354,8 +354,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The billing method of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>prepaid: Subscription.</description></item>
-            /// <item><description>postpaid: Pay-as-you-go.</description></item>
+            /// <item><description>prepaid: subscription.</description></item>
+            /// <item><description>postpaid: pay-as-you-go.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -445,9 +445,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The dictionary type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>STOP: Stopword dictionary.</description></item>
-                /// <item><description>MAIN: Main dictionary.</description></item>
-                /// <item><description>SYNONYMS: Synonym dictionary.</description></item>
+                /// <item><description>STOP: stopword dictionary.</description></item>
+                /// <item><description>MAIN: main dictionary.</description></item>
+                /// <item><description>SYNONYMS: synonym dictionary.</description></item>
                 /// <item><description>ALI_WS: Alibaba Cloud dictionary.</description></item>
                 /// </list>
                 /// 
@@ -461,7 +461,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format, where Z indicates UTC.</para>
+            /// <para>The time when the instance was last updated. The time follows the YYYY-MM-DDTHH:mm:ss.SSSZ format. The trailing Z indicates UTC.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2018-07-18T10:10:04.484Z</para>

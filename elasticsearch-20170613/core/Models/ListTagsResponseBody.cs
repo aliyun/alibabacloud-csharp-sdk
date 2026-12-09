@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public List<ListTagsResponseBodyResult> Result { get; set; }
         public class ListTagsResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The label key.</para>
+            /// <para>The tag key.</para>
             /// 
             /// <b>Example:</b>
             /// <para>env</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string TagKey { get; set; }
 
             /// <summary>
-            /// <para>The label value.</para>
+            /// <para>The tag value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dev</para>

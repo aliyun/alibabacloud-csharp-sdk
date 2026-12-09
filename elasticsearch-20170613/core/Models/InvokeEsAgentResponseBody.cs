@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class InvokeEsAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code. A value of 200 indicates a successful call. For non-200 values, the message field contains the error description.</para>
+        /// <para>The status code. A value of 200 indicates a successful call. If the value is not 200, the message field contains the specific error description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The JSON-RPC 2.0 response body. data.result contains the actual return content of the called ACP method. data.id is the id passed in the request. data.jsonrpc is fixed to 2.0. data.timestamp is the UNIX timestamp in milliseconds when the response was generated.</para>
+        /// <para>The JSON-RPC 2.0 response body. data.result contains the actual return content of the called ACP method. data.id is the id passed in the request. data.jsonrpc is fixed to 2.0. data.timestamp is the UNIX timestamp in milliseconds when the response is generated.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
         public Dictionary<string, string> Data { get; set; }
 
         /// <summary>
-        /// <para>The error description. The value is null when the call is successful. A specific error message is returned when the call fails.</para>
+        /// <para>The error description. The value is null when the call is successful. If the call fails, the specific error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Agent subscription is inactive or expired</para>

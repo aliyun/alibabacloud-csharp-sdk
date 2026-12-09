@@ -22,8 +22,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>The returned result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The garbage collector configuration was updated.</description></item>
-        /// <item><description>false: The garbage collector configuration failed to be updated.</description></item>
+        /// <item><description>true: The garbage collector configuration is updated.</description></item>
+        /// <item><description>false: The garbage collector configuration fails to be updated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

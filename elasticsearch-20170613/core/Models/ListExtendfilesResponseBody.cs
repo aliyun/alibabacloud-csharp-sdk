@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListExtendfilesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1****</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public List<ListExtendfilesResponseBodyResult> Result { get; set; }
         public class ListExtendfilesResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The extension file path.</para>
+            /// <para>The path of the extension file.</para>
             /// </summary>
             [NameInMap("filePath")]
             [Validation(Required=false)]
             public string FilePath { get; set; }
 
             /// <summary>
-            /// <para>The extension file size.</para>
+            /// <para>The size of the extension file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>968668</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public long? FileSize { get; set; }
 
             /// <summary>
-            /// <para>The extension file name.</para>
+            /// <para>The name of the extension file.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mysql-connector-java-5.1.35.jar</para>

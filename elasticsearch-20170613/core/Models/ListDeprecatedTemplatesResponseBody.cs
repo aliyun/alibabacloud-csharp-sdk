@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public ListDeprecatedTemplatesResponseBodyHeaders Headers { get; set; }
         public class ListDeprecatedTemplatesResponseBodyHeaders : TeaModel {
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of returned entries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -39,17 +39,17 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned results.</para>
+        /// <para>The result details.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
         public List<ListDeprecatedTemplatesResponseBodyResult> Result { get; set; }
         public class ListDeprecatedTemplatesResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the template matches a data stream. Valid values:</para>
+            /// <para>Indicates whether the data stream is matched. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: matched.</description></item>
-            /// <item><description>false: not matched.</description></item>
+            /// <item><description>true: Matched.</description></item>
+            /// <item><description>false: Not matched.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public List<string> IndexPatterns { get; set; }
 
             /// <summary>
-            /// <para>The index template name.</para>
+            /// <para>The name of the index template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>openstore-index-template</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public ListDeprecatedTemplatesResponseBodyResultTemplate Template { get; set; }
             public class ListDeprecatedTemplatesResponseBodyResultTemplate : TeaModel {
                 /// <summary>
-                /// <para>The aliases configuration of the template.</para>
+                /// <para>The alias configuration of the template.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>&quot;{}&quot;</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The mappings configuration of the template.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>&quot;{\&quot;properties\&quot;:{\&quot;created_at\&quot;:{\&quot;format\&quot;:\&quot;EEE MMM dd HH:mm:ss Z yyyy\&quot;,\&quot;type\&quot;:\&quot;date\&quot;},\&quot;host_name\&quot;:{\&quot;type\&quot;:\&quot;keyword\&quot;}}}&quot;</para>
+                /// <para>&quot;{&quot;properties&quot;:{&quot;created_at&quot;:{&quot;format&quot;:&quot;EEE MMM dd HH:mm:ss Z yyyy&quot;,&quot;type&quot;:&quot;date&quot;},&quot;host_name&quot;:{&quot;type&quot;:&quot;keyword&quot;}}}&quot;</para>
                 /// </summary>
                 [NameInMap("mappings")]
                 [Validation(Required=false)]
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The settings configuration of the template.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>&quot;{\&quot;index.number_of_shards\&quot;:\&quot;1\&quot;}&quot;</para>
+                /// <para>&quot;{&quot;index.number_of_shards&quot;:&quot;1&quot;}&quot;</para>
                 /// </summary>
                 [NameInMap("settings")]
                 [Validation(Required=false)]

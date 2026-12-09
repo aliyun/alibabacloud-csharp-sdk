@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string DiagnosisMode { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the diagnosed instance.</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>es-cn-n6w1o1x0w001c****</para>
@@ -75,6 +75,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
                 /// <summary>
                 /// <para>The diagnostic details. This parameter is empty if details are not required.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>{&quot;cluster_name&quot;:&quot;es-cn-n6w1o1x0w001c****&quot;,&quot;status&quot;:&quot;green&quot;}</para>
                 /// </summary>
                 [NameInMap("detail")]
                 [Validation(Required=false)]

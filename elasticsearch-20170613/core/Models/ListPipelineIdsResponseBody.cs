@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListPipelineIdsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D***</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of results.</para>
+        /// <para>The list of returned results.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <list type="bullet">
             /// <item><description><para>true: Available.</para>
             /// </description></item>
-            /// <item><description><para>false: Not available.</para>
+            /// <item><description><para>false: Unavailable.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public bool? Available { get; set; }
 
             /// <summary>
-            /// <para>The error code when the pipeline is unavailable.</para>
+            /// <para>The error code returned when the pipeline is unavailable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OK</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The error message when the pipeline is unavailable.</para>
+            /// <para>The error message returned when the pipeline is unavailable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>OK</para>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The pipeline ID created on Kibana.</para>
+            /// <para>The ID of the pipeline created in Kibana.</para>
             /// 
             /// <b>Example:</b>
             /// <para>testKibanaManagement</para>

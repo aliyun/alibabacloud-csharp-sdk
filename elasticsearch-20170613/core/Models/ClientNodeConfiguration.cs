@@ -32,7 +32,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public long? Disk { get; set; }
 
         /// <summary>
-        /// <para>The storage type of the client node. Only cloud_efficiency (ultra cloud disk) is supported.</para>
+        /// <para>The storage type of the client node. Only cloud_efficiency (ultra disk) is supported.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

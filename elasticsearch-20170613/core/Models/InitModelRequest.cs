@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class InitModelRequest : TeaModel {
         /// <summary>
-        /// <para>The API key for the AI Search Open Platform.</para>
+        /// <para>The API key for the AI search open platform.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string ApiKey { get; set; }
 
         /// <summary>
-        /// <para>The service registration address for the AI Search Open Platform.</para>
+        /// <para>The service registration address of the AI search open platform.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string ModelType { get; set; }
 
             /// <summary>
-            /// <para>The service ID for the Search Open Platform.</para>
+            /// <para>The service ID of the search open platform.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ops-text-embedding-**</para>

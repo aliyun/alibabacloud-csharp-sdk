@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public DescribeLogstashResponseBodyResult Result { get; set; }
         public class DescribeLogstashResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The extended configurations of the Logstash instance.</para>
+            /// <para>The list of extended configurations for the Logstash instance.</para>
             /// </summary>
             [NameInMap("ExtendConfigs")]
             [Validation(Required=false)]
@@ -82,8 +82,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The status of the zone. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>ISOLATION: Offline.</description></item>
-                /// <item><description>NORMAL: Normal.</description></item>
+                /// <item><description>ISOLATION: The zone is offline.</description></item>
+                /// <item><description>NORMAL: The zone is running normally.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -202,7 +202,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public DescribeLogstashResponseBodyResultNetworkConfig NetworkConfig { get; set; }
             public class DescribeLogstashResponseBodyResultNetworkConfig : TeaModel {
                 /// <summary>
-                /// <para>The network type. Only VPC is supported.</para>
+                /// <para>The network type. Currently, only VPC is supported.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vpc</para>
@@ -271,10 +271,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public int? Disk { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether cloud disk encryption is used. Valid values:</para>
+                /// <para>Specifies whether cloud disk encryption is enabled. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true: Yes.</description></item>
-                /// <item><description>false: No.</description></item>
+                /// <item><description>true: Enabled.</description></item>
+                /// <item><description>false: Disabled.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -309,8 +309,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The billing method of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>prepaid: Subscription.</description></item>
-            /// <item><description>postpaid: Pay-as-you-go.</description></item>
+            /// <item><description>prepaid: subscription</description></item>
+            /// <item><description>postpaid: pay-as-you-go</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -323,10 +323,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The status of the instance. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>active: Normal.</description></item>
-            /// <item><description>activating: Activating.</description></item>
-            /// <item><description>inactive: Frozen.</description></item>
-            /// <item><description>invalid: Invalid.</description></item>
+            /// <item><description>active: The instance is running normally.</description></item>
+            /// <item><description>activating: The instance is being activated.</description></item>
+            /// <item><description>inactive: The instance is frozen.</description></item>
+            /// <item><description>invalid: The instance is invalid.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public ElasticsearchAdvancedSetting AdvancedSetting { get; set; }
         public class ElasticsearchAdvancedSetting : TeaModel {
             /// <summary>
-            /// <para>GC垃圾回收器名称。支持CMS和G1。</para>
+            /// <para>The name of the garbage collector (GC). Valid values: CMS and G1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>CMS</para>

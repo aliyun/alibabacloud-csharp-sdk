@@ -56,13 +56,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public List<ListDataStreamsResponseBodyResult> Result { get; set; }
         public class ListDataStreamsResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The data stream status. Valid values:</para>
+            /// <para>The health status of the data stream. Valid values:</para>
             /// <list type="bullet">
             /// <item><description><para>Green: Healthy.</para>
             /// </description></item>
             /// <item><description><para>Yellow: Warning.</para>
             /// </description></item>
-            /// <item><description><para>Red: Abnormal.</para>
+            /// <item><description><para>Red: Error.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Health { get; set; }
 
             /// <summary>
-            /// <para>The index lifecycle policy name.</para>
+            /// <para>The name of the lifecycle policy.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rollver1</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string IlmPolicyName { get; set; }
 
             /// <summary>
-            /// <para>The index template name.</para>
+            /// <para>The name of the index template.</para>
             /// 
             /// <b>Example:</b>
             /// <para>template1</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string IndexTemplateName { get; set; }
 
             /// <summary>
-            /// <para>The index information under the current data stream.</para>
+            /// <para>The information about the indexes in the current data stream.</para>
             /// </summary>
             [NameInMap("indices")]
             [Validation(Required=false)]
@@ -111,13 +111,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string CreateTime { get; set; }
 
                 /// <summary>
-                /// <para>The index status. Valid values:</para>
+                /// <para>The health status of the index. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><para>Green: Healthy.</para>
                 /// </description></item>
                 /// <item><description><para>Yellow: Warning.</para>
                 /// </description></item>
-                /// <item><description><para>Red: Abnormal.</para>
+                /// <item><description><para>Red: Error.</para>
                 /// </description></item>
                 /// </list>
                 /// 
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string Health { get; set; }
 
                 /// <summary>
-                /// <para>This field is deprecated and can be ignored.</para>
+                /// <para><b>[Deprecated]</b> This field is deprecated and can be ignored.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public bool? IsManaged { get; set; }
 
                 /// <summary>
-                /// <para>The index managed status. Valid values:</para>
+                /// <para>The managed status of the index. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description><para>following: Managed.</para>
                 /// </description></item>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string ManagedStatus { get; set; }
 
                 /// <summary>
-                /// <para>The data stream name.</para>
+                /// <para>The name of the data stream.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Log1</para>
@@ -179,7 +179,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>The total storage space occupied by managed indexes under the current data stream. Unit: bytes.</para>
+            /// <para>The total storage space occupied by managed indexes in the current data stream. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1788239393298</para>
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public long? ManagedStorageSize { get; set; }
 
             /// <summary>
-            /// <para>The index name.</para>
+            /// <para>The name of the index.</para>
             /// 
             /// <b>Example:</b>
             /// <para>my-index-0001</para>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The total storage space occupied by all indexes under the current data stream. Unit: bytes.</para>
+            /// <para>The total storage space occupied by all indexes in the current data stream. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1788239393298</para>

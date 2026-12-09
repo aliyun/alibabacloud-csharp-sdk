@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The array of result objects.</para>
+        /// <para>The array of returned result objects.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -59,8 +59,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The endpoint status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Disconnected: Not connected.</description></item>
-            /// <item><description>Connected: Connected.</description></item>
+            /// <item><description><para>Disconnected: not connected</para>
+            /// </description></item>
+            /// <item><description><para>Connected: connected</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -71,7 +73,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string EndpointStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the security group is a managed security group.</para>
+            /// <para>Specifies whether the security group is a managed security group.</para>
             /// </summary>
             [NameInMap("managedSecurityGroup")]
             [Validation(Required=false)]
@@ -88,7 +90,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string PvlId { get; set; }
 
             /// <summary>
-            /// <para>The security groups.</para>
+            /// <para>The list of security groups.</para>
             /// </summary>
             [NameInMap("securityGroups")]
             [Validation(Required=false)]

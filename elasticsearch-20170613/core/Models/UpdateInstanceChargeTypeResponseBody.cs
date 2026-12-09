@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned result. Valid values:</para>
+        /// <para>The return result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The conversion is successful.</description></item>
+        /// <item><description>true: The conversion succeeded.</description></item>
         /// <item><description>false: The conversion failed.</description></item>
         /// </list>
         /// 

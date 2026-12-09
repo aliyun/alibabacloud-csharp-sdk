@@ -21,6 +21,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
         /// <summary>
         /// <para>The name and phase configurations of the index lifecycle policy to be created.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;name&quot;:&quot;my-policy&quot;,&quot;phases&quot;:{&quot;delete&quot;:{&quot;minAge&quot;:&quot;30d&quot;,&quot;actions&quot;:{&quot;delete&quot;:{}}}}}</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

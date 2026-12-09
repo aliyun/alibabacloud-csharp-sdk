@@ -16,8 +16,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <item><description>false: does not automatically generate a primary key.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>Notice:  autoGeneratePk cannot be modified independently. The autoGeneratePk setting takes effect only when writeHa is changed from false to true.
-        /// .</para>
+        /// <para>Notice:  autoGeneratePk cannot be modified independently. The autoGeneratePk setting takes effect only when writeHa is changed from false to true.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

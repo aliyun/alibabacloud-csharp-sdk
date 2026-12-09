@@ -63,10 +63,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             }
 
             /// <summary>
-            /// <para>Specifies whether to only validate the collector without creating it. Valid values:</para>
+            /// <para>Specifies whether to validate and create the collector. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: validates the configuration without creating the collector.</description></item>
-            /// <item><description>false: validates the configuration and creates the collector.</description></item>
+            /// <item><description>true: Only validates the configuration without creating the collector.</description></item>
+            /// <item><description>false: Validates the configuration and creates the collector.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -86,9 +86,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The configuration type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>collectorTargetInstance: the output of the collector.</description></item>
-                /// <item><description>collectorDeployMachine: the machine on which the collector is deployed.</description></item>
-                /// <item><description>collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports the Kibana dashboard.</description></item>
+                /// <item><description>collectorTargetInstance: The output of the collector.</description></item>
+                /// <item><description>collectorDeployMachine: The machine on which the collector is deployed.</description></item>
+                /// <item><description>collectorElasticsearchForKibana: The information about the Elasticsearch instance that supports the Kibana dashboard.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -101,10 +101,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>Specifies whether to enable monitoring. This parameter is displayed when <b>configType</b> is set to <b>collectorTargetInstance</b>. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><para>true: enables monitoring.</para>
-                /// </description></item>
-                /// <item><description><para>false: disables monitoring.</para>
-                /// </description></item>
+                /// <item><description>true: Enables monitoring.</description></item>
+                /// <item><description>false: Disables monitoring.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -135,7 +133,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string Host { get; set; }
 
                 /// <summary>
-                /// <para>The list of host addresses of the target instance for the collector.</para>
+                /// <para>The list of host addresses of the target instances for the collector.</para>
                 /// </summary>
                 [NameInMap("hosts")]
                 [Validation(Required=false)]
@@ -207,7 +205,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 }
 
                 /// <summary>
-                /// <para>The transmission protocol. This protocol must be consistent with the access protocol of the instance specified in the collector output. Valid values: HTTP and HTTPS. This parameter is displayed when <b>configType</b> is set to <b>collectorTargetInstance</b>.</para>
+                /// <para>The transmission protocol, which must be consistent with the access protocol of the instance specified in the collector output. Valid values: HTTP and HTTPS. This parameter is displayed when <b>configType</b> is set to <b>collectorTargetInstance</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>HTTP</para>
@@ -335,8 +333,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The status of the collector. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>activing: activating.</description></item>
-            /// <item><description>active: activated.</description></item>
+            /// <item><description>activing: Activating.</description></item>
+            /// <item><description>active: Active.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -347,7 +345,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The ID of the virtual private cloud (VPC) where the collector is deployed.</para>
+            /// <para>The ID of the virtual private cloud (VPC) where the collector resides.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp16k1dvzxtma*****</para>

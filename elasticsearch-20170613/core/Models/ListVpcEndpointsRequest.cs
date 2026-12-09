@@ -10,8 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListVpcEndpointsRequest : TeaModel {
         /// <summary>
-        /// <para>The page number.</para>
-        /// <para>Starting value: 1. Default value: 1.</para>
+        /// <para>The page number. Starting value: 1. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -21,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Default value: 20.</para>
+        /// <para>The number of entries to return per page. Default value: 20.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

@@ -9,6 +9,13 @@ using Tea;
 namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class TurnOffZoneRequest : TeaModel {
+        /// <summary>
+        /// <para>Specifies whether to drain traffic from the load balancer. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>false: Uses the default policy.</description></item>
+        /// <item><description>true: Removes traffic from the load balancer.</description></item>
+        /// </list>
+        /// </summary>
         [NameInMap("hpAlbZoneDrained")]
         [Validation(Required=false)]
         public bool? HpAlbZoneDrained { get; set; }

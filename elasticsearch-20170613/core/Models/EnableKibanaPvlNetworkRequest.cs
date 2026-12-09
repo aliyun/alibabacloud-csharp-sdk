@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class EnableKibanaPvlNetworkRequest : TeaModel {
         /// <summary>
-        /// <para>The endpoint name.</para>
+        /// <para>The name of the endpoint.</para>
         /// 
         /// <b>Example:</b>
         /// <para>es-cn-27a3mul6l000xxx-kibana-endpoint</para>
@@ -19,6 +19,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         [Validation(Required=false)]
         public string EndpointName { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to use a managed security group. If you use a managed security group, you do not need to configure the securityGroups parameter, and the system automatically creates a managed security group for you.</para>
+        /// </summary>
         [NameInMap("managedSecurityGroup")]
         [Validation(Required=false)]
         public bool? ManagedSecurityGroup { get; set; }
@@ -38,7 +41,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public List<EnableKibanaPvlNetworkRequestVSwitchIdsZone> VSwitchIdsZone { get; set; }
         public class EnableKibanaPvlNetworkRequestVSwitchIdsZone : TeaModel {
             /// <summary>
-            /// <para>The vSwitch ID.</para>
+            /// <para>The ID of the vSwitch.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vsw-bp194pz9iezj6h1n5****</para>
@@ -48,7 +51,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string VswitchId { get; set; }
 
             /// <summary>
-            /// <para>The zone ID.</para>
+            /// <para>The ID of the zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-h</para>
@@ -73,7 +76,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <para>The client token that is used to ensure the idempotence of the request.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxxx</para>
+        /// <para>12345678-1234-4321-8765-123456789abc</para>
         /// </summary>
         [NameInMap("clientToken")]
         [Validation(Required=false)]

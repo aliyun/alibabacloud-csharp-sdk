@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class EstimatedRestartTimeRequest : TeaModel {
         /// <summary>
-        /// <para>The restart parameters, such as the restart method, target nodes, and blue-green deployment, represented as a JSON string.</para>
+        /// <para>The restart parameters such as the restart method, target nodes, and blue-green deployment, represented as a JSON string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;restartType&quot;:&quot;nodeIp&quot;,&quot;nodes&quot;:[&quot;172.16.xx.xx&quot;],&quot;blueGreenDep&quot;:true}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Body { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to force a restart. Default value: false.</para>
+        /// <para>Specifies whether the restart is forced. Default value: false.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListSearchLogRequest : TeaModel {
         /// <summary>
-        /// <para>The start timestamp of the log, in milliseconds. The value must be within the last 7 days. If this parameter is not specified, all logs within the range of [current time - 7 days, endTime\] are queried.</para>
+        /// <para>The start timestamp of the log, in milliseconds. The value must be within the last 7 days. If this parameter is not specified, all logs within the range of [current time - 7 days, endTime] are queried.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1531910852074</para>

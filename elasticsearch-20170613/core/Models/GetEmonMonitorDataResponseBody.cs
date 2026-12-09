@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class GetEmonMonitorDataResponseBody : TeaModel {
         /// <summary>
-        /// <para>The status code of the request.</para>
+        /// <para>The request status code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public float? Integrity { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the request reaches the server. This parameter is used for troubleshooting.</para>
+            /// <para>The timestamp when the request reaches the server. This is used for troubleshooting.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1522127381471</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Metric { get; set; }
 
             /// <summary>
-            /// <para>If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only the avg aggregation method is supported.</para>
+            /// <para>If the queries contain wildcards, the result includes multiple matched time series data records. The summary is the aggregation of the value sets of these time series at each time point based on the aggregator type provided in the query. Currently, only avg is supported for the aggregation method.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>

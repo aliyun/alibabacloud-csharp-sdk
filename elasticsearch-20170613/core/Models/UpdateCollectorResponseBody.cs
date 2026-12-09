@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class UpdateCollectorResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D***</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The result.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>Specifies whether to verify and create the collector. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Only verifies the configuration and does not create the collector.</description></item>
+            /// <item><description>true: Verifies the configuration without creating the collector.</description></item>
             /// <item><description>false: Verifies the configuration and creates the collector.</description></item>
             /// </list>
             /// 
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public bool? DryRun { get; set; }
 
             /// <summary>
-            /// <para>The extended parameter information.</para>
+            /// <para>The extended configuration information.</para>
             /// </summary>
             [NameInMap("extendConfigs")]
             [Validation(Required=false)]
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <list type="bullet">
                 /// <item><description>collectorTargetInstance: the output of the collector.</description></item>
                 /// <item><description>collectorDeployMachine: the machine on which the collector is deployed.</description></item>
-                /// <item><description>collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports Kibana Dashboard.</description></item>
+                /// <item><description>collectorElasticsearchForKibana: the information about the Elasticsearch instance that supports the Kibana dashboard.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -99,11 +99,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string ConfigType { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether to enable monitoring. This parameter is displayed when <b>configType</b> is set to <b>collectorTargetInstance</b> and <b>instanceType</b> is set to <b>elasticsearch</b>. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>true: Enables monitoring.</description></item>
-                /// <item><description>false: Disables monitoring.</description></item>
-                /// </list>
+                /// <para>Specifies whether to enable monitoring. This parameter is displayed when <b>configType</b> is set to <b>collectorTargetInstance</b> and <b>instanceType</b> is set to <b>elasticsearch</b>. Valid values: true (enables monitoring) and false (disables monitoring).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -123,7 +119,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string GroupId { get; set; }
 
                 /// <summary>
-                /// <para>The internal-facing access address of Kibana over the private network after Kibana Dashboard is enabled. This parameter is displayed when <b>configType</b> is set to <b>collectorElasticsearchForKibana</b>.</para>
+                /// <para>The internal-facing access address of Kibana over the private network after the Kibana dashboard is enabled. This parameter is displayed when <b>configType</b> is set to <b>collectorElasticsearchForKibana</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>es-cn-n6w1o1x0w001c****-kibana.internal.elasticsearch.aliyuncs.com:5601</para>
@@ -160,7 +156,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string InstanceType { get; set; }
 
                 /// <summary>
-                /// <para>The public network access address of Kibana after Kibana Dashboard is enabled. This parameter is displayed when <b>configType</b> is set to <b>collectorElasticsearchForKibana</b>.</para>
+                /// <para>The public network access address of Kibana after the Kibana dashboard is enabled. This parameter is displayed when <b>configType</b> is set to <b>collectorElasticsearchForKibana</b>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://es-cn-nif1z89fz003i****.kibana.elasticsearch.aliyuncs.com:5601">https://es-cn-nif1z89fz003i****.kibana.elasticsearch.aliyuncs.com:5601</a></para>
@@ -170,7 +166,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string KibanaHost { get; set; }
 
                 /// <summary>
-                /// <para>Specific to the collectorDeployMachine type:</para>
+                /// <para>Applicable only to the collectorDeployMachine type:</para>
                 /// <para>The information about the ECS instances or ACK cluster on which the collector is deployed.</para>
                 /// </summary>
                 [NameInMap("machines")]
@@ -294,7 +290,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The ID of the account.</para>
+            /// <para>The account ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16852099488*****</para>
@@ -304,7 +300,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string OwnerId { get; set; }
 
             /// <summary>
-            /// <para>The instance ID of the collector.</para>
+            /// <para>The collector instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ct-cn-0v3xj86085dvq****</para>
@@ -336,9 +332,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The status of the collector. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>activing: taking effect</para>
+            /// <item><description><para>activing: Taking effect.</para>
             /// </description></item>
-            /// <item><description><para>active: effective</para>
+            /// <item><description><para>active: Effective.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -350,7 +346,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The ID of the virtual private cloud (VPC) where the collector resides.</para>
+            /// <para>The ID of the VPC where the collector is deployed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc-bp16k1dvzxtma*****</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class InstallUserPluginsRequest : TeaModel {
         /// <summary>
-        /// <para>The list of custom plugins.</para>
+        /// <para>The list of custom plugins to install.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Body { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to forcibly install custom user plugins. Default value: false. Instances with the legacy architecture do not support forced installation.</para>
+        /// <para>Specifies whether to forcibly install the user-defined custom plugin. Default value: false. Instances with the legacy architecture do not support forced installation.</para>
         /// </summary>
         [NameInMap("force")]
         [Validation(Required=false)]

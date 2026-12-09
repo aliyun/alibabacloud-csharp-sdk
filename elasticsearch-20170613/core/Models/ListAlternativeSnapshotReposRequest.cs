@@ -10,12 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListAlternativeSnapshotReposRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether to return the OSS reference repositories that have already been added. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>true: Returns the already added repositories.</description></item>
-        /// <item><description>false: Does not return the already added repositories.</description></item>
-        /// </list>
-        /// <para>Default value: true.</para>
+        /// <para>Specifies whether to return the added OSS reference repositories. Default value: true. Valid values: true: Returns the added OSS reference repositories. false: Does not return the added OSS reference repositories.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

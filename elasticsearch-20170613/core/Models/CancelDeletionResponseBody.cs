@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the instance is recovered. Valid values:</para>
+        /// <para>Indicates whether the instance was successfully restored. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The instance is recovered.</description></item>
-        /// <item><description>false: The instance is not recovered.</description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

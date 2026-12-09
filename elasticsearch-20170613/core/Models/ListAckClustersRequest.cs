@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListAckClustersRequest : TeaModel {
         /// <summary>
-        /// <para>The page number. (Deprecated)</para>
+        /// <para><b>[Deprecated]</b> The page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page. (Deprecated)</para>
+        /// <para><b>[Deprecated]</b> The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public int? Size { get; set; }
 
         /// <summary>
-        /// <para>The ID of the VPC where the ACK cluster resides.</para>
+        /// <para>The ID of the VPC where the ACK cluster is deployed.</para>
         /// 
         /// <b>Example:</b>
         /// <para>vpc-bp12nu14urf0upaf4****</para>

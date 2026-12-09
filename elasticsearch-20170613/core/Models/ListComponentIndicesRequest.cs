@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// <para>The page number for paging. Default value: 1.</para>
+        /// <para>The paging settings for the page number in a paged query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for paging. Default value: 10.</para>
+        /// <para>The paging settings for the number of entries per page in a paged query. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>

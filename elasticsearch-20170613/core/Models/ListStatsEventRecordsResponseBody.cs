@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned result.</para>
+        /// <para>The returned results.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
         public ListStatsEventRecordsResponseBodyResult Result { get; set; }
         public class ListStatsEventRecordsResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The returned result.</para>
+            /// <para>The returned results.</para>
             /// </summary>
             [NameInMap("result")]
             [Validation(Required=false)]

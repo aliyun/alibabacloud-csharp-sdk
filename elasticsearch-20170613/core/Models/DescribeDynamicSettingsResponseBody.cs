@@ -20,7 +20,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Id of the request</para>
+        /// <para>The dynamic configurations of the instance, including the persistent and transient configuration items.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;persistent&quot;:{&quot;action.auto_create_index&quot;:&quot;true&quot;},&quot;transient&quot;:{}}</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]

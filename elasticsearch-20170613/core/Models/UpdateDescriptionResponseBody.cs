@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public UpdateDescriptionResponseBodyResult Result { get; set; }
         public class UpdateDescriptionResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The updated instance name.</para>
+            /// <para>The updated name of the instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aliyunes_test_name</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class CreateComponentIndexRequest : TeaModel {
         /// <summary>
-        /// <para>The metadata, which is used to store remarks and other information.</para>
+        /// <para>The metadata used to store information such as remarks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{       &quot;description&quot;: &quot;set number of shards to one&quot;   }</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public CreateComponentIndexRequestTemplate Template { get; set; }
         public class CreateComponentIndexRequestTemplate : TeaModel {
             /// <summary>
-            /// <para>The aliases configuration of the template.</para>
+            /// <para>The template aliases configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{}</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public Dictionary<string, object> Aliases { get; set; }
 
             /// <summary>
-            /// <para>The mappings configuration of the template.</para>
+            /// <para>The template mappings configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{ 			&quot;properties&quot;: { 				&quot;@timestamp&quot;: { 					&quot;type&quot;: &quot;date&quot; 				} 			} 		}</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public Dictionary<string, object> Mappings { get; set; }
 
             /// <summary>
-            /// <para>The settings configuration of the template.</para>
+            /// <para>The template settings configuration.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{ 			&quot;index.number_of_replicas&quot;: 0 		}</para>

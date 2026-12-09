@@ -90,7 +90,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The aliases configuration.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;index.number_of_shards\&quot;:\&quot;1\&quot;}</para>
+                /// <para>{&quot;index.number_of_shards&quot;:&quot;1&quot;}</para>
                 /// </summary>
                 [NameInMap("aliases")]
                 [Validation(Required=false)]
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The mappings configuration.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;properties\&quot;:{\&quot;created_at\&quot;:{\&quot;format\&quot;:\&quot;EEE MMM dd HH:mm:ss Z yyyy\&quot;,\&quot;type\&quot;:\&quot;date\&quot;},\&quot;host_name\&quot;:{\&quot;type\&quot;:\&quot;keyword\&quot;}}}</para>
+                /// <para>{&quot;properties&quot;:{&quot;created_at&quot;:{&quot;format&quot;:&quot;EEE MMM dd HH:mm:ss Z yyyy&quot;,&quot;type&quot;:&quot;date&quot;},&quot;host_name&quot;:{&quot;type&quot;:&quot;keyword&quot;}}}</para>
                 /// </summary>
                 [NameInMap("mappings")]
                 [Validation(Required=false)]
@@ -110,7 +110,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The settings configuration.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;mydata\&quot;:{}}</para>
+                /// <para>{&quot;mydata&quot;:{}}</para>
                 /// </summary>
                 [NameInMap("settings")]
                 [Validation(Required=false)]

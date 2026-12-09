@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The endpoint information.</para>
+        /// <para>The endpoint details.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// </description></item>
             /// <item><description><para>Deleting: Deleting.</para>
             /// </description></item>
-            /// <item><description><para>ServiceDeleted: The service corresponding to the endpoint is deleted.</para>
+            /// <item><description><para>ServiceDeleted: The endpoint service associated with the endpoint is deleted.</para>
             /// </description></item>
             /// </list>
             /// 
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string ConnectionStatus { get; set; }
 
             /// <summary>
-            /// <para>The time when the endpoint was created. The time is in UTC and follows the ISO 8601 standard.</para>
+            /// <para>The time when the endpoint was created. The time is displayed in UTC and follows the ISO 8601 standard.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-07-22T01:19:24Z</para>
@@ -111,13 +111,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The status of the endpoint. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para>Creating: The endpoint is being created.</para>
+            /// <item><description><para>Creating: Creating.</para>
             /// </description></item>
-            /// <item><description><para>Active: The endpoint is available.</para>
+            /// <item><description><para>Active: Active.</para>
             /// </description></item>
-            /// <item><description><para>Pending: The endpoint is being modified.</para>
+            /// <item><description><para>Pending: Modifying.</para>
             /// </description></item>
-            /// <item><description><para>Deleting: The endpoint is being deleted.</para>
+            /// <item><description><para>Deleting: Deleting.</para>
             /// </description></item>
             /// </list>
             /// 

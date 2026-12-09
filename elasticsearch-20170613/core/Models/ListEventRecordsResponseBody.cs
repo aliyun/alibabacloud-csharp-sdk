@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public ListEventRecordsResponseBodyResult Result { get; set; }
         public class ListEventRecordsResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The response content.</para>
+            /// <para>The returned content.</para>
             /// </summary>
             [NameInMap("result")]
             [Validation(Required=false)]
             public List<ListEventRecordsResponseBodyResultResult> Result { get; set; }
             public class ListEventRecordsResponseBodyResultResult : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether automatic alerting is triggered.</para>
+                /// <para>Indicates whether automatic alerting is enabled.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string ScheduleExecuteTime { get; set; }
 
                 /// <summary>
-                /// <para>The scheduled end time of the execution. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+                /// <para>The scheduled end time. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2025-05-08 18:41:01</para>
@@ -121,21 +121,21 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public ListEventRecordsResponseBodyResultResultShowContent ShowContent { get; set; }
                 public class ListEventRecordsResponseBodyResultResultShowContent : TeaModel {
                     /// <summary>
-                    /// <para>The recommended actions.</para>
+                    /// <para>The operation suggestions.</para>
                     /// </summary>
                     [NameInMap("actionSuggest")]
                     [Validation(Required=false)]
                     public ListEventRecordsResponseBodyResultResultShowContentActionSuggest ActionSuggest { get; set; }
                     public class ListEventRecordsResponseBodyResultResultShowContentActionSuggest : TeaModel {
                         /// <summary>
-                        /// <para>The recommended actions.</para>
+                        /// <para>The operation suggestions.</para>
                         /// </summary>
                         [NameInMap("suggestActions")]
                         [Validation(Required=false)]
                         public List<string> SuggestActions { get; set; }
 
                         /// <summary>
-                        /// <para>The text of the recommended action.</para>
+                        /// <para>The text of the operation suggestion.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>“”</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                         public string SuggestText { get; set; }
 
                         /// <summary>
-                        /// <para>The type of the recommended action.</para>
+                        /// <para>The type of the operation suggestion.</para>
                         /// 
                         /// <b>Example:</b>
                         /// <para>promptText</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                     public string EventTime { get; set; }
 
                     /// <summary>
-                    /// <para>The end time of the O&amp;M execution for the event. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+                    /// <para>The end time of the event O&amp;M execution. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2025-05-08 18:41:01</para>
@@ -197,7 +197,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                     public string ExecuteFinishTime { get; set; }
 
                     /// <summary>
-                    /// <para>The start time of the O&amp;M execution for the event. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
+                    /// <para>The start time of the event O&amp;M execution. The time is in the YYYY-MM-DD HH:mm:ss format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>2025-05-08 18:31:00</para>

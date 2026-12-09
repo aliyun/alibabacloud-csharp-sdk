@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public UpdateWhiteIpsResponseBodyResult Result { get; set; }
         public class UpdateWhiteIpsResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The private network access whitelist (deprecated).</para>
+            /// <para><b>[Deprecated]</b> The private network access whitelist.</para>
             /// </summary>
             [NameInMap("esIPWhitelist")]
             [Validation(Required=false)]
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public List<UpdateWhiteIpsResponseBodyResultNetworkConfigWhiteIpGroupList> WhiteIpGroupList { get; set; }
                 public class UpdateWhiteIpsResponseBodyResultNetworkConfigWhiteIpGroupList : TeaModel {
                     /// <summary>
-                    /// <para>The name of the whitelist group. The default group is included by default.</para>
+                    /// <para>The name of the whitelist group. By default, the default group is included.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>test_group</para>
@@ -65,7 +65,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                     public List<string> Ips { get; set; }
 
                     /// <summary>
-                    /// <para>The whitelist type. The value is fixed as PRIVATE_ES, which indicates the private network access whitelist.</para>
+                    /// <para>The whitelist type. The value is fixed to PRIVATE_ES, which indicates a private network access whitelist.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>PRIVATE_ES</para>

@@ -17,10 +17,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public List<ListInstanceHistoryEventsShrinkRequestBody> Body { get; set; }
         public class ListInstanceHistoryEventsShrinkRequestBody : TeaModel {
             /// <summary>
-            /// <para>Specifies whether to sort the results in descending order. Valid values:</para>
+            /// <para>Specifies whether to sort in descending order. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Sorts the results in descending order. This is the default value.</description></item>
-            /// <item><description>false: Sorts the results in ascending order.</description></item>
+            /// <item><description>true (default): yes</description></item>
+            /// <item><description>false: no</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,15 +31,15 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public bool? Desc { get; set; }
 
             /// <summary>
-            /// <para>The field by which to sort the returned results. Valid values:</para>
+            /// <para>The sort field for the returned results. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>event_time: the creation time of the event</description></item>
-            /// <item><description>event_execute_start_time: the execution time of the event</description></item>
-            /// <item><description>event_execute_finish_time: the completion time of the event</description></item>
+            /// <item><description>eventCreateTime: the event creation time</description></item>
+            /// <item><description>eventExecuteTime: the event execution time</description></item>
+            /// <item><description>eventFinishTime: the event completion time</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>event_time</para>
+            /// <para>eventCreateTime</para>
             /// </summary>
             [NameInMap("sortField")]
             [Validation(Required=false)]
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string EventCreateStartTime { get; set; }
 
         /// <summary>
-        /// <para>The lifecycle status object of the event.</para>
+        /// <para>The lifecycle status of the event.</para>
         /// </summary>
         [NameInMap("eventCycleStatus")]
         [Validation(Required=false)]

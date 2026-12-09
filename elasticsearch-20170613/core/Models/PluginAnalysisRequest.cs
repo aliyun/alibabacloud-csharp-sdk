@@ -11,11 +11,11 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
     public class PluginAnalysisRequest : TeaModel {
         /// <summary>
         /// <para>The request body parameters.</para>
-        /// <pre><c>[
+        /// <pre><code class="language-json">[
         ///   {
-        ///     &quot;name&quot;: &quot;plugin_name.zip&quot;, // plugin name
+        ///     &quot;name&quot;: &quot;plugin_name.zip&quot;,// plugin name
         ///     &quot;ossObject&quot;: {
-        ///       &quot;bucketName&quot;: &quot;bucketName&quot;, // OSS bucket name
+        ///       &quot;bucketName&quot;: &quot;bucketName&quot;,// OSS bucket name
         ///       &quot;key&quot;: &quot;my_plugin_dir/plugin_name.zip&quot; // OSS file name 
         ///     }
         ///   }
@@ -38,8 +38,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>Specifies whether to perform a pre-upgrade check. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: performs only the check.</description></item>
-        /// <item><description>false: uploads the plugin directly.</description></item>
+        /// <item><description>true: Perform the check only.</description></item>
+        /// <item><description>false: Upload the plugin directly.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

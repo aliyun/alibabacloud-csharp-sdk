@@ -46,7 +46,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public List<ListNodesResponseBodyResult> Result { get; set; }
         public class ListNodesResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The status of each collector on the ECS instance. Valid values:</para>
+            /// <para>The status of the collectors on the ECS instance. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>heartOk: Normal heartbeat.</description></item>
             /// <item><description>heartLost: Abnormal heartbeat.</description></item>
@@ -62,10 +62,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string AgentStatus { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether Cloud Assistant is enabled. Valid values:</para>
+            /// <para>Indicates whether Cloud Assistant is activated. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Enabled.</description></item>
-            /// <item><description>false: Not enabled.</description></item>
+            /// <item><description>true: Activated.</description></item>
+            /// <item><description>false: Not activated.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string EcsInstanceId { get; set; }
 
             /// <summary>
-            /// <para>The ECS instance name.</para>
+            /// <para>The name of the ECS instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ECS_beat</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string EcsInstanceName { get; set; }
 
             /// <summary>
-            /// <para>The list of IP address information for the ECS instance.</para>
+            /// <para>The list of IP addresses of the ECS instance.</para>
             /// </summary>
             [NameInMap("ipAddress")]
             [Validation(Required=false)]
@@ -115,8 +115,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <summary>
                 /// <para>The IP address type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>public: public IP address.</description></item>
-                /// <item><description>private: private IP address.</description></item>
+                /// <item><description>public: Public IP address.</description></item>
+                /// <item><description>private: Private IP address.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string OsType { get; set; }
 
             /// <summary>
-            /// <para>The ECS instance status. Valid values:</para>
+            /// <para>The instance status of the ECS instance. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>running: Running.</description></item>
             /// <item><description>starting: Starting.</description></item>
@@ -159,7 +159,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The tag information of the ECS instance.</para>
+            /// <para>The tags of the ECS instance.</para>
             /// </summary>
             [NameInMap("tags")]
             [Validation(Required=false)]

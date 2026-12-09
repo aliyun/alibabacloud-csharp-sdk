@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned results.</para>
+        /// <para>The returned result.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The CPU usage.</para>
             /// <remarks>
-            /// <para>When <b>extended</b> is set to <b>true</b> and the monitoring information of the node is being synchronized, the parameter value returns null. In this case, wait 10 seconds and resend the request to obtain the value.</para>
+            /// <para>If <b>extended</b> is set to <b>true</b> and the monitoring information of the node is being synchronized, this parameter returns null. In this case, wait for 10 seconds and resend the request to obtain the value.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Host { get; set; }
 
             /// <summary>
-            /// <para>The one-minute load average.</para>
+            /// <para>The 1-minute load.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.12</para>
@@ -117,7 +117,17 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public int? Port { get; set; }
 
             /// <summary>
-            /// <para>The zone where the node resides.</para>
+            /// <para>The node spread state. Valid values: spread (the node is spread), notSpread (the node is not spread), and notInvolved (spreading is not supported). This parameter is not returned when no data is available. The absence of this parameter does not indicate that spreading is not supported.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>spread</para>
+            /// </summary>
+            [NameInMap("spreadState")]
+            [Validation(Required=false)]
+            public string SpreadState { get; set; }
+
+            /// <summary>
+            /// <para>The zone where the node is located.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou-i</para>

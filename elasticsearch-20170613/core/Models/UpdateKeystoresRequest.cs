@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 
         /// <summary>
         /// <para>Adds or updates the keystore.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>{&quot;xpack.security.authc.realms.ldap.ldap2.secure_bind_password&quot;:&quot;ab3!51****!23D5ab&quot;}</para>
         /// </summary>
         [NameInMap("update")]
         [Validation(Required=false)]

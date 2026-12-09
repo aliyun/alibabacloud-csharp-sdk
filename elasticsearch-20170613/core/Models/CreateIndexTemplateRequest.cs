@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class CreateIndexTemplateRequest : TeaModel {
         /// <summary>
-        /// <para>A unique token used to ensure the idempotence of the request. The client generates this value. The value must be unique among different requests and cannot exceed 64 ASCII characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>E1136AE9-4E49-4585-9358-6FDD2A6D****</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable data streams. Valid values:</para>
+        /// <para>Specifies whether to enable the data stream. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Enabled.</description></item>
-        /// <item><description>false (default): Disabled.</description></item>
+        /// <item><description>true: enables the data stream.</description></item>
+        /// <item><description>false: disables the data stream. This is the default value.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public bool? DataStream { get; set; }
 
         /// <summary>
-        /// <para>The lifecycle policy name.</para>
+        /// <para>The name of the lifecycle policy.</para>
         /// 
         /// <b>Example:</b>
         /// <para>policy-1</para>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string IlmPolicy { get; set; }
 
         /// <summary>
-        /// <para>The index matching pattern (regular expression).</para>
+        /// <para>The regular expression for the index pattern.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("indexPatterns")]
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public List<string> IndexPatterns { get; set; }
 
         /// <summary>
-        /// <para>The index template name.</para>
+        /// <para>The name of the index template.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string IndexTemplate { get; set; }
 
         /// <summary>
-        /// <para>The priority of the cluster index template.</para>
+        /// <para>The priority of the cluster index template. A larger value indicates a higher priority.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -81,30 +81,30 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public CreateIndexTemplateRequestTemplate Template { get; set; }
         public class CreateIndexTemplateRequestTemplate : TeaModel {
             /// <summary>
-            /// <para>The aliases configuration.</para>
+            /// <para>The aliases.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;mydata\&quot;:{}}</para>
+            /// <para>{&quot;mydata&quot;:{}}</para>
             /// </summary>
             [NameInMap("aliases")]
             [Validation(Required=false)]
             public string Aliases { get; set; }
 
             /// <summary>
-            /// <para>The mappings configuration.</para>
+            /// <para>The mappings.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;properties\&quot;:{\&quot;created_at\&quot;:{\&quot;format\&quot;:\&quot;EEE MMM dd HH:mm:ss Z yyyy\&quot;,\&quot;type\&quot;:\&quot;date\&quot;},\&quot;host_name\&quot;:{\&quot;type\&quot;:\&quot;keyword\&quot;}}}</para>
+            /// <para>{&quot;properties&quot;:{&quot;created_at&quot;:{&quot;format&quot;:&quot;EEE MMM dd HH:mm:ss Z yyyy&quot;,&quot;type&quot;:&quot;date&quot;},&quot;host_name&quot;:{&quot;type&quot;:&quot;keyword&quot;}}}</para>
             /// </summary>
             [NameInMap("mappings")]
             [Validation(Required=false)]
             public string Mappings { get; set; }
 
             /// <summary>
-            /// <para>The settings configuration.</para>
+            /// <para>The settings.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;index.number_of_shards\&quot;:\&quot;1\&quot;}</para>
+            /// <para>{&quot;index.number_of_shards&quot;:&quot;1&quot;}</para>
             /// </summary>
             [NameInMap("settings")]
             [Validation(Required=false)]

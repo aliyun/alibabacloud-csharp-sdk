@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1DERFG</para>
+        /// <para>5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1D****</para>
         /// </summary>
         [NameInMap("RequestId")]
         [Validation(Required=false)]

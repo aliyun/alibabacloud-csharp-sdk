@@ -20,11 +20,11 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the cloud-managed feature for the index is disabled. Valid values:</para>
+        /// <para>Indicates whether the cloud hosting feature for the index was successfully disabled. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The feature is disabled.</para>
+        /// <item><description><para>true: Succeeded.</para>
         /// </description></item>
-        /// <item><description><para>false: The feature failed to be disabled.</para>
+        /// <item><description><para>false: Failed.</para>
         /// </description></item>
         /// </list>
         /// 

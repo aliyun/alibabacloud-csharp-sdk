@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class CreatePipelinesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5FFD9ED4-C2EC-4E89-B22B-1ACB6FE1****</para>
@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the pipeline is created. Valid values:</para>
+        /// <para>Indicates whether the pipeline was created successfully. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Created.</description></item>
-        /// <item><description>false: Failed to create.</description></item>
+        /// <item><description>true: The pipeline was created successfully.</description></item>
+        /// <item><description>false: The pipeline failed to be created.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>The zone status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ISOLATION: offline</description></item>
+        /// <item><description>ISOLATION: Offline.</description></item>
         /// <item><description>NORMAL: Normal.</description></item>
         /// </list>
         /// 

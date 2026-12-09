@@ -13,14 +13,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <para>The number of Kibana nodes.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("amount")]
         [Validation(Required=false)]
         public long? Amount { get; set; }
 
         /// <summary>
-        /// <para>The storage space of the Kibana node. Unit: GB.</para>
+        /// <para>The storage capacity of the Kibana node. Unit: GB.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

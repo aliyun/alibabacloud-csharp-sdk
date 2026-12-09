@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class CreateLogstashRequest : TeaModel {
         /// <summary>
-        /// <para>The instance name.</para>
+        /// <para>The name of the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ls-cn-abc</para>
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public CreateLogstashRequestNetworkConfig NetworkConfig { get; set; }
         public class CreateLogstashRequestNetworkConfig : TeaModel {
             /// <summary>
-            /// <para>The network type. Currently, only VPC is supported.</para>
+            /// <para>The network type. Only virtual private cloud (VPC) is supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vpc</para>
@@ -38,7 +38,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The VPC ID.</para>
+            /// <para>The ID of the VPC.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -49,7 +49,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string VpcId { get; set; }
 
             /// <summary>
-            /// <para>The zone where the instance resides.</para>
+            /// <para>The zone where the instance is deployed.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string VsArea { get; set; }
 
             /// <summary>
-            /// <para>The vSwitch ID.</para>
+            /// <para>The ID of the vSwitch.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public int? NodeAmount { get; set; }
 
         /// <summary>
-        /// <para>The configuration of data nodes.</para>
+        /// <para>The configuration of the data node.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("nodeSpec")]
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string DiskType { get; set; }
 
             /// <summary>
-            /// <para>The node specifications. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Product specifications</a>.</para>
+            /// <para>The specifications of the node. For more information, see <a href="https://help.aliyun.com/document_detail/271718.html">Instance specifications</a>.</para>
             /// <para>This parameter is required.</para>
             /// 
             /// <b>Example:</b>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public CreateLogstashRequestPaymentInfo PaymentInfo { get; set; }
         public class CreateLogstashRequestPaymentInfo : TeaModel {
             /// <summary>
-            /// <para>The auto-renewal epoch. Unit: months. This parameter is required when <b>isAutoRenew</b> is set to <b>true</b>. The valid values are the same as those on the buy page.</para>
+            /// <para>The auto-renewal duration. Unit: months. This parameter is required when <b>isAutoRenew</b> is set to <b>true</b>. The valid values are the same as those on the buy page.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public long? AutoRenewDuration { get; set; }
 
             /// <summary>
-            /// <para>The subscription duration. Valid values: 1 to 9 months, or 1 to 3 years.</para>
+            /// <para>The subscription duration. You can specify the duration in months or years. Valid values: 1 to 9 months and 1 to 3 years.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -158,8 +158,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>Specifies whether to enable auto-renewal. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>true: Enabled.</description></item>
-            /// <item><description>false: Disabled.</description></item>
+            /// <item><description>true: Yes.</description></item>
+            /// <item><description>false: No.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -172,8 +172,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The unit of the subscription duration. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Year: year</description></item>
-            /// <item><description>Month: month</description></item>
+            /// <item><description>Year</description></item>
+            /// <item><description>Month</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string ResourceGroupId { get; set; }
 
         /// <summary>
-        /// <para>The instance version. Valid values:</para>
+        /// <para>The version of the instance. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>6.7_with_X-Pack</description></item>
         /// <item><description>7.4_with_X-Pack</description></item>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Version { get; set; }
 
         /// <summary>
-        /// <para>A unique token generated by the client to guarantee the idempotency of the request. The maximum length is 64 ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5A2CFF0E-5718-45B5-9D4D-70B3FF****</para>

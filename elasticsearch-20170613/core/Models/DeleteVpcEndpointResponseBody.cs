@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the endpoint is deleted. Valid values:</para>
+        /// <para>Indicates whether the endpoint was deleted. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><para>true: The endpoint is deleted.</para>
         /// </description></item>

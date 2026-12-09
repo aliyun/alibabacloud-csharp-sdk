@@ -146,7 +146,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The Mapping configuration of the cluster.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;_doc\&quot;:{\&quot;properties\&quot;:{\&quot;user\&quot;:{\&quot;properties\&quot;:{\&quot;last\&quot;:{\&quot;type\&quot;:\&quot;text\&quot;,...}}}}}}</para>
+                /// <para>{&quot;_doc&quot;:{&quot;properties&quot;:{&quot;user&quot;:{&quot;properties&quot;:{&quot;last&quot;:{&quot;type&quot;:&quot;text&quot;,...}}}}}}</para>
                 /// </summary>
                 [NameInMap("mapping")]
                 [Validation(Required=false)]
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The Settings configuration of the cluster.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\n  \&quot;index\&quot;: {\n    \&quot;replication\&quot;: {\n}.....}}</para>
+                /// <para>{\n  &quot;index&quot;: {\n    &quot;replication&quot;: {\n}.....}}</para>
                 /// </summary>
                 [NameInMap("settings")]
                 [Validation(Required=false)]

@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the scenario-specific template configuration is modified.</para>
+        /// <para>Indicates whether the scenario-specific template configuration is updated. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The modification is successful.</description></item>
-        /// <item><description>false: The modification failed.</description></item>
+        /// <item><description>true: The configuration is updated.</description></item>
+        /// <item><description>false: The configuration fails to be updated.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

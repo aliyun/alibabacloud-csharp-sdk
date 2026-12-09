@@ -31,7 +31,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <list type="bullet">
             /// <item><description><para>true: Enabled.</para>
             /// </description></item>
-            /// <item><description><para>false: Not enabled.</para>
+            /// <item><description><para>false: Disabled.</para>
             /// </description></item>
             /// </list>
             /// <para>Default value: false.</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public bool? DataStream { get; set; }
 
             /// <summary>
-            /// <para>The life epoch Policy Name.</para>
+            /// <para>The epoch policy name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cube_default_ilm_policy</para>
@@ -91,7 +91,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The aliases.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;mydata\&quot;:{}}</para>
+                /// <para>{&quot;mydata&quot;:{}}</para>
                 /// </summary>
                 [NameInMap("aliases")]
                 [Validation(Required=false)]
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The mappings.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;properties\&quot;:{\&quot;created_at\&quot;:{\&quot;format\&quot;:\&quot;EEE MMM dd HH:mm:ss Z yyyy\&quot;,\&quot;type\&quot;:\&quot;date\&quot;},\&quot;host_name\&quot;:{\&quot;type\&quot;:\&quot;keyword\&quot;}}}</para>
+                /// <para>{&quot;properties&quot;:{&quot;created_at&quot;:{&quot;format&quot;:&quot;EEE MMM dd HH:mm:ss Z yyyy&quot;,&quot;type&quot;:&quot;date&quot;},&quot;host_name&quot;:{&quot;type&quot;:&quot;keyword&quot;}}}</para>
                 /// </summary>
                 [NameInMap("mappings")]
                 [Validation(Required=false)]
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The settings.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>{\&quot;index.refresh_interval\&quot;:\&quot;1s\&quot;}</para>
+                /// <para>{&quot;index.refresh_interval&quot;:&quot;1s&quot;}</para>
                 /// </summary>
                 [NameInMap("settings")]
                 [Validation(Required=false)]

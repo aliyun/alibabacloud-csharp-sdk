@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class InterruptElasticsearchTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code. This parameter is displayed only when an exception occurs.</para>
+        /// <para>The error code. This parameter is returned only when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>InstanceStatusNotSupportCurrentAction</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The error message. This parameter is displayed only when an exception occurs.</para>
+        /// <para>The error message. This parameter is returned only when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>The cluster is running tasks or in an error status. Try again later.</para>
@@ -42,8 +42,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>The returned result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The change is interrupted.</description></item>
-        /// <item><description>false: The change failed to be interrupted.</description></item>
+        /// <item><description>true: The modification was interrupted successfully.</description></item>
+        /// <item><description>false: The modification failed to be interrupted.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

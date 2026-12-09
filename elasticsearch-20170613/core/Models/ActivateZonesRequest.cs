@@ -10,17 +10,17 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ActivateZonesRequest : TeaModel {
         /// <summary>
-        /// <para>The request body parameters.</para>
+        /// <para>The request body.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>空</para>
+        /// <para>Empty</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]
         public string Body { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
+        /// <para>Specifies the client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain a maximum of 64 ASCII characters.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5A2CFF0E-5718-45B5-9D4D-70B3FF****</para>

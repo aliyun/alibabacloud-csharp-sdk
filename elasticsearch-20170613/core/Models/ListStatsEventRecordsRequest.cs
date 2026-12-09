@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class ListStatsEventRecordsRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be specified together with startTime and must be later than the start time.</para>
+        /// <para>The end time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be used together with startTime and must be later than the start time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4600</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string Level { get; set; }
 
         /// <summary>
-        /// <para>The start time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be specified together with endTime.</para>
+        /// <para>The start time of the statistical window. The value is a UNIX timestamp in seconds. This parameter must be used together with endTime.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

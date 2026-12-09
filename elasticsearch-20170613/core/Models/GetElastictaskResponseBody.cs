@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public List<string> TargetIndices { get; set; }
 
                 /// <summary>
-                /// <para>The Cause. Currently, only <b>crontab</b> is supported, which indicates scheduled triggering.</para>
+                /// <para>The trigger type. Currently, only <b>crontab</b> is supported, which indicates scheduled triggering.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>crontab</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public List<string> TargetIndices { get; set; }
 
                 /// <summary>
-                /// <para>The Cause. Currently, only crontab is supported, which indicates scheduled triggering.</para>
+                /// <para>The trigger type. Currently, only crontab is supported, which indicates scheduled triggering.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>crontab</para>

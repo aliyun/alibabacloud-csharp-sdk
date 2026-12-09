@@ -24,14 +24,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public ElasticDataNodeConfiguration ElasticDataNodeConfiguration { get; set; }
 
         /// <summary>
-        /// <para>The index node configuration. This parameter is supported only by AI engine instances.</para>
+        /// <para>The index node configuration. This configuration is supported only by AI engine instances.</para>
         /// </summary>
         [NameInMap("indexNodeConfiguration")]
         [Validation(Required=false)]
         public IndexNodeConfiguration IndexNodeConfiguration { get; set; }
 
         /// <summary>
-        /// <para>The edition type. Valid values:</para>
+        /// <para>The edition. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>x-pack: Commercial Edition.</description></item>
         /// <item><description>advanced: Advanced Edition.</description></item>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public NodeSpec NodeSpec { get; set; }
 
         /// <summary>
-        /// <para>The search node configuration. This parameter is supported only by AI engine instances.</para>
+        /// <para>The search node configuration. This configuration is supported only by AI engine instances.</para>
         /// </summary>
         [NameInMap("searchNodeConfiguration")]
         [Validation(Required=false)]
@@ -90,8 +90,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>The update type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>normal: In-place update.</description></item>
-        /// <item><description>blue_green: Blue-green update.</description></item>
+        /// <item><description>normal: in-place update.</description></item>
+        /// <item><description>blue_green: blue-green update.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public WarmNodeConfiguration WarmNodeConfiguration { get; set; }
 
         /// <summary>
-        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5A2CFF0E-5718-45B5-9D4D-70B3FF****</para>
@@ -119,10 +119,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to force a restart. Valid values:</para>
+        /// <para>Specifies whether to forcibly restart the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Yes.</description></item>
-        /// <item><description>false: No. This is the default value.</description></item>
+        /// <item><description>true: yes.</description></item>
+        /// <item><description>false: no. Default value.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -135,8 +135,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>The configuration change type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>upgrade: Upgrades the configuration. This is the default value.</description></item>
-        /// <item><description>downgrade: Downgrades the configuration.</description></item>
+        /// <item><description>upgrade: upgrades the configuration. Default value.</description></item>
+        /// <item><description>downgrade: downgrades the configuration.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

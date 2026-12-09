@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The mappings configuration of the index template.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>&quot;{\&quot;properties\&quot;:{\&quot;created_at\&quot;:{\&quot;format\&quot;:\&quot;EEE MMM dd HH:mm:ss Z yyyy\&quot;,\&quot;type\&quot;:\&quot;date\&quot;},\&quot;host_name\&quot;:{\&quot;type\&quot;:\&quot;keyword\&quot;}}}&quot;</para>
+                /// <para>&quot;{&quot;properties&quot;:{&quot;created_at&quot;:{&quot;format&quot;:&quot;EEE MMM dd HH:mm:ss Z yyyy&quot;,&quot;type&quot;:&quot;date&quot;},&quot;host_name&quot;:{&quot;type&quot;:&quot;keyword&quot;}}}&quot;</para>
                 /// </summary>
                 [NameInMap("mappings")]
                 [Validation(Required=false)]
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 /// <para>The settings configuration of the index template.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>&quot;{\&quot;index.number_of_shards\&quot;:\&quot;1\&quot;}&quot;</para>
+                /// <para>&quot;{&quot;index.number_of_shards&quot;:&quot;1&quot;}&quot;</para>
                 /// </summary>
                 [NameInMap("settings")]
                 [Validation(Required=false)]

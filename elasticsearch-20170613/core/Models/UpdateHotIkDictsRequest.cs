@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <para>RequestBody</para>
         /// 
         /// <b>Example:</b>
-        /// <para>请参见RequestBody中的示例</para>
+        /// <para>Refer to the example in RequestBody.</para>
         /// </summary>
         [NameInMap("body")]
         [Validation(Required=false)]

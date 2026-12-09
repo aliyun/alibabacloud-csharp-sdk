@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public DescribeAckOperatorResponseBodyResult Result { get; set; }
         public class DescribeAckOperatorResponseBodyResult : TeaModel {
             /// <summary>
-            /// <para>The Operator installation status. Valid values:</para>
+            /// <para>The installation status of the Operator. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>deployed: Installed.</description></item>
             /// <item><description>not-deploy: Not installed.</description></item>
@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The Operator version.</para>
+            /// <para>The version of the Operator.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>

@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The returned result. Valid values:</para>
+        /// <para>The result. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>true: The HTTPS protocol is disabled.</description></item>
-        /// <item><description>false: Failed to disable the HTTPS protocol.</description></item>
+        /// <item><description>false: Disabling the HTTPS protocol failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

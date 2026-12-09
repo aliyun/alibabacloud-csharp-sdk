@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string EcsInstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The ECS instance name.</para>
+        /// <para>The name of the ECS instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public int? Page { get; set; }
 
         /// <summary>
-        /// <para>The number of results per page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public int? Size { get; set; }
 
         /// <summary>
-        /// <para>The tag information of the ECS instance. Must include the tag key (tagKey) and tag value (tagValue).</para>
+        /// <para>The tags of the ECS instances. Each tag must include a tag key (tagKey) and a tag value (tagValue).</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;tagKey&quot;:&quot;abc&quot;,&quot;tagValue&quot;:&quot;xyz&quot;}]</para>

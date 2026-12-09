@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The list of custom user plugins submitted for installation.</para>
+        /// <para>The list of user-defined custom plugins submitted for installation.</para>
         /// </summary>
         [NameInMap("Result")]
         [Validation(Required=false)]

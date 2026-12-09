@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>Specifies whether to display only managed indexes. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: Only managed indexes are displayed.</para>
+        /// <item><description><para>true: Displays only managed indexes.</para>
         /// </description></item>
-        /// <item><description><para>false (default): All indexes are displayed.</para>
+        /// <item><description><para>false: Displays all indexes. This is the default value.</para>
         /// </description></item>
         /// </list>
         /// 
@@ -26,7 +26,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public bool? IsManaged { get; set; }
 
         /// <summary>
-        /// <para>The data stream name.</para>
+        /// <para>The name of the data stream.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Log1</para>

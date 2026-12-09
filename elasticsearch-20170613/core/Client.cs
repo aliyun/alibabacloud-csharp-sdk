@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "elasticsearch";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("elasticsearch", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -39,7 +42,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes an offline zone. This operation is valid only for multi-zone instances.</para>
+        /// <para>Restores offline zones. This operation is valid only for multi-zone instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -86,7 +89,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes an offline zone. This operation is valid only for multi-zone instances.</para>
+        /// <para>Restores offline zones. This operation is valid only for multi-zone instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -133,7 +136,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes an offline zone. This operation is valid only for multi-zone instances.</para>
+        /// <para>Restores offline zones. This operation is valid only for multi-zone instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -152,7 +155,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes an offline zone. This operation is valid only for multi-zone instances.</para>
+        /// <para>Restores offline zones. This operation is valid only for multi-zone instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -171,7 +174,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures network connectivity to establish a connection between different instances.</para>
+        /// <para>Configures network connectivity between different instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -218,7 +221,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures network connectivity to establish a connection between different instances.</para>
+        /// <para>Configures network connectivity between different instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -265,7 +268,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures network connectivity to establish a connection between different instances.</para>
+        /// <para>Configures network connectivity between different instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -284,7 +287,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Configures network connectivity to establish a connection between different instances.</para>
+        /// <para>Configures network connectivity between different instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -303,7 +306,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reference repository when setting up a cross-cluster OSS repository.</para>
+        /// <para>Creates a reference repository when configuring a cross-cluster OSS repository.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -344,7 +347,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reference repository when setting up a cross-cluster OSS repository.</para>
+        /// <para>Creates a reference repository when configuring a cross-cluster OSS repository.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -385,7 +388,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reference repository when setting up a cross-cluster OSS repository.</para>
+        /// <para>Creates a reference repository when configuring a cross-cluster OSS repository.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -404,7 +407,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a reference repository when setting up a cross-cluster OSS repository.</para>
+        /// <para>Creates a reference repository when configuring a cross-cluster OSS repository.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -423,7 +426,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recovers a frozen Elasticsearch instance that was released.</para>
+        /// <para>Restores an Elasticsearch instance that was frozen after release.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -469,7 +472,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recovers a frozen Elasticsearch instance that was released.</para>
+        /// <para>Restores an Elasticsearch instance that was frozen after release.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -515,7 +518,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recovers a frozen Elasticsearch instance that was released.</para>
+        /// <para>Restores an Elasticsearch instance that was frozen after release.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -534,7 +537,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recovers a frozen Elasticsearch instance that was released.</para>
+        /// <para>Restores an Elasticsearch instance that was frozen after release.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -553,7 +556,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a frozen Logstash instance that was released.</para>
+        /// <para>Resumes a Logstash instance that was frozen after release.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -599,7 +602,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a frozen Logstash instance that was released.</para>
+        /// <para>Resumes a Logstash instance that was frozen after release.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -645,7 +648,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a frozen Logstash instance that was released.</para>
+        /// <para>Resumes a Logstash instance that was frozen after release.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -664,7 +667,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Resumes a frozen Logstash instance that was released.</para>
+        /// <para>Resumes a Logstash instance that was frozen after release.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -821,7 +824,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recommends the optimal cluster capacity planning configuration based on business scenarios, QPS, and log generation volume.</para>
+        /// <para>Recommends the optimal configuration for cluster capacity planning based on business scenarios, QPS, and log generation volume.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -879,7 +882,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recommends the optimal cluster capacity planning configuration based on business scenarios, QPS, and log generation volume.</para>
+        /// <para>Recommends the optimal configuration for cluster capacity planning based on business scenarios, QPS, and log generation volume.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -937,7 +940,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recommends the optimal cluster capacity planning configuration based on business scenarios, QPS, and log generation volume.</para>
+        /// <para>Recommends the optimal configuration for cluster capacity planning based on business scenarios, QPS, and log generation volume.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -956,7 +959,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Recommends the optimal cluster capacity planning configuration based on business scenarios, QPS, and log generation volume.</para>
+        /// <para>Recommends the optimal configuration for cluster capacity planning based on business scenarios, QPS, and log generation volume.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1113,7 +1116,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the HTTPS protocol for a cluster.</para>
+        /// <para>Disables the HTTPS protocol for the cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1159,7 +1162,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the HTTPS protocol for a cluster.</para>
+        /// <para>Disables the HTTPS protocol for the cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1205,7 +1208,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the HTTPS protocol for a cluster.</para>
+        /// <para>Disables the HTTPS protocol for the cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1224,7 +1227,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the HTTPS protocol for a cluster.</para>
+        /// <para>Disables the HTTPS protocol for the cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1243,7 +1246,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the cloud-managed feature for a specified index in an Indexing Service cluster. This operation is irreversible. After the feature is disabled, it cannot be enabled again.</para>
+        /// <para>Disables the cloud hosting feature for an index in an Indexing Service cluster. This operation is irreversible and the feature cannot be re-enabled once disabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1289,7 +1292,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the cloud-managed feature for a specified index in an Indexing Service cluster. This operation is irreversible. After the feature is disabled, it cannot be enabled again.</para>
+        /// <para>Disables the cloud hosting feature for an index in an Indexing Service cluster. This operation is irreversible and the feature cannot be re-enabled once disabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1335,7 +1338,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the cloud-managed feature for a specified index in an Indexing Service cluster. This operation is irreversible. After the feature is disabled, it cannot be enabled again.</para>
+        /// <para>Disables the cloud hosting feature for an index in an Indexing Service cluster. This operation is irreversible and the feature cannot be re-enabled once disabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1354,7 +1357,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables the cloud-managed feature for a specified index in an Indexing Service cluster. This operation is irreversible. After the feature is disabled, it cannot be enabled again.</para>
+        /// <para>Disables the cloud hosting feature for an index in an Indexing Service cluster. This operation is irreversible and the feature cannot be re-enabled once disabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1576,7 +1579,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1631,7 +1634,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1686,7 +1689,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -1710,7 +1713,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2021,7 +2024,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a cluster index template that can be used for component-based index template settings.</para>
+        /// <para>Creates a cluster index template for component-based configuration of index templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2093,7 +2096,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a cluster index template that can be used for component-based index template settings.</para>
+        /// <para>Creates a cluster index template for component-based configuration of index templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2165,7 +2168,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a cluster index template that can be used for component-based index template settings.</para>
+        /// <para>Creates a cluster index template for component-based configuration of index templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2184,7 +2187,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a cluster index template that can be used for component-based index template settings.</para>
+        /// <para>Creates a cluster index template for component-based configuration of index templates.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -2208,10 +2211,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, note the following:</para>
+        /// <para>Before you call this operation, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Make sure that you are familiar with the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing overview</a>.</ph></description></item>
-        /// <item><description>To create an instance, complete real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
+        /// <item><description>Make sure that you fully understand the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing</a>.</ph></description></item>
+        /// <item><description>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
         /// </list>
         /// </description>
         /// 
@@ -2297,10 +2300,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, note the following:</para>
+        /// <para>Before you call this operation, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Make sure that you are familiar with the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing overview</a>.</ph></description></item>
-        /// <item><description>To create an instance, complete real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
+        /// <item><description>Make sure that you fully understand the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing</a>.</ph></description></item>
+        /// <item><description>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
         /// </list>
         /// </description>
         /// 
@@ -2386,10 +2389,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, note the following:</para>
+        /// <para>Before you call this operation, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Make sure that you are familiar with the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing overview</a>.</ph></description></item>
-        /// <item><description>To create an instance, complete real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
+        /// <item><description>Make sure that you fully understand the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing</a>.</ph></description></item>
+        /// <item><description>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
         /// </list>
         /// </description>
         /// 
@@ -2414,10 +2417,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, note the following:</para>
+        /// <para>Before you call this operation, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Make sure that you are familiar with the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing overview</a>.</ph></description></item>
-        /// <item><description>To create an instance, complete real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
+        /// <item><description>Make sure that you fully understand the billing methods and pricing of Logstash. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/260882.html">Billing</a>.</ph></description></item>
+        /// <item><description>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
         /// </list>
         /// </description>
         /// 
@@ -2714,7 +2717,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about this API, see <a href="https://help.aliyun.com/document_detail/279559.html">Configure private network connectivity for an instance</a>.</para>
+        /// <para>For more information about this API, see <a href="https://help.aliyun.com/document_detail/279559.html">Configure a private connection for an instance</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2779,7 +2782,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about this API, see <a href="https://help.aliyun.com/document_detail/279559.html">Configure private network connectivity for an instance</a>.</para>
+        /// <para>For more information about this API, see <a href="https://help.aliyun.com/document_detail/279559.html">Configure a private connection for an instance</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2844,7 +2847,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about this API, see <a href="https://help.aliyun.com/document_detail/279559.html">Configure private network connectivity for an instance</a>.</para>
+        /// <para>For more information about this API, see <a href="https://help.aliyun.com/document_detail/279559.html">Configure a private connection for an instance</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2868,7 +2871,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about this API, see <a href="https://help.aliyun.com/document_detail/279559.html">Configure private network connectivity for an instance</a>.</para>
+        /// <para>For more information about this API, see <a href="https://help.aliyun.com/document_detail/279559.html">Configure a private connection for an instance</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3149,12 +3152,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a composite index template from an Elasticsearch instance.</para>
+        /// <para>Deletes a composable index template for Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Implement massive data storage through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -3190,12 +3193,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a composite index template from an Elasticsearch instance.</para>
+        /// <para>Deletes a composable index template for Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Implement massive data storage through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -3231,12 +3234,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a composite index template from an Elasticsearch instance.</para>
+        /// <para>Deletes a composable index template for Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Implement massive data storage through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <returns>
@@ -3251,12 +3254,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a composite index template from an Elasticsearch instance.</para>
+        /// <para>Deletes a composable index template for Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Implement massive data storage through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <returns>
@@ -3416,7 +3419,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Deleting a data stream also deletes its backing indexes. Proceed with caution.- To delete an index template that has associated data streams, delete the associated data streams first. On the data stream list page, view the data stream details to find the index template that the data stream matches.</description></item>
+        /// <item><description>Deleting a data stream also deletes its corresponding backing indexes. Proceed with caution. - If an index template has associated data streams, you must delete the associated data streams before you can delete the index template. On the Data Streams page, view the data stream details to find the matching index template.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -3471,7 +3474,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Deleting a data stream also deletes its backing indexes. Proceed with caution.- To delete an index template that has associated data streams, delete the associated data streams first. On the data stream list page, view the data stream details to find the index template that the data stream matches.</description></item>
+        /// <item><description>Deleting a data stream also deletes its corresponding backing indexes. Proceed with caution. - If an index template has associated data streams, you must delete the associated data streams before you can delete the index template. On the Data Streams page, view the data stream details to find the matching index template.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -3526,7 +3529,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Deleting a data stream also deletes its backing indexes. Proceed with caution.- To delete an index template that has associated data streams, delete the associated data streams first. On the data stream list page, view the data stream details to find the index template that the data stream matches.</description></item>
+        /// <item><description>Deleting a data stream also deletes its corresponding backing indexes. Proceed with caution. - If an index template has associated data streams, you must delete the associated data streams before you can delete the index template. On the Data Streams page, view the data stream details to find the matching index template.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -3554,7 +3557,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <description>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>Deleting a data stream also deletes its backing indexes. Proceed with caution.- To delete an index template that has associated data streams, delete the associated data streams first. On the data stream list page, view the data stream details to find the index template that the data stream matches.</description></item>
+        /// <item><description>Deleting a data stream also deletes its corresponding backing indexes. Proceed with caution. - If an index template has associated data streams, you must delete the associated data streams before you can delete the index template. On the Data Streams page, view the data stream details to find the matching index template.</description></item>
         /// </list>
         /// </remarks>
         /// </description>
@@ -4557,7 +4560,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a cross-cluster OSS reference repository from an instance.</para>
+        /// <para>Deletes a cross-cluster OSS reference repository for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4607,7 +4610,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a cross-cluster OSS reference repository from an instance.</para>
+        /// <para>Deletes a cross-cluster OSS reference repository for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4657,7 +4660,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a cross-cluster OSS reference repository from an instance.</para>
+        /// <para>Deletes a cross-cluster OSS reference repository for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4676,7 +4679,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes a cross-cluster OSS reference repository from an instance.</para>
+        /// <para>Deletes a cross-cluster OSS reference repository for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4695,7 +4698,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls DeleteVpcEndpoint to delete an endpoint in the service VPC.</para>
+        /// <para>Deletes an endpoint in the service VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4741,7 +4744,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls DeleteVpcEndpoint to delete an endpoint in the service VPC.</para>
+        /// <para>Deletes an endpoint in the service VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4787,7 +4790,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls DeleteVpcEndpoint to delete an endpoint in the service VPC.</para>
+        /// <para>Deletes an endpoint in the service VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4806,7 +4809,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls DeleteVpcEndpoint to delete an endpoint in the service VPC.</para>
+        /// <para>Deletes an endpoint in the service VPC.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4825,13 +4828,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</para>
+        /// <para>Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4868,13 +4871,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</para>
+        /// <para>Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4911,13 +4914,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</para>
+        /// <para>Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -4933,13 +4936,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the DescribeAckOperator operation to query the Elasticsearch Operator information installed on a specified Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Queries the information about the Elasticsearch Operator installed on a specified Container Service for Kubernetes (ACK) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installing a collector on an ACK cluster, call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</para>
+        /// <para>Before installing a collector on an ACK cluster, you can call this operation to check the installation status of the Elasticsearch Operator on the target cluster.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -5057,12 +5060,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a composable index template in Elasticsearch.</para>
+        /// <para>Queries the details of an Elasticsearch composable template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Use OpenStore to store massive amounts of data</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -5098,12 +5101,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a composable index template in Elasticsearch.</para>
+        /// <para>Queries the details of an Elasticsearch composable template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Use OpenStore to store massive amounts of data</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="headers">
@@ -5139,12 +5142,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a composable index template in Elasticsearch.</para>
+        /// <para>Queries the details of an Elasticsearch composable template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Use OpenStore to store massive amounts of data</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <returns>
@@ -5159,12 +5162,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of a composable index template in Elasticsearch.</para>
+        /// <para>Queries the details of an Elasticsearch composable template.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Use OpenStore to store massive amounts of data</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <returns>
@@ -5671,7 +5674,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dynamic metrics of a cluster.</para>
+        /// <para>Retrieves dynamic cluster metrics.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -5707,7 +5710,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dynamic metrics of a cluster.</para>
+        /// <para>Retrieves dynamic cluster metrics.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -5743,7 +5746,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dynamic metrics of a cluster.</para>
+        /// <para>Retrieves dynamic cluster metrics.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -5758,7 +5761,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the dynamic metrics of a cluster.</para>
+        /// <para>Retrieves dynamic cluster metrics.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -7353,14 +7356,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the EnableKibanaPvlNetwork operation to enable private network access for Kibana.</para>
+        /// <para>Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>This API operation is supported only for cloud-native instances. For legacy architecture instances, use the TriggerNetwork method.</description></item>
-        /// <item><description>The Kibana specifications must be greater than 1 vCPU and 2 GB of memory.</description></item>
+        /// <item><description>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7429,14 +7431,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the EnableKibanaPvlNetwork operation to enable private network access for Kibana.</para>
+        /// <para>Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>This API operation is supported only for cloud-native instances. For legacy architecture instances, use the TriggerNetwork method.</description></item>
-        /// <item><description>The Kibana specifications must be greater than 1 vCPU and 2 GB of memory.</description></item>
+        /// <item><description>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7505,14 +7506,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the EnableKibanaPvlNetwork operation to enable private network access for Kibana.</para>
+        /// <para>Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>This API operation is supported only for cloud-native instances. For legacy architecture instances, use the TriggerNetwork method.</description></item>
-        /// <item><description>The Kibana specifications must be greater than 1 vCPU and 2 GB of memory.</description></item>
+        /// <item><description>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -7532,14 +7532,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes the EnableKibanaPvlNetwork operation to enable private network access for Kibana.</para>
+        /// <para>Invokes EnableKibanaPvlNetwork to enable private network access for Kibana.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>This API operation is supported only for cloud-native instances. For legacy architecture instances, use the TriggerNetwork method.</description></item>
-        /// <item><description>The Kibana specifications must be greater than 1 vCPU and 2 GB of memory.</description></item>
+        /// <item><description>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method. 2. The Kibana specifications must be greater than 1 vCPU and 2 GiB.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -8199,7 +8198,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of Grafana alerts.</para>
+        /// <para>Retrieves a list of Grafana alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8245,7 +8244,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of Grafana alerts.</para>
+        /// <para>Retrieves a list of Grafana alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8291,7 +8290,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of Grafana alerts.</para>
+        /// <para>Retrieves a list of Grafana alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8310,7 +8309,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of Grafana alerts.</para>
+        /// <para>Retrieves a list of Grafana alerts.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9171,7 +9170,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the nodes that are available for data migration based on the specified node type and count.</para>
+        /// <para>Retrieves the nodes available for data migration based on the specified node type and count.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9221,7 +9220,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the nodes that are available for data migration based on the specified node type and count.</para>
+        /// <para>Retrieves the nodes available for data migration based on the specified node type and count.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9271,7 +9270,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the nodes that are available for data migration based on the specified node type and count.</para>
+        /// <para>Retrieves the nodes available for data migration based on the specified node type and count.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9290,7 +9289,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the nodes that are available for data migration based on the specified node type and count.</para>
+        /// <para>Retrieves the nodes available for data migration based on the specified node type and count.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9309,7 +9308,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.</para>
+        /// <para>Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9355,7 +9354,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.</para>
+        /// <para>Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9401,7 +9400,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.</para>
+        /// <para>Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9420,7 +9419,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Continues the canary release by restarting the remaining nodes of an Elasticsearch instance after the canary release is complete.</para>
+        /// <para>Resumes the restart of the remaining nodes of an Elasticsearch instance after a canary restart is completed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9767,7 +9766,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.</para>
+        /// <para>Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -9821,7 +9820,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.</para>
+        /// <para>Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -9875,7 +9874,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.</para>
+        /// <para>Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -9901,7 +9900,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before installing a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the destination cluster.</para>
+        /// <para>Before you install a collector on an ACK cluster, you must call this operation to install the Elasticsearch Operator on the target cluster.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -10341,19 +10340,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs custom user plugins that have been uploaded to the Elasticsearch console.</para>
+        /// <para>Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
-        /// To install custom plugins, follow these steps:</para>
+        /// <para>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+        /// To install a custom plugin, follow these steps:</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description>Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.</description></item>
         /// <item><description>Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.</description></item>
-        /// <item><description>Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</description></item>
+        /// <item><description>Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10401,19 +10400,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs custom user plugins that have been uploaded to the Elasticsearch console.</para>
+        /// <para>Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
-        /// To install custom plugins, follow these steps:</para>
+        /// <para>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+        /// To install a custom plugin, follow these steps:</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description>Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.</description></item>
         /// <item><description>Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.</description></item>
-        /// <item><description>Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</description></item>
+        /// <item><description>Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10461,19 +10460,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs custom user plugins that have been uploaded to the Elasticsearch console.</para>
+        /// <para>Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
-        /// To install custom plugins, follow these steps:</para>
+        /// <para>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+        /// To install a custom plugin, follow these steps:</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description>Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.</description></item>
         /// <item><description>Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.</description></item>
-        /// <item><description>Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</description></item>
+        /// <item><description>Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10493,19 +10492,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Installs custom user plugins that have been uploaded to the Elasticsearch console.</para>
+        /// <para>Installs user-defined custom plugins that have been uploaded to the Elasticsearch console.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. Instances with the V3 architecture are not affected. If you urgently need to use this feature, submit a ticket.
-        /// To install custom plugins, follow these steps:</para>
+        /// <para>For instances with the basic management and control (v2) architecture, the custom plugin installation feature is suspended. V3 architecture instances are not affected. If you urgently need to use this feature, submit a ticket to contact us.
+        /// To install a custom plugin, follow these steps:</para>
         /// </remarks>
         /// <list type="bullet">
         /// <item><description>Step 1: Call the PluginAnalysis operation to upload the plugin stored in OSS to the custom plugin repository. The plugin is then in the pending installation state.</description></item>
         /// <item><description>Step 2: Call the ListUserPlugin operation to view the information about the plugins pending installation.</description></item>
-        /// <item><description>Step 3: Call the InstallUserPlugins operation to install the custom plugins. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</description></item>
+        /// <item><description>Step 3: Call the InstallUserPlugins operation to install the custom plugin. For the required input parameters of this operation, refer to the response of the ListUserPlugin operation.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10525,7 +10524,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Interrupts an instance change task. This operation is valid only for instances in the active state. After the interruption, the instance enters the suspended state.</para>
+        /// <para>Interrupts the instance modification task. This operation is applicable only to instances in the effective state. After the interruption, the instance enters the suspended state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10571,7 +10570,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Interrupts an instance change task. This operation is valid only for instances in the active state. After the interruption, the instance enters the suspended state.</para>
+        /// <para>Interrupts the instance modification task. This operation is applicable only to instances in the effective state. After the interruption, the instance enters the suspended state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10617,7 +10616,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Interrupts an instance change task. This operation is valid only for instances in the active state. After the interruption, the instance enters the suspended state.</para>
+        /// <para>Interrupts the instance modification task. This operation is applicable only to instances in the effective state. After the interruption, the instance enters the suspended state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10636,7 +10635,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Interrupts an instance change task. This operation is valid only for instances in the active state. After the interruption, the instance enters the suspended state.</para>
+        /// <para>Interrupts the instance modification task. This operation is applicable only to instances in the effective state. After the interruption, the instance enters the suspended state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10655,7 +10654,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After the interruption, the instance enters the suspended state.</para>
+        /// <para>Suspends an instance modification task. After the task is suspended, the instance enters the suspended state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10701,7 +10700,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After the interruption, the instance enters the suspended state.</para>
+        /// <para>Suspends an instance modification task. After the task is suspended, the instance enters the suspended state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10747,7 +10746,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After the interruption, the instance enters the suspended state.</para>
+        /// <para>Suspends an instance modification task. After the task is suspended, the instance enters the suspended state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10766,7 +10765,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>After the interruption, the instance enters the suspended state.</para>
+        /// <para>Suspends an instance modification task. After the task is suspended, the instance enters the suspended state.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10785,7 +10784,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the Alibaba Cloud Elasticsearch Agent service based on the JSON-RPC 2.0 protocol. Supports creating and managing Agent sessions, sending messages and receiving SSE streaming responses, resuming from breakpoints, canceling in-progress tasks, and handling human-in-the-loop (HITL) interactions initiated by the Agent. Currently available only in the Shanghai region.</para>
+        /// <para>Invokes the Alibaba Cloud Elasticsearch Agent service based on the JSON-RPC 2.0 protocol. It supports creating and managing agent sessions, sending messages and receiving Server-Sent Events (SSE) streaming responses, resuming connections from breakpoints, canceling running tasks, and handling human-in-the-loop (HITL) interactions initiated by the agent. This service is currently available only in the China (Shanghai) region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10831,7 +10830,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the Alibaba Cloud Elasticsearch Agent service based on the JSON-RPC 2.0 protocol. Supports creating and managing Agent sessions, sending messages and receiving SSE streaming responses, resuming from breakpoints, canceling in-progress tasks, and handling human-in-the-loop (HITL) interactions initiated by the Agent. Currently available only in the Shanghai region.</para>
+        /// <para>Invokes the Alibaba Cloud Elasticsearch Agent service based on the JSON-RPC 2.0 protocol. It supports creating and managing agent sessions, sending messages and receiving Server-Sent Events (SSE) streaming responses, resuming connections from breakpoints, canceling running tasks, and handling human-in-the-loop (HITL) interactions initiated by the agent. This service is currently available only in the China (Shanghai) region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10877,7 +10876,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the Alibaba Cloud Elasticsearch Agent service based on the JSON-RPC 2.0 protocol. Supports creating and managing Agent sessions, sending messages and receiving SSE streaming responses, resuming from breakpoints, canceling in-progress tasks, and handling human-in-the-loop (HITL) interactions initiated by the Agent. Currently available only in the Shanghai region.</para>
+        /// <para>Invokes the Alibaba Cloud Elasticsearch Agent service based on the JSON-RPC 2.0 protocol. It supports creating and managing agent sessions, sending messages and receiving Server-Sent Events (SSE) streaming responses, resuming connections from breakpoints, canceling running tasks, and handling human-in-the-loop (HITL) interactions initiated by the agent. This service is currently available only in the China (Shanghai) region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10896,7 +10895,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Calls the Alibaba Cloud Elasticsearch Agent service based on the JSON-RPC 2.0 protocol. Supports creating and managing Agent sessions, sending messages and receiving SSE streaming responses, resuming from breakpoints, canceling in-progress tasks, and handling human-in-the-loop (HITL) interactions initiated by the Agent. Currently available only in the Shanghai region.</para>
+        /// <para>Invokes the Alibaba Cloud Elasticsearch Agent service based on the JSON-RPC 2.0 protocol. It supports creating and managing agent sessions, sending messages and receiving Server-Sent Events (SSE) streaming responses, resuming connections from breakpoints, canceling running tasks, and handling human-in-the-loop (HITL) interactions initiated by the agent. This service is currently available only in the China (Shanghai) region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10915,12 +10914,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.</para>
+        /// <para>Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.</para>
+        /// <para>For RAM user authorization, refer to the following example and replace the region and account information as needed.</para>
         /// <pre><c>{
         ///     &quot;Version&quot;: &quot;1&quot;,
         ///     &quot;Statement&quot;: [
@@ -10995,12 +10994,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.</para>
+        /// <para>Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.</para>
+        /// <para>For RAM user authorization, refer to the following example and replace the region and account information as needed.</para>
         /// <pre><c>{
         ///     &quot;Version&quot;: &quot;1&quot;,
         ///     &quot;Statement&quot;: [
@@ -11075,12 +11074,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.</para>
+        /// <para>Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.</para>
+        /// <para>For RAM user authorization, refer to the following example and replace the region and account information as needed.</para>
         /// <pre><c>{
         ///     &quot;Version&quot;: &quot;1&quot;,
         ///     &quot;Statement&quot;: [
@@ -11115,12 +11114,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uses a registered managed credential to proxy access to the native ES API. The accessible scope is determined by the permissions of the credential on the ES side. When calling this operation through a RAM user with a managed credential, the caller must have both the permission for this operation and the elasticsearch:UseCredential permission for the credential being used.</para>
+        /// <para>Proxies access to native Elasticsearch APIs by using registered managed credentials. The accessible scope is determined by the permissions of the credential in Elasticsearch. Additionally, when a RAM user calls this API operation by using a managed credential, the caller must have the permissions on this API operation and the elasticsearch:UseCredential permission on the credential.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Refer to the following example for RAM user authorization. Replace the region, account, and other information as needed.</para>
+        /// <para>For RAM user authorization, refer to the following example and replace the region and account information as needed.</para>
         /// <pre><c>{
         ///     &quot;Version&quot;: &quot;1&quot;,
         ///     &quot;Statement&quot;: [
@@ -11301,12 +11300,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not recommended and will be taken offline soon.</para>
+        /// <para>This operation is deprecated and will be retired soon.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11356,12 +11355,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not recommended and will be taken offline soon.</para>
+        /// <para>This operation is deprecated and will be retired soon.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11411,12 +11410,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not recommended and will be taken offline soon.</para>
+        /// <para>This operation is deprecated and will be retired soon.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11435,12 +11434,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all namespaces of a specified Container Service for Kubernetes (ACK) cluster.</para>
+        /// <para>Queries all namespaces in a specified Container Service for Kubernetes (ACK) cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is not recommended and will be taken offline soon.</para>
+        /// <para>This operation is deprecated and will be retired soon.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12177,12 +12176,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of composable templates for an Elasticsearch instance.</para>
+        /// <para>Retrieves the list of composable templates in Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12236,12 +12235,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of composable templates for an Elasticsearch instance.</para>
+        /// <para>Retrieves the list of composable templates in Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12295,12 +12294,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of composable templates for an Elasticsearch instance.</para>
+        /// <para>Retrieves the list of composable templates in Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12319,12 +12318,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of composable templates for an Elasticsearch instance.</para>
+        /// <para>Retrieves the list of composable templates in Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12343,7 +12342,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of instances that have established private network peering with the current instance.</para>
+        /// <para>Retrieves a list of instances that have established network connectivity with the current instance.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -12379,7 +12378,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of instances that have established private network peering with the current instance.</para>
+        /// <para>Retrieves a list of instances that have established network connectivity with the current instance.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -12415,7 +12414,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of instances that have established private network peering with the current instance.</para>
+        /// <para>Retrieves a list of instances that have established network connectivity with the current instance.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -12430,7 +12429,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of instances that have established private network peering with the current instance.</para>
+        /// <para>Retrieves a list of instances that have established network connectivity with the current instance.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -12445,7 +12444,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of index data streams in an Elasticsearch cluster.</para>
+        /// <para>Queries the list of data streams in an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12495,7 +12494,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of index data streams in an Elasticsearch cluster.</para>
+        /// <para>Queries the list of data streams in an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12545,7 +12544,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of index data streams in an Elasticsearch cluster.</para>
+        /// <para>Queries the list of data streams in an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12564,7 +12563,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of index data streams in an Elasticsearch cluster.</para>
+        /// <para>Queries the list of data streams in an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12831,12 +12830,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical index templates.</para>
+        /// <para>Queries historical index templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Implement massive data storage by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12890,12 +12889,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical index templates.</para>
+        /// <para>Queries historical index templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Implement massive data storage by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12949,12 +12948,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical index templates.</para>
+        /// <para>Queries historical index templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Implement massive data storage by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12973,12 +12972,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of historical index templates.</para>
+        /// <para>Queries historical index templates.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Implement massive data storage by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12997,7 +12996,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the diagnostic indexes from the intelligent O&amp;M module for a specified instance.</para>
+        /// <para>Retrieves the diagnostic indexes for health diagnosis in the intelligent O&amp;M module of a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13043,7 +13042,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the diagnostic indexes from the intelligent O&amp;M module for a specified instance.</para>
+        /// <para>Retrieves the diagnostic indexes for health diagnosis in the intelligent O&amp;M module of a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13089,7 +13088,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the diagnostic indexes from the intelligent O&amp;M module for a specified instance.</para>
+        /// <para>Retrieves the diagnostic indexes for health diagnosis in the intelligent O&amp;M module of a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13108,7 +13107,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the diagnostic indexes from the intelligent O&amp;M module for a specified instance.</para>
+        /// <para>Retrieves the diagnostic indexes for health diagnosis in the intelligent O&amp;M module of a specified instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13127,7 +13126,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical reports of intelligent O&amp;M.</para>
+        /// <para>Retrieves the historical reports of intelligent O&amp;M.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13197,7 +13196,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical reports of intelligent O&amp;M.</para>
+        /// <para>Retrieves the historical reports of intelligent O&amp;M.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13267,7 +13266,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical reports of intelligent O&amp;M.</para>
+        /// <para>Retrieves the historical reports of intelligent O&amp;M.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13286,7 +13285,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves historical reports of intelligent O&amp;M.</para>
+        /// <para>Retrieves the historical reports of intelligent O&amp;M.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14273,7 +14272,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the extension file configuration of a Logstash instance.</para>
+        /// <para>Retrieves the extension file configurations for a Logstash instance.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -14309,7 +14308,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the extension file configuration of a Logstash instance.</para>
+        /// <para>Retrieves the extension file configurations for a Logstash instance.</para>
         /// </summary>
         /// 
         /// <param name="headers">
@@ -14345,7 +14344,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the extension file configuration of a Logstash instance.</para>
+        /// <para>Retrieves the extension file configurations for a Logstash instance.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -14360,7 +14359,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the extension file configuration of a Logstash instance.</para>
+        /// <para>Retrieves the extension file configurations for a Logstash instance.</para>
         /// </summary>
         /// 
         /// <returns>
@@ -14651,7 +14650,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Elasticsearch instances.</para>
+        /// <para>Retrieves a list of Elasticsearch instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14741,7 +14740,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Elasticsearch instances.</para>
+        /// <para>Retrieves a list of Elasticsearch instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14831,7 +14830,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Elasticsearch instances.</para>
+        /// <para>Retrieves a list of Elasticsearch instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14850,7 +14849,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Elasticsearch instances.</para>
+        /// <para>Retrieves a list of Elasticsearch instances.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14869,7 +14868,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of hardware O&amp;M events triggered for an Elasticsearch cluster.</para>
+        /// <para>Queries the hardware O&amp;M events triggered by an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -14978,7 +14977,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of hardware O&amp;M events triggered for an Elasticsearch cluster.</para>
+        /// <para>Queries the hardware O&amp;M events triggered by an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -15087,7 +15086,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of hardware O&amp;M events triggered for an Elasticsearch cluster.</para>
+        /// <para>Queries the hardware O&amp;M events triggered by an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15106,7 +15105,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of hardware O&amp;M events triggered for an Elasticsearch cluster.</para>
+        /// <para>Queries the hardware O&amp;M events triggered by an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15125,12 +15124,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of indices in a cluster.</para>
+        /// <para>Retrieves the list of indexes in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API</a>.</para>
+        /// <para>The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API
+        /// </a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15196,12 +15196,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of indices in a cluster.</para>
+        /// <para>Retrieves the list of indexes in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API</a>.</para>
+        /// <para>The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API
+        /// </a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15267,12 +15268,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of indices in a cluster.</para>
+        /// <para>Retrieves the list of indexes in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API</a>.</para>
+        /// <para>The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API
+        /// </a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15291,12 +15293,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of indices in a cluster.</para>
+        /// <para>Retrieves the list of indexes in a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>The ListInstanceIndices operation applies only to Elasticsearch instances with the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API</a>.</para>
+        /// <para>The ListInstanceIndices operation applies only to Elasticsearch instances that have the indexing service enabled. Query index information by using the Elasticsearch API. For more information, see <a href="https://www.elastic.co/guide/en/elasticsearch/reference/current/cat-indices.html">cat indices API
+        /// </a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -15453,7 +15456,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.</para>
+        /// <para>Queries the details of Kibana private network access.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15494,7 +15497,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.</para>
+        /// <para>Queries the details of Kibana private network access.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15535,7 +15538,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.</para>
+        /// <para>Queries the details of Kibana private network access.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -15555,7 +15558,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Invokes ListKibanaPvlNetwork to query the details of Kibana private network access.</para>
+        /// <para>Queries the details of Kibana private network access.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -16077,7 +16080,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the machine status under a search collector.</para>
+        /// <para>Queries the list of historical reports for intelligent O&amp;M.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16139,7 +16142,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the machine status under a search collector.</para>
+        /// <para>Queries the list of historical reports for intelligent O&amp;M.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16201,7 +16204,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the machine status under a search collector.</para>
+        /// <para>Queries the list of historical reports for intelligent O&amp;M.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16220,7 +16223,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the machine status under a search collector.</para>
+        /// <para>Queries the list of historical reports for intelligent O&amp;M.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16385,13 +16388,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of pipeline IDs for a Logstash instance.</para>
+        /// <para>Retrieves a list of pipeline IDs for a Logstash instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console for some regions.</para>
+        /// <para>Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -16433,13 +16436,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of pipeline IDs for a Logstash instance.</para>
+        /// <para>Retrieves a list of pipeline IDs for a Logstash instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console for some regions.</para>
+        /// <para>Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -16481,13 +16484,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of pipeline IDs for a Logstash instance.</para>
+        /// <para>Retrieves a list of pipeline IDs for a Logstash instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console for some regions.</para>
+        /// <para>Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -16507,13 +16510,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves the list of pipeline IDs for a Logstash instance.</para>
+        /// <para>Retrieves a list of pipeline IDs for a Logstash instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Pipeline management is divided into configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the console for some regions.</para>
+        /// <para>Pipeline management includes configuration file management and Kibana pipeline management. Kibana pipeline management is not available in the consoles of some regions.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -17117,7 +17120,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Aggregates event records.</para>
+        /// <para>Retrieves event statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17179,7 +17182,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Aggregates event records.</para>
+        /// <para>Retrieves event statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17241,7 +17244,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Aggregates event records.</para>
+        /// <para>Retrieves event statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17260,7 +17263,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Aggregates event records.</para>
+        /// <para>Retrieves event statistics.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17449,7 +17452,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all labels created by the user in the current region.</para>
+        /// <para>Queries all tags created by the user in the current region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17499,7 +17502,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all labels created by the user in the current region.</para>
+        /// <para>Queries all tags created by the user in the current region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17549,7 +17552,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all labels created by the user in the current region.</para>
+        /// <para>Queries all tags created by the user in the current region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17568,7 +17571,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries all labels created by the user in the current region.</para>
+        /// <para>Queries all tags created by the user in the current region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17587,7 +17590,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user-defined plug-ins.</para>
+        /// <para>Lists user-defined plugins.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17641,7 +17644,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user-defined plug-ins.</para>
+        /// <para>Lists user-defined plugins.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17695,7 +17698,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user-defined plug-ins.</para>
+        /// <para>Lists user-defined plugins.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17714,7 +17717,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of user-defined plug-ins.</para>
+        /// <para>Lists user-defined plugins.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17733,7 +17736,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of endpoints in the VPC of the service account.</para>
+        /// <para>Queries the status of VPC endpoints in the VPC of the service account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17783,7 +17786,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of endpoints in the VPC of the service account.</para>
+        /// <para>Queries the status of VPC endpoints in the VPC of the service account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17833,7 +17836,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of endpoints in the VPC of the service account.</para>
+        /// <para>Queries the status of VPC endpoints in the VPC of the service account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17852,7 +17855,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the status of endpoints in the VPC of the service account.</para>
+        /// <para>Queries the status of VPC endpoints in the VPC of the service account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18047,7 +18050,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an ECS instance on which a collector is installed.</para>
+        /// <para>Updates an ECS instance where a collector is installed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18094,7 +18097,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an ECS instance on which a collector is installed.</para>
+        /// <para>Updates an ECS instance where a collector is installed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18141,7 +18144,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an ECS instance on which a collector is installed.</para>
+        /// <para>Updates an ECS instance where a collector is installed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18160,7 +18163,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates an ECS instance on which a collector is installed.</para>
+        /// <para>Updates an ECS instance where a collector is installed.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18299,16 +18302,16 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies and enables the maintenance window for an instance.</para>
+        /// <para>Modifies the maintenance window of an instance and enables the maintenance window feature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, note the following information:</para>
+        /// <para>Before you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.</description></item>
-        /// <item><description>On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.</description></item>
-        /// <item><description>During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.</description></item>
+        /// <item><description>Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.</description></item>
+        /// <item><description>On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.</description></item>
+        /// <item><description>During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18356,16 +18359,16 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies and enables the maintenance window for an instance.</para>
+        /// <para>Modifies the maintenance window of an instance and enables the maintenance window feature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, note the following information:</para>
+        /// <para>Before you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.</description></item>
-        /// <item><description>On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.</description></item>
-        /// <item><description>During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.</description></item>
+        /// <item><description>Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.</description></item>
+        /// <item><description>On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.</description></item>
+        /// <item><description>During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18413,16 +18416,16 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies and enables the maintenance window for an instance.</para>
+        /// <para>Modifies the maintenance window of an instance and enables the maintenance window feature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, note the following information:</para>
+        /// <para>Before you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.</description></item>
-        /// <item><description>On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.</description></item>
-        /// <item><description>During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.</description></item>
+        /// <item><description>Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.</description></item>
+        /// <item><description>On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.</description></item>
+        /// <item><description>During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18442,16 +18445,16 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies and enables the maintenance window for an instance.</para>
+        /// <para>Modifies the maintenance window of an instance and enables the maintenance window feature.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before calling this operation, note the following information:</para>
+        /// <para>Before you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>Before formal maintenance begins, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages promptly.</description></item>
-        /// <item><description>On the day of instance maintenance, to ensure stability throughout the maintenance process, the instance enters an active state before the maintenance window. When the instance is in this state, access to the cluster and query operations (such as performance monitoring) are not affected, but cluster change operations (such as cluster upgrades and restarts) are temporarily unavailable.</description></item>
-        /// <item><description>During the maintenance window, transient disconnections may occur on the instance. Ensure that your application has a reconnection mechanism.</description></item>
+        /// <item><description>Before the maintenance, Alibaba Cloud sends SMS messages and emails to the contacts configured in your Alibaba Cloud account. Check your messages and emails.</description></item>
+        /// <item><description>On the day of maintenance, to ensure the stability of the maintenance process, the instance enters the effective state before the maintenance window starts. When the instance is in this state, access to the cluster and query operations such as performance monitoring are not affected. However, cluster modification operations such as cluster upgrades and restarts are temporarily unavailable.</description></item>
+        /// <item><description>During the maintenance window, transient disconnections may occur. Make sure that your applications support a reconnection mechanism.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -18471,7 +18474,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>For O&amp;M events in the Event Center, you can specify a restart event, and the system restarts the specified node of the relevant instance at the scheduled time.</para>
+        /// <para>Modifies the scheduled execution time for O&amp;M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18521,7 +18524,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>For O&amp;M events in the Event Center, you can specify a restart event, and the system restarts the specified node of the relevant instance at the scheduled time.</para>
+        /// <para>Modifies the scheduled execution time for O&amp;M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18571,7 +18574,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>For O&amp;M events in the Event Center, you can specify a restart event, and the system restarts the specified node of the relevant instance at the scheduled time.</para>
+        /// <para>Modifies the scheduled execution time for O&amp;M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18590,7 +18593,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>For O&amp;M events in the Event Center, you can specify a restart event, and the system restarts the specified node of the relevant instance at the scheduled time.</para>
+        /// <para>Modifies the scheduled execution time for O&amp;M events in the Event Center. For restart events, the system restarts the specified nodes of the related instances at the scheduled time.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19707,7 +19710,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries the installation of a collector that failed to install during creation.</para>
+        /// <para>Retries the installation of collectors that failed to install during creation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19754,7 +19757,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries the installation of a collector that failed to install during creation.</para>
+        /// <para>Retries the installation of collectors that failed to install during creation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19801,7 +19804,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries the installation of a collector that failed to install during creation.</para>
+        /// <para>Retries the installation of collectors that failed to install during creation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19820,7 +19823,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retries the installation of a collector that failed to install during creation.</para>
+        /// <para>Retries the installation of collectors that failed to install during creation.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19839,7 +19842,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes an uploaded but uninstalled plugin from the plugin repository.</para>
+        /// <para>Removes uploaded but uninstalled plugins from the plugin repository.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19880,7 +19883,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes an uploaded but uninstalled plugin from the plugin repository.</para>
+        /// <para>Removes uploaded but uninstalled plugins from the plugin repository.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19921,7 +19924,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes an uploaded but uninstalled plugin from the plugin repository.</para>
+        /// <para>Removes uploaded but uninstalled plugins from the plugin repository.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19940,7 +19943,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Removes an uploaded but uninstalled plugin from the plugin repository.</para>
+        /// <para>Removes uploaded but uninstalled plugins from the plugin repository.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20223,7 +20226,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a collector to perform data collection.</para>
+        /// <para>Restarts the collector to perform data collection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20269,7 +20272,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a collector to perform data collection.</para>
+        /// <para>Restarts the collector to perform data collection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20315,7 +20318,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a collector to perform data collection.</para>
+        /// <para>Restarts the collector to perform data collection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20334,7 +20337,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Restarts a collector to perform data collection.</para>
+        /// <para>Restarts the collector to perform data collection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20963,7 +20966,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new index for a data stream or index alias.</para>
+        /// <para>Creates a new index for a data stream or an index alias.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21009,7 +21012,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new index for a data stream or index alias.</para>
+        /// <para>Creates a new index for a data stream or an index alias.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21055,7 +21058,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new index for a data stream or index alias.</para>
+        /// <para>Creates a new index for a data stream or an index alias.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21074,7 +21077,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a new index for a data stream or index alias.</para>
+        /// <para>Creates a new index for a data stream or an index alias.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21225,13 +21228,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shrinks nodes of a specified role from an Elasticsearch cluster.</para>
+        /// <para>Removes nodes of a specified role from an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you invoke this operation:
-        /// Before shrinking data nodes from a cluster, perform data migration from the nodes to be removed to other nodes. After you confirm that the nodes to be removed contain no data, proceed with the node shrinking operation.</para>
+        /// <para>Take note of the following items when you invoke this operation:
+        /// Before you remove data nodes from a cluster, you must perform data migration to transfer data from the nodes to be removed to other nodes. Make sure that no data is stored on the nodes to be removed before you remove them.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21290,13 +21293,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shrinks nodes of a specified role from an Elasticsearch cluster.</para>
+        /// <para>Removes nodes of a specified role from an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you invoke this operation:
-        /// Before shrinking data nodes from a cluster, perform data migration from the nodes to be removed to other nodes. After you confirm that the nodes to be removed contain no data, proceed with the node shrinking operation.</para>
+        /// <para>Take note of the following items when you invoke this operation:
+        /// Before you remove data nodes from a cluster, you must perform data migration to transfer data from the nodes to be removed to other nodes. Make sure that no data is stored on the nodes to be removed before you remove them.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21355,13 +21358,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shrinks nodes of a specified role from an Elasticsearch cluster.</para>
+        /// <para>Removes nodes of a specified role from an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you invoke this operation:
-        /// Before shrinking data nodes from a cluster, perform data migration from the nodes to be removed to other nodes. After you confirm that the nodes to be removed contain no data, proceed with the node shrinking operation.</para>
+        /// <para>Take note of the following items when you invoke this operation:
+        /// Before you remove data nodes from a cluster, you must perform data migration to transfer data from the nodes to be removed to other nodes. Make sure that no data is stored on the nodes to be removed before you remove them.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -21380,13 +21383,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Shrinks nodes of a specified role from an Elasticsearch cluster.</para>
+        /// <para>Removes nodes of a specified role from an Elasticsearch cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you invoke this operation:
-        /// Before shrinking data nodes from a cluster, perform data migration from the nodes to be removed to other nodes. After you confirm that the nodes to be removed contain no data, proceed with the node shrinking operation.</para>
+        /// <para>Take note of the following items when you invoke this operation:
+        /// Before you remove data nodes from a cluster, you must perform data migration to transfer data from the nodes to be removed to other nodes. Make sure that no data is stored on the nodes to be removed before you remove them.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22083,7 +22086,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or shuts down public or private network access for an Elasticsearch or Kibana cluster.</para>
+        /// <para>Enables or performs shutdown of public network or private network access for an Elasticsearch or Kibana cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22143,7 +22146,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or shuts down public or private network access for an Elasticsearch or Kibana cluster.</para>
+        /// <para>Enables or performs shutdown of public network or private network access for an Elasticsearch or Kibana cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22203,7 +22206,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or shuts down public or private network access for an Elasticsearch or Kibana cluster.</para>
+        /// <para>Enables or performs shutdown of public network or private network access for an Elasticsearch or Kibana cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22222,7 +22225,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or shuts down public or private network access for an Elasticsearch or Kibana cluster.</para>
+        /// <para>Enables or performs shutdown of public network or private network access for an Elasticsearch or Kibana cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22241,12 +22244,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Closes an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Disables an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Closes an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22296,12 +22299,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Closes an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Disables an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Closes an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22351,12 +22354,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Closes an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Disables an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Closes an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22375,12 +22378,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Disables an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Closes an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Disables an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Closes an existing zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22399,12 +22402,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reopens a zone that has been taken offline for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Reopens an offline zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reopens a zone that has been taken offline for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Reopens an offline zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22454,12 +22457,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reopens a zone that has been taken offline for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Reopens an offline zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reopens a zone that has been taken offline for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Reopens an offline zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22509,12 +22512,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reopens a zone that has been taken offline for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Reopens an offline zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reopens a zone that has been taken offline for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Reopens an offline zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22533,12 +22536,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reopens a zone that has been taken offline for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Reopens an offline zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Reopens a zone that has been taken offline for a multi-zone instance. This operation is intended only for disaster recovery drills. Exercise caution when performing this operation.</para>
+        /// <para>Reopens an offline zone for a multi-zone instance. This operation is intended only for disaster recovery drills. Proceed with caution.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -22821,7 +22824,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls system plug-ins from an Elasticsearch instance.</para>
+        /// <para>Uninstalls a system plugin from an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22872,7 +22875,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls system plug-ins from an Elasticsearch instance.</para>
+        /// <para>Uninstalls a system plugin from an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22923,7 +22926,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls system plug-ins from an Elasticsearch instance.</para>
+        /// <para>Uninstalls a system plugin from an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22942,7 +22945,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Uninstalls system plug-ins from an Elasticsearch instance.</para>
+        /// <para>Uninstalls a system plugin from an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22961,19 +22964,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the tag relationships of specified resources for a given instance.</para>
+        /// <para>Deletes the user resource tag associations for a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When calling this operation, note the following:</para>
+        /// <para>When you call this operation, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>Only user tags can be deleted.</para>
+        /// <item><description><para>You can delete only user-defined tags.</para>
         /// <remarks>
-        /// <para>User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.</para>
+        /// <para>User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.</para>
+        /// <item><description><para>If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -23037,19 +23040,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the tag relationships of specified resources for a given instance.</para>
+        /// <para>Deletes the user resource tag associations for a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When calling this operation, note the following:</para>
+        /// <para>When you call this operation, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>Only user tags can be deleted.</para>
+        /// <item><description><para>You can delete only user-defined tags.</para>
         /// <remarks>
-        /// <para>User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.</para>
+        /// <para>User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.</para>
+        /// <item><description><para>If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -23113,19 +23116,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the tag relationships of specified resources for a given instance.</para>
+        /// <para>Deletes the user resource tag associations for a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When calling this operation, note the following:</para>
+        /// <para>When you call this operation, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>Only user tags can be deleted.</para>
+        /// <item><description><para>You can delete only user-defined tags.</para>
         /// <remarks>
-        /// <para>User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.</para>
+        /// <para>User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.</para>
+        /// <item><description><para>If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -23146,19 +23149,19 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes the tag relationships of specified resources for a given instance.</para>
+        /// <para>Deletes the user resource tag associations for a specified instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When calling this operation, note the following:</para>
+        /// <para>When you call this operation, note the following items:</para>
         /// <list type="bullet">
-        /// <item><description><para>Only user tags can be deleted.</para>
+        /// <item><description><para>You can delete only user-defined tags.</para>
         /// <remarks>
-        /// <para>User tags are tags that users manually add to instances. System tags are tags that Alibaba Cloud services add to user instances. System tags are classified into visible tags and invisible tags.</para>
+        /// <para>User-defined tags are tags that are manually added to instances by users. System tags are tags that are added to user instances by cloud services (Alibaba Cloud services). System tags are divided into visible tags and invisible tags.</para>
         /// </remarks>
         /// </description></item>
-        /// <item><description><para>If a tag is not associated with any resource after the tag relationship is deleted, the tag is also deleted.</para>
+        /// <item><description><para>If a tag is not associated with any resources, the tag is also deleted when the resource tag associations are deleted.</para>
         /// </description></item>
         /// </list>
         /// </description>
@@ -23345,7 +23348,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the garbage collector configuration for a specified Elasticsearch instance.</para>
+        /// <para>Updates the garbage collector configuration of a specified Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23368,6 +23371,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["clientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateStrategy))
+            {
+                query["updateStrategy"] = request.UpdateStrategy;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -23392,7 +23399,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the garbage collector configuration for a specified Elasticsearch instance.</para>
+        /// <para>Updates the garbage collector configuration of a specified Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23415,6 +23422,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ClientToken))
             {
                 query["clientToken"] = request.ClientToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.UpdateStrategy))
+            {
+                query["updateStrategy"] = request.UpdateStrategy;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -23439,7 +23450,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the garbage collector configuration for a specified Elasticsearch instance.</para>
+        /// <para>Updates the garbage collector configuration of a specified Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23458,7 +23469,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the garbage collector configuration for a specified Elasticsearch instance.</para>
+        /// <para>Updates the garbage collector configuration of a specified Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24067,12 +24078,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a composable index template for an Elasticsearch instance.</para>
+        /// <para>Updates a composable template for Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24122,12 +24133,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a composable index template for an Elasticsearch instance.</para>
+        /// <para>Updates a composable template for Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24177,12 +24188,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a composable index template for an Elasticsearch instance.</para>
+        /// <para>Updates a composable template for Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24201,12 +24212,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates a composable index template for an Elasticsearch instance.</para>
+        /// <para>Updates a composable template for Elasticsearch.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data through OpenStore</a>.</para>
+        /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/317694.html">Store massive amounts of data by using OpenStore</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -24225,7 +24236,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the name of an Elasticsearch instance.</para>
+        /// <para>Modifies the name of an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24277,7 +24288,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the name of an Elasticsearch instance.</para>
+        /// <para>Modifies the name of an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24329,7 +24340,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the name of an Elasticsearch instance.</para>
+        /// <para>Modifies the name of an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24348,7 +24359,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the name of an Elasticsearch instance.</para>
+        /// <para>Modifies the name of an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25111,7 +25122,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the FalconSeek cloud-native kernel feature for instances running version 8.17.</para>
+        /// <para>Enables or disables the FalconSeek cloud-native kernel feature for instances of version 8.17.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25157,7 +25168,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the FalconSeek cloud-native kernel feature for instances running version 8.17.</para>
+        /// <para>Enables or disables the FalconSeek cloud-native kernel feature for instances of version 8.17.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25203,7 +25214,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the FalconSeek cloud-native kernel feature for instances running version 8.17.</para>
+        /// <para>Enables or disables the FalconSeek cloud-native kernel feature for instances of version 8.17.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25222,7 +25233,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the FalconSeek cloud-native kernel feature for instances running version 8.17.</para>
+        /// <para>Enables or disables the FalconSeek cloud-native kernel feature for instances of version 8.17.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25673,20 +25684,20 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.</para>
+        /// <para>Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).</description></item>
-        /// <item><description>If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.</description></item>
-        /// <item><description>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.</description></item>
-        /// <item><description>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:<list type="bullet">
-        /// <item><description>For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</description></item>
-        /// <item><description>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Migration solution selection guide</a>.</ph>
-        /// For more precautions, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</description></item>
+        /// <item><description>You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).</description></item>
+        /// <item><description>If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.</description></item>
+        /// <item><description>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.</description></item>
+        /// <item><description>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:<list type="bullet">
+        /// <item><description>For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</description></item>
+        /// <item><description>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Select a migration solution</a>.</ph>
+        /// For more information, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -25789,20 +25800,20 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.</para>
+        /// <para>Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).</description></item>
-        /// <item><description>If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.</description></item>
-        /// <item><description>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.</description></item>
-        /// <item><description>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:<list type="bullet">
-        /// <item><description>For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</description></item>
-        /// <item><description>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Migration solution selection guide</a>.</ph>
-        /// For more precautions, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</description></item>
+        /// <item><description>You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).</description></item>
+        /// <item><description>If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.</description></item>
+        /// <item><description>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.</description></item>
+        /// <item><description>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:<list type="bullet">
+        /// <item><description>For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</description></item>
+        /// <item><description>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Select a migration solution</a>.</ph>
+        /// For more information, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -25905,20 +25916,20 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.</para>
+        /// <para>Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).</description></item>
-        /// <item><description>If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.</description></item>
-        /// <item><description>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.</description></item>
-        /// <item><description>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:<list type="bullet">
-        /// <item><description>For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</description></item>
-        /// <item><description>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Migration solution selection guide</a>.</ph>
-        /// For more precautions, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</description></item>
+        /// <item><description>You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).</description></item>
+        /// <item><description>If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.</description></item>
+        /// <item><description>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.</description></item>
+        /// <item><description>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:<list type="bullet">
+        /// <item><description>For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</description></item>
+        /// <item><description>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Select a migration solution</a>.</ph>
+        /// For more information, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -25940,20 +25951,20 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades an Elasticsearch cluster by increasing the number of nodes and modifying roles, specifications, and disk configurations.</para>
+        /// <para>Upgrades the configuration of an Elasticsearch cluster by increasing the number of nodes, roles, specifications, and disk configurations.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you call this operation, take note of the following items:</para>
         /// <list type="bullet">
-        /// <item><description>You cannot change the configuration when the instance status is activating, invalid, or freeze (inactive).</description></item>
-        /// <item><description>If the cluster load is excessively high, indexes do not have replicas, and a large number of write or query operations are performed during the procedure of an upgrade or when you decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism in the client access logic before you change the cluster configuration to minimize the impact on your business.</description></item>
-        /// <item><description>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm nodes, client nodes, Kibana nodes, and elastic nodes.</description></item>
-        /// <item><description>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch no longer supports the purchase of 1-core 2 GB specifications, 2-core 2 GB specifications for dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available for sale, you must complete the following operations first:<list type="bullet">
-        /// <item><description>For 1-core 2 GB and 2-core 2 GB specifications, upgrade to the stable specifications available on the buy page in advance. For the specifications available on the buy page, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</description></item>
-        /// <item><description>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Migration solution selection guide</a>.</ph>
-        /// For more precautions, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</description></item>
+        /// <item><description>You cannot change the configuration when the instance status is activating, invalid, or frozen (inactive).</description></item>
+        /// <item><description>If the cluster load is high, indexes have no replicas, and a large number of write or query operations are performed during the procedure to upgrade or decrease the quota, intermittent access timeouts may occur. Configure a retry mechanism on the client side before you change the cluster configuration to minimize the impact on your business.</description></item>
+        /// <item><description>You can change the configuration of only one type of node at a time. The node types include data nodes, dedicated master nodes, warm data nodes, client nodes, Kibana nodes, and elastic nodes.</description></item>
+        /// <item><description>To ensure the health and stability of your cluster, Alibaba Cloud Elasticsearch has stopped selling 1-core 2 GB instances, 2-core 2 GB dedicated master nodes, and version 7.4 instances since May 2021. If you confirm that your purchased specifications are no longer available, you must perform the following operations:<list type="bullet">
+        /// <item><description>For 1-core 2 GB and 2-core 2 GB specifications, upgrade them to stable specifications available on the buy page. For more information about the available specifications, see &lt;props=&quot;china&quot;&gt;<ph><a href="https://help.aliyun.com/document_detail/97672.html">Parameters on the buy page (Commercial Edition)</a> or <a href="https://help.aliyun.com/document_detail/143091.html">Parameters on the buy page (Advanced Edition)</a></ph>&lt;props=&quot;intl&quot;&gt;<a href="https://help.aliyun.com/document_detail/163243.html">Parameters on the buy page</a>.</description></item>
+        /// <item><description>For version 7.4, purchase a version 7.10 instance and then migrate data. &lt;props=&quot;china&quot;&gt;<ph>For more information about data migration, see <a href="https://help.aliyun.com/document_detail/96650.html">Select a migration solution</a>.</ph>
+        /// For more information, see <a href="https://help.aliyun.com/document_detail/96650.html">Upgrade a cluster</a> and <a href="https://help.aliyun.com/document_detail/198887.html">Downgrade a cluster</a>.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -25975,7 +25986,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the billing method of an Elasticsearch instance from pay-as-you-go to a subscription instance.</para>
+        /// <para>Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26031,7 +26042,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the billing method of an Elasticsearch instance from pay-as-you-go to a subscription instance.</para>
+        /// <para>Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26087,7 +26098,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the billing method of an Elasticsearch instance from pay-as-you-go to a subscription instance.</para>
+        /// <para>Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26106,7 +26117,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Transforms the billing method of an Elasticsearch instance from pay-as-you-go to a subscription instance.</para>
+        /// <para>Changes the billing method of an Elasticsearch instance. You can transform a pay-as-you-go instance to a subscription instance, or an upfront instance to pay-as-you-go.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26131,7 +26142,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you invoke this operation, note the following:
-        /// You cannot update the configuration when the instance status is activating, invalid, or inactive (freeze).</para>
+        /// You cannot update the configurations when the instance status is activating, invalid, or freeze (inactive).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26197,7 +26208,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you invoke this operation, note the following:
-        /// You cannot update the configuration when the instance status is activating, invalid, or inactive (freeze).</para>
+        /// You cannot update the configurations when the instance status is activating, invalid, or freeze (inactive).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26263,7 +26274,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you invoke this operation, note the following:
-        /// You cannot update the configuration when the instance status is activating, invalid, or inactive (freeze).</para>
+        /// You cannot update the configurations when the instance status is activating, invalid, or freeze (inactive).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26288,7 +26299,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <term><b>Description:</b></term>
         /// <description>
         /// <para>When you invoke this operation, note the following:
-        /// You cannot update the configuration when the instance status is activating, invalid, or inactive (freeze).</para>
+        /// You cannot update the configurations when the instance status is activating, invalid, or freeze (inactive).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26457,14 +26468,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the private network access configuration for Kibana.</para>
+        /// <para>Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>This API operation supports only cloud-native instances. For legacy architecture instances, use the TriggerNetwork method.</description></item>
-        /// <item><description>The Kibana specifications must be greater than 1 vCPU and 2 GB of memory.</description></item>
+        /// <item><description>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</description></item>
+        /// <item><description>The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -26525,14 +26536,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the private network access configuration for Kibana.</para>
+        /// <para>Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>This API operation supports only cloud-native instances. For legacy architecture instances, use the TriggerNetwork method.</description></item>
-        /// <item><description>The Kibana specifications must be greater than 1 vCPU and 2 GB of memory.</description></item>
+        /// <item><description>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</description></item>
+        /// <item><description>The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -26593,14 +26604,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the private network access configuration for Kibana.</para>
+        /// <para>Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>This API operation supports only cloud-native instances. For legacy architecture instances, use the TriggerNetwork method.</description></item>
-        /// <item><description>The Kibana specifications must be greater than 1 vCPU and 2 GB of memory.</description></item>
+        /// <item><description>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</description></item>
+        /// <item><description>The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -26620,14 +26631,14 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the private network access configuration for Kibana.</para>
+        /// <para>Invokes UpdateKibanaPvlNetwork to update the private network access information for Kibana.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <ol>
-        /// <item><description>This API operation supports only cloud-native instances. For legacy architecture instances, use the TriggerNetwork method.</description></item>
-        /// <item><description>The Kibana specifications must be greater than 1 vCPU and 2 GB of memory.</description></item>
+        /// <item><description>This API is supported only by cloud-native instances. For instances of the legacy architecture, use the TriggerNetwork method.</description></item>
+        /// <item><description>The Kibana node specifications must be greater than 1 vCPU and 2 GiB of memory.</description></item>
         /// </ol>
         /// </description>
         /// 
@@ -27608,8 +27619,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, note the following:
-        /// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</para>
+        /// <para>When you call this operation, note the following:
+        /// You cannot update information when the instance is in the activating, invalid, or inactive state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27661,8 +27672,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, note the following:
-        /// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</para>
+        /// <para>When you call this operation, note the following:
+        /// You cannot update information when the instance is in the activating, invalid, or inactive state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27714,8 +27725,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, note the following:
-        /// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</para>
+        /// <para>When you call this operation, note the following:
+        /// You cannot update information when the instance is in the activating, invalid, or inactive state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -27739,8 +27750,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>When you invoke this operation, note the following:
-        /// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</para>
+        /// <para>When you call this operation, note the following:
+        /// You cannot update information when the instance is in the activating, invalid, or inactive state.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28310,8 +28321,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you invoke this operation:
-        /// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</para>
+        /// <para>When you invoke this operation, note the following:
+        /// You cannot update information when the instance status is activating, invalid, or freeze (inactive).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28363,8 +28374,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you invoke this operation:
-        /// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</para>
+        /// <para>When you invoke this operation, note the following:
+        /// You cannot update information when the instance status is activating, invalid, or freeze (inactive).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28416,8 +28427,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you invoke this operation:
-        /// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</para>
+        /// <para>When you invoke this operation, note the following:
+        /// You cannot update information when the instance status is activating, invalid, or freeze (inactive).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28441,8 +28452,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Note the following when you invoke this operation:
-        /// You cannot update the information when the instance status is activating, invalid, or freeze (inactive).</para>
+        /// <para>When you invoke this operation, note the following:
+        /// You cannot update information when the instance status is activating, invalid, or freeze (inactive).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28657,7 +28668,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.</para>
+        /// <para>Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28704,7 +28715,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.</para>
+        /// <para>Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28751,7 +28762,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.</para>
+        /// <para>Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -28770,7 +28781,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Enables or disables the write high-availability feature for a cluster. This feature is currently supported only for instances in the China (Beijing) region.</para>
+        /// <para>Enables or disables the write high availability feature for a cluster. Currently, only instances in the China (Beijing) region are supported.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29077,7 +29088,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the scenario-specific template configuration of a cluster.</para>
+        /// <para>Updates the scenario-specific template configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29124,7 +29135,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the scenario-specific template configuration of a cluster.</para>
+        /// <para>Updates the scenario-specific template configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29171,7 +29182,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the scenario-specific template configuration of a cluster.</para>
+        /// <para>Updates the scenario-specific template configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29190,7 +29201,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the scenario-specific template configuration of a cluster.</para>
+        /// <para>Updates the scenario-specific template configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -29209,20 +29220,20 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the VPC private network access whitelist of an Elasticsearch instance.</para>
+        /// <para>Updates the VPC private network access whitelist of an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Before you begin</h2>
+        /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>You cannot update information when the instance status is activating, invalid, or freeze (inactive).</description></item>
-        /// <item><description>You can update the whitelist in two ways: IP whitelist list and IP whitelist group. The two methods cannot be used simultaneously, and they support different parameters (except for InstanceId and clientToken). The details are as follows: <list type="bullet">
-        /// <item><description>IP whitelist list: esIPWhitelist</description></item>
-        /// <item><description>IP whitelist group: modifyMode, whiteIpGroup</description></item>
+        /// <item><description>You cannot update the information when the instance status is activating, invalid, or frozen (inactive).</description></item>
+        /// <item><description>You can update the whitelist by using an IP whitelist or an IP whitelist group. You cannot use both methods at the same time. Except for InstanceId and clientToken, the parameters supported by the two methods are different. The details are as follows: <list type="bullet">
+        /// <item><description>IP whitelist: esIPWhitelist</description></item>
+        /// <item><description>IP whitelist group: modifyMode and whiteIpGroup</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The public access whitelist does not support private IP addresses, and the private network access whitelist does not support public IP addresses.</description></item>
+        /// <item><description>You cannot configure private IP addresses in the public access whitelist, and you cannot configure public IP addresses in the private network access whitelist.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29283,20 +29294,20 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the VPC private network access whitelist of an Elasticsearch instance.</para>
+        /// <para>Updates the VPC private network access whitelist of an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Before you begin</h2>
+        /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>You cannot update information when the instance status is activating, invalid, or freeze (inactive).</description></item>
-        /// <item><description>You can update the whitelist in two ways: IP whitelist list and IP whitelist group. The two methods cannot be used simultaneously, and they support different parameters (except for InstanceId and clientToken). The details are as follows: <list type="bullet">
-        /// <item><description>IP whitelist list: esIPWhitelist</description></item>
-        /// <item><description>IP whitelist group: modifyMode, whiteIpGroup</description></item>
+        /// <item><description>You cannot update the information when the instance status is activating, invalid, or frozen (inactive).</description></item>
+        /// <item><description>You can update the whitelist by using an IP whitelist or an IP whitelist group. You cannot use both methods at the same time. Except for InstanceId and clientToken, the parameters supported by the two methods are different. The details are as follows: <list type="bullet">
+        /// <item><description>IP whitelist: esIPWhitelist</description></item>
+        /// <item><description>IP whitelist group: modifyMode and whiteIpGroup</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The public access whitelist does not support private IP addresses, and the private network access whitelist does not support public IP addresses.</description></item>
+        /// <item><description>You cannot configure private IP addresses in the public access whitelist, and you cannot configure public IP addresses in the private network access whitelist.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29357,20 +29368,20 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the VPC private network access whitelist of an Elasticsearch instance.</para>
+        /// <para>Updates the VPC private network access whitelist of an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Before you begin</h2>
+        /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>You cannot update information when the instance status is activating, invalid, or freeze (inactive).</description></item>
-        /// <item><description>You can update the whitelist in two ways: IP whitelist list and IP whitelist group. The two methods cannot be used simultaneously, and they support different parameters (except for InstanceId and clientToken). The details are as follows: <list type="bullet">
-        /// <item><description>IP whitelist list: esIPWhitelist</description></item>
-        /// <item><description>IP whitelist group: modifyMode, whiteIpGroup</description></item>
+        /// <item><description>You cannot update the information when the instance status is activating, invalid, or frozen (inactive).</description></item>
+        /// <item><description>You can update the whitelist by using an IP whitelist or an IP whitelist group. You cannot use both methods at the same time. Except for InstanceId and clientToken, the parameters supported by the two methods are different. The details are as follows: <list type="bullet">
+        /// <item><description>IP whitelist: esIPWhitelist</description></item>
+        /// <item><description>IP whitelist group: modifyMode and whiteIpGroup</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The public access whitelist does not support private IP addresses, and the private network access whitelist does not support public IP addresses.</description></item>
+        /// <item><description>You cannot configure private IP addresses in the public access whitelist, and you cannot configure public IP addresses in the private network access whitelist.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29390,20 +29401,20 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the VPC private network access whitelist of an Elasticsearch instance.</para>
+        /// <para>Updates the VPC private network access whitelist of an Elasticsearch instance.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h2>Before you begin</h2>
+        /// <h2>Precautions</h2>
         /// <list type="bullet">
-        /// <item><description>You cannot update information when the instance status is activating, invalid, or freeze (inactive).</description></item>
-        /// <item><description>You can update the whitelist in two ways: IP whitelist list and IP whitelist group. The two methods cannot be used simultaneously, and they support different parameters (except for InstanceId and clientToken). The details are as follows: <list type="bullet">
-        /// <item><description>IP whitelist list: esIPWhitelist</description></item>
-        /// <item><description>IP whitelist group: modifyMode, whiteIpGroup</description></item>
+        /// <item><description>You cannot update the information when the instance status is activating, invalid, or frozen (inactive).</description></item>
+        /// <item><description>You can update the whitelist by using an IP whitelist or an IP whitelist group. You cannot use both methods at the same time. Except for InstanceId and clientToken, the parameters supported by the two methods are different. The details are as follows: <list type="bullet">
+        /// <item><description>IP whitelist: esIPWhitelist</description></item>
+        /// <item><description>IP whitelist group: modifyMode and whiteIpGroup</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description>The public access whitelist does not support private IP addresses, and the private network access whitelist does not support public IP addresses.</description></item>
+        /// <item><description>You cannot configure private IP addresses in the public access whitelist, and you cannot configure public IP addresses in the private network access whitelist.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -29589,13 +29600,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.</para>
+        /// <para>Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade versions</a>.</para>
+        /// <para>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade the version</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -29633,6 +29644,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
             {
                 body["plugins"] = request.Plugins;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkipSnapshotCheck))
+            {
+                body["skipSnapshotCheck"] = request.SkipSnapshotCheck;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 body["type"] = request.Type;
@@ -29664,13 +29679,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.</para>
+        /// <para>Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade versions</a>.</para>
+        /// <para>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade the version</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -29708,6 +29723,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
             {
                 body["plugins"] = request.Plugins;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SkipSnapshotCheck))
+            {
+                body["skipSnapshotCheck"] = request.SkipSnapshotCheck;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.Type))
             {
                 body["type"] = request.Type;
@@ -29739,13 +29758,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.</para>
+        /// <para>Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade versions</a>.</para>
+        /// <para>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade the version</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -29765,13 +29784,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Upgrades the version of an Elasticsearch instance, supporting version upgrades and kernel version upgrades.</para>
+        /// <para>Upgrades the version of an Elasticsearch instance, supporting both version upgrades and kernel version upgrades.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade versions</a>.</para>
+        /// <para>The instance version upgrade feature currently only supports upgrades from version 5.5.3 to 5.6.16, from 5.6.16 to 6.3.2, and from 6.3.2 to 6.7.0. Upgrades between other versions are not supported. For more information, see <a href="https://help.aliyun.com/document_detail/148786.html">Upgrade the version</a>.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -29893,13 +29912,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the connectivity of an Elasticsearch instance that provides X-Pack monitoring.</para>
+        /// <para>Verifies the connectivity of the Elasticsearch instance that provides X-Pack monitoring.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>To enable X-Pack monitoring for Logstash, configure an Elasticsearch instance. After the configuration, you can monitor the Logstash instance in the Kibana console of the corresponding Elasticsearch instance.</para>
+        /// <para>To enable X-Pack monitoring for Logstash, you must configure an Elasticsearch instance. After the configuration, you can monitor the Logstash instance in Kibana of the corresponding Elasticsearch instance.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -29947,13 +29966,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the connectivity of an Elasticsearch instance that provides X-Pack monitoring.</para>
+        /// <para>Verifies the connectivity of the Elasticsearch instance that provides X-Pack monitoring.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>To enable X-Pack monitoring for Logstash, configure an Elasticsearch instance. After the configuration, you can monitor the Logstash instance in the Kibana console of the corresponding Elasticsearch instance.</para>
+        /// <para>To enable X-Pack monitoring for Logstash, you must configure an Elasticsearch instance. After the configuration, you can monitor the Logstash instance in Kibana of the corresponding Elasticsearch instance.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30001,13 +30020,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the connectivity of an Elasticsearch instance that provides X-Pack monitoring.</para>
+        /// <para>Verifies the connectivity of the Elasticsearch instance that provides X-Pack monitoring.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>To enable X-Pack monitoring for Logstash, configure an Elasticsearch instance. After the configuration, you can monitor the Logstash instance in the Kibana console of the corresponding Elasticsearch instance.</para>
+        /// <para>To enable X-Pack monitoring for Logstash, you must configure an Elasticsearch instance. After the configuration, you can monitor the Logstash instance in Kibana of the corresponding Elasticsearch instance.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30027,13 +30046,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the connectivity of an Elasticsearch instance that provides X-Pack monitoring.</para>
+        /// <para>Verifies the connectivity of the Elasticsearch instance that provides X-Pack monitoring.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>To enable X-Pack monitoring for Logstash, configure an Elasticsearch instance. After the configuration, you can monitor the Logstash instance in the Kibana console of the corresponding Elasticsearch instance.</para>
+        /// <para>To enable X-Pack monitoring for Logstash, you must configure an Elasticsearch instance. After the configuration, you can monitor the Logstash instance in Kibana of the corresponding Elasticsearch instance.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30201,13 +30220,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the service-linked role (SLR) permissions for the current account.</para>
+        /// <para>Verifies the service-linked role permissions of the current account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before you use a collector to collect logs from different data sources, you must authorize the creation of a service-linked role. Call this operation to check whether the service-linked role has been created.</para>
+        /// <para>When you use a collector to collect logs from different data sources, you must first authorize the creation of a service-linked role. You can call this operation to verify whether the service-linked role has been created.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30258,13 +30277,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the service-linked role (SLR) permissions for the current account.</para>
+        /// <para>Verifies the service-linked role permissions of the current account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before you use a collector to collect logs from different data sources, you must authorize the creation of a service-linked role. Call this operation to check whether the service-linked role has been created.</para>
+        /// <para>When you use a collector to collect logs from different data sources, you must first authorize the creation of a service-linked role. You can call this operation to verify whether the service-linked role has been created.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30315,13 +30334,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the service-linked role (SLR) permissions for the current account.</para>
+        /// <para>Verifies the service-linked role permissions of the current account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before you use a collector to collect logs from different data sources, you must authorize the creation of a service-linked role. Call this operation to check whether the service-linked role has been created.</para>
+        /// <para>When you use a collector to collect logs from different data sources, you must first authorize the creation of a service-linked role. You can call this operation to verify whether the service-linked role has been created.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30341,13 +30360,13 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Validates the service-linked role (SLR) permissions for the current account.</para>
+        /// <para>Verifies the service-linked role permissions of the current account.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <remarks>
-        /// <para>Before you use a collector to collect logs from different data sources, you must authorize the creation of a service-linked role. Call this operation to check whether the service-linked role has been created.</para>
+        /// <para>When you use a collector to collect logs from different data sources, you must first authorize the creation of a service-linked role. You can call this operation to verify whether the service-linked role has been created.</para>
         /// </remarks>
         /// </description>
         /// 
@@ -30506,9 +30525,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</description></item>
-        /// <item><description>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
-        /// <item><description>You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.</description></item>
+        /// <item><description>Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</description></item>
+        /// <item><description>To create an instance, you must pass real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
+        /// <item><description>You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30640,9 +30659,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</description></item>
-        /// <item><description>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
-        /// <item><description>You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.</description></item>
+        /// <item><description>Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</description></item>
+        /// <item><description>To create an instance, you must pass real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
+        /// <item><description>You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30774,9 +30793,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</description></item>
-        /// <item><description>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
-        /// <item><description>You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.</description></item>
+        /// <item><description>Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</description></item>
+        /// <item><description>To create an instance, you must pass real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
+        /// <item><description>You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -30803,9 +30822,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613
         /// <description>
         /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>Before you call this operation, make sure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</description></item>
-        /// <item><description>You must pass real-name verification before you create an instance. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
-        /// <item><description>You do not need to specify a zone when you create an instance. By default, the instance is deployed in the same zone as the selected VPC.</description></item>
+        /// <item><description>Before calling this operation, ensure that you fully understand the billing methods and pricing of Elasticsearch. For more information, see <a href="https://help.aliyun.com/document_detail/260947.html">Billing rules of Alibaba Cloud Elasticsearch</a>.</description></item>
+        /// <item><description>To create an instance, you must pass real-name verification. &lt;props=&quot;china&quot;&gt;<ph>For more information, see <a href="https://help.aliyun.com/document_detail/37175.html">Real-name verification</a>.</ph></description></item>
+        /// <item><description>You do not need to specify a zone when creating an instance. By default, the instance is deployed in the same zone as the selected VPC.</description></item>
         /// </list>
         /// </description>
         /// 

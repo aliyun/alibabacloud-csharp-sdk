@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class AddSnapshotRepoRequest : TeaModel {
         /// <summary>
-        /// <para>The cross-cluster backup information, which specifies the reference instance.</para>
+        /// <para>Specifies the cross-cluster backup information, namely the reference instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{

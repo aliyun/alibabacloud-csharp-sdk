@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The write high-availability configuration to be updated, represented as a JSON string.</para>
+        /// <para>The write high availability configuration to be updated, represented as a JSON string.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;writeHa&quot;:true,&quot;autoGeneratePk&quot;:true}</para>

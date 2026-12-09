@@ -10,10 +10,11 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
 {
     public class CapacityPlanRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether complex aggregation query is required. Valid values:</para>
+        /// <para>Indicates whether complex aggregation queries are required. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: Required.</description></item>
-        /// <item><description>false (default): Not required.</description></item>
+        /// <item><description>true: Yes.</description></item>
+        /// <item><description>false: No.
+        /// Default value: false.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -24,7 +25,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public bool? ComplexQueryAvailable { get; set; }
 
         /// <summary>
-        /// <para>The disk usage information.</para>
+        /// <para>The disk usage.</para>
         /// </summary>
         [NameInMap("dataInfo")]
         [Validation(Required=false)]
@@ -33,12 +34,12 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The disk data metric code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>totalRawData: source data information</description></item>
-            /// <item><description>document: data document information, estimated number of documents</description></item>
-            /// <item><description>dailyIncrement: daily data growth</description></item>
-            /// <item><description>dailyIncrement: daily incremental documents</description></item>
-            /// <item><description>retentionTime: data retention period</description></item>
-            /// <item><description>replica: replica settings</description></item>
+            /// <item><description>totalRawData: source data information.</description></item>
+            /// <item><description>document: document information, which indicates the estimated number of documents.</description></item>
+            /// <item><description>dailyIncrement: daily data increment.</description></item>
+            /// <item><description>dailyIncrement: daily document increment.</description></item>
+            /// <item><description>retentionTime: data retention period.</description></item>
+            /// <item><description>replica: replica settings.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -49,7 +50,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The metric value of disk usage.</para>
+            /// <para>The metric value for disk usage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -71,8 +72,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The disk data type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>hot: hot data</description></item>
-            /// <item><description>warm: warm data</description></item>
+            /// <item><description>hot: hot data.</description></item>
+            /// <item><description>warm: warm data.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -85,8 +86,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The data unit or time unit. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Data units: MiB, GiB, TB, PB</description></item>
-            /// <item><description>Time units: DAYS, WEEKS, MONTHS, YEARS</description></item>
+            /// <item><description>Data units: MiB, GiB, TB, and PB.</description></item>
+            /// <item><description>Time units: DAYS, WEEKS, MONTHS, and YEARS.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -99,7 +100,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         }
 
         /// <summary>
-        /// <para>The metric information for disk usage, search and write operations, and aggregation requests.</para>
+        /// <para>The metric information such as disk usage, search and write performance, and aggregate requests.</para>
         /// </summary>
         [NameInMap("metric")]
         [Validation(Required=false)]
@@ -118,8 +119,8 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             /// <summary>
             /// <para>The search or write metric code. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>write: write</description></item>
-            /// <item><description>search: search</description></item>
+            /// <item><description>write: write.</description></item>
+            /// <item><description>search: search.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -130,7 +131,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public string Code { get; set; }
 
             /// <summary>
-            /// <para>The number of concurrent connections.</para>
+            /// <para>The number of concurrent requests.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -150,7 +151,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public int? PeakQps { get; set; }
 
             /// <summary>
-            /// <para>The expected average response time, in milliseconds.</para>
+            /// <para>The expected average response time. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -160,7 +161,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public int? ResponseTime { get; set; }
 
             /// <summary>
-            /// <para>The throughput, in MB/s.</para>
+            /// <para>The throughput. Unit: MB/s.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -170,10 +171,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
             public long? Throughput { get; set; }
 
             /// <summary>
-            /// <para>The search or write peak type. Valid values:</para>
+            /// <para>The peak type for search or write operations. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>common: normal</description></item>
-            /// <item><description>peak: peak</description></item>
+            /// <item><description>common: normal.</description></item>
+            /// <item><description>peak: peak.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -188,11 +189,11 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         /// <summary>
         /// <para>Scenarios. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>general: general-purpose scenario</description></item>
-        /// <item><description>analysisVisualization: data analytics scenario</description></item>
-        /// <item><description>dbAcceleration: database acceleration scenario</description></item>
-        /// <item><description>search: search scenario</description></item>
-        /// <item><description>log: log scenario</description></item>
+        /// <item><description>general: general scenarios.</description></item>
+        /// <item><description>analysisVisualization: data analytics scenarios.</description></item>
+        /// <item><description>dbAcceleration: database acceleration scenarios.</description></item>
+        /// <item><description>search: search scenarios.</description></item>
+        /// <item><description>log: log scenarios.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

@@ -20,10 +20,10 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result of the operation. Valid values:</para>
+        /// <para>Indicates whether the zone is restored. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: The zone is resumed.</description></item>
-        /// <item><description>false: The zone failed to be resumed.</description></item>
+        /// <item><description>true: The zone is restored.</description></item>
+        /// <item><description>false: The zone fails to be restored.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

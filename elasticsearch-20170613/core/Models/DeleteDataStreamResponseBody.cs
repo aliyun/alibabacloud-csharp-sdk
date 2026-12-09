@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The result of the operation. Valid values:</para>
+        /// <para>The returned result. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>true: The data stream is deleted.</para>
+        /// <item><description><para>true: The data stream was deleted.</para>
         /// </description></item>
         /// <item><description><para>false: The data stream failed to be deleted.</para>
         /// </description></item>

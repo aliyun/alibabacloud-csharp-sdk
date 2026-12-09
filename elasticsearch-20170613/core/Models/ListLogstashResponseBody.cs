@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Elasticsearch20170613.Models
                 public string DiskType { get; set; }
 
                 /// <summary>
-                /// <para>The instance type.</para>
+                /// <para>The node specifications.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>logstash.n4.small</para>
