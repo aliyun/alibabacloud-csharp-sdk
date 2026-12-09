@@ -1017,6 +1017,162 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
+        /// <para>地址核验</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>基于设备相关信息判断当前设备是否位于允许的国家</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddressVerifyProRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddressVerifyProResponse
+        /// </returns>
+        public AddressVerifyProResponse AddressVerifyProWithOptions(AddressVerifyProRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AllowedCountry))
+            {
+                body["AllowedCountry"] = request.AllowedCountry;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeviceToken))
+            {
+                body["DeviceToken"] = request.DeviceToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductCode))
+            {
+                body["ProductCode"] = request.ProductCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddressVerifyPro",
+                Version = "2022-08-09",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddressVerifyProResponse>(CallApi(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>地址核验</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>基于设备相关信息判断当前设备是否位于允许的国家</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddressVerifyProRequest
+        /// </param>
+        /// <param name="runtime">
+        /// runtime options for this request RuntimeOptions
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddressVerifyProResponse
+        /// </returns>
+        public async Task<AddressVerifyProResponse> AddressVerifyProWithOptionsAsync(AddressVerifyProRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
+        {
+            AlibabaCloud.TeaUtil.Common.ValidateModel(request);
+            Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.AllowedCountry))
+            {
+                body["AllowedCountry"] = request.AllowedCountry;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.DeviceToken))
+            {
+                body["DeviceToken"] = request.DeviceToken;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ProductCode))
+            {
+                body["ProductCode"] = request.ProductCode;
+            }
+            AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
+            {
+                Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
+            };
+            AlibabaCloud.OpenApiClient.Models.Params params_ = new AlibabaCloud.OpenApiClient.Models.Params
+            {
+                Action = "AddressVerifyPro",
+                Version = "2022-08-09",
+                Protocol = "HTTPS",
+                Pathname = "/",
+                Method = "POST",
+                AuthType = "AK",
+                Style = "RPC",
+                ReqBodyType = "formData",
+                BodyType = "json",
+            };
+            return TeaModel.ToObject<AddressVerifyProResponse>(await CallApiAsync(params_, req, runtime));
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>地址核验</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>基于设备相关信息判断当前设备是否位于允许的国家</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddressVerifyProRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddressVerifyProResponse
+        /// </returns>
+        public AddressVerifyProResponse AddressVerifyPro(AddressVerifyProRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return AddressVerifyProWithOptions(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
+        /// <para>地址核验</para>
+        /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>基于设备相关信息判断当前设备是否位于允许的国家</para>
+        /// </description>
+        /// 
+        /// <param name="request">
+        /// AddressVerifyProRequest
+        /// </param>
+        /// 
+        /// <returns>
+        /// AddressVerifyProResponse
+        /// </returns>
+        public async Task<AddressVerifyProResponse> AddressVerifyProAsync(AddressVerifyProRequest request)
+        {
+            AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
+            return await AddressVerifyProWithOptionsAsync(request, runtime);
+        }
+
+        /// <term><b>Summary:</b></term>
+        /// <summary>
         /// <para>Verifies an address.</para>
         /// </summary>
         /// 
@@ -6925,8 +7081,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸属性检查</para>
+        /// <para>Checks face attributes.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceAttributeCheckRequest
@@ -6979,8 +7140,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸属性检查</para>
+        /// <para>Checks face attributes.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceAttributeCheckRequest
@@ -7033,8 +7199,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸属性检查</para>
+        /// <para>Checks face attributes.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceAttributeCheckRequest
@@ -7051,8 +7222,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸属性检查</para>
+        /// <para>Checks face attributes.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Accepts a face image and returns the attribute fields of the primary face, which is the closest to the camera, has the largest facial area, and is clear.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceAttributeCheckRequest
@@ -9077,8 +9253,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸质量检查</para>
+        /// <para>Checks the quality of a face.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a face image and returns the quality score and qualification result.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceQualityCheckRequest
@@ -9131,8 +9312,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸质量检查</para>
+        /// <para>Checks the quality of a face.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a face image and returns the quality score and qualification result.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceQualityCheckRequest
@@ -9185,8 +9371,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸质量检查</para>
+        /// <para>Checks the quality of a face.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a face image and returns the quality score and qualification result.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceQualityCheckRequest
@@ -9203,8 +9394,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸质量检查</para>
+        /// <para>Checks the quality of a face.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a face image and returns the quality score and qualification result.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceQualityCheckRequest
@@ -9413,8 +9609,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸检索</para>
+        /// <para>Searches for a face.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceSearchRequest
@@ -9479,8 +9680,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸检索</para>
+        /// <para>Searches for a face.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceSearchRequest
@@ -9545,8 +9751,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸检索</para>
+        /// <para>Searches for a face.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceSearchRequest
@@ -9563,8 +9774,13 @@ namespace AlibabaCloud.SDK.Cloudauth_intl20220809
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>人脸检索</para>
+        /// <para>Searches for a face.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <para>Submits a face image to perform a 1:N search in specified face databases and determines whether the person already exists.</para>
+        /// </description>
         /// 
         /// <param name="request">
         /// FaceSearchRequest
