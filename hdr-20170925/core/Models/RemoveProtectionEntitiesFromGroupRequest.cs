@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public bool? DeletionProtection { get; set; }
 
         /// <summary>
-        /// <para>The protected instance IDs. Separate multiple IDs with commas. You can specify a maximum of 10 IDs.</para>
+        /// <para>The protected instance IDs. Separate multiple IDs with commas. You can specify up to 10 IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeNetworkMappingsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</para>
+        /// <para>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message. The value is successful for a successful call, or the error description for a failed call.</para>
+        /// <para>The return message. The value is successful if the call is successful, or the error description if the call fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -44,7 +44,17 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
             public List<DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping> NetworkMapping { get; set; }
             public class DescribeNetworkMappingsResponseBodyNetworkMappingsNetworkMapping : TeaModel {
                 /// <summary>
-                /// <para>The error code for inconsistent mappings, in the form of an i18n error code key. This field is not returned by the current query operation.</para>
+                /// <para>The creation time in ISO 8601 format.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-10-15T03:37:11Z</para>
+                /// </summary>
+                [NameInMap("CreateTime")]
+                [Validation(Required=false)]
+                public string CreateTime { get; set; }
+
+                /// <summary>
+                /// <para>The error code returned when the mapping is inconsistent, in the format of an i18n error code key. This field is not returned by the current query operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hdr.networkMapping.primaryNetworkNotExist</para>
@@ -54,7 +64,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ErrorCode { get; set; }
 
                 /// <summary>
-                /// <para>The parameters associated with the error code, in JSON string format, used to populate placeholders in the error message. This field is not returned by the current query operation.</para>
+                /// <para>The parameters attached to the error code, in JSON string format, used to fill placeholders in the error message. This field is not returned by the current query operation.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{&quot;primaryNetworkName&quot;:&quot;vsw-A&quot;}</para>
@@ -164,6 +174,20 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SitePairId { get; set; }
 
                 /// <summary>
+                /// <para>The resource mapping type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>DR: Production to disaster recovery.</description></item>
+                /// <item><description>DRILL: Production to drill.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>DR</para>
+                /// </summary>
+                [NameInMap("SiteScopeType")]
+                [Validation(Required=false)]
+                public string SiteScopeType { get; set; }
+
+                /// <summary>
                 /// <para>The mapping consistency status. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>compliant: Consistent.</description></item>
@@ -177,6 +201,16 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 [NameInMap("Status")]
                 [Validation(Required=false)]
                 public string Status { get; set; }
+
+                /// <summary>
+                /// <para>The associated zone mapping ID.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>zm-000000000001</para>
+                /// </summary>
+                [NameInMap("ZoneMappingId")]
+                [Validation(Required=false)]
+                public string ZoneMappingId { get; set; }
 
             }
 

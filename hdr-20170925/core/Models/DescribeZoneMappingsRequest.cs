@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeZoneMappingsRequest : TeaModel {
         /// <summary>
-        /// <para>The site pair ID.</para>
+        /// <para>The ID of the site pair.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -19,6 +19,26 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         [NameInMap("SitePairId")]
         [Validation(Required=false)]
         public string SitePairId { get; set; }
+
+        /// <summary>
+        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery. DRILL: production to drill. PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>DR</para>
+        /// </summary>
+        [NameInMap("SiteScopeType")]
+        [Validation(Required=false)]
+        public string SiteScopeType { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the zone mapping.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>zm-00000000001</para>
+        /// </summary>
+        [NameInMap("ZoneMappingId")]
+        [Validation(Required=false)]
+        public string ZoneMappingId { get; set; }
 
     }
 

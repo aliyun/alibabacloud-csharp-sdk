@@ -23,9 +23,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         /// <para>The boot mode.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>bios</para>
         /// </summary>
         [NameInMap("BootMode")]
         [Validation(Required=false)]
@@ -45,9 +43,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         /// <para>The disk information.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>[{&quot;id&quot;:&quot;/dev/vda&quot;,&quot;boot&quot;:true,&quot;size&quot;:21474836480}]</para>
         /// </summary>
         [NameInMap("Disks")]
         [Validation(Required=false)]
@@ -128,14 +124,10 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string ServerId { get; set; }
 
         /// <summary>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>The UID of the Alibaba Cloud account to which the protected instance belongs.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>1234567890123456</para>
         /// </summary>
         [NameInMap("UserUid")]
         [Validation(Required=false)]
@@ -145,9 +137,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         /// <para>The data volume information.</para>
         /// 
         /// <b>Example:</b>
-        /// <list type="bullet">
-        /// <item><description></description></item>
-        /// </list>
+        /// <para>[{&quot;capacity&quot;:21473787904,&quot;fsType&quot;:&quot;ext4&quot;,&quot;label&quot;:&quot;&quot;,&quot;used&quot;:-1}]</para>
         /// </summary>
         [NameInMap("Volumes")]
         [Validation(Required=false)]

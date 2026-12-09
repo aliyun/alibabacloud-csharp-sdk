@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string ProtectionInstanceId { get; set; }
 
         /// <summary>
-        /// <para>The instance status of the protected instance. Refer to the output.</para>
+        /// <para>The instance status of the protected instances. Refer to the output.</para>
         /// 
         /// <b>Example:</b>
         /// <para>replicating</para>

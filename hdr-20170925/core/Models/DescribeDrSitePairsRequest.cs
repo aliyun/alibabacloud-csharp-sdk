@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeDrSitePairsRequest : TeaModel {
         /// <summary>
-        /// <para>The page number of the current page in a paged query. Default value: 1.</para>
+        /// <para>The current page number for a paging query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page in a paged query. Default value: 10.</para>
+        /// <para>The number of entries per page for a paging query. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The list of site pair IDs. Separate multiple IDs with commas (,). JSON array strings enclosed in square brackets are also supported.</para>
+        /// <para>The list of site pair IDs. Separate multiple IDs with commas. JSON array strings starting with a bracket are also supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>s-0007l1j3pd3vpljjlpv3,s-000es8qawka2wsqqsw2a</para>
@@ -40,12 +40,12 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SitePairIds { get; set; }
 
         /// <summary>
-        /// <para>Filters site pairs by disaster recovery type. Separate multiple values with commas (,). JSON array strings are also supported. Valid values:</para>
+        /// <para>Filters site pairs by disaster recovery type. Separate multiple values with commas. JSON array strings are also supported. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>zone2zone: cross-zone disaster recovery</description></item>
-        /// <item><description>cloud2cloud: cross-region disaster recovery</description></item>
-        /// <item><description>cross2cloud: cross-cloud disaster recovery</description></item>
-        /// <item><description>onpremise2cloud: on-premises to Alibaba Cloud</description></item>
+        /// <item><description>zone2zone: Cross-zone disaster recovery.</description></item>
+        /// <item><description>cloud2cloud: Cross-region disaster recovery.</description></item>
+        /// <item><description>cross2cloud: Cross-cloud disaster recovery.</description></item>
+        /// <item><description>onpremise2cloud: On-premises to Alibaba Cloud.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -58,8 +58,8 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         /// <summary>
         /// <para>Specifies whether to return statistics information. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true: returns statistics information such as the number of protection groups</description></item>
-        /// <item><description>false: does not return statistics information</description></item>
+        /// <item><description>true: Returns statistics information such as the number of protection groups.</description></item>
+        /// <item><description>false: Does not return statistics information.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Statistics")]

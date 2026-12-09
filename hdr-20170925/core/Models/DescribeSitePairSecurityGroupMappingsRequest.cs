@@ -10,7 +10,17 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeSitePairSecurityGroupMappingsRequest : TeaModel {
         /// <summary>
-        /// <para>The site pair ID.</para>
+        /// <para>The ID of the security group mapping.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>nm-000000000001</para>
+        /// </summary>
+        [NameInMap("SecurityGroupMappingId")]
+        [Validation(Required=false)]
+        public string SecurityGroupMappingId { get; set; }
+
+        /// <summary>
+        /// <para>The ID of the site pair.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,13 +31,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string SitePairId { get; set; }
 
         /// <summary>
-        /// <para>The resource mapping type. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>DR: production to disaster recovery</description></item>
-        /// <item><description>DRILL: production to drill</description></item>
-        /// <item><description>PRODUCT: non-cloud to Alibaba Cloud
-        /// Default value: DR.</description></item>
-        /// </list>
+        /// <para>The resource mapping type. Valid values: DR: production to disaster recovery, DRILL: production to drill, and PRODUCT: non-cloud to Alibaba Cloud. Default value: DR.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DR</para>

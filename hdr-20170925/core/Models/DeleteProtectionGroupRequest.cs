@@ -20,6 +20,16 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         [Validation(Required=false)]
         public string GroupId { get; set; }
 
+        /// <summary>
+        /// <para>The ID of the site pair.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>s-0000000000001</para>
+        /// </summary>
+        [NameInMap("SitePairId")]
+        [Validation(Required=false)]
+        public string SitePairId { get; set; }
+
     }
 
 }

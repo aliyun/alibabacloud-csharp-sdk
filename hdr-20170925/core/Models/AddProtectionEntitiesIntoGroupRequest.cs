@@ -20,7 +20,11 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public int? AgentPort { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to enable deletion protection.</para>
+        /// <para>Specifies whether to enable deletion protection. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description>true: Enabled.</description></item>
+        /// <item><description>false: Disabled.</description></item>
+        /// </list>
         /// </summary>
         [NameInMap("DeletionProtection")]
         [Validation(Required=false)]
@@ -48,7 +52,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string InstanceIds { get; set; }
 
         /// <summary>
-        /// <para>The ID of the storage set. Specify this parameter to use a storage set for the drill cloud disks.</para>
+        /// <para>The ID of the storage set. Specify the storage set to be used by drill cloud disks.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ss-0000000000001</para>

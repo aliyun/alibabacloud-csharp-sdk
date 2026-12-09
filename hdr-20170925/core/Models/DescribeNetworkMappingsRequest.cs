@@ -10,6 +10,16 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeNetworkMappingsRequest : TeaModel {
         /// <summary>
+        /// <para>The vSwitch mapping ID.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>nm-000000000001</para>
+        /// </summary>
+        [NameInMap("NetworkMappingId")]
+        [Validation(Required=false)]
+        public string NetworkMappingId { get; set; }
+
+        /// <summary>
         /// <para>The site pair ID.</para>
         /// <para>This parameter is required.</para>
         /// 

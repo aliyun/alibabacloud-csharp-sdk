@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeDrSitePairsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. The value is 200 if the call is successful, or a numeric string representing the error code if the call fails.</para>
+        /// <para>The return code. A value of 200 indicates success. A value of a numeric string indicates the corresponding error code for a failure.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message. The value is successful if the call is successful, or the error description if the call fails.</para>
+        /// <para>The return message. A value of successful indicates success. A failure returns an error description.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paged query. Default value: 1.</para>
+        /// <para>The current page number for a paging query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page in a paged query. Default value: 10.</para>
+        /// <para>The number of entries per page for a paging query. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -74,14 +74,24 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
             public List<DescribeDrSitePairsResponseBodySitePairsSitePair> SitePair { get; set; }
             public class DescribeDrSitePairsResponseBodySitePairsSitePair : TeaModel {
                 /// <summary>
-                /// <para>The list of operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair is active and has zone mapping (including the secondary zone), vSwitch mapping, and security group mapping configured. Otherwise, an empty array is returned.</para>
+                /// <para>The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has zone mapping, vSwitch mapping, and security group mapping. Otherwise, an empty array is returned.</para>
                 /// </summary>
                 [NameInMap("AllowActions")]
                 [Validation(Required=false)]
                 public List<string> AllowActions { get; set; }
 
                 /// <summary>
-                /// <para>The creation timestamp. Unit: seconds. The value is a 10-digit UNIX timestamp in UTC.</para>
+                /// <para>The creation time in ISO 8601 format.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-10-15T03:37:11Z</para>
+                /// </summary>
+                [NameInMap("CreateTime")]
+                [Validation(Required=false)]
+                public string CreateTime { get; set; }
+
+                /// <summary>
+                /// <para>The creation timestamp in seconds. The value is a 10-digit UNIX timestamp in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1739155241</para>
@@ -111,7 +121,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimaryCloudId { get; set; }
 
                 /// <summary>
-                /// <para>The region ID of the production site.</para>
+                /// <para>The region of the production site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -121,14 +131,14 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimaryRegionId { get; set; }
 
                 /// <summary>
-                /// <para>The brief statistics information of the production site. The current site pair list query API returns a null object.</para>
+                /// <para>The brief statistics of the production site. The current site pair list query operation returns a null object.</para>
                 /// </summary>
                 [NameInMap("PrimarySiteInfo")]
                 [Validation(Required=false)]
                 public DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo PrimarySiteInfo { get; set; }
                 public class DescribeDrSitePairsResponseBodySitePairsSitePairPrimarySiteInfo : TeaModel {
                     /// <summary>
-                    /// <para>The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.</para>
+                    /// <para>The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>42949672960</para>
@@ -138,7 +148,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public long? DiskSizeOfProtectedServers { get; set; }
 
                     /// <summary>
-                    /// <para>The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.</para>
+                    /// <para>The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>42949672960</para>
@@ -148,7 +158,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public long? DiskSizeOfShadowServers { get; set; }
 
                     /// <summary>
-                    /// <para>The number of protected instances in the site pair.</para>
+                    /// <para>The number of protected instances under the site pair.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -178,7 +188,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public int? NumberOfShadowServers { get; set; }
 
                     /// <summary>
-                    /// <para>The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.</para>
+                    /// <para>The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -242,8 +252,8 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 /// <summary>
                 /// <para>The replication technology type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>hdr_ebs: asynchronous cloud disk replication disaster recovery</description></item>
-                /// <item><description>hdr_cdp: continuous replication disaster recovery</description></item>
+                /// <item><description>hdr_ebs: Asynchronous cloud disk replication disaster recovery.</description></item>
+                /// <item><description>hdr_cdp: Continuous replication disaster recovery.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -274,7 +284,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondaryCloudId { get; set; }
 
                 /// <summary>
-                /// <para>The region ID of the disaster recovery site.</para>
+                /// <para>The region of the disaster recovery site.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-shanghai</para>
@@ -284,14 +294,14 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondaryRegionId { get; set; }
 
                 /// <summary>
-                /// <para>The brief statistics information of the disaster recovery site. The current site pair list query API returns a null object.</para>
+                /// <para>The brief statistics of the disaster recovery site. The current site pair list query operation returns a null object.</para>
                 /// </summary>
                 [NameInMap("SecondarySiteInfo")]
                 [Validation(Required=false)]
                 public DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo SecondarySiteInfo { get; set; }
                 public class DescribeDrSitePairsResponseBodySitePairsSitePairSecondarySiteInfo : TeaModel {
                     /// <summary>
-                    /// <para>The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.</para>
+                    /// <para>The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>42949672960</para>
@@ -301,7 +311,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public long? DiskSizeOfProtectedServers { get; set; }
 
                     /// <summary>
-                    /// <para>The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.</para>
+                    /// <para>The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>42949672960</para>
@@ -311,7 +321,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public long? DiskSizeOfShadowServers { get; set; }
 
                     /// <summary>
-                    /// <para>The number of protected instances in the site pair.</para>
+                    /// <para>The number of protected instances under the site pair.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -341,7 +351,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public int? NumberOfShadowServers { get; set; }
 
                     /// <summary>
-                    /// <para>The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.</para>
+                    /// <para>The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -403,7 +413,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondaryVpcId { get; set; }
 
                 /// <summary>
-                /// <para><b>[Deprecated]</b> The number of protected instances in the site pair.</para>
+                /// <para><b>[Deprecated]</b> The number of protected instances under the site pair.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -425,10 +435,10 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 /// <summary>
                 /// <para>The disaster recovery type. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>zone2zone: cross-zone disaster recovery</description></item>
-                /// <item><description>cloud2cloud: cross-region disaster recovery</description></item>
-                /// <item><description>cross2cloud: cross-cloud disaster recovery</description></item>
-                /// <item><description>onpremise2cloud: on-premises to Alibaba Cloud</description></item>
+                /// <item><description>zone2zone: Cross-zone disaster recovery.</description></item>
+                /// <item><description>cloud2cloud: Cross-region disaster recovery.</description></item>
+                /// <item><description>cross2cloud: Cross-cloud disaster recovery.</description></item>
+                /// <item><description>onpremise2cloud: On-premises to Alibaba Cloud.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -439,14 +449,14 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SitePairType { get; set; }
 
                 /// <summary>
-                /// <para>The brief statistics information of the site pair.</para>
+                /// <para>The brief statistics of the site pair.</para>
                 /// </summary>
                 [NameInMap("Statistics")]
                 [Validation(Required=false)]
                 public DescribeDrSitePairsResponseBodySitePairsSitePairStatistics Statistics { get; set; }
                 public class DescribeDrSitePairsResponseBodySitePairsSitePairStatistics : TeaModel {
                     /// <summary>
-                    /// <para>The number of disks of protected instances in the site pair. The current site pair list query API does not return this statistical field.</para>
+                    /// <para>The number of disks of protected instances under the site pair. The current site pair list query operation does not return this statistical field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -456,7 +466,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public int? DiskCountOfProtectedServers { get; set; }
 
                     /// <summary>
-                    /// <para>The number of disks of unprotected instances in the site pair. The current site pair list query API does not return this statistical field.</para>
+                    /// <para>The number of disks of unprotected instances under the site pair. The current site pair list query operation does not return this statistical field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -466,7 +476,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public int? DiskCountOfUnprotectedServers { get; set; }
 
                     /// <summary>
-                    /// <para>The total disk capacity of protected instances. Unit: bytes. The current site pair list query API does not return this statistical field.</para>
+                    /// <para>The total disk capacity of protected instances in bytes. The current site pair list query operation does not return this statistical field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>42949672960</para>
@@ -476,7 +486,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public long? DiskSizeOfProtectedServers { get; set; }
 
                     /// <summary>
-                    /// <para>The total disk capacity of shadow ECS instances for protected instances. Unit: bytes. This field is returned only in continuous replication disaster recovery scenarios.</para>
+                    /// <para>The total disk capacity of shadow ECS instances for protected instances in bytes. This field is returned only in continuous replication disaster recovery scenarios.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>42949672960</para>
@@ -486,7 +496,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public long? DiskSizeOfShadowServers { get; set; }
 
                     /// <summary>
-                    /// <para>The total disk capacity of unprotected instances in the site pair. Unit: bytes. The current site pair list query API does not return this statistical field.</para>
+                    /// <para>The total disk capacity of unprotected instances under the site pair in bytes. The current site pair list query operation does not return this statistical field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>42949672960</para>
@@ -496,7 +506,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public long? DiskSizeOfUnprotectedServers { get; set; }
 
                     /// <summary>
-                    /// <para>The number of protected instances in the site pair.</para>
+                    /// <para>The number of protected instances under the site pair.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -506,7 +516,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public int? NumberOfProtectedServers { get; set; }
 
                     /// <summary>
-                    /// <para>The number of protection groups in the site pair. A single site pair supports up to 512 protection groups. The current site pair list query API does not return this statistical field.</para>
+                    /// <para>The number of protection groups under the site pair. A single site pair supports up to 512 protection groups. The current site pair list query operation does not return this statistical field.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -536,7 +546,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public int? NumberOfShadowServers { get; set; }
 
                     /// <summary>
-                    /// <para>The number of unprotected instances in the site pair. Only ECS instances that have been added to the site pair are counted.</para>
+                    /// <para>The number of unprotected instances under the site pair. Only ECS instances added to the site pair are counted.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1</para>
@@ -550,10 +560,10 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 /// <summary>
                 /// <para>The upgrade status of the site pair. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>NonUpgradeable: not upgradeable</description></item>
-                /// <item><description>Upgradeable: upgradeable</description></item>
-                /// <item><description>UpgradeError: upgrade error</description></item>
-                /// <item><description>WaitForRestart: waiting for restart</description></item>
+                /// <item><description>NonUpgradeable: Not upgradeable.</description></item>
+                /// <item><description>Upgradeable: Upgradeable.</description></item>
+                /// <item><description>UpgradeError: Upgrade error.</description></item>
+                /// <item><description>WaitForRestart: Waiting for restart.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -578,7 +588,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the call is successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.</para>
+        /// <para>Indicates whether the call is successful. If the value is false, the gateway maps the error to an API error based on the Code and Message parameters.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

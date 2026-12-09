@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeZoneMappingsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The return code. The value is 200 if the call is successful, or a numeric string corresponding to the error code if the call fails.</para>
+        /// <para>The return code. The value is 200 for a successful call, or a numeric string corresponding to the error code for a failed call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The return message. The value is successful if the call is successful, or the error description if the call fails.</para>
+        /// <para>The return message. The value is successful for a successful call, or the error description for a failed call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>successful</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The request ID. This ID is generated and passed through by the POP gateway for troubleshooting.</para>
+        /// <para>The request ID. The ID is generated and passed through by the POP gateway for troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A20C92-85F8-8883-9741-74FFCEA51C9B</para>
@@ -61,7 +61,17 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
             public List<DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping> ZoneMapping { get; set; }
             public class DescribeZoneMappingsResponseBodyZoneMappingsZoneMapping : TeaModel {
                 /// <summary>
-                /// <para>The infrastructure ID of the production site. Used for non-cloud disaster recovery.</para>
+                /// <para>The creation time in ISO 8601 format.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-10-15T03:37:11Z</para>
+                /// </summary>
+                [NameInMap("CreateTime")]
+                [Validation(Required=false)]
+                public string CreateTime { get; set; }
+
+                /// <summary>
+                /// <para>The ID of the infrastructure at the production site. Used for non-cloud disaster recovery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>is-000ycsaug4umgcaacgmu</para>
@@ -101,7 +111,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string PrimaryZoneName { get; set; }
 
                 /// <summary>
-                /// <para>The infrastructure ID of the disaster recovery site. Used for non-cloud disaster recovery.</para>
+                /// <para>The ID of the infrastructure at the disaster recovery site. Used for non-cloud disaster recovery.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>is-0005jzh1nb1tnjhhjnt1</para>
@@ -141,7 +151,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SecondaryZoneName { get; set; }
 
                 /// <summary>
-                /// <para>The site pair ID.</para>
+                /// <para>The ID of the site pair.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>s-0007l1j3pd3vpljjlpv3</para>
@@ -158,7 +168,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public bool? WillCreate { get; set; }
 
                 /// <summary>
-                /// <para>The zone mapping ID.</para>
+                /// <para>The ID of the zone mapping.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>zm-000zdtbvh5vnhdbbdhnv</para>

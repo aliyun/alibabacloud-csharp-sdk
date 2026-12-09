@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
 {
     public class DescribeProtectionEntitiesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.</para>
+        /// <para>The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.</para>
         /// 
         /// <b>Example:</b>
         /// <para>hdr.replicaGroup.ReplicaGroupInInvalidStatus</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The current page number for the paged query. Default value: 1.</para>
+        /// <para>The current page number for paging in the paged query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page for the paged query. Default value: 10.</para>
+        /// <para>The paging Settings for the number of entries per page in the paged query. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -74,21 +74,21 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public int? ActualRpo { get; set; }
 
                 /// <summary>
-                /// <para>The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are enum names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced switch), commitFailover (commit switch), failback (failback), commitFailback (commit failback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.</para>
+                /// <para>The list of operations that can be executed on the protection instance. This list is determined by the protection instance status and the drill status. The values are the enumeration names of ProtectionInstanceAction. Common values include enableReplication (start replication), disableReplication (stop replication), testFailover (drill switch), testCleanup (drill cleanup), forcedFailover (forced fault switch), commitFailover (commit fault switch), failback (fault switchback), commitFailback (commit fault switchback), changeRecoveryPoint (change recovery point), reversedEnableReplication (start reverse replication), restart (restart), and unregister (unregister). An empty array is returned if no operations can be executed.</para>
                 /// </summary>
                 [NameInMap("AllowActions")]
                 [Validation(Required=false)]
                 public List<string> AllowActions { get; set; }
 
                 /// <summary>
-                /// <para>The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).</para>
+                /// <para>The extended information for continuous replication disaster recovery (hdr_cdp). This field is empty for cloud disk asynchronous replication (hdr_ebs).</para>
                 /// </summary>
                 [NameInMap("CdrExtendDTO")]
                 [Validation(Required=false)]
                 public DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdrExtendDTO CdrExtendDTO { get; set; }
                 public class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityCdrExtendDTO : TeaModel {
                     /// <summary>
-                    /// <para>The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.</para>
+                    /// <para>The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>pi-0007l1j3pd3vpljjlpv3</para>
@@ -168,7 +168,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public string RecoveryPointId { get; set; }
 
                     /// <summary>
-                    /// <para>The time of the recovery point, in seconds. The value is a UNIX timestamp in UTC.</para>
+                    /// <para>The time of the recovery point. The value is a UNIX timestamp in seconds (UTC).</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>1680016800</para>
@@ -178,7 +178,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public long? RecoveryPointTime { get; set; }
 
                     /// <summary>
-                    /// <para>The content of the script executed after recovery. This field is empty if the script type is NONE.</para>
+                    /// <para>The content of the script to execute after recovery. This field is empty if the script type is NONE.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>#!/bin/sh
@@ -189,7 +189,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public string RecoveryPostScriptContent { get; set; }
 
                     /// <summary>
-                    /// <para>The type of script executed after the ECS instance at the disaster recovery site is recovered. Valid values:</para>
+                    /// <para>The type of script to execute after the ECS instance at the disaster recovery site is recovered. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>NONE: No script is executed.</description></item>
                     /// <item><description>BAT: Windows batch script.</description></item>
@@ -225,7 +225,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public int? RecoveryStorageSetPartitionNumber { get; set; }
 
                     /// <summary>
-                    /// <para>Specifies whether to reuse the original production ECS instance for replication. Valid values:</para>
+                    /// <para>Specifies whether to reuse the original ECS instance at the production site for replication. Valid values:</para>
                     /// <list type="bullet">
                     /// <item><description>true: Reuses the original instance.</description></item>
                     /// <item><description>false: Creates a new disaster recovery instance.</description></item>
@@ -361,7 +361,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string EntityId { get; set; }
 
                 /// <summary>
-                /// <para>The error code. This field is returned when the protection instance is in an abnormal state and is used to locate replication task faults.</para>
+                /// <para>The error code. This field is returned when the protection instance is in an abnormal state and is used to locate faults in the replication task.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hdr.replicaGroup.ReplicaGroupInInvalidStatus</para>
@@ -378,7 +378,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public List<DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityEvents> Events { get; set; }
                 public class DescribeProtectionEntitiesResponseBodyProtectionEntitiesProtectionEntityEvents : TeaModel {
                     /// <summary>
-                    /// <para>The error code or status code corresponding to the event. For ALARM events, this is an HDR business error code. For other event types, this field may be empty.</para>
+                    /// <para>The error code or status code corresponding to the event. For ALARM events, this is the HDR business error code. For other event types, this field may be empty.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>hdr.replicaGroup.ReplicaGroupInInvalidStatus</para>
@@ -452,7 +452,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public int? ExpectRpo { get; set; }
 
                 /// <summary>
-                /// <para>The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).</para>
+                /// <para>The recovery policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).</para>
                 /// </summary>
                 [NameInMap("FailoverStrategy")]
                 [Validation(Required=false)]
@@ -491,7 +491,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public int? FullSyncProgress { get; set; }
 
                 /// <summary>
-                /// <para>The start time of full replication, in seconds. The value is a UNIX timestamp in UTC. This field is returned only when the instance is in the full replication state.</para>
+                /// <para>The start time of full replication. The value is a UNIX timestamp in seconds (UTC). This field is returned only when the instance is in the full replication state.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1680016800</para>
@@ -511,7 +511,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public long? FullSyncTotalSize { get; set; }
 
                 /// <summary>
-                /// <para>The protection group ID used for filtering.</para>
+                /// <para>The protection group ID used to filter the results.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pg-0006k0i2oc2uokiikou2</para>
@@ -551,7 +551,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ProductInstanceName { get; set; }
 
                 /// <summary>
-                /// <para>The protection instance ID used for filtering. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.</para>
+                /// <para>The protection instance ID used to filter the results. If this parameter is specified and no results are found, the ProtectionInstanceNotExist error code is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>pi-0007l1j3pd3vpljjlpv3</para>
@@ -614,7 +614,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ReplicationInstanceName { get; set; }
 
                 /// <summary>
-                /// <para>The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).</para>
+                /// <para>The replication policy. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).</para>
                 /// </summary>
                 [NameInMap("ReplicationStrategy")]
                 [Validation(Required=false)]
@@ -683,7 +683,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string SourceInstanceName { get; set; }
 
                 /// <summary>
-                /// <para>The time when protection was enabled, in seconds. The value is a UNIX timestamp in UTC.</para>
+                /// <para>The time when protection was enabled. The value is a UNIX timestamp in seconds (UTC).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1680016800</para>
@@ -696,7 +696,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 /// <para>The protection instance status. Valid values:</para>
                 /// <list type="bullet">
                 /// <item><description>preparing: Preparing.</description></item>
-                /// <item><description>agentInstalling: Agent installation in progress.</description></item>
+                /// <item><description>agentInstalling: Installing the agent.</description></item>
                 /// <item><description>agentInstalled: Agent installed.</description></item>
                 /// <item><description>agentInstallError: Agent installation failed.</description></item>
                 /// <item><description>registering: Registering.</description></item>
@@ -705,33 +705,33 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 /// <item><description>initialized: Initialized.</description></item>
                 /// <item><description>enableReplicating: Starting replication.</description></item>
                 /// <item><description>enableReplicatingError: Failed to start replication.</description></item>
-                /// <item><description>initialFullSync: Full replication in progress.</description></item>
-                /// <item><description>replicating: Incremental replication in progress.</description></item>
+                /// <item><description>initialFullSync: Performing full replication.</description></item>
+                /// <item><description>replicating: Performing incremental replication.</description></item>
                 /// <item><description>replicatingError: Replication fault.</description></item>
                 /// <item><description>disableReplicating: Stopping replication.</description></item>
                 /// <item><description>disableReplicatingError: Failed to stop replication.</description></item>
-                /// <item><description>failovering: Switch in progress.</description></item>
-                /// <item><description>failovered: Switch completed.</description></item>
-                /// <item><description>failoverError: Switch failed.</description></item>
+                /// <item><description>failovering: Fault switch in progress.</description></item>
+                /// <item><description>failovered: Fault switch completed.</description></item>
+                /// <item><description>failoverError: Fault switch failed.</description></item>
                 /// <item><description>committing: Committing.</description></item>
                 /// <item><description>committed: Committed.</description></item>
                 /// <item><description>commitError: Commit failed.</description></item>
-                /// <item><description>failbackCommitting: Failback commit in progress.</description></item>
-                /// <item><description>failbackCommitError: Failback commit failed.</description></item>
-                /// <item><description>reversedRegistering: Reverse registration in progress.</description></item>
+                /// <item><description>failbackCommitting: Committing fault switchback.</description></item>
+                /// <item><description>failbackCommitError: Fault switchback commit failed.</description></item>
+                /// <item><description>reversedRegistering: Performing reverse registration.</description></item>
                 /// <item><description>reversedRegistered: Reverse registration completed.</description></item>
                 /// <item><description>reversedRegisterError: Reverse registration failed.</description></item>
                 /// <item><description>reversedInitialized: Reverse initialization completed.</description></item>
                 /// <item><description>reversedEnableReplicating: Starting reverse replication.</description></item>
                 /// <item><description>reversedEnableReplicatingError: Failed to start reverse replication.</description></item>
-                /// <item><description>reversedInitialFullSync: Reverse full replication in progress.</description></item>
-                /// <item><description>reversedReplicating: Reverse incremental replication in progress.</description></item>
+                /// <item><description>reversedInitialFullSync: Performing reverse full replication.</description></item>
+                /// <item><description>reversedReplicating: Performing reverse incremental replication.</description></item>
                 /// <item><description>reversedReplicatingError: Reverse replication fault.</description></item>
                 /// <item><description>reversedDisableReplicating: Stopping reverse replication.</description></item>
                 /// <item><description>reversedDisableReplicatingError: Failed to stop reverse replication.</description></item>
-                /// <item><description>failbacking: Failback in progress.</description></item>
-                /// <item><description>failbacked: Failback completed.</description></item>
-                /// <item><description>failbackError: Failback failed.</description></item>
+                /// <item><description>failbacking: Performing fault switchback.</description></item>
+                /// <item><description>failbacked: Fault switchback completed.</description></item>
+                /// <item><description>failbackError: Fault switchback failed.</description></item>
                 /// <item><description>unregistering: Unregistering.</description></item>
                 /// <item><description>unregisterError: Unregistration failed.</description></item>
                 /// <item><description>repairReplicating: Repairing replication.</description></item>
@@ -746,7 +746,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication disaster recovery (hdr_ebs).</para>
+                /// <para>The recovery instance ID at the disaster recovery site. This field is returned only for continuous replication disaster recovery (hdr_cdp) and is empty for cloud disk asynchronous replication (hdr_ebs).</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>i-0007l1j3pd3vpljjlpv3</para>
@@ -820,7 +820,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</para>
+        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message fields.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]

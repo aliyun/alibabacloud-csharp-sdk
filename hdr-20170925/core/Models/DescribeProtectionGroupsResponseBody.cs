@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The page number of the current page in a paged query. Default value: 1.</para>
+        /// <para>The page number of the current page in a paging query. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page in a paged query. Default value: 10.</para>
+        /// <para>The Settings of the number of entries per page in a paging query. Default value: 10.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -64,17 +64,27 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
             public List<DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup> ProtectionGroup { get; set; }
             public class DescribeProtectionGroupsResponseBodyProtectionGroupsProtectionGroup : TeaModel {
                 /// <summary>
-                /// <para>The list of operations that can be performed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.</para>
+                /// <para>The list of active operations that can be executed on the site pair. CreateProtectionGroup is returned only when the site pair has secondary zone mappings, vSwitch mappings, and security group mappings. Otherwise, an empty array is returned.</para>
                 /// </summary>
                 [NameInMap("AllowActions")]
                 [Validation(Required=false)]
                 public List<string> AllowActions { get; set; }
 
                 /// <summary>
+                /// <para>The creation time in ISO 8601 format.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>2026-10-15T03:37:11Z</para>
+                /// </summary>
+                [NameInMap("CreateTime")]
+                [Validation(Required=false)]
+                public string CreateTime { get; set; }
+
+                /// <summary>
                 /// <para>The current replication direction. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>FORWARD: forward replication</description></item>
-                /// <item><description>REVERSED: reverse replication</description></item>
+                /// <item><description>FORWARD: Forward replication.</description></item>
+                /// <item><description>REVERSED: Reverse replication.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -115,7 +125,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string DrillGroupId { get; set; }
 
                 /// <summary>
-                /// <para>The error code returned when the protection group is abnormal. The error code is an i18n error code key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.</para>
+                /// <para>The error code returned when an exception occurs in the protection group. The error code is an i18n key. Tested values in the production environment include hdr.replicaGroup.ReplicaGroupInInvalidStatus and hdr.replicaGroup.ReplicaGroupNotExist.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>hdr.replicaGroup.ReplicaGroupInInvalidStatus</para>
@@ -164,9 +174,9 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     /// <summary>
                     /// <para>The level of the event. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>CRITICAL: critical</description></item>
-                    /// <item><description>WARNING: warning</description></item>
-                    /// <item><description>INFO: info</description></item>
+                    /// <item><description>CRITICAL: Critical.</description></item>
+                    /// <item><description>WARNING: Warning.</description></item>
+                    /// <item><description>INFO: Info.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -177,7 +187,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                     public string Level { get; set; }
 
                     /// <summary>
-                    /// <para>The detailed parameters of the event in JSON string format.</para>
+                    /// <para>The event detail parameters in JSON string format.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>{}</para>
@@ -199,7 +209,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 }
 
                 /// <summary>
-                /// <para>The progress of full replication. The value is an integer percentage ranging from 0 to 100. This parameter is returned only when the protection group is in the full replication state.</para>
+                /// <para>The progress of full replication as an integer percentage. Valid values: 0 to 100. This parameter is returned only when the protection group is in the full replication state.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>90</para>
@@ -209,7 +219,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public int? FullSyncProgress { get; set; }
 
                 /// <summary>
-                /// <para>The estimated remaining time for full replication, in seconds. The maximum value is 86400. This parameter is returned only when the protection group is in the full replication state.</para>
+                /// <para>The estimated remaining time for full replication in seconds. Maximum value: 86400. This parameter is returned only when the protection group is in the full replication state.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>22</para>
@@ -239,7 +249,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string GroupId { get; set; }
 
                 /// <summary>
-                /// <para>The actual recovery time objective (RTO) of the last failover or failback, in seconds.</para>
+                /// <para>The actual recovery time objective (RTO) of the most recent failover or failback in seconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>180</para>
@@ -309,7 +319,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public string ProductStorageSetName { get; set; }
 
                 /// <summary>
-                /// <para>The actual RPO of the protection group, in seconds. The minimum value is 5.</para>
+                /// <para>The actual current RPO of the protection group in seconds. Minimum value: 5.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>300</para>
@@ -319,7 +329,7 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public long? RealRpo { get; set; }
 
                 /// <summary>
-                /// <para>The maximum replication bandwidth, in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.</para>
+                /// <para>The maximum replication bandwidth in Mbit/s. Valid values: 80 to 640. The value must be a multiple of 8. Default value: 640.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>640</para>
@@ -329,7 +339,21 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 public long? ReplicaBandwidth { get; set; }
 
                 /// <summary>
-                /// <para>The expected recovery point objective (RPO) of the protection group, in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.</para>
+                /// <para>Specifies whether replication is enabled. This parameter is derived from the status of the protection group. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>false: Replication is not enabled. The protection group is in the initial, addingEntities, addingEntitiesError, removingEntities, or removingEntitiesError state. You can call EnableReplicationForGroup to start replication.</description></item>
+                /// <item><description>true: Replication is enabled. The protection group is in other states, indicating that the replication relationship is established. This includes states such as starting replication, performing full replication, performing incremental replication, replication error, stopping replication, and states related to failover and reverse replication.</description></item>
+                /// </list>
+                /// 
+                /// <b>Example:</b>
+                /// <para>true</para>
+                /// </summary>
+                [NameInMap("ReplicationEnabled")]
+                [Validation(Required=false)]
+                public bool? ReplicationEnabled { get; set; }
+
+                /// <summary>
+                /// <para>The expected recovery point objective (RPO) of the protection group in seconds. Valid values: 120 to 604800. Default value in the production environment: 900.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>900</para>
@@ -361,37 +385,37 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
                 /// <summary>
                 /// <para>The status of the protection group. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>initial: initializing</description></item>
-                /// <item><description>addingEntities: adding instances</description></item>
-                /// <item><description>addingEntitiesError: failed to add instances</description></item>
-                /// <item><description>removingEntities: removing instances</description></item>
-                /// <item><description>removingEntitiesError: failed to remove instances</description></item>
-                /// <item><description>enableReplicating: enabling replication</description></item>
-                /// <item><description>enableReplicatingError: failed to enable replication</description></item>
-                /// <item><description>disableReplicating: disabling replication</description></item>
-                /// <item><description>disableReplicatingError: failed to disable replication</description></item>
-                /// <item><description>fullReplicating: performing full replication</description></item>
-                /// <item><description>replicating: performing incremental replication</description></item>
-                /// <item><description>replicatingError: replication error</description></item>
-                /// <item><description>failovering: performing failover</description></item>
-                /// <item><description>failoverError: failover error</description></item>
-                /// <item><description>failovered: failover completed</description></item>
-                /// <item><description>committing: committing failover</description></item>
-                /// <item><description>commitError: failover commit error</description></item>
-                /// <item><description>committed: failover committed</description></item>
-                /// <item><description>reversedRegistering: performing reverse registration (continuous replication only)</description></item>
-                /// <item><description>reversedRegistered: reverse registration completed (continuous replication only)</description></item>
-                /// <item><description>reversedRegisterError: reverse registration error (continuous replication only)</description></item>
-                /// <item><description>reversedFullReplicating: performing reverse full replication</description></item>
-                /// <item><description>reversedReplicatingError: reverse replication error</description></item>
-                /// <item><description>reversedReplicating: performing reverse incremental replication</description></item>
-                /// <item><description>reversedEnableReplicating: enabling reverse replication</description></item>
-                /// <item><description>reversedEnableReplicatingError: failed to enable reverse replication</description></item>
-                /// <item><description>reversedDisableReplicating: disabling reverse replication</description></item>
-                /// <item><description>reversedDisableReplicatingError: failed to disable reverse replication</description></item>
-                /// <item><description>failbacking: performing failback</description></item>
-                /// <item><description>failbacked: failback completed</description></item>
-                /// <item><description>failbackError: failback failed</description></item>
+                /// <item><description>initial: Initializing.</description></item>
+                /// <item><description>addingEntities: Adding instances.</description></item>
+                /// <item><description>addingEntitiesError: Failed to add instances.</description></item>
+                /// <item><description>removingEntities: Removing instances.</description></item>
+                /// <item><description>removingEntitiesError: Failed to remove instances.</description></item>
+                /// <item><description>enableReplicating: Starting replication.</description></item>
+                /// <item><description>enableReplicatingError: Failed to start replication.</description></item>
+                /// <item><description>disableReplicating: Stopping replication.</description></item>
+                /// <item><description>disableReplicatingError: Failed to stop replication.</description></item>
+                /// <item><description>fullReplicating: Performing full replication.</description></item>
+                /// <item><description>replicating: Performing incremental replication.</description></item>
+                /// <item><description>replicatingError: Replication error.</description></item>
+                /// <item><description>failovering: Performing failover.</description></item>
+                /// <item><description>failoverError: Failover error.</description></item>
+                /// <item><description>failovered: Failover completed.</description></item>
+                /// <item><description>committing: Confirming failover.</description></item>
+                /// <item><description>commitError: Failover confirmation error.</description></item>
+                /// <item><description>committed: Failover confirmation completed.</description></item>
+                /// <item><description>reversedRegistering: Performing reverse registration (continuous replication only).</description></item>
+                /// <item><description>reversedRegistered: Reverse registration completed (continuous replication only).</description></item>
+                /// <item><description>reversedRegisterError: Reverse registration error (continuous replication only).</description></item>
+                /// <item><description>reversedFullReplicating: Performing reverse full replication.</description></item>
+                /// <item><description>reversedReplicatingError: Reverse replication error.</description></item>
+                /// <item><description>reversedReplicating: Performing reverse incremental replication.</description></item>
+                /// <item><description>reversedEnableReplicating: Starting reverse replication.</description></item>
+                /// <item><description>reversedEnableReplicatingError: Failed to start reverse replication.</description></item>
+                /// <item><description>reversedDisableReplicating: Stopping reverse replication.</description></item>
+                /// <item><description>reversedDisableReplicatingError: Failed to stop reverse replication.</description></item>
+                /// <item><description>failbacking: Performing failback.</description></item>
+                /// <item><description>failbacked: Failback completed.</description></item>
+                /// <item><description>failbackError: Failback failed.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -436,14 +460,14 @@ namespace AlibabaCloud.SDK.Hdr20170925.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the Code and Message to an API error.</para>
+        /// <para>Indicates whether the call was successful. If the value is false, the gateway maps the response to an API error based on the Code and Message parameters.</para>
         /// </summary>
         [NameInMap("Success")]
         [Validation(Required=false)]
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries that meet the query conditions.</para>
+        /// <para>The total number of records that meet the query conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21</para>

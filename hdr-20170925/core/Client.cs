@@ -2135,6 +2135,10 @@ namespace AlibabaCloud.SDK.Hdr20170925
             {
                 body["GroupId"] = request.GroupId;
             }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SitePairId))
+            {
+                body["SitePairId"] = request.SitePairId;
+            }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
                 Body = AlibabaCloud.OpenApiUtil.Client.ParseToMap(body),
@@ -2176,6 +2180,10 @@ namespace AlibabaCloud.SDK.Hdr20170925
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.GroupId))
             {
                 body["GroupId"] = request.GroupId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SitePairId))
+            {
+                body["SitePairId"] = request.SitePairId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -2962,7 +2970,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of disaster recovery site pairs.</para>
+        /// <para>Queries the disaster recovery site pairs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3020,7 +3028,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of disaster recovery site pairs.</para>
+        /// <para>Queries the disaster recovery site pairs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3078,7 +3086,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of disaster recovery site pairs.</para>
+        /// <para>Queries the disaster recovery site pairs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3096,7 +3104,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of disaster recovery site pairs.</para>
+        /// <para>Queries the disaster recovery site pairs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3258,7 +3266,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries network mappings.</para>
+        /// <para>Queries the network mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3275,6 +3283,10 @@ namespace AlibabaCloud.SDK.Hdr20170925
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkMappingId))
+            {
+                body["NetworkMappingId"] = request.NetworkMappingId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SitePairId))
             {
                 body["SitePairId"] = request.SitePairId;
@@ -3308,7 +3320,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries network mappings.</para>
+        /// <para>Queries the network mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3325,6 +3337,10 @@ namespace AlibabaCloud.SDK.Hdr20170925
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.NetworkMappingId))
+            {
+                body["NetworkMappingId"] = request.NetworkMappingId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SitePairId))
             {
                 body["SitePairId"] = request.SitePairId;
@@ -3358,7 +3374,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries network mappings.</para>
+        /// <para>Queries the network mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3376,7 +3392,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries network mappings.</para>
+        /// <para>Queries the network mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3586,7 +3602,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries protection groups.</para>
+        /// <para>Queries a list of protection groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3664,7 +3680,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries protection groups.</para>
+        /// <para>Queries a list of protection groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3742,7 +3758,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries protection groups.</para>
+        /// <para>Queries a list of protection groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3760,7 +3776,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries protection groups.</para>
+        /// <para>Queries a list of protection groups.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4690,7 +4706,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of security group mappings for a site pair.</para>
+        /// <para>Queries the security group mappings of a site pair.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4707,6 +4723,10 @@ namespace AlibabaCloud.SDK.Hdr20170925
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityGroupMappingId))
+            {
+                body["SecurityGroupMappingId"] = request.SecurityGroupMappingId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SitePairId))
             {
                 body["SitePairId"] = request.SitePairId;
@@ -4736,7 +4756,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of security group mappings for a site pair.</para>
+        /// <para>Queries the security group mappings of a site pair.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4753,6 +4773,10 @@ namespace AlibabaCloud.SDK.Hdr20170925
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
             Dictionary<string, object> body = new Dictionary<string, object>(){};
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SecurityGroupMappingId))
+            {
+                body["SecurityGroupMappingId"] = request.SecurityGroupMappingId;
+            }
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SitePairId))
             {
                 body["SitePairId"] = request.SitePairId;
@@ -4782,7 +4806,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of security group mappings for a site pair.</para>
+        /// <para>Queries the security group mappings of a site pair.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4800,7 +4824,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the list of security group mappings for a site pair.</para>
+        /// <para>Queries the security group mappings of a site pair.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5474,7 +5498,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the zone mapping list.</para>
+        /// <para>Queries the list of zone mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5494,6 +5518,14 @@ namespace AlibabaCloud.SDK.Hdr20170925
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SitePairId))
             {
                 body["SitePairId"] = request.SitePairId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SiteScopeType))
+            {
+                body["SiteScopeType"] = request.SiteScopeType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneMappingId))
+            {
+                body["ZoneMappingId"] = request.ZoneMappingId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -5516,7 +5548,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the zone mapping list.</para>
+        /// <para>Queries the list of zone mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5536,6 +5568,14 @@ namespace AlibabaCloud.SDK.Hdr20170925
             if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SitePairId))
             {
                 body["SitePairId"] = request.SitePairId;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.SiteScopeType))
+            {
+                body["SiteScopeType"] = request.SiteScopeType;
+            }
+            if (!AlibabaCloud.TeaUtil.Common.IsUnset(request.ZoneMappingId))
+            {
+                body["ZoneMappingId"] = request.ZoneMappingId;
             }
             AlibabaCloud.OpenApiClient.Models.OpenApiRequest req = new AlibabaCloud.OpenApiClient.Models.OpenApiRequest
             {
@@ -5558,7 +5598,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the zone mapping list.</para>
+        /// <para>Queries the list of zone mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5576,7 +5616,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the zone mapping list.</para>
+        /// <para>Queries the list of zone mappings.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7002,7 +7042,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reverses the registration of a protected instance.</para>
+        /// <para>Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7096,7 +7136,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reverses the registration of a protected instance.</para>
+        /// <para>Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7190,7 +7230,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reverses the registration of a protected instance.</para>
+        /// <para>Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7208,7 +7248,7 @@ namespace AlibabaCloud.SDK.Hdr20170925
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Reverses the registration of a protected instance.</para>
+        /// <para>Reverse-registers a protected instance. This operation registers a protected instance that has completed a failover from the destination site back to the source site to prepare for reverse replication and failback.</para>
         /// </summary>
         /// 
         /// <param name="request">
