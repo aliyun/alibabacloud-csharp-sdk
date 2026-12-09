@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class GetExternalAgentBootstrapOptionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. The value is SUCCESS for a successful request.</para>
+        /// <para>The business status code. The value is SUCCESS if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public bool? Available { get; set; }
 
                 /// <summary>
-                /// <para>The access network type. Valid values: INTRANET (internal network) and INTERNET (public network).</para>
+                /// <para>The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet)</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>INTERNET</para>
@@ -59,6 +59,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 [NameInMap("networkType")]
                 [Validation(Required=false)]
                 public string NetworkType { get; set; }
+
+                /// <summary>
+                /// <para>The CMS reason code when the network is unavailable.</para>
+                /// 
+                /// <b>Example:</b>
+                /// <para>CMS_ENDPOINT_UNAVAILABLE</para>
+                /// </summary>
+                [NameInMap("unavailableReasonCode")]
+                [Validation(Required=false)]
+                public string UnavailableReasonCode { get; set; }
 
             }
 
@@ -75,7 +85,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code. The value is 200 for a successful request.</para>
+        /// <para>The HTTP status code. The value is 200 if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -85,7 +95,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The request processing result message.</para>
+        /// <para>The message about the request result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

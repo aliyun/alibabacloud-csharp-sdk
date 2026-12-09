@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListMemoriesRequest : TeaModel {
         /// <summary>
-        /// <para>The agent ID. If not specified, all agents are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).</para>
+        /// <para>The agent ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>agent-001</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string AgentId { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of records per page. Default value: 50. Valid values: 1 to 100.</para>
+        /// <para>The maximum number of records to return per page. Default value: 50. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page.</para>
+        /// <para>The token for the next page. Omit this parameter for the first query. To query the next page, use the value returned in the previous response and keep other filtering conditions unchanged.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjEwfQ==</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The session ID. If not specified, all sessions are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).</para>
+        /// <para>The session ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>session-001</para>
@@ -50,12 +50,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string SessionId { get; set; }
 
         /// <summary>
-        /// <para>The source of the memory. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>session_extraction: Extracted from session events.</description></item>
-        /// <item><description>content_extraction: Extracted from text or messages.</description></item>
-        /// <item><description>direct: Written directly.</description></item>
-        /// </list>
+        /// <para>The memory source used for filtering. Valid values: session_extraction, content_extraction, and direct.</para>
         /// 
         /// <b>Example:</b>
         /// <para>session_extraction</para>
@@ -65,7 +60,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The business team ID defined by the caller.</para>
+        /// <para>The business team ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>team-001</para>
@@ -75,7 +70,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string TeamId { get; set; }
 
         /// <summary>
-        /// <para>The memory content types. Specify the value as a JSON array string, such as [&quot;skill&quot;]. Valid values: semantic, skill, user_profile, and session_summary. If this parameter is omitted or set to [], all types are queried. The value auto is not supported. Keep the filter conditions consistent when you retrieve subsequent pages.</para>
+        /// <para>The memory types used for filtering, passed as a JSON array string. Valid values: semantic, skill, user_profile, and session_summary. If this parameter is omitted or set to [], no filtering by type is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[&quot;semantic&quot;]</para>
@@ -85,7 +80,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Types { get; set; }
 
         /// <summary>
-        /// <para>The start time for filtering by update time. The time must be in RFC 3339 format with a time zone.</para>
+        /// <para>The start time for filtering by update time, in RFC 3339 format with a time zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-23T10:00:00Z</para>
@@ -95,7 +90,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string UpdatedAtFrom { get; set; }
 
         /// <summary>
-        /// <para>The end time for filtering by update time. The time must be in RFC 3339 format with a time zone.</para>
+        /// <para>The end time for filtering by update time, in RFC 3339 format with a time zone.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-24T10:00:00Z</para>
@@ -105,7 +100,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string UpdatedAtTo { get; set; }
 
         /// <summary>
-        /// <para>The user ID. If not specified, all users are matched. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*).</para>
+        /// <para>The business user ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>user-001</para>
@@ -115,7 +110,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string UserId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the memory is valid. Default value: true. If this parameter is omitted, only valid records are returned. If set to false, revoked records are returned.</para>
+        /// <para>Specifies whether the memory is valid. A value of false indicates that the memory is revoked and is excluded from valid memory retrieval.</para>
         /// </summary>
         [NameInMap("valid")]
         [Validation(Required=false)]

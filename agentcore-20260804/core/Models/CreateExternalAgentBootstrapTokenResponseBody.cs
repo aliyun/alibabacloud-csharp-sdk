@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class CreateExternalAgentBootstrapTokenResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. A value of SUCCESS indicates success.</para>
+        /// <para>The business status code. The value is SUCCESS if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The bootstrap token and CMS configuration required for the managed agent onboarding.</para>
+        /// <para>The bootstrap token and CMS configuration required for the managed agent to access the service.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string AgentId { get; set; }
 
             /// <summary>
-            /// <para>The bootstrap token used for the managed agent onboarding.</para>
+            /// <para>The bootstrap token used for the managed agent to access the service.</para>
             /// 
             /// <b>Example:</b>
             /// <para>bootstrap-token</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string BootstrapToken { get; set; }
 
             /// <summary>
-            /// <para>The CMS configuration used for the managed agent onboarding.</para>
+            /// <para>The CMS configuration used for the managed agent to access the service.</para>
             /// </summary>
             [NameInMap("cms")]
             [Validation(Required=false)]
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The network type for access. Valid values: INTRANET (internal network) and INTERNET (Internet).</para>
+            /// <para>The access network type. Valid values: INTRANET (internal network) and INTERNET (Internet).</para>
             /// 
             /// <b>Example:</b>
             /// <para>INTERNET</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 indicates success.</para>
+        /// <para>The HTTP status code. The value is 200 if the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

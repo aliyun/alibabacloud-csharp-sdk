@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The nextToken returned from the previous page. Do not pass this parameter for the first query. When continuing pagination, keep the identity provider and parentDepartmentId unchanged, and pass the token as is. An empty return value or no return value indicates that there are no subsequent pages at the current level.</para>
+        /// <para>The pagination token returned from the previous page. Do not specify this parameter for the first query. When continuing pagination, keep the identity provider and parentDepartmentId unchanged, and pass the token as is. An empty or missing return value indicates that there are no subsequent pages at the current level.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-next-page-token</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>Queries the direct child departments of this department. If this parameter is not passed or is empty, the root level is queried, and all descendants are not recursively returned. When expanding a node in the list, pass the id of the node, not its parentId.</para>
+        /// <para>Queries the direct child departments of the specified department. If this parameter is not specified or is empty, the root level is queried without recursively returning all descendants. When expanding a node in the list, pass the ID of the node instead of its parentId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10001</para>

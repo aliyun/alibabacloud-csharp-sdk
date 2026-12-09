@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListMemoriesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code.</para>
+        /// <para>The result code of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The HTTP status code of the request result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,21 +30,21 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The list of memories.</para>
+        /// <para>The records on the current page.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
         public List<ListMemoriesResponseBodyItems> Items { get; set; }
         public class ListMemoriesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The memory content.</para>
+            /// <para>The main content of the memory.</para>
             /// </summary>
             [NameInMap("content")]
             [Validation(Required=false)]
             public ListMemoriesResponseBodyItemsContent Content { get; set; }
             public class ListMemoriesResponseBodyItemsContent : TeaModel {
                 /// <summary>
-                /// <para>The memory text.</para>
+                /// <para>The text content of the memory.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The creation time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
+            /// <para>The creation time in RFC 3339 format with time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-23T10:00:00Z</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string CreatedAt { get; set; }
 
             /// <summary>
-            /// <para>The long-term memory ID.</para>
+            /// <para>The unique identifier of the memory.</para>
             /// 
             /// <b>Example:</b>
             /// <para>mem-2f5f9c5a8d0e4c3b</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string MemoryId { get; set; }
 
             /// <summary>
-            /// <para>The memory metadata.</para>
+            /// <para>The string key-value tags set by the caller. A maximum of 16 tags are supported. A key can contain up to 64 Unicode characters, and a value can contain up to 1,024 Unicode characters. Empty strings are allowed. Nested objects or arrays are not supported.</para>
             /// 
             /// <b>Example:</b>
             /// <para>{&quot;topic&quot;:&quot;hiking&quot;}</para>
@@ -87,14 +87,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public Dictionary<string, string> Metadata { get; set; }
 
             /// <summary>
-            /// <para>The memory scope.</para>
+            /// <para>The business scope associated with the content. Each dimension is defined by the caller.</para>
             /// </summary>
             [NameInMap("scope")]
             [Validation(Required=false)]
             public ListMemoriesResponseBodyItemsScope Scope { get; set; }
             public class ListMemoriesResponseBodyItemsScope : TeaModel {
                 /// <summary>
-                /// <para>The agent ID. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*). This field is not returned if the memory is not associated with an agent ID.</para>
+                /// <para>The agent ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>agent-001</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AgentId { get; set; }
 
                 /// <summary>
-                /// <para>The session ID. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*). This field is not returned if the memory is not associated with a session ID.</para>
+                /// <para>The session ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>session-001</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SessionId { get; set; }
 
                 /// <summary>
-                /// <para>The business team ID defined by the caller. This field cannot be empty when provided and can be up to 128 UTF-8 bytes in length.</para>
+                /// <para>The business team ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>team-001</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string TeamId { get; set; }
 
                 /// <summary>
-                /// <para>The user ID. The length is limited to 1 to 128 UTF-8 bytes. The value cannot contain a forward slash (/) or an asterisk (*). This field is not returned if the memory is not associated with a user ID.</para>
+                /// <para>The business user ID defined by the caller. It cannot be empty when provided and can contain up to 128 UTF-8 bytes.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>user-001</para>
@@ -136,12 +136,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The source of the memory. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>session_extraction: Extracted from session events.</description></item>
-            /// <item><description>content_extraction: Extracted from text or messages.</description></item>
-            /// <item><description>direct: Written directly.</description></item>
-            /// </list>
+            /// <para>The source of the memory. Valid values: session_extraction (extracted from session events), content_extraction (extracted from text or messages), and direct (written directly).</para>
             /// 
             /// <b>Example:</b>
             /// <para>session_extraction</para>
@@ -151,13 +146,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Source { get; set; }
 
             /// <summary>
-            /// <para>The memory content type. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>semantic: Semantic memory.</description></item>
-            /// <item><description>skill: Skill.</description></item>
-            /// <item><description>user_profile: User preference.</description></item>
-            /// <item><description>session_summary: Session summary.</description></item>
-            /// </list>
+            /// <para>The content type of the memory. Valid values: semantic (semantics), skill (skill), user_profile (user preference), and session_summary (session summary).</para>
             /// 
             /// <b>Example:</b>
             /// <para>semantic</para>
@@ -167,7 +156,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Type { get; set; }
 
             /// <summary>
-            /// <para>The last update time. The time is in RFC 3339 format. The Z at the end of the example indicates the UTC time zone.</para>
+            /// <para>The last update time in RFC 3339 format with time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-09-23T10:05:00Z</para>
@@ -177,7 +166,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string UpdatedAt { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the memory is valid. A value of false indicates that the memory is revoked and is not included in valid memory retrieval.</para>
+            /// <para>Specifies whether the memory is valid. A value of false indicates that the memory is revoked and is excluded from valid memory retrieval.</para>
             /// </summary>
             [NameInMap("valid")]
             [Validation(Required=false)]
@@ -186,7 +175,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records per page.</para>
+        /// <para>The maximum number of records to return per page. Default value: 50. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -196,7 +185,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The description of the request result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -206,7 +195,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page.</para>
+        /// <para>The pagination token for the next page. If this token is not returned, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjEwfQ==</para>
@@ -216,7 +205,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique identifier of the request. Provide this value when troubleshooting issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A00000-0000-0000-0000-000000000001</para>
@@ -233,10 +222,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>20</para>
         /// </summary>
         [NameInMap("totalCount")]
         [Validation(Required=false)]

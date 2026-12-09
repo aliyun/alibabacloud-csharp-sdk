@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class GetExternalAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. A value of SUCCESS indicates success.</para>
+        /// <para>The business status code. The value is SUCCESS for a successful request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -26,6 +26,26 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         [Validation(Required=false)]
         public GetExternalAgentResponseBodyData Data { get; set; }
         public class GetExternalAgentResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The runtime selected during adoption. This field may be omitted in historical records.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>codex</para>
+            /// </summary>
+            [NameInMap("adoptRuntime")]
+            [Validation(Required=false)]
+            public string AdoptRuntime { get; set; }
+
+            /// <summary>
+            /// <para>The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CONNECTED</para>
+            /// </summary>
+            [NameInMap("adoptionMode")]
+            [Validation(Required=false)]
+            public string AdoptionMode { get; set; }
+
             /// <summary>
             /// <para>The managed agent ID.</para>
             /// 
@@ -55,7 +75,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).</para>
+                /// <para>The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>REFERENCE</para>
@@ -65,7 +85,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SourceType { get; set; }
 
                 /// <summary>
-                /// <para>The version. This is a legacy compatibility field. For new requests, use sourceType and versionSelector.</para>
+                /// <para>A legacy compatibility field. For new requests, use sourceType and versionSelector.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0.0</para>
@@ -75,14 +95,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Version { get; set; }
 
                 /// <summary>
-                /// <para>The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</para>
+                /// <para>The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.</para>
                 /// </summary>
                 [NameInMap("versionSelector")]
                 [Validation(Required=false)]
                 public GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector VersionSelector { get; set; }
                 public class GetExternalAgentResponseBodyDataConfiguredSkillsVersionSelector : TeaModel {
                     /// <summary>
-                    /// <para>The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.</para>
+                    /// <para>The type of the version selector.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>LABEL</para>
@@ -92,7 +112,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.</para>
+                    /// <para>The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>latest</para>
@@ -153,14 +173,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public GetExternalAgentResponseBodyDataEnvironment Environment { get; set; }
             public class GetExternalAgentResponseBodyDataEnvironment : TeaModel {
                 /// <summary>
-                /// <para>The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced as a whole. If you do not pass the environment object during an update, the original bindings are retained. If you pass an empty list or set environment to null, the bindings are cleared. Pass only the credential ID, not the actual secret.</para>
+                /// <para>This list must be explicitly provided when the environment object is passed and cannot be null. The entire list is replaced during updates. If the environment object is omitted during an update, the original bindings are retained. If an empty list is passed or the environment object is null, the bindings are cleared. Only the credential ID is passed, not the actual secret.</para>
                 /// </summary>
                 [NameInMap("credentialReferences")]
                 [Validation(Required=false)]
                 public List<GetExternalAgentResponseBodyDataEnvironmentCredentialReferences> CredentialReferences { get; set; }
                 public class GetExternalAgentResponseBodyDataEnvironmentCredentialReferences : TeaModel {
                     /// <summary>
-                    /// <para>Required when passing a credential reference item. This field is validated by the backend.</para>
+                    /// <para>Required when a credential reference item is passed. Validated by the backend.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cred-example</para>
@@ -181,12 +201,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public GetExternalAgentResponseBodyDataExternalAgentStatus ExternalAgentStatus { get; set; }
             public class GetExternalAgentResponseBodyDataExternalAgentStatus : TeaModel {
                 /// <summary>
-                /// <para>The heartbeat status. ONLINE indicates that the most recent heartbeat did not exceed the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>ONLINE: Online.</description></item>
-                /// <item><description>STALE: Heartbeat expired.</description></item>
-                /// <item><description>UNKNOWN: Unknown.</description></item>
-                /// </list>
+                /// <para>The heartbeat status. ONLINE indicates that the latest heartbeat is within the configured timeout threshold. STALE indicates that the heartbeat has timed out. UNKNOWN indicates that the heartbeat is missing or the format is invalid. Valid values: ONLINE, STALE, and UNKNOWN.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ONLINE</para>
@@ -206,7 +221,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string LastActiveAt { get; set; }
 
                 /// <summary>
-                /// <para>The time of the most recent heartbeat from the managed agent, in RFC 3339 format.</para>
+                /// <para>The time of the last heartbeat from the managed agent, in RFC 3339 format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-01-01T00:00:00Z</para>
@@ -258,7 +273,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? LatestSpecVersion { get; set; }
 
             /// <summary>
-            /// <para>The processing status of the latest specification version. Valid values: pending (pending), processing (processing), waiting_retry (waiting for retry), succeeded (succeeded), failed (failed), and superseded (superseded by a new version).</para>
+            /// <para>The processing status of the latest specification version. Valid values: pending, processing, waiting_retry, succeeded, failed, and superseded.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pending</para>
@@ -295,7 +310,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ModelName { get; set; }
 
                 /// <summary>
-                /// <para>The model token quota configuration and usage status in the current cycle. This field is empty if no quota is configured.</para>
+                /// <para>The model token quota configuration and the quota usage status in the current cycle. This field is empty if no quota is configured.</para>
                 /// </summary>
                 [NameInMap("quota")]
                 [Validation(Required=false)]
@@ -332,7 +347,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public bool? OverLimit { get; set; }
 
                     /// <summary>
-                    /// <para>The quota statistical period. A value of day indicates daily statistics, and a value of month indicates monthly statistics.</para>
+                    /// <para>The quota statistical period. Valid values: day and month.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>day</para>
@@ -376,7 +391,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The source of the model configuration. A value of PLATFORM indicates that the platform parses and delivers the model configuration. A value of RUNTIME indicates that the external runtime manages the model, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</para>
+            /// <para>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM and RUNTIME.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PLATFORM</para>
@@ -394,6 +409,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [NameInMap("name")]
             [Validation(Required=false)]
             public string Name { get; set; }
+
+            /// <summary>
+            /// <para>The managed operating system, such as linux-macos or windows. This field may be omitted in historical records.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>linux-macos</para>
+            /// </summary>
+            [NameInMap("operatingSystem")]
+            [Validation(Required=false)]
+            public string OperatingSystem { get; set; }
 
             /// <summary>
             /// <para>The region ID.</para>
@@ -423,7 +448,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<GetExternalAgentResponseBodyDataSkills> Skills { get; set; }
             public class GetExternalAgentResponseBodyDataSkills : TeaModel {
                 /// <summary>
-                /// <para>The version applied at runtime. This field is read-only.</para>
+                /// <para>The effective version at runtime. This field is read-only.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0.0</para>
@@ -433,7 +458,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AppliedVersion { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the skill is from a fixed template. This field is read-only. Items from a template cannot be removed.</para>
+                /// <para>Indicates whether the skill originates from a fixed template. This field is read-only. Items from templates cannot be removed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -463,7 +488,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ResolvedVersion { get; set; }
 
                 /// <summary>
-                /// <para>The skill source type. Valid values: REFERENCE (references AI Registry assets) and STATIC (statically provided with the deployment artifact).</para>
+                /// <para>The skill source type. REFERENCE indicates referencing AI Registry assets. STATIC indicates static provision with the package. Valid values: REFERENCE and STATIC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>REFERENCE</para>
@@ -483,14 +508,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Version { get; set; }
 
                 /// <summary>
-                /// <para>The skill reference version selector, which supports LABEL and VERSION. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</para>
+                /// <para>The version selector referenced by the skill. Supports LABEL for tags and VERSION for specific versions. Defaults to LABEL/latest when omitted. Selectors are not provided for STATIC sources.</para>
                 /// </summary>
                 [NameInMap("versionSelector")]
                 [Validation(Required=false)]
                 public GetExternalAgentResponseBodyDataSkillsVersionSelector VersionSelector { get; set; }
                 public class GetExternalAgentResponseBodyDataSkillsVersionSelector : TeaModel {
                     /// <summary>
-                    /// <para>The version selector type. A value of LABEL indicates selection by label, and a value of VERSION indicates selection by specific version.</para>
+                    /// <para>The type of the version selector.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>LABEL</para>
@@ -500,7 +525,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                     public string Type { get; set; }
 
                     /// <summary>
-                    /// <para>The value of the selector. If the type is LABEL, the value is a label name such as latest. If the type is VERSION, the value is a specific version number.</para>
+                    /// <para>The value of the version selector. For LABEL, this is the tag name, such as latest. For VERSION, this is the specific version number.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>latest</para>
@@ -514,7 +539,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The status of the managed agent. Valid values: Creating (creating), Running (running), Failed (failed), Updating (updating), Deleting (deleting), and Deleted (deleted).</para>
+            /// <para>The status of the managed agent. Valid values: Creating, Running, Failed, Updating, Deleting, and Deleted.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Running</para>
@@ -582,7 +607,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The tool type. Valid values: MCP (MCP tool).</para>
+                /// <para>The tool type. Valid values: MCP.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -617,7 +642,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code. A value of 200 indicates success.</para>
+        /// <para>The HTTP status code. The value is 200 for a successful request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -627,7 +652,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The message about the request processing result.</para>
+        /// <para>The request processing result message.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>

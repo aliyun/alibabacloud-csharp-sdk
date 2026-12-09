@@ -17,7 +17,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public OfflineSkillRequestBody Body { get; set; }
         public class OfflineSkillRequestBody : TeaModel {
             /// <summary>
-            /// <para>The scope of the operation. Valid values: skill (the entire skill) and version (a specified version).</para>
+            /// <para>Specifies whether to ignore associated agents and agent templates and forcibly take the skill offline.</para>
+            /// </summary>
+            [NameInMap("force")]
+            [Validation(Required=false)]
+            public bool? Force { get; set; }
+
+            /// <summary>
+            /// <para>The operation scope. Valid values: skill (the entire skill) and version (a specified version).</para>
             /// 
             /// <b>Example:</b>
             /// <para>version</para>

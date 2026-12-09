@@ -4262,12 +4262,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.</para>
+        /// <para>Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Registers an agent hosted in a user runtime environment, which corresponds to the &quot;Managed Agent&quot; in the console. After registration, you can continue to obtain onboarding information and complete the connection.</para>
+        /// <para>Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.</para>
         /// <h3>Configure a managed agent</h3>
         /// <para>Provide <c>name</c> and select the configuration based on the model source:</para>
         /// <table>
@@ -4283,22 +4283,22 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>RUNTIME</c></td>
-        /// <td>The model is managed by an external runtime environment. Do not submit <c>model</c>.</td>
+        /// <td>The model is managed by the external runtime environment. Do not submit <c>model</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>If <c>modelSource</c> is omitted but <c>model</c> is provided, it is processed as <c>PLATFORM</c>. If both are omitted, the agent cannot be created.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Configure instructions, MCP tools, and skills by using <c>instruction</c>, <c>tools</c>, and <c>skills</c>. You can also reference an agent template by using <c>template.aiRegistry</c>. The external process is deployed by the caller. This operation does not create a platform runtime instance.</td>
+        /// <td>Configure instructions, Model Context Protocol (MCP) tools, and skills by using <c>instruction</c>, <c>tools</c>, and <c>skills</c>. You can also reference an agent template by using <c>template.aiRegistry</c>. External processes are deployed by the caller. This operation does not create a platform runtime instance.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Onboarding sequence</h3>
+        /// <h3>Bootstrap sequence</h3>
         /// <para><b>Step 1:</b> After creation, save the <c>agentId</c> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration processing result.
-        /// <b>Step 2:</b> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available onboarding networks.
-        /// <b>Step 3:</b> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
-        /// <c>clientToken</c> is a reserved query parameter and does not provide idempotency guarantees at this time.</para>
+        /// <b>Step 2:</b> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available bootstrap networks.
+        /// <b>Step 3:</b> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+        /// <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4356,12 +4356,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.</para>
+        /// <para>Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Registers an agent hosted in a user runtime environment, which corresponds to the &quot;Managed Agent&quot; in the console. After registration, you can continue to obtain onboarding information and complete the connection.</para>
+        /// <para>Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.</para>
         /// <h3>Configure a managed agent</h3>
         /// <para>Provide <c>name</c> and select the configuration based on the model source:</para>
         /// <table>
@@ -4377,22 +4377,22 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>RUNTIME</c></td>
-        /// <td>The model is managed by an external runtime environment. Do not submit <c>model</c>.</td>
+        /// <td>The model is managed by the external runtime environment. Do not submit <c>model</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>If <c>modelSource</c> is omitted but <c>model</c> is provided, it is processed as <c>PLATFORM</c>. If both are omitted, the agent cannot be created.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Configure instructions, MCP tools, and skills by using <c>instruction</c>, <c>tools</c>, and <c>skills</c>. You can also reference an agent template by using <c>template.aiRegistry</c>. The external process is deployed by the caller. This operation does not create a platform runtime instance.</td>
+        /// <td>Configure instructions, Model Context Protocol (MCP) tools, and skills by using <c>instruction</c>, <c>tools</c>, and <c>skills</c>. You can also reference an agent template by using <c>template.aiRegistry</c>. External processes are deployed by the caller. This operation does not create a platform runtime instance.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Onboarding sequence</h3>
+        /// <h3>Bootstrap sequence</h3>
         /// <para><b>Step 1:</b> After creation, save the <c>agentId</c> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration processing result.
-        /// <b>Step 2:</b> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available onboarding networks.
-        /// <b>Step 3:</b> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
-        /// <c>clientToken</c> is a reserved query parameter and does not provide idempotency guarantees at this time.</para>
+        /// <b>Step 2:</b> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available bootstrap networks.
+        /// <b>Step 3:</b> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+        /// <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="tmpReq">
@@ -4450,12 +4450,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.</para>
+        /// <para>Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Registers an agent hosted in a user runtime environment, which corresponds to the &quot;Managed Agent&quot; in the console. After registration, you can continue to obtain onboarding information and complete the connection.</para>
+        /// <para>Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.</para>
         /// <h3>Configure a managed agent</h3>
         /// <para>Provide <c>name</c> and select the configuration based on the model source:</para>
         /// <table>
@@ -4471,22 +4471,22 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>RUNTIME</c></td>
-        /// <td>The model is managed by an external runtime environment. Do not submit <c>model</c>.</td>
+        /// <td>The model is managed by the external runtime environment. Do not submit <c>model</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>If <c>modelSource</c> is omitted but <c>model</c> is provided, it is processed as <c>PLATFORM</c>. If both are omitted, the agent cannot be created.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Configure instructions, MCP tools, and skills by using <c>instruction</c>, <c>tools</c>, and <c>skills</c>. You can also reference an agent template by using <c>template.aiRegistry</c>. The external process is deployed by the caller. This operation does not create a platform runtime instance.</td>
+        /// <td>Configure instructions, Model Context Protocol (MCP) tools, and skills by using <c>instruction</c>, <c>tools</c>, and <c>skills</c>. You can also reference an agent template by using <c>template.aiRegistry</c>. External processes are deployed by the caller. This operation does not create a platform runtime instance.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Onboarding sequence</h3>
+        /// <h3>Bootstrap sequence</h3>
         /// <para><b>Step 1:</b> After creation, save the <c>agentId</c> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration processing result.
-        /// <b>Step 2:</b> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available onboarding networks.
-        /// <b>Step 3:</b> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
-        /// <c>clientToken</c> is a reserved query parameter and does not provide idempotency guarantees at this time.</para>
+        /// <b>Step 2:</b> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available bootstrap networks.
+        /// <b>Step 3:</b> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+        /// <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4505,12 +4505,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an agent that runs in an external environment, saves the configurations for the platform model, instructions, tools, and skills, and asynchronously processes the onboarding configuration.</para>
+        /// <para>Creates an agent that runs in an external environment, saves the platform model, instruction, tool, and skill configurations, and asynchronously processes the bootstrap configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Registers an agent hosted in a user runtime environment, which corresponds to the &quot;Managed Agent&quot; in the console. After registration, you can continue to obtain onboarding information and complete the connection.</para>
+        /// <para>Registers an agent hosted in a user runtime environment, which corresponds to the managed agent in the console. After registration, you can continue to obtain bootstrap information and complete the connection.</para>
         /// <h3>Configure a managed agent</h3>
         /// <para>Provide <c>name</c> and select the configuration based on the model source:</para>
         /// <table>
@@ -4526,22 +4526,22 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// </tr>
         /// <tr>
         /// <td><c>RUNTIME</c></td>
-        /// <td>The model is managed by an external runtime environment. Do not submit <c>model</c>.</td>
+        /// <td>The model is managed by the external runtime environment. Do not submit <c>model</c>.</td>
         /// </tr>
         /// <tr>
         /// <td>If <c>modelSource</c> is omitted but <c>model</c> is provided, it is processed as <c>PLATFORM</c>. If both are omitted, the agent cannot be created.</td>
         /// <td></td>
         /// </tr>
         /// <tr>
-        /// <td>Configure instructions, MCP tools, and skills by using <c>instruction</c>, <c>tools</c>, and <c>skills</c>. You can also reference an agent template by using <c>template.aiRegistry</c>. The external process is deployed by the caller. This operation does not create a platform runtime instance.</td>
+        /// <td>Configure instructions, Model Context Protocol (MCP) tools, and skills by using <c>instruction</c>, <c>tools</c>, and <c>skills</c>. You can also reference an agent template by using <c>template.aiRegistry</c>. External processes are deployed by the caller. This operation does not create a platform runtime instance.</td>
         /// <td></td>
         /// </tr>
         /// </tbody></table>
-        /// <h3>Onboarding sequence</h3>
+        /// <h3>Bootstrap sequence</h3>
         /// <para><b>Step 1:</b> After creation, save the <c>agentId</c> and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration processing result.
-        /// <b>Step 2:</b> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available onboarding networks.
-        /// <b>Step 3:</b> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the onboarding token and CMS configuration. The external process completes the onboarding.
-        /// <c>clientToken</c> is a reserved query parameter and does not provide idempotency guarantees at this time.</para>
+        /// <b>Step 2:</b> After the latest configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to obtain the available bootstrap networks.
+        /// <b>Step 3:</b> Select an available network and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the bootstrap token and CMS configuration. The external process then completes the bootstrap.
+        /// <c>clientToken</c> is a reserved query parameter and currently does not provide idempotency guarantees.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4560,17 +4560,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues an access token for a specified network to an active managed agent and returns the CMS configuration.</para>
+        /// <para>Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Issues an access token and connection configurations for a registered and active managed agent to complete the onboarding in the runtime environment where the agent resides.</para>
+        /// <para>Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.</para>
         /// <h3>Prerequisites and parameters</h3>
-        /// <para>The managed agent must be in the running state and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
-        /// networkType is passed as a query parameter. Valid values: INTRANET (internal network) and INTERNET (Internet). The selected endpoint must be available.</para>
+        /// <para>The managed agent must be in the running state, and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
+        /// Pass <c>networkType</c> as a query parameter. Valid values: <c>INTRANET</c> (internal network) and <c>INTERNET</c> (Internet). The selected endpoint must be available.</para>
         /// <h3>Use the response</h3>
-        /// <para>Pass the bootstrapToken to the external runtime process to complete the onboarding. The tokenFingerprint is used to identify the token and cannot be used as a substitute for the token. cms contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</para>
+        /// <para>Pass the <c>bootstrapToken</c> to the external runtime process to complete the access. The <c>tokenFingerprint</c> is used to identify the token and cannot be used as a substitute for the token. The <c>cms</c> field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4616,17 +4616,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues an access token for a specified network to an active managed agent and returns the CMS configuration.</para>
+        /// <para>Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Issues an access token and connection configurations for a registered and active managed agent to complete the onboarding in the runtime environment where the agent resides.</para>
+        /// <para>Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.</para>
         /// <h3>Prerequisites and parameters</h3>
-        /// <para>The managed agent must be in the running state and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
-        /// networkType is passed as a query parameter. Valid values: INTRANET (internal network) and INTERNET (Internet). The selected endpoint must be available.</para>
+        /// <para>The managed agent must be in the running state, and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
+        /// Pass <c>networkType</c> as a query parameter. Valid values: <c>INTRANET</c> (internal network) and <c>INTERNET</c> (Internet). The selected endpoint must be available.</para>
         /// <h3>Use the response</h3>
-        /// <para>Pass the bootstrapToken to the external runtime process to complete the onboarding. The tokenFingerprint is used to identify the token and cannot be used as a substitute for the token. cms contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</para>
+        /// <para>Pass the <c>bootstrapToken</c> to the external runtime process to complete the access. The <c>tokenFingerprint</c> is used to identify the token and cannot be used as a substitute for the token. The <c>cms</c> field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4672,17 +4672,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues an access token for a specified network to an active managed agent and returns the CMS configuration.</para>
+        /// <para>Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Issues an access token and connection configurations for a registered and active managed agent to complete the onboarding in the runtime environment where the agent resides.</para>
+        /// <para>Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.</para>
         /// <h3>Prerequisites and parameters</h3>
-        /// <para>The managed agent must be in the running state and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
-        /// networkType is passed as a query parameter. Valid values: INTRANET (internal network) and INTERNET (Internet). The selected endpoint must be available.</para>
+        /// <para>The managed agent must be in the running state, and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
+        /// Pass <c>networkType</c> as a query parameter. Valid values: <c>INTRANET</c> (internal network) and <c>INTERNET</c> (Internet). The selected endpoint must be available.</para>
         /// <h3>Use the response</h3>
-        /// <para>Pass the bootstrapToken to the external runtime process to complete the onboarding. The tokenFingerprint is used to identify the token and cannot be used as a substitute for the token. cms contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</para>
+        /// <para>Pass the <c>bootstrapToken</c> to the external runtime process to complete the access. The <c>tokenFingerprint</c> is used to identify the token and cannot be used as a substitute for the token. The <c>cms</c> field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -4701,17 +4701,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Issues an access token for a specified network to an active managed agent and returns the CMS configuration.</para>
+        /// <para>Issues an access token for a specified network to a managed agent with effective configurations and returns the CMS configuration.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Issues an access token and connection configurations for a registered and active managed agent to complete the onboarding in the runtime environment where the agent resides.</para>
+        /// <para>Issues an access token and connection configuration for a registered managed agent with effective configurations to complete the access in the runtime environment where the agent resides.</para>
         /// <h3>Prerequisites and parameters</h3>
-        /// <para>The managed agent must be in the running state and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
-        /// networkType is passed as a query parameter. Valid values: INTRANET (internal network) and INTERNET (Internet). The selected endpoint must be available.</para>
+        /// <para>The managed agent must be in the running state, and the latest configuration must be in effect. First, query the available networks by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a>.
+        /// Pass <c>networkType</c> as a query parameter. Valid values: <c>INTRANET</c> (internal network) and <c>INTERNET</c> (Internet). The selected endpoint must be available.</para>
         /// <h3>Use the response</h3>
-        /// <para>Pass the bootstrapToken to the external runtime process to complete the onboarding. The tokenFingerprint is used to identify the token and cannot be used as a substitute for the token. cms contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</para>
+        /// <para>Pass the <c>bootstrapToken</c> to the external runtime process to complete the access. The <c>tokenFingerprint</c> is used to identify the token and cannot be used as a substitute for the token. The <c>cms</c> field contains the observability reporting configuration for the corresponding network. Configure it based on the endpoint, workspace, and license key provided in the response.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17516,17 +17516,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration, model source, version processing status, and external runtime status of a managed agent.</para>
+        /// <para>Queries the configuration, model source, version processing status, and external running status of a managed agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify access and configuration effectiveness.</para>
-        /// <h3>Configuration processing and runtime status</h3>
-        /// <para><c>latestSpecVersion</c> and <c>latestVersionStatus</c> indicate the latest submitted configuration and its processing status. <c>status</c> represents the platform resource status, and <c>externalAgentStatus</c> represents the external runtime status. A successful configuration acceptance does not indicate that the external process is connected.
-        /// If <c>modelSource</c> is <c>PLATFORM</c>, the returned model configuration is used. <c>RUNTIME</c> indicates that the model is managed by the external environment. <c>configuredSkills</c> indicates explicit skill configurations, and <c>skills</c> represents the aggregated skill information.</para>
+        /// <para>Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.</para>
+        /// <h3>Configuration processing and running status</h3>
+        /// <para>latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+        /// When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.</para>
         /// <h3>External access</h3>
-        /// <para>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.</para>
+        /// <para>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17566,17 +17566,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration, model source, version processing status, and external runtime status of a managed agent.</para>
+        /// <para>Queries the configuration, model source, version processing status, and external running status of a managed agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify access and configuration effectiveness.</para>
-        /// <h3>Configuration processing and runtime status</h3>
-        /// <para><c>latestSpecVersion</c> and <c>latestVersionStatus</c> indicate the latest submitted configuration and its processing status. <c>status</c> represents the platform resource status, and <c>externalAgentStatus</c> represents the external runtime status. A successful configuration acceptance does not indicate that the external process is connected.
-        /// If <c>modelSource</c> is <c>PLATFORM</c>, the returned model configuration is used. <c>RUNTIME</c> indicates that the model is managed by the external environment. <c>configuredSkills</c> indicates explicit skill configurations, and <c>skills</c> represents the aggregated skill information.</para>
+        /// <para>Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.</para>
+        /// <h3>Configuration processing and running status</h3>
+        /// <para>latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+        /// When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.</para>
         /// <h3>External access</h3>
-        /// <para>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.</para>
+        /// <para>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17616,17 +17616,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration, model source, version processing status, and external runtime status of a managed agent.</para>
+        /// <para>Queries the configuration, model source, version processing status, and external running status of a managed agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify access and configuration effectiveness.</para>
-        /// <h3>Configuration processing and runtime status</h3>
-        /// <para><c>latestSpecVersion</c> and <c>latestVersionStatus</c> indicate the latest submitted configuration and its processing status. <c>status</c> represents the platform resource status, and <c>externalAgentStatus</c> represents the external runtime status. A successful configuration acceptance does not indicate that the external process is connected.
-        /// If <c>modelSource</c> is <c>PLATFORM</c>, the returned model configuration is used. <c>RUNTIME</c> indicates that the model is managed by the external environment. <c>configuredSkills</c> indicates explicit skill configurations, and <c>skills</c> represents the aggregated skill information.</para>
+        /// <para>Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.</para>
+        /// <h3>Configuration processing and running status</h3>
+        /// <para>latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+        /// When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.</para>
         /// <h3>External access</h3>
-        /// <para>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.</para>
+        /// <para>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17645,17 +17645,17 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration, model source, version processing status, and external runtime status of a managed agent.</para>
+        /// <para>Queries the configuration, model source, version processing status, and external running status of a managed agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the platform configuration, version processing status, and external runtime status of a managed agent to verify access and configuration effectiveness.</para>
-        /// <h3>Configuration processing and runtime status</h3>
-        /// <para><c>latestSpecVersion</c> and <c>latestVersionStatus</c> indicate the latest submitted configuration and its processing status. <c>status</c> represents the platform resource status, and <c>externalAgentStatus</c> represents the external runtime status. A successful configuration acceptance does not indicate that the external process is connected.
-        /// If <c>modelSource</c> is <c>PLATFORM</c>, the returned model configuration is used. <c>RUNTIME</c> indicates that the model is managed by the external environment. <c>configuredSkills</c> indicates explicit skill configurations, and <c>skills</c> represents the aggregated skill information.</para>
+        /// <para>Queries the platform configuration, version processing status, and external running status of a managed agent to verify access and configuration application.</para>
+        /// <h3>Configuration processing and running status</h3>
+        /// <para>latestSpecVersion and latestVersionStatus indicate the latest submitted configuration and its processing status. status represents the platform resource status, and externalAgentStatus represents the external running status. Successful configuration acceptance does not indicate that the external process is connected.
+        /// When modelSource is set to PLATFORM, the returned model configuration is used. When it is set to RUNTIME, the model is managed by the external environment. configuredSkills indicates the explicit skill configuration, and skills represents the aggregated skill information.</para>
         /// <h3>External access</h3>
-        /// <para>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. If the agent does not exist, has been deleted, or does not belong to the workspace, a resource not found error is returned.</para>
+        /// <para>After the configuration takes effect, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgentBootstrapOptions">GetExternalAgentBootstrapOptions</a> to query available networks, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain access information. A resource not found error is returned if the agent does not exist, has been deleted, or does not belong to the workspace.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17674,16 +17674,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available internal and public network access options for a managed agent.</para>
+        /// <para>Queries the available internal network and Internet access options for a managed agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the available public and internal network access methods for a managed agent to select the network used for subsequent connections.</para>
+        /// <para>Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.</para>
         /// <h3>Prerequisites</h3>
-        /// <para>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, query the status first by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
+        /// <para>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> first.</para>
         /// <h3>Select an access network</h3>
-        /// <para>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network with available set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</para>
+        /// <para>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17723,16 +17723,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available internal and public network access options for a managed agent.</para>
+        /// <para>Queries the available internal network and Internet access options for a managed agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the available public and internal network access methods for a managed agent to select the network used for subsequent connections.</para>
+        /// <para>Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.</para>
         /// <h3>Prerequisites</h3>
-        /// <para>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, query the status first by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
+        /// <para>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> first.</para>
         /// <h3>Select an access network</h3>
-        /// <para>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network with available set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</para>
+        /// <para>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17772,16 +17772,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available internal and public network access options for a managed agent.</para>
+        /// <para>Queries the available internal network and Internet access options for a managed agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the available public and internal network access methods for a managed agent to select the network used for subsequent connections.</para>
+        /// <para>Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.</para>
         /// <h3>Prerequisites</h3>
-        /// <para>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, query the status first by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
+        /// <para>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> first.</para>
         /// <h3>Select an access network</h3>
-        /// <para>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network with available set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</para>
+        /// <para>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -17800,16 +17800,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the available internal and public network access options for a managed agent.</para>
+        /// <para>Queries the available internal network and Internet access options for a managed agent.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Queries the available public and internal network access methods for a managed agent to select the network used for subsequent connections.</para>
+        /// <para>Queries the available Internet and internal network access methods for a managed agent to help you select the network for subsequent connections.</para>
         /// <h3>Prerequisites</h3>
-        /// <para>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, query the status first by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
+        /// <para>The managed agent must be in the running state, and the latest desired configuration must be applied. If the configuration is still being created, updated, or not fully applied, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> first.</para>
         /// <h3>Select an access network</h3>
-        /// <para>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network with available set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</para>
+        /// <para>In the response, the networkType in networkOptions is INTRANET or INTERNET, and available indicates whether the corresponding access endpoint is available. Select a network where available is set to true and call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateExternalAgentBootstrapToken">CreateExternalAgentBootstrapToken</a> to obtain the corresponding access information.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -25994,16 +25994,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</para>
+        /// <para>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</para>
-        /// <h3>Paging query</h3>
+        /// <para>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</para>
+        /// <h3>Paging</h3>
         /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20, and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.</para>
         /// <h3>Response content</h3>
-        /// <para>This operation returns the summary of managed agents. You can query the complete models, instructions, tools, skills, and accessed state by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
+        /// <para>This operation returns the summary of managed agents. To query the complete models, instructions, tools, skills, and accessed state, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26053,16 +26053,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</para>
+        /// <para>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</para>
-        /// <h3>Paging query</h3>
+        /// <para>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</para>
+        /// <h3>Paging</h3>
         /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20, and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.</para>
         /// <h3>Response content</h3>
-        /// <para>This operation returns the summary of managed agents. You can query the complete models, instructions, tools, skills, and accessed state by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
+        /// <para>This operation returns the summary of managed agents. To query the complete models, instructions, tools, skills, and accessed state, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26112,16 +26112,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</para>
+        /// <para>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</para>
-        /// <h3>Paging query</h3>
+        /// <para>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</para>
+        /// <h3>Paging</h3>
         /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20, and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.</para>
         /// <h3>Response content</h3>
-        /// <para>This operation returns the summary of managed agents. You can query the complete models, instructions, tools, skills, and accessed state by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
+        /// <para>This operation returns the summary of managed agents. To query the complete models, instructions, tools, skills, and accessed state, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26140,16 +26140,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</para>
+        /// <para>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query for the identity, configuration version, and status summary of managed agents in a workspace.</para>
-        /// <h3>Paging query</h3>
+        /// <para>Queries the identity, configuration versions, and status summary of managed agents in a workspace by using paging.</para>
+        /// <h3>Paging</h3>
         /// <para>If <c>maxResults</c> is omitted or set to <c>0</c>, the default value is 20, and the maximum value is 100. Omit <c>nextToken</c> in the first request. For subsequent requests, pass the token returned in the previous response as is, and keep the same workspace and filter conditions. An empty token indicates that no more pages are available.</para>
         /// <h3>Response content</h3>
-        /// <para>This operation returns the summary of managed agents. You can query the complete models, instructions, tools, skills, and accessed state by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
+        /// <para>This operation returns the summary of managed agents. To query the complete models, instructions, tools, skills, and accessed state, call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26168,27 +26168,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the departments of an identity provider by using paging.</para>
+        /// <para>Performs a paging query on the departments of an identity provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on the list of DingTalk or Lark departments by parent department by using paging. This is used when selecting or adjusting the user synchronization scope.</para>
-        /// <h3>Before you begin</h3>
-        /// <para>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and address book read authorization are ready.</para>
+        /// <para>Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.</para>
+        /// <h3>Prerequisites</h3>
+        /// <para>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.</para>
         /// <h3>Query methods</h3>
         /// <list type="bullet">
-        /// <item><description>Omit parentDepartmentId to query the root level. Pass a department ID to query its direct child departments.</description></item>
-        /// <item><description>hasChildren indicates whether a department can be expanded. After expanding, use the department ID to query the next level.</description></item>
-        /// <item><description>nextToken is used to continue reading the next page under the same parent department. An empty string indicates that there are no more pages.</description></item>
+        /// <item><description>Omit <c>parentDepartmentId</c> to query the root level. Pass a department ID to query its direct child departments.</description></item>
+        /// <item><description><c>hasChildren</c> indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.</description></item>
+        /// <item><description><c>nextToken</c> is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.</description></item>
         /// </list>
         /// <h3>Total count and pagination</h3>
-        /// <para>This operation does not calculate the total number of departments. Currently, totalCount returns JSON null, which does not mean the number of departments is 0. Whether to continue pagination depends on nextToken.</para>
+        /// <para>This operation does not calculate the total number of departments. Currently, <c>totalCount</c> returns JSON <c>null</c>, which does not mean the number of departments is 0. Use <c>nextToken</c> to determine whether to continue pagination.</para>
         /// <h3>Request example</h3>
         /// <pre><code class="language-http">GET /workspaces/{workspaceId}/identity-providers/{identityProviderType}/departments?maxResults=50
         /// </c></pre>
         /// <h3>Response example</h3>
-        /// <para>The following shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.</para>
+        /// <para>The following shows the response structure of an empty directory page. <c>totalCount</c> retains the <c>null</c> value actually returned by the operation.</para>
         /// <pre><code class="language-json">{
         ///   &quot;requestId&quot;: &quot;01234567-89AB-CDEF-0123-456789ABCDEF&quot;,
         ///   &quot;message&quot;: &quot;success&quot;,
@@ -26202,7 +26202,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>What to do next</h3>
-        /// <para>After selecting the departments to synchronize, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</para>
+        /// <para>After selecting the departments to be synchronized, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26256,27 +26256,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the departments of an identity provider by using paging.</para>
+        /// <para>Performs a paging query on the departments of an identity provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on the list of DingTalk or Lark departments by parent department by using paging. This is used when selecting or adjusting the user synchronization scope.</para>
-        /// <h3>Before you begin</h3>
-        /// <para>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and address book read authorization are ready.</para>
+        /// <para>Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.</para>
+        /// <h3>Prerequisites</h3>
+        /// <para>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.</para>
         /// <h3>Query methods</h3>
         /// <list type="bullet">
-        /// <item><description>Omit parentDepartmentId to query the root level. Pass a department ID to query its direct child departments.</description></item>
-        /// <item><description>hasChildren indicates whether a department can be expanded. After expanding, use the department ID to query the next level.</description></item>
-        /// <item><description>nextToken is used to continue reading the next page under the same parent department. An empty string indicates that there are no more pages.</description></item>
+        /// <item><description>Omit <c>parentDepartmentId</c> to query the root level. Pass a department ID to query its direct child departments.</description></item>
+        /// <item><description><c>hasChildren</c> indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.</description></item>
+        /// <item><description><c>nextToken</c> is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.</description></item>
         /// </list>
         /// <h3>Total count and pagination</h3>
-        /// <para>This operation does not calculate the total number of departments. Currently, totalCount returns JSON null, which does not mean the number of departments is 0. Whether to continue pagination depends on nextToken.</para>
+        /// <para>This operation does not calculate the total number of departments. Currently, <c>totalCount</c> returns JSON <c>null</c>, which does not mean the number of departments is 0. Use <c>nextToken</c> to determine whether to continue pagination.</para>
         /// <h3>Request example</h3>
         /// <pre><code class="language-http">GET /workspaces/{workspaceId}/identity-providers/{identityProviderType}/departments?maxResults=50
         /// </c></pre>
         /// <h3>Response example</h3>
-        /// <para>The following shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.</para>
+        /// <para>The following shows the response structure of an empty directory page. <c>totalCount</c> retains the <c>null</c> value actually returned by the operation.</para>
         /// <pre><code class="language-json">{
         ///   &quot;requestId&quot;: &quot;01234567-89AB-CDEF-0123-456789ABCDEF&quot;,
         ///   &quot;message&quot;: &quot;success&quot;,
@@ -26290,7 +26290,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>What to do next</h3>
-        /// <para>After selecting the departments to synchronize, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</para>
+        /// <para>After selecting the departments to be synchronized, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26344,27 +26344,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the departments of an identity provider by using paging.</para>
+        /// <para>Performs a paging query on the departments of an identity provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on the list of DingTalk or Lark departments by parent department by using paging. This is used when selecting or adjusting the user synchronization scope.</para>
-        /// <h3>Before you begin</h3>
-        /// <para>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and address book read authorization are ready.</para>
+        /// <para>Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.</para>
+        /// <h3>Prerequisites</h3>
+        /// <para>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.</para>
         /// <h3>Query methods</h3>
         /// <list type="bullet">
-        /// <item><description>Omit parentDepartmentId to query the root level. Pass a department ID to query its direct child departments.</description></item>
-        /// <item><description>hasChildren indicates whether a department can be expanded. After expanding, use the department ID to query the next level.</description></item>
-        /// <item><description>nextToken is used to continue reading the next page under the same parent department. An empty string indicates that there are no more pages.</description></item>
+        /// <item><description>Omit <c>parentDepartmentId</c> to query the root level. Pass a department ID to query its direct child departments.</description></item>
+        /// <item><description><c>hasChildren</c> indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.</description></item>
+        /// <item><description><c>nextToken</c> is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.</description></item>
         /// </list>
         /// <h3>Total count and pagination</h3>
-        /// <para>This operation does not calculate the total number of departments. Currently, totalCount returns JSON null, which does not mean the number of departments is 0. Whether to continue pagination depends on nextToken.</para>
+        /// <para>This operation does not calculate the total number of departments. Currently, <c>totalCount</c> returns JSON <c>null</c>, which does not mean the number of departments is 0. Use <c>nextToken</c> to determine whether to continue pagination.</para>
         /// <h3>Request example</h3>
         /// <pre><code class="language-http">GET /workspaces/{workspaceId}/identity-providers/{identityProviderType}/departments?maxResults=50
         /// </c></pre>
         /// <h3>Response example</h3>
-        /// <para>The following shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.</para>
+        /// <para>The following shows the response structure of an empty directory page. <c>totalCount</c> retains the <c>null</c> value actually returned by the operation.</para>
         /// <pre><code class="language-json">{
         ///   &quot;requestId&quot;: &quot;01234567-89AB-CDEF-0123-456789ABCDEF&quot;,
         ///   &quot;message&quot;: &quot;success&quot;,
@@ -26378,7 +26378,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>What to do next</h3>
-        /// <para>After selecting the departments to synchronize, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</para>
+        /// <para>After selecting the departments to be synchronized, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -26397,27 +26397,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on the departments of an identity provider by using paging.</para>
+        /// <para>Performs a paging query on the departments of an identity provider.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on the list of DingTalk or Lark departments by parent department by using paging. This is used when selecting or adjusting the user synchronization scope.</para>
-        /// <h3>Before you begin</h3>
-        /// <para>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and address book read authorization are ready.</para>
+        /// <para>Performs a paging query on a list of DingTalk or Lark departments by parent department and paging. This is used when selecting or adjusting the user synchronization scope.</para>
+        /// <h3>Prerequisites</h3>
+        /// <para>The workspace is bound to a DingTalk or Lark identity provider, and the user pool, application credentials, and contacts read authorization are configured.</para>
         /// <h3>Query methods</h3>
         /// <list type="bullet">
-        /// <item><description>Omit parentDepartmentId to query the root level. Pass a department ID to query its direct child departments.</description></item>
-        /// <item><description>hasChildren indicates whether a department can be expanded. After expanding, use the department ID to query the next level.</description></item>
-        /// <item><description>nextToken is used to continue reading the next page under the same parent department. An empty string indicates that there are no more pages.</description></item>
+        /// <item><description>Omit <c>parentDepartmentId</c> to query the root level. Pass a department ID to query its direct child departments.</description></item>
+        /// <item><description><c>hasChildren</c> indicates whether the department can be expanded. After expansion, use the ID of this department to query the next level.</description></item>
+        /// <item><description><c>nextToken</c> is used to continue reading the next page under the same parent department. An empty string indicates that there are no subsequent pages.</description></item>
         /// </list>
         /// <h3>Total count and pagination</h3>
-        /// <para>This operation does not calculate the total number of departments. Currently, totalCount returns JSON null, which does not mean the number of departments is 0. Whether to continue pagination depends on nextToken.</para>
+        /// <para>This operation does not calculate the total number of departments. Currently, <c>totalCount</c> returns JSON <c>null</c>, which does not mean the number of departments is 0. Use <c>nextToken</c> to determine whether to continue pagination.</para>
         /// <h3>Request example</h3>
         /// <pre><code class="language-http">GET /workspaces/{workspaceId}/identity-providers/{identityProviderType}/departments?maxResults=50
         /// </c></pre>
         /// <h3>Response example</h3>
-        /// <para>The following shows the response structure for an empty directory page. totalCount retains the null value actually returned by the operation.</para>
+        /// <para>The following shows the response structure of an empty directory page. <c>totalCount</c> retains the <c>null</c> value actually returned by the operation.</para>
         /// <pre><code class="language-json">{
         ///   &quot;requestId&quot;: &quot;01234567-89AB-CDEF-0123-456789ABCDEF&quot;,
         ///   &quot;message&quot;: &quot;success&quot;,
@@ -26431,7 +26431,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// }
         /// </c></pre>
         /// <h3>What to do next</h3>
-        /// <para>After selecting the departments to synchronize, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</para>
+        /// <para>After selecting the departments to be synchronized, save the synchronization scope by calling <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider">UpdateIdentityProvider</a>, and then call <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob">CreateIdentityProviderSyncJob</a> to initiate synchronization as needed.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28144,12 +28144,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on memories in a memory store. Supports paging and filtering by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are excluded from filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
+        /// <para>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on long-term memory. Supports paging and filtering by <c>UserId</c>, <c>AgentId</c>, and <c>SessionId</c>.</para>
+        /// <para>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28235,12 +28235,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on memories in a memory store. Supports paging and filtering by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are excluded from filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
+        /// <para>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on long-term memory. Supports paging and filtering by <c>UserId</c>, <c>AgentId</c>, and <c>SessionId</c>.</para>
+        /// <para>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28326,12 +28326,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on memories in a memory store. Supports paging and filtering by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are excluded from filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
+        /// <para>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on long-term memory. Supports paging and filtering by <c>UserId</c>, <c>AgentId</c>, and <c>SessionId</c>.</para>
+        /// <para>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28350,12 +28350,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paged query on memories in a memory store. Supports paging and filtering by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are excluded from filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
+        /// <para>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paged query on long-term memory. Supports paging and filtering by <c>UserId</c>, <c>AgentId</c>, and <c>SessionId</c>.</para>
+        /// <para>Performs a paging query for memories in a memory store. You can filter memories by associate scope, content type, source, validity status, and update time. Unspecified scope dimensions are not used for filtering. If valid is omitted, only valid memories are returned. If valid is set to false, revoked memories are returned.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28734,12 +28734,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query of sessions in a memory store. You can filter the sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
+        /// <para>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query of source sessions in a long-term memory store (MemoryStore). You can filter the sessions by UserId and AgentId.</para>
+        /// <para>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28801,12 +28801,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query of sessions in a memory store. You can filter the sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
+        /// <para>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query of source sessions in a long-term memory store (MemoryStore). You can filter the sessions by UserId and AgentId.</para>
+        /// <para>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28868,12 +28868,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query of sessions in a memory store. You can filter the sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
+        /// <para>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query of source sessions in a long-term memory store (MemoryStore). You can filter the sessions by UserId and AgentId.</para>
+        /// <para>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -28892,12 +28892,12 @@ namespace AlibabaCloud.SDK.AgentCore20260804
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Performs a paging query of sessions in a memory store. You can filter the sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
+        /// <para>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Performs a paging query of source sessions in a long-term memory store (MemoryStore). You can filter the sessions by UserId and AgentId.</para>
+        /// <para>Queries sessions in a memory store by using paging. You can filter sessions by user, team, or agent. Unspecified dimensions are not used for filtering.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -37509,14 +37509,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.</para>
+        /// <para>Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.</para>
         /// <h3>Update rules</h3>
-        /// <para>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit list.</para>
-        /// <h3>Switch model sources</h3>
+        /// <para>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.</para>
+        /// <h3>Switch model source</h3>
         /// <list type="bullet">
-        /// <item><description>To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.</description></item>
-        /// <item><description>To switch to RUNTIME, update the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
-        /// When a template is used, configurations that belong to the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The clientToken parameter does not provide idempotence guarantees at this time.</description></item>
+        /// <item><description>To switch to <c>PLATFORM</c>, provide <c>modelSource=PLATFORM</c> and a valid <c>model</c> configuration that includes the model connection ID and model name.</description></item>
+        /// <item><description>To switch to <c>RUNTIME</c>, set the Settings to <c>modelSource=RUNTIME</c> and do not commit the platform <c>model</c>. The original platform model configuration is removed upon the source switch.
+        /// When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The <c>clientToken</c> parameter does not currently provide idempotency guarantees.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -37580,14 +37580,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.</para>
+        /// <para>Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.</para>
         /// <h3>Update rules</h3>
-        /// <para>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit list.</para>
-        /// <h3>Switch model sources</h3>
+        /// <para>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.</para>
+        /// <h3>Switch model source</h3>
         /// <list type="bullet">
-        /// <item><description>To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.</description></item>
-        /// <item><description>To switch to RUNTIME, update the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
-        /// When a template is used, configurations that belong to the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The clientToken parameter does not provide idempotence guarantees at this time.</description></item>
+        /// <item><description>To switch to <c>PLATFORM</c>, provide <c>modelSource=PLATFORM</c> and a valid <c>model</c> configuration that includes the model connection ID and model name.</description></item>
+        /// <item><description>To switch to <c>RUNTIME</c>, set the Settings to <c>modelSource=RUNTIME</c> and do not commit the platform <c>model</c>. The original platform model configuration is removed upon the source switch.
+        /// When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The <c>clientToken</c> parameter does not currently provide idempotency guarantees.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -37651,14 +37651,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.</para>
+        /// <para>Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.</para>
         /// <h3>Update rules</h3>
-        /// <para>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit list.</para>
-        /// <h3>Switch model sources</h3>
+        /// <para>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.</para>
+        /// <h3>Switch model source</h3>
         /// <list type="bullet">
-        /// <item><description>To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.</description></item>
-        /// <item><description>To switch to RUNTIME, update the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
-        /// When a template is used, configurations that belong to the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The clientToken parameter does not provide idempotence guarantees at this time.</description></item>
+        /// <item><description>To switch to <c>PLATFORM</c>, provide <c>modelSource=PLATFORM</c> and a valid <c>model</c> configuration that includes the model connection ID and model name.</description></item>
+        /// <item><description>To switch to <c>RUNTIME</c>, set the Settings to <c>modelSource=RUNTIME</c> and do not commit the platform <c>model</c>. The original platform model configuration is removed upon the source switch.
+        /// When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The <c>clientToken</c> parameter does not currently provide idempotency guarantees.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -37683,14 +37683,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Updates the model, instruction, tool, or skill configurations saved on the platform for a managed agent to adjust its capability configurations after integration.</para>
+        /// <para>Updates the model, instruction, tool, or skill configurations saved on the platform side for a managed agent to adjust its capability configurations after onboarding.</para>
         /// <h3>Update rules</h3>
-        /// <para>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that you want to retain. Pass [] to clear the corresponding explicit list.</para>
-        /// <h3>Switch model sources</h3>
+        /// <para>Provide at least one updatable field. Omitted top-level fields retain their original configurations. You can set description=null to clear the description. The tools and skills fields are replaced in their entirety upon submission. You must include the items that need to be retained. Pass [] to clear the corresponding explicit list.</para>
+        /// <h3>Switch model source</h3>
         /// <list type="bullet">
-        /// <item><description>To switch to PLATFORM, provide modelSource=PLATFORM and a valid model configuration, including the model connection ID and model name.</description></item>
-        /// <item><description>To switch to RUNTIME, update the Settings to modelSource=RUNTIME and do not commit the platform model. The original platform model configuration is removed when the source is switched.
-        /// When a template is used, configurations that belong to the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The clientToken parameter does not provide idempotence guarantees at this time.</description></item>
+        /// <item><description>To switch to <c>PLATFORM</c>, provide <c>modelSource=PLATFORM</c> and a valid <c>model</c> configuration that includes the model connection ID and model name.</description></item>
+        /// <item><description>To switch to <c>RUNTIME</c>, set the Settings to <c>modelSource=RUNTIME</c> and do not commit the platform <c>model</c>. The original platform model configuration is removed upon the source switch.
+        /// When a template is used, configurations associated with the template, such as instructions, are read from the template. A successful update indicates that the request is accepted. Invoke <a href="https://api.aliyun.com/document/AgentCore/2026-08-04/GetExternalAgent">GetExternalAgent</a> to query the configuration version and external accessed state. The <c>clientToken</c> parameter does not currently provide idempotency guarantees.</description></item>
         /// </list>
         /// </description>
         /// 

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class UpdateExternalAgentResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code. The value is SUCCESS for a successful request.</para>
+        /// <para>The business status code. A value of SUCCESS indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -26,6 +26,26 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         [Validation(Required=false)]
         public UpdateExternalAgentResponseBodyData Data { get; set; }
         public class UpdateExternalAgentResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The runtime selected during onboarding. This field may be omitted in historical records.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>codex</para>
+            /// </summary>
+            [NameInMap("adoptRuntime")]
+            [Validation(Required=false)]
+            public string AdoptRuntime { get; set; }
+
+            /// <summary>
+            /// <para>The adoption mode, such as CONNECTED or COLLECTION_ONLY. This value is determined by the server.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CONNECTED</para>
+            /// </summary>
+            [NameInMap("adoptionMode")]
+            [Validation(Required=false)]
+            public string AdoptionMode { get; set; }
+
             /// <summary>
             /// <para>The managed agent ID.</para>
             /// 
@@ -65,7 +85,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SourceType { get; set; }
 
                 /// <summary>
-                /// <para>The legacy compatibility field. For new requests, use sourceType and versionSelector.</para>
+                /// <para>The legacy compatibility field. Use sourceType and versionSelector for new requests.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0.0</para>
@@ -75,7 +95,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Version { get; set; }
 
                 /// <summary>
-                /// <para>The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</para>
+                /// <para>The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</para>
                 /// </summary>
                 [NameInMap("versionSelector")]
                 [Validation(Required=false)]
@@ -139,7 +159,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The description of the managed agent.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>A code review agent that runs in the user environment</para>
+            /// <para>A code review agent running in the user environment</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -153,14 +173,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public UpdateExternalAgentResponseBodyDataEnvironment Environment { get; set; }
             public class UpdateExternalAgentResponseBodyDataEnvironment : TeaModel {
                 /// <summary>
-                /// <para>The list of credential references. You must explicitly provide this list when passing the environment object, and it cannot be null. The list is replaced in its entirety. If you do not pass environment during an update, the original binding is retained. If you pass an empty list or set environment to null, the binding is cleared. Pass only the credential ID, not the actual key.</para>
+                /// <para>When the environment object is passed, you must explicitly provide this list, and it cannot be null. The list is replaced in its entirety. If the environment parameter is not passed during an update, the original binding is retained. If an empty list is passed or the environment parameter is null, the binding is cleared. Pass only the credential ID, not the actual key.</para>
                 /// </summary>
                 [NameInMap("credentialReferences")]
                 [Validation(Required=false)]
                 public List<UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences> CredentialReferences { get; set; }
                 public class UpdateExternalAgentResponseBodyDataEnvironmentCredentialReferences : TeaModel {
                     /// <summary>
-                    /// <para>The credential ID. This parameter is required when passing a credential reference item and is verified by the backend.</para>
+                    /// <para>This parameter is required when a credential reference item is passed and is validated by the backend.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>cred-example</para>
@@ -295,7 +315,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string ModelName { get; set; }
 
                 /// <summary>
-                /// <para>The model token quota configuration and usage status for the current period. This field is empty if no quota is configured.</para>
+                /// <para>The model token quota configuration and the quota usage status for the current period. This field is empty if no quota is configured.</para>
                 /// </summary>
                 [NameInMap("quota")]
                 [Validation(Required=false)]
@@ -376,7 +396,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             }
 
             /// <summary>
-            /// <para>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model itself, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</para>
+            /// <para>The source of the model configuration. PLATFORM indicates that the platform parses and delivers the model configuration. RUNTIME indicates that the external runtime manages the model independently, and the model parameter cannot be passed at the same time. Valid values: PLATFORM (platform model) and RUNTIME (runtime model).</para>
             /// 
             /// <b>Example:</b>
             /// <para>PLATFORM</para>
@@ -394,6 +414,16 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             [NameInMap("name")]
             [Validation(Required=false)]
             public string Name { get; set; }
+
+            /// <summary>
+            /// <para>The managed operating system, such as Linux, macOS, or Windows. This field may be omitted in historical records.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>linux-macos</para>
+            /// </summary>
+            [NameInMap("operatingSystem")]
+            [Validation(Required=false)]
+            public string OperatingSystem { get; set; }
 
             /// <summary>
             /// <para>The region ID.</para>
@@ -423,7 +453,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public List<UpdateExternalAgentResponseBodyDataSkills> Skills { get; set; }
             public class UpdateExternalAgentResponseBodyDataSkills : TeaModel {
                 /// <summary>
-                /// <para>The effective version applied at runtime. This field is read-only.</para>
+                /// <para>The effective runtime version. This field is read-only.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0.0</para>
@@ -433,7 +463,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string AppliedVersion { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the skill is from a fixed template. This field is read-only, and template items cannot be removed.</para>
+                /// <para>Indicates whether the skill is from a fixed template. This field is read-only. Template items cannot be removed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>false</para>
@@ -473,7 +503,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string SourceType { get; set; }
 
                 /// <summary>
-                /// <para>The current target version for compatibility with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.</para>
+                /// <para>The current target version compatible with legacy clients. New clients use resolvedVersion and determine the effective runtime version based on appliedVersion.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0.0</para>
@@ -483,7 +513,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public string Version { get; set; }
 
                 /// <summary>
-                /// <para>The skill reference version selector, which supports LABEL tags and VERSION specific versions. If omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</para>
+                /// <para>The skill reference version selector, which supports LABEL tags and specific VERSION numbers. If this parameter is omitted, LABEL/latest is used. Selectors are not provided for STATIC sources.</para>
                 /// </summary>
                 [NameInMap("versionSelector")]
                 [Validation(Required=false)]
@@ -617,7 +647,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The HTTP status code. The value is 200 for a successful request.</para>
+        /// <para>The HTTP status code. A value of 200 indicates success.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

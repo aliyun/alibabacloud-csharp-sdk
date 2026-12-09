@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sample description to illustrate the resource purpose</para>
+            /// <para>Sample description to illustrate the purpose of the resource</para>
             /// </summary>
             [NameInMap("description")]
             [Validation(Required=false)]
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public long? DownloadCount { get; set; }
 
             /// <summary>
-            /// <para>The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that a draft with a version number is created for each edit. This is determined by the server, and clients invoke What to do next by routing based on this value.</para>
+            /// <para>The draft pattern. HEAD indicates that the skill has a persistent draft, and VERSIONED indicates that each edit creates a draft with a version number. This is determined by the server, and the invoker determines the routing for What to do next based on this value.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HEAD</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string DraftMode { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the root data is editable.</para>
+            /// <para>Specifies whether the root data is editable.</para>
             /// </summary>
             [NameInMap("editable")]
             [Validation(Required=false)]
             public bool? Editable { get; set; }
 
             /// <summary>
-            /// <para>The version being edited. The value is HEAD in HEAD draft mode.</para>
+            /// <para>The version being edited.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.0.0</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string EditingVersion { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the skill is enabled.</para>
+            /// <para>Specifies whether the skill is enabled.</para>
             /// </summary>
             [NameInMap("enable")]
             [Validation(Required=false)]
@@ -138,7 +138,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Owner { get; set; }
 
             /// <summary>
-            /// <para>The version under review. The value is HEAD in HEAD draft mode.</para>
+            /// <para>The version under review.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1.0.0</para>
@@ -218,7 +218,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 /// <para>The description.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>Sample description to illustrate the resource purpose</para>
+                /// <para>Sample description to illustrate the purpose of the resource</para>
                 /// </summary>
                 [NameInMap("description")]
                 [Validation(Required=false)]
@@ -265,7 +265,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
                 public long? UpdateTime { get; set; }
 
                 /// <summary>
-                /// <para>The version number. A value of HEAD indicates a persistent draft, which should be displayed as a draft in the user interface.</para>
+                /// <para>The version number.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1.0.0</para>
@@ -287,7 +287,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string WorkspaceId { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the current user has write permissions.</para>
+            /// <para>Specifies whether the current user has write permissions.</para>
             /// </summary>
             [NameInMap("writeable")]
             [Validation(Required=false)]

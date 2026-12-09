@@ -40,7 +40,27 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public List<ListExternalAgentsResponseBodyItems> Items { get; set; }
         public class ListExternalAgentsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The managed agent ID.</para>
+            /// <para>The runtime selected during adoption. This field may be omitted in historical records.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>codex</para>
+            /// </summary>
+            [NameInMap("adoptRuntime")]
+            [Validation(Required=false)]
+            public string AdoptRuntime { get; set; }
+
+            /// <summary>
+            /// <para>The adoption mode, which is determined by the server. Valid values: CONNECTED and COLLECTION_ONLY.</para>
+            /// 
+            /// <b>Example:</b>
+            /// <para>CONNECTED</para>
+            /// </summary>
+            [NameInMap("adoptionMode")]
+            [Validation(Required=false)]
+            public string AdoptionMode { get; set; }
+
+            /// <summary>
+            /// <para>The ID of the managed agent.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent-1</para>
@@ -202,7 +222,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records that meet the conditions.</para>
+        /// <para>The total number of records that meet the filter conditions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

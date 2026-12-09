@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
 {
     public class ListMemorySessionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The business status code.</para>
+        /// <para>The code of the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Code { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code.</para>
+        /// <para>The HTTP status code corresponding to the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? HttpStatusCode { get; set; }
 
         /// <summary>
-        /// <para>The list of sessions.</para>
+        /// <para>A record on the current page.</para>
         /// </summary>
         [NameInMap("items")]
         [Validation(Required=false)]
         public List<ListMemorySessionsResponseBodyItems> Items { get; set; }
         public class ListMemorySessionsResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The agent ID. This field is not returned if the session is not associated with an agent ID.</para>
+            /// <para>The agent ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>agent-001</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public Dictionary<string, string> Metadata { get; set; }
 
             /// <summary>
-            /// <para>The session ID.</para>
+            /// <para>The session ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>session-001</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string SessionId { get; set; }
 
             /// <summary>
-            /// <para>The business team ID defined by the caller. If specified, the value cannot be empty and can be up to 128 UTF-8 bytes in length.</para>
+            /// <para>The business team ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>team-001</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string TeamId { get; set; }
 
             /// <summary>
-            /// <para>The session title.</para>
+            /// <para>The title of the session.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Travel plan</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
             public string Title { get; set; }
 
             /// <summary>
-            /// <para>The user ID. This field is not returned if the session is not associated with a user ID.</para>
+            /// <para>The business user ID defined by the caller. If specified, it cannot be empty and can be up to 128 UTF-8 bytes in length.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user-001</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records per page.</para>
+        /// <para>The maximum number of records to return per page. Default value: 100. Valid values: 1 to 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The response message.</para>
+        /// <para>The description of the request processing result.</para>
         /// 
         /// <b>Example:</b>
         /// <para>success</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string Message { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next page.</para>
+        /// <para>The token for the next page. If this parameter is not returned, no more results are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>eyJvZmZzZXQiOjEwMH0=</para>
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The unique ID of the request. You can provide this value when troubleshooting call issues.</para>
         /// 
         /// <b>Example:</b>
         /// <para>01A00000-0000-0000-0000-000000000001</para>
@@ -156,10 +156,10 @@ namespace AlibabaCloud.SDK.AgentCore20260804.Models
         public bool? Success { get; set; }
 
         /// <summary>
-        /// <para>The total number of records.</para>
+        /// <para>The total number of records that meet the filter conditions. This field may be empty if statistics are not provided.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>null</para>
+        /// <para>20</para>
         /// </summary>
         [NameInMap("totalCount")]
         [Validation(Required=false)]
