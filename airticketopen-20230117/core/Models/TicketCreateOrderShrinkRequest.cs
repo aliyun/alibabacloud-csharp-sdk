@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class TicketCreateOrderShrinkRequest : TeaModel {
         /// <summary>
+        /// <para>The distributor account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public long? AccountNo { get; set; }
 
         /// <summary>
+        /// <para>The contact person.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Contact")]
@@ -27,6 +29,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ContactShrink { get; set; }
 
         /// <summary>
+        /// <para>The distributor order ID. This value must be unique.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -37,6 +40,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string DistributorOrderId { get; set; }
 
         /// <summary>
+        /// <para>The ticket product.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("OrderProduct")]
@@ -44,6 +48,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string OrderProductShrink { get; set; }
 
         /// <summary>
+        /// <para>The purchase quantity.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -54,12 +59,16 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? Quantity { get; set; }
 
         /// <summary>
+        /// <para>The total distribution price of the order.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("TotalDistributionPrice")]
         [Validation(Required=false)]
         public string TotalDistributionPriceShrink { get; set; }
 
+        /// <summary>
+        /// <para>The list of travelers.</para>
+        /// </summary>
         [NameInMap("Travelers")]
         [Validation(Required=false)]
         public string TravelersShrink { get; set; }

@@ -37,6 +37,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public long? OrderNum { get; set; }
 
             /// <summary>
+            /// <para>The payment time. The value is a 13-digit timestamp.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>1757404878000</para>
             /// </summary>
@@ -45,7 +47,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public long? PayTime { get; set; }
 
             /// <summary>
-            /// <para>The transaction number.</para>
+            /// <para>The transaction serial number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hkduendkd-2023-dj0</para>
@@ -67,7 +69,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The data returned for a failed request.</para>
+        /// <para>The data returned when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -87,7 +89,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. The value is always 200 for successful requests.</para>
+        /// <para>The HTTP status code. A value of 200 indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

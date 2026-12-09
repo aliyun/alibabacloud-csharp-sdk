@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The data returned for a successful request.</para>
+        /// <para>The data returned when the request is successfully processed.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -33,15 +33,23 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             [Validation(Required=false)]
             public List<BookResponseBodyDataOrderList> OrderList { get; set; }
             public class BookResponseBodyDataOrderList : TeaModel {
+                /// <summary>
+                /// <para>The order attributes.</para>
+                /// </summary>
                 [NameInMap("order_attribute")]
                 [Validation(Required=false)]
                 public BookResponseBodyDataOrderListOrderAttribute OrderAttribute { get; set; }
                 public class BookResponseBodyDataOrderListOrderAttribute : TeaModel {
+                    /// <summary>
+                    /// <para>The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.</para>
+                    /// </summary>
                     [NameInMap("aba_pay_lock_rate_info")]
                     [Validation(Required=false)]
                     public BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo AbaPayLockRateInfo { get; set; }
                     public class BookResponseBodyDataOrderListOrderAttributeAbaPayLockRateInfo : TeaModel {
                         /// <summary>
+                        /// <para>The intended payment amount, which is the deduction price converted from the quotation price.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>14.2854</para>
                         /// </summary>
@@ -50,6 +58,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string PayIntendedAmount { get; set; }
 
                         /// <summary>
+                        /// <para>The intended payment currency code, which is the deduction currency and the actual currency paid by the user.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>CNY</para>
                         /// </summary>
@@ -58,6 +68,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string PayIntendedCurrencyCode { get; set; }
 
                         /// <summary>
+                        /// <para>The quotation currency code.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>USD</para>
                         /// </summary>
@@ -66,6 +78,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string QuotationCurrencyCode { get; set; }
 
                         /// <summary>
+                        /// <para>The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>7.1427</para>
                         /// </summary>
@@ -102,7 +116,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The data returned with the error.</para>
+        /// <para>The data carried in the error response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -112,21 +126,29 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public BookResponseBodyErrorData ErrorData { get; set; }
         public class BookResponseBodyErrorData : TeaModel {
             /// <summary>
-            /// <para>The list of order information. If you call the Book operation again with the same parameters after a successful booking, the order number is returned.</para>
+            /// <para>The list of order information. If a booking request is repeatedly submitted with the same input parameters and the previous booking was successful, the order number is returned.</para>
             /// </summary>
             [NameInMap("order_list")]
             [Validation(Required=false)]
             public List<BookResponseBodyErrorDataOrderList> OrderList { get; set; }
             public class BookResponseBodyErrorDataOrderList : TeaModel {
+                /// <summary>
+                /// <para>The order attributes.</para>
+                /// </summary>
                 [NameInMap("order_attribute")]
                 [Validation(Required=false)]
                 public BookResponseBodyErrorDataOrderListOrderAttribute OrderAttribute { get; set; }
                 public class BookResponseBodyErrorDataOrderListOrderAttribute : TeaModel {
+                    /// <summary>
+                    /// <para>The ABA locked exchange rate information. This parameter has a value only when the payment method is ABA payment and the quotation currency is different from the deduction currency.</para>
+                    /// </summary>
                     [NameInMap("aba_pay_lock_rate_info")]
                     [Validation(Required=false)]
                     public BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo AbaPayLockRateInfo { get; set; }
                     public class BookResponseBodyErrorDataOrderListOrderAttributeAbaPayLockRateInfo : TeaModel {
                         /// <summary>
+                        /// <para>The intended payment amount, which is the deduction price converted from the quotation price.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>14.2854</para>
                         /// </summary>
@@ -135,6 +157,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string PayIntendedAmount { get; set; }
 
                         /// <summary>
+                        /// <para>The intended payment currency code, which is the deduction currency and the actual currency paid by the user.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>CNY</para>
                         /// </summary>
@@ -143,6 +167,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string PayIntendedCurrencyCode { get; set; }
 
                         /// <summary>
+                        /// <para>The quotation currency code.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>USD</para>
                         /// </summary>
@@ -151,6 +177,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                         public string QuotationCurrencyCode { get; set; }
 
                         /// <summary>
+                        /// <para>The locked exchange rate, which is the exchange rate used to convert the quotation price to the actual payment price.</para>
+                        /// 
                         /// <b>Example:</b>
                         /// <para>7.1427</para>
                         /// </summary>
@@ -187,7 +215,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. The value is always 200 for successful HTTP requests.</para>
+        /// <para>The HTTP request status. The value is always 200.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

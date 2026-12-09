@@ -9,11 +9,16 @@ using Tea;
 namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class CreateOrderResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The business data.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public CreateOrderResponseBodyData Data { get; set; }
         public class CreateOrderResponseBodyData : TeaModel {
             /// <summary>
+            /// <para>The sales order number.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>SO202606290001</para>
             /// </summary>
@@ -22,6 +27,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string OrderNo { get; set; }
 
             /// <summary>
+            /// <para>TraceId</para>
+            /// 
             /// <b>Example:</b>
             /// <para>TraceId</para>
             /// </summary>
@@ -32,6 +39,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         }
 
         /// <summary>
+        /// <para>The error code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>CreateOrderFailed</para>
         /// </summary>
@@ -40,14 +49,18 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// <para>The error message.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>创建订单失败</para>
+        /// <para>Failed to create the order</para>
         /// </summary>
         [NameInMap("ErrorMsg")]
         [Validation(Required=false)]
         public string ErrorMsg { get; set; }
 
         /// <summary>
+        /// <para>The unique ID of the request.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>260E4F99-983D-1919-834C-5C42E98E5B2B</para>
         /// </summary>
@@ -56,6 +69,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request was successful.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
@@ -64,6 +79,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public bool? Success { get; set; }
 
         /// <summary>
+        /// <para>TraceId</para>
+        /// 
         /// <b>Example:</b>
         /// <para>TraceId</para>
         /// </summary>

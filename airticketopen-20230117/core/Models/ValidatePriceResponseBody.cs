@@ -9,19 +9,30 @@ using Tea;
 namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class ValidatePriceResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The business data.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public ValidatePriceResponseBodyData Data { get; set; }
         public class ValidatePriceResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The cancellation policies.</para>
+            /// </summary>
             [NameInMap("CancellationPolicies")]
             [Validation(Required=false)]
             public List<ValidatePriceResponseBodyDataCancellationPolicies> CancellationPolicies { get; set; }
             public class ValidatePriceResponseBodyDataCancellationPolicies : TeaModel {
+                /// <summary>
+                /// <para>The list of cancellation penalty details.</para>
+                /// </summary>
                 [NameInMap("Penalties")]
                 [Validation(Required=false)]
                 public List<ValidatePriceResponseBodyDataCancellationPoliciesPenalties> Penalties { get; set; }
                 public class ValidatePriceResponseBodyDataCancellationPoliciesPenalties : TeaModel {
                     /// <summary>
+                    /// <para>The currency. This field has a value only when the penalty type is AMOUNT.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>USD</para>
                     /// </summary>
@@ -30,6 +41,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public string Currency { get; set; }
 
                     /// <summary>
+                    /// <para>The effective end time, expressed as a UTC millisecond timestamp.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>1672617600000</para>
                     /// </summary>
@@ -38,6 +51,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public long? End { get; set; }
 
                     /// <summary>
+                    /// <para>The penalty type.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>PERCENTAGE</para>
                     /// </summary>
@@ -46,6 +61,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public string PenaltyType { get; set; }
 
                     /// <summary>
+                    /// <para>The penalty value, expressed as a ratio, amount, or number of nights.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>50</para>
                     /// </summary>
@@ -54,6 +71,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public string PenaltyValue { get; set; }
 
                     /// <summary>
+                    /// <para>The effective start time, expressed as a UTC millisecond timestamp.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>1672531200000</para>
                     /// </summary>
@@ -62,6 +81,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public long? Start { get; set; }
 
                     /// <summary>
+                    /// <para>traceId</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>traceId</para>
                     /// </summary>
@@ -72,6 +93,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 }
 
                 /// <summary>
+                /// <para>The cancellation policy type.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>FREE_CANCELLATION</para>
                 /// </summary>
@@ -80,6 +103,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string PolicyType { get; set; }
 
                 /// <summary>
+                /// <para>traceId</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>traceId</para>
                 /// </summary>
@@ -90,6 +115,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             }
 
             /// <summary>
+            /// <para>The price validation result ID, used for subsequent order creation.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>itemOffer_123</para>
             /// </summary>
@@ -97,11 +124,16 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             [Validation(Required=false)]
             public string ItemOfferId { get; set; }
 
+            /// <summary>
+            /// <para>The pricing information.</para>
+            /// </summary>
             [NameInMap("Pricing")]
             [Validation(Required=false)]
             public ValidatePriceResponseBodyDataPricing Pricing { get; set; }
             public class ValidatePriceResponseBodyDataPricing : TeaModel {
                 /// <summary>
+                /// <para>The currency.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>USD</para>
                 /// </summary>
@@ -109,11 +141,16 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 [Validation(Required=false)]
                 public string Currency { get; set; }
 
+                /// <summary>
+                /// <para>The nightly price breakdown.</para>
+                /// </summary>
                 [NameInMap("NightlyPrices")]
                 [Validation(Required=false)]
                 public List<ValidatePriceResponseBodyDataPricingNightlyPrices> NightlyPrices { get; set; }
                 public class ValidatePriceResponseBodyDataPricingNightlyPrices : TeaModel {
                     /// <summary>
+                    /// <para>The amount, expressed in the smallest currency unit.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>5000</para>
                     /// </summary>
@@ -122,6 +159,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public string Amount { get; set; }
 
                     /// <summary>
+                    /// <para>The date in yyyy-MM-dd format.</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>2026-07-01</para>
                     /// </summary>
@@ -130,6 +169,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                     public string Date { get; set; }
 
                     /// <summary>
+                    /// <para>traceId</para>
+                    /// 
                     /// <b>Example:</b>
                     /// <para>traceId</para>
                     /// </summary>
@@ -140,6 +181,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 }
 
                 /// <summary>
+                /// <para>The total amount, expressed in the smallest currency unit.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>10000</para>
                 /// </summary>
@@ -148,6 +191,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string TotalAmount { get; set; }
 
                 /// <summary>
+                /// <para>traceId</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>traceId</para>
                 /// </summary>
@@ -158,6 +203,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             }
 
             /// <summary>
+            /// <para>traceId</para>
+            /// 
             /// <b>Example:</b>
             /// <para>traceId</para>
             /// </summary>
@@ -168,6 +215,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         }
 
         /// <summary>
+        /// <para>The error code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>CreateOrderFailed</para>
         /// </summary>
@@ -176,14 +225,18 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// <para>The error message.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>创建订单失败</para>
+        /// <para>Failed to create the order</para>
         /// </summary>
         [NameInMap("ErrorMsg")]
         [Validation(Required=false)]
         public string ErrorMsg { get; set; }
 
         /// <summary>
+        /// <para>The unique identifier of the request.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>260E4F99-983D-1919-834C-5C42E98E5B2B</para>
         /// </summary>
@@ -192,6 +245,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request was successful.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>
@@ -200,6 +255,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public bool? Success { get; set; }
 
         /// <summary>
+        /// <para>traceId</para>
+        /// 
         /// <b>Example:</b>
         /// <para>traceId</para>
         /// </summary>

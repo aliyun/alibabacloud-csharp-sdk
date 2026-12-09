@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public List<GlobalHotelValidatePriceResponseBodyDataDailyPrices> DailyPrices { get; set; }
             public class GlobalHotelValidatePriceResponseBodyDataDailyPrices : TeaModel {
                 /// <summary>
-                /// <para>The date in yyyy-MM-dd format, based on the hotel\&quot;s local time zone.</para>
+                /// <para>The date in yyyy-MM-dd format, based on the hotel&quot;s local time zone.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2026-08-16</para>

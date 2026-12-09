@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class CreateOrderRequest : TeaModel {
         /// <summary>
+        /// <para>The reseller account ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public long? AccountNo { get; set; }
 
         /// <summary>
+        /// <para>The contact information.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Contact")]
@@ -27,6 +29,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public CreateOrderRequestContact Contact { get; set; }
         public class CreateOrderRequestContact : TeaModel {
             /// <summary>
+            /// <para>The mailbox of the contact.</para>
+            /// 
             /// <b>Example:</b>
             /// <para><a href="mailto:john@example.com">john@example.com</a></para>
             /// </summary>
@@ -35,6 +39,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string Email { get; set; }
 
             /// <summary>
+            /// <para>The first name of the contact.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>John</para>
             /// </summary>
@@ -43,6 +49,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string FirstName { get; set; }
 
             /// <summary>
+            /// <para>The last name of the contact.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>Doe</para>
             /// </summary>
@@ -51,6 +59,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string LastName { get; set; }
 
             /// <summary>
+            /// <para>The phone number of the contact.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>+86-13800138000</para>
             /// </summary>
@@ -59,6 +69,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string Phone { get; set; }
 
             /// <summary>
+            /// <para>TraceId</para>
+            /// 
             /// <b>Example:</b>
             /// <para>TraceId</para>
             /// </summary>
@@ -69,6 +81,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         }
 
         /// <summary>
+        /// <para>The external order number.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>EXT_ORDER_001</para>
         /// </summary>
@@ -77,6 +91,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ExternalOrderNo { get; set; }
 
         /// <summary>
+        /// <para>The guests, grouped by room.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Guests")]
@@ -84,6 +99,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public List<List<CreateOrderRequestGuests>> Guests { get; set; }
         public class CreateOrderRequestGuests : TeaModel {
             /// <summary>
+            /// <para>The first name.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>John</para>
             /// </summary>
@@ -92,6 +109,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string FirstName { get; set; }
 
             /// <summary>
+            /// <para>The last name.</para>
+            /// 
             /// <b>Example:</b>
             /// <para>Doe</para>
             /// </summary>
@@ -100,6 +119,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
             public string LastName { get; set; }
 
             /// <summary>
+            /// <para>TraceId</para>
+            /// 
             /// <b>Example:</b>
             /// <para>TraceId</para>
             /// </summary>
@@ -110,6 +131,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         }
 
         /// <summary>
+        /// <para>The offer ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -120,6 +142,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ItemOfferId { get; set; }
 
         /// <summary>
+        /// <para>The number of rooms.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -130,6 +153,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? RoomCount { get; set; }
 
         /// <summary>
+        /// <para>TraceId</para>
+        /// 
         /// <b>Example:</b>
         /// <para>TraceId</para>
         /// </summary>

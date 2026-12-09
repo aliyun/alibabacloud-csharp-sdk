@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class TicketApplyRefundRequest : TeaModel {
         /// <summary>
+        /// <para>The distributor account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public long? AccountNo { get; set; }
 
         /// <summary>
+        /// <para>The distributor order ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -30,18 +32,21 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string DistributorOrderId { get; set; }
 
         /// <summary>
+        /// <para>The refund reason.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>计划有变</para>
+        /// <para>Change of plans</para>
         /// </summary>
         [NameInMap("RefundReason")]
         [Validation(Required=false)]
         public string RefundReason { get; set; }
 
         /// <summary>
+        /// <para>The refund remark.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>档期冲突</para>
+        /// <para>Schedule conflict</para>
         /// </summary>
         [NameInMap("RefundRemark")]
         [Validation(Required=false)]

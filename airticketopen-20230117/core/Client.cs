@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "airticketOpen";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             CheckConfig(config);
             this._endpoint = GetEndpoint("airticketopen", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -971,7 +974,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancel the change order.</para>
+        /// <para>Cancels a change order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1030,7 +1033,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancel the change order.</para>
+        /// <para>Cancels a change order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1089,7 +1092,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancel the change order.</para>
+        /// <para>Cancels a change order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1108,7 +1111,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancel the change order.</para>
+        /// <para>Cancels a change order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1127,7 +1130,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a flight change order.</para>
+        /// <para>Confirms a change order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1186,7 +1189,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a flight change order.</para>
+        /// <para>Confirms a change order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1245,7 +1248,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a flight change order.</para>
+        /// <para>Confirms a change order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1264,7 +1267,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Confirms a flight change order.</para>
+        /// <para>Confirms a change order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1439,7 +1442,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paging list of change order summaries by buyer account.</para>
+        /// <para>Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1510,7 +1513,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paging list of change order summaries by buyer account.</para>
+        /// <para>Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1581,7 +1584,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paging list of change order summaries by buyer account.</para>
+        /// <para>Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1600,7 +1603,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a paging list of change order summaries by buyer account.</para>
+        /// <para>Performs a paged query with paging parameters to retrieve a list of brief change order information for a buyer account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4345,7 +4348,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请退款。</para>
+        /// <para>Requests a refund.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4403,7 +4406,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请退款。</para>
+        /// <para>Requests a refund.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4461,7 +4464,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请退款。</para>
+        /// <para>Requests a refund.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4480,7 +4483,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请退款。</para>
+        /// <para>Requests a refund.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4499,7 +4502,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消订单。</para>
+        /// <para>Cancels an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4549,7 +4552,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消订单。</para>
+        /// <para>Cancels an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4599,7 +4602,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消订单。</para>
+        /// <para>Cancels an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4618,7 +4621,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消订单。</para>
+        /// <para>Cancels an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4637,7 +4640,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>检查退款。</para>
+        /// <para>Checks refund eligibility.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4695,7 +4698,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>检查退款。</para>
+        /// <para>Checks refund eligibility.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4753,7 +4756,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>检查退款。</para>
+        /// <para>Checks refund eligibility.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4772,7 +4775,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>检查退款。</para>
+        /// <para>Checks refund eligibility.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4791,7 +4794,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建订单。</para>
+        /// <para>Creates an order.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4879,7 +4882,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建订单。</para>
+        /// <para>Creates an order.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -4967,7 +4970,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建订单。</para>
+        /// <para>Creates an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4986,7 +4989,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建订单。</para>
+        /// <para>Creates an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5005,7 +5008,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询门票产品。</para>
+        /// <para>Queries ticket products by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5063,7 +5066,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询门票产品。</para>
+        /// <para>Queries ticket products by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5121,7 +5124,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询门票产品。</para>
+        /// <para>Queries ticket products by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5140,7 +5143,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询门票产品。</para>
+        /// <para>Queries ticket products by paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5159,7 +5162,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询景区。</para>
+        /// <para>Queries scenic spots with paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5213,7 +5216,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询景区。</para>
+        /// <para>Queries scenic spots with paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5267,7 +5270,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询景区。</para>
+        /// <para>Queries scenic spots with paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5286,7 +5289,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询景区。</para>
+        /// <para>Queries scenic spots with paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5305,7 +5308,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>支付订单。</para>
+        /// <para>Pays an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5355,7 +5358,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>支付订单。</para>
+        /// <para>Pays an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5405,7 +5408,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>支付订单。</para>
+        /// <para>Pays an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5424,7 +5427,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>支付订单。</para>
+        /// <para>Pays an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5443,7 +5446,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询订单。</para>
+        /// <para>Queries an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5493,7 +5496,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询订单。</para>
+        /// <para>Queries an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5543,7 +5546,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询订单。</para>
+        /// <para>Queries an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5562,7 +5565,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询订单。</para>
+        /// <para>Queries an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5581,7 +5584,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票价库。</para>
+        /// <para>Queries the ticket pricing inventory.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5639,7 +5642,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票价库。</para>
+        /// <para>Queries the ticket pricing inventory.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5697,7 +5700,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票价库。</para>
+        /// <para>Queries the ticket pricing inventory.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5716,7 +5719,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票价库。</para>
+        /// <para>Queries the ticket pricing inventory.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5735,7 +5738,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票产品。</para>
+        /// <para>Queries ticket products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5785,7 +5788,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票产品。</para>
+        /// <para>Queries ticket products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5835,7 +5838,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票产品。</para>
+        /// <para>Queries ticket products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5854,7 +5857,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票产品。</para>
+        /// <para>Queries ticket products.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5873,7 +5876,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询退款单。</para>
+        /// <para>Queries refund orders.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5923,7 +5926,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询退款单。</para>
+        /// <para>Queries refund orders.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5973,7 +5976,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询退款单。</para>
+        /// <para>Queries refund orders.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5992,7 +5995,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询退款单。</para>
+        /// <para>Queries refund orders.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6011,7 +6014,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票景区。</para>
+        /// <para>Queries scenic spots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6061,7 +6064,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票景区。</para>
+        /// <para>Queries scenic spots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6111,7 +6114,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票景区。</para>
+        /// <para>Queries scenic spots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6130,7 +6133,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询门票景区。</para>
+        /// <para>Queries scenic spots.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6149,7 +6152,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询货架。</para>
+        /// <para>Queries the shelves.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6199,7 +6202,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询货架。</para>
+        /// <para>Queries the shelves.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6249,7 +6252,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询货架。</para>
+        /// <para>Queries the shelves.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6268,7 +6271,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询货架。</para>
+        /// <para>Queries the shelves.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6287,7 +6290,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pays for and issues a ticket.</para>
+        /// <para>Processes payment and issues tickets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6346,7 +6349,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pays for and issues a ticket.</para>
+        /// <para>Processes payment and issues tickets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6405,7 +6408,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pays for and issues a ticket.</para>
+        /// <para>Processes payment and issues tickets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6424,7 +6427,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Pays for and issues a ticket.</para>
+        /// <para>Processes payment and issues tickets.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6807,7 +6810,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请退款</para>
+        /// <para>Applies for a refund.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6865,7 +6868,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请退款</para>
+        /// <para>Applies for a refund.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6923,7 +6926,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请退款</para>
+        /// <para>Applies for a refund.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6942,7 +6945,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>申请退款</para>
+        /// <para>Applies for a refund.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6961,7 +6964,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询酒店详情</para>
+        /// <para>Queries the details of hotels in batches.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7025,7 +7028,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询酒店详情</para>
+        /// <para>Queries the details of hotels in batches.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7089,7 +7092,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询酒店详情</para>
+        /// <para>Queries the details of hotels in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7108,7 +7111,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量查询酒店详情</para>
+        /// <para>Queries the details of hotels in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7127,7 +7130,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消或退款</para>
+        /// <para>Cancels or refunds an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7181,7 +7184,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消或退款</para>
+        /// <para>Cancels or refunds an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7235,7 +7238,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消或退款</para>
+        /// <para>Cancels or refunds an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7254,7 +7257,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消或退款</para>
+        /// <para>Cancels or refunds an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7273,7 +7276,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消订单</para>
+        /// <para>Cancels an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7327,7 +7330,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消订单</para>
+        /// <para>Cancels an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7381,7 +7384,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消订单</para>
+        /// <para>Cancels an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7400,7 +7403,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>取消订单</para>
+        /// <para>Cancels an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7419,7 +7422,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创单并支付</para>
+        /// <para>Creates an order and processes payment.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7499,7 +7502,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创单并支付</para>
+        /// <para>Creates an order and processes payment.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7579,7 +7582,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创单并支付</para>
+        /// <para>Creates an order and processes payment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7598,7 +7601,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创单并支付</para>
+        /// <para>Creates an order and processes payment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7617,7 +7620,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建订单</para>
+        /// <para>Creates an order.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7697,7 +7700,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建订单</para>
+        /// <para>Creates an order.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -7777,7 +7780,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建订单</para>
+        /// <para>Creates an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7796,7 +7799,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建订单</para>
+        /// <para>Creates an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10065,7 +10068,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分销支付</para>
+        /// <para>Processes a distribution payment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10119,7 +10122,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分销支付</para>
+        /// <para>Processes a distribution payment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10173,7 +10176,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分销支付</para>
+        /// <para>Processes a distribution payment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10192,7 +10195,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分销支付</para>
+        /// <para>Processes a distribution payment.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10211,7 +10214,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询酒店报价可用性</para>
+        /// <para>Queries hotel rate availability.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10299,7 +10302,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询酒店报价可用性</para>
+        /// <para>Queries hotel rate availability.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10387,7 +10390,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询酒店报价可用性</para>
+        /// <para>Queries hotel rate availability.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10406,7 +10409,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询酒店报价可用性</para>
+        /// <para>Queries hotel rate availability.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10425,7 +10428,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量日历报价查询</para>
+        /// <para>Queries calendar rates in batches.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10513,7 +10516,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量日历报价查询</para>
+        /// <para>Queries calendar rates in batches.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -10601,7 +10604,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量日历报价查询</para>
+        /// <para>Queries calendar rates in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10620,7 +10623,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>批量日历报价查询</para>
+        /// <para>Queries calendar rates in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10639,7 +10642,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询订单</para>
+        /// <para>Queries an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10697,7 +10700,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询订单</para>
+        /// <para>Queries an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10755,7 +10758,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询订单</para>
+        /// <para>Queries an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10774,7 +10777,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>查询订单</para>
+        /// <para>Queries an order.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10793,7 +10796,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询城市行政区划（中英文）</para>
+        /// <para>Queries city administrative divisions in Chinese and English by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10855,7 +10858,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询城市行政区划（中英文）</para>
+        /// <para>Queries city administrative divisions in Chinese and English by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10917,7 +10920,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询城市行政区划（中英文）</para>
+        /// <para>Queries city administrative divisions in Chinese and English by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10936,7 +10939,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>分页查询城市行政区划（中英文）</para>
+        /// <para>Queries city administrative divisions in Chinese and English by using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10955,7 +10958,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>按城市分页查询酒店列表</para>
+        /// <para>Queries a list of hotels by city using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11017,7 +11020,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>按城市分页查询酒店列表</para>
+        /// <para>Queries a list of hotels by city using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11079,7 +11082,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>按城市分页查询酒店列表</para>
+        /// <para>Queries a list of hotels by city using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11098,7 +11101,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>按城市分页查询酒店列表</para>
+        /// <para>Queries a list of hotels by city using paging.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11117,7 +11120,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验价</para>
+        /// <para>Validates the price.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11193,7 +11196,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验价</para>
+        /// <para>Validates the price.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -11269,7 +11272,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验价</para>
+        /// <para>Validates the price.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11288,7 +11291,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>验价</para>
+        /// <para>Validates the price.</para>
         /// </summary>
         /// 
         /// <param name="request">

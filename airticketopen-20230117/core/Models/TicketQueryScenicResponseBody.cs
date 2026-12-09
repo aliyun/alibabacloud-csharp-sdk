@@ -9,47 +9,63 @@ using Tea;
 namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class TicketQueryScenicResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The response data.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public TicketQueryScenicResponseBodyData Data { get; set; }
         public class TicketQueryScenicResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The scenic spot information.</para>
+            /// </summary>
             [NameInMap("Scenic")]
             [Validation(Required=false)]
             public TicketQueryScenicResponseBodyDataScenic Scenic { get; set; }
             public class TicketQueryScenicResponseBodyDataScenic : TeaModel {
                 /// <summary>
+                /// <para>The address of the scenic spot.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>杭州市西湖区龙井路1号</para>
+                /// <para>No. 1 Longjing Road, Xihu District, Hangzhou</para>
                 /// </summary>
                 [NameInMap("Address")]
                 [Validation(Required=false)]
                 public string Address { get; set; }
 
                 /// <summary>
+                /// <para>The city where the scenic spot is located.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>杭州市</para>
+                /// <para>Hangzhou</para>
                 /// </summary>
                 [NameInMap("City")]
                 [Validation(Required=false)]
                 public string City { get; set; }
 
                 /// <summary>
+                /// <para>The country where the scenic spot is located.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>中国</para>
+                /// <para>China</para>
                 /// </summary>
                 [NameInMap("Country")]
                 [Validation(Required=false)]
                 public string Country { get; set; }
 
                 /// <summary>
+                /// <para>The description of the scenic spot.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>国家5A级旅游景区</para>
+                /// <para>National 5A-level tourist attraction</para>
                 /// </summary>
                 [NameInMap("Description")]
                 [Validation(Required=false)]
                 public string Description { get; set; }
 
                 /// <summary>
+                /// <para>The list of image URLs for the scenic spot.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>[&quot;<a href="https://example.com/img1.jpg%22%5D">https://example.com/img1.jpg&quot;]</a></para>
                 /// </summary>
@@ -58,6 +74,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public List<string> Images { get; set; }
 
                 /// <summary>
+                /// <para>The latitude. The number of decimal places is consistent with the upstream system.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>31.138026</para>
                 /// </summary>
@@ -66,6 +84,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public double? Latitude { get; set; }
 
                 /// <summary>
+                /// <para>The level of the scenic spot.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>AAAAA</para>
                 /// </summary>
@@ -74,6 +94,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string Level { get; set; }
 
                 /// <summary>
+                /// <para>The longitude. The number of decimal places is consistent with the upstream system.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>121.658793</para>
                 /// </summary>
@@ -82,14 +104,18 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public double? Longitude { get; set; }
 
                 /// <summary>
+                /// <para>The name of the scenic spot.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>西湖风景区</para>
+                /// <para>West Lake Scenic Area</para>
                 /// </summary>
                 [NameInMap("Name")]
                 [Validation(Required=false)]
                 public string Name { get; set; }
 
                 /// <summary>
+                /// <para>The opening hours of the scenic spot. The format is not fixed.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>08:00-17:30</para>
                 /// </summary>
@@ -98,6 +124,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string OpeningTime { get; set; }
 
                 /// <summary>
+                /// <para>The contact phone number of the scenic spot.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>0571-12345678</para>
                 /// </summary>
@@ -106,30 +134,38 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string Phone { get; set; }
 
                 /// <summary>
+                /// <para>The preferential policies. The value is a JSON string.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>[{&quot;type&quot;:&quot;儿童&quot;,&quot;typeDesc&quot;:&quot;3周岁(含)至11周岁(含)享受优惠票&quot;},{&quot;type&quot;:&quot;老年人&quot;,&quot;typeDesc&quot;:&quot;65周岁(含)以上享受优惠票&quot;}]</para>
+                /// <para>[{&quot;type&quot;:&quot;Children&quot;,&quot;typeDesc&quot;:&quot;Discounted tickets are available for children aged 3 (inclusive) to 11 (inclusive)&quot;},{&quot;type&quot;:&quot;Seniors&quot;,&quot;typeDesc&quot;:&quot;Discounted tickets are available for seniors aged 65 (inclusive) and above&quot;}]</para>
                 /// </summary>
                 [NameInMap("PreferentialPolicy")]
                 [Validation(Required=false)]
                 public string PreferentialPolicy { get; set; }
 
                 /// <summary>
+                /// <para>The province where the scenic spot is located.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>浙江省</para>
+                /// <para>Zhejiang</para>
                 /// </summary>
                 [NameInMap("Province")]
                 [Validation(Required=false)]
                 public string Province { get; set; }
 
                 /// <summary>
+                /// <para>The recommended visit duration.</para>
+                /// 
                 /// <b>Example:</b>
-                /// <para>1天</para>
+                /// <para>1 day</para>
                 /// </summary>
                 [NameInMap("ResidenceTime")]
                 [Validation(Required=false)]
                 public string ResidenceTime { get; set; }
 
                 /// <summary>
+                /// <para>The ID of the scenic spot.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>123456</para>
                 /// </summary>
@@ -138,6 +174,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public long? ScenicId { get; set; }
 
                 /// <summary>
+                /// <para>The time zone where the scenic spot is located.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>Asia/Shanghai</para>
                 /// </summary>
@@ -150,6 +188,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         }
 
         /// <summary>
+        /// <para>The error code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>ScenicIdInvalid</para>
         /// </summary>
@@ -158,14 +198,18 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// <para>The error message.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>ScenicId不合法</para>
+        /// <para>Invalid ScenicId</para>
         /// </summary>
         [NameInMap("ErrorMsg")]
         [Validation(Required=false)]
         public string ErrorMsg { get; set; }
 
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</para>
         /// </summary>
@@ -174,6 +218,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request is successful.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>

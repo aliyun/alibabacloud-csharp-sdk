@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string Address { get; set; }
 
                 /// <summary>
-                /// <para>The default check-in time in HH:mm format, based on the hotel\&quot;s local time zone.</para>
+                /// <para>The default check-in time in HH:mm format, based on the hotel&quot;s local time zone.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>14:00</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string CheckInTime { get; set; }
 
                 /// <summary>
-                /// <para>The default check-out time in HH:mm format, based on the hotel\&quot;s local time zone.</para>
+                /// <para>The default check-out time in HH:mm format, based on the hotel&quot;s local time zone.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12:00</para>

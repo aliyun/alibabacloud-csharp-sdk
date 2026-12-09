@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class TicketQueryShelfRequest : TeaModel {
         /// <summary>
+        /// <para>The distributor account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public long? AccountNo { get; set; }
 
         /// <summary>
+        /// <para>The scenic spot ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

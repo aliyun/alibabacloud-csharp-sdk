@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class FlightChangeOfOrderResponseBody : TeaModel {
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</para>
         /// </summary>
@@ -18,7 +20,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The data returned for a successful request.</para>
+        /// <para>The response data returned when the request is successful.</para>
         /// </summary>
         [NameInMap("data")]
         [Validation(Required=false)]
@@ -35,14 +37,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 /// <para>The reason for the flight change.</para>
                 /// 
                 /// <b>Example:</b>
-                /// <para>天气</para>
+                /// <para>Weather</para>
                 /// </summary>
                 [NameInMap("change_reason")]
                 [Validation(Required=false)]
                 public string ChangeReason { get; set; }
 
                 /// <summary>
-                /// <para>The time of the flight change in string format (yyyy-MM-dd HH:mm:ss).</para>
+                /// <para>The time when the flight change occurred in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-02-01 10:01:00</para>
@@ -52,11 +54,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string ChangeTime { get; set; }
 
                 /// <summary>
-                /// <para>The type of the flight change. Valid values:</para>
-                /// <list type="bullet">
-                /// <item><description>1: cancellation</description></item>
-                /// <item><description>2: schedule change.</description></item>
-                /// </list>
+                /// <para>The type of the flight change. Valid values: 1: Canceled. 2: Changed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -66,7 +64,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public int? ChangeType { get; set; }
 
                 /// <summary>
-                /// <para>The three-letter IATA code of the new arrival airport (uppercase).</para>
+                /// <para>The three-letter IATA code of the new arrival airport in uppercase.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MFM</para>
@@ -76,7 +74,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string NewArrivalAirport { get; set; }
 
                 /// <summary>
-                /// <para>The arrival date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).</para>
+                /// <para>The new arrival date and time in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-02-01 15:01:00</para>
@@ -86,7 +84,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string NewArrivalTime { get; set; }
 
                 /// <summary>
-                /// <para>The three-letter IATA code of the new departure airport (uppercase).</para>
+                /// <para>The three-letter IATA code of the new departure airport in uppercase.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PVG</para>
@@ -96,7 +94,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string NewDepartureAirport { get; set; }
 
                 /// <summary>
-                /// <para>The departure date and time of the new flight in string format (yyyy-MM-dd HH:mm:ss).</para>
+                /// <para>The new departure date and time in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-02-01 13:01:00</para>
@@ -116,7 +114,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string NewFlightNo { get; set; }
 
                 /// <summary>
-                /// <para>The three-letter IATA code of the original arrival airport (uppercase).</para>
+                /// <para>The three-letter IATA code of the original arrival airport in uppercase.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>MFM</para>
@@ -126,7 +124,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string OldArrivalAirport { get; set; }
 
                 /// <summary>
-                /// <para>The arrival date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).</para>
+                /// <para>The original arrival date and time in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>023-02-01 14:01:00</para>
@@ -136,7 +134,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string OldArrivalTime { get; set; }
 
                 /// <summary>
-                /// <para>The three-letter IATA code of the original departure airport (uppercase).</para>
+                /// <para>The three-letter IATA code of the original departure airport in uppercase.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>PVG</para>
@@ -146,7 +144,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string OldDepartureAirport { get; set; }
 
                 /// <summary>
-                /// <para>The departure date and time of the original flight in string format (yyyy-MM-dd HH:mm:ss).</para>
+                /// <para>The original departure date and time in the yyyy-MM-dd HH:mm:ss format.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2023-02-01 12:01:00</para>
@@ -190,7 +188,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
-        /// <para>The data returned with the error.</para>
+        /// <para>The data returned when an error occurs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>null</para>
@@ -210,7 +208,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorMsg { get; set; }
 
         /// <summary>
-        /// <para>The HTTP status code. The value is always 200 for successful requests.</para>
+        /// <para>The HTTP status code. A value of 200 indicates that the request is successful.</para>
         /// 
         /// <b>Example:</b>
         /// <para>200</para>

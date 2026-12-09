@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? PageIndex { get; set; }
 
         /// <summary>
-        /// <para>The page size.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The start time for change order creation. The value is a 13-digit UTC timestamp.</para>
+        /// <para>The start time of change order creation, specified as a 13-digit UTC timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1677415276000</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public long? UtcCreateBegin { get; set; }
 
         /// <summary>
-        /// <para>The end time for change order creation. The value is a 13-digit UTC timestamp.</para>
+        /// <para>The end time of change order creation, specified as a 13-digit UTC timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1677415279000</para>

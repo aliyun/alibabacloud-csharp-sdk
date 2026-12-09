@@ -9,15 +9,29 @@ using Tea;
 namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class TicketQueryOrderResponseBody : TeaModel {
+        /// <summary>
+        /// <para>The returned data.</para>
+        /// </summary>
         [NameInMap("Data")]
         [Validation(Required=false)]
         public TicketQueryOrderResponseBodyData Data { get; set; }
         public class TicketQueryOrderResponseBodyData : TeaModel {
+            /// <summary>
+            /// <para>The order information.</para>
+            /// </summary>
             [NameInMap("Order")]
             [Validation(Required=false)]
             public TicketQueryOrderResponseBodyDataOrder Order { get; set; }
             public class TicketQueryOrderResponseBodyDataOrder : TeaModel {
                 /// <summary>
+                /// <para>The fund status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>1: Unpaid.</description></item>
+                /// <item><description>2: Payment in progress.</description></item>
+                /// <item><description>3: Completed.</description></item>
+                /// <item><description>4: Refunded.</description></item>
+                /// </list>
+                /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
                 /// </summary>
@@ -26,6 +40,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public int? FundStatus { get; set; }
 
                 /// <summary>
+                /// <para>The Alibaba Travel order ID.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>123456</para>
                 /// </summary>
@@ -34,6 +50,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string OrderId { get; set; }
 
                 /// <summary>
+                /// <para>The order status. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>1: Pending payment.</description></item>
+                /// <item><description>2: Pending ticketing.</description></item>
+                /// <item><description>3: Completed.</description></item>
+                /// <item><description>4: Closed.</description></item>
+                /// </list>
+                /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
                 /// </summary>
@@ -43,11 +67,16 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 
             }
 
+            /// <summary>
+            /// <para>The list of vouchers.</para>
+            /// </summary>
             [NameInMap("Vouchers")]
             [Validation(Required=false)]
             public List<TicketQueryOrderResponseBodyDataVouchers> Vouchers { get; set; }
             public class TicketQueryOrderResponseBodyDataVouchers : TeaModel {
                 /// <summary>
+                /// <para>The voucher code.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>1234567890</para>
                 /// </summary>
@@ -56,6 +85,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string Code { get; set; }
 
                 /// <summary>
+                /// <para>The total number of times the voucher can be redeemed.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para>10</para>
                 /// </summary>
@@ -64,6 +95,13 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public int? TotalTimes { get; set; }
 
                 /// <summary>
+                /// <para>The voucher type. Valid values:</para>
+                /// <list type="bullet">
+                /// <item><description>1: Voucher code.</description></item>
+                /// <item><description>2: Image.</description></item>
+                /// <item><description>3: PDF.</description></item>
+                /// </list>
+                /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
                 /// </summary>
@@ -72,6 +110,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public int? Type { get; set; }
 
                 /// <summary>
+                /// <para>The URL of the QR code voucher image.</para>
+                /// 
                 /// <b>Example:</b>
                 /// <para><a href="https://www.alitrip.com/1234567890.png">https://www.alitrip.com/1234567890.png</a></para>
                 /// </summary>
@@ -84,6 +124,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         }
 
         /// <summary>
+        /// <para>The error code.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>DistributorOrderIdInvalid</para>
         /// </summary>
@@ -92,14 +134,18 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ErrorCode { get; set; }
 
         /// <summary>
+        /// <para>The error message.</para>
+        /// 
         /// <b>Example:</b>
-        /// <para>分销商订单号不合法</para>
+        /// <para>Invalid distributor order ID</para>
         /// </summary>
         [NameInMap("ErrorMsg")]
         [Validation(Required=false)]
         public string ErrorMsg { get; set; }
 
         /// <summary>
+        /// <para>The request ID.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>51593418-8C73-5E47-8BA8-3F1D4A00CC0B</para>
         /// </summary>
@@ -108,6 +154,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string RequestId { get; set; }
 
         /// <summary>
+        /// <para>Indicates whether the request was successful.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>true</para>
         /// </summary>

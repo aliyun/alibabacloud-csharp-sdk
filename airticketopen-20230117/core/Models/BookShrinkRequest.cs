@@ -29,14 +29,14 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string OutOrderNum { get; set; }
 
         /// <summary>
-        /// <para>The mapping between passengers and ancillary purchases.</para>
+        /// <para>The passenger-ancillary purchase relationship.</para>
         /// </summary>
         [NameInMap("passenger_ancillary_purchase_map_list")]
         [Validation(Required=false)]
         public string PassengerAncillaryPurchaseMapListShrink { get; set; }
 
         /// <summary>
-        /// <para>The list of passengers.</para>
+        /// <para>The passenger list.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("passenger_list")]
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string PassengerListShrink { get; set; }
 
         /// <summary>
-        /// <para>solution_id.</para>
+        /// <para>solution_id</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

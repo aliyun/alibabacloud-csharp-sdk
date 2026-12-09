@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? Children { get; set; }
 
         /// <summary>
-        /// <para>The list of children\&quot;s ages.</para>
+        /// <para>The list of children&quot;s ages.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[8]</para>

@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string ArriveTerminal { get; set; }
 
                 /// <summary>
-                /// <para>(该属性废弃)航班到达日期时间，utc时间戳</para>
+                /// <para>(Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1677232999000</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public long? ArriveTime { get; set; }
 
                 /// <summary>
-                /// <para>(必填参数)航班到达日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss</para>
+                /// <para>(Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-03-20 12:30:00</para>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public string DepartureTerminal { get; set; }
 
                 /// <summary>
-                /// <para>(该属性废弃)航班起飞日期，utc时间戳</para>
+                /// <para>(Deprecated) The departure date of the flight. The value is a UTC timestamp.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1677232998000</para>
@@ -184,7 +184,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
                 public long? DepartureTime { get; set; }
 
                 /// <summary>
-                /// <para>(必填参数)航班起飞日期时间，航班的旅行时间，格式：yyyy-MM-dd HH:mm:ss</para>
+                /// <para>(Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-03-20 09:30:00</para>

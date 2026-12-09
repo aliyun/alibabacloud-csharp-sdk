@@ -14,7 +14,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public Dictionary<string, string> CommonHeaders { get; set; }
 
         /// <summary>
-        /// <para>access_token.</para>
+        /// <para>access_token</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string XAcsAirticketAccessToken { get; set; }
 
         /// <summary>
-        /// <para>The language setting. Defaults to the buyer account configuration.</para>
+        /// <para>The multi-language setting. By default, the configuration of the buyer account is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>en_US</para>

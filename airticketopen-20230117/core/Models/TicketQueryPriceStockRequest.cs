@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class TicketQueryPriceStockRequest : TeaModel {
         /// <summary>
+        /// <para>The distributor account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public long? AccountNo { get; set; }
 
         /// <summary>
+        /// <para>The end date of the query. Format: yyyy-MM-dd.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2026-10-30</para>
         /// </summary>
@@ -28,6 +31,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string EndDate { get; set; }
 
         /// <summary>
+        /// <para>The product ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,6 +42,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string ProductId { get; set; }
 
         /// <summary>
+        /// <para>The start date of the query. Format: yyyy-MM-dd.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2026-10-01</para>
         /// </summary>

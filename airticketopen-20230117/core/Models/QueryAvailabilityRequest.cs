@@ -10,6 +10,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
 {
     public class QueryAvailabilityRequest : TeaModel {
         /// <summary>
+        /// <para>The ID of the distributor account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -20,6 +21,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public long? AccountNo { get; set; }
 
         /// <summary>
+        /// <para>The number of adults.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// </summary>
@@ -28,6 +31,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? AdultCount { get; set; }
 
         /// <summary>
+        /// <para>The check-in date in the yyyy-MM-dd format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -38,6 +42,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string CheckInDate { get; set; }
 
         /// <summary>
+        /// <para>The check-out date in the yyyy-MM-dd format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -48,6 +53,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public string CheckOutDate { get; set; }
 
         /// <summary>
+        /// <para>The number of children.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -56,6 +63,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? ChildCount { get; set; }
 
         /// <summary>
+        /// <para>The list of children&quot;s ages.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>[8]</para>
         /// </summary>
@@ -64,6 +73,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public List<int?> ChildrenAges { get; set; }
 
         /// <summary>
+        /// <para>The number of rooms.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>1</para>
         /// </summary>
@@ -72,6 +83,7 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public int? RoomCount { get; set; }
 
         /// <summary>
+        /// <para>The list of standard hotel IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -82,6 +94,8 @@ namespace AlibabaCloud.SDK.AirticketOpen20230117.Models
         public List<string> StandardHotelIds { get; set; }
 
         /// <summary>
+        /// <para>TraceId</para>
+        /// 
         /// <b>Example:</b>
         /// <para>string</para>
         /// </summary>
