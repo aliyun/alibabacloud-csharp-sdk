@@ -1682,7 +1682,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建HTTP回调事件配置</para>
+        /// <para>Creates an HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1728,7 +1728,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建HTTP回调事件配置</para>
+        /// <para>Creates an HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1774,7 +1774,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建HTTP回调事件配置</para>
+        /// <para>Creates an HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1792,7 +1792,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>创建HTTP回调事件配置</para>
+        /// <para>Creates an HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6366,7 +6366,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取HTTP回调事件配置</para>
+        /// <para>Retrieves the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6412,7 +6412,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取HTTP回调事件配置</para>
+        /// <para>Retrieves the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6458,7 +6458,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取HTTP回调事件配置</para>
+        /// <para>Retrieves the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6476,7 +6476,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>获取HTTP回调事件配置</para>
+        /// <para>Retrieves the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6876,9 +6876,13 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
             return await GetMiningTaskResultWithOptionsAsync(request, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI GetNextResultToVerify is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the next file details for manual verification.</para>
+        /// <para>Retrieves the details of the next file for manual verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6891,6 +6895,8 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
         /// <returns>
         /// GetNextResultToVerifyResponse
         /// </returns>
+        [Obsolete("OpenAPI GetNextResultToVerify is deprecated")]
+        // Deprecated
         public GetNextResultToVerifyResponse GetNextResultToVerifyWithOptions(GetNextResultToVerifyRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -6922,9 +6928,13 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
             return TeaModel.ToObject<GetNextResultToVerifyResponse>(CallApi(params_, req, runtime));
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI GetNextResultToVerify is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the next file details for manual verification.</para>
+        /// <para>Retrieves the details of the next file for manual verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6937,6 +6947,8 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
         /// <returns>
         /// GetNextResultToVerifyResponse
         /// </returns>
+        [Obsolete("OpenAPI GetNextResultToVerify is deprecated")]
+        // Deprecated
         public async Task<GetNextResultToVerifyResponse> GetNextResultToVerifyWithOptionsAsync(GetNextResultToVerifyRequest request, AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime)
         {
             AlibabaCloud.TeaUtil.Common.ValidateModel(request);
@@ -6968,9 +6980,13 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
             return TeaModel.ToObject<GetNextResultToVerifyResponse>(await CallApiAsync(params_, req, runtime));
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI GetNextResultToVerify is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the next file details for manual verification.</para>
+        /// <para>Retrieves the details of the next file for manual verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6980,15 +6996,21 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
         /// <returns>
         /// GetNextResultToVerifyResponse
         /// </returns>
+        [Obsolete("OpenAPI GetNextResultToVerify is deprecated")]
+        // Deprecated
         public GetNextResultToVerifyResponse GetNextResultToVerify(GetNextResultToVerifyRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
             return GetNextResultToVerifyWithOptions(request, runtime);
         }
 
+        /// <term><b>Deprecated</b></term>
+        /// 
+        /// OpenAPI GetNextResultToVerify is deprecated
+        /// 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieve the next file details for manual verification.</para>
+        /// <para>Retrieves the details of the next file for manual verification.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6998,6 +7020,8 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
         /// <returns>
         /// GetNextResultToVerifyResponse
         /// </returns>
+        [Obsolete("OpenAPI GetNextResultToVerify is deprecated")]
+        // Deprecated
         public async Task<GetNextResultToVerifyResponse> GetNextResultToVerifyAsync(GetNextResultToVerifyRequest request)
         {
             AlibabaCloud.TeaUtil.Models.RuntimeOptions runtime = new AlibabaCloud.TeaUtil.Models.RuntimeOptions();
@@ -12882,7 +12906,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>测试HTTP回调事件配置</para>
+        /// <para>Tests the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12928,7 +12952,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>测试HTTP回调事件配置</para>
+        /// <para>Tests the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12974,7 +12998,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>测试HTTP回调事件配置</para>
+        /// <para>Tests the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12992,7 +13016,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>测试HTTP回调事件配置</para>
+        /// <para>Tests the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13546,7 +13570,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改HTTP回调事件配置</para>
+        /// <para>Updates the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13592,7 +13616,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改HTTP回调事件配置</para>
+        /// <para>Updates the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13638,7 +13662,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改HTTP回调事件配置</para>
+        /// <para>Updates the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13656,7 +13680,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>修改HTTP回调事件配置</para>
+        /// <para>Updates the HTTP callback event configuration.</para>
         /// </summary>
         /// 
         /// <param name="request">

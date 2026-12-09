@@ -488,6 +488,14 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
                     [Validation(Required=false)]
                     public bool? Complainable { get; set; }
 
+                    [NameInMap("Rid")]
+                    [Validation(Required=false)]
+                    public long? Rid { get; set; }
+
+                    [NameInMap("RuleName")]
+                    [Validation(Required=false)]
+                    public string RuleName { get; set; }
+
                     [NameInMap("ScoreId")]
                     [Validation(Required=false)]
                     public long? ScoreId { get; set; }

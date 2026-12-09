@@ -496,7 +496,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         /// <para>The user group.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxxx</para>
+        /// <para>123abc456</para>
         /// </summary>
         [NameInMap("UserGroup")]
         [Validation(Required=false)]

@@ -142,7 +142,7 @@ namespace AlibabaCloud.SDK.Qualitycheck20190115.Models
         /// <para>group</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xx</para>
+        /// <para>123abc456</para>
         /// </summary>
         [NameInMap("UserGroup")]
         [Validation(Required=false)]
