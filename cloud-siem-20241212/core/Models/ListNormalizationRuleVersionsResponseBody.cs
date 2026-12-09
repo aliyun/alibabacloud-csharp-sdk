@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ListNormalizationRuleVersionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The maximum number of entries returned for this request.</para>
+        /// <para>The maximum number of entries returned for the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. Valid values: Leave this parameter empty for the first query and when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</para>
+        /// <para>The pagination token for the next query. You do not need to specify this parameter for the first query or when no subsequent query is required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <para>The normalization rule version.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>V1</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("NormalizationRuleVersion")]
             [Validation(Required=false)]
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of records. The current operation response does not return this field.</para>
+        /// <para>The total number of records. This field is not returned in the response of the current API operation.</para>
         /// 
         /// <b>Example:</b>
         /// <para>57</para>

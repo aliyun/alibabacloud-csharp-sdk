@@ -69,8 +69,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 
         /// <summary>
         /// <para>The ID of the data source.
-        /// Note: This parameter is actually required. If it is not provided, the API returns a 400 error: &quot;The specified DataSourceId is invalid.&quot;.
-        /// Before calling this operation, call the CreateDataSource operation to create a data source and obtain the data source ID.</para>
+        /// Note: This parameter is actually required. If you do not specify this parameter, the API returns a 400 error: &quot;The specified DataSourceId is invalid.&quot;.
+        /// Before calling this operation, you must call the CreateDataSource operation to create a data source and obtain the data source ID.
+        /// For custom ingestion, you can only select non-central data sources. If you select a central data source, the operation returns an error indicating that the data source origin is invalid.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ds-3g6lyf4eonngyohaq7tr</para>
@@ -84,7 +85,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <list type="bullet">
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.
-        /// Note: This parameter is actually required. If it is not provided, the API returns a 400 error: &quot;The specified Lang can not be empty.&quot;.</description></item>
+        /// Note: This parameter is actually required. If you do not specify this parameter, the API returns a 400 error: &quot;The specified Lang can not be empty.&quot;.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -106,7 +107,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 
         /// <summary>
         /// <para>The ID of the normalization rule.
-        /// Before calling this operation, call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID.</para>
+        /// Before calling this operation, you must call the CreateNormalizationRule operation to create a normalization rule and obtain the normalization rule ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>nr-hdmady54piigkjfv17yp</para>
@@ -126,10 +127,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ProductId { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for threat analysis. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The location of the data management center for threat analysis. You must select the location of the management center based on the region where your assets reside. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: The assets are located outside China.</description></item>
+        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: Assets are located in regions outside the Chinese mainland.</description></item>
         /// <item><description>cn-shanghai: The actual valid value. RegionId represents the concept of the management center location, which is a different dimension from the API endpoint region (cn-shanghai).</description></item>
         /// </list>
         /// 

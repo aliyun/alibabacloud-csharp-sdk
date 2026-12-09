@@ -15,7 +15,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>Note: This parameter is required in actual API calls. If it is not provided, the service returns a 400 error &quot;The specified Lang can not be empty.&quot;. Explicitly pass the language code.</para>
+        /// <para>Note: This parameter is required in actual API calls. If this parameter is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly pass the language code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -72,7 +72,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationFieldExample { get; set; }
 
             /// <summary>
-            /// <para>The source of the key for the JSON normalization field.</para>
+            /// <para>The source of the key for a JSON-type normalization field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>preset</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationFieldFrom { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether to create indexes for all keys of the JSON normalization field.</para>
+            /// <para>Specifies whether indexes are created for all keys of a JSON-type normalization field.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -92,14 +92,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public bool? NormalizationFieldJsonIndexAll { get; set; }
 
             /// <summary>
-            /// <para>The list of keys for the JSON normalization field.</para>
+            /// <para>The list of keys for a JSON-type normalization field.</para>
             /// </summary>
             [NameInMap("NormalizationFieldJsonKeys")]
             [Validation(Required=false)]
             public List<CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys> NormalizationFieldJsonKeys { get; set; }
             public class CreateNormalizationSchemaRequestNormalizationFieldsNormalizationFieldJsonKeys : TeaModel {
                 /// <summary>
-                /// <para>The description of the key for the JSON normalization field.</para>
+                /// <para>The description of the key for a JSON-type normalization field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>The alert severity levels are represented by the values 1, 2, 3, and 4.</para>
@@ -109,7 +109,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string NormalizationFieldDescription { get; set; }
 
                 /// <summary>
-                /// <para>The example of the key for the JSON normalization field.</para>
+                /// <para>The example of the key for a JSON-type normalization field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1, 2, 3, 4</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string NormalizationFieldExample { get; set; }
 
                 /// <summary>
-                /// <para>The source of the key for the JSON normalization field.</para>
+                /// <para>The source of the key for a JSON-type normalization field.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>preset</para>
@@ -129,7 +129,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string NormalizationFieldFrom { get; set; }
 
                 /// <summary>
-                /// <para>The name of the key for the JSON normalization field.</para>
+                /// <para>The name of the key for a JSON-type normalization field.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public string NormalizationFieldName { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the key for the JSON normalization field is required.</para>
+                /// <para>Specifies whether the key for a JSON-type normalization field is required.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public bool? NormalizationFieldRequired { get; set; }
 
                 /// <summary>
-                /// <para>Specifies whether the key for the JSON normalization field is tokenized.</para>
+                /// <para>Specifies whether the key for a JSON-type normalization field is tokenized.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -160,7 +160,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
                 public bool? NormalizationFieldTokenize { get; set; }
 
                 /// <summary>
-                /// <para>The type of the key for the JSON normalization field. Valid values: text, long, double, and json.</para>
+                /// <para>The type of the key for a JSON-type normalization field. Valid values: text, long, double, and json.</para>
                 /// <para>This parameter is required.</para>
                 /// 
                 /// <b>Example:</b>
@@ -247,7 +247,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string NormalizationSchemaDescription { get; set; }
 
         /// <summary>
-        /// <para>The ID of the normalization schema. When you create a custom schema, the ID must start with custom- and can contain only lowercase letters, digits, and hyphens. Example: custom-my-log-schema.</para>
+        /// <para>The ID of the normalization schema. When you create a custom schema, the ID must start with <c>custom-</c> and can contain only lowercase letters, digits, and hyphens (-). Example: custom-my-log-schema.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -307,7 +307,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).</description></item>
-        /// <item><description>ap-southeast-1: Assets are located in regions outside China.</description></item>
+        /// <item><description>ap-southeast-1: Assets are located outside China.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -328,11 +328,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public long? RoleFor { get; set; }
 
         /// <summary>
-        /// <para>The Logstore of Simple Log Service.</para>
+        /// <para>The name of the destination Logstore used by the custom normalization schema. The name must start with <c>custom-</c>, be up to 64 characters in length, and can contain lowercase letters, digits, underscores (_), and hyphens (-).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>xxx-activity</para>
+        /// <para>custom-logstore-2</para>
         /// </summary>
         [NameInMap("TargetLogStore")]
         [Validation(Required=false)]

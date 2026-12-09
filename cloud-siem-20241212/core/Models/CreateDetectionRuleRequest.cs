@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string AlertAttCkMapping { get; set; }
 
         /// <summary>
-        /// <para>The description of the alert. You can use $$ to reference query output fields.</para>
+        /// <para>The alert description. You can use $$ to reference query output fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Alert from: $product_code$, detected network attack from $src_ip$, affected assets include: $dst_ip$</para>
@@ -42,11 +42,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The threat level of the alert. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>5: critical.</description></item>
-        /// <item><description>4: high.</description></item>
-        /// <item><description>3: medium.</description></item>
-        /// <item><description>2: low.</description></item>
-        /// <item><description>1: informational.</description></item>
+        /// <item><description>5: critical</description></item>
+        /// <item><description>4: high</description></item>
+        /// <item><description>3: medium</description></item>
+        /// <item><description>2: low</description></item>
+        /// <item><description>1: informational</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string AlertLevelMapping { get; set; }
 
         /// <summary>
-        /// <para>The name of the alert. You can use $$ to reference query output fields.</para>
+        /// <para>The alert name. You can use $$ to reference query output fields.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Detected high-frequency multi-type network attacks from $src_ip$</para>
@@ -79,10 +79,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The ID of the alert template for the detection rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>ALERT_ACTIVITY: other alerts.</description></item>
-        /// <item><description>EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts.</description></item>
-        /// <item><description>FIREWALL_ALERT_ACTIVITY: firewall alerts.</description></item>
-        /// <item><description>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts.</description></item>
+        /// <item><description>ALERT_ACTIVITY: other alerts</description></item>
+        /// <item><description>EDR_ALERT_ACTIVITY: endpoint detection and response (EDR) alerts</description></item>
+        /// <item><description>FIREWALL_ALERT_ACTIVITY: firewall alerts</description></item>
+        /// <item><description>WAF_ALERT_ACTIVITY: Web Application Firewall (WAF) alerts</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? AlertThresholdCount { get; set; }
 
         /// <summary>
-        /// <para>The list of fields for the alert threshold. Separate multiple fields with commas (,).</para>
+        /// <para>The list of alert threshold fields, separated by commas.</para>
         /// 
         /// <b>Example:</b>
         /// <para>alert_type,ip</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string AlertThresholdGroup { get; set; }
 
         /// <summary>
-        /// <para>The period length of the alert threshold.</para>
+        /// <para>The length of the alert threshold period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5m</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string AlertThresholdPeriod { get; set; }
 
         /// <summary>
-        /// <para>The alert type.</para>
+        /// <para>The alerting type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>WebShell</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string AlertType { get; set; }
 
         /// <summary>
-        /// <para>The alert type mapping.</para>
+        /// <para>The alerting type mapping.</para>
         /// 
         /// <b>Example:</b>
         /// <para>benign_type_mapping</para>
@@ -178,8 +178,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The expression type of the detection rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>sql: SQL.</description></item>
-        /// <item><description>playbook: playbook.</description></item>
+        /// <item><description>sql: SQL</description></item>
+        /// <item><description>playbook: playbook</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -242,9 +242,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The type of the detection rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>preset: preset detection rule.</description></item>
-        /// <item><description>custom: custom detection rule.</description></item>
-        /// <item><description>custom_template: rule template.</description></item>
+        /// <item><description>preset: preset detection rule</description></item>
+        /// <item><description>custom: custom detection rule</description></item>
+        /// <item><description>custom_template: rule template</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -256,6 +256,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 
         /// <summary>
         /// <para>The list of detection rule conditions.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[{&quot;name&quot;:&quot;imported-rule&quot;,&quot;sql&quot;:&quot;* | select 1&quot;,&quot;schedule_begin_time&quot;:1735689600000,&quot;alert_threshold_period&quot;:&quot;15m&quot;,&quot;alert_threshold_group&quot;:[&quot;src_ip&quot;,&quot;dst_ip&quot;]}]</para>
         /// </summary>
         [NameInMap("DetectionRules")]
         [Validation(Required=false)]
@@ -272,7 +275,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string EntityMappings { get; set; }
 
         /// <summary>
-        /// <para>The event aggregation period configuration.</para>
+        /// <para>The configuration of the event aggregation period.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5m</para>
@@ -284,11 +287,11 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The event aggregation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>none: no event is generated.</description></item>
-        /// <item><description>graph_compute: graph computing, supported by predefined rules.</description></item>
-        /// <item><description>expert: expert rules.</description></item>
-        /// <item><description>passthrough: alert pass-through (one-to-one).</description></item>
-        /// <item><description>window: homogeneous aggregation (window).</description></item>
+        /// <item><description>none: No events are generated.</description></item>
+        /// <item><description>graph_compute: graph computing, supported by predefined rules</description></item>
+        /// <item><description>expert: expert rules</description></item>
+        /// <item><description>passthrough: alerting pass-through, one-to-one mapping</description></item>
+        /// <item><description>window: homogeneous aggregation within a window</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -334,7 +337,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string LogSchemaId { get; set; }
 
         /// <summary>
-        /// <para>The custom parameters of the playbook.</para>
+        /// <para>The custom parameters for the playbook.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -358,7 +361,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string PlaybookUuid { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for Threat Analysis. Select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
         /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
@@ -424,8 +427,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The scheduling type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>fixed_rate: fixed interval.</description></item>
-        /// <item><description>cron: cron expression.</description></item>
+        /// <item><description>fixed_rate: fixed interval</description></item>
+        /// <item><description>cron: cron expression</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

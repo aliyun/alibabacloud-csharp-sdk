@@ -11,9 +11,6 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
     public class ListCopilotMessagesResponseBody : TeaModel {
         /// <summary>
         /// <para>The API version.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="~~DescribeGroupProductions~~">DescribeGroupProductions</a> operation to obtain this parameter.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>v1.2</para>
@@ -23,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string ApiVersion { get; set; }
 
         /// <summary>
-        /// <para>The list of session messages.</para>
+        /// <para>The list of conversation messages.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -40,17 +37,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string ClientMessageId { get; set; }
 
             /// <summary>
-            /// <para>The sent content.</para>
+            /// <para>The content of the message.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>The correlation analysis of alerts and network logs is complete</para>
+            /// <para>The correlation analysis between alerts and network logs is complete</para>
             /// </summary>
             [NameInMap("Content")]
             [Validation(Required=false)]
             public string Content { get; set; }
 
             /// <summary>
-            /// <para>The creation time.</para>
+            /// <para>The creation time in ISO 8601 format and UTC time zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-01-11T02:01:36Z</para>
@@ -112,7 +109,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The maximum amount of data read in the current request.</para>
+        /// <para>The maximum number of results returned in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -122,7 +119,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the start of the next query.</para>
+        /// <para>The token that specifies the starting position for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>

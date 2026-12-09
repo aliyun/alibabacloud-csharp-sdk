@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class GetNormalizationRuleVersionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The version of the standardization rule.</para>
+        /// <para>The version of the normalization rule.</para>
         /// </summary>
         [NameInMap("NormalizationRuleVersion")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The category ID of the standardization rule.</para>
+            /// <para>The ID of the normalization rule category.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NETWORK_CATEGORY</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationCategoryId { get; set; }
 
             /// <summary>
-            /// <para>The description of the standardization rule.</para>
+            /// <para>The description of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>normalization_rule_Z57np</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleDescription { get; set; }
 
             /// <summary>
-            /// <para>The expression of the standardization rule.</para>
+            /// <para>The expression of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <list type="bullet">
@@ -59,7 +59,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleExpression { get; set; }
 
             /// <summary>
-            /// <para>The format of the standardization rule.</para>
+            /// <para>The format of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SPL</para>
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleFormat { get; set; }
 
             /// <summary>
-            /// <para>The ID of the standardization rule.</para>
+            /// <para>The ID of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>nr-z0b2ssjteut85uoh9nzp</para>
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleId { get; set; }
 
             /// <summary>
-            /// <para>The name of the standardization rule.</para>
+            /// <para>The name of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>normalization_rule_Z57np</para>
@@ -89,7 +89,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleName { get; set; }
 
             /// <summary>
-            /// <para>The status of the standardization rule.</para>
+            /// <para>The status of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>started</para>
@@ -99,10 +99,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleStatus { get; set; }
 
             /// <summary>
-            /// <para>The type of the standardization rule. Valid values:</para>
+            /// <para>The type of the normalization rule. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>predefined: predefined standardization rule</description></item>
-            /// <item><description>custom: custom standardization rule</description></item>
+            /// <item><description>predefined: Predefined normalization rule.</description></item>
+            /// <item><description>custom: Custom normalization rule.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -113,17 +113,17 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleType { get; set; }
 
             /// <summary>
-            /// <para>The version of the standardization rule.</para>
+            /// <para>The version of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>V1</para>
+            /// <para>1</para>
             /// </summary>
             [NameInMap("NormalizationRuleVersion")]
             [Validation(Required=false)]
             public int? NormalizationRuleVersion { get; set; }
 
             /// <summary>
-            /// <para>The version name of the standardization rule.</para>
+            /// <para>The version name of the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>v1</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string NormalizationRuleVersionName { get; set; }
 
             /// <summary>
-            /// <para>The ID of the standardization schema.</para>
+            /// <para>The ID of the normalization schema.</para>
             /// 
             /// <b>Example:</b>
             /// <para>HTTP_ACTIVITY</para>
@@ -155,8 +155,8 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
-            /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
+            /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
+            /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? UpdateTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the vendor corresponding to the standardization rule.</para>
+            /// <para>The ID of the vendor associated with the normalization rule.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alibaba_cloud</para>

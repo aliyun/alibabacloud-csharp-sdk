@@ -106,9 +106,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <summary>
         /// <para>The type of the detection rule. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>preset: Preset detection rules.</description></item>
-        /// <item><description>custom: Custom detection rules.</description></item>
-        /// <item><description>custom_template: Rule templates.</description></item>
+        /// <item><description>preset: Preset detection rule.</description></item>
+        /// <item><description>custom: Custom detection rule.</description></item>
+        /// <item><description>custom_template: Rule template.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -122,10 +122,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The event summaries type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>none: No events are generated.</description></item>
-        /// <item><description>graph_compute: Graph computing (supported by preset rules).</description></item>
+        /// <item><description>graph_compute: Graph computing. Supported by preset rules.</description></item>
         /// <item><description>expert: Expert rules.</description></item>
-        /// <item><description>passthrough: Alerting pass-through (one-to-one).</description></item>
-        /// <item><description>window: Same-type aggregation (window).</description></item>
+        /// <item><description>passthrough: alerting pass-through (one-to-one).</description></item>
+        /// <item><description>window: Similar event aggregation (window).</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string IncidentAggregationType { get; set; }
 
         /// <summary>
-        /// <para>The language of the response message. Valid values:</para>
+        /// <para>The language of the returned message. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
@@ -171,14 +171,14 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string LogSchemaId { get; set; }
 
         /// <summary>
-        /// <para>The collection of log schema IDs. Matches any schema by its full ID. If this parameter is not provided, this condition is not added. If an explicit empty array is passed, zero records are returned. If this parameter and LogSchemaId are passed together, the intersection is used.</para>
+        /// <para>Filters detection rules by log schema IDs. You can specify multiple log schema IDs.</para>
         /// </summary>
         [NameInMap("LogSchemaIds")]
         [Validation(Required=false)]
         public string LogSchemaIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of results to return in this request.</para>
+        /// <para>The maximum number of entries to return in the current request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -188,7 +188,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query.</para>
+        /// <para>The token used to start the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The sorting direction. Valid values:</para>
+        /// <para>The sort order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>asc</b>: Ascending order. This is the default value.</description></item>
         /// <item><description><b>desc</b>: Descending order.</description></item>
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries to return on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -246,10 +246,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:</para>
+        /// <para>The region where the data management center for threat analysis is located. Select the region of the management center based on the region where your assets reside. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
+        /// <item><description>cn-hangzhou: Assets reside in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: Assets reside outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -260,7 +260,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user whose view the administrator switches to.</para>
+        /// <para>The ID of the user whose perspective the administrator assumes.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>

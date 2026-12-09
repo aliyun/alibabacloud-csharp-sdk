@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The pagination token for the next query. Valid values: If this is the first query or no subsequent query exists, you do not need to specify this parameter. If a subsequent query exists, set this parameter to the NextToken value returned in the previous API call.</para>
+        /// <para>The token used to query the next page of results. You do not need to specify this parameter for the first query or when no subsequent queries are required. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public List<ListProductsResponseBodyProducts> Products { get; set; }
         public class ListProductsResponseBodyProducts : TeaModel {
             /// <summary>
-            /// <para>The number of abnormal data ingestion entries.</para>
+            /// <para>The number of abnormal data ingestion records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? ActiveTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether data ingestion can be added.</para>
+            /// <para>Indicates whether data collection can be added.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -79,19 +79,19 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <summary>
             /// <para>The data ingestion status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>enabled: enabled.</description></item>
-            /// <item><description>disabled: disabled.</description></item>
+            /// <item><description>enabled: Enabled.</description></item>
+            /// <item><description>disabled: Disabled.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
-            /// <para>enabled</para>
+            /// <para>true</para>
             /// </summary>
             [NameInMap("DataIngestionStatus")]
             [Validation(Required=false)]
             public bool? DataIngestionStatus { get; set; }
 
             /// <summary>
-            /// <para>The number of enabled data ingestion entries.</para>
+            /// <para>The number of enabled data ingestion records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public int? EnabledDataIngestionCount { get; set; }
 
             /// <summary>
-            /// <para>The product alias.</para>
+            /// <para>The alias of the product.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alibaba_cloud_sas</para>
@@ -121,7 +121,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string ProductId { get; set; }
 
             /// <summary>
-            /// <para>This parameter is deprecated. You can ignore this parameter.</para>
+            /// <para><b>[Deprecated]</b> This parameter is deprecated and can be ignored.</para>
             /// 
             /// <b>Example:</b>
             /// <para>sas</para>
@@ -145,7 +145,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string ProductType { get; set; }
 
             /// <summary>
-            /// <para>The total number of data ingestion entries.</para>
+            /// <para>The total number of data ingestion records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -175,7 +175,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public string VendorId { get; set; }
 
             /// <summary>
-            /// <para>The vendor name.</para>
+            /// <para>The name of the vendor.</para>
             /// 
             /// <b>Example:</b>
             /// <para>111</para>
@@ -187,7 +187,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The request message ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6276D891-*****-55B2-87B9-74D413F7****</para>

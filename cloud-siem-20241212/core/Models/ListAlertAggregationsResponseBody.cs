@@ -10,28 +10,29 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class ListAlertAggregationsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of alert groups returned based on the specified aggregation method, sorted in descending order of the number of alerts.</para>
+        /// <para>The list of alert groups returned based on the specified aggregation method. The alert groups are sorted in descending order of the number of alerts.</para>
         /// </summary>
         [NameInMap("AlertAggregations")]
         [Validation(Required=false)]
         public List<ListAlertAggregationsResponseBodyAlertAggregations> AlertAggregations { get; set; }
         public class ListAlertAggregationsResponseBodyAlertAggregations : TeaModel {
             /// <summary>
-            /// <para>The list of account display values involved in the aggregation group, which corresponds one-to-one with the order of AccountIds. If the username is valid and different from the account ID, the format is &quot;Username/Account ID&quot;. Otherwise, only the account ID is returned.</para>
+            /// <para>The list of display values for the accounts involved in the aggregation group. The order corresponds to the AccountIds list one by one. If the username is valid and different from the account ID, the format is &quot;username/account ID&quot;. Otherwise, only the account ID is returned.</para>
             /// </summary>
             [NameInMap("AccountDisplayValues")]
             [Validation(Required=false)]
             public List<string> AccountDisplayValues { get; set; }
 
             /// <summary>
-            /// <para>The list of IDs of member accounts for which the report is generated. Note: This parameter is required only when you generate a multi-account report and want to generate the report for a specified range of accounts.</para>
+            /// <para>The list of IDs of the member accounts for which the report is generated.
+            /// Note: You only need to specify this parameter when you generate a multi-account report and want to generate the report for a specific range of accounts.</para>
             /// </summary>
             [NameInMap("AccountIds")]
             [Validation(Required=false)]
             public List<string> AccountIds { get; set; }
 
             /// <summary>
-            /// <para>The unique identifier of the aggregation group. It is concatenated by AggregationType, PrimaryValue, and SecondaryValue with colons (:). If no secondary aggregation value exists, the last segment is empty.</para>
+            /// <para>The unique identifier of the aggregation group. It is concatenated by AggregationType, PrimaryValue, and SecondaryValue with colons (:). If there is no secondary aggregation value, the last segment is empty.</para>
             /// 
             /// <b>Example:</b>
             /// <para>vendor_product:alibaba_cloud:sas</para>
@@ -68,7 +69,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public List<string> AttackStages { get; set; }
 
             /// <summary>
-            /// <para>The distribution of the number of alerts in the aggregation group, counted by defense action. Name is the value of the action field, and Value is the corresponding number of alerts.</para>
+            /// <para>The distribution of alerts by defense action in the aggregation group. Name is the value of the action field, and Value is the corresponding number of alerts.</para>
             /// </summary>
             [NameInMap("DefenseActionCounts")]
             [Validation(Required=false)]
@@ -97,7 +98,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             }
 
             /// <summary>
-            /// <para>The time of the first access. The value is a UNIX timestamp accurate to seconds.</para>
+            /// <para>The first access time. The value is a UNIX timestamp in seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1785290308</para>
@@ -107,7 +108,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? FirstTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the attack event last occurred.</para>
+            /// <para>The time when the attack event last occurred. The value is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1785293908000</para>
@@ -117,7 +118,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public long? LatestTime { get; set; }
 
             /// <summary>
-            /// <para>The display text of the primary aggregation value. For account aggregation, &quot;Username/Account ID&quot; is returned. If no valid username exists, only the account ID is returned. For event summaries, the event name is returned based on Lang. If the name is missing, the event UUID is returned.</para>
+            /// <para>The display text of the primary aggregation value. For account aggregation, it returns &quot;username/account ID&quot;. If there is no valid username, it returns only the account ID. For event summaries, it returns the event name based on the Lang parameter. If the name is missing, it returns the event UUID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Test incident</para>
@@ -157,7 +158,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             public List<string> SourceCodes { get; set; }
 
             /// <summary>
-            /// <para>The distribution of the number of alerts in the aggregation group, counted by alert status. Name is the alert status value, and Value is the corresponding number of alerts.</para>
+            /// <para>The distribution of alerts by alert status in the aggregation group. Name is the alert status value, and Value is the corresponding number of alerts.</para>
             /// </summary>
             [NameInMap("StatusCounts")]
             [Validation(Required=false)]
@@ -188,7 +189,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries returned for this request.</para>
+        /// <para>The maximum number of entries returned in this request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -198,7 +199,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query.</para>
+        /// <para>The pagination token for the next query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -208,7 +209,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string NextToken { get; set; }
 
         /// <summary>
-        /// <para>The page number.</para>
+        /// <para>The current page number.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -218,7 +219,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries to return on each page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -228,7 +229,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>9AAA9ED9-78F4-5021-86DC-D51C7511****</para>
@@ -238,7 +239,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>57</para>

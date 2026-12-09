@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <para>The description of the incident.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Sample incident: At 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10. The account is example-user</para>
+            /// <para>Sample incident: On 2026-01-01 00:00:00, an abnormal logon occurred on the sample host 192.0.2.10 with the account example-user</para>
             /// </summary>
             [NameInMap("IncidentDescription")]
             [Validation(Required=false)]
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
             /// <list type="bullet">
             /// <item><description>0: Unhandled.</description></item>
             /// <item><description>1: Processing.</description></item>
-            /// <item><description>5: Processing failed.</description></item>
+            /// <item><description>5: Failed.</description></item>
             /// <item><description>10: Handled.</description></item>
             /// </list>
             /// 
@@ -236,7 +236,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in this request.</para>
+        /// <para>The maximum number of entries to return in this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>50</para>
@@ -246,7 +246,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.</para>
+        /// <para>The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAAUqcj6VO4E3ECWIrFczs****</para>
@@ -266,7 +266,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -276,7 +276,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6276D891-*****-55B2-87B9-74D413F7****</para>

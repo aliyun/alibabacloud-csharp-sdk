@@ -21,6 +21,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 
         /// <summary>
         /// <para>The MITRE ATT&amp;CK technique mapping.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>$dynamic_attck</para>
         /// </summary>
         [NameInMap("AlertAttCkMapping")]
         [Validation(Required=false)]
@@ -104,7 +107,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? AlertThresholdCount { get; set; }
 
         /// <summary>
-        /// <para>The list of alert threshold fields, separated by commas.</para>
+        /// <para>The list of alert threshold fields, separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>alert_type,ip</para>
@@ -277,10 +280,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <para>The event summaries type. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>none: No events are generated.</description></item>
-        /// <item><description>graph_compute: graph computing (supported by predefined rules)</description></item>
+        /// <item><description>graph_compute: graph computing (supported by preset rules)</description></item>
         /// <item><description>expert: expert rule</description></item>
         /// <item><description>passthrough: alerting pass-through (one-to-one)</description></item>
-        /// <item><description>window: similar aggregation (window)</description></item>
+        /// <item><description>window: homogeneous aggregation (window)</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -325,7 +328,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string LogSchemaId { get; set; }
 
         /// <summary>
-        /// <para>The custom parameters for the playbook.</para>
+        /// <para>The custom parameters of the playbook.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -349,7 +352,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string PlaybookUuid { get; set; }
 
         /// <summary>
-        /// <para>The region where the data management center of Threat Analysis is deployed. Select the region based on the region where your assets are deployed. Valid values:</para>
+        /// <para>The region where the data management center of Threat Analysis is deployed. You must select the region of the management center based on the region where your assets are deployed. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>cn-hangzhou: Assets are deployed in the Chinese mainland.</description></item>
         /// <item><description>ap-southeast-1: Assets are deployed outside the Chinese mainland.</description></item>
@@ -363,7 +366,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the user whose perspective the administrator switches to.</para>
+        /// <para>The ID of the user whose view the administrator switches to.</para>
         /// 
         /// <b>Example:</b>
         /// <para>113091674488****</para>
@@ -373,7 +376,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public long? RoleFor { get; set; }
 
         /// <summary>
-        /// <para>The start time of the scheduling. The value is a 13-digit timestamp.</para>
+        /// <para>The start time of the schedule. The value is a 13-digit timestamp.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1733269771123</para>

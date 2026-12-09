@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
 {
     public class CreateDataIngestionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The data ingestion ID.</para>
+        /// <para>The ID of the data ingestion.</para>
         /// 
         /// <b>Example:</b>
         /// <para>di-yxtm3l2rwa7fr5uvxtc7</para>

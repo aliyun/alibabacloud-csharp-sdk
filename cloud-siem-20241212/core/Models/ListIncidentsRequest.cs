@@ -37,6 +37,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public long? EndTime { get; set; }
 
         /// <summary>
+        /// <para>The drill-down filter for the operations panorama. The value format is flow:domain:<id> or flow:source:<id>.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>flow:domain:network</para>
+        /// </summary>
+        [NameInMap("Flow")]
+        [Validation(Required=false)]
+        public string Flow { get; set; }
+
+        /// <summary>
         /// <para>The name of the incident.</para>
         /// 
         /// <b>Example:</b>
@@ -51,7 +61,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         /// <list type="bullet">
         /// <item><description>0: Unhandled.</description></item>
         /// <item><description>1: Processing.</description></item>
-        /// <item><description>5: Processing failed.</description></item>
+        /// <item><description>5: Failed.</description></item>
         /// <item><description>10: Handled.</description></item>
         /// </list>
         /// 
@@ -83,19 +93,19 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string IncidentTags { get; set; }
 
         /// <summary>
-        /// <para>The UUIDs of the incidents. Separate multiple UUIDs with commas (,).</para>
+        /// <para>The list of incident UUIDs. Separate multiple UUIDs with commas.</para>
         /// </summary>
         [NameInMap("IncidentUuids")]
         [Validation(Required=false)]
         public List<string> IncidentUuids { get; set; }
 
         /// <summary>
-        /// <para>The language of the response message. Valid values:</para>
+        /// <para>The language of the returned message. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>zh</b> (default): Chinese.</description></item>
         /// <item><description><b>en</b>: English.</description></item>
         /// </list>
-        /// <para>Note: This parameter is required for actual API calls. If it is not provided, the service returns a 400 error with the message &quot;The specified Lang can not be empty.&quot; Explicitly specify the language code.</para>
+        /// <para>Note: This parameter is required in actual calls. If it is not provided, the service returns a 400 error &quot;The specified Lang can not be empty.&quot;. Explicitly pass the language code.</para>
         /// 
         /// <b>Example:</b>
         /// <para>zh</para>
@@ -105,7 +115,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of entries to return in this request.</para>
+        /// <para>The maximum number of entries to return in this call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -115,7 +125,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next query. You do not need to specify this parameter for the first query or when no next query is required. If a next query is required, set this parameter to the value of NextToken returned by the previous API call.</para>
+        /// <para>The token used to retrieve the next page of results. If this is the first call or no subsequent calls are required, leave this parameter empty. If a subsequent call is required, set this parameter to the value of NextToken returned in the previous API call.</para>
         /// 
         /// <b>Example:</b>
         /// <para>AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****</para>
@@ -139,9 +149,9 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public string OrderDirection { get; set; }
 
         /// <summary>
-        /// <para>The field used to sort the list. Valid values:</para>
+        /// <para>The name of the field used to sort the list. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>GmtModified: The time when the incident was updated (default).</description></item>
+        /// <item><description>GmtModified: The time when the incident was updated. This is the default value.</description></item>
         /// <item><description>ThreatScore: The threat score.</description></item>
         /// </list>
         /// 
@@ -171,7 +181,7 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page.</para>
+        /// <para>The number of entries per page.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -182,10 +192,10 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region of the data management center for Threat Analysis. Select the region based on the location of your assets. Valid values:</para>
+        /// <para>The region of the data management center for threat analysis. Select the region of the management center based on the region where your assets are located. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>cn-hangzhou: Assets are located in the Chinese mainland.</description></item>
-        /// <item><description>ap-southeast-1: Assets are located outside the Chinese mainland.</description></item>
+        /// <item><description>cn-hangzhou: The assets are located in the Chinese mainland.</description></item>
+        /// <item><description>ap-southeast-1: The assets are located outside the Chinese mainland.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -238,6 +248,16 @@ namespace AlibabaCloud.SDK.Cloud_siem20241212.Models
         [NameInMap("RoleType")]
         [Validation(Required=false)]
         public int? RoleType { get; set; }
+
+        /// <summary>
+        /// <para>The snapshot ID returned by the operations panorama. It is used together with Flow for incident drill-down.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>58b2932a-bc16-49e1-b567-bc069a6dfc48</para>
+        /// </summary>
+        [NameInMap("SnapshotId")]
+        [Validation(Required=false)]
+        public string SnapshotId { get; set; }
 
         /// <summary>
         /// <para>The timestamp of the start time, accurate to milliseconds.</para>
