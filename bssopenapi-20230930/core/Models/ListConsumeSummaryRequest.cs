@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string Operation { get; set; }
 
             /// <summary>
-            /// <para>The filter values always use a string array, including single values, Boolean values, and account IDs.</para>
+            /// <para>The filter values. String arrays are always used, even for single values, Boolean values, and account IDs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>[&quot;ecs&quot;]</para>
@@ -52,11 +52,13 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         }
 
         /// <summary>
-        /// <para>The aggregation dimension.</para>
-        /// <para><c>BILLING_ITEM</c>: aggregates by billing item. This is the default value.</para>
-        /// <para><c>RESOURCE</c>: aggregates by resource.</para>
-        /// <para><c>PRODUCT</c>: aggregates by product.</para>
-        /// <para><c>ACCOUNT</c>: aggregates by account.</para>
+        /// <para>The aggregation dimension. Valid values:</para>
+        /// <list type="bullet">
+        /// <item><description><c>BILLING_ITEM</c>: Aggregates data by billing item. This is the default value.</description></item>
+        /// <item><description><c>RESOURCE</c>: Aggregates data by resource.</description></item>
+        /// <item><description><c>PRODUCT</c>: Aggregates data by product.</description></item>
+        /// <item><description><c>ACCOUNT</c>: Aggregates data by account.</description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>BILLING_ITEM</para>
@@ -66,7 +68,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string DimensionType { get; set; }
 
         /// <summary>
-        /// <para>The query scope for enterprises and accounts. If this parameter is not specified, the default billing scope of the current calling account is used. Only one enterprise object can be specified per request, and the actual scope is limited by permissions.</para>
+        /// <para>The query scope for enterprises and accounts. If this parameter is not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request, and the actual scope is limited by permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;EcId&quot;:&quot;123456&quot;,&quot;AccountIds&quot;:[1234567890123456]}]</para>
@@ -98,7 +100,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records expected to be returned for a single query. Specify a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</para>
+        /// <para>The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -108,7 +110,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The query token for the next page. Do not specify this parameter for the first request. For subsequent requests, pass the value returned in the previous response.</para>
+        /// <para>The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-next-token</para>
@@ -128,8 +130,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public ListConsumeSummaryRequestPeriod Period { get; set; }
         public class ListConsumeSummaryRequestPeriod : TeaModel {
             /// <summary>
-            /// <para>For monthly queries, only one month is supported at a time. The value must be the same as the start month, and the format is <c>yyyy-MM</c>.</para>
-            /// <para>For daily queries, this parameter is required. The format is <c>yyyy-MM-dd</c>. The end date cannot be earlier than the start date, and the start and end dates must be in the same month.</para>
+            /// <para>The end time. For monthly queries, only one month is supported at a time. The value must be the same as the start month and formatted as <c>yyyy-MM</c>. For daily queries, this parameter is required and formatted as <c>yyyy-MM-dd</c>. The end date cannot be earlier than the start date, and both dates must be in the same month.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-07</para>
@@ -139,7 +140,11 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para><c>MONTHLY</c>: aggregates by month. <c>DAILY</c>: aggregates by day.</para>
+            /// <para>The time granularity. Valid values:</para>
+            /// <list type="bullet">
+            /// <item><description><c>MONTHLY</c>: Aggregates data by month.</description></item>
+            /// <item><description><c>DAILY</c>: Aggregates data by day.</description></item>
+            /// </list>
             /// 
             /// <b>Example:</b>
             /// <para>DAILY</para>
@@ -149,8 +154,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string Granularity { get; set; }
 
             /// <summary>
-            /// <para>For monthly queries, the format is <c>yyyy-MM</c>.</para>
-            /// <para>For daily queries, the format is <c>yyyy-MM-dd</c>.</para>
+            /// <para>The start time. The format is <c>yyyy-MM</c> for monthly queries and <c>yyyy-MM-dd</c> for daily queries.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-01</para>

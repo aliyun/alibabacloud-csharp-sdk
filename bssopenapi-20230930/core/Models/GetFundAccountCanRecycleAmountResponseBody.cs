@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             /// <para>The name of the reclaimable account.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Yun\&quot;s account</para>
+            /// <para>Yun&quot;s account</para>
             /// </summary>
             [NameInMap("FundAccountName")]
             [Validation(Required=false)]

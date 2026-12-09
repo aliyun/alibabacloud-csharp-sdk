@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string ErrorCode { get; set; }
 
             /// <summary>
-            /// <para>The invoicing entity.</para>
+            /// <para>The invoice issuer.</para>
             /// 
             /// <b>Example:</b>
             /// <para>ALIYUN_SERVICE</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             /// <para>The error message.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Not invoiceable</para>
+            /// <para>Cannot be invoiced</para>
             /// </summary>
             [NameInMap("Message")]
             [Validation(Required=false)]
@@ -69,7 +69,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         }
 
         /// <summary>
-        /// <para>The metadata of the response structure.</para>
+        /// <para>The response structure metadata.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>

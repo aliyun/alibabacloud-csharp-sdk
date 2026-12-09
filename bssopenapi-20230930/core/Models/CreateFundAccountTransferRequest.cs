@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
 {
     public class CreateFundAccountTransferRequest : TeaModel {
         /// <summary>
-        /// <para>The transfer amount.</para>
+        /// <para>The transfer amount. The value must be greater than 0.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

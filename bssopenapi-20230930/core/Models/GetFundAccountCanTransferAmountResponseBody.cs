@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         /// <para>The fund account name.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Yun\&quot;s account</para>
+        /// <para>Yun&quot;s account</para>
         /// </summary>
         [NameInMap("FundAccountName")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
 {
     public class CreateFundAccountPayRelationShrinkRequest : TeaModel {
         /// <summary>
-        /// <para>List of enterprises and accounts.</para>
+        /// <para>The list of enterprises and accounts.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("EcIdAccountIds")]
@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string EcIdAccountIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>Fund account ID.</para>
+        /// <para>The fund account ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -29,7 +29,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string FundAccountId { get; set; }
 
         /// <summary>
-        /// <para>Primary marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</para>
+        /// <para>The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2684201000001</para>

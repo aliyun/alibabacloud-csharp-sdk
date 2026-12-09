@@ -12,8 +12,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         /// <summary>
         /// <para>Specifies the invoice amount. Two decimal places are supported.</para>
         /// <list type="bullet">
-        /// <item><description>If left empty, the invoice is issued for the total invoiceable amount of all invoice candidate IDs.</description></item>
-        /// <item><description>If specified, the invoice is issued for the specified amount. The specified amount cannot exceed the total invoiceable amount of all invoice candidate IDs.</description></item>
+        /// <item><description>If you do not specify this parameter, the invoice is issued for the total invoiceable amount of all invoiceCandidateIds.</description></item>
+        /// <item><description>If you specify this parameter, the invoice is issued for the specified amount. The specified amount cannot exceed the total invoiceable amount of all invoiceCandidateIds.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -39,11 +39,11 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string InvoiceCandidateIdsShrink { get; set; }
 
         /// <summary>
-        /// <para>The invoicing mode. Valid values:</para>
+        /// <para>The invoice mode. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>0: Independent invoicing. The consumption of multiple accounts under an enterprise is invoiced independently for each account.</description></item>
-        /// <item><description>1: Consolidated invoicing. The consumption of multiple accounts under an enterprise is consolidated and invoiced based on the invoicing entity.
-        /// If only one account is specified in the AccountIds request parameter, independent invoicing is applied.</description></item>
+        /// <item><description>1: Consolidated invoicing. The consumption of multiple accounts under an enterprise is invoiced in a consolidated manner based on the invoicing entity.
+        /// If only one account is specified in the AccountIds parameter, independent invoicing is used.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -58,17 +58,14 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         /// <para>The invoice remark.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>Remark information</para>
+        /// <para>Remark</para>
         /// </summary>
         [NameInMap("InvoiceRemark")]
         [Validation(Required=false)]
         public string InvoiceRemark { get; set; }
 
         /// <summary>
-        /// <para>The invoice title ID.</para>
-        /// <list type="bullet">
-        /// <item><description>The ID returned by the ListInvoiceTitle operation for the current logon account.</description></item>
-        /// </list>
+        /// <para>The invoice title ID. You can obtain the ID by calling the ListInvoiceTitle operation for the current logon account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -90,7 +87,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public int? InvoiceType { get; set; }
 
         /// <summary>
-        /// <para>The level-1 marketplace ID. If this parameter is left empty, the marketplace ID of the current user is used by default.</para>
+        /// <para>The level-1 sales site ID. If this parameter is left empty, the site ID of the current user is used by default.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2684201000001</para>

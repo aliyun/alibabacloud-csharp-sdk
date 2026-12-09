@@ -133,6 +133,9 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
 
         /// <summary>
         /// <para>The token used to start the next query. If this parameter is left empty, no more pages exist.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("NextToken")]
         [Validation(Required=false)]
