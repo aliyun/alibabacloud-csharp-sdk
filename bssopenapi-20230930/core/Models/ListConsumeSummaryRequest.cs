@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string FilterField { get; set; }
 
             /// <summary>
-            /// <para>The operator. Default value: <c>IN</c>. <c>IN</c> indicates inclusion or exact match, <c>NOT</c> indicates exclusion, and <c>PREFIX</c> indicates prefix match. For the specific support scope, see &quot;Common filtering&quot; in the supplementary description of request parameters.</para>
+            /// <para>The operator. Default value: <c>IN</c>. <c>IN</c> indicates inclusion or exact match. <c>NOT</c> indicates exclusion. <c>PREFIX</c> indicates prefix match. For the specific support scope, see &quot;Common filtering&quot; in the supplementary description of request parameters.</para>
             /// 
             /// <b>Example:</b>
             /// <para>IN</para>
@@ -52,13 +52,11 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         }
 
         /// <summary>
-        /// <para>The aggregation dimension. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><c>BILLING_ITEM</c>: Aggregates data by billing item. This is the default value.</description></item>
-        /// <item><description><c>RESOURCE</c>: Aggregates data by resource.</description></item>
-        /// <item><description><c>PRODUCT</c>: Aggregates data by product.</description></item>
-        /// <item><description><c>ACCOUNT</c>: Aggregates data by account.</description></item>
-        /// </list>
+        /// <para>The summary dimension. Valid values:</para>
+        /// <para><c>BILLING_ITEM</c>: Summarizes by billing item. This is the default value.</para>
+        /// <para><c>RESOURCE</c>: Summarizes by resource.</para>
+        /// <para><c>PRODUCT</c>: Summarizes by product.</para>
+        /// <para><c>ACCOUNT</c>: Summarizes by account.</para>
         /// 
         /// <b>Example:</b>
         /// <para>BILLING_ITEM</para>
@@ -68,7 +66,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public string DimensionType { get; set; }
 
         /// <summary>
-        /// <para>The query scope for enterprises and accounts. If this parameter is not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request, and the actual scope is limited by permissions.</para>
+        /// <para>The query scope for enterprises and accounts. If not specified, the default billing scope of the current calling account is used. You can specify only one enterprise object in a single request. The actual scope is limited by permissions.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;EcId&quot;:&quot;123456&quot;,&quot;AccountIds&quot;:[1234567890123456]}]</para>
@@ -100,7 +98,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         }
 
         /// <summary>
-        /// <para>The maximum number of records expected to be returned for a single query. We recommend that you explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</para>
+        /// <para>The maximum number of records expected to be returned in a single query. Explicitly pass a positive integer. Keep this value unchanged during pagination. The actual number of returned records may be less than this value.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>
@@ -110,7 +108,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public int? MaxResults { get; set; }
 
         /// <summary>
-        /// <para>The token for the next page query. Do not specify this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</para>
+        /// <para>The token for the next page query. Omit this parameter for the first query. For subsequent queries, pass the value returned in the previous response.</para>
         /// 
         /// <b>Example:</b>
         /// <para>example-next-token</para>
@@ -130,7 +128,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
         public ListConsumeSummaryRequestPeriod Period { get; set; }
         public class ListConsumeSummaryRequestPeriod : TeaModel {
             /// <summary>
-            /// <para>The end time. For monthly queries, only one month is supported at a time. The value must be the same as the start month and formatted as <c>yyyy-MM</c>. For daily queries, this parameter is required and formatted as <c>yyyy-MM-dd</c>. The end date cannot be earlier than the start date, and both dates must be in the same month.</para>
+            /// <para>The end time. For a monthly query, only one month is supported at a time. The value must be the same as the start month and formatted as <c>yyyy-MM</c>.</para>
+            /// <para>For a daily query, this parameter is required and formatted as <c>yyyy-MM-dd</c>. It cannot be earlier than the start date, and the start and end dates must be in the same month.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-07</para>
@@ -140,11 +139,7 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string EndTime { get; set; }
 
             /// <summary>
-            /// <para>The time granularity. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><c>MONTHLY</c>: Aggregates data by month.</description></item>
-            /// <item><description><c>DAILY</c>: Aggregates data by day.</description></item>
-            /// </list>
+            /// <para>The time granularity. Valid values: <c>MONTHLY</c>: Summarizes by month. <c>DAILY</c>: Summarizes by day.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DAILY</para>
@@ -154,7 +149,8 @@ namespace AlibabaCloud.SDK.BssOpenApi20230930.Models
             public string Granularity { get; set; }
 
             /// <summary>
-            /// <para>The start time. The format is <c>yyyy-MM</c> for monthly queries and <c>yyyy-MM-dd</c> for daily queries.</para>
+            /// <para>The start time. Format for monthly query: <c>yyyy-MM</c>.</para>
+            /// <para>Format for daily query: <c>yyyy-MM-dd</c>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2026-10-01</para>
