@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetRLLogContextResponseBody : TeaModel {
         /// <summary>
-        /// <para>The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor. In this case, Lines contains all lines in the window.</para>
+        /// <para>The index of the anchor line in Lines. This value is empty if the fallback path does not match the anchor line, and Lines contains all lines in the window.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<RLLogContextLine> Lines { get; set; }
 
         /// <summary>
-        /// <para>The log locating mode. Valid values: agent_collect_time for the exact path, and raw_time_cluster for the fallback path.</para>
+        /// <para>The log location mode, which can be agent_collect_time for the exact path or raw_time_cluster for the fallback path.</para>
         /// 
         /// <b>Example:</b>
         /// <para>agent_collect_time</para>

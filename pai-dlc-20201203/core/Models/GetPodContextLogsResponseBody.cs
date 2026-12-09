@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The list of DLC job logs returned by the query.</para>
+        /// <para>The list of DLC job logs returned in this query.</para>
         /// </summary>
         [NameInMap("Logs")]
         [Validation(Required=false)]
         public List<LogInfo> Logs { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task node to which the log entry belongs.</para>
+        /// <para>The ID of the task node to which the log to be queried belongs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlcxxxxxx-master-0</para>

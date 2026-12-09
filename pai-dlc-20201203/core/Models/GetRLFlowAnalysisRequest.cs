@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetRLFlowAnalysisRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query window in UTC RFC3339 format. Default value: now.</para>
+        /// <para>The end time of the query window in UTC RFC 3339 format. Default value: now.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-07T00:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query window in UTC RFC3339 format. Default value: EndTime-7d.</para>
+        /// <para>The start time of the query window in UTC RFC 3339 format. Default value: EndTime-7d.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-04T00:00:00Z</para>

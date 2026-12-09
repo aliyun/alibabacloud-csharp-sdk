@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class ListRLTrajectoriesRequest : TeaModel {
         /// <summary>
-        /// <para>The end time of the query window in UTC RFC3339 format. Default value: now.</para>
+        /// <para>The end time of the query window in UTC RFC3339 format. Default value: the current time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-07T00:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The page number, starting from 1. This parameter must be provided together with PageSize. If neither is provided, the default values PageNumber=1 and PageSize=10 are used.</para>
+        /// <para>The page number. Pages start from 1. This parameter must be specified together with PageSize. If neither is specified, the default values PageNumber=1 and PageSize=10 are used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page. Maximum value: 1000. This parameter must be provided together with PageNumber. If neither is provided, the default value 10 is used.</para>
+        /// <para>The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither is specified, the default value 10 is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PromptUid { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query window in UTC RFC3339 format. Default value: EndTime-7d.</para>
+        /// <para>The start time of the query window in UTC RFC3339 format. Default value: EndTime minus 7 days.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-08-04T00:00:00Z</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLMetricSeries : TeaModel {
         /// <summary>
-        /// <para>生效聚合策略，即使未降采样也返回</para>
+        /// <para>The effective aggregation policy, returned even if no downsampling is applied.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Last</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Aggregation { get; set; }
 
         /// <summary>
-        /// <para>是否为满足点数上限进行了等宽步数分桶</para>
+        /// <para>Specifies whether equal-width step bucketing is applied to meet the maximum number of points.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? Downsampled { get; set; }
 
         /// <summary>
-        /// <para>本次查询的精确指标键</para>
+        /// <para>The exact metric key for the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>actor/ppo_kl</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>按步数升序排列的有限数据点或聚合桶，同一步数取最新源事件。没有有限点时返回 []，不返回 null</para>
+        /// <para>The finite data points or aggregation buckets sorted by step in ascending order. For the same step, the latest source event is used. Returns [] instead of null when no finite points are available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Step&quot;:1,&quot;GmtTime&quot;:&quot;2026-09-10T06:00:00Z&quot;,&quot;Value&quot;:0.012}]</para>

@@ -35,7 +35,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string DisplayName { get; set; }
 
         /// <summary>
-        /// <para>The hardware specifications of the public resource group. For a detailed list of specifications, see <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing</a>. &gt;Notice: Prices vary based on specifications.</para>
+        /// <para>The hardware specifications of the public resource group. For a detailed list of specifications, see <a href="https://help.aliyun.com/document_detail/171758.html">PAI-DLC billing</a>.&gt;Notice: Prices vary by specification.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ecs.c6.large</para>
@@ -58,7 +58,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <para>The resource group ID. This parameter is optional.</para>
         /// <list type="bullet">
         /// <item><description>If this parameter is left empty, the job is submitted to the public resource group.</description></item>
-        /// <item><description>If a resource quota is bound to the current workspace, you can specify the corresponding resource quota ID. For more information about how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</description></item>
+        /// <item><description>If a resource quota is attached to the current workspace, you can specify the corresponding resource quota ID here. For more information about how to query the resource quota ID, see <a href="https://help.aliyun.com/document_detail/2651299.html">Manage resource quotas</a>.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

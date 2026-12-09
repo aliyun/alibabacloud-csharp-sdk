@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetPodContextEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The list of context events retrieved in this query.</para>
+        /// <para>The list of context events returned by this query.</para>
         /// </summary>
         [NameInMap("Events")]
         [Validation(Required=false)]

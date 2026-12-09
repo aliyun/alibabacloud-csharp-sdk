@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLJobSettings : TeaModel {
         /// <summary>
-        /// <para>沿用 DLC 的高级设置键值约定；运行时值须为字符串且键不能为空，具体选项是否生效取决于运行环境支持。</para>
+        /// <para>The key-value conventions for advanced settings inherited from DLC. Runtime values must be strings and keys cannot be empty. Whether specific options take effect depends on the support of the runtime environment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;EnableDinD&quot;:&quot;true&quot;}</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public Dictionary<string, object> AdvancedSettings { get; set; }
 
         /// <summary>
-        /// <para>作业关联用户 ID，沿用 DLC 的受信调用方规则。</para>
+        /// <para>The ID of the user associated with the job, which follows the trusted caller rules of DLC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>166924</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string BusinessUserId { get; set; }
 
         /// <summary>
-        /// <para>调用方标识，与 DLC Settings.Caller 一致。</para>
+        /// <para>The caller identifier, which is consistent with DLC Settings.Caller.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pai-cli</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Caller { get; set; }
 
         /// <summary>
-        /// <para>沿用 DLC 的 RDMA 配置，是否生效取决于配额和运行环境。</para>
+        /// <para>The RDMA configuration inherited from DLC, where its effectiveness depends on the quota and runtime environment.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? EnableRDMA { get; set; }
 
         /// <summary>
-        /// <para>工作流 ID，与 DLC Settings.PipelineId 一致。</para>
+        /// <para>The workflow ID, which is consistent with DLC Settings.PipelineId.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pid-123456</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PipelineId { get; set; }
 
         /// <summary>
-        /// <para>DLC 作业标签，场景使用 rls.scene。</para>
+        /// <para>The DLC job tags, where the scenario uses rls.scene.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{&quot;rls.scene&quot;:&quot;code-rl&quot;}</para>

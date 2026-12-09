@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetJobPagedLogsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the containers that may be associated with the node.</para>
+        /// <para>The information about the containers that may be involved in the node.</para>
         /// </summary>
         [NameInMap("ContainerInfo")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Containers { get; set; }
 
         /// <summary>
-        /// <para>The end time of the log query. The time is in UTC.</para>
+        /// <para>The end time of the current log query. The time is in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-08-29T6:20:27Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The ID of the job.</para>
+        /// <para>The job ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlcxxxxxx</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The offset of the last log entry in this query.</para>
+        /// <para>The offset of the last log entry in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>109</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? LatestLogOffset { get; set; }
 
         /// <summary>
-        /// <para>The list of DLC job logs returned for this query.</para>
+        /// <para>The list of DLC job logs returned in this query.</para>
         /// </summary>
         [NameInMap("Logs")]
         [Validation(Required=false)]
         public List<LogInfo> Logs { get; set; }
 
         /// <summary>
-        /// <para>The number of logs returned for this query.</para>
+        /// <para>The number of log entries returned in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<string> Pods { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request, which is used for diagnostics and troubleshooting.</para>
+        /// <para>The request ID, which is used for diagnostics and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -115,7 +115,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The total number of aggregated logs that match this query.</para>
+        /// <para>The total number of aggregated log entries that match the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

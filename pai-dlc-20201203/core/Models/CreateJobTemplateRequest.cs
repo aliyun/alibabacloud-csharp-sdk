@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public Dictionary<string, object> Constraints { get; set; }
 
         /// <summary>
-        /// <para>The configuration content of the task template, including job configuration parameters, passed as a JSON string.</para>
+        /// <para>The configuration content of the task template, which includes job configuration parameters and is passed in JSON string format.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

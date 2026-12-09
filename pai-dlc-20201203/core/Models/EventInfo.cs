@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Content { get; set; }
 
         /// <summary>
-        /// <para>The ID of the event, which is used to obtain the related context.</para>
+        /// <para>The ID of the event, which is used to retrieve the related context.</para>
         /// 
         /// <b>Example:</b>
         /// <para>event-example-001</para>

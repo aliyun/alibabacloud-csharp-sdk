@@ -43,7 +43,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public RLProgressEval Eval { get; set; }
 
         /// <summary>
-        /// <para>The fatal errors. A maximum of 5 errors are included, and sandbox business noise is excluded.</para>
+        /// <para>The fatal errors. Up to 5 errors are included, and sandbox business noise is excluded.</para>
         /// </summary>
         [NameInMap("Fatal")]
         [Validation(Required=false)]
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? Found { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether no fatal errors are found. The value is true if Fatal is empty.</para>
+        /// <para>Indicates whether no fatal errors are found. If Fatal is empty, the value is true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -140,7 +140,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? ServerNow { get; set; }
 
         /// <summary>
-        /// <para>The soft alerts for slow inference. A maximum of 20 details are included.</para>
+        /// <para>The soft alerts for slow inference. Up to 20 details are included.</para>
         /// 
         /// <b>if can be null:</b>
         /// <c>true</c>
@@ -163,7 +163,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public RLProgressStages Stages { get; set; }
 
         /// <summary>
-        /// <para>The step progress. Pace is calculated based on the difference between two adjacent Step markers. ETA = (Total - Current) × Pace.</para>
+        /// <para>The step progress. Pace is calculated based on the difference between two adjacent step markers. ETA = (Total - Current) × Pace.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -186,7 +186,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public double? Throughput { get; set; }
 
         /// <summary>
-        /// <para>The training mode. Valid values: disagg (decoupled training and inference), colocate (integrated training and inference), or an empty string (unrecognized).</para>
+        /// <para>The training mode. Valid values: disagg (decoupled training and inference), colocate (co-located training and inference), or an empty string (unrecognized).</para>
         /// 
         /// <b>Example:</b>
         /// <para>disagg</para>

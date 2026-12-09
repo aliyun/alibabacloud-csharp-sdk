@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class UpdateJobRequest : TeaModel {
         /// <summary>
-        /// <para>The visibility of the job. The visibility can only be expanded, not reduced. Valid values:</para>
+        /// <para>The visibility of the job. You can only increase the visibility scope, but cannot decrease it. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>PUBLIC: The job is visible to all users in the workspace.</description></item>
         /// </list>
@@ -33,6 +33,13 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Description { get; set; }
 
         /// <summary>
+        /// <para>The hot replacement configuration.</para>
+        /// </summary>
+        [NameInMap("HotReplaceSpec")]
+        [Validation(Required=false)]
+        public HotReplaceSpec HotReplaceSpec { get; set; }
+
+        /// <summary>
         /// <para>The job specifications.</para>
         /// </summary>
         [NameInMap("JobSpecs")]
@@ -42,8 +49,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         /// <summary>
         /// <para>The priority of the job. Valid values: 1 to 9.</para>
         /// <list type="bullet">
-        /// <item><description>1: The lowest priority.</description></item>
-        /// <item><description>9: The highest priority.</description></item>
+        /// <item><description>1: lowest priority.</description></item>
+        /// <item><description>9: highest priority.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

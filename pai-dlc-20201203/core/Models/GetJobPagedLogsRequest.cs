@@ -20,7 +20,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Containers { get; set; }
 
         /// <summary>
-        /// <para>The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.</para>
+        /// <para>The end time of the time range for the query. The system queries logs within the [StartTime, EndTime) time range. The time must be in UTC.
+        /// If the job is running, the default value is the current time. If the job is completed or stopped, the default value is the end time of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-08-29T6:20:27Z</para>
@@ -30,7 +31,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific threshold are truncated in the returned logs. If this parameter is set to true, no returned logs are truncated, but the logs may be returned early.</para>
+        /// <para>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no logs are truncated, but the logs may be returned in advance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -40,7 +41,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? IgnoreTruncate { get; set; }
 
         /// <summary>
-        /// <para>The keyword for search. If this parameter is not empty, only logs that contain the keyword are returned. Default value: empty. If this parameter is left empty, all logs are returned. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View job logs</a>.</para>
+        /// <para>The keyword used for search. If this parameter is not empty, only logs that contain the keyword are returned. The default value is empty, which means all logs are retrieved. For more information about search rules, see <a href="https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si">View node logs</a>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Error</para>
@@ -50,7 +51,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string KeyWords { get; set; }
 
         /// <summary>
-        /// <para>The maximum number of logs to return for paging in a paged query. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. The recommended value is 100.</para>
+        /// <para>The number of log entries to return for paging in a paged query of logs. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. The recommended value is 100.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -60,7 +61,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? MaxLines { get; set; }
 
         /// <summary>
-        /// <para>The offset for paging in a paged query of logs. The starting value is 0. Default value: 0.</para>
+        /// <para>The bias for paging in a paged query of logs. The starting value is 0. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -70,7 +71,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? Offset { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the job pods to be aggregated. Separate multiple pod IDs with commas (,). Default value: empty. If this parameter is left empty, the aggregated logs of all nodes are returned.</para>
+        /// <para>The IDs of the pods whose logs are to be aggregated. Separate multiple pod IDs with commas (,). If this parameter is left empty, the aggregated logs of all nodes are returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlcxxxxxxx-master-0,dlcxxxxxxx-worker-0</para>
@@ -80,7 +81,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Pods { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in normal order.</para>
+        /// <para>Specifies whether to search logs in reverse order. If this parameter is set to true, the system searches for logs with an offset less than the specified value and returns the logs in reverse chronological order. If this parameter is set to false, the logs are returned in normal chronological order.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -105,7 +106,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Source { get; set; }
 
         /// <summary>
-        /// <para>The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If this parameter is left empty, the default value is the start time of the job.</para>
+        /// <para>The start time of the time range for the query. The system queries logs within the [StartTime, EndTime) time range. The time must be in UTC.
+        /// If this parameter is left empty, the default value is the start time of the job.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2023-08-29T4:20:27Z</para>

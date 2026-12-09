@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<RLFlowFunnelStage> Funnel { get; set; }
 
         /// <summary>
-        /// <para>The count of in-flight trajectories by milestone, sorted in descending order of Count.</para>
+        /// <para>The count of in-flight trajectories by milestone, sorted by Count in descending order.</para>
         /// </summary>
         [NameInMap("InflightByMilestone")]
         [Validation(Required=false)]
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? MegaStepOffset { get; set; }
 
         /// <summary>
-        /// <para>The server observation time in milliseconds, calculated as min(EndTime, now). This value serves as the baseline for calculating in-flight idle time.</para>
+        /// <para>The server observation time in milliseconds, calculated as min(EndTime, now). This is the baseline for calculating in-flight idle time.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1787475397000</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public RLFlowSankey Sankey { get; set; }
 
         /// <summary>
-        /// <para>The time source for steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.</para>
+        /// <para>The time source of steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.</para>
         /// 
         /// <b>Example:</b>
         /// <para>progress</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public List<RLFlowStep> Steps { get; set; }
 
         /// <summary>
-        /// <para>The top 100 in-flight stuck points, sorted in descending order of IdleSec.</para>
+        /// <para>The top 100 in-flight stuck points, sorted by IdleSec in descending order.</para>
         /// </summary>
         [NameInMap("Stuck")]
         [Validation(Required=false)]

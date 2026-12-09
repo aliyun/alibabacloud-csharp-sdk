@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The effective page number. If pagination parameters are not provided, the default value 1 is used.</para>
+        /// <para>The effective page number. If pagination parameters are not specified, the default value 1 is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The effective number of entries per page. If pagination parameters are not provided, the default value 10 is used.</para>
+        /// <para>The effective number of entries per page. If pagination parameters are not specified, the default value 10 is used.</para>
         /// 
         /// <b>Example:</b>
         /// <para>10</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of trajectories under this UID before pagination. This is an exact value, and represents a lower bound only when Truncated is true.</para>
+        /// <para>The total number of trajectories under the UID before pagination. This is an exact value, unless Truncated is true, in which case it represents a lower bound.</para>
         /// 
         /// <b>Example:</b>
         /// <para>16</para>

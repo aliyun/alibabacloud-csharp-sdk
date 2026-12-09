@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? ForwardLines { get; set; }
 
         /// <summary>
-        /// <para>The ID of the log entry.</para>
+        /// <para>The ID of the log.</para>
         /// 
         /// <b>Example:</b>
         /// <para>4|xxxxxx|x|x%xxxxxx-x</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Id { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.</para>
+        /// <para>Specifies whether to truncate logs. If IgnoreTruncate is set to false, a single log entry that exceeds a specific threshold is truncated in the response. If IgnoreTruncate is set to true, no log entries are truncated, but the logs may be returned early.</para>
         /// </summary>
         [NameInMap("IgnoreTruncate")]
         [Validation(Required=false)]

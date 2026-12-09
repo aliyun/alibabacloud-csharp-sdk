@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLMetricScalar : TeaModel {
         /// <summary>
-        /// <para>该标量的源事件时间，UTC RFC3339，秒精度</para>
+        /// <para>The source event time of this scalar in UTC RFC3339 format with second precision.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2026-09-10T06:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtTime { get; set; }
 
         /// <summary>
-        /// <para>精确且区分大小写的原生指标键</para>
+        /// <para>The exact and case-sensitive native metric key.</para>
         /// 
         /// <b>Example:</b>
         /// <para>actor/ppo_kl</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string MetricName { get; set; }
 
         /// <summary>
-        /// <para>该指标在生效日志窗口内最高已观测步数，0 有效；稀疏指标的步数可以不同</para>
+        /// <para>The highest observed step for this metric within the effective log window, where 0 is valid. Steps for sparse metrics may vary.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? Step { get; set; }
 
         /// <summary>
-        /// <para>最新已观测值；空值或非有限值为 null，不回退到较早有限值，也不填 0。完整读取时为 Available，空值本身不产生原因码；查询受限或记录损坏时仍为 Partial</para>
+        /// <para>The latest observed value. Null or non-finite values are null, without falling back to earlier finite values or defaulting to 0. The status is Available for complete reads, and a null value itself does not generate a reason code. The status remains Partial when the query is restricted or the record is corrupted.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0.012</para>

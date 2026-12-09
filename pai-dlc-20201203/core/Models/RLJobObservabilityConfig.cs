@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class RLJobObservabilityConfig : TeaModel {
         /// <summary>
-        /// <para>是否开启 Ray Dashboard 入口。Ray 后端缺省 true，Monarch 后端缺省 false；Monarch 不接受 true</para>
+        /// <para>Specifies whether to enable the Ray Dashboard entry point. The default value is true for the Ray backend and false for the Monarch backend. Monarch does not accept true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? RayDashboardEnabled { get; set; }
 
         /// <summary>
-        /// <para>是否启用训练观测数据采集，默认 true。</para>
+        /// <para>Specifies whether training observability data collection is enabled. Default value: true.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

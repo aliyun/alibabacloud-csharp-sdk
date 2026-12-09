@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? TotalCount { get; set; }
 
         /// <summary>
-        /// <para>The raw rows of sgl-metric for each turn. The schema is dynamic and retains the Logstore column names. JSON strings are parsed back into objects, and system fields with the __ prefix are excluded.</para>
+        /// <para>The raw sgl-metric rows for each turn. The schema is dynamic and retains Logstore column names. JSON strings are parsed back into objects, and system fields with the __ prefix are excluded.</para>
         /// </summary>
         [NameInMap("Turns")]
         [Validation(Required=false)]

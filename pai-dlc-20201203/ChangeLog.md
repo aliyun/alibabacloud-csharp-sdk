@@ -1,3 +1,8 @@
+2026-12-09 Version: 1.15.1
+- Update API GetJob: add response parameters Body.UpdateJobContext.
+- Update API UpdateJob: add request parameters body.HotReplaceSpec.
+
+
 2026-12-01 Version: 1.15.0
 - Support API GetJobPagedEvents.
 - Support API GetJobPagedLogs.

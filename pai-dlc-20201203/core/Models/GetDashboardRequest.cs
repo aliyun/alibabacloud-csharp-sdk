@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetDashboardRequest : TeaModel {
         /// <summary>
-        /// <para>Specifies whether the link is a shared link. If it is, the token parameter is also required.</para>
+        /// <para>Specifies whether the link is shared. If true, the token parameter is currently required.</para>
         /// 
         /// <b>Example:</b>
         /// <para>false</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? IsShared { get; set; }
 
         /// <summary>
-        /// <para>The token obtained from the GetToken operation.</para>
+        /// <para>The token obtained from GetToken.</para>
         /// 
         /// <b>Example:</b>
         /// <para>some_token_value</para>

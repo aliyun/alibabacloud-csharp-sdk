@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetPodPagedEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The end time of the event query. The time is in UTC.</para>
+        /// <para>The end time of this event query. The time is in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-08T18:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The list of job events returned in this query.</para>
+        /// <para>The job events returned in this query.</para>
         /// </summary>
         [NameInMap("Events")]
         [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PodId { get; set; }
 
         /// <summary>
-        /// <para>The list of pod UIDs in the request.</para>
+        /// <para>The UIDs of the requested pods.</para>
         /// </summary>
         [NameInMap("PodUids")]
         [Validation(Required=false)]
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? Reverse { get; set; }
 
         /// <summary>
-        /// <para>The start time of the event query. The time is in UTC.</para>
+        /// <para>The start time of this event query. The time is in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-08T16:00:00Z</para>

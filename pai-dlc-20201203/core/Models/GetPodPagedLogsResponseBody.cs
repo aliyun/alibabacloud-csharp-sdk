@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string Container { get; set; }
 
         /// <summary>
-        /// <para>The information about containers that may be involved in the node.</para>
+        /// <para>The information about the containers that may be associated with the node.</para>
         /// </summary>
         [NameInMap("ContainerInfo")]
         [Validation(Required=false)]
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? LatestLogOffset { get; set; }
 
         /// <summary>
-        /// <para>The list of DLC job logs returned in this query.</para>
+        /// <para>The list of DLC job logs returned in the current query.</para>
         /// </summary>
         [NameInMap("Logs")]
         [Validation(Required=false)]
         public List<LogInfo> Logs { get; set; }
 
         /// <summary>
-        /// <para>The number of log lines returned in the current query.</para>
+        /// <para>The number of log entries returned in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? MaxLines { get; set; }
 
         /// <summary>
-        /// <para>The ID of the task node to which the queried logs belong.</para>
+        /// <para>The ID of the task node that contains the logs to query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>dlcxxxxxx-master-0</para>
@@ -84,14 +84,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string PodId { get; set; }
 
         /// <summary>
-        /// <para>The list of requested pod UIDs.</para>
+        /// <para>The UIDs of the requested pods.</para>
         /// </summary>
         [NameInMap("PodUids")]
         [Validation(Required=false)]
         public List<string> PodUids { get; set; }
 
         /// <summary>
-        /// <para>The request ID, which is used for diagnostics and troubleshooting.</para>
+        /// <para>The request ID used for diagnostics and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the logs are sorted in descending order. Valid values:</para>
+        /// <para>Indicates whether the logs are sorted in descending order. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>true</b>: The logs are sorted in descending order.</description></item>
         /// <item><description><b>false</b>: The logs are sorted in ascending order.</description></item>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The total number of aggregated logs in the current query.</para>
+        /// <para>The total number of aggregated log entries in the current query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

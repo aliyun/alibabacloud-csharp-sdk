@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class GetJobPagedEventsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The end time of the current event query. The time is in UTC.</para>
+        /// <para>The end time of the event query. The time is in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-08T18:00:00Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The task events returned in the current query.</para>
+        /// <para>The list of job events returned in this query.</para>
         /// </summary>
         [NameInMap("Events")]
         [Validation(Required=false)]
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string JobId { get; set; }
 
         /// <summary>
-        /// <para>The offset of the last event in the current query.</para>
+        /// <para>The offset of the last event in this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>109</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? LatestEventOffest { get; set; }
 
         /// <summary>
-        /// <para>The number of events returned in the current query.</para>
+        /// <para>The number of events returned in this query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -57,14 +57,14 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public int? MaxLines { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the requested pods.</para>
+        /// <para>The list of requested pod IDs.</para>
         /// </summary>
         [NameInMap("Pods")]
         [Validation(Required=false)]
         public List<string> Pods { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request. You can use the ID for troubleshooting and diagnostics.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E</para>
@@ -74,10 +74,10 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether the events are sorted in descending order. Valid values:</para>
+        /// <para>Specifies whether to sort events in descending order. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b>: The events are sorted in descending order.</description></item>
-        /// <item><description><b>false</b>: The events are sorted in ascending order.</description></item>
+        /// <item><description><b>true</b>: Sorts events in descending order.</description></item>
+        /// <item><description><b>false</b>: Sorts events in ascending order.</description></item>
         /// </list>
         /// </summary>
         [NameInMap("Reverse")]
@@ -85,7 +85,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public bool? Reverse { get; set; }
 
         /// <summary>
-        /// <para>The start time of the current event query. The time is in UTC.</para>
+        /// <para>The start time of the event query. The time is in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2020-11-08T16:00:00Z</para>
@@ -95,7 +95,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The total number of events that match the current query.</para>
+        /// <para>The total number of events that match the query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1000</para>

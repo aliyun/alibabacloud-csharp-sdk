@@ -10,6 +10,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
 {
     public class AgentSandboxInfo : TeaModel {
         /// <summary>
+        /// <para>The number of CPU cores. This value is null if not collected.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2</para>
         /// 
@@ -21,6 +23,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? CPUCount { get; set; }
 
         /// <summary>
+        /// <para>The collection time in UTC RFC3339 format.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>2026-10-30T06:00:00.500Z</para>
         /// </summary>
@@ -29,6 +33,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string CollectedAt { get; set; }
 
         /// <summary>
+        /// <para>The total disk capacity in bytes. This value is null if not collected.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>21474836480</para>
         /// 
@@ -40,6 +46,8 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public long? DiskTotal { get; set; }
 
         /// <summary>
+        /// <para>The memory size in MB. This value is null if not collected.</para>
+        /// 
         /// <b>Example:</b>
         /// <para>4096</para>
         /// 

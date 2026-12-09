@@ -52,7 +52,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string GmtModifyTime { get; set; }
 
         /// <summary>
-        /// <para>The last time a task was successfully created by using this template. This field is not returned if the template has not been used.</para>
+        /// <para>The time when the template was last used.</para>
         /// <para>Use the UTC time format: yyyy-MM-ddTHH:mmZ</para>
         /// 
         /// <b>Example:</b>
@@ -63,7 +63,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string LastUsedTime { get; set; }
 
         /// <summary>
-        /// <para>The user-defined key-value pair metadata.</para>
+        /// <para>The custom key-value pair metadata defined by the user.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{}</para>
@@ -83,7 +83,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string ModifiedBy { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request, which is used for troubleshooting and diagnostics.</para>
+        /// <para>The ID of the request, which is used for diagnostics and troubleshooting.</para>
         /// 
         /// <b>Example:</b>
         /// <para>473469C7-AA6F-4DC5-B3DB-A3DC0DE3****</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string TenantId { get; set; }
 
         /// <summary>
-        /// <para>The total number of versions. If you query a single version, 1 is returned. If you query all versions, the actual total number is returned.</para>
+        /// <para>The total number of versions. If a single version is queried, 1 is returned. If all versions are queried, the actual total number is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Pai_dlc20201203.Models
         public string UserId { get; set; }
 
         /// <summary>
-        /// <para>The list of template version details. If you query a single version, one element is returned. If you query all versions, all elements are returned.</para>
+        /// <para>The list of template version details. When a single version is queried, one element is returned. When all versions are queried, all elements are returned.</para>
         /// </summary>
         [NameInMap("Versions")]
         [Validation(Required=false)]
