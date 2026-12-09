@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in your account.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The IP address from which the query was initiated.</para>
+        /// <para>The IP address from which the query is initiated.</para>
         /// 
         /// <b>Example:</b>
         /// <para>192.168.XX.XX</para>
@@ -34,15 +34,13 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Host { get; set; }
 
         /// <summary>
-        /// <para>The order in which to sort the tasks by field. Specify the value in the JSON format. Example: <c>[{&quot;Field&quot;:&quot;CreateTime&quot;, &quot;Type&quot;:&quot;desc&quot;}]</c>.</para>
+        /// <para>Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: <c>[{&quot;Field&quot;:&quot;CreateTime&quot;, &quot;Type&quot;:&quot;desc&quot;}]</c></para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para><c>Field</c> specifies the field that is used to sort the tasks. Valid values of Field: <c>State</c>, <c>CreateTime</c>, <c>DBName</c>, <c>ProcessID</c>, <c>UpdateTime</c>, <c>JobName</c>, and <c>ProcessRows</c>.</para>
-        /// </description></item>
-        /// <item><description><para><c>Type</c> specifies the sort order. Valid values of Type: <c>Desc</c> and <c>Asc</c>. The values are case-insensitive.</para>
-        /// </description></item>
+        /// <item><description><c>Field</c>: the name of the field to sort by. Valid fields: <c>State</c>, <c>CreateTime</c>, <c>DBName</c>, <c>ProcessID</c>, <c>UpdateTime</c>, <c>JobName</c>, and <c>ProcessRows</c>.</description></item>
+        /// <item><description><c>Type</c>: the sort order. Valid values: <c>Desc</c> (descending order) and <c>Asc</c> (ascending order). The value is case-insensitive.</description></item>
         /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Field&quot;:&quot;StartTime&quot;, &quot;Type&quot;: &quot;desc&quot; }]</para>
@@ -64,9 +62,15 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The number of entries per page. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>30 (default)</description></item>
-        /// <item><description>50</description></item>
-        /// <item><description>100</description></item>
+        /// <item><description>30 (default).</description></item>
+        /// <item><description><ol start="50">
+        /// <item><description></description></item>
+        /// </ol>
+        /// </description></item>
+        /// <item><description><ol start="100">
+        /// <item><description></description></item>
+        /// </ol>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -77,9 +81,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The query ID.</para>
+        /// <para>The task ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/190092.html">DescribeProcessList</a> operation to query the IDs of queries that are being executed.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/190092.html">DescribeProcessList</a> operation to query the task ID of the target SQL query.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -91,9 +95,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ProcessId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the cluster.</para>
+        /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -104,7 +108,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of a stage in the query that is specified by the <c>ProcessId</c> parameter.</para>
+        /// <para>The ID of a stage in the query that corresponds to the specified ProcessId.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -115,11 +119,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string StageId { get; set; }
 
         /// <summary>
-        /// <para>The state of the asynchronous import or export task to be queried. Valid values:</para>
+        /// <para>The status of the asynchronous import or export task to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>RUNNING</b></description></item>
-        /// <item><description><b>FINISHED</b></description></item>
-        /// <item><description><b>FAILED</b></description></item>
+        /// <item><description><b>RUNNING</b>: The task is running.</description></item>
+        /// <item><description><b>FINISHED</b>: The task is successful.</description></item>
+        /// <item><description><b>FAILED</b>: The task failed.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

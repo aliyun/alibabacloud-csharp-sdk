@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeHistoryEventsStatResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried events.</para>
+        /// <para>The list of events.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
@@ -19,10 +19,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <summary>
             /// <para>The system event category. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Exception</description></item>
-            /// <item><description>Optimize</description></item>
-            /// <item><description>Notification</description></item>
-            /// <item><description>Maintenance</description></item>
+            /// <item><description>Exception: Exception events.</description></item>
+            /// <item><description>Optimize: Optimization events.</description></item>
+            /// <item><description>Notification: Notification events.</description></item>
+            /// <item><description>Maintenance: Scheduled O&amp;M events.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -33,7 +33,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string EventCategory { get; set; }
 
             /// <summary>
-            /// <para>The total number of entries returned.</para>
+            /// <para>The total number of records.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>

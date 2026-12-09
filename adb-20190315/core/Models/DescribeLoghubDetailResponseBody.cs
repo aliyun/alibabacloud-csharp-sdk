@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeLoghubDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried log collection information.</para>
+        /// <para>The log collection information.</para>
         /// </summary>
         [NameInMap("LoghubInfo")]
         [Validation(Required=false)]
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The database type.</para>
+            /// <para>The instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rds</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBType { get; set; }
 
             /// <summary>
-            /// <para>The name of the log shipping job.</para>
+            /// <para>The delivery name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>hub-pay-callback-ykt</para>
@@ -47,10 +47,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DeliverName { get; set; }
 
             /// <summary>
-            /// <para>The log shipping time.</para>
+            /// <para>The delivery time.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2024-12-06\&quot;T\&quot;10:15\&quot;Z\&quot;</para>
+            /// <para>2024-12-06&quot;T&quot;10:15&quot;Z&quot;</para>
             /// </summary>
             [NameInMap("DeliverTime")]
             [Validation(Required=false)]
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>The endpoint.</para>
+            /// <para>The domain name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>am-bp1p38m2c26s7hpk690650.ads.aliyuncs.com</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             }
 
             /// <summary>
-            /// <para>The name of the Logstore.</para>
+            /// <para>The name of the Simple Log Service Logstore.</para>
             /// 
             /// <b>Example:</b>
             /// <para>device_login</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string LogStoreName { get; set; }
 
             /// <summary>
-            /// <para>The name of the Simple Log Service project.</para>
+            /// <para>The name of the log project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-adb</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The name of the database.</para>
+            /// <para>The database name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cbd_bi</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SchemaName { get; set; }
 
             /// <summary>
-            /// <para>The name of the table.</para>
+            /// <para>The table name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test2</para>
@@ -157,7 +157,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string TableName { get; set; }
 
             /// <summary>
-            /// <para>The name of the database account.</para>
+            /// <para>The username.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>

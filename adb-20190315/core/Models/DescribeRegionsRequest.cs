@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// </remarks>
         /// 
         /// <b>Example:</b>
-        /// <para>cn-hangzhou</para>
+        /// <para>cn-shenzhen</para>
         /// </summary>
         [NameInMap("RegionId")]
         [Validation(Required=false)]

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class ModifyActiveOperationTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The O\&amp;M event IDs that are separated by commas (,).</para>
+        /// <para>The O&amp;M event IDs that are separated by commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

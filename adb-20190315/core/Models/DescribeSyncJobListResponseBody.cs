@@ -50,14 +50,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The queried synchronization jobs.</para>
+        /// <para>The list of synchronization jobs.</para>
         /// </summary>
         [NameInMap("SyncJobs")]
         [Validation(Required=false)]
         public List<DescribeSyncJobListResponseBodySyncJobs> SyncJobs { get; set; }
         public class DescribeSyncJobListResponseBodySyncJobs : TeaModel {
             /// <summary>
-            /// <para>The ID of the Spark job.</para>
+            /// <para>The ID of the synchronization job.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dts-xxxxx</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The description of the source instance or cluster.</para>
+            /// <para>The description of the source instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test</para>
@@ -87,10 +87,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SourceDBClusterDescription { get; set; }
 
             /// <summary>
-            /// <para>The ID of the source cluster. You can call the <a href="https://help.aliyun.com/document_detail/170879.html">DescribeDBClusters</a> operation to query backup set IDs.</para>
-            /// <remarks>
-            /// <para> If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.</para>
-            /// </remarks>
+            /// <para>The source instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>pc-t4n766v2llx852n81</para>
@@ -100,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SourceDBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The database type of the source instance or cluster.</para>
+            /// <para>The database type of the source instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>polardb</para>
@@ -110,7 +107,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SourceDBType { get; set; }
 
             /// <summary>
-            /// <para>The storage size of the source instance or cluster.</para>
+            /// <para>The source instance storage size.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -120,7 +117,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public int? SourceStorageSize { get; set; }
 
             /// <summary>
-            /// <para>The number of tables in the source instance or cluster.</para>
+            /// <para>The number of tables in the source instance.</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -142,7 +139,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>100</para>

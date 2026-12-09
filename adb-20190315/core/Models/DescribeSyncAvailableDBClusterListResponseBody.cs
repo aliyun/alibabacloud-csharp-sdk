@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The queried instances or clusters.</para>
+        /// <para>The list of available clusters.</para>
         /// </summary>
         [NameInMap("SyncAvailableDBClusters")]
         [Validation(Required=false)]
         public List<DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBClusters> SyncAvailableDBClusters { get; set; }
         public class DescribeSyncAvailableDBClusterListResponseBodySyncAvailableDBClusters : TeaModel {
             /// <summary>
-            /// <para>The description of the instance or cluster.</para>
+            /// <para>The description of the cluster.</para>
             /// 
             /// <b>Example:</b>
             /// <para>DB1</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBClusterDescription { get; set; }
 
             /// <summary>
-            /// <para>The instance or cluster ID.</para>
+            /// <para>The instance ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rm-bp1l3yh04y7us147n</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The database type of the instance or cluster.</para>
+            /// <para>The instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rds</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBType { get; set; }
 
             /// <summary>
-            /// <para>The storage size.</para>
+            /// <para>The storage space.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1000</para>

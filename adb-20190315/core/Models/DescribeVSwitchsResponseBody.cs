@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The queried vSwitches.</para>
+        /// <para>The details of the vSwitches.</para>
         /// </summary>
         [NameInMap("VSwitches")]
         [Validation(Required=false)]
         public DescribeVSwitchsResponseBodyVSwitches VSwitches { get; set; }
         public class DescribeVSwitchsResponseBodyVSwitches : TeaModel {
             /// <summary>
-            /// <para>The queried vSwitch.</para>
+            /// <para>The details of the vSwitches.</para>
             /// </summary>
             [NameInMap("VSwitch")]
             [Validation(Required=false)]
             public List<DescribeVSwitchsResponseBodyVSwitchesVSwitch> VSwitch { get; set; }
             public class DescribeVSwitchsResponseBodyVSwitchesVSwitch : TeaModel {
                 /// <summary>
-                /// <para>The ID of the Resource Access Management (RAM) user.</para>
+                /// <para>The user ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>195813423043****</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string AliUid { get; set; }
 
                 /// <summary>
-                /// <para>The ID of the user channel.</para>
+                /// <para>The user channel ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>26842</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string CidrBlock { get; set; }
 
                 /// <summary>
-                /// <para>The time when the vSwitch was created.</para>
+                /// <para>The creation time of the vSwitch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-01-18T12:43:57Z</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string GmtCreate { get; set; }
 
                 /// <summary>
-                /// <para>The time when the vSwitch was modified.</para>
+                /// <para>The update time of the vSwitch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2022-01-22T12:43:57Z</para>
@@ -84,7 +84,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string GmtModified { get; set; }
 
                 /// <summary>
-                /// <para>Indicates whether the vSwitch is the default vSwitch. Valid values: <b>true</b>: The vSwitch is the default vSwitch. <b>false</b>: The vSwitch is not the default vSwitch.</para>
+                /// <para>Indicates whether the vSwitch is the default vSwitch. Valid values:
+                /// <b>true</b>: The vSwitch is the default vSwitch.
+                /// <b>false</b>: The vSwitch is not the default vSwitch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -94,7 +96,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public bool? IsDefault { get; set; }
 
                 /// <summary>
-                /// <para>The zone ID of the vSwitch.</para>
+                /// <para>The zone ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou-k</para>
@@ -104,7 +106,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string IzNo { get; set; }
 
                 /// <summary>
-                /// <para>The region ID of the vSwitch.</para>
+                /// <para>The ID of the region to which the vSwitch belongs.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -114,7 +116,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string RegionNo { get; set; }
 
                 /// <summary>
-                /// <para>The state of the vSwitch. Valid values: <b>Pending</b>: the vSwitch is being configured. <b>Available</b>: the vSwitch is available.</para>
+                /// <para>The status of the vSwitch. Valid values:
+                /// <b>Pending</b>: Configuring.
+                /// <b>Available</b>: Available.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Available</para>
@@ -124,7 +128,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitch ID.</para>
+                /// <para>The ID of the vSwitch.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>vsw-25bcdxs7pv1****</para>

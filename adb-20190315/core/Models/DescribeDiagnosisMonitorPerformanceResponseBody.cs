@@ -10,16 +10,16 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeDiagnosisMonitorPerformanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The monitoring information about queries displayed in Gantt charts.</para>
+        /// <para>The data list used to draw the Gantt chart.</para>
         /// </summary>
         [NameInMap("Performances")]
         [Validation(Required=false)]
         public List<DescribeDiagnosisMonitorPerformanceResponseBodyPerformances> Performances { get; set; }
         public class DescribeDiagnosisMonitorPerformanceResponseBodyPerformances : TeaModel {
             /// <summary>
-            /// <para>The total execution duration. Unit: milliseconds.</para>
+            /// <para>The total execution duration of the query. Unit: milliseconds.</para>
             /// <remarks>
-            /// <para> This value is the cumulative value of the <c>QueuedTime</c>, <c>TotalPlanningTime</c>, and <c>ExecutionTime</c> parameters.</para>
+            /// <para>This metric is the sum of QueuedTime, TotalPlanningTime, and ExecutionTime.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? Cost { get; set; }
 
             /// <summary>
-            /// <para>The peak memory of the query. Unit: bytes.</para>
+            /// <para>The peak memory usage of the query. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? PeakMemory { get; set; }
 
             /// <summary>
-            /// <para>The query ID.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>202210311015270330101470300315153****</para>
@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ProcessId { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.</para>
+            /// <para>The IP address of the AnalyticDB for MySQL frontend node that executes the SQL statement.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.XX.XX</para>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string RcHost { get; set; }
 
             /// <summary>
-            /// <para>The number of rows scanned.</para>
+            /// <para>The number of scanned rows.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2345</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ScanSize { get; set; }
 
             /// <summary>
-            /// <para>The execution start time of the SQL statement. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+            /// <para>The execution start time of the SQL statement. The time is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1669011260000</para>
@@ -92,9 +92,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <summary>
             /// <para>The status of the SQL statement. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>running</b></description></item>
-            /// <item><description><b>finished</b></description></item>
-            /// <item><description><b>failed</b></description></item>
+            /// <item><description><b>running</b>: The SQL statement is running.</description></item>
+            /// <item><description><b>finished</b>: The SQL statement is completed.</description></item>
+            /// <item><description><b>failed</b>: The SQL statement failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -105,7 +105,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The database account that is used to submit the query.</para>
+            /// <para>The username used to submit the query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rpt</para>
@@ -117,9 +117,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The threshold for the number of queries displayed in a Gantt chart. Default value: 10000.</para>
+        /// <para>The threshold for the number of queries used to draw a Gantt chart. Default value: 10000.</para>
         /// <remarks>
-        /// <para> Up to 10,000 queries can be displayed in a Gantt chart even if more queries exist.</para>
+        /// <para>Even if the actual number of queries exceeds 10,000, only 10,000 queries are used to draw the Gantt chart.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -130,10 +130,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? PerformancesThreshold { get; set; }
 
         /// <summary>
-        /// <para>Indicates whether all queries are returned. Valid values:</para>
+        /// <para>Indicates whether the returned queries include all queries. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>true</description></item>
-        /// <item><description>false</description></item>
+        /// <item><description>true: The returned queries include all queries.</description></item>
+        /// <item><description>false: The number of returned queries is limited by the backend, which means the returned queries do not include all queries.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

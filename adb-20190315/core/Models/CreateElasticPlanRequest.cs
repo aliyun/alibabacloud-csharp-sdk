@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class CreateElasticPlanRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>The ID of the Data Warehouse Edition cluster.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,10 +24,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether the scaling plan takes effect. Valid values:</para>
+        /// <para>Specifies whether the elastic plan takes effect. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>true</b> (default)</description></item>
-        /// <item><description><b>false</b></description></item>
+        /// <item><description><para><b>true</b> (default): The elastic plan takes effect.</para>
+        /// </description></item>
+        /// <item><description><para><b>false</b>: The elastic plan does not take effect.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -38,7 +40,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public bool? ElasticPlanEnable { get; set; }
 
         /// <summary>
-        /// <para>The end date of the scaling plan. Specify the date in the yyyy-MM-dd format.</para>
+        /// <para>The end date of the elastic plan. Format: yyyy-MM-dd.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-12-09</para>
@@ -48,7 +50,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ElasticPlanEndDay { get; set; }
 
         /// <summary>
-        /// <para>The dates of the month when you want to execute the scaling plan. A number specifies a date of the month. Separate multiple values with commas (,).</para>
+        /// <para>The monthly recurrence of the elastic plan. The value represents the day of the month. Separate multiple days with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1,15,25</para>
@@ -58,10 +60,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ElasticPlanMonthlyRepeat { get; set; }
 
         /// <summary>
-        /// <para>The name of the scaling plan.</para>
+        /// <para>The name of the elastic plan. Valid values:</para>
         /// <list type="bullet">
         /// <item><description>The name must be 2 to 30 characters in length.</description></item>
-        /// <item><description>The name can contain letters, digits, and underscores (_).</description></item>
+        /// <item><description>The name can contain uppercase letters, lowercase letters, digits, and underscores (_).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -73,10 +75,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ElasticPlanName { get; set; }
 
         /// <summary>
-        /// <para>The number of nodes that are involved in the scaling plan.</para>
+        /// <para>The number of nodes in the elastic plan.</para>
         /// <list type="bullet">
-        /// <item><description>If ElasticPlanType is set to <b>worker</b>, you can set this parameter to 0 or leave this parameter empty.</description></item>
-        /// <item><description>If ElasticPlanType is set to <b>executorcombineworker</b> or <b>executor</b>, you must set this parameter to a value that is greater than 0.</description></item>
+        /// <item><description><para>If ElasticPlanType is set to <b>worker</b>, you can leave this parameter empty or set it to 0.</para>
+        /// </description></item>
+        /// <item><description><para>If ElasticPlanType is set to <b>executorcombineworker</b> or <b>executor</b>, you must set this parameter to a value greater than 0.</para>
+        /// </description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -90,7 +94,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? ElasticPlanNodeNum { get; set; }
 
         /// <summary>
-        /// <para>The start date of the scaling plan. Specify the date in the yyyy-MM-dd format.</para>
+        /// <para>The start date of the elastic plan. Format: yyyy-MM-dd.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-12-02</para>
@@ -100,7 +104,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ElasticPlanStartDay { get; set; }
 
         /// <summary>
-        /// <para>The restoration time of the scaling plan. Specify the time on the hour in the HH:mm:ss format. The interval between the scale-up time and the restoration time cannot be more than 24 hours.</para>
+        /// <para>The revert time of the elastic plan. Only time frame settings are supported. The interval between the scale-out time and the revert time cannot exceed 24 hours. Format: HH:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -111,7 +115,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ElasticPlanTimeEnd { get; set; }
 
         /// <summary>
-        /// <para>The scale-up time of the scaling plan. Specify the time on the hour in the HH:mm:ss format.</para>
+        /// <para>The start time of the scale-out for the elastic plan. Only time frame settings are supported. Format: HH:mm:ss.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -122,18 +126,18 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ElasticPlanTimeStart { get; set; }
 
         /// <summary>
-        /// <para>The type of the scaling plan. Valid values:</para>
+        /// <para>The resource type of the elastic plan. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>worker</b>: scales only elastic I/O resources.</description></item>
-        /// <item><description><b>executor</b>: scales only computing resources.</description></item>
-        /// <item><description><b>executorcombineworker</b> (default): scales both elastic I/O resources and computing resources by proportion.<remarks>
+        /// <item><description><b>worker</b>: Independent scaling of elastic I/O resources.</description></item>
+        /// <item><description><b>executor</b>: Independent scaling of compute resources.</description></item>
+        /// <item><description><b>executorcombineworker</b> (default): Joint scaling of compute and elastic I/O resources at the default ratio.</description></item>
+        /// </list>
+        /// <remarks>
         /// <list type="bullet">
-        /// <item><description>If you want to set this parameter to <b>executorcombineworker</b>, make sure that the cluster runs a minor version of 3.1.3.2 or later.</description></item>
-        /// <item><description>If you want to set this parameter to <b>worker</b> or <b>executor</b>, make sure that the cluster runs a minor version of 3.1.6.1 or later and a ticket is submitted. After your request is approved, you can set this parameter to <b>worker</b> or <b>executor</b>.</description></item>
+        /// <item><description>To use <b>executorcombineworker</b>, the cluster Milvus version must be 3.1.3.2 or later.</description></item>
+        /// <item><description>To use <b>worker</b> or <b>executor</b>, the cluster Milvus version must be 3.1.6.1 or later, and you must submit a ticket to apply for the feature. You can use <b>worker</b> or <b>executor</b> only after the application is approved.</description></item>
         /// </list>
         /// </remarks>
-        /// </description></item>
-        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>worker</para>
@@ -143,7 +147,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ElasticPlanType { get; set; }
 
         /// <summary>
-        /// <para>The days of the week when you want to execute the scaling plan. Valid values: 0 to 6 (Sunday to Saturday). Separate multiple values with commas (,).</para>
+        /// <para>The weekly recurrence of the elastic plan. Valid values: 0 to 6, which represent Sunday to Saturday. Separate multiple days with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>1,2,3,4,5</para>
@@ -153,15 +157,15 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ElasticPlanWeeklyRepeat { get; set; }
 
         /// <summary>
-        /// <para>The resource specifications that can be scaled up by the scaling plan. Valid values:</para>
+        /// <para>The resource specification supported for scale-out in the elastic plan. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>8 Core 64 GB (default)</description></item>
-        /// <item><description>16 Core 64 GB</description></item>
-        /// <item><description>32 Core 64 GB</description></item>
-        /// <item><description>64 Core 128 GB</description></item>
-        /// <item><description>12 Core 96 GB</description></item>
-        /// <item><description>24 Core 96 GB</description></item>
-        /// <item><description>52 Core 86 GB</description></item>
+        /// <item><description>8 cores, 64 GB (default)</description></item>
+        /// <item><description>16 cores, 64 GB</description></item>
+        /// <item><description>32 cores, 64 GB</description></item>
+        /// <item><description>64 cores, 128 GB</description></item>
+        /// <item><description>12 cores, 96 GB</description></item>
+        /// <item><description>24 cores, 96 GB</description></item>
+        /// <item><description>52 cores, 86 GB</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -190,7 +194,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The name of the resource group.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/466685.html">DescribeDBResourceGroup</a> operation to query the resource group name.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/466685.html">DescribeDBResourceGroup</a> operation to query the name of the resource group.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

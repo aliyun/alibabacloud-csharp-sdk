@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeDBClusterHealthStatusResponseBody : TeaModel {
         /// <summary>
-        /// <para>Health state details of access nodes.</para>
+        /// <para>The list of instance access node statuses.</para>
         /// </summary>
         [NameInMap("CS")]
         [Validation(Required=false)]
         public DescribeDBClusterHealthStatusResponseBodyCS CS { get; set; }
         public class DescribeDBClusterHealthStatusResponseBodyCS : TeaModel {
             /// <summary>
-            /// <para>The number of healthy access nodes.</para>
+            /// <para>The number of healthy nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ExpectedCount { get; set; }
 
             /// <summary>
-            /// <para>The number of risky access nodes.</para>
+            /// <para>The number of at-risk nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -47,9 +47,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? RiskCount { get; set; }
 
             /// <summary>
-            /// <para>The health state of access nodes. Valid values:</para>
+            /// <para>The status of the instance access node. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RISK</b>: risky</description></item>
+            /// <item><description><b>RISK</b>: at risk</description></item>
             /// <item><description><b>NORMAL</b>: healthy</description></item>
             /// <item><description><b>UNAVAILABLE</b>: unavailable</description></item>
             /// </list>
@@ -62,7 +62,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The number of unavailable access nodes.</para>
+            /// <para>The number of unavailable nodes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>Health state details of compute node groups.</para>
+        /// <para>The list of compute node group health statuses.</para>
         /// </summary>
         [NameInMap("Executor")]
         [Validation(Required=false)]
@@ -101,7 +101,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ExpectedCount { get; set; }
 
             /// <summary>
-            /// <para>The number of risky compute node groups.</para>
+            /// <para>The number of at-risk compute node groups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -111,9 +111,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? RiskCount { get; set; }
 
             /// <summary>
-            /// <para>The health state of compute node groups. Valid values:</para>
+            /// <para>The health status of the compute node group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RISK</b>: risky</description></item>
+            /// <item><description><b>RISK</b>: at risk</description></item>
             /// <item><description><b>NORMAL</b>: healthy</description></item>
             /// <item><description><b>UNAVAILABLE</b>: unavailable</description></item>
             /// </list>
@@ -138,18 +138,15 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The health state of the cluster. Valid values:</para>
+        /// <para>The health status of the cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>RISK</b>: risky</para>
-        /// </description></item>
-        /// <item><description><para><b>NORMAL</b>: healthy</para>
-        /// </description></item>
-        /// <item><description><para><b>UNAVAILABLE</b>: unavailable</para>
+        /// <item><description><b>RISK</b>: at risk</description></item>
+        /// <item><description><b>NORMAL</b>: healthy</description></item>
+        /// <item><description><b>UNAVAILABLE</b>: unavailable<remarks>
+        /// <para>If the instance access node status, compute node group health status, and storage node group health status are all <b>healthy</b> and the instance health check succeeds, the cluster health status is <b>healthy</b>. If any of the three statuses is <b>at risk</b>, the cluster health status is <b>at risk</b>. If any of the three statuses is <b>unavailable</b>, the cluster health status is <b>unavailable</b>.</para>
+        /// </remarks>
         /// </description></item>
         /// </list>
-        /// <remarks>
-        /// <para>If the health states of access nodes, compute node groups, and storage node groups are all <b>healthy</b> and the cluster is detected to be alive, the health state of the cluster is <b>healthy</b>. If the preceding three health states include <b>risky</b>, the health state of the cluster is <b>risky</b>. If the preceding three health states include <b>unavailable</b>, the health state of the cluster is <b>unavailable</b>.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>NORMAL</para>
@@ -159,7 +156,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string InstanceStatus { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AD222E9-E606-4A42-BF6D-8A4442913CEA</para>
@@ -169,7 +166,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Health state details of storage node groups.</para>
+        /// <para>The list of storage node group health statuses.</para>
         /// </summary>
         [NameInMap("Worker")]
         [Validation(Required=false)]
@@ -196,7 +193,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ExpectedCount { get; set; }
 
             /// <summary>
-            /// <para>The number of risky storage node groups.</para>
+            /// <para>The number of at-risk storage node groups.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -206,9 +203,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? RiskCount { get; set; }
 
             /// <summary>
-            /// <para>The health state of storage node groups. Valid values:</para>
+            /// <para>The health status of the storage node group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>RISK</b>: risky</description></item>
+            /// <item><description><b>RISK</b>: at risk</description></item>
             /// <item><description><b>NORMAL</b>: healthy</description></item>
             /// <item><description><b>UNAVAILABLE</b>: unavailable</description></item>
             /// </list>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeProcessListRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster.</para>
+        /// <para>The cluster ID.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The keyword in an SQL statement, which is used to filter queries. Set the value to <b>SELECT</b>.</para>
+        /// <para>The filter keyword. Currently, only <b>SELECT</b> is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SELECT</para>
@@ -31,10 +31,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The order in which queries are sorted based on the specified fields. Specify this parameter as an ordered JSON array in the <c>[{&quot;Field&quot;:&quot;Time&quot;,&quot;Type&quot;:&quot;Desc&quot; },{ &quot;Field&quot;:&quot;User&quot;, &quot;Type&quot;:&quot;Asc&quot; }]</c> format.</para>
+        /// <para>The sorting rule in JSON format. Example: <c>[{&quot;Field&quot;:&quot;Time&quot;,&quot;Type&quot;:&quot;Desc&quot; },{ &quot;Field&quot;:&quot;User&quot;, &quot;Type&quot;:&quot;Asc&quot; }]</c>. Parameters:</para>
         /// <list type="bullet">
-        /// <item><description><b>Field</b> specifies the field used to sort queries. Valid values: Time, User, Host, and DB.</description></item>
-        /// <item><description><b>Type</b> specifies the sorting sequence. Valid values: <b>Desc</b> and <b>Asc</b>.</description></item>
+        /// <item><description><b>Field</b>: The name of the field by which to sort. Valid values: Time, User, Host, and DB.</description></item>
+        /// <item><description><b>Type</b>: The sort order. <b>Desc</b> indicates descending order, and <b>Asc</b> indicates ascending order.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The number of the page to return. The value must be an integer that is greater than 0. Default value: 1.</para>
+        /// <para>The page number. Valid values: integers greater than 0 and up to the maximum value of the Integer data type. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -86,7 +86,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The execution duration used to filter queries. Queries that take a longer time than the specified execution duration are displayed. Unit: seconds.</para>
+        /// <para>Filters queries by running time and displays queries whose running time is greater than the specified value. Unit: seconds.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>
@@ -96,13 +96,13 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? RunningTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to show a complete SQL statement. Valid values:</para>
+        /// <para>Specifies whether to display the complete SQL statement. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>True</b>: shows a complete SQL statement.</description></item>
-        /// <item><description><b>False</b>: shows only the first 100 characters of an SQL statement.</description></item>
+        /// <item><description><b>True</b>: Displays the complete SQL statement.</description></item>
+        /// <item><description><b>False</b>: Displays only the first 100 characters of the SQL statement.</description></item>
         /// </list>
         /// <remarks>
-        /// <para> The default value is False.</para>
+        /// <para>Default value: false.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public bool? ShowFull { get; set; }
 
         /// <summary>
-        /// <para>The name of the user used to filter queries.</para>
+        /// <para>Filters queries by username.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

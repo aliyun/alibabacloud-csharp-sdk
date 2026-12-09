@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class CreateDBResourceGroupRequest : TeaModel {
         /// <summary>
-        /// <para>A client token used to ensure the idempotence of the request. The client generates this value to make sure that it is unique among different requests. The token is case-sensitive and cannot exceed 64 ASCII characters.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must ensure that it is unique among different requests. The value is case-sensitive and can be up to 64 ASCII characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-t7241****</para>
@@ -20,11 +20,13 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The mode of the resource group. Valid values:</para>
+        /// <para>The resource group mode. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Disable</b> (default): regular mode.</para>
-        /// </description></item>
-        /// <item><description><para><b>AutoScale</b>: auto-scaling mode.</para>
+        /// <item><description><b>Disable</b> (default): regular mode</description></item>
+        /// <item><description><b>AutoScale</b>: auto scaling mode</description></item>
+        /// <item><description><b>ServerlessAutoScale</b>: serverless auto scaling mode<remarks>
+        /// <para>For more information about the ServerlessAutoScale mode, see <a href="https://help.aliyun.com/document_detail/3024701.html">Overview of serverless auto-scaling resource groups</a>.</para>
+        /// </remarks>
         /// </description></item>
         /// </list>
         /// 
@@ -36,7 +38,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ClusterMode { get; set; }
 
         /// <summary>
-        /// <para>The resource specifications of a single cluster, in ACU.</para>
+        /// <para>The resource specifications of a single cluster, in ACUs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>16ACU</para>
@@ -48,7 +50,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the destination region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -60,12 +62,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The engine of the resource group. Valid values:</para>
+        /// <para>The resource group engine. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>AnalyticDB</b> (default): the AnalyticDB for MySQL engine.</para>
-        /// </description></item>
-        /// <item><description><para><b>SparkWarehouse</b>: the SparkWarehouse engine.</para>
-        /// </description></item>
+        /// <item><description><b>AnalyticDB</b> (default): AnalyticDB for MySQL engine</description></item>
+        /// <item><description><b>SparkWarehouse</b>: SparkWarehouse engine</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,10 +76,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Engine { get; set; }
 
         /// <summary>
-        /// <para>The configuration parameters for the Spark application. These parameters apply to all Spark jobs that are executed in the resource group. To configure parameters for a specific Spark job, set the parameters in the code when you submit the job.</para>
+        /// <para>The configuration parameters for Spark applications, which apply to all Spark jobs executed in this resource group. To configure parameters for a specific Spark job, you can set them in the code when submitting the job.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>{\&quot;spark.adb.version\&quot;:\&quot;3.5\&quot;}</para>
+        /// <para>{&quot;spark.adb.version&quot;:&quot;3.5&quot;}</para>
         /// </summary>
         [NameInMap("EngineParams")]
         [Validation(Required=false)]
@@ -88,12 +88,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The name of the resource group.</para>
         /// <list type="bullet">
-        /// <item><description><para>The name can be up to 255 characters in length.</para>
-        /// </description></item>
-        /// <item><description><para>The name must start with a digit or an uppercase letter.</para>
-        /// </description></item>
-        /// <item><description><para>The name can contain digits, uppercase letters, hyphens (-), and underscores (_).</para>
-        /// </description></item>
+        /// <item><description>The name can be up to 255 characters in length.</description></item>
+        /// <item><description>The name must start with a digit or an uppercase letter.</description></item>
+        /// <item><description>The name can contain digits, uppercase letters, hyphens (-), and underscores (_).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -107,12 +104,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The query type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>interactive</b> (default): interactive query mode.</para>
-        /// </description></item>
-        /// <item><description><para><b>batch</b>: batch query mode.</para>
-        /// </description></item>
-        /// <item><description><para><b>Job</b>: offline job mode.</para>
-        /// </description></item>
+        /// <item><description><b>interactive</b> (default): interactive query mode</description></item>
+        /// <item><description><b>batch</b>: batch query mode</description></item>
+        /// <item><description><b>Job</b>: offline query mode</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -133,12 +127,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? MaxClusterCount { get; set; }
 
         /// <summary>
-        /// <para>The maximum reserved computing resources, in ACU.</para>
+        /// <para>The maximum reserved compute resources, in ACUs.</para>
         /// <list type="bullet">
-        /// <item><description><para>If the resource group type is Interactive, the maximum reserved computing resources are the current unallocated resources of the cluster. The step size is 16 ACU.</para>
-        /// </description></item>
-        /// <item><description><para>If the resource group type is Job, the maximum reserved computing resources are the current unallocated resources of the cluster. The step size is 8 ACU.</para>
-        /// </description></item>
+        /// <item><description>When the resource group type is Interactive, the maximum reserved compute resources is the currently unallocated resources of the cluster, and the step size is 16 ACUs.</description></item>
+        /// <item><description>When the resource group type is Job, the maximum reserved compute resources is the currently unallocated resources of the cluster, and the step size is 8 ACUs.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -159,12 +151,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? MinClusterCount { get; set; }
 
         /// <summary>
-        /// <para>The minimum reserved computing resources, in ACU.</para>
+        /// <para>The minimum reserved compute resources, in ACUs.</para>
         /// <list type="bullet">
-        /// <item><description><para>If the resource group type is Interactive, the minimum reserved computing resources are 16 ACU.</para>
-        /// </description></item>
-        /// <item><description><para>If the resource group type is Job, the minimum reserved computing resources are 0 ACU.</para>
-        /// </description></item>
+        /// <item><description>When the resource group type is Interactive, the minimum reserved compute resources is 16 ACUs.</description></item>
+        /// <item><description>When the resource group type is Job, the minimum reserved compute resources is 0 ACUs.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -175,12 +165,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string MinComputeResource { get; set; }
 
         /// <summary>
-        /// <para>The number of nodes. The default value is 0.</para>
+        /// <para>The number of nodes. Default value: 0.</para>
         /// <list type="bullet">
-        /// <item><description><para>The resources of one node are 16 cores and 64 GB.</para>
-        /// </description></item>
-        /// <item><description><para>The number of nodes cannot be too large. The value must meet the following condition: Number of nodes × (16 cores and 64 GB) ≤ Remaining available resources of the cluster.</para>
-        /// </description></item>
+        /// <item><description>Each node provides 16 cores and 64 GB of resources.</description></item>
+        /// <item><description>The number of nodes cannot be excessively large. The total resources (number of nodes × 16 cores and 64 GB) must be less than or equal to the remaining available resources of the cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

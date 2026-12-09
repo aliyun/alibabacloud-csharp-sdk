@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribePatternPerformanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The IP address of the SQL client that submits the SQL pattern.</para>
+        /// <para>The IP address of the client that submits the SQL statements related to the pattern.</para>
         /// 
         /// <b>Example:</b>
         /// <para>172.16.14.*</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string AccessIp { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</para>
+        /// <para>The end time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-11-18T18:05Z</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The number of failed SQL patterns within the time range.</para>
+        /// <para>The number of failures of the pattern within the query time range.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -40,20 +40,20 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? FailedCount { get; set; }
 
         /// <summary>
-        /// <para>The queried performance metrics.</para>
+        /// <para>The list of performance metrics.</para>
         /// </summary>
         [NameInMap("Performances")]
         [Validation(Required=false)]
         public List<DescribePatternPerformanceResponseBodyPerformances> Performances { get; set; }
         public class DescribePatternPerformanceResponseBodyPerformances : TeaModel {
             /// <summary>
-            /// <para>The performance metric that was queried. Valid values:</para>
+            /// <para>The performance metrics of the query. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>AnalyticDB_PatternQueryCount</b>: the total number of queries executed in association with the SQL pattern.</description></item>
-            /// <item><description><b>AnalyticDB_PatternQueryTime</b>: the total amount of time consumed by the queries executed in association with the SQL pattern.</description></item>
-            /// <item><description><b>AnalyticDB_PatternExecutionTime</b>: the total execution duration of the queries executed in association with the SQL pattern.</description></item>
-            /// <item><description><b>AnalyticDB_PatternPeakMemory</b>: the peak memory usage of the queries executed in association with the SQL pattern.</description></item>
-            /// <item><description><b>AnalyticDB_PatternScanSize</b>: the amount of data scanned in the queries executed in association with the SQL pattern.</description></item>
+            /// <item><description><b>AnalyticDB_PatternQueryCount</b>: the total number of queries related to the pattern.</description></item>
+            /// <item><description><b>AnalyticDB_PatternQueryTime</b>: the total time consumed by queries related to the pattern.</description></item>
+            /// <item><description><b>AnalyticDB_PatternExecutionTime</b>: the time taken to execute queries related to the pattern.</description></item>
+            /// <item><description><b>AnalyticDB_PatternPeakMemory</b>: the peak memory used by queries related to the pattern.</description></item>
+            /// <item><description><b>AnalyticDB_PatternScanSize</b>: the data volume read by queries related to the pattern.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -64,39 +64,34 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The queried performance metrics.</para>
+            /// <para>The details of each performance value under the performance metrics.</para>
             /// </summary>
             [NameInMap("Series")]
             [Validation(Required=false)]
             public List<DescribePatternPerformanceResponseBodyPerformancesSeries> Series { get; set; }
             public class DescribePatternPerformanceResponseBodyPerformancesSeries : TeaModel {
                 /// <summary>
-                /// <para>The name of the performance metric value. Valid values:</para>
+                /// <para>The name of the performance value. The returned value varies based on the <c>Key</c> value:</para>
                 /// <list type="bullet">
-                /// <item><description><para>When the <c>Key</c> parameter is set to <c>AnalyticDB_PatternQueryCount</c>, <c>pattern_query_count</c> is returned, which indicates the number of executions of the SQL statements in association with the SQL pattern.</para>
-                /// </description></item>
-                /// <item><description><para>When the <c>Key</c> parameter is set to <c>AnalyticDB_PatternQueryTime</c>, the following values are returned:</para>
-                /// <list type="bullet">
-                /// <item><description><c>average_query_time</c>, which indicates the average total amount of time consumed by the SQL statements in association with the SQL pattern.</description></item>
-                /// <item><description><c>max_query_time</c>, which indicates the maximum total amount of time consumed by the SQL statements in association with the SQL pattern.</description></item>
+                /// <item><description>If the <c>Key</c> value is <c>AnalyticDB_PatternQueryCount</c>, this parameter returns <c>pattern_query_count</c>, which indicates the number of executions of SQL statements associated with the current pattern.</description></item>
+                /// <item><description>If the <c>Key</c> value is <c>AnalyticDB_PatternQueryTime</c>, this parameter returns:<list type="bullet">
+                /// <item><description><c>average_query_time</c>: the average total execution time of SQL statements associated with the current pattern.</description></item>
+                /// <item><description><c>max_query_time</c>: the maximum total execution time of SQL statements associated with the current pattern.</description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description><para>When the <c>Key</c> parameter is set to <c>AnalyticDB_PatternExecutionTime</c>, the following values are returned:</para>
-                /// <list type="bullet">
-                /// <item><description><c>average_execution_time</c>, which indicates the average execution duration of the SQL statements in association with the SQL pattern.</description></item>
-                /// <item><description><c>max_execution_time</c>, which indicates the maximum execution duration of the SQL statements in association with the SQL pattern.</description></item>
+                /// <item><description>If the <c>Key</c> value is <c>AnalyticDB_PatternExecutionTime</c>, this parameter returns:<list type="bullet">
+                /// <item><description><c>average_execution_time</c>: the average execution time of SQL statements associated with the current pattern.</description></item>
+                /// <item><description><c>max_execution_time</c>: the maximum execution time of SQL statements associated with the current pattern.</description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description><para>When the <c>Key</c> parameter is set to <c>AnalyticDB_PatternPeakMemory</c>, the following values are returned:</para>
-                /// <list type="bullet">
-                /// <item><description><c>average_peak_memory</c>, which indicates the average peak memory usage of the SQL statements in association with the SQL pattern.</description></item>
-                /// <item><description><c>max_peak_memory</c>, which indicates the maximum peak memory usage of the SQL statements in association with the SQL pattern.</description></item>
+                /// <item><description>If the <c>Key</c> value is <c>AnalyticDB_PatternPeakMemory</c>, this parameter returns:<list type="bullet">
+                /// <item><description><c>average_peak_memory</c>: the average peak memory usage of SQL statements associated with the current pattern.</description></item>
+                /// <item><description><c>max_peak_memory</c>: the maximum peak memory usage of SQL statements associated with the current pattern.</description></item>
                 /// </list>
                 /// </description></item>
-                /// <item><description><para>When the <c>Key</c> parameter is set <c>AnalyticDB_PatternScanSize</c>, the following values are returned:</para>
-                /// <list type="bullet">
-                /// <item><description><c>average_scan_size</c>, which indicates the average amount of data scanned by the SQL statements in association with the SQL pattern.</description></item>
-                /// <item><description><c>max_scan_size</c>, which indicates the maximum amount of data scanned by the SQL statements in association with the SQL pattern.</description></item>
+                /// <item><description>If the <c>Key</c> value is <c>AnalyticDB_PatternScanSize</c>, this parameter returns:<list type="bullet">
+                /// <item><description><c>average_scan_size</c>: the average amount of data scanned by SQL statements associated with the current pattern.</description></item>
+                /// <item><description><c>max_scan_size</c>: the maximum amount of data scanned by SQL statements associated with the current pattern.</description></item>
                 /// </list>
                 /// </description></item>
                 /// </list>
@@ -109,7 +104,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The queried performance metrics.</para>
+                /// <para>The list of performance values.</para>
                 /// </summary>
                 [NameInMap("Values")]
                 [Validation(Required=false)]
@@ -118,12 +113,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             }
 
             /// <summary>
-            /// <para>The unit of the performance metric. Valid values:</para>
+            /// <para>The unit corresponding to the performance metrics. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>When the performance metric is related to the query duration (the <c>Key</c> value is <c>AnalyticDB_PatternQueryTime</c> or <c>AnalyticDB_PatternExecutionTime</c>), <b>ms</b> is returned.</description></item>
-            /// <item><description>When the performance metric is related to the memory usage (the <c>Key</c> value is <c>AnalyticDB_PatternPeakMemory</c>), <b>MB</b> is returned.</description></item>
-            /// <item><description>When the performance metric is related to the amount of data scanned (the <c>Key</c> value is <c>AnalyticDB_PatternScanSize</c>), <b>MB</b> is returned.</description></item>
-            /// <item><description>When the performance metric is related to the number of queries (the <c>Key</c> value is <c>AnalyticDB_PatternQueryCount</c>), this parameter is empty.</description></item>
+            /// <item><description>If the performance metric is related to query time (that is, the <c>Key</c> value is <c>AnalyticDB_PatternQueryTime</c> or <c>AnalyticDB_PatternExecutionTime</c>), the return value is <b>ms</b>.</description></item>
+            /// <item><description>If the performance metric is related to peak memory (that is, the <c>Key</c> value is <c>AnalyticDB_PatternPeakMemory</c>), the return value is <b>MB</b>.</description></item>
+            /// <item><description>If the performance metric is the data volume read (that is, the <c>Key</c> value is <c>AnalyticDB_PatternScanSize</c>), the return value is <b>MB</b>.</description></item>
+            /// <item><description>If the performance metric is the number of queries (that is, the <c>Key</c> value is <c>AnalyticDB_PatternQueryCount</c>), the return value is empty.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -136,7 +131,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The number of queries executed in association with the SQL pattern within the time range.</para>
+        /// <para>The number of executions of the pattern within the specified time range.</para>
         /// 
         /// <b>Example:</b>
         /// <para>35018</para>
@@ -156,7 +151,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The SQL statement that represents the SQL pattern.</para>
+        /// <para>The specific statement of the SQL pattern.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SELECT *nFROM HIVE.<c>ADB_EXTERNAL_TPCH_10GB</c>.<c>External_customer</c>nLIMIT ?</para>
@@ -166,7 +161,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string SQLPattern { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</para>
+        /// <para>The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-11-18T00:00Z</para>
@@ -176,7 +171,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The tables that are in association with the SQL pattern.</para>
+        /// <para>The information about the tables involved in the SQL pattern query.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tpch_1g.part;tpch_1g.supplier;tpch_1g.lineitem;tpch_1g.partsupp;tpch_1g.orders;tpch_1g.nation</para>
@@ -186,7 +181,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Tables { get; set; }
 
         /// <summary>
-        /// <para>The database account that is used to execute the SQL statement.</para>
+        /// <para>The username of the user who executes the SQL statement.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>

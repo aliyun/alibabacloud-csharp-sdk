@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeDiagnosisDimensionsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The source IP addresses.</para>
+        /// <para>The list of source IP addresses.</para>
         /// </summary>
         [NameInMap("ClientIps")]
         [Validation(Required=false)]
         public List<string> ClientIps { get; set; }
 
         /// <summary>
-        /// <para>The databases.</para>
+        /// <para>The list of databases.</para>
         /// </summary>
         [NameInMap("Databases")]
         [Validation(Required=false)]
@@ -34,14 +34,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The resource groups.</para>
+        /// <para>The list of resource groups.</para>
         /// </summary>
         [NameInMap("ResourceGroups")]
         [Validation(Required=false)]
         public List<string> ResourceGroups { get; set; }
 
         /// <summary>
-        /// <para>The usernames.</para>
+        /// <para>The list of usernames.</para>
         /// </summary>
         [NameInMap("UserNames")]
         [Validation(Required=false)]

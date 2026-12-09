@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DownloadDiagnosisRecordsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The ID of the download task.</para>
+        /// <para>The download ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>68</para>

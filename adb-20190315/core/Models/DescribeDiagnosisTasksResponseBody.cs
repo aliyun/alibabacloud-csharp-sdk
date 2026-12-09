@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The queried tasks.</para>
+        /// <para>The subtask list.</para>
         /// </summary>
         [NameInMap("TaskList")]
         [Validation(Required=false)]
         public List<DescribeDiagnosisTasksResponseBodyTaskList> TaskList { get; set; }
         public class DescribeDiagnosisTasksResponseBodyTaskList : TeaModel {
             /// <summary>
-            /// <para>The compute time ratio, which can be used to determine whether the task is really time-consuming. This parameter can be calculated by using the following formula: OperatorCost/Drivers/ElapsedTime. A greater value indicates that the task was executed for computing for most of the task time. A less value indicates that the task was waiting for scheduling or blocked due to other reasons for most of the task time.</para>
+            /// <para>The ratio of the accumulated time consumed by all operators of the task divided by the task parallelism to the ElapsedTime. This ratio can be used to determine whether the task is genuinely time-consuming. A larger ratio indicates that the task spends most of its time actually executing computing tasks. A smaller ratio indicates that the task spends most of its time waiting to be scheduled or being blocked for other reasons.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0.89</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ComputeTimeRatio { get; set; }
 
             /// <summary>
-            /// <para>The number of tasks that can be executed concurrently.</para>
+            /// <para>The parallelism of the task execution.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Drivers { get; set; }
 
             /// <summary>
-            /// <para>The amount of time that elapsed from when the task was created to when the task was completed. Unit: milliseconds.</para>
+            /// <para>The duration from the creation to the completion of the task. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>456</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ElapsedTime { get; set; }
 
             /// <summary>
-            /// <para>The amount of input data in the task. Unit: bytes.</para>
+            /// <para>The amount of input data for the task. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? InputDataSize { get; set; }
 
             /// <summary>
-            /// <para>The number of input rows in the task.</para>
+            /// <para>The number of input data rows for the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>105</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? InputRows { get; set; }
 
             /// <summary>
-            /// <para>The total amount of time that is consumed by all operators in the task on a node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.</para>
+            /// <para>The total time consumed by operators of the task on a specific node. This is the accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OperatorCost { get; set; }
 
             /// <summary>
-            /// <para>The amount of output data in the task. Unit: bytes.</para>
+            /// <para>The amount of output data for the task. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OutputDataSize { get; set; }
 
             /// <summary>
-            /// <para>The number of output rows in the task.</para>
+            /// <para>The number of output data rows for the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>105</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OutputRows { get; set; }
 
             /// <summary>
-            /// <para>The peak memory of the task. Unit: bytes.</para>
+            /// <para>The peak memory usage of the task. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? PeakMemory { get; set; }
 
             /// <summary>
-            /// <para>The queuing duration of the task. Unit: milliseconds.</para>
+            /// <para>The queuing time before the task is executed. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string QueuedTime { get; set; }
 
             /// <summary>
-            /// <para>The amount of time that is consumed to scan data from a data source in the task. Unit: milliseconds.</para>
+            /// <para>The time consumed to scan data for tasks with data sources. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -137,7 +137,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ScanCost { get; set; }
 
             /// <summary>
-            /// <para>The amount of scanned data in the task. Unit: bytes.</para>
+            /// <para>The amount of scanned data for the task. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -147,7 +147,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ScanDataSize { get; set; }
 
             /// <summary>
-            /// <para>The number of rows that are scanned from a data source in the task.</para>
+            /// <para>The number of scanned data rows for tasks with data sources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -157,12 +157,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ScanRows { get; set; }
 
             /// <summary>
-            /// <para>The final execution state of the task. Valid values:</para>
+            /// <para>The final execution status of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>FINISHED</description></item>
-            /// <item><description>CANCELED</description></item>
-            /// <item><description>ABORTED</description></item>
-            /// <item><description>FAILED</description></item>
+            /// <item><description>FINISHED: The task is completed.</description></item>
+            /// <item><description>CANCELED: The task is canceled.</description></item>
+            /// <item><description>ABORTED: The task is aborted.</description></item>
+            /// <item><description>FAILED: The task failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -183,7 +183,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? TaskCreateTime { get; set; }
 
             /// <summary>
-            /// <para>The timestamp when the task ends.</para>
+            /// <para>The timestamp when the task actually ended.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-12-22 00:00:00</para>
@@ -193,7 +193,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? TaskEndTime { get; set; }
 
             /// <summary>
-            /// <para>The IP address of the host where the task was executed.</para>
+            /// <para>The IP address of the machine where the task is executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.XX.XX</para>
@@ -215,7 +215,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The total number of tasks in the stage.</para>
+        /// <para>The total number of tasks in a specific stage.</para>
         /// 
         /// <b>Example:</b>
         /// <para>33</para>

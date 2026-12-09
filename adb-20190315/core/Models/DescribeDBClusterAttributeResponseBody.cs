@@ -149,6 +149,13 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 [Validation(Required=false)]
                 public string MaintainTime { get; set; }
 
+                /// <summary>
+                /// <para>部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。</para>
+                /// </summary>
+                [NameInMap("McpAccessEnabled")]
+                [Validation(Required=false)]
+                public bool? McpAccessEnabled { get; set; }
+
                 [NameInMap("Mode")]
                 [Validation(Required=false)]
                 public string Mode { get; set; }
@@ -200,6 +207,13 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 [NameInMap("StorageResource")]
                 [Validation(Required=false)]
                 public string StorageResource { get; set; }
+
+                /// <summary>
+                /// <para>实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。</para>
+                /// </summary>
+                [NameInMap("SupportedFeatures")]
+                [Validation(Required=false)]
+                public Dictionary<string, string> SupportedFeatures { get; set; }
 
                 [NameInMap("Tags")]
                 [Validation(Required=false)]

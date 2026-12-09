@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The queried task.</para>
+        /// <para>The task information.</para>
         /// </summary>
         [NameInMap("TaskInfo")]
         [Validation(Required=false)]
         public DescribeTaskInfoResponseBodyTaskInfo TaskInfo { get; set; }
         public class DescribeTaskInfoResponseBodyTaskInfo : TeaModel {
             /// <summary>
-            /// <para>The start time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</para>
+            /// <para>The start time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-01-07T07:39:56Z</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string BeginTime { get; set; }
 
             /// <summary>
-            /// <para>The end time of the task. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format.</para>
+            /// <para>The end time. Format: yyyy-MM-ddTHH:mm:ssZ.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2020-01-07T08:08:50Z</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string FinishTime { get; set; }
 
             /// <summary>
-            /// <para>The progress of the task. Unit: %.</para>
+            /// <para>The progress. Unit: percentage (%).</para>
             /// 
             /// <b>Example:</b>
             /// <para>100</para>
@@ -59,15 +59,15 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <summary>
             /// <para>The status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Waiting</description></item>
-            /// <item><description>Running</description></item>
-            /// <item><description>Finished</description></item>
-            /// <item><description>Failed</description></item>
-            /// <item><description>Closed</description></item>
-            /// <item><description>Cancel</description></item>
-            /// <item><description>Retry</description></item>
-            /// <item><description>Pause</description></item>
-            /// <item><description>Stop</description></item>
+            /// <item><description>Waiting: waiting</description></item>
+            /// <item><description>Running: running</description></item>
+            /// <item><description>Finished: finished</description></item>
+            /// <item><description>Failed: failed</description></item>
+            /// <item><description>Closed: closed</description></item>
+            /// <item><description>Cancel: canceled</description></item>
+            /// <item><description>Retry: retry</description></item>
+            /// <item><description>Pause: paused</description></item>
+            /// <item><description>Stop: interrupted</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>

@@ -113,7 +113,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <para>The list of database names.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>[\&quot;adb_external_tpch_10gb\&quot;, \&quot;dw_bccb\&quot;, \&quot;dw_fm\&quot;, \&quot;dw_test\&quot;, \&quot;dw_yph\&quot;]</para>
+        /// <para>[&quot;adb_external_tpch_10gb&quot;, &quot;dw_bccb&quot;, &quot;dw_fm&quot;, &quot;dw_test&quot;, &quot;dw_yph&quot;]</para>
         /// </summary>
         [NameInMap("SchemaNames")]
         [Validation(Required=false)]

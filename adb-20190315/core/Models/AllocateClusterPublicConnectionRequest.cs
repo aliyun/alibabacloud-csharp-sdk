@@ -12,9 +12,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The prefix of the public endpoint.</para>
         /// <list type="bullet">
-        /// <item><description>The prefix must contain lowercase letters, digits, and hyphens (-). It must start with a lowercase letter.</description></item>
-        /// <item><description>The prefix can be up to 30 characters in length.</description></item>
-        /// <item><description>By default, the cluster name is used as the prefix of the public endpoint.</description></item>
+        /// <item><description>It must start with a lowercase letter and consist of lowercase letters, digits, and hyphens (-).</description></item>
+        /// <item><description>It can be up to 30 characters in length.</description></item>
+        /// <item><description>The default value is the cluster name.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ConnectionStringPrefix { get; set; }
 
         /// <summary>
-        /// <para>The Data Warehouse Edition Cluster ID of AnalyticDB for MySQL. You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to retrieve all Data Warehouse Edition cluster IDs within the specified region.</para>
+        /// <para>The ID of the Data Warehouse Edition cluster. You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

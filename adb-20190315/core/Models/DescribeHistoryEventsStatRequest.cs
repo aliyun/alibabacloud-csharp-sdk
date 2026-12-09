@@ -10,11 +10,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeHistoryEventsStatRequest : TeaModel {
         /// <summary>
-        /// <para>The status of the event. Valid values:</para>
+        /// <para>The event status. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Archived</description></item>
-        /// <item><description>UnArchived</description></item>
-        /// <item><description>All</description></item>
+        /// <item><description>Archived: Archived.</description></item>
+        /// <item><description>UnArchived: Unarchived.</description></item>
+        /// <item><description>All: All.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -25,7 +25,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ArchiveStatus { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. Only tasks that have a start time later than or equal to the time specified by this parameter are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The start time can be up to 30 days earlier than the current time. If you set this parameter to a time more than 30 days earlier than the current time, this time is automatically converted to a time that is exactly 30 days earlier than the current time.</para>
+        /// <para>The start time of the time range for task start times. This parameter specifies that only tasks that started after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically adjusted to 30 days ago.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2022-01-02T11:31:03Z</para>
@@ -75,7 +75,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string SecurityToken { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. Only tasks that have a start time earlier than or equal to the time specified by this parameter are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <para>The end time of the time range for task start times. This parameter specifies that only tasks that started before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.</para>
+        /// <remarks>
+        /// <para>This parameter is required. If this parameter is not specified, the API returns the Param.Invalid (400) error.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>2022-03-02T11:31:03Z</para>

@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class CheckServiceLinkedRoleResponseBody : TeaModel {
         /// <summary>
-        /// <para>Indicates whether an SLR is created.</para>
+        /// <para>Indicates whether the service-linked role exists.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>

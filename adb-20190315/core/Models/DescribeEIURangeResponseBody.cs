@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeEIURangeResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the number of EIUs.</para>
+        /// <para>The list of elastic I/O resource quantities.</para>
         /// </summary>
         [NameInMap("EIUInfo")]
         [Validation(Required=false)]
         public DescribeEIURangeResponseBodyEIUInfo EIUInfo { get; set; }
         public class DescribeEIURangeResponseBodyEIUInfo : TeaModel {
             /// <summary>
-            /// <para>This parameter is reserved.</para>
+            /// <para>Reserved parameter. Not applicable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>none</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DefaultReservedNodeSize { get; set; }
 
             /// <summary>
-            /// <para>The recommended number of EIUs.</para>
+            /// <para>The recommended elastic I/O resource count.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -37,14 +37,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DefaultValue { get; set; }
 
             /// <summary>
-            /// <para>A list of valid values for the number of EIUs.</para>
+            /// <para>The list of valid ranges for the elastic I/O resource count.</para>
             /// </summary>
             [NameInMap("EIURange")]
             [Validation(Required=false)]
             public List<long?> EIURange { get; set; }
 
             /// <summary>
-            /// <para>This parameter is reserved.</para>
+            /// <para>Reserved parameter. Not applicable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>none</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string MaxValue { get; set; }
 
             /// <summary>
-            /// <para>This parameter is reserved.</para>
+            /// <para>Reserved parameter. Not applicable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>none</para>
@@ -64,14 +64,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string MinValue { get; set; }
 
             /// <summary>
-            /// <para>This parameter is reserved.</para>
+            /// <para>Reserved parameter. Not applicable.</para>
             /// </summary>
             [NameInMap("ReservedNodeSizeRange")]
             [Validation(Required=false)]
             public List<string> ReservedNodeSizeRange { get; set; }
 
             /// <summary>
-            /// <para>This parameter is reserved.</para>
+            /// <para>Reserved parameter. Not applicable.</para>
             /// 
             /// <b>Example:</b>
             /// <para>none</para>
@@ -81,7 +81,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Step { get; set; }
 
             /// <summary>
-            /// <para>This parameter is reserved.</para>
+            /// <para>Reserved parameter. Not applicable.</para>
             /// </summary>
             [NameInMap("StorageResourceRange")]
             [Validation(Required=false)]

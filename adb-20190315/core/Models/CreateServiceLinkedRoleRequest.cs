@@ -36,7 +36,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The name of the service.</para>
+        /// <para>The service name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>ads.aliyuncs.com</para>

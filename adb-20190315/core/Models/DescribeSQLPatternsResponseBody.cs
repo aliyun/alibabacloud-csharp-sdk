@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries returned per page.</para>
+        /// <para>The number of entries on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -30,14 +30,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The details of the SQL patterns.</para>
+        /// <para>The detailed information of the SQL patterns.</para>
         /// </summary>
         [NameInMap("PatternDetails")]
         [Validation(Required=false)]
         public List<DescribeSQLPatternsResponseBodyPatternDetails> PatternDetails { get; set; }
         public class DescribeSQLPatternsResponseBodyPatternDetails : TeaModel {
             /// <summary>
-            /// <para>The client IP address from which the SQL statements matching this pattern were submitted.</para>
+            /// <para>The IP address of the client that submitted the SQL statement related to the pattern.</para>
             /// 
             /// <b>Example:</b>
             /// <para>192.168.xx.xx</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string AccessIp { get; set; }
 
             /// <summary>
-            /// <para>The average execution time for statements matching this SQL pattern within the specified time range, in milliseconds.</para>
+            /// <para>The average time taken to execute the pattern within the query time range. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234.78</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? AverageExecutionTime { get; set; }
 
             /// <summary>
-            /// <para>The average CPU cost for statements matching this pattern, in milliseconds.</para>
+            /// <para>The average CPU cost. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? AverageOperatorCost { get; set; }
 
             /// <summary>
-            /// <para>The average peak memory usage for statements matching this SQL pattern within the specified time range, in bytes.</para>
+            /// <para>The average peak memory usage of the pattern within the query time range. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234.22</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? AveragePeakMemory { get; set; }
 
             /// <summary>
-            /// <para>The average query time for statements matching this SQL pattern within the specified time range, in milliseconds.</para>
+            /// <para>The average total time consumed by the pattern within the query time range. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? AverageQueryTime { get; set; }
 
             /// <summary>
-            /// <para>The average CPU cost of table scans for statements matching this pattern, in milliseconds.</para>
+            /// <para>The average CPU cost for table scans. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? AverageScanCost { get; set; }
 
             /// <summary>
-            /// <para>The average data scan size for statements matching this SQL pattern within the specified time range, in bytes.</para>
+            /// <para>The average amount of data scanned by the pattern within the query time range. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234149.23</para>
@@ -107,16 +107,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? AverageScanSize { get; set; }
 
             /// <summary>
-            /// <para>Specifies whether queries matching this pattern can be blocked. Valid values:</para>
+            /// <para>Specifies whether the execution of the current SQL pattern can be blocked. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>true</b>: The SQL pattern can be blocked.</para>
-            /// </description></item>
-            /// <item><description><para><b>false</b>: The SQL pattern cannot be blocked.</para>
+            /// <item><description><b>true</b>: The execution can be blocked.</description></item>
+            /// <item><description><b>false</b>: The execution cannot be blocked.<remarks>
+            /// <para>Currently, AnalyticDB for MySQL only supports blocking SELECT and INSERT statements.</para>
+            /// </remarks>
             /// </description></item>
             /// </list>
-            /// <remarks>
-            /// <para>AnalyticDB for MySQL supports blocking for only <c>SELECT</c> and <c>INSERT</c> statements.</para>
-            /// </remarks>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -126,7 +124,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public bool? Blockable { get; set; }
 
             /// <summary>
-            /// <para>The number of failed executions for statements matching this pattern within the specified time range.</para>
+            /// <para>The number of failures of the pattern within the query time range.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234</para>
@@ -136,7 +134,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? FailedCount { get; set; }
 
             /// <summary>
-            /// <para>The maximum execution time for statements matching this SQL pattern within the specified time range, in milliseconds.</para>
+            /// <para>The maximum time taken to execute the pattern within the query time range. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2142</para>
@@ -146,7 +144,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? MaxExecutionTime { get; set; }
 
             /// <summary>
-            /// <para>The maximum CPU cost for statements matching this pattern, in milliseconds.</para>
+            /// <para>The maximum CPU cost. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -156,7 +154,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? MaxOperatorCost { get; set; }
 
             /// <summary>
-            /// <para>The maximum peak memory usage for statements matching this SQL pattern within the specified time range, in bytes.</para>
+            /// <para>The maximum peak memory usage of the pattern within the query time range. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234149</para>
@@ -166,7 +164,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? MaxPeakMemory { get; set; }
 
             /// <summary>
-            /// <para>The maximum query time for statements matching this SQL pattern within the specified time range, in milliseconds.</para>
+            /// <para>The maximum total time consumed by the pattern within the query time range. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2341</para>
@@ -176,7 +174,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? MaxQueryTime { get; set; }
 
             /// <summary>
-            /// <para>The maximum CPU cost of table scans for statements matching this pattern, in milliseconds.</para>
+            /// <para>The maximum CPU cost for table scans. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -186,7 +184,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? MaxScanCost { get; set; }
 
             /// <summary>
-            /// <para>The maximum data scan size for statements matching this SQL pattern within the specified time range, in bytes.</para>
+            /// <para>The maximum amount of data scanned by the pattern within the query time range. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>234149</para>
@@ -196,7 +194,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? MaxScanSize { get; set; }
 
             /// <summary>
-            /// <para>The percentage of the total CPU cost from all patterns that the queries for this pattern consume.</para>
+            /// <para>The percentage of the total CPU cost. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20</para>
@@ -206,7 +204,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? OperatorCostPercentage { get; set; }
 
             /// <summary>
-            /// <para>The total CPU cost for statements matching this pattern, in milliseconds.</para>
+            /// <para>The total CPU cost. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -216,7 +214,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? OperatorCostSum { get; set; }
 
             /// <summary>
-            /// <para>The earliest time a query matching this pattern was submitted within the specified time range. The time is in the <c>YYYY-MM-DD HH:MM:SS</c> format.</para>
+            /// <para>The earliest submission time of the pattern within the query time range. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-11-12 03:06:00</para>
@@ -236,7 +234,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string PatternId { get; set; }
 
             /// <summary>
-            /// <para>The percentage of total peak memory usage from all patterns that the queries for this pattern consume.</para>
+            /// <para>The percentage of the total peak memory usage. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -246,7 +244,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? PeakMemoryPercentage { get; set; }
 
             /// <summary>
-            /// <para>The total peak memory used by statements matching this pattern, in bytes.</para>
+            /// <para>The total peak memory usage. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -256,7 +254,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? PeakMemorySum { get; set; }
 
             /// <summary>
-            /// <para>The number of executions for statements matching this pattern within the specified time range.</para>
+            /// <para>The number of executions of the pattern within the query time range.</para>
             /// 
             /// <b>Example:</b>
             /// <para>345</para>
@@ -266,7 +264,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? QueryCount { get; set; }
 
             /// <summary>
-            /// <para>The percentage of total query time from all patterns that the queries for this pattern consume.</para>
+            /// <para>The percentage of the total time consumed by a single pattern within the query time range out of the total time consumed by all patterns. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -276,7 +274,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? QueryTimePercentage { get; set; }
 
             /// <summary>
-            /// <para>The total query time for statements matching this pattern, in milliseconds.</para>
+            /// <para>The total time consumed. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -286,7 +284,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? QueryTimeSum { get; set; }
 
             /// <summary>
-            /// <para>The SQL pattern statement.</para>
+            /// <para>The specific statement of the SQL pattern.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SELECT * FROM KEPLER_META_NODE_STATIC_INFO WHERE elastic_node = ? OR (elastic_node = ? AND enable = ?)</para>
@@ -296,7 +294,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SQLPattern { get; set; }
 
             /// <summary>
-            /// <para>The percentage of the total CPU cost from all table scans that the queries for this pattern consume.</para>
+            /// <para>The percentage of the total data scan cost. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -306,7 +304,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? ScanCostPercentage { get; set; }
 
             /// <summary>
-            /// <para>The total CPU cost of table scans for statements matching this pattern, in milliseconds.</para>
+            /// <para>The total data scan cost. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -316,7 +314,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? ScanCostSum { get; set; }
 
             /// <summary>
-            /// <para>The percentage of the total data scan size from all patterns that the queries for this pattern consume.</para>
+            /// <para>The percentage of the total amount of data scanned. Unit: %.</para>
             /// 
             /// <b>Example:</b>
             /// <para>80</para>
@@ -326,7 +324,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? ScanSizePercentage { get; set; }
 
             /// <summary>
-            /// <para>The total data scan size for statements matching this pattern, in bytes.</para>
+            /// <para>The total amount of data scanned. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5</para>
@@ -336,7 +334,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? ScanSizeSum { get; set; }
 
             /// <summary>
-            /// <para>The database table scanned by the queries in this pattern.</para>
+            /// <para>The names of the database tables scanned by the SQL pattern.</para>
             /// 
             /// <b>Example:</b>
             /// <para>tpch.orders</para>
@@ -346,7 +344,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Tables { get; set; }
 
             /// <summary>
-            /// <para>The database username that submitted the SQL statements matching this pattern.</para>
+            /// <para>The database username that submitted the SQL statement related to the pattern.</para>
             /// 
             /// <b>Example:</b>
             /// <para>reporter</para>
@@ -358,7 +356,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>6BE0EDD1-0DE6-3EB6-81BF-BFE4F2******</para>
@@ -368,7 +366,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

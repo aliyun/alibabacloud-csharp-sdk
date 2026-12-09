@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public List<DescribeAppliedAdvicesResponseBodyItems> Items { get; set; }
         public class DescribeAppliedAdvicesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The advice ID.</para>
+            /// <para>The ID of the suggestion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>7417db9c-914d-43f3-a123-4d0e448f****</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string AdviceId { get; set; }
 
             /// <summary>
-            /// <para>The benefit of the advice.</para>
+            /// <para>The benefit of the suggestion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Save 0.4 GB of storage space.</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Benefit { get; set; }
 
             /// <summary>
-            /// <para>The SQL statement that is used to run the build task.</para>
+            /// <para>The SQL statement used to execute the build task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>build table <c>schema1</c>.<c>table1</c></para>
@@ -57,12 +57,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string IndexFields { get; set; }
 
             /// <summary>
-            /// <para>The state of the task that is run to apply the advice. Valid values:</para>
+            /// <para>The status of the task that executes the suggestion.
+            /// Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>SUCCEED</b>: The task is successful.</para>
-            /// </description></item>
-            /// <item><description><para><b>FAILED</b>: The task fails.</para>
-            /// </description></item>
+            /// <item><description><b>SUCCEED</b>: The task succeeded.</description></item>
+            /// <item><description><b>FAILED</b>: The task failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -73,7 +72,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string JobStatus { get; set; }
 
             /// <summary>
-            /// <para>The page number. The value is an integer that is greater than 0. Default value: 1.</para>
+            /// <para>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -85,12 +84,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <summary>
             /// <para>The number of entries per page. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>30</b> (default)</para>
-            /// </description></item>
-            /// <item><description><para><b>50</b></para>
-            /// </description></item>
-            /// <item><description><para><b>100</b></para>
-            /// </description></item>
+            /// <item><description><b>30</b> (default)</description></item>
+            /// <item><description><b>50</b></description></item>
+            /// <item><description><b>100</b></description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -101,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The SQL statement that is used to roll back the advice.</para>
+            /// <para>The SQL statement used to roll back the suggestion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alter table <c>schema1</c>.<c>table1</c> add key col1_1_idx(col1)</para>
@@ -111,7 +107,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string RollbackSQL { get; set; }
 
             /// <summary>
-            /// <para>The SQL statement that is used to apply the advice.</para>
+            /// <para>The SQL statement used to apply the suggestion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alter table <c>schema1</c>.<c>table1</c> drop key col1_1_idx</para>
@@ -131,12 +127,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SchemaName { get; set; }
 
             /// <summary>
-            /// <para>The submission status. Valid values:</para>
+            /// <para>The delivery status of the suggestion.
+            /// Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>SUCCEED</b>: The submission is successful.</para>
-            /// </description></item>
-            /// <item><description><para><b>FAILED</b>: The submission fails.</para>
-            /// </description></item>
+            /// <item><description><b>SUCCEED</b>: The delivery succeeded.</description></item>
+            /// <item><description><b>FAILED</b>: The delivery failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -147,7 +142,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SubmitStatus { get; set; }
 
             /// <summary>
-            /// <para>The submission time. This value is a UTC time that is formatted as <c>yyMMddHHmm</c>.</para>
+            /// <para>The time when the suggestion was delivered. The format is yyMMddHHmm (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2208131600</para>
@@ -167,7 +162,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string TableName { get; set; }
 
             /// <summary>
-            /// <para>The total number of returned suggestions. The value is an integer that is greater than or equal to 0. Default value: 0.</para>
+            /// <para>The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -179,7 +174,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The page number. The value is an integer that is greater than 0. Default value: 1.</para>
+        /// <para>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -191,12 +186,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The number of entries per page. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>30</b> (default)</para>
-        /// </description></item>
-        /// <item><description><para><b>50</b></para>
-        /// </description></item>
-        /// <item><description><para><b>100</b></para>
-        /// </description></item>
+        /// <item><description><b>30</b> (default)</description></item>
+        /// <item><description><b>50</b></description></item>
+        /// <item><description><b>100</b></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -217,14 +209,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>A list of concatenated strings of database and table names.</para>
+        /// <para>The list of concatenated strings of database names and table names.</para>
         /// </summary>
         [NameInMap("SchemaTableNames")]
         [Validation(Required=false)]
         public List<string> SchemaTableNames { get; set; }
 
         /// <summary>
-        /// <para>The total number of returned results. The value is an integer that is greater than or equal to 0. Default value: 0.</para>
+        /// <para>The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

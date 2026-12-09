@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class ModifyDBClusterShardNumberRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AnalyticDB for MySQL cluster.</para>
+        /// <para>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> API to query the IDs of all AnalyticDB for MySQL clusters in a specific region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters in the specified region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,12 +24,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. Valid values:</para>
+        /// <para>Specifies whether to only precheck the request. Default value: false. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Sends a check request to verify prerequisites and the validity of the specified number of shards. The number of shards is <b>not</b> modified.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b> (default): Sends a standard request. After the request passes the check, the system triggers a backend task to modify the number of shards for the cluster.</para>
-        /// </description></item>
+        /// <item><description>true: Sends a check request to verify whether the instance meets the prerequisites for modifying the number of shards and whether the specified target number of shards is valid. The modification is <b>not</b> executed.</description></item>
+        /// <item><description>false (default): Sends a normal request. After the request passes the check, a background task is triggered to change the number of shards for the cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -39,12 +37,15 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         [Validation(Required=false)]
         public bool? DryRun { get; set; }
 
+        /// <summary>
+        /// <para>Specifies whether to roll back the operation.</para>
+        /// </summary>
         [NameInMap("IsRollback")]
         [Validation(Required=false)]
         public bool? IsRollback { get; set; }
 
         /// <summary>
-        /// <para>The new number of shards.</para>
+        /// <para>The target number of shards.</para>
         /// 
         /// <b>Example:</b>
         /// <para>256</para>
@@ -64,7 +65,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> API to query the most recent list of regions.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query region IDs.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -83,7 +84,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The scheduled time to apply the modification. Specify the time in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
+        /// <para>The time when the system executes the operation for the target pending O&amp;M event. Specify the time in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-07-09T22:00:00Z</para>
@@ -93,18 +94,15 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string SwitchTime { get; set; }
 
         /// <summary>
-        /// <para>Specifies when to modify the number of shards. Valid values:</para>
+        /// <para>The execution time of the modification. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Immediate</b>: The modification takes effect immediately. This is the default value.</para>
-        /// </description></item>
-        /// <item><description><para><b>MaintainTime</b>: The modification takes effect during the cluster\&quot;s maintenance window. You can call the ModifyDBInstanceMaintainTime API to change the maintenance window.</para>
-        /// </description></item>
-        /// <item><description><para><b>ScheduleTime</b>: The modification takes effect at a specified time. If you set this parameter to ScheduleTime, you must also specify the <b>SwitchTime</b> parameter.</para>
-        /// </description></item>
+        /// <item><description><b>0</b>: Default value. The modification is executed immediately.</description></item>
+        /// <item><description><b>1</b>: The modification is executed within the O&amp;M window of the instance.</description></item>
+        /// <item><description><b>2</b>: The modification is executed at a specified time. If you set this parameter to 2, you must also specify the <b>SwitchTime</b> parameter.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
-        /// <para>Immediate</para>
+        /// <para>0</para>
         /// </summary>
         [NameInMap("SwitchTimeMode")]
         [Validation(Required=false)]

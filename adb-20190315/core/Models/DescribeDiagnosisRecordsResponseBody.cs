@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries per page.</para>
+        /// <para>The number of entries on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The queried SQL statements.</para>
+        /// <para>The list of SQL statement details.</para>
         /// </summary>
         [NameInMap("Querys")]
         [Validation(Required=false)]
@@ -47,9 +47,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ClientIp { get; set; }
 
             /// <summary>
-            /// <para>The total execution duration. Unit: milliseconds.</para>
+            /// <para>The total execution duration of the query. Unit: milliseconds.</para>
             /// <remarks>
-            /// <para> This value is the cumulative value of the <c>QueuedTime</c>, <c>TotalPlanningTime</c>, and <c>ExecutionTime</c> parameters.</para>
+            /// <para>This duration metric is the sum of the <c>QueuedTime</c>, <c>TotalPlanningTime</c>, and <c>ExecutionTime</c> metrics.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -60,7 +60,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? Cost { get; set; }
 
             /// <summary>
-            /// <para>The name of the database on which the SQL statement is executed.</para>
+            /// <para>The name of the database in which the SQL statement was executed.</para>
             /// 
             /// <b>Example:</b>
             /// <para>adb_demo</para>
@@ -70,7 +70,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Database { get; set; }
 
             /// <summary>
-            /// <para>The number of rows written to the table by an extract, transform, and load (ETL) task.</para>
+            /// <para>The number of rows written to the table by the ETL task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -80,7 +80,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? EtlWriteRows { get; set; }
 
             /// <summary>
-            /// <para>The execution duration. Unit: milliseconds.</para>
+            /// <para>The execution duration of the query. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -100,7 +100,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OutputDataSize { get; set; }
 
             /// <summary>
-            /// <para>The number of rows returned.</para>
+            /// <para>The number of returned rows.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -110,9 +110,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OutputRows { get; set; }
 
             /// <summary>
-            /// <para>The SQL pattern ID.</para>
+            /// <para>The ID of the SQL pattern.</para>
             /// <remarks>
-            /// <para> You can call the <a href="https://help.aliyun.com/document_detail/612503.html">DescribePatternPerformance</a> operation to query the performance metrics of an SQL pattern within a time range.</para>
+            /// <para>You can call the <a href="https://help.aliyun.com/document_detail/612503.html">DescribePatternPerformance</a> operation to query the detailed metrics of the SQL pattern executed within a specified time period.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string PatternId { get; set; }
 
             /// <summary>
-            /// <para>The peak memory. Unit: bytes.</para>
+            /// <para>The peak memory usage. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16648</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ProcessId { get; set; }
 
             /// <summary>
-            /// <para>The query properties.</para>
+            /// <para>The property key-value descriptions.</para>
             /// </summary>
             [NameInMap("QueryProperties")]
             [Validation(Required=false)]
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             }
 
             /// <summary>
-            /// <para>The amount of time that is consumed for queuing. Unit: milliseconds.</para>
+            /// <para>The queue time. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? QueueTime { get; set; }
 
             /// <summary>
-            /// <para>The IP address and port number of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.</para>
+            /// <para>The IP address and port of the AnalyticDB for MySQL frontend node that executed the SQL statement.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10.0.xx.xx:3004</para>
@@ -192,9 +192,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string RcHost { get; set; }
 
             /// <summary>
-            /// <para>The execution duration rank of operators that are used in the SQL statement.</para>
+            /// <para>The execution duration ranking of internal operators in the SQL statement.</para>
             /// <remarks>
-            /// <para>This field is returned only for SQL statements that have the <c>Status</c> parameter set to <c>running</c>.</para>
+            /// <para>This field is returned only for SQL statements that are running, which means the <c>Status</c> field is set to <c>running</c>.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -205,7 +205,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public int? ResourceCostRank { get; set; }
 
             /// <summary>
-            /// <para>The resource group to which the SQL statement belongs.</para>
+            /// <para>The resource pool to which the SQL statement belongs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>user_default</para>
@@ -215,9 +215,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ResourceGroup { get; set; }
 
             /// <summary>
-            /// <para>The SQL statement.</para>
+            /// <para>The details of the SQL statement.</para>
             /// <remarks>
-            /// <para>For performance considerations, an SQL statement cannot exceed 5,120 characters in length. Otherwise, the SQL statement is truncated. You can call the <a href="https://help.aliyun.com/document_detail/308212.html">DownloadDiagnosisRecords</a> operation to download the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster, including the complete SQL statements.</para>
+            /// <para>For performance considerations, a maximum of 5,120 characters can be displayed for an SQL statement. SQL statements that exceed this limit are truncated. You can call the <a href="https://help.aliyun.com/document_detail/308212.html">DownloadDiagnosisRecords</a> operation to download the summary information of SQL statements that meet the specified conditions, including the complete SQL statements.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -228,10 +228,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SQL { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the SQL statement is truncated. Valid values:</para>
+            /// <para>Specifies whether the length of the query result exceeds the threshold and is truncated. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>true</b></description></item>
-            /// <item><description><b>false</b></description></item>
+            /// <item><description><b>true</b>: The length of the query result exceeds the threshold.</description></item>
+            /// <item><description><b>false</b>: The length of the query result does not exceed the threshold.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -242,7 +242,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public bool? SQLTruncated { get; set; }
 
             /// <summary>
-            /// <para>The maximum length of the SQL statement. 5120 is returned. Unit: character. SQL statements that exceed this limit are truncated.</para>
+            /// <para>The truncation threshold for the SQL statement. The value is fixed at 5,120 characters. SQL statements that exceed this length are truncated.</para>
             /// 
             /// <b>Example:</b>
             /// <para>5120</para>
@@ -252,7 +252,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? SQLTruncatedThreshold { get; set; }
 
             /// <summary>
-            /// <para>The number of entries scanned.</para>
+            /// <para>The number of scanned rows.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -272,7 +272,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ScanSize { get; set; }
 
             /// <summary>
-            /// <para>The beginning of the time range in which the SQL statement is executed. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since January 1, 1970, 00:00:00 UTC.</para>
+            /// <para>The execution start time of the SQL statement. The time is a UNIX timestamp in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1632933704000</para>
@@ -282,11 +282,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? StartTime { get; set; }
 
             /// <summary>
-            /// <para>The state of the SQL statement. Valid values:</para>
+            /// <para>The status of the SQL statement. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>running</b></description></item>
-            /// <item><description><b>finished</b></description></item>
-            /// <item><description><b>failed</b></description></item>
+            /// <item><description><b>running</b>: The SQL statement is running.</description></item>
+            /// <item><description><b>finished</b>: The SQL statement is finished.</description></item>
+            /// <item><description><b>failed</b>: The SQL statement failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -297,7 +297,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The amount of time that is consumed to generate an execution plan. Unit: milliseconds.</para>
+            /// <para>The time taken to generate the execution plan. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -307,7 +307,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? TotalPlanningTime { get; set; }
 
             /// <summary>
-            /// <para>The total number of stages generated.</para>
+            /// <para>The total number of stages generated by the query.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -317,7 +317,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public int? TotalStages { get; set; }
 
             /// <summary>
-            /// <para>The username that is used to execute the SQL statement.</para>
+            /// <para>The username that executed the SQL statement.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test_user</para>
@@ -339,7 +339,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>

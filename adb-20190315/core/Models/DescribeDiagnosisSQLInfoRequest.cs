@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeDiagnosisSQLInfoRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the cluster.</para>
+        /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a specific region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the ID of an AnalyticDB for MySQL Data Warehouse Edition cluster in a specified region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,12 +24,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The language of file titles and error messages. Valid values:</para>
+        /// <para>The language of the downloaded file title and some error messages. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: simplified Chinese</description></item>
-        /// <item><description><b>en</b>: English</description></item>
-        /// <item><description><b>ja</b>: Japanese</description></item>
-        /// <item><description><b>zh-tw</b>: traditional Chinese</description></item>
+        /// <item><description><b>zh</b>: Simplified Chinese.</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>ja</b>: Japanese.</description></item>
+        /// <item><description><b>zh-tw</b>: Traditional Chinese.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -41,9 +41,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The ID of the query.</para>
+        /// <para>The query ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the query ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the query ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -55,9 +55,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ProcessId { get; set; }
 
         /// <summary>
-        /// <para>The IP address and port number of the AnalyticDB for MySQL frontend node on which the SQL statement is executed.</para>
+        /// <para>The IP address and port of the AnalyticDB for MySQL frontend node that executes the SQL statement.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the IP address and port number of the frontend node.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the IP address and port of the frontend node.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -68,9 +68,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ProcessRcHost { get; set; }
 
         /// <summary>
-        /// <para>The execution start time of the SQL statement. Specify the time in the UNIX timestamp format. Unit: milliseconds.</para>
+        /// <para>The start time of the SQL statement execution. The time is a UNIX timestamp in milliseconds.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the execution start time of the SQL statement.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the start time of the SQL statement execution.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -81,18 +81,15 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ProcessStartTime { get; set; }
 
         /// <summary>
-        /// <para>The state of the SQL statement. Valid values:</para>
+        /// <para>The status of the SQL statement. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>running</b></para>
-        /// </description></item>
-        /// <item><description><para><b>finished</b></para>
-        /// </description></item>
-        /// <item><description><para><b>failed</b></para>
+        /// <item><description><b>running</b>: Running.</description></item>
+        /// <item><description><b>finished</b>: Completed.</description></item>
+        /// <item><description><b>failed</b>: Failed.<remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL statement summary of a specified AnalyticDB for MySQL cluster, including the status of the SQL statement.</para>
+        /// </remarks>
         /// </description></item>
         /// </list>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/308207.html">DescribeDiagnosisRecords</a> operation to query the SQL summary information of a specified AnalyticDB for MySQL cluster, including the state of the SQL statement.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>running</para>
@@ -102,9 +99,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ProcessState { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the cluster.</para>
+        /// <para>The region ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs supported by AnalyticDB for MySQL.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

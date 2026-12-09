@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeInclinedTablesResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried detection items and detection results.</para>
+        /// <para>The list of check items and check results.</para>
         /// </summary>
         [NameInMap("DetectionItems")]
         [Validation(Required=false)]
         public List<DescribeInclinedTablesResponseBodyDetectionItems> DetectionItems { get; set; }
         public class DescribeInclinedTablesResponseBodyDetectionItems : TeaModel {
             /// <summary>
-            /// <para>The message of the detection result.</para>
+            /// <para>The check result message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>There are a total of 10 tables with an excessive number of primary keys.</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The name of the detection item.</para>
+            /// <para>The name of the check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Excessive primary key fields</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The severity level of the detection result. Valid values:</para>
+            /// <para>The status of the check result. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>NORMAL</description></item>
             /// <item><description>WARNING</description></item>
@@ -54,21 +54,21 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The queried tables.</para>
+        /// <para>The list of tables.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public DescribeInclinedTablesResponseBodyItems Items { get; set; }
         public class DescribeInclinedTablesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The queried table.</para>
+            /// <para>The list of database tables.</para>
             /// </summary>
             [NameInMap("Table")]
             [Validation(Required=false)]
             public List<DescribeInclinedTablesResponseBodyItemsTable> Table { get; set; }
             public class DescribeInclinedTablesResponseBodyItemsTable : TeaModel {
                 /// <summary>
-                /// <para>Indicates whether data is skewed in the table.</para>
+                /// <para>Indicates whether the table is skewed.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>true</para>
@@ -78,7 +78,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string IsIncline { get; set; }
 
                 /// <summary>
-                /// <para>The name of the table.</para>
+                /// <para>The name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ff</para>
@@ -108,7 +108,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Schema { get; set; }
 
                 /// <summary>
-                /// <para>The number of rows in the table.</para>
+                /// <para>The size of the table and the number of rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2416527</para>
@@ -118,7 +118,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Size { get; set; }
 
                 /// <summary>
-                /// <para>The percentage of the table size.</para>
+                /// <para>The space ratio.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>89</para>
@@ -128,7 +128,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public double? SpaceRatio { get; set; }
 
                 /// <summary>
-                /// <para>The total data size of the table.</para>
+                /// <para>The total size.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>65</para>
@@ -172,7 +172,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string PageSize { get; set; }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AD222E9-E606-4A42-BF6D-8A4442913CEF</para>
@@ -182,7 +182,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>15</para>

@@ -10,17 +10,19 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeActiveOperationTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried O\&amp;M tasks.</para>
+        /// <para>The list of items.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public List<DescribeActiveOperationTasksResponseBodyItems> Items { get; set; }
         public class DescribeActiveOperationTasksResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>Indicates whether the O\&amp;M task can be canceled. Valid values:</para>
+            /// <para>Specifies whether the event can be canceled. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: no.</description></item>
-            /// <item><description>1: yes.</description></item>
+            /// <item><description><para>0: no</para>
+            /// </description></item>
+            /// <item><description><para>1: yes</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -31,10 +33,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string AllowCancel { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the execution time of the O\&amp;M task can be changed. Valid values:</para>
+            /// <para>Specifies whether the time can be modified. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>0: no.</description></item>
-            /// <item><description>1: yes.</description></item>
+            /// <item><description><para>0: no</para>
+            /// </description></item>
+            /// <item><description><para>1: yes</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -45,7 +49,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string AllowChange { get; set; }
 
             /// <summary>
-            /// <para>The trigger level of the O\&amp;M task.</para>
+            /// <para>The change level.</para>
             /// 
             /// <b>Example:</b>
             /// <para>all</para>
@@ -55,7 +59,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ChangeLevel { get; set; }
 
             /// <summary>
-            /// <para>The trigger level of the O\&amp;M task.</para>
+            /// <para>The change level in English.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Risk repairment</para>
@@ -65,7 +69,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ChangeLevelEn { get; set; }
 
             /// <summary>
-            /// <para>The trigger level of the O\&amp;M task in Chinese.</para>
+            /// <para>The change level in Chinese.</para>
             /// 
             /// <b>Example:</b>
             /// <para>System maintenance</para>
@@ -75,7 +79,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ChangeLevelZh { get; set; }
 
             /// <summary>
-            /// <para>The time when the O\&amp;M task was created.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-15T16:00:00Z</para>
@@ -85,7 +89,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string CreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The zone ID.</para>
+            /// <para>The current availability zone.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-beijing-k</para>
@@ -115,7 +119,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DbVersion { get; set; }
 
             /// <summary>
-            /// <para>The end time of the O\&amp;M task.</para>
+            /// <para>The deadline.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-15T16:00:00Z</para>
@@ -125,7 +129,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Deadline { get; set; }
 
             /// <summary>
-            /// <para>The O\&amp;M task ID.</para>
+            /// <para>The task ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2389899</para>
@@ -135,7 +139,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public int? Id { get; set; }
 
             /// <summary>
-            /// <para>The impact of the O\&amp;M task.</para>
+            /// <para>The impact.</para>
             /// 
             /// <b>Example:</b>
             /// <para>TransientDisconnectionAndMinorVersionUpgrade</para>
@@ -145,7 +149,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Impact { get; set; }
 
             /// <summary>
-            /// <para>The impact of the O\&amp;M task.</para>
+            /// <para>The impact description in English.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Transient instance disconnection, minor version upgrade</para>
@@ -155,27 +159,27 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ImpactEn { get; set; }
 
             /// <summary>
-            /// <para>The impact of the O\&amp;M task in Chinese.</para>
+            /// <para>The impact description in Chinese.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Service interruption and minor version update</para>
+            /// <para>Instance transient disconnection, minor version update</para>
             /// </summary>
             [NameInMap("ImpactZh")]
             [Validation(Required=false)]
             public string ImpactZh { get; set; }
 
             /// <summary>
-            /// <para>The description of the O\&amp;M task.</para>
+            /// <para>The description.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>The description of the cluster to be maintained</para>
             /// </summary>
             [NameInMap("InsComment")]
             [Validation(Required=false)]
             public string InsComment { get; set; }
 
             /// <summary>
-            /// <para>The name of the cluster.</para>
+            /// <para>The cluster name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>am-2ze307ym37t762hnl</para>
@@ -185,7 +189,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string InsName { get; set; }
 
             /// <summary>
-            /// <para>The time when the O\&amp;M task was modified.</para>
+            /// <para>The modification time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-15T16:00:00Z</para>
@@ -195,7 +199,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The preparation time period for the O\&amp;M task.</para>
+            /// <para>The preparation interval.</para>
             /// 
             /// <b>Example:</b>
             /// <para>03:00:00</para>
@@ -205,7 +209,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string PrepareInterval { get; set; }
 
             /// <summary>
-            /// <para>The region ID.</para>
+            /// <para>The region.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -215,17 +219,17 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The response message.</para>
+            /// <para>The result information.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>xxx</para>
+            /// <para>The result information of the O&amp;M task</para>
             /// </summary>
             [NameInMap("ResultInfo")]
             [Validation(Required=false)]
             public string ResultInfo { get; set; }
 
             /// <summary>
-            /// <para>The start time of the O\&amp;M task.</para>
+            /// <para>The start time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-15T16:00:00Z</para>
@@ -235,10 +239,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The status of the O\&amp;M task. Valid values:</para>
+            /// <para>The status. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>3: pending.</description></item>
-            /// <item><description>4: executing.</description></item>
+            /// <item><description><para>3: pending</para>
+            /// </description></item>
+            /// <item><description><para>4: running</para>
+            /// </description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -249,14 +255,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public int? Status { get; set; }
 
             /// <summary>
-            /// <para>The child instance IDs.</para>
+            /// <para>The list of sub-instances.</para>
             /// </summary>
             [NameInMap("SubInsNames")]
             [Validation(Required=false)]
             public List<string> SubInsNames { get; set; }
 
             /// <summary>
-            /// <para>The time when the switchover was performed.</para>
+            /// <para>The switchover time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-15T16:00:00Z</para>
@@ -266,17 +272,17 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SwitchTime { get; set; }
 
             /// <summary>
-            /// <para>The parameters of the O\&amp;M task.</para>
+            /// <para>The task parameters.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;outer_user_params\&quot;:{\&quot;TargetMinorVersion\&quot;:\&quot;3.2.2.6\&quot;,\&quot;detailCode\&quot;:\&quot;OldKernelVersionUpgrade\&quot;,\&quot;cancelCode\&quot;:\&quot;OutOfNewFeatureAndStability\&quot;},\&quot;params\&quot;:{},\&quot;internal_params\&quot;:{\&quot;instanceInfo\&quot;:[],\&quot;destHostInfo\&quot;:[]}}</para>
+            /// <para>{&quot;outer_user_params&quot;:{&quot;TargetMinorVersion&quot;:&quot;3.2.2.6&quot;,&quot;detailCode&quot;:&quot;OldKernelVersionUpgrade&quot;,&quot;cancelCode&quot;:&quot;OutOfNewFeatureAndStability&quot;},&quot;params&quot;:{},&quot;internal_params&quot;:{&quot;instanceInfo&quot;:[],&quot;destHostInfo&quot;:[]}}</para>
             /// </summary>
             [NameInMap("TaskParams")]
             [Validation(Required=false)]
             public string TaskParams { get; set; }
 
             /// <summary>
-            /// <para>The type of the O\&amp;M task.</para>
+            /// <para>The task type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rds_apsaradb_upgrade</para>
@@ -286,7 +292,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string TaskType { get; set; }
 
             /// <summary>
-            /// <para>The type of the O\&amp;M task.</para>
+            /// <para>The task type in English.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Minor version update</para>
@@ -296,10 +302,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string TaskTypeEn { get; set; }
 
             /// <summary>
-            /// <para>The type of the O\&amp;M task in Chinese.</para>
+            /// <para>The task type in Chinese.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>Minor version update</para>
+            /// <para>Minor version upgrade</para>
             /// </summary>
             [NameInMap("TaskTypeZh")]
             [Validation(Required=false)]
@@ -338,7 +344,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>20</para>

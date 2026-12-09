@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The queried VPCs.</para>
+        /// <para>The details of the VPCs.</para>
         /// </summary>
         [NameInMap("Vpcs")]
         [Validation(Required=false)]
         public DescribeVpcsResponseBodyVpcs Vpcs { get; set; }
         public class DescribeVpcsResponseBodyVpcs : TeaModel {
             /// <summary>
-            /// <para>The queried VPC.</para>
+            /// <para>The details of the VPCs.</para>
             /// </summary>
             [NameInMap("Vpc")]
             [Validation(Required=false)]
             public List<DescribeVpcsResponseBodyVpcsVpc> Vpc { get; set; }
             public class DescribeVpcsResponseBodyVpcsVpc : TeaModel {
                 /// <summary>
-                /// <para>The ID of the Alibaba Cloud account.</para>
+                /// <para>The Alibaba Cloud account ID.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1431771514176727</para>
@@ -86,8 +86,8 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 /// <summary>
                 /// <para>Indicates whether the VPC is the default VPC in the region. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>true</description></item>
-                /// <item><description>false</description></item>
+                /// <item><description>true: The VPC is the default VPC in the region.</description></item>
+                /// <item><description>false: The VPC is not the default VPC in the region.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -98,7 +98,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public bool? IsDefault { get; set; }
 
                 /// <summary>
-                /// <para>The region in which the VPC resides.</para>
+                /// <para>The region where the VPC is located.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>cn-hangzhou</para>
@@ -110,8 +110,8 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 /// <summary>
                 /// <para>The status of the VPC. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description>Pending</description></item>
-                /// <item><description>Available</description></item>
+                /// <item><description>Pending: The VPC is being configured.</description></item>
+                /// <item><description>Available: The VPC is available.</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -122,7 +122,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Status { get; set; }
 
                 /// <summary>
-                /// <para>The vSwitches in the VPC.</para>
+                /// <para>The IDs of the vSwitches.</para>
                 /// </summary>
                 [NameInMap("VSwitchs")]
                 [Validation(Required=false)]
@@ -159,7 +159,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                     public string GmtModified { get; set; }
 
                     /// <summary>
-                    /// <para>Indicates whether the vSwitch is the default vSwitch. Valid values: <b>true</b> <b>false</b></para>
+                    /// <para>Indicates whether the vSwitch is the default vSwitch. Valid values:
+                    /// <b>true</b>: The vSwitch is the default vSwitch.
+                    /// <b>false</b>: The vSwitch is not the default vSwitch.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>false</para>
@@ -179,10 +181,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                     public string IzNo { get; set; }
 
                     /// <summary>
-                    /// <para>The status of the vSwitch. Valid values:</para>
+                    /// <para>The status of the VPC. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description>Pending</description></item>
-                    /// <item><description>Available</description></item>
+                    /// <item><description>Pending: The VPC is being configured.</description></item>
+                    /// <item><description>Available: The VPC is available.</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -193,7 +195,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                     public string Status { get; set; }
 
                     /// <summary>
-                    /// <para>The vSwitch ID.</para>
+                    /// <para>The IDs of the vSwitches.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>vsw-8vbxk6ij0yz16bu4l3ijj</para>

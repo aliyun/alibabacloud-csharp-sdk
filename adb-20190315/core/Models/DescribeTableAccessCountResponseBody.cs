@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeTableAccessCountResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details of table usage.</para>
+        /// <para>The table usage details.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public List<DescribeTableAccessCountResponseBodyItems> Items { get; set; }
         public class DescribeTableAccessCountResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The number of times the table was accessed.</para>
+            /// <para>The number of accesses to the table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string InstanceName { get; set; }
 
             /// <summary>
-            /// <para>The date of table usage.</para>
+            /// <para>The date when the table was used.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-08-30</para>

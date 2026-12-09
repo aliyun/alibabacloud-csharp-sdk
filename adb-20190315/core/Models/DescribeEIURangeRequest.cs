@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeEIURangeRequest : TeaModel {
         /// <summary>
-        /// <para>The specifications of the compute resources.</para>
+        /// <para>The compute resource specifications.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/469002.html">DescribeComputeResource</a> operation to query the specifications of compute resources.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/469002.html">DescribeComputeResource</a> operation to query the compute resource specifications.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -26,16 +26,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ComputeResource { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Data Lakehouse Edition cluster.</para>
+        /// <para>The ID of the Data Warehouse Edition cluster.</para>
         /// <list type="bullet">
-        /// <item><description><para>This parameter can be left empty when <b>Operation</b> is set to <b>Buy</b>.</para>
-        /// </description></item>
-        /// <item><description><para>This parameter is required when <b>Operation</b> is set to <b>Upgrade</b> or <b>Downgrade</b>.</para>
+        /// <item><description>If <b>Operation</b> is <b>Buy</b>, this parameter can be left empty.</description></item>
+        /// <item><description>If <b>Operation</b> is <b>Upgrade</b> or <b>Downgrade</b>, this parameter is required.<remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the ID of the Data Warehouse Edition cluster.</para>
+        /// </remarks>
         /// </description></item>
         /// </list>
-        /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the ID of the Data Lakehouse Edition cluster.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>am-bp16t5ci7r74s****</para>
@@ -47,10 +45,8 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The cluster version. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>3.0</b> (default): Data Lakehouse Edition.</para>
-        /// </description></item>
-        /// <item><description><para><b>5.0</b>: includes Data Lakehouse Edition, Enterprise Edition, and Basic Edition.</para>
-        /// </description></item>
+        /// <item><description><b>3.0</b> (default): Data Warehouse Edition.</description></item>
+        /// <item><description><b>5.0</b>: includes Data Lakehouse Edition, Enterprise Edition, and Basic Edition.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -63,10 +59,8 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The operation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Buy</b>: Purchase a cluster.</para>
-        /// </description></item>
-        /// <item><description><para><b>Modify</b>: Change the specifications of a cluster.</para>
-        /// </description></item>
+        /// <item><description><b>Buy</b>: creates a cluster.</description></item>
+        /// <item><description><b>Modify</b>: modifies the specifications of a cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -85,12 +79,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The edition. Valid values:</para>
+        /// <para>The product edition. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>EnterpriseVersion</b>: Enterprise Edition.</para>
-        /// </description></item>
-        /// <item><description><para><b>BasicVersion</b>: Basic Edition.</para>
-        /// </description></item>
+        /// <item><description><b>EnterpriseVersion</b>: Enterprise Edition.</description></item>
+        /// <item><description><b>BasicVersion</b>: Basic Edition.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -103,7 +95,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID of the cluster.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID of the cluster.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -133,14 +125,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The specifications of the storage resources. The default value is <b>8ACU</b>. Valid values:</para>
+        /// <para>The storage resource specifications. Default value: <b>8ACU</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>8ACU</b></para>
-        /// </description></item>
-        /// <item><description><para><b>12ACU</b></para>
-        /// </description></item>
-        /// <item><description><para><b>16ACU</b></para>
-        /// </description></item>
+        /// <item><description><b>8ACU</b></description></item>
+        /// <item><description><b>12ACU</b></description></item>
+        /// <item><description><b>16ACU</b></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -153,10 +142,8 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The sub-operation type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Upgrade</b>: Upgrade a cluster.</para>
-        /// </description></item>
-        /// <item><description><para><b>Downgrade</b>: Downgrade a cluster.</para>
-        /// </description></item>
+        /// <item><description><b>Upgrade</b>: upgrades the specifications of a cluster.</description></item>
+        /// <item><description><b>Downgrade</b>: downgrades the specifications of a cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -169,7 +156,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The zone ID.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/612293.html">DescribeDBClusters</a> operation to query the zone ID of the cluster.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/612293.html">DescribeDBClusters</a> operation to query the zone ID of the cluster.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

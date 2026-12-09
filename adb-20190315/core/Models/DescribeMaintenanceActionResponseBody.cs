@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeMaintenanceActionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried O\&amp;M events.</para>
+        /// <para>The list of events.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public List<DescribeMaintenanceActionResponseBodyItems> Items { get; set; }
         public class DescribeMaintenanceActionResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The time when the O\&amp;M event was created. The time follows the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time is displayed in UTC.</para>
+            /// <para>The creation time of the O&amp;M event. The time is in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-06-30T02:44:27Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string CreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The ID of the cluster that is involved in the O\&amp;M event.</para>
+            /// <para>The ID of the cluster involved in the O&amp;M event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>am-****************</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The database engine.</para>
+            /// <para>The engine type of the database.</para>
             /// 
             /// <b>Example:</b>
             /// <para>analyticdb</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBType { get; set; }
 
             /// <summary>
-            /// <para>The version of the database engine.</para>
+            /// <para>The database engine version number.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3.0</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBVersion { get; set; }
 
             /// <summary>
-            /// <para>The deadline before which the event can be executed. The time follows the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time is displayed in UTC.</para>
+            /// <para>The latest time within the adjustable range for the execution time of the O&amp;M event. The time is in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-07-04T15:59:59Z</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Deadline { get; set; }
 
             /// <summary>
-            /// <para>The ID of the O\&amp;M event.</para>
+            /// <para>The ID of the O&amp;M event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>11111</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public int? Id { get; set; }
 
             /// <summary>
-            /// <para>The point in time at which the switchover time of the O\&amp;M event was modified. The time follows the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time is displayed in UTC.</para>
+            /// <para>The time when the switchover time of the O&amp;M event is modified. The time is in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-07-03T06:33:00Z</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>The preparation time that is required before the pending O\&amp;M event can be switched. The time is in the <c>HH:mm:ss</c> format.</para>
+            /// <para>The preparation time required before the switchover of the O&amp;M event. The time is in the <c>HH:mm:ss</c> format.</para>
             /// 
             /// <b>Example:</b>
             /// <para>02:00:00</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string PrepareInterval { get; set; }
 
             /// <summary>
-            /// <para>The ID of the region where the O\&amp;M event occurs.</para>
+            /// <para>The region ID of the region where the O&amp;M event occurs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>cn-hangzhou</para>
@@ -107,9 +107,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Region { get; set; }
 
             /// <summary>
-            /// <para>The execution result of the O\&amp;M event.</para>
+            /// <para>The execution result of the O&amp;M event.</para>
             /// <remarks>
-            /// <para>This parameter is returned only when the value of <c>Status</c> is <b>FAILED</b> or <b>CANCEL</b>.</para>
+            /// <para>This parameter is returned only when the value of <c>Status</c> is <b>FAILED</b> (the event is completed but the execution failed) or <b>CANCEL</b> (the event is canceled).</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -120,7 +120,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ResultInfo { get; set; }
 
             /// <summary>
-            /// <para>The time when the task was executed in the backend. The time follows the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time is displayed in UTC.</para>
+            /// <para>The time when the O&amp;M event is executed in the background. The time is in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-07-03T04:00:00Z</para>
@@ -130,20 +130,18 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string StartTime { get; set; }
 
             /// <summary>
-            /// <para>The state of the event.</para>
+            /// <para>The status of the event.</para>
             /// <list type="bullet">
-            /// <item><description><para>If you set <c>IsHistory</c> to <b>0</b>, the state of the pending O\&amp;M event is returned. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><b>WAITING_MODIFY</b>: The start time of the O\&amp;M event is waiting to be set.</description></item>
-            /// <item><description><b>WAITING</b>: The O\&amp;M event is waiting to be processed.</description></item>
-            /// <item><description><b>PROCESSING</b>: The O\&amp;M event is being processed. The switchover time of an event in this state cannot be changed.</description></item>
+            /// <item><description>If you set <c>IsHistory</c> to <b>0</b>, the status details of pending O&amp;M events are returned. Valid values:<list type="bullet">
+            /// <item><description><b>WAITING_MODIFY</b>: waiting for the user to set the start time of the O&amp;M event</description></item>
+            /// <item><description><b>WAITING</b>: the O&amp;M event is waiting to be processed</description></item>
+            /// <item><description><b>PROCESSING</b>: the O&amp;M event is being processed (you cannot modify the switchover time of an event in this state)</description></item>
             /// </list>
             /// </description></item>
-            /// <item><description><para>If you set <c>IsHistory</c> to <b>1</b>, the state of the historical O\&amp;M event is returned. Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description><b>SUCCESS</b>: The event ended and the execution succeeded.</description></item>
-            /// <item><description><b>FAILED</b>: The event ended but the execution failed.</description></item>
-            /// <item><description><b>CANCEL</b>: The event was canceled.</description></item>
+            /// <item><description>If you set <c>IsHistory</c> to <b>1</b>, the status details of historical O&amp;M events are returned. Valid values:<list type="bullet">
+            /// <item><description><b>SUCCESS</b>: the event is completed and executed successfully</description></item>
+            /// <item><description><b>FAILED</b>: the event is completed but the execution failed</description></item>
+            /// <item><description><b>CANCEL</b>: the event is canceled</description></item>
             /// </list>
             /// </description></item>
             /// </list>
@@ -156,7 +154,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the pending O\&amp;M event is switched. The time follows the ISO 8601 standard in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format. The time is displayed in UTC.</para>
+            /// <para>The expected switchover time of the O&amp;M event. The time is in the <c>yyyy-MM-ddTHH:mm:ssZ</c> format (UTC time).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-07-03T06:00:00Z</para>
@@ -166,7 +164,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SwitchTime { get; set; }
 
             /// <summary>
-            /// <para>The type of the O\&amp;M event.</para>
+            /// <para>The type of the O&amp;M event.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rds_apsaradb_upgrade</para>
@@ -208,7 +206,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2</para>

@@ -10,12 +10,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class ApplyAdviceByIdResponseBody : TeaModel {
         /// <summary>
-        /// <para>The result of the operation. Valid values:</para>
+        /// <para>The execution result of applying the suggestion. Value description:</para>
         /// <list type="bullet">
-        /// <item><description><para>Returns <b>SUCCESS</b> if the request is successful.</para>
-        /// </description></item>
-        /// <item><description><para>Returns an error message if the request fails.</para>
-        /// </description></item>
+        /// <item><description>If the request is normal, <b>SUCCESS</b> is returned. </description></item>
+        /// <item><description>If the request is abnormal, the specific error message is returned.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

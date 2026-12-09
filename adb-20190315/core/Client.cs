@@ -18,6 +18,9 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         public Client(AlibabaCloud.OpenApiClient.Models.Config config): base(config)
         {
+            this._productId = "adb";
+            AlibabaCloud.GatewayPop.Client gatewayClient = new AlibabaCloud.GatewayPop.Client();
+            this._spi = gatewayClient;
             this._endpointRule = "regional";
             this._endpointMap = new Dictionary<string, string>
             {
@@ -65,21 +68,6 @@ namespace AlibabaCloud.SDK.Adb20190315
                 {"eu-west-1-oxs", "adb.ap-northeast-1.aliyuncs.com"},
                 {"me-east-1", "adb.ap-northeast-1.aliyuncs.com"},
                 {"rus-west-1-pop", "adb.ap-northeast-1.aliyuncs.com"},
-                {"cn-chengdu", "adb.cn-chengdu.aliyuncs.com"},
-                {"cn-wulanchabu", "adb.cn-wulanchabu.aliyuncs.com"},
-                {"cn-zhangjiakou", "adb.cn-zhangjiakou.aliyuncs.com"},
-                {"ap-northeast-2", "adb.ap-northeast-2.aliyuncs.com"},
-                {"ap-northeast-1", "adb.ap-northeast-1.aliyuncs.com"},
-                {"cn-guangzhou", "adb.cn-guangzhou.aliyuncs.com"},
-                {"ap-southeast-3", "adb.ap-southeast-3.aliyuncs.com"},
-                {"cn-huhehaote", "adb.cn-huhehaote.aliyuncs.com"},
-                {"ap-southeast-5", "adb.ap-southeast-5.aliyuncs.com"},
-                {"ap-southeast-6", "adb.ap-southeast-6.aliyuncs.com"},
-                {"ap-southeast-7", "adb.ap-southeast-7.aliyuncs.com"},
-                {"eu-west-1", "adb.eu-west-1.aliyuncs.com"},
-                {"eu-central-1", "adb.eu-central-1.aliyuncs.com"},
-                {"na-south-1", "adb.na-south-1.aliyuncs.com"},
-                {"me-central-1", "adb.me-central-1.aliyuncs.com"},
             };
             CheckConfig(config);
             this._endpoint = GetEndpoint("adb", _regionId, _endpointRule, _network, _suffix, _endpointMap, _endpoint);
@@ -101,7 +89,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies for a public endpoint for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Applies for a public endpoint for a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -163,7 +151,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies for a public endpoint for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Applies for a public endpoint for a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -225,7 +213,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies for a public endpoint for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Applies for a public endpoint for a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -243,7 +231,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies for a public endpoint for an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Applies for a public endpoint for a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -261,7 +249,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies optimization advice.</para>
+        /// <para>Invokes the ApplyAdviceById operation to apply optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -323,7 +311,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies optimization advice.</para>
+        /// <para>Invokes the ApplyAdviceById operation to apply optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -385,7 +373,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies optimization advice.</para>
+        /// <para>Invokes the ApplyAdviceById operation to apply optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -403,7 +391,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies optimization advice.</para>
+        /// <para>Invokes the ApplyAdviceById operation to apply optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -421,13 +409,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an Elastic Network Interface (ENI) in a VPC for a Data Warehouse Edition cluster to enable network access from AnalyticDB for MySQL nodes to your VPC.</para>
+        /// <para>Creates elastic network interfaces (ENIs), a type of virtual network interface controller (NIC), for a Data Warehouse Edition cluster to create a VPC network connection and enable network access from ADB nodes to the user VPC.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Usage notes</h3>
-        /// <para>This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode.</para>
+        /// <para>This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -485,13 +473,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an Elastic Network Interface (ENI) in a VPC for a Data Warehouse Edition cluster to enable network access from AnalyticDB for MySQL nodes to your VPC.</para>
+        /// <para>Creates elastic network interfaces (ENIs), a type of virtual network interface controller (NIC), for a Data Warehouse Edition cluster to create a VPC network connection and enable network access from ADB nodes to the user VPC.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Usage notes</h3>
-        /// <para>This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode.</para>
+        /// <para>This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -549,13 +537,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an Elastic Network Interface (ENI) in a VPC for a Data Warehouse Edition cluster to enable network access from AnalyticDB for MySQL nodes to your VPC.</para>
+        /// <para>Creates elastic network interfaces (ENIs), a type of virtual network interface controller (NIC), for a Data Warehouse Edition cluster to create a VPC network connection and enable network access from ADB nodes to the user VPC.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Usage notes</h3>
-        /// <para>This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode.</para>
+        /// <para>This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -573,13 +561,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates an Elastic Network Interface (ENI) in a VPC for a Data Warehouse Edition cluster to enable network access from AnalyticDB for MySQL nodes to your VPC.</para>
+        /// <para>Creates elastic network interfaces (ENIs), a type of virtual network interface controller (NIC), for a Data Warehouse Edition cluster to create a VPC network connection and enable network access from ADB nodes to the user VPC.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Usage notes</h3>
-        /// <para>This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode.</para>
+        /// <para>This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -597,7 +585,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies multiple optimization suggestions.</para>
+        /// <para>Applies multiple optimization suggestions in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -659,7 +647,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies multiple optimization suggestions.</para>
+        /// <para>Applies multiple optimization suggestions in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -721,7 +709,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies multiple optimization suggestions.</para>
+        /// <para>Applies multiple optimization suggestions in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -739,7 +727,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Applies multiple optimization suggestions.</para>
+        /// <para>Applies multiple optimization suggestions in batches.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -757,15 +745,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The BindDBResourceGroupWithUser operation attaches a database account to a resource group in a Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Binds a database account to a resource group in a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Notes</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode that have 32 or more cores.</description></item>
-        /// <item><description>You cannot attach database accounts to the default resource group USER_DEFAULT.</description></item>
+        /// <item><description>This operation is applicable only to elastic mode Cluster Edition (new version) clusters with 32 or more cores.</description></item>
+        /// <item><description>The default resource group USER_DEFAULT does not support binding database accounts.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -836,15 +824,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The BindDBResourceGroupWithUser operation attaches a database account to a resource group in a Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Binds a database account to a resource group in a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Notes</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode that have 32 or more cores.</description></item>
-        /// <item><description>You cannot attach database accounts to the default resource group USER_DEFAULT.</description></item>
+        /// <item><description>This operation is applicable only to elastic mode Cluster Edition (new version) clusters with 32 or more cores.</description></item>
+        /// <item><description>The default resource group USER_DEFAULT does not support binding database accounts.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -915,15 +903,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The BindDBResourceGroupWithUser operation attaches a database account to a resource group in a Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Binds a database account to a resource group in a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Notes</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode that have 32 or more cores.</description></item>
-        /// <item><description>You cannot attach database accounts to the default resource group USER_DEFAULT.</description></item>
+        /// <item><description>This operation is applicable only to elastic mode Cluster Edition (new version) clusters with 32 or more cores.</description></item>
+        /// <item><description>The default resource group USER_DEFAULT does not support binding database accounts.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -942,15 +930,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The BindDBResourceGroupWithUser operation attaches a database account to a resource group in a Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Binds a database account to a resource group in a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Notes</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation is available only for Data Warehouse Edition (V3.0) clusters in elastic mode that have 32 or more cores.</description></item>
-        /// <item><description>You cannot attach database accounts to the default resource group USER_DEFAULT.</description></item>
+        /// <item><description>This operation is applicable only to elastic mode Cluster Edition (new version) clusters with 32 or more cores.</description></item>
+        /// <item><description>The default resource group USER_DEFAULT does not support binding database accounts.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -969,15 +957,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the BindDBResourcePoolWithUser operation to attach a resource group to a database account.</para>
+        /// <para>Binds a resource group to a database user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Notes</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation is available only for Data Warehouse Edition clusters in elastic mode that have 32 cores or more.</description></item>
-        /// <item><description>The default resource group USER_DEFAULT does not support attaching database accounts.</description></item>
+        /// <item><description>This operation is applicable only to Elastic mode Cluster Edition (new version) clusters with 32 or more cores.</description></item>
+        /// <item><description>The default resource group USER_DEFAULT does not support binding database accounts.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1048,15 +1036,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the BindDBResourcePoolWithUser operation to attach a resource group to a database account.</para>
+        /// <para>Binds a resource group to a database user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Notes</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation is available only for Data Warehouse Edition clusters in elastic mode that have 32 cores or more.</description></item>
-        /// <item><description>The default resource group USER_DEFAULT does not support attaching database accounts.</description></item>
+        /// <item><description>This operation is applicable only to Elastic mode Cluster Edition (new version) clusters with 32 or more cores.</description></item>
+        /// <item><description>The default resource group USER_DEFAULT does not support binding database accounts.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1127,15 +1115,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the BindDBResourcePoolWithUser operation to attach a resource group to a database account.</para>
+        /// <para>Binds a resource group to a database user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Notes</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation is available only for Data Warehouse Edition clusters in elastic mode that have 32 cores or more.</description></item>
-        /// <item><description>The default resource group USER_DEFAULT does not support attaching database accounts.</description></item>
+        /// <item><description>This operation is applicable only to Elastic mode Cluster Edition (new version) clusters with 32 or more cores.</description></item>
+        /// <item><description>The default resource group USER_DEFAULT does not support binding database accounts.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1154,15 +1142,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the BindDBResourcePoolWithUser operation to attach a resource group to a database account.</para>
+        /// <para>Binds a resource group to a database user.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Notes</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>This operation is available only for Data Warehouse Edition clusters in elastic mode that have 32 cores or more.</description></item>
-        /// <item><description>The default resource group USER_DEFAULT does not support attaching database accounts.</description></item>
+        /// <item><description>This operation is applicable only to Elastic mode Cluster Edition (new version) clusters with 32 or more cores.</description></item>
+        /// <item><description>The default resource group USER_DEFAULT does not support binding database accounts.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1181,7 +1169,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels O\\\&amp;M events.</para>
+        /// <para>Cancels O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1247,7 +1235,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels O\\\&amp;M events.</para>
+        /// <para>Cancels O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1313,7 +1301,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels O\\\&amp;M events.</para>
+        /// <para>Cancels O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1331,7 +1319,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Cancels O\\\&amp;M events.</para>
+        /// <para>Cancels O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1349,7 +1337,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether a service-linked role is created.</para>
+        /// <para>Checks whether the service-linked role has been created.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1411,7 +1399,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether a service-linked role is created.</para>
+        /// <para>Checks whether the service-linked role has been created.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1473,7 +1461,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether a service-linked role is created.</para>
+        /// <para>Checks whether the service-linked role has been created.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1491,7 +1479,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Checks whether a service-linked role is created.</para>
+        /// <para>Checks whether the service-linked role has been created.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1509,7 +1497,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CreateAccount operation to create an account.</para>
+        /// <para>Creates an account.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1593,7 +1581,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CreateAccount operation to create an account.</para>
+        /// <para>Creates an account.</para>
         /// </summary>
         /// 
         /// <param name="tmpReq">
@@ -1677,7 +1665,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CreateAccount operation to create an account.</para>
+        /// <para>Creates an account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1695,7 +1683,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CreateAccount operation to create an account.</para>
+        /// <para>Creates an account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -1713,16 +1701,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a Data Warehouse cluster.</para>
+        /// <para>Creates a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Considerations</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>After creating a cluster, you are charged based on the cluster specifications you selected. For more information on the billable items and pricing for the Data Warehouse Edition, see <a href="https://help.aliyun.com/document_detail/303131.html">Billable items for Data Warehouse Edition</a> and <a href="https://help.aliyun.com/document_detail/135229.html">Pricing for Data Warehouse Edition</a>.
-        /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>The Data Warehouse Edition is no longer available for new purchases; you can purchase Enterprise Edition or Basic Edition instead. The Enterprise, Basic, and Lakehouse editions all share the same features. For more information, see <a href="https://help.aliyun.com/document_detail/205001.html">product editions</a>.</description></item>
+        /// <item><description>After a cluster is created, you are billed based on the cluster specifications that you selected. For more information about the billable items and pricing of Data Warehouse Edition clusters, see <a href="https://help.aliyun.com/document_detail/303131.html">Billable items of Data Warehouse Edition</a> and <a href="https://help.aliyun.com/document_detail/135229.html">Pricing of Data Warehouse Edition</a>.</description></item>
+        /// <item><description>&lt;props=&quot;china&quot;&gt;Data Warehouse Edition is no longer available for new purchases. You can purchase Enterprise Edition or Basic Edition. Enterprise Edition, Basic Edition, and Data Lakehouse Edition share the same features. For more information, see <a href="https://help.aliyun.com/document_detail/205001.html">Product editions</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -1897,16 +1884,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a Data Warehouse cluster.</para>
+        /// <para>Creates a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Considerations</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>After creating a cluster, you are charged based on the cluster specifications you selected. For more information on the billable items and pricing for the Data Warehouse Edition, see <a href="https://help.aliyun.com/document_detail/303131.html">Billable items for Data Warehouse Edition</a> and <a href="https://help.aliyun.com/document_detail/135229.html">Pricing for Data Warehouse Edition</a>.
-        /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>The Data Warehouse Edition is no longer available for new purchases; you can purchase Enterprise Edition or Basic Edition instead. The Enterprise, Basic, and Lakehouse editions all share the same features. For more information, see <a href="https://help.aliyun.com/document_detail/205001.html">product editions</a>.</description></item>
+        /// <item><description>After a cluster is created, you are billed based on the cluster specifications that you selected. For more information about the billable items and pricing of Data Warehouse Edition clusters, see <a href="https://help.aliyun.com/document_detail/303131.html">Billable items of Data Warehouse Edition</a> and <a href="https://help.aliyun.com/document_detail/135229.html">Pricing of Data Warehouse Edition</a>.</description></item>
+        /// <item><description>&lt;props=&quot;china&quot;&gt;Data Warehouse Edition is no longer available for new purchases. You can purchase Enterprise Edition or Basic Edition. Enterprise Edition, Basic Edition, and Data Lakehouse Edition share the same features. For more information, see <a href="https://help.aliyun.com/document_detail/205001.html">Product editions</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2081,16 +2067,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a Data Warehouse cluster.</para>
+        /// <para>Creates a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Considerations</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>After creating a cluster, you are charged based on the cluster specifications you selected. For more information on the billable items and pricing for the Data Warehouse Edition, see <a href="https://help.aliyun.com/document_detail/303131.html">Billable items for Data Warehouse Edition</a> and <a href="https://help.aliyun.com/document_detail/135229.html">Pricing for Data Warehouse Edition</a>.
-        /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>The Data Warehouse Edition is no longer available for new purchases; you can purchase Enterprise Edition or Basic Edition instead. The Enterprise, Basic, and Lakehouse editions all share the same features. For more information, see <a href="https://help.aliyun.com/document_detail/205001.html">product editions</a>.</description></item>
+        /// <item><description>After a cluster is created, you are billed based on the cluster specifications that you selected. For more information about the billable items and pricing of Data Warehouse Edition clusters, see <a href="https://help.aliyun.com/document_detail/303131.html">Billable items of Data Warehouse Edition</a> and <a href="https://help.aliyun.com/document_detail/135229.html">Pricing of Data Warehouse Edition</a>.</description></item>
+        /// <item><description>&lt;props=&quot;china&quot;&gt;Data Warehouse Edition is no longer available for new purchases. You can purchase Enterprise Edition or Basic Edition. Enterprise Edition, Basic Edition, and Data Lakehouse Edition share the same features. For more information, see <a href="https://help.aliyun.com/document_detail/205001.html">Product editions</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2109,16 +2094,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Create a Data Warehouse cluster.</para>
+        /// <para>Creates a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3>Considerations</h3>
+        /// <h3>Precautions</h3>
         /// <list type="bullet">
-        /// <item><description>After creating a cluster, you are charged based on the cluster specifications you selected. For more information on the billable items and pricing for the Data Warehouse Edition, see <a href="https://help.aliyun.com/document_detail/303131.html">Billable items for Data Warehouse Edition</a> and <a href="https://help.aliyun.com/document_detail/135229.html">Pricing for Data Warehouse Edition</a>.
-        /// &lt;props=&quot;china&quot;&gt;</description></item>
-        /// <item><description>The Data Warehouse Edition is no longer available for new purchases; you can purchase Enterprise Edition or Basic Edition instead. The Enterprise, Basic, and Lakehouse editions all share the same features. For more information, see <a href="https://help.aliyun.com/document_detail/205001.html">product editions</a>.</description></item>
+        /// <item><description>After a cluster is created, you are billed based on the cluster specifications that you selected. For more information about the billable items and pricing of Data Warehouse Edition clusters, see <a href="https://help.aliyun.com/document_detail/303131.html">Billable items of Data Warehouse Edition</a> and <a href="https://help.aliyun.com/document_detail/135229.html">Pricing of Data Warehouse Edition</a>.</description></item>
+        /// <item><description>&lt;props=&quot;china&quot;&gt;Data Warehouse Edition is no longer available for new purchases. You can purchase Enterprise Edition or Basic Edition. Enterprise Edition, Basic Edition, and Data Lakehouse Edition share the same features. For more information, see <a href="https://help.aliyun.com/document_detail/205001.html">Product editions</a>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2142,12 +2126,12 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Supported product editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Enterprise Edition</b></description></item>
-        /// <item><description><b>Basic Edition</b></description></item>
-        /// <item><description><b>Data Lakehouse Edition</b></description></item>
-        /// <item><description><b>Data Warehouse Edition (Elastic Mode)</b>: Requires specifications of 32 cores and 128 GB or higher.</description></item>
+        /// <item><description><b>Enterprise Edition</b>.</description></item>
+        /// <item><description><b>Basic Edition</b>.</description></item>
+        /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
+        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: The specifications must be at least 32 cores and 128 GB.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2265,12 +2249,12 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Supported product editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Enterprise Edition</b></description></item>
-        /// <item><description><b>Basic Edition</b></description></item>
-        /// <item><description><b>Data Lakehouse Edition</b></description></item>
-        /// <item><description><b>Data Warehouse Edition (Elastic Mode)</b>: Requires specifications of 32 cores and 128 GB or higher.</description></item>
+        /// <item><description><b>Enterprise Edition</b>.</description></item>
+        /// <item><description><b>Basic Edition</b>.</description></item>
+        /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
+        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: The specifications must be at least 32 cores and 128 GB.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2388,12 +2372,12 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Supported product editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Enterprise Edition</b></description></item>
-        /// <item><description><b>Basic Edition</b></description></item>
-        /// <item><description><b>Data Lakehouse Edition</b></description></item>
-        /// <item><description><b>Data Warehouse Edition (Elastic Mode)</b>: Requires specifications of 32 cores and 128 GB or higher.</description></item>
+        /// <item><description><b>Enterprise Edition</b>.</description></item>
+        /// <item><description><b>Basic Edition</b>.</description></item>
+        /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
+        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: The specifications must be at least 32 cores and 128 GB.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2417,12 +2401,12 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Supported product editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
-        /// <item><description><b>Enterprise Edition</b></description></item>
-        /// <item><description><b>Basic Edition</b></description></item>
-        /// <item><description><b>Data Lakehouse Edition</b></description></item>
-        /// <item><description><b>Data Warehouse Edition (Elastic Mode)</b>: Requires specifications of 32 cores and 128 GB or higher.</description></item>
+        /// <item><description><b>Enterprise Edition</b>.</description></item>
+        /// <item><description><b>Basic Edition</b>.</description></item>
+        /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
+        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: The specifications must be at least 32 cores and 128 GB.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -2441,13 +2425,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CreateDBResourcePool operation to create a resource group. This operation applies only to AnalyticDB for MySQL clusters of the new version in elastic mode.</para>
+        /// <para>Creates a resource group. This operation is applicable only to AnalyticDB for MySQL Elastic Mode Cluster Edition (New Version) clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
-        /// <para>This operation is available only for AnalyticDB for MySQL clusters of the new version in elastic mode that have 32 or more cores.</para>
+        /// <para>This operation is applicable only to Elastic Mode Cluster Edition (New Version) clusters with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2517,13 +2501,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CreateDBResourcePool operation to create a resource group. This operation applies only to AnalyticDB for MySQL clusters of the new version in elastic mode.</para>
+        /// <para>Creates a resource group. This operation is applicable only to AnalyticDB for MySQL Elastic Mode Cluster Edition (New Version) clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
-        /// <para>This operation is available only for AnalyticDB for MySQL clusters of the new version in elastic mode that have 32 or more cores.</para>
+        /// <para>This operation is applicable only to Elastic Mode Cluster Edition (New Version) clusters with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2593,13 +2577,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CreateDBResourcePool operation to create a resource group. This operation applies only to AnalyticDB for MySQL clusters of the new version in elastic mode.</para>
+        /// <para>Creates a resource group. This operation is applicable only to AnalyticDB for MySQL Elastic Mode Cluster Edition (New Version) clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
-        /// <para>This operation is available only for AnalyticDB for MySQL clusters of the new version in elastic mode that have 32 or more cores.</para>
+        /// <para>This operation is applicable only to Elastic Mode Cluster Edition (New Version) clusters with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2617,13 +2601,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the CreateDBResourcePool operation to create a resource group. This operation applies only to AnalyticDB for MySQL clusters of the new version in elastic mode.</para>
+        /// <para>Creates a resource group. This operation is applicable only to AnalyticDB for MySQL Elastic Mode Cluster Edition (New Version) clusters.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <h3>Precautions</h3>
-        /// <para>This operation is available only for AnalyticDB for MySQL clusters of the new version in elastic mode that have 32 or more cores.</para>
+        /// <para>This operation is applicable only to Elastic Mode Cluster Edition (New Version) clusters with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2641,13 +2625,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled scaling plan. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.</para>
+        /// <para>Creates a time-based elastic plan. This operation applies only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation applies only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2753,13 +2737,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled scaling plan. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.</para>
+        /// <para>Creates a time-based elastic plan. This operation applies only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation applies only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2865,13 +2849,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled scaling plan. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.</para>
+        /// <para>Creates a time-based elastic plan. This operation applies only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation applies only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -2889,13 +2873,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Creates a scheduled scaling plan. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.</para>
+        /// <para>Creates a time-based elastic plan. This operation applies only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation applies only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -3073,7 +3057,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The DeleteAccount operation deletes a database account.</para>
+        /// <para>Deletes a database account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3139,7 +3123,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The DeleteAccount operation deletes a database account.</para>
+        /// <para>Deletes a database account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3205,7 +3189,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The DeleteAccount operation deletes a database account.</para>
+        /// <para>Deletes a database account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3223,7 +3207,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>The DeleteAccount operation deletes a database account.</para>
+        /// <para>Deletes a database account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -3389,15 +3373,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You cannot delete subscription clusters by calling API operations. After expiration, subscription clusters are automatically released. If you no longer need a cluster, you can unsubscribe from the cluster in the Expenses and Costs console. For information about cluster refunds, see <a href="https://help.aliyun.com/document_detail/471477.html">Refund policy</a>.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete a cluster, resources of the cluster are immediately released, and data of the cluster is no longer retained and cannot be restored. Proceed with caution.</description></item>
-        /// <item><description>The cluster that you want to delete must be in the Running state.</description></item>
+        /// <item><description>Subscription clusters cannot be deleted by calling the API operation and are automatically released upon expiration. If you confirm that a cluster is no longer needed, you can apply for an unsubscription on the Expenses and Costs page. For more information about cluster refunds, see <a href="https://help.aliyun.com/document_detail/471477.html">Refund policy</a>.</description></item>
+        /// <item><description>After a cluster is deleted, its resources are immediately released. Data is not retained and cannot be recovered. Proceed with caution.</description></item>
+        /// <item><description>The cluster must be in the Running state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3456,15 +3440,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You cannot delete subscription clusters by calling API operations. After expiration, subscription clusters are automatically released. If you no longer need a cluster, you can unsubscribe from the cluster in the Expenses and Costs console. For information about cluster refunds, see <a href="https://help.aliyun.com/document_detail/471477.html">Refund policy</a>.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete a cluster, resources of the cluster are immediately released, and data of the cluster is no longer retained and cannot be restored. Proceed with caution.</description></item>
-        /// <item><description>The cluster that you want to delete must be in the Running state.</description></item>
+        /// <item><description>Subscription clusters cannot be deleted by calling the API operation and are automatically released upon expiration. If you confirm that a cluster is no longer needed, you can apply for an unsubscription on the Expenses and Costs page. For more information about cluster refunds, see <a href="https://help.aliyun.com/document_detail/471477.html">Refund policy</a>.</description></item>
+        /// <item><description>After a cluster is deleted, its resources are immediately released. Data is not retained and cannot be recovered. Proceed with caution.</description></item>
+        /// <item><description>The cluster must be in the Running state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3523,15 +3507,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You cannot delete subscription clusters by calling API operations. After expiration, subscription clusters are automatically released. If you no longer need a cluster, you can unsubscribe from the cluster in the Expenses and Costs console. For information about cluster refunds, see <a href="https://help.aliyun.com/document_detail/471477.html">Refund policy</a>.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete a cluster, resources of the cluster are immediately released, and data of the cluster is no longer retained and cannot be restored. Proceed with caution.</description></item>
-        /// <item><description>The cluster that you want to delete must be in the Running state.</description></item>
+        /// <item><description>Subscription clusters cannot be deleted by calling the API operation and are automatically released upon expiration. If you confirm that a cluster is no longer needed, you can apply for an unsubscription on the Expenses and Costs page. For more information about cluster refunds, see <a href="https://help.aliyun.com/document_detail/471477.html">Refund policy</a>.</description></item>
+        /// <item><description>After a cluster is deleted, its resources are immediately released. Data is not retained and cannot be recovered. Proceed with caution.</description></item>
+        /// <item><description>The cluster must be in the Running state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -3550,15 +3534,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Deletes an AnalyticDB for MySQL cluster.</para>
+        /// <para>Deletes a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>  You cannot delete subscription clusters by calling API operations. After expiration, subscription clusters are automatically released. If you no longer need a cluster, you can unsubscribe from the cluster in the Expenses and Costs console. For information about cluster refunds, see <a href="https://help.aliyun.com/document_detail/471477.html">Refund policy</a>.</para>
         /// <list type="bullet">
-        /// <item><description>After you delete a cluster, resources of the cluster are immediately released, and data of the cluster is no longer retained and cannot be restored. Proceed with caution.</description></item>
-        /// <item><description>The cluster that you want to delete must be in the Running state.</description></item>
+        /// <item><description>Subscription clusters cannot be deleted by calling the API operation and are automatically released upon expiration. If you confirm that a cluster is no longer needed, you can apply for an unsubscription on the Expenses and Costs page. For more information about cluster refunds, see <a href="https://help.aliyun.com/document_detail/471477.html">Refund policy</a>.</description></item>
+        /// <item><description>After a cluster is deleted, its resources are immediately released. Data is not retained and cannot be recovered. Proceed with caution.</description></item>
+        /// <item><description>The cluster must be in the Running state.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -4129,7 +4113,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries abnormal SQL patterns within a time range.</para>
+        /// <para>Detects patterns with abnormal execution metrics within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4203,7 +4187,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries abnormal SQL patterns within a time range.</para>
+        /// <para>Detects patterns with abnormal execution metrics within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4277,7 +4261,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries abnormal SQL patterns within a time range.</para>
+        /// <para>Detects patterns with abnormal execution metrics within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4295,7 +4279,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries abnormal SQL patterns within a time range.</para>
+        /// <para>Detects patterns with abnormal execution metrics within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4489,7 +4473,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information about O\\\&amp;M tasks.</para>
+        /// <para>Queries proactive O&amp;M configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4559,7 +4543,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information about O\\\&amp;M tasks.</para>
+        /// <para>Queries proactive O&amp;M configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4629,7 +4613,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information about O\\\&amp;M tasks.</para>
+        /// <para>Queries proactive O&amp;M configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4647,7 +4631,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the configuration information about O\\\&amp;M tasks.</para>
+        /// <para>Queries proactive O&amp;M configurations.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4665,7 +4649,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about O\&amp;M tasks.</para>
+        /// <para>Retrieves O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4771,7 +4755,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about O\&amp;M tasks.</para>
+        /// <para>Retrieves O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4877,7 +4861,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about O\&amp;M tasks.</para>
+        /// <para>Retrieves O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4895,7 +4879,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about O\&amp;M tasks.</para>
+        /// <para>Retrieves O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4913,7 +4897,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the suggestion feature is enabled for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries whether the advice service is enabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -4959,7 +4943,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the suggestion feature is enabled for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries whether the advice service is enabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5005,7 +4989,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the suggestion feature is enabled for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries whether the advice service is enabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5023,7 +5007,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries whether the suggestion feature is enabled for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries whether the advice service is enabled.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5193,7 +5177,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of databases, tables, and columns in a cluster.</para>
+        /// <para>Enumerates all databases, tables, and columns in a specified cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5259,7 +5243,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of databases, tables, and columns in a cluster.</para>
+        /// <para>Enumerates all databases, tables, and columns in a specified cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5325,7 +5309,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of databases, tables, and columns in a cluster.</para>
+        /// <para>Enumerates all databases, tables, and columns in a specified cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5343,7 +5327,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of databases, tables, and columns in a cluster.</para>
+        /// <para>Enumerates all databases, tables, and columns in a specified cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5361,7 +5345,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeAppliedAdvices</c> to retrieve applied optimization suggestions.</para>
+        /// <para>Queries the applied optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5443,7 +5427,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeAppliedAdvices</c> to retrieve applied optimization suggestions.</para>
+        /// <para>Queries the applied optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5525,7 +5509,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeAppliedAdvices</c> to retrieve applied optimization suggestions.</para>
+        /// <para>Queries the applied optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5543,7 +5527,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call <c>DescribeAppliedAdvices</c> to retrieve applied optimization suggestions.</para>
+        /// <para>Queries the applied optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5561,7 +5545,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL audit settings of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the audit log settings of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5623,7 +5607,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL audit settings of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the audit log settings of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5685,7 +5669,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL audit settings of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the audit log settings of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5703,7 +5687,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the SQL audit settings of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the audit log settings of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -5721,13 +5705,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeAuditLogRecords operation to query the SQL audit logs of a Data Warehouse Edition cluster.</para>
+        /// <para>Queries the SQL audit logs of a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL Audit. Call the <a href="https://help.aliyun.com/document_detail/190628.html">DescribeAuditLogConfig</a> operation to query the status of SQL Audit. If SQL Audit is disabled, call the <a href="https://help.aliyun.com/document_detail/190629.html">ModifyAuditLogConfig</a> operation to enable it.
-        /// You can query SQL audit logs only when SQL Audit is enabled. You can query only the SQL audit logs from the last 30 days. If you disable SQL Audit and then re-enable it, you can query only the SQL audit logs that are generated after it is re-enabled. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, or <b>UPSERT INTO VALUES</b> operations.</para>
+        /// <para>Before invoking this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL audit. You can invoke the <a href="https://help.aliyun.com/document_detail/190628.html">DescribeAuditLogConfig</a> operation to query the enabling status of SQL audit. If SQL audit is not enabled, invoke the <a href="https://help.aliyun.com/document_detail/190629.html">ModifyAuditLogConfig</a> operation to enable it.
+        /// SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If you shutdown SQL audit midway and then re-enable it, only the logs generated after it is re-enabled can be queried. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, and <b>UPSERT INTO VALUES</b> operations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5841,13 +5825,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeAuditLogRecords operation to query the SQL audit logs of a Data Warehouse Edition cluster.</para>
+        /// <para>Queries the SQL audit logs of a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL Audit. Call the <a href="https://help.aliyun.com/document_detail/190628.html">DescribeAuditLogConfig</a> operation to query the status of SQL Audit. If SQL Audit is disabled, call the <a href="https://help.aliyun.com/document_detail/190629.html">ModifyAuditLogConfig</a> operation to enable it.
-        /// You can query SQL audit logs only when SQL Audit is enabled. You can query only the SQL audit logs from the last 30 days. If you disable SQL Audit and then re-enable it, you can query only the SQL audit logs that are generated after it is re-enabled. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, or <b>UPSERT INTO VALUES</b> operations.</para>
+        /// <para>Before invoking this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL audit. You can invoke the <a href="https://help.aliyun.com/document_detail/190628.html">DescribeAuditLogConfig</a> operation to query the enabling status of SQL audit. If SQL audit is not enabled, invoke the <a href="https://help.aliyun.com/document_detail/190629.html">ModifyAuditLogConfig</a> operation to enable it.
+        /// SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If you shutdown SQL audit midway and then re-enable it, only the logs generated after it is re-enabled can be queried. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, and <b>UPSERT INTO VALUES</b> operations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5961,13 +5945,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeAuditLogRecords operation to query the SQL audit logs of a Data Warehouse Edition cluster.</para>
+        /// <para>Queries the SQL audit logs of a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL Audit. Call the <a href="https://help.aliyun.com/document_detail/190628.html">DescribeAuditLogConfig</a> operation to query the status of SQL Audit. If SQL Audit is disabled, call the <a href="https://help.aliyun.com/document_detail/190629.html">ModifyAuditLogConfig</a> operation to enable it.
-        /// You can query SQL audit logs only when SQL Audit is enabled. You can query only the SQL audit logs from the last 30 days. If you disable SQL Audit and then re-enable it, you can query only the SQL audit logs that are generated after it is re-enabled. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, or <b>UPSERT INTO VALUES</b> operations.</para>
+        /// <para>Before invoking this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL audit. You can invoke the <a href="https://help.aliyun.com/document_detail/190628.html">DescribeAuditLogConfig</a> operation to query the enabling status of SQL audit. If SQL audit is not enabled, invoke the <a href="https://help.aliyun.com/document_detail/190629.html">ModifyAuditLogConfig</a> operation to enable it.
+        /// SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If you shutdown SQL audit midway and then re-enable it, only the logs generated after it is re-enabled can be queried. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, and <b>UPSERT INTO VALUES</b> operations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -5985,13 +5969,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeAuditLogRecords operation to query the SQL audit logs of a Data Warehouse Edition cluster.</para>
+        /// <para>Queries the SQL audit logs of a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>Before you call this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL Audit. Call the <a href="https://help.aliyun.com/document_detail/190628.html">DescribeAuditLogConfig</a> operation to query the status of SQL Audit. If SQL Audit is disabled, call the <a href="https://help.aliyun.com/document_detail/190629.html">ModifyAuditLogConfig</a> operation to enable it.
-        /// You can query SQL audit logs only when SQL Audit is enabled. You can query only the SQL audit logs from the last 30 days. If you disable SQL Audit and then re-enable it, you can query only the SQL audit logs that are generated after it is re-enabled. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, or <b>UPSERT INTO VALUES</b> operations.</para>
+        /// <para>Before invoking this operation to view the SQL audit logs of an AnalyticDB for MySQL cluster, enable SQL audit. You can invoke the <a href="https://help.aliyun.com/document_detail/190628.html">DescribeAuditLogConfig</a> operation to query the enabling status of SQL audit. If SQL audit is not enabled, invoke the <a href="https://help.aliyun.com/document_detail/190629.html">ModifyAuditLogConfig</a> operation to enable it.
+        /// SQL audit logs can be queried only when SQL audit is enabled, and only logs within the last 30 days are supported. If you shutdown SQL audit midway and then re-enable it, only the logs generated after it is re-enabled can be queried. SQL audit logs do not record <b>INSERT INTO VALUES</b>, <b>REPLACE INTO VALUES</b>, and <b>UPSERT INTO VALUES</b> operations.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -6193,7 +6177,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Use <c>DescribeAvailableAdvices</c> to get optimization advice.</para>
+        /// <para>Queries available optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6271,7 +6255,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Use <c>DescribeAvailableAdvices</c> to get optimization advice.</para>
+        /// <para>Queries available optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6349,7 +6333,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Use <c>DescribeAvailableAdvices</c> to get optimization advice.</para>
+        /// <para>Queries available optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6367,7 +6351,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Use <c>DescribeAvailableAdvices</c> to get optimization advice.</para>
+        /// <para>Queries available optimization suggestions.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6385,7 +6369,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resources of clusters within zones of a region.</para>
+        /// <para>Queries the resources available in a specified zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6459,7 +6443,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resources of clusters within zones of a region.</para>
+        /// <para>Queries the resources available in a specified zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6533,7 +6517,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resources of clusters within zones of a region.</para>
+        /// <para>Queries the resources available in a specified zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6551,7 +6535,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the resources of clusters within zones of a region.</para>
+        /// <para>Queries the resources available in a specified zone.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6721,7 +6705,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists backups for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the backup list of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6811,7 +6795,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists backups for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the backup list of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6901,7 +6885,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists backups for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the backup list of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6919,7 +6903,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Lists backups for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the backup list of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -6937,7 +6921,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bad SQL statements that affect cluster stability within a time range.</para>
+        /// <para>Queries bad SQL statements that affect instance stability within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7011,7 +6995,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bad SQL statements that affect cluster stability within a time range.</para>
+        /// <para>Queries bad SQL statements that affect instance stability within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7085,7 +7069,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bad SQL statements that affect cluster stability within a time range.</para>
+        /// <para>Queries bad SQL statements that affect instance stability within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7103,7 +7087,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the bad SQL statements that affect cluster stability within a time range.</para>
+        /// <para>Queries bad SQL statements that affect instance stability within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7121,7 +7105,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of columns in a table within an AnalyticDB for MySQL cluster.</para>
+        /// <para>Enumerates the columns of a specified table in an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7187,7 +7171,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of columns in a table within an AnalyticDB for MySQL cluster.</para>
+        /// <para>Enumerates the columns of a specified table in an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7253,7 +7237,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of columns in a table within an AnalyticDB for MySQL cluster.</para>
+        /// <para>Enumerates the columns of a specified table in an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7271,7 +7255,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of columns in a table within an AnalyticDB for MySQL cluster.</para>
+        /// <para>Enumerates the columns of a specified table in an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7473,7 +7457,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the current number of connections for a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Returns the current number of connections to the specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7535,7 +7519,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the current number of connections for a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Returns the current number of connections to the specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7597,7 +7581,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the current number of connections for a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Returns the current number of connections to the specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7615,7 +7599,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Returns the current number of connections for a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Returns the current number of connections to the specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7633,7 +7617,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the diagnostic results of the access layer.</para>
+        /// <para>Retrieves the access layer diagnostic results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7707,7 +7691,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the diagnostic results of the access layer.</para>
+        /// <para>Retrieves the access layer diagnostic results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7781,7 +7765,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the diagnostic results of the access layer.</para>
+        /// <para>Retrieves the access layer diagnostic results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7799,7 +7783,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the diagnostic results of the access layer.</para>
+        /// <para>Retrieves the access layer diagnostic results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7817,7 +7801,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of IP address whitelists for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the IP address whitelists of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7879,7 +7863,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of IP address whitelists for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the IP address whitelists of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7941,7 +7925,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of IP address whitelists for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the IP address whitelists of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7959,7 +7943,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of IP address whitelists for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the IP address whitelists of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -7977,7 +7961,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeDBClusterAttribute operation to view the details of a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the details of a specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8039,7 +8023,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeDBClusterAttribute operation to view the details of a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the details of a specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8101,7 +8085,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeDBClusterAttribute operation to view the details of a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the details of a specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8119,7 +8103,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeDBClusterAttribute operation to view the details of a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the details of a specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8137,7 +8121,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the health status of an AnalyticDB for MySQL Data Warehouse Edition cluster.</para>
+        /// <para>Queries the health status of a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8183,7 +8167,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the health status of an AnalyticDB for MySQL Data Warehouse Edition cluster.</para>
+        /// <para>Queries the health status of a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8229,7 +8213,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the health status of an AnalyticDB for MySQL Data Warehouse Edition cluster.</para>
+        /// <para>Queries the health status of a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8247,7 +8231,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the health status of an AnalyticDB for MySQL Data Warehouse Edition cluster.</para>
+        /// <para>Queries the health status of a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -8433,12 +8417,12 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the performance data of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the performance data of a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the performance data of a cluster over a time range based on its performance metrics. The data is collected every 30 seconds. This operation allows you to query information about slow queries, such as the SQL query duration, number of scanned rows, and amount of scanned data.</para>
+        /// <para>Queries the performance monitoring data of a specified cluster within a specific time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring metrics such as SQL query duration, number of scanned rows, and scanned data volume.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8516,12 +8500,12 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the performance data of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the performance data of a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the performance data of a cluster over a time range based on its performance metrics. The data is collected every 30 seconds. This operation allows you to query information about slow queries, such as the SQL query duration, number of scanned rows, and amount of scanned data.</para>
+        /// <para>Queries the performance monitoring data of a specified cluster within a specific time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring metrics such as SQL query duration, number of scanned rows, and scanned data volume.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8599,12 +8583,12 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the performance data of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the performance data of a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the performance data of a cluster over a time range based on its performance metrics. The data is collected every 30 seconds. This operation allows you to query information about slow queries, such as the SQL query duration, number of scanned rows, and amount of scanned data.</para>
+        /// <para>Queries the performance monitoring data of a specified cluster within a specific time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring metrics such as SQL query duration, number of scanned rows, and scanned data volume.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -8622,12 +8606,12 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the performance data of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the performance data of a specified cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>You can call this operation to query the performance data of a cluster over a time range based on its performance metrics. The data is collected every 30 seconds. This operation allows you to query information about slow queries, such as the SQL query duration, number of scanned rows, and amount of scanned data.</para>
+        /// <para>Queries the performance monitoring data of a specified cluster within a specific time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring metrics such as SQL query duration, number of scanned rows, and scanned data volume.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -9017,7 +9001,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of shards in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Retrieves the number of shards for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9079,7 +9063,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of shards in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Retrieves the number of shards for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9141,7 +9125,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of shards in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Retrieves the number of shards for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9159,7 +9143,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the number of shards in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Retrieves the number of shards for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9177,7 +9161,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the storage overview information of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster, such as the total data size, hot data size, cold data size, and data growth.</para>
+        /// <para>Retrieves the storage overview of an instance, including the total data volume, hot data volume, cold data volume, and data growth.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9223,7 +9207,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the storage overview information of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster, such as the total data size, hot data size, cold data size, and data growth.</para>
+        /// <para>Retrieves the storage overview of an instance, including the total data volume, hot data volume, cold data volume, and data growth.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9269,7 +9253,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the storage overview information of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster, such as the total data size, hot data size, cold data size, and data growth.</para>
+        /// <para>Retrieves the storage overview of an instance, including the total data volume, hot data volume, cold data volume, and data growth.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9287,7 +9271,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the storage overview information of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster, such as the total data size, hot data size, cold data size, and data growth.</para>
+        /// <para>Retrieves the storage overview of an instance, including the total data volume, hot data volume, cold data volume, and data growth.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9457,7 +9441,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List Data Lakehouse Edition clusters.</para>
+        /// <para>Queries the list of Data Warehouse Edition clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9551,7 +9535,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List Data Lakehouse Edition clusters.</para>
+        /// <para>Queries the list of Data Warehouse Edition clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9645,7 +9629,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List Data Lakehouse Edition clusters.</para>
+        /// <para>Queries the list of Data Warehouse Edition clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9663,7 +9647,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>List Data Lakehouse Edition clusters.</para>
+        /// <para>Queries the list of Data Warehouse Edition clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -9681,17 +9665,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a resource group for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the resource group information of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is suitable for the following editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
         /// <item><description><b>Enterprise Edition</b>.</description></item>
         /// <item><description><b>Basic Edition</b>.</description></item>
         /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
-        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: 32 cores and 128 GB or more.</description></item>
+        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: The specifications must be 32 cores and 128 GB or higher.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9754,17 +9738,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a resource group for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the resource group information of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is suitable for the following editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
         /// <item><description><b>Enterprise Edition</b>.</description></item>
         /// <item><description><b>Basic Edition</b>.</description></item>
         /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
-        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: 32 cores and 128 GB or more.</description></item>
+        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: The specifications must be 32 cores and 128 GB or higher.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9827,17 +9811,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a resource group for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the resource group information of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is suitable for the following editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
         /// <item><description><b>Enterprise Edition</b>.</description></item>
         /// <item><description><b>Basic Edition</b>.</description></item>
         /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
-        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: 32 cores and 128 GB or more.</description></item>
+        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: The specifications must be 32 cores and 128 GB or higher.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -9856,17 +9840,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a resource group for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the resource group information of a cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is suitable for the following editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
         /// <item><description><b>Enterprise Edition</b>.</description></item>
         /// <item><description><b>Basic Edition</b>.</description></item>
         /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
-        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: 32 cores and 128 GB or more.</description></item>
+        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: The specifications must be 32 cores and 128 GB or higher.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -10065,7 +10049,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the deduplicated statistics of SQL statements that meet a condition of the resource group, database, username, and source IP address in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the deduplicated statistics information of SQL statements that match the specified conditional retrieve conditions across dimensions such as resource group, database name, username, and access source address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10127,7 +10111,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the deduplicated statistics of SQL statements that meet a condition of the resource group, database, username, and source IP address in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the deduplicated statistics information of SQL statements that match the specified conditional retrieve conditions across dimensions such as resource group, database name, username, and access source address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10189,7 +10173,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the deduplicated statistics of SQL statements that meet a condition of the resource group, database, username, and source IP address in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the deduplicated statistics information of SQL statements that match the specified conditional retrieve conditions across dimensions such as resource group, database name, username, and access source address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10207,7 +10191,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the deduplicated statistics of SQL statements that meet a condition of the resource group, database, username, and source IP address in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the deduplicated statistics information of SQL statements that match the specified conditional retrieve conditions across dimensions such as resource group, database name, username, and access source address.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10225,7 +10209,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring information about queries within a time range.</para>
+        /// <para>Queries the execution start time and end time of queries within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10287,7 +10271,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring information about queries within a time range.</para>
+        /// <para>Queries the execution start time and end time of queries within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10349,7 +10333,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring information about queries within a time range.</para>
+        /// <para>Queries the execution start time and end time of queries within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10367,7 +10351,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the monitoring information about queries within a time range.</para>
+        /// <para>Queries the execution start time and end time of queries within a specified time range.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10385,7 +10369,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the summary information of SQL statements that meet the specified search conditions in the destination AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10499,7 +10483,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the summary information of SQL statements that meet the specified search conditions in the destination AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10613,7 +10597,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the summary information of SQL statements that meet the specified search conditions in the destination AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10631,7 +10615,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the diagnostic information about SQL statements that meet a condition in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the summary information of SQL statements that meet the specified search conditions in the destination AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10649,7 +10633,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution information about an SQL statement, including the execution plan, execution information, resource usage, and self-diagnostics results.</para>
+        /// <para>Retrieves the execution details of an SQL statement, including the execution plan, runtime information, resource usage, and self-diagnostic results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10687,7 +10671,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution information about an SQL statement, including the execution plan, execution information, resource usage, and self-diagnostics results.</para>
+        /// <para>Retrieves the execution details of an SQL statement, including the execution plan, runtime information, resource usage, and self-diagnostic results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10725,7 +10709,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution information about an SQL statement, including the execution plan, execution information, resource usage, and self-diagnostics results.</para>
+        /// <para>Retrieves the execution details of an SQL statement, including the execution plan, runtime information, resource usage, and self-diagnostic results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10743,7 +10727,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution information about an SQL statement, including the execution plan, execution information, resource usage, and self-diagnostics results.</para>
+        /// <para>Retrieves the execution details of an SQL statement, including the execution plan, runtime information, resource usage, and self-diagnostic results.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10761,7 +10745,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution information about distributed tasks in a stage of a query.</para>
+        /// <para>Retrieves the execution details of distributed subtasks for a specified query ID and stage ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10799,7 +10783,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution information about distributed tasks in a stage of a query.</para>
+        /// <para>Retrieves the execution details of distributed subtasks for a specified query ID and stage ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10837,7 +10821,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution information about distributed tasks in a stage of a query.</para>
+        /// <para>Retrieves the execution details of distributed subtasks for a specified query ID and stage ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -10855,7 +10839,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the execution information about distributed tasks in a stage of a query.</para>
+        /// <para>Retrieves the execution details of distributed subtasks for a specified query ID and stage ID.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11009,7 +10993,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeEIURange operation to query the range of elastic I/O units (EIUs) available for a Data Lakehouse Edition cluster.</para>
+        /// <para>Invokes the DescribeEIURange operation to query the range of available elastic I/O resource counts for a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11103,7 +11087,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeEIURange operation to query the range of elastic I/O units (EIUs) available for a Data Lakehouse Edition cluster.</para>
+        /// <para>Invokes the DescribeEIURange operation to query the range of available elastic I/O resource counts for a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11197,7 +11181,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeEIURange operation to query the range of elastic I/O units (EIUs) available for a Data Lakehouse Edition cluster.</para>
+        /// <para>Invokes the DescribeEIURange operation to query the range of available elastic I/O resource counts for a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11215,7 +11199,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>You can call the DescribeEIURange operation to query the range of elastic I/O units (EIUs) available for a Data Lakehouse Edition cluster.</para>
+        /// <para>Invokes the DescribeEIURange operation to query the range of available elastic I/O resource counts for a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -11441,13 +11425,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scaling plans of an AnalyticDB for MySQL cluster. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.</para>
+        /// <para>Queries elastic plans. This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11517,13 +11501,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scaling plans of an AnalyticDB for MySQL cluster. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.</para>
+        /// <para>Queries elastic plans. This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11593,13 +11577,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scaling plans of an AnalyticDB for MySQL cluster. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.</para>
+        /// <para>Queries elastic plans. This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -11617,13 +11601,13 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries scaling plans of an AnalyticDB for MySQL cluster. This operation can be used only for AnalyticDB for MySQL clusters in elastic mode for Cluster Edition.</para>
+        /// <para>Queries elastic plans. This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version).</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <h3></h3>
-        /// <para>You can call this operation only for AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters in elastic mode for Cluster Edition that have 32 cores or more.</para>
+        /// <h3>Usage notes</h3>
+        /// <para>This operation is applicable only to Data Warehouse Edition clusters in elastic mode (new version) with 32 or more cores.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12033,7 +12017,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about historical events in the event center.</para>
+        /// <para>Queries the historical events in Time Center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12111,7 +12095,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about historical events in the event center.</para>
+        /// <para>Queries the historical events in Time Center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12189,7 +12173,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about historical events in the event center.</para>
+        /// <para>Queries the historical events in Time Center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12207,7 +12191,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about historical events in the event center.</para>
+        /// <para>Queries the historical events in Time Center.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12230,7 +12214,7 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12301,7 +12285,7 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12372,7 +12356,7 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12395,7 +12379,7 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For information about the endpoints of AnalyticDB for MySQL, see <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
+        /// <para>For the service registration address of the current service, refer to <a href="https://help.aliyun.com/document_detail/612373.html">Endpoints</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -12413,7 +12397,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about skewed tables for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the monitoring information of tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12495,7 +12479,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about skewed tables for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the monitoring information of tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12577,7 +12561,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about skewed tables for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the monitoring information of tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12595,7 +12579,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about skewed tables for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the monitoring information of tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12613,7 +12597,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the minor version of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the kernel version information of a specified Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12675,7 +12659,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the minor version of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the kernel version information of a specified Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12737,7 +12721,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the minor version of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the kernel version information of a specified Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12755,7 +12739,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about the minor version of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the kernel version information of a specified Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12773,7 +12757,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Key Management Service (KMS) keys.</para>
+        /// <para>Queries the list of user KMS keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12835,7 +12819,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Key Management Service (KMS) keys.</para>
+        /// <para>Queries the list of user KMS keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12897,7 +12881,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Key Management Service (KMS) keys.</para>
+        /// <para>Queries the list of user KMS keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12915,7 +12899,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of Key Management Service (KMS) keys.</para>
+        /// <para>Queries the list of user KMS keys.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -12938,7 +12922,7 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the details of asynchronous import and export tasks, see <a href="https://help.aliyun.com/document_detail/160291.html">Asynchronously submit import and export tasks</a>.</para>
+        /// <para>For more information about asynchronous commit import and export tasks, refer to <a href="https://help.aliyun.com/document_detail/160291.html">Asynchronous commit import and export tasks</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13033,7 +13017,7 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the details of asynchronous import and export tasks, see <a href="https://help.aliyun.com/document_detail/160291.html">Asynchronously submit import and export tasks</a>.</para>
+        /// <para>For more information about asynchronous commit import and export tasks, refer to <a href="https://help.aliyun.com/document_detail/160291.html">Asynchronous commit import and export tasks</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13128,7 +13112,7 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the details of asynchronous import and export tasks, see <a href="https://help.aliyun.com/document_detail/160291.html">Asynchronously submit import and export tasks</a>.</para>
+        /// <para>For more information about asynchronous commit import and export tasks, refer to <a href="https://help.aliyun.com/document_detail/160291.html">Asynchronous commit import and export tasks</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13151,7 +13135,7 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>For more information about the details of asynchronous import and export tasks, see <a href="https://help.aliyun.com/document_detail/160291.html">Asynchronously submit import and export tasks</a>.</para>
+        /// <para>For more information about asynchronous commit import and export tasks, refer to <a href="https://help.aliyun.com/document_detail/160291.html">Asynchronous commit import and export tasks</a>.</para>
         /// </description>
         /// 
         /// <param name="request">
@@ -13169,7 +13153,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a log shipping job.</para>
+        /// <para>Queries the details of an SLS link.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13243,7 +13227,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a log shipping job.</para>
+        /// <para>Queries the details of an SLS link.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13317,7 +13301,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a log shipping job.</para>
+        /// <para>Queries the details of an SLS link.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13335,7 +13319,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a log shipping job.</para>
+        /// <para>Queries the details of an SLS link.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13353,7 +13337,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of log keywords in a Logstore.</para>
+        /// <para>Queries keywords in a log store.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13419,7 +13403,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of log keywords in a Logstore.</para>
+        /// <para>Queries keywords in a log store.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13485,7 +13469,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of log keywords in a Logstore.</para>
+        /// <para>Queries keywords in a log store.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13503,7 +13487,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of log keywords in a Logstore.</para>
+        /// <para>Queries keywords in a log store.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13521,7 +13505,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log collection information.</para>
+        /// <para>Queries the details of log collection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13591,7 +13575,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log collection information.</para>
+        /// <para>Queries the details of log collection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13661,7 +13645,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log collection information.</para>
+        /// <para>Queries the details of log collection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13679,7 +13663,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the log collection information.</para>
+        /// <para>Queries the details of log collection.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13697,7 +13681,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about O\&amp;M events.</para>
+        /// <para>Queries the details of O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13775,7 +13759,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about O\&amp;M events.</para>
+        /// <para>Queries the details of O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13853,7 +13837,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about O\&amp;M events.</para>
+        /// <para>Queries the details of O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13871,7 +13855,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about O\&amp;M events.</para>
+        /// <para>Queries the details of O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13889,7 +13873,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the permissions granted to the service account of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the authorization details of the cluster service account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -13947,7 +13931,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the permissions granted to the service account of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the authorization details of the cluster service account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14005,7 +13989,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the permissions granted to the service account of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the authorization details of the cluster service account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14023,7 +14007,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the details of the permissions granted to the service account of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the authorization details of the cluster service account.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14041,7 +14025,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about oversized non-partitioned tables in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries information about oversized non-partitioned tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14127,7 +14111,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about oversized non-partitioned tables in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries information about oversized non-partitioned tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14213,7 +14197,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about oversized non-partitioned tables in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries information about oversized non-partitioned tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14231,7 +14215,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about oversized non-partitioned tables in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries information about oversized non-partitioned tables.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14249,7 +14233,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metrics of an SQL pattern such as the query duration and average memory usage within a period of time.</para>
+        /// <para>Queries the details of various metrics, such as query time and average memory consumption, for an SQL pattern within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14307,7 +14291,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metrics of an SQL pattern such as the query duration and average memory usage within a period of time.</para>
+        /// <para>Queries the details of various metrics, such as query time and average memory consumption, for an SQL pattern within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14365,7 +14349,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metrics of an SQL pattern such as the query duration and average memory usage within a period of time.</para>
+        /// <para>Queries the details of various metrics, such as query time and average memory consumption, for an SQL pattern within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14383,7 +14367,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the metrics of an SQL pattern such as the query duration and average memory usage within a period of time.</para>
+        /// <para>Queries the details of various metrics, such as query time and average memory consumption, for an SQL pattern within a specified time period.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14401,7 +14385,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the queries that are being executed on a cluster.</para>
+        /// <para>Retrieves the running queries of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14487,7 +14471,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the queries that are being executed on a cluster.</para>
+        /// <para>Retrieves the running queries of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14573,7 +14557,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the queries that are being executed on a cluster.</para>
+        /// <para>Retrieves the running queries of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -14591,7 +14575,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the queries that are being executed on a cluster.</para>
+        /// <para>Retrieves the running queries of an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15132,6 +15116,13 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// <para>Query resubmission configuration</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>调用本接口时需指定地域ID（RegionId），用于选择就近接入点；未指定地域时请求可能被发送到错误的接入点，导致连接失败。</para>
+        /// </remarks>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DescribeResubmitConfigRequest
         /// </param>
@@ -15197,6 +15188,13 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// <summary>
         /// <para>Query resubmission configuration</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>调用本接口时需指定地域ID（RegionId），用于选择就近接入点；未指定地域时请求可能被发送到错误的接入点，导致连接失败。</para>
+        /// </remarks>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeResubmitConfigRequest
@@ -15264,6 +15262,13 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// <para>Query resubmission configuration</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>调用本接口时需指定地域ID（RegionId），用于选择就近接入点；未指定地域时请求可能被发送到错误的接入点，导致连接失败。</para>
+        /// </remarks>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DescribeResubmitConfigRequest
         /// </param>
@@ -15282,6 +15287,13 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// <para>Query resubmission configuration</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <remarks>
+        /// <para>调用本接口时需指定地域ID（RegionId），用于选择就近接入点；未指定地域时请求可能被发送到错误的接入点，导致连接失败。</para>
+        /// </remarks>
+        /// </description>
+        /// 
         /// <param name="request">
         /// DescribeResubmitConfigRequest
         /// </param>
@@ -15297,7 +15309,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeSQAConfig operation to query the Short Query Acceleration (SQA) configuration for a cluster.</para>
+        /// <para>Queries the short query acceleration (SQA) configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15367,7 +15379,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeSQAConfig operation to query the Short Query Acceleration (SQA) configuration for a cluster.</para>
+        /// <para>Queries the short query acceleration (SQA) configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15437,7 +15449,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeSQAConfig operation to query the Short Query Acceleration (SQA) configuration for a cluster.</para>
+        /// <para>Queries the short query acceleration (SQA) configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15455,7 +15467,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the DescribeSQAConfig operation to query the Short Query Acceleration (SQA) configuration for a cluster.</para>
+        /// <para>Queries the short query acceleration (SQA) configuration of a cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15473,15 +15485,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the <c>DescribeSQLPatterns</c> API to retrieve SQL patterns for an AnalyticDB for MySQL cluster within a specified date range.</para>
+        /// <para>Queries the SQL patterns in an AnalyticDB for MySQL cluster within a specified date range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Global public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. For example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. For example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The global public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15564,15 +15576,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the <c>DescribeSQLPatterns</c> API to retrieve SQL patterns for an AnalyticDB for MySQL cluster within a specified date range.</para>
+        /// <para>Queries the SQL patterns in an AnalyticDB for MySQL cluster within a specified date range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Global public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. For example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. For example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The global public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15655,15 +15667,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the <c>DescribeSQLPatterns</c> API to retrieve SQL patterns for an AnalyticDB for MySQL cluster within a specified date range.</para>
+        /// <para>Queries the SQL patterns in an AnalyticDB for MySQL cluster within a specified date range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Global public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. For example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. For example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The global public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15682,15 +15694,15 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Call the <c>DescribeSQLPatterns</c> API to retrieve SQL patterns for an AnalyticDB for MySQL cluster within a specified date range.</para>
+        /// <para>Queries the SQL patterns in an AnalyticDB for MySQL cluster within a specified date range.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
         /// <list type="bullet">
-        /// <item><description>Global public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. For example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
-        /// <item><description>Regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. For example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The global public endpoint: <c>adb.aliyuncs.com</c>.</description></item>
+        /// <item><description>The regional public endpoint: <c>adb.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb.cn-hangzhou.aliyuncs.com</c>.</description></item>
+        /// <item><description>The regional VPC endpoint: <c>adb-vpc.&lt;region-id&gt;.aliyuncs.com</c>. Example: <c>adb-vpc.cn-hangzhou.aliyuncs.com</c>.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -15709,8 +15721,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the plan information about an SQL statement such as a query statement or an extract-transform-load (ETL) task statement.</para>
+        /// <para>Queries the execution plan information of a target SQL statement, such as a query statement or an Extract, Transform, Load (ETL) task statement.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>使用说明</h3>
+        /// <list type="bullet">
+        /// <item><description>本接口仅适用于V3.0数仓版集群（集群ID以am-开头），不支持V5.0集群（集群ID以amv-开头）。</description></item>
+        /// <item><description>数仓版集群已停止新购，未持有存量V3.0数仓版集群的用户无法创建新集群使用本接口。</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSQLPlanRequest
@@ -15771,8 +15792,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the plan information about an SQL statement such as a query statement or an extract-transform-load (ETL) task statement.</para>
+        /// <para>Queries the execution plan information of a target SQL statement, such as a query statement or an Extract, Transform, Load (ETL) task statement.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>使用说明</h3>
+        /// <list type="bullet">
+        /// <item><description>本接口仅适用于V3.0数仓版集群（集群ID以am-开头），不支持V5.0集群（集群ID以amv-开头）。</description></item>
+        /// <item><description>数仓版集群已停止新购，未持有存量V3.0数仓版集群的用户无法创建新集群使用本接口。</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSQLPlanRequest
@@ -15833,8 +15863,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the plan information about an SQL statement such as a query statement or an extract-transform-load (ETL) task statement.</para>
+        /// <para>Queries the execution plan information of a target SQL statement, such as a query statement or an Extract, Transform, Load (ETL) task statement.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>使用说明</h3>
+        /// <list type="bullet">
+        /// <item><description>本接口仅适用于V3.0数仓版集群（集群ID以am-开头），不支持V5.0集群（集群ID以amv-开头）。</description></item>
+        /// <item><description>数仓版集群已停止新购，未持有存量V3.0数仓版集群的用户无法创建新集群使用本接口。</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSQLPlanRequest
@@ -15851,8 +15890,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the plan information about an SQL statement such as a query statement or an extract-transform-load (ETL) task statement.</para>
+        /// <para>Queries the execution plan information of a target SQL statement, such as a query statement or an Extract, Transform, Load (ETL) task statement.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>使用说明</h3>
+        /// <list type="bullet">
+        /// <item><description>本接口仅适用于V3.0数仓版集群（集群ID以am-开头），不支持V5.0集群（集群ID以amv-开头）。</description></item>
+        /// <item><description>数仓版集群已停止新购，未持有存量V3.0数仓版集群的用户无法创建新集群使用本接口。</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// DescribeSQLPlanRequest
@@ -15869,7 +15917,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a task.</para>
+        /// <para>Queries task information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -15935,7 +15983,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a task.</para>
+        /// <para>Queries task information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16001,7 +16049,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a task.</para>
+        /// <para>Queries task information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16019,7 +16067,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a task.</para>
+        /// <para>Queries task information.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16413,7 +16461,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a time range.</para>
+        /// <para>Queries the details of SQL patterns in an AnalyticDB for MySQL cluster for a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16483,7 +16531,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a time range.</para>
+        /// <para>Queries the details of SQL patterns in an AnalyticDB for MySQL cluster for a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16553,7 +16601,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a time range.</para>
+        /// <para>Queries the details of SQL patterns in an AnalyticDB for MySQL cluster for a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16571,7 +16619,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of SQL patterns for an AnalyticDB for MySQL cluster within a time range.</para>
+        /// <para>Queries the details of SQL patterns in an AnalyticDB for MySQL cluster for a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16589,7 +16637,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of instances or clusters that are available for data synchronization.</para>
+        /// <para>Queries the list of instances available for synchronization links.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16663,7 +16711,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of instances or clusters that are available for data synchronization.</para>
+        /// <para>Queries the list of instances available for synchronization links.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16737,7 +16785,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of instances or clusters that are available for data synchronization.</para>
+        /// <para>Queries the list of instances available for synchronization links.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16755,7 +16803,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of instances or clusters that are available for data synchronization.</para>
+        /// <para>Queries the list of instances available for synchronization links.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16773,7 +16821,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of synchronization jobs in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the list of cluster synchronization jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16859,7 +16907,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of synchronization jobs in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the list of cluster synchronization jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16945,7 +16993,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of synchronization jobs in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the list of cluster synchronization jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16963,7 +17011,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of synchronization jobs in an AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the list of cluster synchronization jobs.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -16981,7 +17029,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access count for a specific table or all tables in an AnalyticDB for MySQL cluster on a specified date.</para>
+        /// <para>Queries the number of accesses to a specified table or all tables in an AnalyticDB for MySQL cluster on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17047,7 +17095,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access count for a specific table or all tables in an AnalyticDB for MySQL cluster on a specified date.</para>
+        /// <para>Queries the number of accesses to a specified table or all tables in an AnalyticDB for MySQL cluster on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17113,7 +17161,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access count for a specific table or all tables in an AnalyticDB for MySQL cluster on a specified date.</para>
+        /// <para>Queries the number of accesses to a specified table or all tables in an AnalyticDB for MySQL cluster on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17131,7 +17179,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the access count for a specific table or all tables in an AnalyticDB for MySQL cluster on a specified date.</para>
+        /// <para>Queries the number of accesses to a specified table or all tables in an AnalyticDB for MySQL cluster on a specified date.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17149,7 +17197,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the distribution of data in a table among partitions.</para>
+        /// <para>Queries the data distribution of a table across shards.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17219,7 +17267,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the distribution of data in a table among partitions.</para>
+        /// <para>Queries the data distribution of a table across shards.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17289,7 +17337,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the distribution of data in a table among partitions.</para>
+        /// <para>Queries the data distribution of a table across shards.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17307,7 +17355,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the distribution of data in a table among partitions.</para>
+        /// <para>Queries the data distribution of a table across shards.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17517,7 +17565,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves table statistics from a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the details of table statistics in a specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17606,7 +17654,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves table statistics from a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the details of table statistics in a specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17695,7 +17743,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves table statistics from a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the details of table statistics in a specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17720,7 +17768,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Retrieves table statistics from a specified AnalyticDB for MySQL cluster.</para>
+        /// <para>Queries the details of table statistics in a specified AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
@@ -17913,7 +17961,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a task.</para>
+        /// <para>Queries the progress of related management task flows.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -17979,7 +18027,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a task.</para>
+        /// <para>Queries the progress of related management task flows.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18045,7 +18093,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a task.</para>
+        /// <para>Queries the progress of related management task flows.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18063,7 +18111,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the information about a task.</para>
+        /// <para>Queries the progress of related management task flows.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18265,7 +18313,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of available vSwitches.</para>
+        /// <para>Queries the information about available networks. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18335,7 +18383,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of available vSwitches.</para>
+        /// <para>Queries the information about available networks. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18405,7 +18453,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of available vSwitches.</para>
+        /// <para>Queries the information about available networks. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18423,7 +18471,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of available vSwitches.</para>
+        /// <para>Queries the information about available networks. Internal networks are organized by vSwitch.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18441,7 +18489,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of available virtual private clouds (VPCs).</para>
+        /// <para>Queries the available VPCs in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18511,7 +18559,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of available virtual private clouds (VPCs).</para>
+        /// <para>Queries the available VPCs in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18581,7 +18629,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of available virtual private clouds (VPCs).</para>
+        /// <para>Queries the available VPCs in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -18599,7 +18647,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries a list of available virtual private clouds (VPCs).</para>
+        /// <para>Queries the available VPCs in a specified region.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19101,7 +19149,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Downloads the diagnostic information about SQL statements that meet a condition for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Downloads the summary information of SQL queries that meet specified conditions in the target AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19199,7 +19247,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Downloads the diagnostic information about SQL statements that meet a condition for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Downloads the summary information of SQL queries that meet specified conditions in the target AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19297,7 +19345,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Downloads the diagnostic information about SQL statements that meet a condition for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Downloads the summary information of SQL queries that meet specified conditions in the target AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19315,7 +19363,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Downloads the diagnostic information about SQL statements that meet a condition for an AnalyticDB for MySQL cluster.</para>
+        /// <para>Downloads the summary information of SQL queries that meet specified conditions in the target AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19849,7 +19897,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates an ongoing query.</para>
+        /// <para>Terminates a running task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19911,7 +19959,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates an ongoing query.</para>
+        /// <para>Terminates a running task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19973,7 +20021,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates an ongoing query.</para>
+        /// <para>Terminates a running task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -19991,7 +20039,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Terminates an ongoing query.</para>
+        /// <para>Terminates a running task.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20009,7 +20057,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters that have tags added.</para>
+        /// <para>Queries the tags bound to one or more AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters bound to one or more tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20083,7 +20131,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters that have tags added.</para>
+        /// <para>Queries the tags bound to one or more AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters bound to one or more tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20157,7 +20205,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters that have tags added.</para>
+        /// <para>Queries the tags bound to one or more AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters bound to one or more tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20175,7 +20223,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Queries the tags that are added to AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters that have tags added.</para>
+        /// <para>Queries the tags bound to one or more AnalyticDB for MySQL clusters, or the AnalyticDB for MySQL clusters bound to one or more tags.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20193,7 +20241,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or an Enterprise Edition cluster.</para>
+        /// <para>Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20295,7 +20343,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or an Enterprise Edition cluster.</para>
+        /// <para>Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20397,7 +20445,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or an Enterprise Edition cluster.</para>
+        /// <para>Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20415,7 +20463,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or an Enterprise Edition cluster.</para>
+        /// <para>Migrates a Data Warehouse Edition cluster to a Data Lakehouse Edition or Enterprise Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20601,7 +20649,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the time configuration of O\\\&amp;M events.</para>
+        /// <para>Updates the time configuration for O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20683,7 +20731,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the time configuration of O\\\&amp;M events.</para>
+        /// <para>Updates the time configuration for O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20765,7 +20813,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the time configuration of O\\\&amp;M events.</para>
+        /// <para>Updates the time configuration for O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -20783,7 +20831,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the time configuration of O\\\&amp;M events.</para>
+        /// <para>Updates the time configuration for O&amp;M events.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21705,7 +21753,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the specifications of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Upgrades or downgrades a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21815,7 +21863,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the specifications of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Upgrades or downgrades a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21925,7 +21973,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the specifications of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Upgrades or downgrades a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -21943,7 +21991,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the specifications of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Upgrades or downgrades a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22465,7 +22513,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the billing method of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Modifies the billing method of an AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22523,7 +22571,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the billing method of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Modifies the billing method of an AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22581,7 +22629,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the billing method of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Modifies the billing method of an AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22599,7 +22647,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the billing method of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Modifies the billing method of an AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -22965,7 +23013,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the number of shards for a cluster.</para>
+        /// <para>Modifies the number of shards for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23047,7 +23095,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the number of shards for a cluster.</para>
+        /// <para>Modifies the number of shards for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23129,7 +23177,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the number of shards for a cluster.</para>
+        /// <para>Modifies the number of shards for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23147,7 +23195,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the number of shards for a cluster.</para>
+        /// <para>Modifies the number of shards for an instance.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -23349,17 +23397,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the number of nodes or the query execution mode for a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Modifies the number of nodes or the query mode of a resource group in a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is suitable for the following editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
         /// <item><description><b>Enterprise Edition</b>.</description></item>
         /// <item><description><b>Basic Edition</b>.</description></item>
         /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
-        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: 32 cores and 128 GB or more. The number of nodes cannot be modified for the default resource group USER_DEFAULT.</description></item>
+        /// <item><description><b>Data Warehouse Edition Elastic Mode</b>: The specification must be 32 cores and 128 GB or higher. Modifying the number of nodes for the default resource group USER_DEFAULT is not supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23476,17 +23524,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the number of nodes or the query execution mode for a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Modifies the number of nodes or the query mode of a resource group in a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is suitable for the following editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
         /// <item><description><b>Enterprise Edition</b>.</description></item>
         /// <item><description><b>Basic Edition</b>.</description></item>
         /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
-        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: 32 cores and 128 GB or more. The number of nodes cannot be modified for the default resource group USER_DEFAULT.</description></item>
+        /// <item><description><b>Data Warehouse Edition Elastic Mode</b>: The specification must be 32 cores and 128 GB or higher. Modifying the number of nodes for the default resource group USER_DEFAULT is not supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23603,17 +23651,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the number of nodes or the query execution mode for a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Modifies the number of nodes or the query mode of a resource group in a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is suitable for the following editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
         /// <item><description><b>Enterprise Edition</b>.</description></item>
         /// <item><description><b>Basic Edition</b>.</description></item>
         /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
-        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: 32 cores and 128 GB or more. The number of nodes cannot be modified for the default resource group USER_DEFAULT.</description></item>
+        /// <item><description><b>Data Warehouse Edition Elastic Mode</b>: The specification must be 32 cores and 128 GB or higher. Modifying the number of nodes for the default resource group USER_DEFAULT is not supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -23632,17 +23680,17 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Modifies the number of nodes or the query execution mode for a resource group of an AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>Modifies the number of nodes or the query mode of a resource group in a Data Warehouse Edition cluster.</para>
         /// </summary>
         /// 
         /// <term><b>Description:</b></term>
         /// <description>
-        /// <para>This operation is suitable for the following editions:</para>
+        /// <para>Applicable editions:</para>
         /// <list type="bullet">
         /// <item><description><b>Enterprise Edition</b>.</description></item>
         /// <item><description><b>Basic Edition</b>.</description></item>
         /// <item><description><b>Data Lakehouse Edition</b>.</description></item>
-        /// <item><description><b>Data Warehouse Edition in elastic mode</b>: 32 cores and 128 GB or more. The number of nodes cannot be modified for the default resource group USER_DEFAULT.</description></item>
+        /// <item><description><b>Data Warehouse Edition Elastic Mode</b>: The specification must be 32 cores and 128 GB or higher. Modifying the number of nodes for the default resource group USER_DEFAULT is not supported.</description></item>
         /// </list>
         /// </description>
         /// 
@@ -24317,7 +24365,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the status of a log shipping job.</para>
+        /// <para>Modifies the Simple Log Service (SLS) link status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24391,7 +24439,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the status of a log shipping job.</para>
+        /// <para>Modifies the Simple Log Service (SLS) link status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24465,7 +24513,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the status of a log shipping job.</para>
+        /// <para>Modifies the Simple Log Service (SLS) link status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -24483,7 +24531,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Changes the status of a log shipping job.</para>
+        /// <para>Modifies the Simple Log Service (SLS) link status.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -25945,7 +25993,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to an AnalyticDB for MySQL cluster.</para>
+        /// <para>Attaches tags to one or more AnalyticDB for MySQL clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26015,7 +26063,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to an AnalyticDB for MySQL cluster.</para>
+        /// <para>Attaches tags to one or more AnalyticDB for MySQL clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26085,7 +26133,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to an AnalyticDB for MySQL cluster.</para>
+        /// <para>Attaches tags to one or more AnalyticDB for MySQL clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26103,7 +26151,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Adds tags to an AnalyticDB for MySQL cluster.</para>
+        /// <para>Attaches tags to one or more AnalyticDB for MySQL clusters.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26300,6 +26348,15 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// <para>The UnbindDBResourcePoolWithUser operation detaches a database account from a resource group. This operation applies only to Data Warehouse Edition (V3.0) clusters in elastic mode.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>使用说明</h3>
+        /// <list type="bullet">
+        /// <item><description>调用本接口前，需先通过CreateDBResourcePool接口创建自定义资源池，并通过BindDBResourcePoolWithUser接口为资源池绑定用户。</description></item>
+        /// <item><description>默认资源池user_default不支持解绑操作，仅支持对自定义资源池执行解绑。</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UnbindDBResourcePoolWithUserRequest
         /// </param>
@@ -26369,6 +26426,15 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// <summary>
         /// <para>The UnbindDBResourcePoolWithUser operation detaches a database account from a resource group. This operation applies only to Data Warehouse Edition (V3.0) clusters in elastic mode.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>使用说明</h3>
+        /// <list type="bullet">
+        /// <item><description>调用本接口前，需先通过CreateDBResourcePool接口创建自定义资源池，并通过BindDBResourcePoolWithUser接口为资源池绑定用户。</description></item>
+        /// <item><description>默认资源池user_default不支持解绑操作，仅支持对自定义资源池执行解绑。</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UnbindDBResourcePoolWithUserRequest
@@ -26440,6 +26506,15 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// <para>The UnbindDBResourcePoolWithUser operation detaches a database account from a resource group. This operation applies only to Data Warehouse Edition (V3.0) clusters in elastic mode.</para>
         /// </summary>
         /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>使用说明</h3>
+        /// <list type="bullet">
+        /// <item><description>调用本接口前，需先通过CreateDBResourcePool接口创建自定义资源池，并通过BindDBResourcePoolWithUser接口为资源池绑定用户。</description></item>
+        /// <item><description>默认资源池user_default不支持解绑操作，仅支持对自定义资源池执行解绑。</description></item>
+        /// </list>
+        /// </description>
+        /// 
         /// <param name="request">
         /// UnbindDBResourcePoolWithUserRequest
         /// </param>
@@ -26457,6 +26532,15 @@ namespace AlibabaCloud.SDK.Adb20190315
         /// <summary>
         /// <para>The UnbindDBResourcePoolWithUser operation detaches a database account from a resource group. This operation applies only to Data Warehouse Edition (V3.0) clusters in elastic mode.</para>
         /// </summary>
+        /// 
+        /// <term><b>Description:</b></term>
+        /// <description>
+        /// <h3>使用说明</h3>
+        /// <list type="bullet">
+        /// <item><description>调用本接口前，需先通过CreateDBResourcePool接口创建自定义资源池，并通过BindDBResourcePoolWithUser接口为资源池绑定用户。</description></item>
+        /// <item><description>默认资源池user_default不支持解绑操作，仅支持对自定义资源池执行解绑。</description></item>
+        /// </list>
+        /// </description>
         /// 
         /// <param name="request">
         /// UnbindDBResourcePoolWithUserRequest
@@ -26657,7 +26741,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the minor version of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Upgrades the kernel version of the target AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26723,7 +26807,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the minor version of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Upgrades the kernel version of the target AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26789,7 +26873,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the minor version of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Upgrades the kernel version of the target AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">
@@ -26807,7 +26891,7 @@ namespace AlibabaCloud.SDK.Adb20190315
 
         /// <term><b>Summary:</b></term>
         /// <summary>
-        /// <para>Updates the minor version of an AnalyticDB for MySQL cluster.</para>
+        /// <para>Upgrades the kernel version of the target AnalyticDB for MySQL cluster.</para>
         /// </summary>
         /// 
         /// <param name="request">

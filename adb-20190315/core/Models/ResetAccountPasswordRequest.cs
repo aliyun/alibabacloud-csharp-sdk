@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <para>The password of the database account.</para>
         /// <list type="bullet">
         /// <item><description>The password can contain uppercase letters, lowercase letters, digits, and special characters.</description></item>
-        /// <item><description>Special characters include ! @ # $ % ^ &amp; \* ( ) _ + - =</description></item>
+        /// <item><description>Special characters include ! @ # $ % ^ &amp; * ( ) _ + - =</description></item>
         /// <item><description>The password must be 8 to 32 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>

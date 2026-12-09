@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class UpgradeKernelVersionRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AnalyticDB for MySQL Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>The ID of the Data Warehouse Edition cluster.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/612241.html">DescribeDBClusters</a> operation to query the cluster IDs of all AnalyticDB for MySQL Data Warehouse Edition (V3.0) clusters within a region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/612241.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,9 +24,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The minor version to which you want to update.</para>
+        /// <para>The target Milvus version.</para>
         /// <remarks>
-        /// <para> You can call the <b>DescribeKernelVersion</b> operation to query the supported minor versions.</para>
+        /// <para>You can call the <b>DescribeKernelVersion</b> operation to query the Milvus versions supported by the cluster.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -53,13 +53,13 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The time when to perform the update. Valid values:</para>
+        /// <para>The execution time. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>0</b> (default): immediately performs the update.</description></item>
-        /// <item><description><b>1</b>: performs the update during the maintenance window.</description></item>
+        /// <item><description><b>0</b>: Immediately. This is the default value.</description></item>
+        /// <item><description><b>1</b>: Within the maintenance window.</description></item>
         /// </list>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/612236.html">ModifyDBClusterMaintainTime</a> operation to modify the maintenance window of an AnalyticDB for MySQL cluster.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/612236.html">ModifyDBClusterMaintainTime</a> operation to modify the maintenance window of the cluster.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

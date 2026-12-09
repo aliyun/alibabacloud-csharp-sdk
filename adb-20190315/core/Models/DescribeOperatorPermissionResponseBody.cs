@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeOperatorPermissionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The time when the permissions take effect.</para>
+        /// <para>The effective period of the authorization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-05-20T05:41:19Z</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string CreatedTime { get; set; }
 
         /// <summary>
-        /// <para>The cluster ID.</para>
+        /// <para>The instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>am-uf6wjk5xxxxxxxxxx</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The time when the permissions expire.</para>
+        /// <para>The expiration time of the authorization.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2019-05-20T07:41:19Z</para>
@@ -40,7 +40,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ExpiredTime { get; set; }
 
         /// <summary>
-        /// <para>The types of the permissions. Valid values: Control and Data.</para>
+        /// <para>The granted authorization types. Valid values: Control and Data.</para>
         /// 
         /// <b>Example:</b>
         /// <para>Control,Data</para>

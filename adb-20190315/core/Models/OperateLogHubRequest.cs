@@ -50,7 +50,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>2024-10-24\&quot;T\&quot;13:10\&quot;Z\&quot;</para>
+        /// <para>2024-10-24&quot;T&quot;13:10&quot;Z&quot;</para>
         /// </summary>
         [NameInMap("DeliverTime")]
         [Validation(Required=false)]

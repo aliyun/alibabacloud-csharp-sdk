@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeDiagnosisSQLInfoResponseBody : TeaModel {
         /// <summary>
-        /// <para>Execution details of the SQL statement, including the SQL statement text, statistics, execution plan, and operator information.</para>
+        /// <para>The execute details of the SQL statement, including the detailed SQL statement, statistics information, execute plan, and operator information.</para>
         /// </summary>
         [NameInMap("DiagnosisSQLInfo")]
         [Validation(Required=false)]
         public string DiagnosisSQLInfo { get; set; }
 
         /// <summary>
-        /// <para>The ID of the request.</para>
+        /// <para>The request ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -27,14 +27,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>Execution details of the query by stage.</para>
+        /// <para>The stage execution information of the query.</para>
         /// </summary>
         [NameInMap("StageInfos")]
         [Validation(Required=false)]
         public List<DescribeDiagnosisSQLInfoResponseBodyStageInfos> StageInfos { get; set; }
         public class DescribeDiagnosisSQLInfoResponseBodyStageInfos : TeaModel {
             /// <summary>
-            /// <para>The total amount of input data in the stage. Unit: bytes.</para>
+            /// <para>The total amount of input data for the stage, in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2341</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? InputDataSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of input rows in the stage.</para>
+            /// <para>The total number of input rows for the stage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>123</para>
@@ -54,7 +54,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? InputRows { get; set; }
 
             /// <summary>
-            /// <para>The total amount of time consumed by all operators in the stage. Unit: milliseconds.</para>
+            /// <para>The cumulative execution duration of operators in the stage, in milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2341</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OperatorCost { get; set; }
 
             /// <summary>
-            /// <para>The total amount of output data in the stage. Unit: bytes.</para>
+            /// <para>The total amount of output data for the stage, in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>12344</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OutputDataSize { get; set; }
 
             /// <summary>
-            /// <para>The total number of output rows in the stage.</para>
+            /// <para>The total number of output rows for the stage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>231</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OutputRows { get; set; }
 
             /// <summary>
-            /// <para>The total peak memory of the stage. Unit: bytes.</para>
+            /// <para>The peak memory usage for the stage, in bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3421</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public double? Progress { get; set; }
 
             /// <summary>
-            /// <para>The ID of the stage.</para>
+            /// <para>The stage ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Stage[26]</para>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string StageId { get; set; }
 
             /// <summary>
-            /// <para>The state of the stage.</para>
+            /// <para>The status of the stage.</para>
             /// 
             /// <b>Example:</b>
             /// <para>RUNNING</para>

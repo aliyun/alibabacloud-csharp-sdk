@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The keyword for the query. Fuzzy search by table name is supported.</para>
+        /// <para>The search keyword. Fuzzy match by table name is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>you_table_name</para>
@@ -34,16 +34,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The sorting rule for the returned results. The value is a JSON array that is ordered by the sequence of the elements in the array. Each element consists of <c>Field</c> and <c>Type</c>. Example: <c>[{ &quot;Field&quot;:&quot;TableName&quot;, &quot;Type&quot;:&quot;Asc&quot; }]</c>.</para>
+        /// <para>The sorting rule based on specified fields. The value is in JSON format and is an ordered JSON array. Composite sorting is performed in the sequence of the input array. The value contains the Field and Type fields. Example: <c>[{&quot;Field&quot;:&quot;TableName&quot;, &quot;Type&quot;:&quot;Asc&quot;}]</c>. Details:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>Field</c>: the field by which to sort the results. Valid values: TableName, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.</para>
-        /// </description></item>
-        /// <item><description><para><c>Type</c>: the sorting type. Valid values (case-insensitive):</para>
-        /// <list type="bullet">
-        /// <item><description><para><b>Desc</b>: descending.</para>
-        /// </description></item>
-        /// <item><description><para><b>Asc</b>: ascending.</para>
-        /// </description></item>
+        /// <item><description>Field: the name of the field to sort by. Valid values: TableName, ColdDataSize, DataSize, PrimaryKeyIndexSize, RowCount, IndexSize, SchemaName, and PartitionCount.</description></item>
+        /// <item><description>Type: the sorting order. Valid values (case-insensitive):<list type="bullet">
+        /// <item><description><b>Desc</b>: descending order.</description></item>
+        /// <item><description><b>Asc</b>: ascending order.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
@@ -64,7 +60,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be a positive integer. Default value: <b>1</b>.</para>
+        /// <para>The page number. The value must be a positive integer greater than 0. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -74,14 +70,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of entries to return on each page. Valid values:</para>
+        /// <para>The number of entries per page. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>30</b> (default)</para>
-        /// </description></item>
-        /// <item><description><para><b>50</b></para>
-        /// </description></item>
-        /// <item><description><para><b>100</b></para>
-        /// </description></item>
+        /// <item><description><b>30</b> (default)</description></item>
+        /// <item><description><b>50</b></description></item>
+        /// <item><description><b>100</b></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -94,7 +87,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

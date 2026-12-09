@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeTableDetailResponseBody : TeaModel {
         /// <summary>
-        /// <para>The average number of rows in partitions.</para>
+        /// <para>The average number of rows per shard.</para>
         /// 
         /// <b>Example:</b>
         /// <para>0</para>
@@ -20,21 +20,21 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? AvgSize { get; set; }
 
         /// <summary>
-        /// <para>The queried shard.</para>
+        /// <para>The list of shards.</para>
         /// </summary>
         [NameInMap("Items")]
         [Validation(Required=false)]
         public DescribeTableDetailResponseBodyItems Items { get; set; }
         public class DescribeTableDetailResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The queried shards.</para>
+            /// <para>The list of shards.</para>
             /// </summary>
             [NameInMap("Shard")]
             [Validation(Required=false)]
             public List<DescribeTableDetailResponseBodyItemsShard> Shard { get; set; }
             public class DescribeTableDetailResponseBodyItemsShard : TeaModel {
                 /// <summary>
-                /// <para>The partition ID. Only the numeric part of the partition name is returned.</para>
+                /// <para>The shard ID. Only the numeric part of the shard name is returned.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1</para>
@@ -44,7 +44,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public int? Id { get; set; }
 
                 /// <summary>
-                /// <para>The number of rows in the partition.</para>
+                /// <para>The table size, measured in the number of rows.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>0</para>

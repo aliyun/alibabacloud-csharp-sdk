@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The queried detection items and detection results.</para>
+        /// <para>The list of check items and check results.</para>
         /// </summary>
         [NameInMap("DetectionItems")]
         [Validation(Required=false)]
         public List<DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems> DetectionItems { get; set; }
         public class DescribeOversizeNonPartitionTableInfosResponseBodyDetectionItems : TeaModel {
             /// <summary>
-            /// <para>The information about the detection result.</para>
+            /// <para>The check result message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Tables with improper partitioning are detected.</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The name of the detection item.</para>
+            /// <para>The name of the check item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Oversized non-partitioned table detection</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The severity level of the detection result. Valid values:</para>
+            /// <para>The status of the check result. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>NORMAL</description></item>
             /// <item><description>WARNING</description></item>
@@ -94,16 +94,16 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The queried oversized non-partitioned tables.</para>
+        /// <para>The list of tables.</para>
         /// </summary>
         [NameInMap("Tables")]
         [Validation(Required=false)]
         public List<DescribeOversizeNonPartitionTableInfosResponseBodyTables> Tables { get; set; }
         public class DescribeOversizeNonPartitionTableInfosResponseBodyTables : TeaModel {
             /// <summary>
-            /// <para>The data size of table records. Unit: bytes.</para>
+            /// <para>The amount of table record data. Unit: bytes.</para>
             /// <remarks>
-            /// <para> The data size of table records does not include the data size of regular and primary key indexes.</para>
+            /// <para>The amount of table record data does not include the data of normal indexes and primary key indexes.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -114,7 +114,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? DataSize { get; set; }
 
             /// <summary>
-            /// <para>The data size of regular indexes. Unit: bytes.</para>
+            /// <para>The amount of normal index data. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1073741824</para>
@@ -124,7 +124,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? IndexSize { get; set; }
 
             /// <summary>
-            /// <para>The size of hot data. Unit: bytes.</para>
+            /// <para>The amount of hot data. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>24696061952</para>
@@ -134,7 +134,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? LocalDataSize { get; set; }
 
             /// <summary>
-            /// <para>The data size of the primary key index. Unit: bytes.</para>
+            /// <para>The amount of primary key index data. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2147483648</para>
@@ -144,7 +144,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? PrimaryKeySize { get; set; }
 
             /// <summary>
-            /// <para>The size of cold data. Unit: bytes.</para>
+            /// <para>The amount of cold data. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -174,9 +174,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SchemaName { get; set; }
 
             /// <summary>
-            /// <para>The storage percentage of the table. Unit: %.</para>
+            /// <para>The storage space usage ratio of the table. Unit: %.</para>
             /// <remarks>
-            /// <para> Formula: Table storage percentage = Total data size of a table/Total data size of the cluster × 100%.</para>
+            /// <para>Calculation formula: Storage space usage ratio of the table = (Total data size of the table / Total data size of the instance) × 100.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -199,7 +199,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of entries.</para>
         /// 
         /// <b>Example:</b>
         /// <para>21</para>

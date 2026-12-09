@@ -10,21 +10,21 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeAvailableResourceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The supported zones.</para>
+        /// <para>The list of supported zones.</para>
         /// </summary>
         [NameInMap("AvailableZoneList")]
         [Validation(Required=false)]
         public List<DescribeAvailableResourceResponseBodyAvailableZoneList> AvailableZoneList { get; set; }
         public class DescribeAvailableResourceResponseBodyAvailableZoneList : TeaModel {
             /// <summary>
-            /// <para>A reserved parameter.</para>
+            /// <para>Not applicable.</para>
             /// </summary>
             [NameInMap("SupportedComputeResource")]
             [Validation(Required=false)]
             public List<string> SupportedComputeResource { get; set; }
 
             /// <summary>
-            /// <para>The supported modes.</para>
+            /// <para>The list of supported modes.</para>
             /// </summary>
             [NameInMap("SupportedMode")]
             [Validation(Required=false)]
@@ -33,8 +33,8 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 /// <summary>
                 /// <para>The supported mode. Valid values:</para>
                 /// <list type="bullet">
-                /// <item><description><b>flexible</b>: elastic mode.</description></item>
-                /// <item><description><b>reserver</b>: reserved mode.</description></item>
+                /// <item><description><b>flexible</b>: elastic mode</description></item>
+                /// <item><description><b>reserver</b>: reserved mode</description></item>
                 /// </list>
                 /// 
                 /// <b>Example:</b>
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Mode { get; set; }
 
                 /// <summary>
-                /// <para>The supported editions.</para>
+                /// <para>The list of supported editions.</para>
                 /// </summary>
                 [NameInMap("SupportedSerialList")]
                 [Validation(Required=false)]
@@ -54,9 +54,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                     /// <summary>
                     /// <para>The supported edition. Valid values:</para>
                     /// <list type="bullet">
-                    /// <item><description><b>basic</b>: Basic Edition.</description></item>
-                    /// <item><description><b>cluster</b>: Cluster Edition.</description></item>
-                    /// <item><description><b>mixed_storage</b>: elastic mode for Cluster Edition.</description></item>
+                    /// <item><description><b>basic</b>: basic edition</description></item>
+                    /// <item><description><b>cluster</b>: cluster edition</description></item>
+                    /// <item><description><b>mixed_storage</b>: cluster edition (new version)</description></item>
                     /// </list>
                     /// 
                     /// <b>Example:</b>
@@ -67,17 +67,17 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                     public string Serial { get; set; }
 
                     /// <summary>
-                    /// <para>The supported resources in elastic mode.</para>
+                    /// <para>The list of resources supported in elastic mode.</para>
                     /// </summary>
                     [NameInMap("SupportedFlexibleResource")]
                     [Validation(Required=false)]
                     public List<DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResource> SupportedFlexibleResource { get; set; }
                     public class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResource : TeaModel {
                         /// <summary>
-                        /// <para>The disk storage type. Valid values:</para>
+                        /// <para>The disk type. Valid values:</para>
                         /// <list type="bullet">
-                        /// <item><description><b>hdd</b></description></item>
-                        /// <item><description><b>ssd</b></description></item>
+                        /// <item><description><b>hdd</b>: hard disk drive</description></item>
+                        /// <item><description><b>ssd</b>: solid state disk</description></item>
                         /// </list>
                         /// 
                         /// <b>Example:</b>
@@ -88,7 +88,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                         public string StorageType { get; set; }
 
                         /// <summary>
-                        /// <para>The supported computing resources.</para>
+                        /// <para>The supported compute resources.</para>
                         /// </summary>
                         [NameInMap("SupportedComputeResource")]
                         [Validation(Required=false)]
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                         public DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResourceSupportedElasticIOResource SupportedElasticIOResource { get; set; }
                         public class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedFlexibleResourceSupportedElasticIOResource : TeaModel {
                             /// <summary>
-                            /// <para>The maximum amount of elastic I/O resources.</para>
+                            /// <para>The maximum value.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>200</para>
@@ -112,7 +112,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                             public string MaxCount { get; set; }
 
                             /// <summary>
-                            /// <para>The minimum amount of elastic I/O resources.</para>
+                            /// <para>The minimum value.</para>
                             /// 
                             /// <b>Example:</b>
                             /// <para>0</para>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                     }
 
                     /// <summary>
-                    /// <para>The supported resources in reserved mode.</para>
+                    /// <para>The list of resources supported in reserved mode.</para>
                     /// </summary>
                     [NameInMap("SupportedInstanceClassList")]
                     [Validation(Required=false)]
@@ -160,44 +160,44 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                         public string InstanceClass { get; set; }
 
                         /// <summary>
-                        /// <para>A reserved parameter.</para>
+                        /// <para>Not applicable.</para>
                         /// </summary>
                         [NameInMap("SupportedExecutorList")]
                         [Validation(Required=false)]
                         public List<DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorList> SupportedExecutorList { get; set; }
                         public class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorList : TeaModel {
                             /// <summary>
-                            /// <para>The information about the supported compute nodes.</para>
+                            /// <para>The details of the node count.</para>
                             /// </summary>
                             [NameInMap("NodeCount")]
                             [Validation(Required=false)]
                             public DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorListNodeCount NodeCount { get; set; }
                             public class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedExecutorListNodeCount : TeaModel {
                                 /// <summary>
-                                /// <para>A reserved parameter.</para>
+                                /// <para>Not applicable.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>无</para>
+                                /// <para>None</para>
                                 /// </summary>
                                 [NameInMap("MaxCount")]
                                 [Validation(Required=false)]
                                 public string MaxCount { get; set; }
 
                                 /// <summary>
-                                /// <para>A reserved parameter.</para>
+                                /// <para>Not applicable.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>无</para>
+                                /// <para>None</para>
                                 /// </summary>
                                 [NameInMap("MinCount")]
                                 [Validation(Required=false)]
                                 public string MinCount { get; set; }
 
                                 /// <summary>
-                                /// <para>A reserved parameter.</para>
+                                /// <para>Not applicable.</para>
                                 /// 
                                 /// <b>Example:</b>
-                                /// <para>无</para>
+                                /// <para>None</para>
                                 /// </summary>
                                 [NameInMap("Step")]
                                 [Validation(Required=false)]
@@ -208,21 +208,21 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                         }
 
                         /// <summary>
-                        /// <para>The supported compute nodes.</para>
+                        /// <para>The supported number of compute nodes.</para>
                         /// </summary>
                         [NameInMap("SupportedNodeCountList")]
                         [Validation(Required=false)]
                         public List<DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountList> SupportedNodeCountList { get; set; }
                         public class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountList : TeaModel {
                             /// <summary>
-                            /// <para>The number of the supported compute nodes.</para>
+                            /// <para>The supported number of nodes.</para>
                             /// </summary>
                             [NameInMap("NodeCount")]
                             [Validation(Required=false)]
                             public DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountListNodeCount NodeCount { get; set; }
                             public class DescribeAvailableResourceResponseBodyAvailableZoneListSupportedModeSupportedSerialListSupportedInstanceClassListSupportedNodeCountListNodeCount : TeaModel {
                                 /// <summary>
-                                /// <para>The maximum number of compute nodes.</para>
+                                /// <para>The maximum value.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>200</para>
@@ -232,7 +232,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                                 public string MaxCount { get; set; }
 
                                 /// <summary>
-                                /// <para>The minimum number of compute nodes.</para>
+                                /// <para>The minimum value.</para>
                                 /// 
                                 /// <b>Example:</b>
                                 /// <para>1</para>
@@ -254,7 +254,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                             }
 
                             /// <summary>
-                            /// <para>The support storage capacity. Unit: GB.</para>
+                            /// <para>The supported storage size. Unit: GB.</para>
                             /// </summary>
                             [NameInMap("StorageSize")]
                             [Validation(Required=false)]
@@ -279,7 +279,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             }
 
             /// <summary>
-            /// <para>A reserved parameter.</para>
+            /// <para>Not applicable.</para>
             /// </summary>
             [NameInMap("SupportedStorageResource")]
             [Validation(Required=false)]
@@ -296,7 +296,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ZoneId { get; set; }
 
             /// <summary>
-            /// <para>The name of the zone.</para>
+            /// <para>The zone name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Hangzhou Zone A</para>

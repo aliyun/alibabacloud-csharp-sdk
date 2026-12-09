@@ -10,14 +10,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeActiveOperationMaintainConfResponseBody : TeaModel {
         /// <summary>
-        /// <para>The queried configuration information.</para>
+        /// <para>The instance configuration information.</para>
         /// </summary>
         [NameInMap("Config")]
         [Validation(Required=false)]
         public DescribeActiveOperationMaintainConfResponseBodyConfig Config { get; set; }
         public class DescribeActiveOperationMaintainConfResponseBodyConfig : TeaModel {
             /// <summary>
-            /// <para>The time when the O\&amp;M task was created. The time follows the ISO 8601 standard in the <em>yyyy-mm-dd</em>T<em>hh:mm:ss</em>Z format. The time is displayed in UTC.</para>
+            /// <para>The time when the O&amp;M task configuration was created. The time is in the <i>yyyy-mm-dd</i>T<i>hh:mm:ss</i>Z format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-06-08T02:23:13Z</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string CreatedTime { get; set; }
 
             /// <summary>
-            /// <para>The days on which the O\&amp;M task is executed every week.</para>
+            /// <para>The cycle time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -37,10 +37,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string CycleTime { get; set; }
 
             /// <summary>
-            /// <para>The unit of the O\&amp;M task cycle. Valid values:</para>
+            /// <para>The cycle type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>Month</description></item>
-            /// <item><description>Week</description></item>
+            /// <item><description>Month: Monthly.</description></item>
+            /// <item><description>Week: Weekly.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -51,7 +51,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string CycleType { get; set; }
 
             /// <summary>
-            /// <para>The end time of the maintenance window.</para>
+            /// <para>The O&amp;M end time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>20:00:00Z</para>
@@ -61,7 +61,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string MaintainEndTime { get; set; }
 
             /// <summary>
-            /// <para>The start time of the maintenance window.</para>
+            /// <para>The O&amp;M start time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>18:00:00Z</para>
@@ -71,7 +71,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string MaintainStartTime { get; set; }
 
             /// <summary>
-            /// <para>The time when the O\&amp;M task was modified.</para>
+            /// <para>The modification time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2023-05-12T12:34:40Z</para>
@@ -81,10 +81,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ModifiedTime { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether the configuration takes effect. Valid values:</para>
+            /// <para>Indicates whether the configuration is effective. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>1: yes.</description></item>
-            /// <item><description>2: no.</description></item>
+            /// <item><description>1: Effective.</description></item>
+            /// <item><description>2: Invalid.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -97,10 +97,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>Indicates whether the O\&amp;M task is configured. Valid values:</para>
+        /// <para>Indicates whether the configuration is applied. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>1: yes.</description></item>
-        /// <item><description>0: no.</description></item>
+        /// <item><description>1: Configured.</description></item>
+        /// <item><description>0: Not configured.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

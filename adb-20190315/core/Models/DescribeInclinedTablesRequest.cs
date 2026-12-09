@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeInclinedTablesRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</para>
+        /// <para>The ID of the Data Warehouse Edition cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -21,10 +21,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The language in which you want to send requests and receive messages. Default value: zh. Valid values:</para>
+        /// <para>The language of the request and response. Default value: <b>zh</b>. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>zh</b>: Chinese.</description></item>
-        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>zh</b>: Chinese</description></item>
+        /// <item><description><b>en</b>: English</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -35,8 +35,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The order by which to sort query results. Specify the parameter value in the JSON format.</para>
-        /// <para>Example:</para>
+        /// <para>The sort order of the results. The value must be an ordered JSON array. Specify the fields and the sort order in sequence. Example:</para>
         /// <pre><c>[
         /// 
         ///     {
@@ -49,8 +48,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// 
         /// ]
         /// </c></pre>
-        /// <para>Field specifies the field by which to sort the query results. Set the value to Name. Type specifies the sorting order. Valid values: Desc and Asc.</para>
-        /// <para>Field and Type are case-insensitive.</para>
+        /// <para>Field: the name of the field by which to sort the results. Only the Name field is supported.
+        /// Type: the sort order. Valid values: Desc for descending order, and Asc for ascending order.</para>
+        /// <para>The values are not case-sensitive.</para>
         /// 
         /// <b>Example:</b>
         /// <para>[      {          &quot;Field&quot;:&quot;Name&quot;,          &quot;Type&quot;:&quot;Asc&quot;      }  ]</para>
@@ -68,7 +68,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. The value must be a positive integer that does not exceed the maximum value of the INTEGER data type. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -115,10 +115,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The type of the table. Valid values:</para>
+        /// <para>The table type. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>FactTable</b>: the partitioned table.</description></item>
-        /// <item><description><b>DimensionTable</b>: the dimension table.</description></item>
+        /// <item><description><b>FactTable</b>: partitioned table</description></item>
+        /// <item><description><b>DimensionTable</b>: dimension table</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 

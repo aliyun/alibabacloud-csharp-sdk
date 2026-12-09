@@ -1,3 +1,8 @@
+2026-12-09 Version: 5.0.14
+- Update API DescribeDBClusterAttribute: add response parameters Body.Items.$.McpAccessEnabled.
+- Update API DescribeDBClusterAttribute: add response parameters Body.Items.$.SupportedFeatures.
+
+
 2026-08-14 Version: 5.0.13
 - Update API DescribeAuditLogRecords: add request parameters ProcessId.
 

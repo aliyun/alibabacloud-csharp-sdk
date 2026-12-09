@@ -18,7 +18,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the cluster. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query available region IDs.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -29,19 +29,17 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster to which to add a tag. If you want to add a tag to multiple clusters, click <b>Add</b> and enter the cluster IDs.</para>
+        /// <para>The ID of the cluster to which you want to attach tags. To attach tags to multiple clusters at a time, click <b>Add</b> and enter the cluster IDs.</para>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>You can add tags to up to 50 clusters at a time.</para>
-        /// </description></item>
-        /// <item><description><para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.</para>
-        /// </description></item>
+        /// <item><description>You can attach tags to up to 50 clusters at a time.</description></item>
+        /// <item><description>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters in the target region, including cluster IDs.</description></item>
         /// </list>
+        /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>am-bp1xxx.1</para>
+        /// <para>[&quot;am-bp1gfds6a32s9****&quot;]</para>
         /// </summary>
         [NameInMap("ResourceId")]
         [Validation(Required=false)]
@@ -56,7 +54,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The type of the cluster. Set the value to <b>ALIYUN::ADB::CLUSTER</b>.</para>
+        /// <para>The resource type. Valid values: <b>ALIYUN::ADB::CLUSTER</b>.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -67,7 +65,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ResourceType { get; set; }
 
         /// <summary>
-        /// <para>The tags to add to the cluster.</para>
+        /// <para>The tags.</para>
         /// <para>This parameter is required.</para>
         /// </summary>
         [NameInMap("Tag")]
@@ -75,9 +73,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public List<TagResourcesRequestTag> Tag { get; set; }
         public class TagResourcesRequestTag : TeaModel {
             /// <summary>
-            /// <para>The key of the tag. If you want to add multiple tags to a single cluster at a time, click <b>Add</b> and enter tag keys and values.</para>
+            /// <para>The tag key. To add multiple tags to the target cluster at a time, click <b>Add</b> and enter the tag key and the corresponding tag value.</para>
             /// <remarks>
-            /// <para>You can add up to 20 tags at a time.</para>
+            /// <para>You can add up to 20 tag pairs at a time.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -88,9 +86,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The value of the tag. If you want to add multiple tags to a single cluster at a time, click <b>Add</b> and enter tag keys and values.</para>
+            /// <para>The tag value. To add multiple tags to the target cluster at a time, click <b>Add</b> and enter the tag key and the corresponding tag value.</para>
             /// <remarks>
-            /// <para>You can add up to 20 tags at a time.</para>
+            /// <para>You can add up to 20 tag pairs at a time.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>

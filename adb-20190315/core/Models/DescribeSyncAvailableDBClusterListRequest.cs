@@ -19,11 +19,6 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 
         /// <summary>
         /// <para>The query type.</para>
-        /// <para>Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description>Target</description></item>
-        /// <item><description>Source</description></item>
-        /// </list>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -63,14 +58,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The source instances or clusters.</para>
+        /// <para>The list of key-value pairs for source instances.</para>
         /// </summary>
         [NameInMap("SourceDBCluster")]
         [Validation(Required=false)]
         public List<DescribeSyncAvailableDBClusterListRequestSourceDBCluster> SourceDBCluster { get; set; }
         public class DescribeSyncAvailableDBClusterListRequestSourceDBCluster : TeaModel {
             /// <summary>
-            /// <para>The ID of the source instance or cluster. Separate multiple IDs with commas (,).</para>
+            /// <para>The cluster IDs. Separate multiple IDs with commas (,).</para>
             /// 
             /// <b>Example:</b>
             /// <para>rm-bp1l3yh04y7us147n</para>
@@ -90,13 +85,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string RegionId { get; set; }
 
             /// <summary>
-            /// <para>The database type of the source instance or cluster.</para>
-            /// <para>Valid values:</para>
-            /// <list type="bullet">
-            /// <item><description>rds: ApsaraDB RDS.</description></item>
-            /// <item><description>sls: Simple Log Service.</description></item>
-            /// <item><description>polardb: PolarDB.</description></item>
-            /// </list>
+            /// <para>The source instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rds</para>

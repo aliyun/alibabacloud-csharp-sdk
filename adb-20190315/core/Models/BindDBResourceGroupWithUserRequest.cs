@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class BindDBResourceGroupWithUserRequest : TeaModel {
         /// <summary>
-        /// <para>A client-generated token that is used to ensure the idempotence of the request. Make sure that the token is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.</para>
+        /// <para>The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The token is case-sensitive and can be up to 64 ASCII characters in length.</para>
         /// 
         /// <b>Example:</b>
         /// <para>123e4567-e89b-12d3-a456-t7241****</para>
@@ -20,9 +20,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ClientToken { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>The ID of the Data Warehouse Edition cluster.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition (V3.0) clusters in the destination region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the target region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -45,7 +45,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string GroupName { get; set; }
 
         /// <summary>
-        /// <para>The database account to attach. You can attach a standard account or a privileged account.</para>
+        /// <para>The database account to be bound. You can bind either a standard database account or a privileged database account.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

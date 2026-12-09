@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class BatchApplyAdviceByIdListRequest : TeaModel {
         /// <summary>
-        /// <para>The date when the optimization suggestions were generated. Specify the date in the <c>yyyyMMdd</c> format. The date is in UTC.</para>
+        /// <para>The date when the suggestions were generated. Format: yyyyMMdd (UTC).</para>
         /// 
         /// <b>Example:</b>
         /// <para>20221115</para>
@@ -20,7 +20,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? AdviceDate { get; set; }
 
         /// <summary>
-        /// <para>The IDs of the optimization suggestions that you want to apply. Separate multiple IDs with commas (,).</para>
+        /// <para>The list of suggestion IDs to be applied in batches. Separate multiple suggestion IDs with commas (,).</para>
         /// 
         /// <b>Example:</b>
         /// <para>c2589ff3-e86c-4f19-80c8-2aeb7dd9****,53414470-ebf4-4a53-a312-8a1ad8fd****,6e8dce84-fec8-4b0b-9c04-b0cea12c****,b3b9703d-55ca-47e0-96dd-6a4a9dbf****</para>
@@ -30,7 +30,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string AdviceIdList { get; set; }
 
         /// <summary>
-        /// <para>The action to be applied.</para>
+        /// <para>The adoption type.</para>
         /// 
         /// <b>Example:</b>
         /// <para>DROP_INDEX</para>
@@ -50,10 +50,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public bool? BuildImmediately { get; set; }
 
         /// <summary>
-        /// <para>The ID of the data warehouse cluster.</para>
-        /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of data warehouse clusters.</para>
-        /// </remarks>
+        /// <para>The cluster ID. You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID of a Data Warehouse Edition cluster.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -64,7 +61,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>The region ID. You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query available regions.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>

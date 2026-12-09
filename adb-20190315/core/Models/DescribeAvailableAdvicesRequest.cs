@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeAvailableAdvicesRequest : TeaModel {
         /// <summary>
-        /// <para>The date on which the advice was generated, in the yyyyMMdd format and in UTC.</para>
+        /// <para>The generation date of the suggestion, in the yyyyMMdd format (UTC).</para>
         /// <remarks>
-        /// <para>Advice is generated daily after an early-morning analysis. To query for advice, you must specify a date that is at least one day prior to the current date (T-1). For example, if the current date is 20240627, you must specify 20240626 or an earlier date.</para>
+        /// <para>Data is generated after analysis in the early morning every day. Therefore, you must specify a date of T-1 or earlier to query the data. For example, if the current date is 20240627, you must specify 20240626 or an earlier date.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,12 +24,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? AdviceDate { get; set; }
 
         /// <summary>
-        /// <para>The type of advice. Valid values:</para>
+        /// <para>The type of the suggestion. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>INDEX</b>: index optimization.</para>
-        /// </description></item>
-        /// <item><description><para><b>TIERING</b>: data tiering optimization.</para>
-        /// </description></item>
+        /// <item><description><b>INDEX</b>: Index optimization.</description></item>
+        /// <item><description><b>TIERING</b>: Hot and cold data optimization.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -40,9 +38,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string AdviceType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the cluster.</para>
+        /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> API to query for the IDs of Data Warehouse Edition clusters.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID of a Data Warehouse Edition cluster.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -54,7 +52,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The keyword for a fuzzy search by table name.</para>
+        /// <para>The query keyword. Fuzzy search by table name is supported.</para>
         /// 
         /// <b>Example:</b>
         /// <para>you_table_name</para>
@@ -64,16 +62,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Keyword { get; set; }
 
         /// <summary>
-        /// <para>The language for the advice. Valid values:</para>
+        /// <para>The display language of the suggestions. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>zh</b>: simplified Chinese (default)</para>
-        /// </description></item>
-        /// <item><description><para><b>en</b>: English</para>
-        /// </description></item>
-        /// <item><description><para><b>ja</b>: Japanese</para>
-        /// </description></item>
-        /// <item><description><para><b>zh-tw</b>: traditional Chinese</para>
-        /// </description></item>
+        /// <item><description><b>zh</b>: Simplified Chinese (default).</description></item>
+        /// <item><description><b>en</b>: English.</description></item>
+        /// <item><description><b>ja</b>: Japanese.</description></item>
+        /// <item><description><b>zh-tw</b>: Traditional Chinese.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -85,29 +79,22 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Lang { get; set; }
 
         /// <summary>
-        /// <para>The sort order of the query results. The value is a JSON string, for example, <c>[{&quot;Field&quot;:&quot;SchemaName&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</c>. The JSON string contains the following parameters:</para>
+        /// <para>The field by which to sort the query results. The value is a JSON string, such as <c>[{&quot;Field&quot;:&quot;SchemaName&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</c>.</para>
         /// <list type="bullet">
-        /// <item><description><para><c>Field</c>: the field to sort by. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para><c>SchemaName</c>: The database name.</para>
-        /// </description></item>
-        /// <item><description><para><c>TableName</c>: The table name.</para>
-        /// </description></item>
-        /// <item><description><para><c>Benefit</c>: The expected benefit.</para>
-        /// </description></item>
+        /// <item><description><c>Field</c>: the sort field. Valid values:<list type="bullet">
+        /// <item><description><c>SchemaName</c>: the database name.</description></item>
+        /// <item><description><c>TableName</c>: the table name.</description></item>
+        /// <item><description><c>Benefit</c>: the expected optimization benefit.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><c>Type</c>: the sort order. Valid values:</para>
-        /// <list type="bullet">
-        /// <item><description><para><c>Asc</c>: ascending order.</para>
-        /// </description></item>
-        /// <item><description><para><c>Desc</c>: descending order.</para>
-        /// </description></item>
+        /// <item><description><c>Type</c>: the sort order. Valid values:<list type="bullet">
+        /// <item><description><c>Asc</c>: ascending order.</description></item>
+        /// <item><description><c>Desc</c>: descending order.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// <para>By default, results are sorted by expected benefit in descending order.</para>
+        /// <para>If this parameter is not specified, the results are sorted in descending order of the expected optimization benefit by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -118,7 +105,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The page number. The value must be a positive integer. Default value: 1.</para>
+        /// <para>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -131,12 +118,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The number of entries per page. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>30</b> (default)</para>
-        /// </description></item>
-        /// <item><description><para><b>50</b></para>
-        /// </description></item>
-        /// <item><description><para><b>100</b></para>
-        /// </description></item>
+        /// <item><description><b>30</b> (default)</description></item>
+        /// <item><description><b>50</b></description></item>
+        /// <item><description><b>100</b></description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -150,7 +134,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> API to query for the IDs of available regions.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the IDs of available regions.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -162,7 +146,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The concatenation of the database name and the table name.</para>
+        /// <para>The concatenated string of the database name and table name.</para>
         /// 
         /// <b>Example:</b>
         /// <para>tpch.lineitem</para>

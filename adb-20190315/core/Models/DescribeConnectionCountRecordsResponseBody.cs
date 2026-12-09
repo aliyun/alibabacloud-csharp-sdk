@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeConnectionCountRecordsResponseBody : TeaModel {
         /// <summary>
-        /// <para>The client IP information.</para>
+        /// <para>The client IP address information.</para>
         /// </summary>
         [NameInMap("AccessIpRecords")]
         [Validation(Required=false)]

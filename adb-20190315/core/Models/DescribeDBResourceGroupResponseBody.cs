@@ -20,17 +20,17 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The queried resource group.</para>
+        /// <para>The list of resource group information.</para>
         /// </summary>
         [NameInMap("GroupsInfo")]
         [Validation(Required=false)]
         public List<DescribeDBResourceGroupResponseBodyGroupsInfo> GroupsInfo { get; set; }
         public class DescribeDBResourceGroupResponseBodyGroupsInfo : TeaModel {
             /// <summary>
-            /// <para>The working mode of the resource group. Valid values:</para>
+            /// <para>The resource group mode. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Disable</b> (default)</description></item>
-            /// <item><description><b>AutoScale</b></description></item>
+            /// <item><description><b>Disable</b> (default): standard mode</description></item>
+            /// <item><description><b>AutoScale</b>: auto scaling mode</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -41,7 +41,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ClusterMode { get; set; }
 
             /// <summary>
-            /// <para>The resource specifications of a single compute cluster. Unit: ACU.</para>
+            /// <para>The resource specifications of a single cluster, in ACUs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16ACU</para>
@@ -53,7 +53,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <summary>
             /// <para>The endpoint of the resource group.</para>
             /// <remarks>
-            /// <para> This parameter is returned only when the value of Engine is SparkWarehouse.</para>
+            /// <para>This parameter is returned only when Engine is set to SparkWarehouse.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ConnectionString { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource group was created.</para>
+            /// <para>The creation time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-10-09 16:57:35.241</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The minimum amount of elastic computing resources. Unit: ACU.</para>
+            /// <para>The minimum elastic computing resources, in ACUs.</para>
             /// 
             /// <b>Example:</b>
             /// <para>16ACU</para>
@@ -84,10 +84,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ElasticMinComputeResource { get; set; }
 
             /// <summary>
-            /// <para>The engine of the resource group. Valid values:</para>
+            /// <para>The resource group engine. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>AnalyticDB</b> (default)</description></item>
-            /// <item><description><b>SparkWarehouse</b></description></item>
+            /// <item><description><b>AnalyticDB</b> (default): AnalyticDB for MySQL engine</description></item>
+            /// <item><description><b>SparkWarehouse</b>: SparkWarehouse engine</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -98,10 +98,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Engine { get; set; }
 
             /// <summary>
-            /// <para>The Spark application configuration parameters that can be applied to all Spark jobs executed in the resource group. If you want to configure parameters for a specific Spark job, you can specify values for the parameters in the code editor when you submit the job.</para>
+            /// <para>The configuration parameters for Spark applications, which apply to all Spark jobs executed in this resource group. To configure parameters for a specific Spark job, you can set them in the code when submitting the job.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>{\&quot;spark.adb.version\&quot;:\&quot;3.5\&quot;}</para>
+            /// <para>{&quot;spark.adb.version&quot;:&quot;3.5&quot;}</para>
             /// </summary>
             [NameInMap("EngineParams")]
             [Validation(Required=false)]
@@ -118,11 +118,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string GroupName { get; set; }
 
             /// <summary>
-            /// <para>The query execution mode. Valid values:</para>
+            /// <para>The query type. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>interactive</b> (default)</description></item>
-            /// <item><description><b>batch</b></description></item>
-            /// <item><description><b>job</b></description></item>
+            /// <item><description><b>interactive</b> (default): interactive query mode</description></item>
+            /// <item><description><b>batch</b>: batch query mode</description></item>
+            /// <item><description><b>Job</b>: offline query mode</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -133,14 +133,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string GroupType { get; set; }
 
             /// <summary>
-            /// <para>The database accounts that are associated with the resource group.</para>
+            /// <para>The list of database accounts bound to the resource group.</para>
             /// </summary>
             [NameInMap("GroupUserList")]
             [Validation(Required=false)]
             public List<string> GroupUserList { get; set; }
 
             /// <summary>
-            /// <para>The database accounts that are associated with the resource group. Multiple database accounts are separated by commas (,).</para>
+            /// <para>The list of database accounts bound to the resource group. Multiple accounts are separated by commas (,).</para>
             /// 
             /// <b>Example:</b>
             /// <para>testb,testc</para>
@@ -150,7 +150,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string GroupUsers { get; set; }
 
             /// <summary>
-            /// <para>The maximum number of compute clusters that are allowed in the resource group. Maximum value: 10.</para>
+            /// <para>The maximum number of clusters that can run in the resource group. The maximum value is 10.</para>
             /// 
             /// <b>Example:</b>
             /// <para>4</para>
@@ -160,10 +160,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public int? MaxClusterCount { get; set; }
 
             /// <summary>
-            /// <para>The maximum amount of reserved computing resources, which refers to the amount of resources that are not allocated in the cluster. Unit: ACU.</para>
+            /// <para>The maximum reserved computing resources, in ACUs.</para>
             /// <list type="bullet">
-            /// <item><description>If the value of GroupType is <b>interactive</b>, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 16ACU.</description></item>
-            /// <item><description>If the value of GroupType is <b>job</b>, the amount of reserved computing resources that are not allocated in the cluster is returned in increments of 8ACU.</description></item>
+            /// <item><description>When GroupType is set to <b>Interactive</b>, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 16 ACUs.</description></item>
+            /// <item><description>When GroupType is set to <b>Job</b>, the maximum reserved computing resources is the currently unallocated resources of the cluster, and the step size is 8 ACUs.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -174,7 +174,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string MaxComputeResource { get; set; }
 
             /// <summary>
-            /// <para>The minimum number of compute clusters that are required in the resource group. Minimum value: 1.</para>
+            /// <para>The minimum number of clusters that must run in the resource group. The minimum value is 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -184,10 +184,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public int? MinClusterCount { get; set; }
 
             /// <summary>
-            /// <para>The minimum amount of reserved computing resources. Unit: AnalyticDB compute unit (ACU).</para>
+            /// <para>The minimum reserved computing resources, in ACUs.</para>
             /// <list type="bullet">
-            /// <item><description>If the value of GroupType is <b>interactive</b>, 16ACU is returned.</description></item>
-            /// <item><description>If the value of GroupType is <b>job</b>, 0ACU is returned.</description></item>
+            /// <item><description>When GroupType is set to <b>Interactive</b>, the minimum reserved computing resources is 16 ACUs.</description></item>
+            /// <item><description>When GroupType is set to <b>Job</b>, the minimum reserved computing resources is 0 ACUs.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -198,7 +198,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string MinComputeResource { get; set; }
 
             /// <summary>
-            /// <para>The number of nodes. Each node provides 16 cores and 64 GB memory.</para>
+            /// <para>The number of nodes. Each node provides 16 cores and 64 GB of resources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -210,7 +210,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <summary>
             /// <para>The port number of the resource group.</para>
             /// <remarks>
-            /// <para> This parameter is returned only when the value of Engine is SparkWarehouse.</para>
+            /// <para>This parameter is returned only when Engine is set to SparkWarehouse.</para>
             /// </remarks>
             /// 
             /// <b>Example:</b>
@@ -221,7 +221,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Port { get; set; }
 
             /// <summary>
-            /// <para>The number of compute clusters running in the resource group.</para>
+            /// <para>The number of running clusters in the resource group.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2</para>
@@ -233,11 +233,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <summary>
             /// <para>The status of the resource group. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><b>Pending</b></description></item>
-            /// <item><description><b>Running</b></description></item>
-            /// <item><description><b>Scaling</b></description></item>
-            /// <item><description><b>Deleting</b></description></item>
-            /// <item><description><b>Deleted</b></description></item>
+            /// <item><description><b>Pending</b>: creating</description></item>
+            /// <item><description><b>Running</b>: running</description></item>
+            /// <item><description><b>Scaling</b>: scaling</description></item>
+            /// <item><description><b>Deleting</b>: deleting</description></item>
+            /// <item><description><b>Deleted</b>: deleted</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -248,7 +248,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Status { get; set; }
 
             /// <summary>
-            /// <para>The time when the resource group was updated.</para>
+            /// <para>The update time.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2022-11-09 16:57:35.241</para>

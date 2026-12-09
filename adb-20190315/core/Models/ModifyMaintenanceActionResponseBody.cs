@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class ModifyMaintenanceActionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The O\&amp;M event ID.</para>
+        /// <para>The O&amp;M event ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>11111</para>

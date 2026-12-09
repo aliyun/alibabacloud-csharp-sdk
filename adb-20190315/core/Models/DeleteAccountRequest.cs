@@ -21,11 +21,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string AccountName { get; set; }
 
         /// <summary>
+        /// <para>Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para>Normal: a standard account.</para>
-        /// </description></item>
-        /// <item><description><para>Super: a privileged account.</para>
-        /// </description></item>
+        /// <item><description>Normal: standard account</description></item>
+        /// <item><description>Super: privileged account</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>

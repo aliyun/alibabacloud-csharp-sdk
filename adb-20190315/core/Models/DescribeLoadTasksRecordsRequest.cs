@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all Data Warehouse Edition clusters in a specified region, including cluster IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL Data Warehouse Edition clusters in a specified region, including the cluster IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The name of the database involved in the import or export task.</para>
+        /// <para>The name of the database involved in the import and export task.</para>
         /// 
         /// <b>Example:</b>
         /// <para>adb_demo</para>
@@ -34,7 +34,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBName { get; set; }
 
         /// <summary>
-        /// <para>The end of the time range to query. The end time must be later than the start time. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format (UTC).</para>
+        /// <para>The end time of the query, which must be later than the start time. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</para>
         /// <para>This parameter is required.</para>
         /// 
         /// <b>Example:</b>
@@ -45,11 +45,11 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>Sorts tasks in ascending or descending order based on a specified field. The value must be a JSON string. Example: <c>[{&quot;Field&quot;:&quot;CreateTime&quot;, &quot;Type&quot;:&quot;desc&quot;}]</c></para>
+        /// <para>Sorts tasks in ascending or descending order based on a specified field. The parameter value must be a JSON string. Example: <c>[{&quot;Field&quot;:&quot;CreateTime&quot;, &quot;Type&quot;:&quot;desc&quot;}]</c>.</para>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description><c>Field</c> specifies the field by which to sort. Valid fields: <c>State</c>, <c>CreateTime</c>, <c>DBName</c>, <c>ProcessID</c>, <c>UpdateTime</c>, <c>JobName</c>, and <c>ProcessRows</c>.</description></item>
-        /// <item><description><c>Type</c> specifies the sort order. Valid values: <c>Desc</c> (descending) and <c>Asc</c> (ascending). The values are case-insensitive.</description></item>
+        /// <item><description><c>Field</c> specifies the name of the field to sort by. Supported fields: <c>State</c>, <c>CreateTime</c>, <c>DBName</c>, <c>ProcessID</c>, <c>UpdateTime</c>, <c>JobName</c>, and <c>ProcessRows</c>.</description></item>
+        /// <item><description><c>Type</c> specifies the sort order. Valid values: <c>Desc</c> (descending order) and <c>Asc</c> (ascending order). The value is case-insensitive.</description></item>
         /// </list>
         /// </remarks>
         /// 
@@ -79,7 +79,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records per page. Valid values:</para>
+        /// <para>The number of entries per page. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>30</b> (default).</description></item>
         /// <item><description><b>50</b>.</description></item>
@@ -96,7 +96,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs supported by a specified Data Warehouse Edition.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region IDs supported by AnalyticDB for MySQL Data Warehouse Edition.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -115,9 +115,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The beginning of the time range to query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format (UTC).</para>
+        /// <para>The start time of the query. Format: <i>yyyy-MM-ddTHH:mm:ssZ</i> (UTC time).</para>
         /// <remarks>
-        /// <para>Set the query start time to a point in time within the last 30 days.</para>
+        /// <para>Set the start time to a point in time within the last 30 days.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -131,9 +131,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The status of the asynchronous import or export task to query. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>INIT</b>: The task is being initialized.</description></item>
+        /// <item><description><b>INIT</b>: The task is initialized.</description></item>
         /// <item><description><b>RUNNING</b>: The task is running.</description></item>
-        /// <item><description><b>FINISH</b>: The task is successful.</description></item>
+        /// <item><description><b>FINISH</b>: The task succeeded.</description></item>
         /// <item><description><b>FAILED</b>: The task failed.</description></item>
         /// </list>
         /// 

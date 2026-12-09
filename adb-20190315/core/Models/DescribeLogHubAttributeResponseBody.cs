@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBClusterId { get; set; }
 
             /// <summary>
-            /// <para>The database type.</para>
+            /// <para>The instance type.</para>
             /// 
             /// <b>Example:</b>
             /// <para>rds</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DBType { get; set; }
 
             /// <summary>
-            /// <para>The synchronization latency, which is the latency between the latest update time of the synchronization job and the current system time. Unit: seconds.</para>
+            /// <para>The synchronization latency, which is the delay between the latest update time of the synchronization task and the current system time. Unit: seconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>361</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? Delay { get; set; }
 
             /// <summary>
-            /// <para>The name of the log shipping job.</para>
+            /// <para>The delivery name.</para>
             /// 
             /// <b>Example:</b>
             /// <para>loghub-web-login-new</para>
@@ -57,10 +57,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string DeliverName { get; set; }
 
             /// <summary>
-            /// <para>The log shipping time.</para>
+            /// <para>The delivery time.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>2024-12-06\&quot;T\&quot;10:15\&quot;Z\&quot;</para>
+            /// <para>2024-12-06&quot;T&quot;10:15&quot;Z&quot;</para>
             /// </summary>
             [NameInMap("DeliverTime")]
             [Validation(Required=false)]
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Description { get; set; }
 
             /// <summary>
-            /// <para>Indicates whether dirty data is filtered.</para>
+            /// <para>Specifies whether to filter out dirty data.</para>
             /// 
             /// <b>Example:</b>
             /// <para>true</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string LogStoreName { get; set; }
 
             /// <summary>
-            /// <para>The returned message.</para>
+            /// <para>The additional information about the call result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>SUCCESS</para>
@@ -127,7 +127,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The name of the Simple Log Service project.</para>
+            /// <para>The name of the log project.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test-adb</para>
@@ -167,7 +167,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string SyncStatus { get; set; }
 
             /// <summary>
-            /// <para>The name of the table.</para>
+            /// <para>The name of the data table.</para>
             /// 
             /// <b>Example:</b>
             /// <para>test2</para>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string TableName { get; set; }
 
             /// <summary>
-            /// <para>The name of the database account.</para>
+            /// <para>The username.</para>
             /// 
             /// <b>Example:</b>
             /// <para>aaa</para>

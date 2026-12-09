@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class CreateDBResourcePoolRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AnalyticDB for MySQL cluster.</para>
+        /// <para>The ID of the Data Warehouse Edition cluster.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL clusters in a specific region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,12 +24,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The number of nodes. The default value is 0.</para>
+        /// <para>The number of nodes. Default value: 0.</para>
         /// <list type="bullet">
-        /// <item><description><para>A single node provides 16 cores and 64 GB of memory.</para>
-        /// </description></item>
-        /// <item><description><para>The total resources, calculated as (Number of nodes × 16 cores and 64 GB of memory), cannot exceed the total resources of the cluster.</para>
-        /// </description></item>
+        /// <item><description>Each node provides 16 cores and 64 GB of memory.</description></item>
+        /// <item><description>The total resources of the nodes (number of nodes × 16 cores and 64 GB of memory) cannot exceed the total resources of the cluster.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -50,12 +48,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The name of the resource group.</para>
         /// <list type="bullet">
-        /// <item><description><para>The name can be up to 255 characters in length.</para>
-        /// </description></item>
-        /// <item><description><para>It must start with a digit, an uppercase letter, or a lowercase letter.</para>
-        /// </description></item>
-        /// <item><description><para>It can contain digits, uppercase letters, lowercase letters, hyphens (-), and underscores (_).</para>
-        /// </description></item>
+        /// <item><description>The name can be up to 255 characters in length.</description></item>
+        /// <item><description>It must start with a digit, an uppercase letter, or a lowercase letter.</description></item>
+        /// <item><description>It can contain digits, uppercase letters, lowercase letters, hyphens (-), and underscores (_).</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -67,16 +62,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string PoolName { get; set; }
 
         /// <summary>
-        /// <para>The execution mode of the SQL query. Valid values:</para>
+        /// <para>The execution mode of SQL queries. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>batch</b>: batch processing mode.</para>
-        /// </description></item>
-        /// <item><description><para><b>interactive</b> (default): interactive mode.</para>
-        /// </description></item>
-        /// </list>
-        /// <remarks>
+        /// <item><description><b>batch</b>: batch mode.</description></item>
+        /// <item><description><b>interactive</b> (default): interactive execution mode.<remarks>
         /// <para>For more information, see <a href="https://help.aliyun.com/document_detail/189502.html">Query execution modes</a>.</para>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>interactive</para>

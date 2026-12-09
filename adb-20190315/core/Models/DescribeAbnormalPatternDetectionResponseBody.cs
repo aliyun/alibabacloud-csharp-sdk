@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The queried detection items and detection results.</para>
+        /// <para>The list of detection items and detection results.</para>
         /// </summary>
         [NameInMap("DetectionItems")]
         [Validation(Required=false)]
         public List<DescribeAbnormalPatternDetectionResponseBodyDetectionItems> DetectionItems { get; set; }
         public class DescribeAbnormalPatternDetectionResponseBodyDetectionItems : TeaModel {
             /// <summary>
-            /// <para>The description of the detection result.</para>
+            /// <para>The detection result information.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Two SQL patterns that have abnormal totalTime metric values are detected. This may cause high CPU usage or slow queries, which affects system stability. Go to the monitoring page and use one-click diagnostics to view details and optimize the queries.</para>
@@ -47,14 +47,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The detection result.</para>
+            /// <para>The detection results.</para>
             /// </summary>
             [NameInMap("Results")]
             [Validation(Required=false)]
             public List<DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults> Results { get; set; }
             public class DescribeAbnormalPatternDetectionResponseBodyDetectionItemsResults : TeaModel {
                 /// <summary>
-                /// <para>The IP address of the SQL client that submits the SQL pattern.</para>
+                /// <para>The IP address of the SQL client that submitted the pattern.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>11.81.238.102</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string AccessIp { get; set; }
 
                 /// <summary>
-                /// <para>The details about the detection report of the SQL pattern.</para>
+                /// <para>The details of the detection report for the current pattern.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>{}</para>
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Detail { get; set; }
 
                 /// <summary>
-                /// <para>The number of failed SQL patterns within the time range.</para>
+                /// <para>The number of failures of the pattern within the queried time range.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>63</para>
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public long? FailedCount { get; set; }
 
                 /// <summary>
-                /// <para>The SQL pattern ID.</para>
+                /// <para>The ID of the SQL pattern.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>5495577090378760322</para>
@@ -94,7 +94,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string PatternId { get; set; }
 
                 /// <summary>
-                /// <para>The number of executed SQL patterns within the time range.</para>
+                /// <para>The number of executions of the pattern within the queried time range.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>72</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public long? QueryCount { get; set; }
 
                 /// <summary>
-                /// <para>The metrics related to the SQL pattern.</para>
+                /// <para>The metrics related to the pattern.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>Maximum query duration: 1.43s
@@ -116,7 +116,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string RelatedMetrics { get; set; }
 
                 /// <summary>
-                /// <para>The SQL statement that represents the SQL pattern.</para>
+                /// <para>The specific statement of the SQL pattern.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>SELECT *nFROM HIVE.<c>ADB_EXTERNAL_TPCH_10GB</c>.<c>External_customer</c>nLIMIT ?</para>
@@ -126,7 +126,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string SQLPattern { get; set; }
 
                 /// <summary>
-                /// <para>The names of tables.</para>
+                /// <para>The table name.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>ad_marketing_engine.prod_dws_oe_promotion_daily_trend_report</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Tables { get; set; }
 
                 /// <summary>
-                /// <para>The name of the database account that is used to submit the query.</para>
+                /// <para>The username of the user who submitted the query pattern.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>test</para>
@@ -148,7 +148,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             }
 
             /// <summary>
-            /// <para>The severity level of the detection result. Valid values:</para>
+            /// <para>The status of the detection result. Valid values:</para>
             /// <list type="bullet">
             /// <item><description>NORMAL</description></item>
             /// <item><description>WARNING</description></item>
@@ -177,7 +177,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>300</para>

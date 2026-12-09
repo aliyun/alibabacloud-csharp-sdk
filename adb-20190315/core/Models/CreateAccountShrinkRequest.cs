@@ -12,10 +12,8 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The description of the account.</para>
         /// <list type="bullet">
-        /// <item><description><para>Cannot start with <c>http://</c> or <c>https://</c>.</para>
-        /// </description></item>
-        /// <item><description><para>Be up to 256 characters in length.</para>
-        /// </description></item>
+        /// <item><description>It cannot start with <c>http://</c> or <c>https://</c>.</description></item>
+        /// <item><description>It can be up to 256 characters in length.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -28,14 +26,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The name of the database account. The name must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description><para>Start with a lowercase letter and end with a lowercase letter or a digit.</para>
-        /// </description></item>
-        /// <item><description><para>Contain only lowercase letters, digits, and underscores (_).</para>
-        /// </description></item>
-        /// <item><description><para>Be 2 to 16 characters in length.</para>
-        /// </description></item>
-        /// <item><description><para>Cannot be a reserved name, such as root, admin, or opsadmin.</para>
-        /// </description></item>
+        /// <item><description>It must start with a lowercase letter and end with a lowercase letter or a digit.</description></item>
+        /// <item><description>It can contain only lowercase letters, digits, and underscores (_).</description></item>
+        /// <item><description>It must be 2 to 16 characters in length.</description></item>
+        /// <item><description>It cannot be a reserved account name, such as root, admin, or opsadmin.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -49,12 +43,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The password of the database account. The password must meet the following requirements:</para>
         /// <list type="bullet">
-        /// <item><description><para>Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</para>
-        /// </description></item>
-        /// <item><description><para>The special characters are <c>!@#$%^&amp;*()_+-=</c>.</para>
-        /// </description></item>
-        /// <item><description><para>Be 8 to 32 characters in length.</para>
-        /// </description></item>
+        /// <item><description>It must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.</description></item>
+        /// <item><description>Special characters include: <c>!@#$%^&amp;*()_+-=</c></description></item>
+        /// <item><description>It must be 8 to 32 characters in length.</description></item>
         /// </list>
         /// <para>This parameter is required.</para>
         /// 
@@ -68,19 +59,15 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The type of the account. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>Normal</b>: A standard account. A cluster can have a maximum of 256 standard accounts.</para>
-        /// </description></item>
-        /// <item><description><para><b>Super</b> (default): A privileged account. Only one privileged account can be created for a cluster.</para>
-        /// </description></item>
-        /// </list>
-        /// <remarks>
+        /// <item><description><b>Normal</b>: standard account. You can create up to 256 standard accounts in a cluster.</description></item>
+        /// <item><description><b>Super</b> (default): privileged account. You can create only one privileged account in a cluster.<remarks>
         /// <list type="bullet">
-        /// <item><description><para>If a cluster has no accounts, you can create a privileged account or a standard account. If a privileged account already exists in the cluster, you must set this parameter to Normal to create a standard account.</para>
-        /// </description></item>
-        /// <item><description><para>After an account is created, the privileged account has permissions on all databases in the cluster. A standard account has no permissions by default. A privileged account must be used to grant permissions on specific databases to the standard account. For more information, see <a href="https://help.aliyun.com/document_detail/123662.html">Grant permissions to a user</a>.</para>
-        /// </description></item>
+        /// <item><description>If the cluster does not have any accounts, you can create either a privileged account or a standard account when you call this operation. If the cluster already has a privileged account, you must set this parameter to Normal to create a standard account.</description></item>
+        /// <item><description>After an account is created, the privileged account has permissions on all databases in the cluster. By default, a standard account does not have any permissions. You must use the privileged account to manually grant permissions on specific databases to the standard account. For more information, see <a href="https://help.aliyun.com/document_detail/123662.html">Grant permissions to a user</a>.</description></item>
         /// </list>
         /// </remarks>
+        /// </description></item>
+        /// </list>
         /// 
         /// <b>Example:</b>
         /// <para>Normal</para>
@@ -90,9 +77,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string AccountType { get; set; }
 
         /// <summary>
-        /// <para>The ID of the Data Warehouse Edition (V3.0) cluster.</para>
+        /// <para>The ID of the Data Warehouse Edition cluster.</para>
         /// <remarks>
-        /// <para>Call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the cluster ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 

@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public List<DescribeLoadTasksRecordsResponseBodyLoadTasksRecords> LoadTasksRecords { get; set; }
         public class DescribeLoadTasksRecordsResponseBodyLoadTasksRecords : TeaModel {
             /// <summary>
-            /// <para>The start time of the task, accurate to milliseconds. The time is in the <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i> format.</para>
+            /// <para>The start time of the task, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-05-18 18:47:27.0</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string CreateTime { get; set; }
 
             /// <summary>
-            /// <para>The name of the database involved in the import or export task.</para>
+            /// <para>The name of the database involved in the import and export task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>adb_demo</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string ProcessID { get; set; }
 
             /// <summary>
-            /// <para>The number of data rows processed by the asynchronous import or export task.</para>
+            /// <para>The number of data rows processed by the asynchronous import and export task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>6</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ProcessRows { get; set; }
 
             /// <summary>
-            /// <para>The SQL statement used in the asynchronous import or export task.</para>
+            /// <para>The details of the SQL statement used in the asynchronous import and export task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>insert overwrite into courses_external_table\nselect * from courses</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The time when the task status was updated, accurate to milliseconds. The time is in the <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i> format.</para>
+            /// <para>The time when the task status was updated, accurate to milliseconds. Format: <i>yyyy-MM-ddTHH:mm:ss.SSSZ</i>.</para>
             /// 
             /// <b>Example:</b>
             /// <para>2021-05-18 18:47:31.0</para>
@@ -119,7 +119,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string PageNumber { get; set; }
 
         /// <summary>
-        /// <para>The number of records on the current page.</para>
+        /// <para>The number of entries on the current page.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

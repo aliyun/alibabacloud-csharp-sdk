@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeSyncJobListRequest : TeaModel {
         /// <summary>
-        /// <para>The ID of the AnalyticDB for MySQL Data Warehouse Edition cluster.</para>
+        /// <para>The ID of the Data Warehouse Edition cluster.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all AnalyticDB for MySQL Data Warehouse Edition clusters within a region.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the IDs of all Data Warehouse Edition clusters in the specified region.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,7 +24,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to obtain details about the source instance or cluster.</para>
+        /// <para>Specifies whether to retrieve the details of the source instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>true</para>
@@ -42,7 +42,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? OwnerId { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: 1.</para>
+        /// <para>The page number. Valid values: an integer greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -64,7 +64,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The region ID.</para>
         /// <remarks>
-        /// <para> You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query information about supported regions and zones, including region IDs.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The description of the source cluster.</para>
+        /// <para>The description of the source instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>test</para>
@@ -94,10 +94,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string SourceDBClusterDescription { get; set; }
 
         /// <summary>
-        /// <para>The ID of the source cluster. You can call the <a href="https://help.aliyun.com/document_detail/170879.html">DescribeDBClusters</a> operation to query backup set IDs.</para>
-        /// <remarks>
-        /// <para> If you want to restore the data of an ApsaraDB for ClickHouse cluster, this parameter is required.</para>
-        /// </remarks>
+        /// <para>The source instance ID.</para>
         /// 
         /// <b>Example:</b>
         /// <para>pc-t4n766v2llx852n81</para>
@@ -107,7 +104,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string SourceDBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The source database type.</para>
+        /// <para>The type of the source database.</para>
         /// 
         /// <b>Example:</b>
         /// <para>sls</para>

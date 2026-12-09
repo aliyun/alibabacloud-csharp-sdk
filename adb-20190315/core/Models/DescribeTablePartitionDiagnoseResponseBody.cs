@@ -13,7 +13,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <para>The ID of the cluster.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>rm-uf6wjk5xxxxxxxxxx</para>
+        /// <para>am-bp1xxxxxxxx47</para>
         /// </summary>
         [NameInMap("DBClusterId")]
         [Validation(Required=false)]
@@ -74,7 +74,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <para>The information about inappropriate partitions.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>[20210110, 20210113,20210123]</para>
+            /// <para>202005,202006</para>
             /// </summary>
             [NameInMap("PartitionDetail")]
             [Validation(Required=false)]
@@ -84,7 +84,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <para>The number of partitions.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>34</para>
+            /// <para>2</para>
             /// </summary>
             [NameInMap("PartitionNumber")]
             [Validation(Required=false)]
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <para>The name of the table.</para>
             /// 
             /// <b>Example:</b>
-            /// <para>user</para>
+            /// <para>test_table</para>
             /// </summary>
             [NameInMap("TableName")]
             [Validation(Required=false)]
@@ -139,7 +139,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <para>The page number of the returned page.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>34</para>
+        /// <para>1</para>
         /// </summary>
         [NameInMap("PageNumber")]
         [Validation(Required=false)]
@@ -149,7 +149,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <para>The number of entries returned per page.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>123</para>
+        /// <para>30</para>
         /// </summary>
         [NameInMap("PageSize")]
         [Validation(Required=false)]

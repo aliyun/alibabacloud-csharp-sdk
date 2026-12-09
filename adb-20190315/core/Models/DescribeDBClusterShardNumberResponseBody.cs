@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeDBClusterShardNumberResponseBody : TeaModel {
         /// <summary>
-        /// <para>The supported numbers of shards, including the number of current shards and the number of desired shards.</para>
+        /// <para>The list of all supported shard counts, including the current shard count and the target shard counts to which the instance can be changed.</para>
         /// </summary>
         [NameInMap("AvailableShardNumberList")]
         [Validation(Required=false)]
@@ -29,7 +29,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The number of desired shards, excluding the number of current shards.</para>
+        /// <para>The target shard counts to which the instance can be changed, excluding the current shard count.</para>
+        /// 
+        /// <b>Example:</b>
+        /// <para>[128,256,512]</para>
         /// </summary>
         [NameInMap("AvailableShardNumbers")]
         [Validation(Required=false)]
@@ -46,7 +49,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The number of shards that you want to change during the data migration.</para>
+        /// <para>The number of shards for the instance.</para>
         /// 
         /// <b>Example:</b>
         /// <para>128</para>

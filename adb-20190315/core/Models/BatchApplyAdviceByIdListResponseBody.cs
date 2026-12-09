@@ -10,13 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class BatchApplyAdviceByIdListResponseBody : TeaModel {
         /// <summary>
-        /// <para>The message returned for the request.</para>
-        /// <list type="bullet">
-        /// <item><description><para>If the request is successful, <b>SUCCESS</b> is returned.</para>
-        /// </description></item>
-        /// <item><description><para>If the request fails, an error message is returned.</para>
-        /// </description></item>
-        /// </list>
+        /// <para>The execution result of applying the suggestions in batches. If the request is successful, <b>SUCCESS</b> is returned. If the request fails, a specific error message is returned.</para>
         /// 
         /// <b>Example:</b>
         /// <para>SUCCESS</para>

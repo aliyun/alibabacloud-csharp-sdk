@@ -10,9 +10,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class MigrateDBClusterRequest : TeaModel {
         /// <summary>
-        /// <para>The reserved computing resources. Valid values: 0 ACU to 4096 ACU. The step size is 16. One AnalyticDB Compute Unit (ACU) is approximately equivalent to 1 core and 4 GB of memory.</para>
+        /// <para>The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.</para>
         /// <remarks>
-        /// <para>Include the unit when you specify this parameter. This parameter is required only when ProductForm is set to LegacyForm.</para>
+        /// <para>You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -34,12 +34,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>Specifies whether to perform a dry run. Default value: false. Valid values:</para>
+        /// <para>Specifies whether to only precheck the request. Default value: false. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>true</b>: Sends a check request to verify that the migration requirements are met. The migration is <b>not</b> performed.</para>
-        /// </description></item>
-        /// <item><description><para><b>false</b> (Default): Sends a normal request.</para>
-        /// </description></item>
+        /// <item><description><b>true</b>: Sends a check request to verify whether the migration requirements are met, and does <b>not</b> perform the actual migration.</description></item>
+        /// <item><description><b>false</b> (default): Sends a normal request.</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -60,10 +58,8 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The product form. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>IntegrationForm</b>: Integrated form.</para>
-        /// </description></item>
-        /// <item><description><para><b>LegacyForm</b>: Data Lakehouse Edition.</para>
-        /// </description></item>
+        /// <item><description><b>IntegrationForm</b>: Integration form</description></item>
+        /// <item><description><b>LegacyForm</b>: Data Lakehouse Edition</description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -76,14 +72,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The product edition. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>BasicVersion</b>: Basic Edition.</para>
-        /// </description></item>
-        /// <item><description><para><b>EnterpriseVersion</b>: Enterprise Edition.</para>
+        /// <item><description><b>BasicVersion</b>: Basic Edition</description></item>
+        /// <item><description><b>EnterpriseVersion</b>: Enterprise Edition<remarks>
+        /// <para>Specify this parameter only when ProductForm is set to IntegrationForm.</para>
+        /// </remarks>
         /// </description></item>
         /// </list>
-        /// <remarks>
-        /// <para>This parameter is required only when ProductForm is set to IntegrationForm.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>EnterpriseVersion</para>
@@ -93,16 +87,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ProductVersion { get; set; }
 
         /// <summary>
-        /// <para>The number of reserved nodes.</para>
+        /// <para>The number of reserved nodes. </para>
         /// <list type="bullet">
-        /// <item><description><para>For the Enterprise Edition, the default value is 3 and the step size is 3.</para>
-        /// </description></item>
-        /// <item><description><para>For the Basic Edition, the default value is 1.</para>
+        /// <item><description>For Enterprise Edition, the default value is 3 and the step size is 3.</description></item>
+        /// <item><description>For Basic Edition, the default value is 1.<remarks>
+        /// <para>Specify this parameter only when ProductForm is set to IntegrationForm.</para>
+        /// </remarks>
         /// </description></item>
         /// </list>
-        /// <remarks>
-        /// <para>This parameter is required only when ProductForm is set to IntegrationForm.</para>
-        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>3</para>
@@ -112,9 +104,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? ReservedNodeCount { get; set; }
 
         /// <summary>
-        /// <para>The node specifications for the reserved storage resources. Valid values: 8ACU, 12ACU, and 16ACU.</para>
+        /// <para>The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.</para>
         /// <remarks>
-        /// <para>Include the unit when you specify this parameter. This parameter is required only when ProductForm is set to IntegrationForm.</para>
+        /// <para>You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -133,9 +125,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public long? ResourceOwnerId { get; set; }
 
         /// <summary>
-        /// <para>The ID of the secondary virtual switch.</para>
+        /// <para>The ID of the secondary vSwitch.</para>
         /// <remarks>
-        /// <para>This parameter cannot have the same value as the VSwitchId parameter.</para>
+        /// <para>This parameter cannot be the same as the VSwitchId parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -148,7 +140,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The ID of the secondary zone.</para>
         /// <remarks>
-        /// <para>This parameter cannot have the same value as the ZoneId parameter.</para>
+        /// <para>This parameter cannot be the same as the ZoneId parameter.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -159,9 +151,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string SecondaryZoneId { get; set; }
 
         /// <summary>
-        /// <para>The number of shards. Specify this parameter to change the number of shards for the instance during the migration.</para>
+        /// <para>The number of shards. Specifies the number of shards for the instance after the migration.</para>
         /// <remarks>
-        /// <para>This parameter is required only when ProductForm is set to LegacyForm.</para>
+        /// <para>Specify this parameter only when ProductForm is set to LegacyForm.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -172,9 +164,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string ShardNumber { get; set; }
 
         /// <summary>
-        /// <para>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. The step size is 3 × the number of ACUs specified by the StorageResourceSize parameter. The default value is 24 ACU. One ACU is approximately equivalent to 1 core and 4 GB of memory.</para>
+        /// <para>The reserved storage resources. Valid values: 0 ACU to 2064 ACU. The step size is equal to the number of ACUs specified by the StorageResourceSize parameter multiplied by 3 (default: 24 ACUs). 1 ACU is approximately equal to 1 core and 4 GB of memory.</para>
         /// <remarks>
-        /// <para>Include the unit when you specify this parameter. This parameter is required only when ProductForm is set to LegacyForm.</para>
+        /// <para>You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -185,9 +177,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string StorageResource { get; set; }
 
         /// <summary>
-        /// <para>The node specifications for the reserved storage resources. Valid values: 8ACU, 12ACU, and 16ACU.</para>
+        /// <para>The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.</para>
         /// <remarks>
-        /// <para>Include the unit when you specify this parameter. This parameter is required only when ProductForm is set to LegacyForm.</para>
+        /// <para>You must include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to LegacyForm.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

@@ -12,7 +12,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The cluster ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the information about all AnalyticDB for MySQL clusters within a region, including cluster IDs.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/129857.html">DescribeDBClusters</a> operation to query the details of all AnalyticDB for MySQL clusters in a specified region, including the cluster ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -24,41 +24,39 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The order by which to sort query results. Specify the parameter value in the JSON string format. Example: <c>[{&quot;Field&quot;:&quot;Pattern&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</c>. Parameters:</para>
+        /// <para>Specifies the sorting of query results by a specified field. The format is a JSON character string, such as <c>[{&quot;Field&quot;:&quot;Pattern&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</c>, where:</para>
         /// <list type="bullet">
-        /// <item><description><para><c>Field</c> specifies the field by which to sort the query results. Valid values:</para>
+        /// <item><description><para><c>Field</c>: the sorting field. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>Pattern</c>: the SQL pattern.</description></item>
-        /// <item><description><c>AccessIP</c>: the IP address of the client.</description></item>
-        /// <item><description><c>User</c>: the username.</description></item>
-        /// <item><description><c>QueryCount</c>: the number of queries performed in association with the SQL pattern within the time range to query.</description></item>
-        /// <item><description><c>AvgPeakMemory</c>: the average peak memory usage of the SQL pattern within the time range to query. Unit: KB.</description></item>
-        /// <item><description><c>MaxPeakMemory</c>: the maximum peak memory usage of the SQL pattern within the time range to query. Unit: KB.</description></item>
-        /// <item><description><c>AvgCpuTime</c>: the average execution duration of the SQL pattern within the time range to query. Unit: milliseconds.</description></item>
-        /// <item><description><c>MaxCpuTime</c>: the maximum execution duration of the SQL pattern within the time range to query. Unit: milliseconds.</description></item>
-        /// <item><description><c>AvgStageCount</c>: the average number of stages.</description></item>
-        /// <item><description><c>MaxStageCount</c>: the maximum number of stages.</description></item>
-        /// <item><description><c>AvgTaskCount</c>: the average number of tasks.</description></item>
-        /// <item><description><c>MaxTaskCount</c>: the maximum number of tasks.</description></item>
-        /// <item><description><c>AvgScanSize</c>: the average amount of data scanned based on the SQL pattern within the time range to query. Unit: KB.</description></item>
-        /// <item><description><c>MaxScanSize</c>: the maximum amount of data scanned based on the SQL pattern within the time range to query. Unit: KB.</description></item>
+        /// <item><description><c>Pattern</c>: SQL pattern.</description></item>
+        /// <item><description><c>AccessIP</c>: client IP address.</description></item>
+        /// <item><description><c>User</c>: username.</description></item>
+        /// <item><description><c>QueryCount</c>: total number of queries.</description></item>
+        /// <item><description><c>AvgPeakMemory</c>: average peak memory. Unit: KB.</description></item>
+        /// <item><description><c>MaxPeakMemory</c>: Peak Volume memory. Unit: KB.</description></item>
+        /// <item><description><c>AvgCpuTime</c>: average computation time. Unit: ms.</description></item>
+        /// <item><description><c>MaxCpuTime</c>: maximum computation time. Unit: ms.</description></item>
+        /// <item><description><c>AvgStageCount</c>: average number of stages.</description></item>
+        /// <item><description><c>MaxStageCount</c>: maximum number of stages.</description></item>
+        /// <item><description><c>AvgTaskCount</c>: average number of tasks.</description></item>
+        /// <item><description><c>MaxTaskCount</c>: maximum number of tasks.</description></item>
+        /// <item><description><c>AvgScanSize</c>: average scan size. Unit: KB.</description></item>
+        /// <item><description><c>MaxScanSize</c>: maximum scan size. Unit: KB.</description></item>
         /// </list>
         /// </description></item>
-        /// <item><description><para><c>Type</c> specifies the sorting order. Valid values:</para>
+        /// <item><description><para><c>Type</c>: the sorting method. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>Asc</c>: ascending order.</description></item>
-        /// <item><description><c>Desc</c>: descending order.</description></item>
+        /// <item><description><c>Asc</c>: sorting in ascending order.</description></item>
+        /// <item><description><c>Desc</c>: sorting in descending order.</description></item>
         /// </list>
         /// </description></item>
         /// </list>
         /// <remarks>
-        /// </remarks>
         /// <list type="bullet">
-        /// <item><description><para>If you do not specify this parameter, query results are sorted in ascending order of <c>Pattern</c>.</para>
-        /// </description></item>
-        /// <item><description><para>If you want to sort query results by <c>AccessIP</c>, you must set the <c>Type</c> parameter to <c>accessip</c>. If you want to sort query results by <c>User</c>, you must leave the <c>Type</c> parameter empty or set it to <c>user</c>.</para>
-        /// </description></item>
+        /// <item><description>If the Settings for this parameter are not specified, sorting is performed in ascending order by the <c>Pattern</c> field by default.</description></item>
+        /// <item><description>To perform sorting by the <c>AccessIP</c> field, you must set the <c>Type</c> parameter to <c>accessip</c>. To perform sorting by the <c>User</c> field, you must leave the <c>Type</c> parameter empty or set it to <c>user</c>.</description></item>
         /// </list>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>[{&quot;Field&quot;:&quot;Pattern&quot;,&quot;Type&quot;:&quot;Asc&quot;}]</para>
@@ -68,7 +66,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Order { get; set; }
 
         /// <summary>
-        /// <para>The page number. Pages start from page 1. Default value: <b>1</b>.</para>
+        /// <para>The page number. The value must be a positive integer that does not exceed the maximum value of the Integer data type. Default value: <b>1</b>.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -88,9 +86,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// <para>The region ID of the cluster.</para>
+        /// <para>The region ID.</para>
         /// <remarks>
-        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the most recent region list.</para>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the regions and zones supported by AnalyticDB for MySQL, including the region ID.</para>
         /// </remarks>
         /// <para>This parameter is required.</para>
         /// 
@@ -102,9 +100,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The keyword that is used for the query.</para>
+        /// <para>The keyword of the SQL pattern to include.</para>
         /// <remarks>
-        /// <para>If you do not specify this parameter, all SQL patterns of the AnalyticDB for MySQL cluster within the time period specified by <c>StartTime</c> are returned.</para>
+        /// <para>If this parameter is not specified, the details of all SQL patterns in the cluster on the date specified by the <c>StartTime</c> parameter are returned by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -115,9 +113,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string SqlPattern { get; set; }
 
         /// <summary>
-        /// <para>The start date to query. Specify the time in the <em>yyyy-MM-dd</em> format. The time must be in UTC.</para>
+        /// <para>The date to query. The format is <i>yyyy-MM-dd</i> (UTC).</para>
         /// <remarks>
-        /// <para>Only data within the last 30 days can be queried.</para>
+        /// <para>You can query only data within the last 30 days.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -128,13 +126,13 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string StartTime { get; set; }
 
         /// <summary>
-        /// <para>The dimension by which to aggregate the SQL patterns. Valid values:</para>
+        /// <para>Aggregates SQL patterns by a specified dimension. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><c>user</c>: aggregates the SQL patterns by user.</description></item>
-        /// <item><description><c>accessip</c>: aggregates the SQL patterns by client IP address.</description></item>
+        /// <item><description><c>user</c>: aggregates by user.</description></item>
+        /// <item><description><c>accessip</c>: aggregates by access IP address.</description></item>
         /// </list>
         /// <remarks>
-        /// <para>If you do not specify this parameter, the SQL patterns are aggregated by <c>user</c>.</para>
+        /// <para>If this parameter is not specified, SQL patterns are aggregated by <c>user</c> by default.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>

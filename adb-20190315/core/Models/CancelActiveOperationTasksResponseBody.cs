@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class CancelActiveOperationTasksResponseBody : TeaModel {
         /// <summary>
-        /// <para>The cluster ID.</para>
+        /// <para>The cluster IDs.</para>
         /// 
         /// <b>Example:</b>
         /// <para>am-xxxxxxxx</para>

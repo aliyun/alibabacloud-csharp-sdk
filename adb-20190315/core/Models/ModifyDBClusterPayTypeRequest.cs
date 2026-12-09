@@ -21,7 +21,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DbClusterId { get; set; }
 
         /// <summary>
-        /// <para>The billing method of the cluster. Valid values:</para>
+        /// <para>The billing method. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>Postpaid</b>: pay-as-you-go.</description></item>
         /// <item><description><b>Prepaid</b>: subscription.</description></item>
@@ -36,13 +36,13 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string PayType { get; set; }
 
         /// <summary>
-        /// <para>The subscription type of the subscription cluster. Valid values:</para>
+        /// <para>Specifies the billing cycle of a subscription cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><b>Year</b>: subscription on a yearly basis.</description></item>
-        /// <item><description><b>Month</b>: subscription on a monthly basis.</description></item>
+        /// <item><description><b>Year</b>: yearly.</description></item>
+        /// <item><description><b>Month</b>: monthly.</description></item>
         /// </list>
         /// <remarks>
-        /// <para> This parameter must be specified when PayType is set to Prepaid.</para>
+        /// <para>This parameter is required when PayType is set to Prepaid.</para>
         /// </remarks>
         /// 
         /// <b>Example:</b>
@@ -53,7 +53,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string Period { get; set; }
 
         /// <summary>
-        /// <para>The order ID.</para>
+        /// <para>The region ID.</para>
+        /// <remarks>
+        /// <para>You can call the <a href="https://help.aliyun.com/document_detail/143074.html">DescribeRegions</a> operation to query the region ID.</para>
+        /// </remarks>
         /// 
         /// <b>Example:</b>
         /// <para>cn-hangzhou</para>
@@ -63,15 +66,15 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RegionId { get; set; }
 
         /// <summary>
-        /// <para>The subscription period of the subscription cluster.</para>
+        /// <para>The subscription duration for a subscription cluster. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description>Valid values when Period is set to Year: 1, 2, and 3 (integer)</description></item>
-        /// <item><description>Valid values when Period is set to Month: 1 to 9 (integer)</description></item>
+        /// <item><description>When Period is set to Year, valid values are 1, 2, 3, and 5.</description></item>
+        /// <item><description>When Period is set to Month, valid values are 1 to 11.</description></item>
         /// </list>
         /// <remarks>
         /// <list type="bullet">
-        /// <item><description>This parameter is required if the PayType parameter is set to Prepaid.</description></item>
-        /// <item><description>Longer subscription periods offer more savings. Purchasing a cluster for one year is more cost-effective than purchasing the cluster for 10 or 11 months.</description></item>
+        /// <item><description>This parameter is required when PayType is set to Prepaid.</description></item>
+        /// <item><description>A longer subscription duration provides a greater discount. Purchasing a one-year subscription is more cost-effective than purchasing a 10-month or 11-month subscription.</description></item>
         /// </list>
         /// </remarks>
         /// 

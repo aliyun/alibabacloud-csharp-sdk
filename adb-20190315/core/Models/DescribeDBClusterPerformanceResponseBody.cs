@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeDBClusterPerformanceResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the request denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.</para>
+        /// <para>The details of the access denial. This field is returned only if RAM authentication fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -28,17 +28,17 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The cluster ID.</para>
+        /// <para>The ID of the cluster.</para>
         /// 
         /// <b>Example:</b>
-        /// <para>am-************</para>
+        /// <para>am-8vbf80pjcz*****</para>
         /// </summary>
         [NameInMap("DBClusterId")]
         [Validation(Required=false)]
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The end time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</para>
+        /// <para>The end time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-05-03T15:01:00Z</para>
@@ -48,7 +48,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string EndTime { get; set; }
 
         /// <summary>
-        /// <para>The queried performance metrics.</para>
+        /// <para>The list of cluster performance metrics.</para>
         /// </summary>
         [NameInMap("Performances")]
         [Validation(Required=false)]
@@ -65,14 +65,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Key { get; set; }
 
             /// <summary>
-            /// <para>The queried performance metric data.</para>
+            /// <para>The list of performance data.</para>
             /// </summary>
             [NameInMap("Series")]
             [Validation(Required=false)]
             public List<DescribeDBClusterPerformanceResponseBodyPerformancesSeries> Series { get; set; }
             public class DescribeDBClusterPerformanceResponseBodyPerformancesSeries : TeaModel {
                 /// <summary>
-                /// <para>The name of the performance metric value. For more information about the performance metrics, see <a href="https://help.aliyun.com/document_detail/2863211.html">Metric overview</a>.</para>
+                /// <para>The name of the performance metric, which is the value name of the monitoring metric. For more information about the metrics, see <a href="https://help.aliyun.com/document_detail/2863211.html">Overview of monitoring items</a>.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>worker_avg_cpu_used</para>
@@ -82,7 +82,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Name { get; set; }
 
                 /// <summary>
-                /// <para>The tags that are added to the cluster.</para>
+                /// <para>The tags.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>instance_name: &quot;amv-8vbf80pjcz*****&quot;</para>
@@ -92,7 +92,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string Tags { get; set; }
 
                 /// <summary>
-                /// <para>The key that is used to obtain the name of the performance metric value.</para>
+                /// <para>The English name of the corresponding metric.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>elastic_executor_avg_cpu_use</para>
@@ -102,7 +102,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string TranslateKey { get; set; }
 
                 /// <summary>
-                /// <para>The values of the queried performance metric.</para>
+                /// <para>The details of the performance metric values.</para>
                 /// </summary>
                 [NameInMap("Values")]
                 [Validation(Required=false)]
@@ -111,7 +111,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             }
 
             /// <summary>
-            /// <para>The unit of the performance metric.</para>
+            /// <para>The data unit.</para>
             /// 
             /// <b>Example:</b>
             /// <para>%</para>
@@ -123,7 +123,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>25B56BC7-4978-40B3-9E48-4B7067******</para>
@@ -133,7 +133,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The start time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mm:ssZ</em> format. The time is displayed in UTC.</para>
+        /// <para>The start time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format. The time must be in UTC.</para>
         /// 
         /// <b>Example:</b>
         /// <para>2021-05-03T15:00:00Z</para>

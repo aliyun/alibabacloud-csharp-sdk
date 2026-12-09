@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeAuditLogConfigResponseBody : TeaModel {
         /// <summary>
-        /// <para>The details about the access denial. This parameter is returned only if Resource Access Management (RAM) permission verification failed.</para>
+        /// <para>The details of the access denial. This field is returned only when RAM authentication fails.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -28,7 +28,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string AccessDeniedDetail { get; set; }
 
         /// <summary>
-        /// <para>The status of SQL audit. Valid values:</para>
+        /// <para>The enabling status of SQL audit. Valid values:</para>
         /// <list type="bullet">
         /// <item><description><b>on</b>: SQL audit is enabled.</description></item>
         /// <item><description><b>off</b>: SQL audit is disabled.</description></item>

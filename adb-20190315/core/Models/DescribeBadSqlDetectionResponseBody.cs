@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeBadSqlDetectionResponseBody : TeaModel {
         /// <summary>
-        /// <para>The information about the request denial.</para>
+        /// <para>The details of the access denial.</para>
         /// 
         /// <b>Example:</b>
         /// <para>{
@@ -38,14 +38,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string DBClusterId { get; set; }
 
         /// <summary>
-        /// <para>The queried detection items and detection results.</para>
+        /// <para>The list of detection items and detection results.</para>
         /// </summary>
         [NameInMap("DetectionItems")]
         [Validation(Required=false)]
         public List<DescribeBadSqlDetectionResponseBodyDetectionItems> DetectionItems { get; set; }
         public class DescribeBadSqlDetectionResponseBodyDetectionItems : TeaModel {
             /// <summary>
-            /// <para>The information about the diagnostic result.</para>
+            /// <para>The diagnosis result message.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Multiple bad SQL statements are detected. Perform optimization on the statements.</para>
@@ -55,7 +55,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Message { get; set; }
 
             /// <summary>
-            /// <para>The name of the detection item.</para>
+            /// <para>The detection item.</para>
             /// 
             /// <b>Example:</b>
             /// <para>PeakMemory
@@ -67,16 +67,16 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Name { get; set; }
 
             /// <summary>
-            /// <para>The detection result items.</para>
+            /// <para>The detection results of the detection item.</para>
             /// </summary>
             [NameInMap("Results")]
             [Validation(Required=false)]
             public List<DescribeBadSqlDetectionResponseBodyDetectionItemsResults> Results { get; set; }
             public class DescribeBadSqlDetectionResponseBodyDetectionItemsResults : TeaModel {
                 /// <summary>
-                /// <para>The total execution duration. Unit: milliseconds.</para>
+                /// <para>The total time consumed by the query. Unit: milliseconds.</para>
                 /// <remarks>
-                /// <para> This value is the cumulative value of the <c>QueuedTime</c>, <c>TotalPlanningTime</c>, and <c>ExecutionTime</c> parameters.</para>
+                /// <para>This metric is the sum of the <c>QueuedTime</c>, <c>TotalPlanningTime</c>, and <c>ExecutionTime</c> metrics.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -87,14 +87,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public long? Cost { get; set; }
 
                 /// <summary>
-                /// <para>The diagnostic result items.</para>
+                /// <para>The diagnosis results of the bad SQL query.</para>
                 /// </summary>
                 [NameInMap("DiagnosisResults")]
                 [Validation(Required=false)]
                 public List<DescribeBadSqlDetectionResponseBodyDetectionItemsResultsDiagnosisResults> DiagnosisResults { get; set; }
                 public class DescribeBadSqlDetectionResponseBodyDetectionItemsResultsDiagnosisResults : TeaModel {
                     /// <summary>
-                    /// <para>The diagnostic code.</para>
+                    /// <para>The diagnosis code.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>FILTER_NOT_PUSHDOWN</para>
@@ -104,7 +104,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                     public string Code { get; set; }
 
                     /// <summary>
-                    /// <para>The information about the diagnostic result.</para>
+                    /// <para>The details of the query diagnosis result.</para>
                     /// 
                     /// <b>Example:</b>
                     /// <para>The query consumes a large amount of memory resources. Perform memory optimization for the query.</para>
@@ -136,7 +136,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 }
 
                 /// <summary>
-                /// <para>The total CPU time consumed by all operators in the stage, which is equivalent to the total CPU time of the stage. You can use this parameter to determine which parts of the stage consume a large amount of computing resources. Unit: milliseconds.</para>
+                /// <para>The total time consumed by operators within the stage. This is equivalent to the CPU time of the stage and can be used as an active reference to determine which parts of the query consume the most compute resource. Unit: milliseconds.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>12345</para>
@@ -156,7 +156,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public long? OutputDataSize { get; set; }
 
                 /// <summary>
-                /// <para>The SQL pattern ID.</para>
+                /// <para>The ID of the SQL pattern.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>-5978869478527645300</para>
@@ -166,7 +166,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string PatternId { get; set; }
 
                 /// <summary>
-                /// <para>The peak memory.</para>
+                /// <para>The peak memory usage of the query.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>1234</para>
@@ -186,9 +186,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string ProcessId { get; set; }
 
                 /// <summary>
-                /// <para>The SQL statement.</para>
+                /// <para>The details of the SQL statement.</para>
                 /// <remarks>
-                /// <para> For performance considerations, an SQL statement cannot exceed 5,120 characters in length. Otherwise, the SQL statement is truncated. You can call the <a href="https://help.aliyun.com/document_detail/308212.html">DownloadDiagnosisRecords</a> operation to download the information about SQL statements that meet a query condition for an AnalyticDB for MySQL cluster, including the complete SQL statements.</para>
+                /// <para>For performance reasons, a maximum of 5,120 characters of an SQL statement can be displayed. SQL statements that exceed this limit are truncated. You can call the <a href="https://help.aliyun.com/document_detail/308212.html">DownloadDiagnosisRecords</a> operation to download the summary information of SQL statements that meet specified conditions, including the complete SQL statements.</para>
                 /// </remarks>
                 /// 
                 /// <b>Example:</b>
@@ -209,7 +209,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public long? ScanSize { get; set; }
 
                 /// <summary>
-                /// <para>The start time of the query. The time follows the ISO 8601 standard in the <em>yyyy-MM-ddTHH:mmZ</em> format. The time is displayed in UTC.</para>
+                /// <para>The start time of the query. Specify the time in the <i>yyyy-MM-ddTHH:mmZ</i> format. The time must be in UTC.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>2024-05-05T02:13Z</para>
@@ -219,7 +219,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
                 public string StartTime { get; set; }
 
                 /// <summary>
-                /// <para>The total number of stages generated.</para>
+                /// <para>The total number of stages generated by the query.</para>
                 /// 
                 /// <b>Example:</b>
                 /// <para>123</para>
@@ -231,7 +231,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             }
 
             /// <summary>
-            /// <para>The severity level of the detection result. Valid values:</para>
+            /// <para>The status of the detection result.</para>
             /// 
             /// <b>Example:</b>
             /// <para>NORMAL
@@ -255,7 +255,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The total number of entries returned.</para>
+        /// <para>The total number of records.</para>
         /// 
         /// <b>Example:</b>
         /// <para>5</para>

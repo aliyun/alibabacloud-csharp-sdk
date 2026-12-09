@@ -17,7 +17,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public List<DescribeAvailableAdvicesResponseBodyItems> Items { get; set; }
         public class DescribeAvailableAdvicesResponseBodyItems : TeaModel {
             /// <summary>
-            /// <para>The date when the advice was generated. The date is in the yyyyMMdd format. The time is in UTC.</para>
+            /// <para>The time when the suggestion was generated, in the yyyyMMdd format (UTC).</para>
             /// 
             /// <b>Example:</b>
             /// <para>20221124</para>
@@ -27,7 +27,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string AdviceDate { get; set; }
 
             /// <summary>
-            /// <para>The advice ID.</para>
+            /// <para>The suggestion ID.</para>
             /// 
             /// <b>Example:</b>
             /// <para>dcd04135-0925-4aed-a5a7-e7d92cb1****</para>
@@ -37,12 +37,10 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string AdviceId { get; set; }
 
             /// <summary>
-            /// <para>The type of the advice. Valid values:</para>
+            /// <para>The type of the suggestion. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>Index</b>: index optimization.</para>
-            /// </description></item>
-            /// <item><description><para><b>Tiering</b>: hot and cold data optimization.</para>
-            /// </description></item>
+            /// <item><description><b>Index</b>: Index optimization.</description></item>
+            /// <item><description><b>Tiering</b>: Hot and cold data optimization.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -53,7 +51,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string AdviceType { get; set; }
 
             /// <summary>
-            /// <para>The benefit of the advice.</para>
+            /// <para>The benefit of the suggestion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Save 0.4 GB of storage space.</para>
@@ -73,7 +71,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string IndexFields { get; set; }
 
             /// <summary>
-            /// <para>The page number. The value is greater than 0 and does not exceed the maximum value of the Integer data type. Default value: 1.</para>
+            /// <para>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</para>
             /// 
             /// <b>Example:</b>
             /// <para>1</para>
@@ -85,12 +83,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             /// <summary>
             /// <para>The number of entries per page. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description><para><b>30</b> (default)</para>
-            /// </description></item>
-            /// <item><description><para><b>50</b></para>
-            /// </description></item>
-            /// <item><description><para><b>100</b></para>
-            /// </description></item>
+            /// <item><description><b>30</b> (default)</description></item>
+            /// <item><description><b>50</b></description></item>
+            /// <item><description><b>100</b></description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -101,7 +96,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? PageSize { get; set; }
 
             /// <summary>
-            /// <para>The reason why the optimization advice is generated.</para>
+            /// <para>The reason for generating optimization suggestions.</para>
             /// 
             /// <b>Example:</b>
             /// <para>Unused for 15 days, historical usage less than 1%.</para>
@@ -111,7 +106,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string Reason { get; set; }
 
             /// <summary>
-            /// <para>The SQL statement to apply the advice.</para>
+            /// <para>The SQL statement used to apply the suggestion.</para>
             /// 
             /// <b>Example:</b>
             /// <para>alter table <c>schema1</c>.<c>table1</c> drop key col1_1_idx</para>
@@ -141,7 +136,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string TableName { get; set; }
 
             /// <summary>
-            /// <para>The total number of returned suggestions. The value is greater than or equal to 0 and does not exceed the maximum value of the Integer data type. Default value: 0.</para>
+            /// <para>The total number of returned suggestions. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.</para>
             /// 
             /// <b>Example:</b>
             /// <para>30</para>
@@ -153,7 +148,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         }
 
         /// <summary>
-        /// <para>The page number. The value is greater than 0 and does not exceed the maximum value of the Integer data type. Default value: 1.</para>
+        /// <para>The page number. The value must be greater than 0 and less than or equal to the maximum value of the Integer data type. Default value: 1.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1</para>
@@ -165,12 +160,9 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         /// <summary>
         /// <para>The number of entries per page. Valid values:</para>
         /// <list type="bullet">
-        /// <item><description><para><b>30</b> (default)</para>
-        /// </description></item>
-        /// <item><description><para><b>50</b></para>
-        /// </description></item>
-        /// <item><description><para><b>100</b></para>
-        /// </description></item>
+        /// <item><description><b>30</b> (default)</description></item>
+        /// <item><description><b>50</b></description></item>
+        /// <item><description><b>100</b></description></item>
         /// </list>
         /// 
         /// <b>Example:</b>
@@ -191,14 +183,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>A list of concatenated strings of database and table names.</para>
+        /// <para>The list of concatenated strings of database names and table names.</para>
         /// </summary>
         [NameInMap("SchemaTableNames")]
         [Validation(Required=false)]
         public List<string> SchemaTableNames { get; set; }
 
         /// <summary>
-        /// <para>The total number of returned results. The value is greater than or equal to 0 and does not exceed the maximum value of the Integer data type. Default value: 0.</para>
+        /// <para>The total number of returned results. The value is greater than or equal to 0 and less than or equal to the maximum value of the Integer data type. Default value: 0.</para>
         /// 
         /// <b>Example:</b>
         /// <para>30</para>

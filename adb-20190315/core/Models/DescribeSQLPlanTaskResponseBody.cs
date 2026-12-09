@@ -10,7 +10,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
 {
     public class DescribeSQLPlanTaskResponseBody : TeaModel {
         /// <summary>
-        /// <para>The request ID.</para>
+        /// <para>The ID of the request.</para>
         /// 
         /// <b>Example:</b>
         /// <para>1AD222E9-E606-4A42-BF6D-8A4442913CEF</para>
@@ -20,14 +20,14 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
         public string RequestId { get; set; }
 
         /// <summary>
-        /// <para>The queried task.</para>
+        /// <para>The list of tasks.</para>
         /// </summary>
         [NameInMap("TaskList")]
         [Validation(Required=false)]
         public List<DescribeSQLPlanTaskResponseBodyTaskList> TaskList { get; set; }
         public class DescribeSQLPlanTaskResponseBodyTaskList : TeaModel {
             /// <summary>
-            /// <para>The time elapsed from when the task was created to when the task was complete. Unit: milliseconds.</para>
+            /// <para>The time elapsed from the creation to the completion of the task. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>10</para>
@@ -37,7 +37,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ElapsedTime { get; set; }
 
             /// <summary>
-            /// <para>The number of input rows in the task.</para>
+            /// <para>The number of input data rows for the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>105</para>
@@ -47,7 +47,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? InputRows { get; set; }
 
             /// <summary>
-            /// <para>The amount of input data in the task. Unit: bytes.</para>
+            /// <para>The amount of input data for the task. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3763</para>
@@ -57,7 +57,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? InputSize { get; set; }
 
             /// <summary>
-            /// <para>The total amount of time consumed by all operators in the task on a specific node. This parameter can be used to determine whether long tails occur in computing. Unit: milliseconds.</para>
+            /// <para>The total time consumed by operators of the task on a specific node. This is an accumulated value across multiple threads and can be used to determine whether long-tail computing exists. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>3</para>
@@ -67,7 +67,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OperatorCost { get; set; }
 
             /// <summary>
-            /// <para>The number of output rows in the task.</para>
+            /// <para>The number of output data rows for the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>105</para>
@@ -77,7 +77,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OutputRows { get; set; }
 
             /// <summary>
-            /// <para>The amount of output data in the task. Unit: bytes.</para>
+            /// <para>The amount of output data for the task. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>945</para>
@@ -87,7 +87,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? OutputSize { get; set; }
 
             /// <summary>
-            /// <para>The peak memory of the task on a specific node. Unit: bytes.</para>
+            /// <para>The peak memory usage of the task on a specific node. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>898576</para>
@@ -97,7 +97,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? PeakMemory { get; set; }
 
             /// <summary>
-            /// <para>The amount of time consumed to scan data from a data source in the task. Unit: milliseconds.</para>
+            /// <para>The time consumed to scan data for tasks with data sources. Unit: milliseconds.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -107,7 +107,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ScanCost { get; set; }
 
             /// <summary>
-            /// <para>The number of rows scanned from a data source in the task.</para>
+            /// <para>The number of scanned data rows for tasks with data sources.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -117,7 +117,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ScanRows { get; set; }
 
             /// <summary>
-            /// <para>The amount of data scanned from a data source in the task. Unit: bytes.</para>
+            /// <para>The amount of scanned data for tasks with data sources. Unit: bytes.</para>
             /// 
             /// <b>Example:</b>
             /// <para>0</para>
@@ -127,12 +127,12 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public long? ScanSize { get; set; }
 
             /// <summary>
-            /// <para>The final execution status of the task. Valid values:</para>
+            /// <para>The final execution state of the task. Valid values:</para>
             /// <list type="bullet">
-            /// <item><description>FINISHED</description></item>
-            /// <item><description>CANCELED</description></item>
-            /// <item><description>ABORTED</description></item>
-            /// <item><description>FAILED</description></item>
+            /// <item><description>FINISHED: The task is completed.</description></item>
+            /// <item><description>CANCELED: The task is canceled.</description></item>
+            /// <item><description>ABORTED: The task is aborted.</description></item>
+            /// <item><description>FAILED: The task failed.</description></item>
             /// </list>
             /// 
             /// <b>Example:</b>
@@ -143,7 +143,7 @@ namespace AlibabaCloud.SDK.Adb20190315.Models
             public string State { get; set; }
 
             /// <summary>
-            /// <para>The task ID.</para>
+            /// <para>The ID of the task.</para>
             /// 
             /// <b>Example:</b>
             /// <para>198877623</para>
